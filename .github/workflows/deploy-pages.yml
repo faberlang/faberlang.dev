@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
+# The live site moves only on a release tag (vX.Y.Z, matching the faber release it documents);
+# main is staging, updated hourly from radix without going live.
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
