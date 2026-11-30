@@ -248,9 +248,10 @@ class ReleaseFactTests(unittest.TestCase):
             root = self.copy_surface(Path(tmp))
             old = bump_release.current(root)["lobby"]
             changed = bump_release.bump(root, "9.8.7", "2030-01-02", "0.99.0")
-            self.assertEqual(len(changed), 3)
+            self.assertEqual(len(changed), 4)
             self.assertEqual(bump_release.consistent(root), [])
             skill = (root / bump_release.SKILL).read_text(encoding="utf-8")
+            self.assertEqual((root / "skills/install/SKILL.md").read_text(encoding="utf-8"), skill)
             self.assertNotIn(old, skill)
             self.assertIn("faber-v9.8.7-aarch64-apple-darwin.tar.gz.sha256", skill)
             self.assertIn("- **Published:** 2030-01-02", skill)
