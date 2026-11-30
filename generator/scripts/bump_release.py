@@ -105,6 +105,12 @@ def bump(root: Path, version: str, published: str, radix: str) -> list[Path]:
                 and old != version]
     if leftover:
         raise ValueError(f"{old} still appears in: " + ", ".join(str(p) for p in leftover))
+    mirror = root / "skills/install/SKILL.md"
+    src_skill = (root / SKILL).read_bytes()
+    if not mirror.is_file() or mirror.read_bytes() != src_skill:
+        mirror.parent.mkdir(parents=True, exist_ok=True)
+        mirror.write_bytes(src_skill)
+        changed.append(Path("skills/install/SKILL.md"))
     return changed
 
 

@@ -365,6 +365,21 @@ class Build:
         if not css.is_file() or css.read_bytes() != source.read_bytes():
             shutil.copy2(source, css)
             copied += 1
+        skills_src = STATIC / ".well-known" / "agent-skills"
+        skills_dst = REPO / "skills"
+        expected = set()
+        for src in sorted(skills_src.glob("*/SKILL.md")):
+            rel = src.relative_to(skills_src)
+            expected.add(rel)
+            dst = skills_dst / rel
+            if not dst.is_file() or dst.read_bytes() != src.read_bytes():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                copied += 1
+        if skills_dst.is_dir():
+            for dst in sorted(skills_dst.glob("*/SKILL.md")):
+                if dst.relative_to(skills_dst) not in expected:
+                    dst.unlink()
         print(f"  static: {copied} file(s) updated")
 
     def passes(self, tree: Path, authored: bool) -> None:
@@ -714,6 +729,15 @@ def smoke(dist: Path, release: str) -> list[str]:
     # One hop: the root stub skips the retired /en-US/start/install.html stub.
     contains("start/install.html", "url=/en-US/start/\"", "redirect install target")
     contains("sitemap.xml", "<urlset", "sitemap")
+    skills_src = STATIC / ".well-known" / "agent-skills"
+    skills_dst = REPO / "skills"
+    src_rels = {p.relative_to(skills_src) for p in skills_src.glob("*/SKILL.md")}
+    dst_rels = {p.relative_to(skills_dst) for p in skills_dst.glob("*/SKILL.md")} if skills_dst.is_dir() else set()
+    if src_rels != dst_rels:
+        failures.append(f"skills/ tree out of sync with static/.well-known/agent-skills/: missing={sorted(map(str, src_rels - dst_rels))}, extra={sorted(map(str, dst_rels - src_rels))}")
+    for rel in sorted(src_rels & dst_rels):
+        if (skills_src / rel).read_bytes() != (skills_dst / rel).read_bytes():
+            failures.append(f"skills/{rel} drifted from static/.well-known/agent-skills/{rel}")
     return failures
 
 
