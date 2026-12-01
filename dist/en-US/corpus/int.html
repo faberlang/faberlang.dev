@@ -15,7 +15,7 @@
 
 <span class="tok-co"># int comparison and ordering intrinsics</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># Compiler-owned int methodi — absolutum, signum, minimus, maximus.</span>
+<span class="tok-co"># Compiler-owned int methodi — abs, signum, minimus, maximus.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># GRAMMAR:</span>
 <span class="tok-co">#   valor.abs() | valor.sign()</span>
@@ -34,7 +34,99 @@ main {
     let int maior <span class="tok-op">←</span> value.maximum(<span class="tok-nu">3</span>)
     print absolutus, signum, minor, maior
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>7 -1 -7 3
-</code></pre><h3 id="radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow-sizes.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">#</a></h3><p>Sized int arithmetic is exact; storing a value past the declared width traps.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+</code></pre><h3 id="radixcorpusreferenceoperator-groupnumerusfloor-division-proven-carrierfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-carrier.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-carrierfab-canonical-operator-group">#</a></h3><p>A proven sum divided by a strictly positive divisor stores the floor quotient and remainder without a trap.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># int — Floor `/` and `%` by a strictly positive divisor over a proven sum.</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • Floor division — `q ← s / 2` is the mathematical floor quotient, and</span>
+<span class="tok-co">#     `r ← s % 2` is the floor remainder: `s = 2*q + r` with `0 ≼ r &lt; 2`</span>
+<span class="tok-co">#     holds for negative `s` too, so (-7)/2 is -4 with remainder 1.</span>
+<span class="tok-co">#   • Exact sums — `let int s ← a + b` is the exact mathematical sum; the</span>
+<span class="tok-co">#     extremes a + a stay far inside `int`, so nothing traps before the store.</span>
+<span class="tok-co">#   • Stored through `i32` — the quotient and remainder of the extremes</span>
+<span class="tok-co">#     (-2147483648 and 2147483647 sums halved) land exactly on the `i32`</span>
+<span class="tok-co">#     cell bounds, printing them without a trap.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Expecting truncation toward zero: (-7)/2 is -4, not -3.</span>
+<span class="tok-co">#   • Expecting a negative remainder: (-7)%2 is 1, not -1.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: /, %, int</span>
+<span class="tok-co"># =============================================================================</span>
+
+fn halves(i32 a, i32 b) <span class="tok-op">→</span> void {
+    let int s <span class="tok-op">←</span> a <span class="tok-op">+</span> b
+    let i32 q <span class="tok-op">←</span> s <span class="tok-op">/</span> <span class="tok-nu">2</span>
+    let i32 r <span class="tok-op">←</span> s <span class="tok-op">%</span> <span class="tok-nu">2</span>
+    print q
+    print r
+}
+
+main {
+    halves(<span class="tok-op">-</span><span class="tok-nu">7</span>, <span class="tok-nu">0</span>)
+    halves(<span class="tok-nu">7</span>, <span class="tok-nu">0</span>)
+    halves(<span class="tok-op">-</span><span class="tok-nu">2147483648</span>, <span class="tok-op">-</span><span class="tok-nu">2147483648</span>)
+    halves(<span class="tok-nu">2147483647</span>, <span class="tok-nu">2147483647</span>)
+}</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>-4
+1
+3
+1
+-2147483648
+0
+2147483647
+0
+</code></pre><h3 id="radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-maxfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-trap-max.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-maxfab-canonical-operator-group">#</a></h3><p>A proven sum divided by one stores a value past the declared i32 width and traps.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># int — `s / 1` over an exact sum still traps at the declared store.</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • Division by one proves nothing about the destination — the quotient of</span>
+<span class="tok-co">#     the exact sum `2147483647 + 2147483647` is 4294967294, far past `i32`.</span>
+<span class="tok-co">#   • Trap at the store — the `let i32 cell` declaration traps with</span>
+<span class="tok-co">#     "4294967294 does not fit in `i32`" and never wraps.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Assuming `x / 1` is free of the destination check: the width is a</span>
+<span class="tok-co">#     property of the slot, so the store still applies the i32 policy.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: /, int, floor-division-proven-carrier</span>
+<span class="tok-co"># =============================================================================</span>
+
+fn halve(i32 a, i32 b) <span class="tok-op">→</span> void {
+    let int s <span class="tok-op">←</span> a <span class="tok-op">+</span> b
+    let i32 cell <span class="tok-op">←</span> s <span class="tok-op">/</span> <span class="tok-nu">1</span>
+    print cell
+}
+
+main {
+    halve(<span class="tok-nu">2147483647</span>, <span class="tok-nu">2147483647</span>)
+}</code></pre><h3 id="radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-minfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-trap-min.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-minfab-canonical-operator-group">#</a></h3><p>A proven negative sum divided by one stores a value past the declared i32 width and traps.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># int — `s / 1` over a negative exact sum still traps at the store.</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • Division by one on the negative side — the quotient of the exact sum</span>
+<span class="tok-co">#     `-2147483648 + -2147483648` is -4294967296, past `i32`'s low bound.</span>
+<span class="tok-co">#   • Trap at the store — the `let i32 cell` declaration traps with</span>
+<span class="tok-co">#     "-4294967296 does not fit in `i32`" and never wraps.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Assuming the negative side is safe because -2147483648 itself fits:</span>
+<span class="tok-co">#     the exact sum is twice that, and the store sees the quotient.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: /, int, floor-division-proven-carrier</span>
+<span class="tok-co"># =============================================================================</span>
+
+fn halve(i32 a, i32 b) <span class="tok-op">→</span> void {
+    let int s <span class="tok-op">←</span> a <span class="tok-op">+</span> b
+    let i32 cell <span class="tok-op">←</span> s <span class="tok-op">/</span> <span class="tok-nu">1</span>
+    print cell
+}
+
+main {
+    halve(<span class="tok-op">-</span><span class="tok-nu">2147483648</span>, <span class="tok-op">-</span><span class="tok-nu">2147483648</span>)
+}</code></pre><h3 id="radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow-sizes.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">#</a></h3><p>Sized int arithmetic is exact; storing a value past the declared width traps.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># int — Sized int arithmetic is exact; storing past the declared width traps.</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
@@ -85,7 +177,7 @@ main {
 <span class="tok-co">#     value does not fit `int`; the program aborts with</span>
 <span class="tok-co">#     "9223372036854775808 does not fit in `i64`" and never wraps.</span>
 <span class="tok-co">#   • The exact range — intermediates may reach [−2⁶³, 2⁶⁴ − 1]; past it</span>
-<span class="tok-co">#     (`max * max`) the arithmetic itself traps with "int overflow".</span>
+<span class="tok-co">#     (`max * max`) the arithmetic itself traps with "integer overflow".</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
 <span class="tok-co">#   • Expecting `max + 1` to wrap to the minimum, or to trap where it is computed.</span>
@@ -202,9 +294,9 @@ true
 <span class="tok-co">#     empty product) on every family, integer and float alike.</span>
 <span class="tok-co">#   • A constant negative exponent is a compile error — `2.power(-1)` has no</span>
 <span class="tok-co">#     integer value (it is 1/2), so the compiler rejects it with</span>
-<span class="tok-co">#     `potentia_exponent_negative`, the way it rejects a negative shift count.</span>
+<span class="tok-co">#     `power_exponent_negative`, the way it rejects a negative shift count.</span>
 <span class="tok-co">#   • A computed negative exponent traps — `2.power(minus())` aborts with</span>
-<span class="tok-co">#     "int potentia failed: negative exponent", in the class of a zero</span>
+<span class="tok-co">#     "integer power failed: negative exponent", in the class of a zero</span>
 <span class="tok-co">#     divisor. It is not an `⇥` failure: no handler is needed on any power.</span>
 <span class="tok-co">#   • float keeps IEEE pow — `half.power(-1.0)` is 0.5 with no error.</span>
 <span class="tok-co">#</span>
@@ -219,7 +311,7 @@ true
 <span class="tok-co"># potentia-negative-exponent — integer power, negative exponent</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># POLICY:</span>
-<span class="tok-co">#   `x.power(n)` on an integer needs n ≥ 0. The exponent of `2.power(-1)` is a</span>
+<span class="tok-co">#   `x.power(n)` on an integer needs n ≽ 0. The exponent of `2.power(-1)` is a</span>
 <span class="tok-co">#   constant, so the program would not compile; the exponent below comes from a</span>
 <span class="tok-co">#   function call, so the check is a runtime fact on every target.</span>
 
@@ -262,4 +354,4 @@ main {
 main {
     let int<span class="tok-op">&lt;</span>_<span class="tok-op">&gt;</span> width <span class="tok-op">←</span> <span class="tok-nu">1</span> ∷ i32
     print width
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordnumerusnumerus-methodifab-canonical-keyword">radix/corpus/reference/keyword/numerus/numerus-methodi.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow-sizes.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflowfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-wideningfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-widening.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumeruspotentia-negative-exponentfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/potentia-negative-exponent.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectnumerusnumerus-hole-errorfab-supporting-reject">radix/corpus/reference/reject/numerus/numerus-hole-error.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/numerus/numerus-methodi.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordnumerusnumerus-methodifab-canonical-keyword">radix/corpus/reference/keyword/numerus/numerus-methodi.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-carrierfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-carrier.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-maxfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-trap-max.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusfloor-division-proven-trap-minfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/floor-division-proven-trap-min.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflow-sizesfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow-sizes.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-overflowfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-overflow.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumerusnumerus-wideningfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/numerus-widening.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupnumeruspotentia-negative-exponentfab-canonical-operator-group">radix/corpus/reference/operator-group/numerus/potentia-negative-exponent.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectnumerusnumerus-hole-errorfab-supporting-reject">radix/corpus/reference/reject/numerus/numerus-hole-error.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/numerus/numerus-methodi.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

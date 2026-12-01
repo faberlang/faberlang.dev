@@ -226,6 +226,11 @@ def cmd_render(src_root: Path) -> int:
         print("ERROR: no faber binary found; cannot transcode", file=sys.stderr)
         return 1
     print(f"  toolchain: {faber}")
+    try:
+        upstream.materialize()
+    except upstream.UpstreamError as exc:
+        print(f"ERROR: cannot materialize pinned upstream: {exc}", file=sys.stderr)
+        return 1
     CACHE.mkdir(parents=True, exist_ok=True)
     if not stage_packs(faber):
         return 1

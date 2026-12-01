@@ -13,7 +13,7 @@ main args <name> exit <expr> <block>
 ## What this teaches
 
 - Sets the exit code or exit expression for an entry point.
-- Related keywords: main, async_main, args
+- Related keywords: main, async, args
 
 ## Common mistakes
 
@@ -39,6 +39,6 @@ main args args exit 1 {
 }
 ```
 
-See also: [`main`](main.md), [`async_main`](async_main.md), [`args`](args.md).
+See also: [`main`](main.md), [`async`](async.md), [`args`](args.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

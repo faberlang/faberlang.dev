@@ -15,6 +15,15 @@ The user-facing CLI: check, build, run, test, format, explain.
 
 | Version | Published | Downloads | Notes |
 |---|---|---|---|
+| [Faber 1.28.0](/releases/faber-1.28.0.html) | 2026-12-01 | 2 | yes |
+| [Faber 1.27.0](/releases/faber-1.27.0.html) | 2026-11-30 | 2 | yes |
+| [Faber 1.26.0](/releases/faber-1.26.0.html) | 2026-11-29 | 2 | yes |
+| [Faber 1.25.0](/releases/faber-1.25.0.html) | 2026-11-28 | 2 | yes |
+| [Faber 1.24.0](/releases/faber-1.24.0.html) | 2026-11-24 | 2 | yes |
+| [Faber 1.23.0](/releases/faber-1.23.0.html) | — | — | yes |
+| [Faber 1.22.0](/releases/faber-1.22.0.html) | — | — | yes |
+| [Faber 1.21.0](/releases/faber-1.21.0.html) | — | — | yes |
+| [Faber 1.20.0](/releases/faber-1.20.0.html) | — | — | yes |
 | [Faber 1.19.1](/releases/faber-1.19.1.html) | 2026-11-09 | 2 | yes |
 | [Faber 1.19.0](/releases/faber-1.19.0.html) | 2026-11-09 | 2 | yes |
 | [Faber 1.18.1](/releases/faber-1.18.1.html) | 2026-10-31 | 2 | yes |

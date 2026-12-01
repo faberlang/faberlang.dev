@@ -17,6 +17,7 @@ main {
 
 main {
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+
     for from xs const x {
         print x
     }
@@ -28,6 +29,7 @@ main {
 
 main {
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+
     for from xs ref x {
         print x
     }
@@ -91,6 +93,7 @@ class P {
 
 main {
     mut list<span class="tok-op">&lt;</span>P<span class="tok-op">&gt;</span> ps <span class="tok-op">←</span> [P { x <span class="tok-op">=</span> <span class="tok-nu">1</span> }]
+
     for from ps let q {
         q.x <span class="tok-op">←</span> <span class="tok-nu">7</span>
     }
@@ -283,6 +286,7 @@ fn eat(own list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</spa
 
 main {
     let list<span class="tok-op">&lt;</span>list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span><span class="tok-op">&gt;</span> rows <span class="tok-op">←</span> [[<span class="tok-nu">1</span>], [<span class="tok-nu">2</span>]]
+
     for from rows let row {
         eat(own row)
     }
@@ -311,6 +315,7 @@ fn eat(own list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</spa
 main {
     mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> a <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
     mut bool again <span class="tok-op">←</span> true
+
     while again {
         eat(own a)
         again <span class="tok-op">←</span> false

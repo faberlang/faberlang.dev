@@ -12,12 +12,12 @@ promise<T> | promise<T ⇥ E>
 
 ## What this teaches
 
-- Async return type — `promise<T>` is the return-type wrapper for `async` functions and compatibility `@ future` functions.
+- Async return type — `promise<T>` is the return-type wrapper for `async` functions with an `async` posture.
 - Failable async return type — `promise<T ⇥ E>` preserves both the resolved value and delayed alternate channel.
 
 ## Common mistakes
 
-- Creating a `promise<T>` but never awaiting it with `await_const`, `await_var`, `return_await`, or `await` — the promise goes unobserved.
+- Creating a `promise<T>` but never awaiting it with `let`/`mut … ↢`, `return await`, or `await` — the promise goes unobserved.
 
 ## Grammar
 
@@ -47,6 +47,6 @@ main {
 }
 ```
 
-See also: [`async`](async.md), [`future`](future.md), [`await_const`](await_const.md), [`await`](await.md).
+See also: [`async`](async.md), `future`, [`await`](await.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

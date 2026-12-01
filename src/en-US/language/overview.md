@@ -23,7 +23,7 @@ genus Span {
     sit f64 high
 
     functio contains(f64 x) → bivalens {
-        redde ego.low ≤ x et x ≤ ego.high
+        redde ego.low ≼ x et x ≼ ego.high
     }
 
     functio center() → f64 {

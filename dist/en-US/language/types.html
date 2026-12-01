@@ -57,9 +57,9 @@ does not match is <code>SEM016 bits_conversion_width_mismatch</code>, and a lite
 negative shift count is <code>SEM010 shift_count_negative</code>. Converting into <code>f16</code>
 or <code>bf16</code> rounds to that format at the store.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">7</span>
-    <span class="tok-kw">let</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">let</span> u32 back <span class="tok-op">←</span> bits ↦ u32
-    <span class="tok-kw">print</span> bits, back
+    <span class="tok-kw">let</span> b32 <span class="tok-kw">bits</span> <span class="tok-op">←</span> n ↦ b32
+    <span class="tok-kw">let</span> u32 back <span class="tok-op">←</span> <span class="tok-kw">bits</span> ↦ u32
+    <span class="tok-kw">print</span> <span class="tok-kw">bits</span>, back
 
     <span class="tok-kw">let</span> f16 h <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
     <span class="tok-kw">print</span> h ↦ f64
@@ -155,7 +155,7 @@ whose signature differs from the contract's is
     let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> row <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
     let int <span class="tok-op">∪</span> none first <span class="tok-op">←</span> row[<span class="tok-nu">0</span>]
 }</code></pre><h3 id="gpu-core-types">GPU core types<a class="anchor" href="#gpu-core-types">#</a></h3><p>These are recognised by the systems lane for GPU and register work.
-Package targets that lack hardware support reject them:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> half(f16 x) <span class="tok-op">→</span> f16 { <span class="tok-kw">return</span> x }
+Package targets that lack hardware support reject them:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> <span class="tok-kw">half</span>(f16 x) <span class="tok-op">→</span> f16 { <span class="tok-kw">return</span> x }
 
 <span class="tok-kw">fn</span> add(<span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> a, <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> b) <span class="tok-op">→</span> <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> {
     <span class="tok-kw">return</span> a.added(b)
@@ -218,12 +218,14 @@ exactly once before reading. A second assignment is
     let _ inferred <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
 }</code></pre><p>Deferred initialisation:</p><pre class="faber-code"><code class="lang-faber">main {
     let int factor
+
     if true {
         factor <span class="tok-op">←</span> <span class="tok-nu">10</span>
     }
     else {
         factor <span class="tok-op">←</span> <span class="tok-nu">100</span>
     }
+
     print factor
 }</code></pre><h3 id="mut-writable-name">mut (mut) — a writable name<a class="anchor" href="#mut-writable-name">#</a></h3><p>A <code>mut</code> binding can be assigned again, and its value can be written through the
 name. The retired word for this was <code>var</code> (<code>PARSE010 var_retired</code>):</p><pre class="faber-code"><code class="lang-faber">main {
@@ -429,7 +431,7 @@ for a marker to name, so <code>ref</code> over a vector is refused
     <span class="tok-kw">let</span> <span class="tok-kw">int</span> row <span class="tok-op">←</span> <span class="tok-nu">1</span>
     <span class="tok-kw">print</span> m[[<span class="tok-nu">0</span>, <span class="tok-nu">1</span>]]
     m[[row, <span class="tok-nu">0</span>]] <span class="tok-op">←</span> <span class="tok-nu">7.5</span>
-    <span class="tok-kw">print</span> m.get([row, <span class="tok-nu">5</span>]) <span class="tok-kw">coalesce</span> <span class="tok-nu">0.0</span>
+    <span class="tok-kw">print</span> m.get([row, <span class="tok-nu">1</span>]) <span class="tok-kw">coalesce</span> <span class="tok-nu">0.0</span>
     <span class="tok-kw">print</span> m.<span class="tok-kw">at</span>([row, <span class="tok-nu">1</span>]) ⊥ <span class="tok-nu">0.0</span>
     <span class="tok-kw">print</span> m
 }</code></pre><p>This prints <code>2.0</code>, <code>0.0</code>, <code>4.0</code> and <code>[[1.0, 2.0], [7.5, 4.0]]</code>. A bracket
@@ -455,13 +457,14 @@ the Latin <code>sparsa</code> is <code>PARSE040 wrong_locale_type</code>).</p><p
     let sf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] sparse <span class="tok-op">←</span> dense ↦ sparse<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
     let tf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] roundtrip <span class="tok-op">←</span> sparse ↦ tensor<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
 }</code></pre><h3 id="cursors">Cursors — lazy streams<a class="anchor" href="#cursors">#</a></h3><p><code>cursor&lt;T&gt;</code> is a lazy stream type. Created from collection iterators,
-recv views, or generator functions. Consumed via <code>for from</code>:</p><pre class="faber-code"><code class="lang-faber">main {
+receive views, or generator functions. Consumed via <code>for from</code>:</p><pre class="faber-code"><code class="lang-faber">main {
     let _ items <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+
     for from items let item {
         print item
     }
 }</code></pre><p>Generator <em>functions</em> declare their stream posture in the signature slot:
-<code>generator</code> is a synchronous stream and <code>async_generator</code> an asynchronous stream; the body
+<code>generator</code> is a synchronous stream and <code>fient</code> an asynchronous stream; the body
 yields values with <code>yield</code> (see <a href="/en-US/language/functions.html#async-and-streams">Functions — async and streams</a>).</p><h3 id="sinks">Sinks — ⇜<a class="anchor" href="#sinks">#</a></h3><p><code>Sink&lt;T&gt;</code> is the contract for &quot;take one item&quot;. A class opts in with
 <code>implements Sink&lt;T&gt;</code> and supplies <code>sink(T)</code> and <code>flush()</code>, both failable.
 <code>s ⇜ x</code> is the operator form of <code>s.sink(x)</code>: the method reports a failed write
@@ -488,21 +491,22 @@ checks but does not run yet):</p><pre class="faber-code"><code class="lang-faber
 <span class="tok-kw">main</span> {
     <span class="tok-kw">mut</span> Tally tally <span class="tok-op">←</span> Tally { <span class="tok-kw">total</span> <span class="tok-op">=</span> <span class="tok-nu">0</span> }
     tally.sink(<span class="tok-nu">3</span>)
-    tally ⇜ <span class="tok-nu">4</span>
+    tally ⇇ <span class="tok-nu">4</span>
     <span class="tok-kw">print</span> tally.<span class="tok-kw">total</span>
 }</code></pre><p>This prints <code>7</code>. Lists and sets are sinks too: <code class="glyph">⇜</code> appends to a list
 (duplicates kept) and adds a missing item to a set. On a bounded
 <code>list&lt;T, size N&gt;</code> that is already full, <code>.sink(v)</code> reports.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
     <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span><span class="tok-op">&gt;</span> log <span class="tok-op">←</span> []
     log.append(<span class="tok-st">"begin"</span>)
-    log ⇜ <span class="tok-st">"step"</span>
-    log ⇜ <span class="tok-st">"step"</span>
+    log ⇇ <span class="tok-st">"step"</span>
+    log ⇇ <span class="tok-st">"step"</span>
     <span class="tok-kw">print</span> log
 }</code></pre><p>This prints <code>[&quot;begin&quot;, &quot;step&quot;, &quot;step&quot;]</code>; <code>log.append(v)</code> and <code>log ⇜ v</code> do the same thing here.</p><p>Known issue in 1.18: the Go, TypeScript, Swift and Python targets refuse <code class="glyph">⇜</code> by
 name (<code>CODEGEN001</code>).</p><h3 id="intervallum">Intervallum — ranges<a class="anchor" href="#intervallum">#</a></h3><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># exclusive range: 0, 1, 2, 3, 4</span>
 for range <span class="tok-nu">0</span> ‥ <span class="tok-nu">5</span> let i {
     print i
 }
+
 <span class="tok-co"># inclusive range: 0, 1, 2, 3, 4, 5</span>
 for range <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">5</span> let i {
     print i
@@ -535,7 +539,7 @@ the ordering operators compare as text.</p><pre class="faber-code"><code class="
     <span class="tok-kw">let</span> <span class="tok-kw">ascii</span><span class="tok-op">&lt;</span><span class="tok-kw">size</span> <span class="tok-nu">8</span><span class="tok-op">&gt;</span> b <span class="tok-op">←</span> <span class="tok-st">'cd'</span>
     <span class="tok-kw">print</span> a <span class="tok-op">+</span> b
     <span class="tok-kw">print</span> a ≺ b
-    <span class="tok-kw">print</span> <span class="tok-st">'ab'</span> <span class="tok-op">≥</span> <span class="tok-st">'cd'</span>
+    <span class="tok-kw">print</span> <span class="tok-st">'ab'</span> ≽ <span class="tok-st">'cd'</span>
 }</code></pre><p>This prints <code>abcd</code>, <code>true</code> and <code>false</code>.</p><h3 id="text-slice">Text windows — <code>slice</code><a class="anchor" href="#text-slice">#</a></h3><p><code>s.slice(a, b)</code> is the half-open window of characters <code>a</code> up to <code>b</code>. Like the
 list window, it is checked and reports on the error channel when the window does
 not lie inside the text: an end past the length, a negative bound, or a start
@@ -545,12 +549,12 @@ a handler (a <code class="glyph">⊥</code> recovery value, a <code>do { } catch
 function), or it is <code>SEM011 failable_call_requires_handler</code>. A window the
 checker can prove is in range, from an integer guard or a loop bound, needs
 no handler.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> window(<span class="tok-kw">string</span> s, <span class="tok-kw">int</span> lo, <span class="tok-kw">int</span> hi) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
-    <span class="tok-kw">return</span> s.slice(lo, hi) ⊥ <span class="tok-st">"reported"</span>
+    <span class="tok-kw">return</span> s.slice(lo, hi)
 }
 
 <span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> <span class="tok-kw">string</span> s <span class="tok-op">←</span> <span class="tok-st">"héllo"</span>
-    <span class="tok-kw">print</span> s.slice(<span class="tok-nu">1</span>, <span class="tok-nu">3</span>) ⊥ <span class="tok-st">"reported"</span>
+    <span class="tok-kw">print</span> s.slice(<span class="tok-nu">1</span>, <span class="tok-nu">3</span>)
     <span class="tok-kw">print</span> window(s, <span class="tok-nu">2</span>, <span class="tok-nu">99</span>)
     <span class="tok-kw">print</span> window(s, <span class="tok-nu">4</span>, <span class="tok-nu">2</span>)
     <span class="tok-kw">do</span> {
@@ -566,14 +570,14 @@ literal with <code class="glyph">§</code> holes, then parenthesised arguments:<
 }
 
 main {
-    let int pagina <span class="tok-op">←</span> <span class="tok-nu">3</span>
+    let int page <span class="tok-op">←</span> <span class="tok-nu">3</span>
     let int totum <span class="tok-op">←</span> <span class="tok-nu">10</span>
     let string code <span class="tok-op">←</span> <span class="tok-st">"200"</span>
     let string label <span class="tok-op">←</span> <span class="tok-st">"OK"</span>
 
-    let _ msg <span class="tok-op">←</span> <span class="tok-st">"Page § of §"</span>(pagina, totum)
+    let _ msg <span class="tok-op">←</span> <span class="tok-st">"Page § of §"</span>(page, totum)
     let _ block <span class="tok-op">←</span> <span class="tok-st">"status: § (§)"</span>(code, label)
-    let _ again <span class="tok-op">←</span> <span class="tok-st">"§1 of §0, §1"</span>(pagina, totum)
+    let _ again <span class="tok-op">←</span> <span class="tok-st">"§1 of §0, §1"</span>(page, totum)
 }</code></pre><p>Key rules:</p><ul><li><code class="glyph">§</code> (U+00A7) is the template hole</li><li>Numbered holes: <code>§N</code> selects argument N, counting from 0, and may repeat.
 <code>&quot;§1 of §0, §1&quot;(a, b)</code> reads <code>b</code>, then <code>a</code>, then <code>b</code> again</li><li>A numbered template needs max(N)+1 values, and every index below the highest
 must be read by some hole; a gap is <code>SEM008 template_hole_index_gap</code></li><li>Trailing <code class="glyph">!</code> selects display formatting: <code>&quot;Salve, §!&quot;(name)</code></li><li>The <code>(args)</code> suffix is template application, not a function call</li></ul><h3 id="escapes">Escapes<a class="anchor" href="#escapes">#</a></h3><p>A string literal may escape only its own delimiter, the backslash, <code>n</code>, <code>t</code>, <code>r</code>
@@ -612,6 +616,7 @@ declaration site.</p><h3 id="nullable-values">Nullable values — T ∪ none<a c
 
 fn divide(int a, int b) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
     if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> then return null
+
     return a <span class="tok-op">/</span> b
 }</code></pre><h3 id="optional-declaration-slots">Optional declaration slots — optional<a class="anchor" href="#optional-declaration-slots">#</a></h3><p>Use <code>optional</code> after the name when a parameter or field may be omitted
 by the caller or constructor:</p><pre class="faber-code"><code class="lang-faber">fn connect(string host, int port optional) <span class="tok-op">→</span> void {

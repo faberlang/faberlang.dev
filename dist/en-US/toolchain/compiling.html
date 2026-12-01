@@ -66,7 +66,8 @@ lints) and rules left to target toolchains (Rust lifetime analysis, Go type
 safety). This prevents the compiler from duplicating work that target
 compilers already do correctly.</p></blockquote><h3 id="air">AIR detour<a class="anchor" href="#air">#</a></h3><p>AIR (Autograd / AI Representation) is a pure-functional transform detour off
 the HIR → MIR path. It is entered by explicit annotation on individual
-functions:</p><pre class="faber-code"><code class="lang-faber target=llvm-text locale=en">@ <span class="tok-kw">radix</span> <span class="tok-kw">lane</span> <span class="tok-st">"air"</span>
+functions:</p><pre class="faber-code"><code class="lang-faber target=wasm-text locale=en">@ <span class="tok-kw">public</span>
+@ <span class="tok-kw">radix</span> <span class="tok-kw">lane</span> <span class="tok-st">"air"</span>
 <span class="tok-kw">fn</span> identity(<span class="tok-kw">bool</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">bool</span> {
     <span class="tok-kw">return</span> <span class="tok-kw">value</span>
 }</code></pre><p>A lane needs a MIR-backed target: <code>faber build -t llvm-text</code> (or any other

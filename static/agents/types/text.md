@@ -8,12 +8,12 @@ function.
 
 ```faber locale=en
 fn window(string s, int lo, int hi) → string {
-    return s.slice(lo, hi) ⊥ "reported"
+    return s.slice(lo, hi)
 }
 
 main {
     let string s ← "héllo"
-    print s.slice(1, 3) ⊥ "reported"
+    print s.slice(1, 3)
     print window(s, 2, 99)
 }
 ```

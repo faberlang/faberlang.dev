@@ -28,13 +28,13 @@ incipit {
 `ergo` takes a single statement instead of a block. Useful for guards.
 
 ```faber locale-tabs
-functio abs(numerus n) → numerus {
+functio absolute(numerus n) → numerus {
     si n ≺ 0 ergo redde 0 - n
     redde n
 }
 
 incipit {
-    nota abs(-5)
+    nota absolute(-5)
 }
 ```
 

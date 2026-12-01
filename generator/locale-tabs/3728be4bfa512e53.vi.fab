@@ -1,0 +1,8 @@
+bắt_đầu {
+    đặt danh_sách<văn_bản> nomina ← ["Alia", "Brunus"]
+    đặt danh_sách<số> aetates ← [34, 27]
+
+    lặp từ nomina cùng aetates tại [i] đặt nomen cùng aetas {
+        ghi_chú i, nomen, aetas
+    }
+}

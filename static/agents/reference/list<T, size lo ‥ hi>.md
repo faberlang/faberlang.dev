@@ -37,6 +37,7 @@ main {
 
     # Lengths 2 to 4: the fifth push does not fit.
     mut list<int, size 2 ‥ 5> ys ← [10, 20]
+
     do {
         ys.append(30)
         ys.append(40)
@@ -46,6 +47,7 @@ main {
     catch err {
         print "full: §"(err)
     }
+
     print ys
 
     # Removal stops at the minimum.
@@ -58,13 +60,14 @@ main {
     catch err {
         print "min: §"(err)
     }
+
     print ys
 
     # The sugar and the range are one type.
     let list<int> plain ← [7, 8]
     let list<int, size 0 … ∞> open ← plain
     let list<int, size 3> sized ← [1, 2, 3]
-    let list<int, size 0 … 3> same ← sized
+    let list<int, size 0 … 3> same ← copy sized
     print open
     print same
 }

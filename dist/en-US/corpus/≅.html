@@ -59,4 +59,22 @@ false
 true
 false
 false
-</code></pre></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperatorapprox-eqnumeric-value-eqfab-canonical-operator">radix/corpus/reference/operator/approx-eq/numeric-value-eq.fab (canonical · operator)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/operator/approx-eq/numeric-value-eq.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+</code></pre><h3 id="radixcorpusreferencerejectapprox-eqtext-number-rejectfab-supporting-reject">radix/corpus/reference/reject/approx-eq/text-number-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectapprox-eqtext-number-rejectfab-supporting-reject">#</a></h3><p><code class="glyph">≅</code> compares numbers with numbers or text with text; text beside a number is a compile error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># ≅ — text and numbers never compare</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • `≅` crosses carriers within one domain: numbers with numbers, text with</span>
+<span class="tok-co">#     text. A string beside an int has no shared value to compare.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Expecting "42" ≅ 42 to parse the text; convert explicitly with `↦`.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: ≡, ≅, string</span>
+<span class="tok-co"># =============================================================================</span>
+
+main {
+    let string s <span class="tok-op">←</span> <span class="tok-st">"42"</span>
+    let int n <span class="tok-op">←</span> <span class="tok-nu">42</span>
+    print s <span class="tok-op">≅</span> n
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperatorapprox-eqnumeric-value-eqfab-canonical-operator">radix/corpus/reference/operator/approx-eq/numeric-value-eq.fab (canonical · operator)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectapprox-eqtext-number-rejectfab-supporting-reject">radix/corpus/reference/reject/approx-eq/text-number-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/operator/approx-eq/numeric-value-eq.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

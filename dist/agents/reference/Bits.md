@@ -1,6 +1,6 @@
 # Bits
 
-The Bits conversion hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
+The Bits `conversion` hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
 
 **Term** `Bits` · **Section** CONVERSIONS · **Also** `Bits hint`
 

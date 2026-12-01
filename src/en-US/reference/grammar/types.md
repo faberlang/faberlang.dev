@@ -71,6 +71,7 @@ page. The second column names the grammar rule the word belongs to.
 | [`column`](/en-US/corpus/column.html) | `schema_column` |
 | [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `union_hole_type` |
 | [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `owned_type` |
+| [`float`](/en-US/corpus/float.html) | `param_float_type` |
 | [`record`](/en-US/corpus/record.html) | `ratio_type` |
 ## Formal grammar {#formal-grammar}
 

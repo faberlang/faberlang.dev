@@ -2,7 +2,7 @@
 title = "Radix 0.34.0"
 description = "Release notes and install details for Radix 0.34.0."
 section = "releases"
-order = 85
+order = 94
 sources = []
 +++
 

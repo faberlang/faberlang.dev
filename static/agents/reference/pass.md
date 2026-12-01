@@ -54,6 +54,7 @@ main {
     if false {
         pass
     }
+
     print "finis"
 }
 ```

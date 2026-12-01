@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="≈ between integers is exact tolerance equality: 10^9 ⋅ |a − b| ≤ max(|a|, |b|) at every width, with no overflow in the difference, the magnitude or the scale..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="≈ — Faber"><meta property="og:description" content="≈ between integers is exact tolerance equality: 10^9 ⋅ |a − b| ≤ max(|a|, |b|) at every width, with no overflow in the difference, the magnitude or the scale..."><meta property="og:url" content="https://faberlang.dev/en-US/corpus/%E2%89%88.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/corpus/%E2%89%88.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>≈ — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html" class="active">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en-US/corpus/">Corpus</a> &rsaquo; <a href="/en-US/corpus/bucket/operators.html">Operators &amp; expressions</a> &rsaquo; ≈</nav><h1>≈</h1><p class="term-semantics">`≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.</p><p><strong>Translation status:</strong> English reader-locale proof. Term names and code fences follow the <code>en</code> pack; supporting prose may still be English.</p><div class="content"><p><code class="glyph">≈</code> between integers is exact tolerance equality: <code>10^9 ⋅ |a − b| ≤ max(|a|, |b|)</code> at every width, with no overflow in the difference, the magnitude or the scaled product.</p><p><strong>Syntax:</strong> <code>&lt;integer&gt; ≈ &lt;integer&gt; | &lt;integer&gt; ≉ &lt;integer&gt;</code></p><h2 id="category">Category<a class="anchor" href="#category">#</a></h2><p><code>comparison</code></p><h2 id="related">Related<a class="anchor" href="#related">#</a></h2><ul><li><a href="/en-US/corpus/≡.html">≡</a></li><li><a href="/en-US/corpus/≅.html">≅</a></li></ul><h2 id="examples">Examples<a class="anchor" href="#examples">#</a></h2><h3 id="radixcorpusreferenceoperator-groupfuzzy-eqapprox-integersfab-canonical-operator-group">radix/corpus/reference/operator-group/fuzzy-eq/approx-integers.fab (canonical · operator-group)<a class="anchor" href="#radixcorpusreferenceoperator-groupfuzzy-eqapprox-integersfab-canonical-operator-group">#</a></h3><p><code class="glyph">≈</code> between integers is exact tolerance equality: <code>10^9 ⋅ |a − b| ≤ max(|a|, |b|)</code> at every width, with no overflow in the difference, the magnitude or the scaled product.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># ≈ — exact tolerance equality between integers</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • `a ≈ b` between integers holds when `10^9 ⋅ |a − b| ≤ max(|a|, |b|)`,</span>
+<span class="tok-co">#     decided exactly: the difference, the larger magnitude and the scaled</span>
+<span class="tok-co">#     product are never truncated, so no pair near a width limit changes</span>
+<span class="tok-co">#     its answer.</span>
+<span class="tok-co">#   • Numbers of opposite sign are never `≈` unless both are zero.</span>
+<span class="tok-co">#   • The smallest value of a signed width (`i64::MIN`, `i32::MIN`) has no</span>
+<span class="tok-co">#     positive twin in its own width; its magnitude is still compared exactly.</span>
+<span class="tok-co">#   • `a ≉ b` is the exact negation.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Expecting `≈` to behave like float comparison above 2^53 — it does not</span>
+<span class="tok-co">#     round through a float; the rule is integer arithmetic.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: ≡, ≅, inf</span>
+<span class="tok-co"># =============================================================================</span>
+
+<span class="tok-co"># operatores/approx-integers — the exact integer `≈` rule at its edges</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># WHY: the rule is implemented by hand on every target; a truncating 64-bit</span>
+<span class="tok-co"># product, an `abs(MIN)` overflow or a float detour each changes one row below.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># EXPECTED OUTPUT:</span>
+<span class="tok-co">#   approx-integers.expected — one true/falsum per print, in order.</span>
+
+fn near64(i64 a, i64 b) <span class="tok-op">→</span> bool {
+    return a <span class="tok-op">≈</span> b
+}
+
+fn far64(i64 a, i64 b) <span class="tok-op">→</span> bool {
+    return a ≉ b
+}
+
+fn near32(i32 a, i32 b) <span class="tok-op">→</span> bool {
+    return a <span class="tok-op">≈</span> b
+}
+
+fn nearU(u64 a, u64 b) <span class="tok-op">→</span> bool {
+    return a <span class="tok-op">≈</span> b
+}
+
+main {
+<span class="tok-co">    # 1. Opposite signs: never close, even for tiny or huge magnitudes.</span>
+    print near64(<span class="tok-nu">5</span>, <span class="tok-op">-</span><span class="tok-nu">5</span>)
+    print near64(<span class="tok-op">-</span><span class="tok-nu">5</span>, <span class="tok-nu">5</span>)
+    print near64(<span class="tok-nu">0</span>, <span class="tok-nu">0</span>)
+    print near64(<span class="tok-nu">9223372036854775807</span>, <span class="tok-op">-</span><span class="tok-nu">9223372036854775807</span>)
+    print near64(<span class="tok-nu">9223372036854775807</span>, <span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>)
+    print near32(<span class="tok-nu">5</span>, <span class="tok-op">-</span><span class="tok-nu">5</span>)
+    print near32(<span class="tok-nu">2147483647</span>, <span class="tok-op">-</span><span class="tok-nu">2147483648</span>)
+
+<span class="tok-co">    # 2. The smallest value of a signed width: its magnitude is 2^63 or 2^31.</span>
+    print near64(<span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>, <span class="tok-op">-</span><span class="tok-nu">9223372036854775807</span>)
+    print near64(<span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>, <span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>)
+    print near64(<span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>, <span class="tok-nu">0</span>)
+    print near32(<span class="tok-op">-</span><span class="tok-nu">2147483648</span>, <span class="tok-op">-</span><span class="tok-nu">2147483647</span>)
+    print near32(<span class="tok-op">-</span><span class="tok-nu">2147483648</span>, <span class="tok-op">-</span><span class="tok-nu">2147483638</span>)
+
+<span class="tok-co">    # 3. The tolerance edge: a difference of one is inside at 10^9 and</span>
+<span class="tok-co">    #    outside one below it.</span>
+    print near64(<span class="tok-nu">1000000000</span>, <span class="tok-nu">999999999</span>)
+    print near64(<span class="tok-nu">999999999</span>, <span class="tok-nu">999999998</span>)
+    print near32(<span class="tok-nu">1000000000</span>, <span class="tok-nu">999999999</span>)
+
+<span class="tok-co">    # 4. Scaled product beyond 2^64: a 64-bit product wraps and flips the</span>
+<span class="tok-co">    #    verdict at the last three rows.</span>
+    print nearU(<span class="tok-nu">18446744073709551615</span>, <span class="tok-nu">18446744073709550615</span>)
+    print nearU(<span class="tok-nu">18446744073709551615</span>, <span class="tok-nu">18446744055262807542</span>)
+    print nearU(<span class="tok-nu">18446744073709551615</span>, <span class="tok-nu">18446744055262807541</span>)
+    print nearU(<span class="tok-nu">18446744073709551615</span>, <span class="tok-nu">18446744053709551615</span>)
+    print nearU(<span class="tok-nu">18446744073709551615</span>, <span class="tok-nu">0</span>)
+
+<span class="tok-co">    # 5. `≉` is the exact negation.</span>
+    print far64(<span class="tok-nu">5</span>, <span class="tok-op">-</span><span class="tok-nu">5</span>)
+    print far64(<span class="tok-op">-</span><span class="tok-nu">9223372036854775808</span>, <span class="tok-op">-</span><span class="tok-nu">9223372036854775807</span>)
+}</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>false
+false
+true
+false
+false
+false
+false
+true
+true
+false
+true
+false
+true
+false
+true
+true
+true
+false
+false
+false
+true
+false
+</code></pre><h3 id="radixcorpusreferencerejectfuzzy-eqapprox-string-rejectfab-supporting-reject">radix/corpus/reference/reject/fuzzy-eq/approx-string-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectfuzzy-eqapprox-string-rejectfab-supporting-reject">#</a></h3><p><code class="glyph">≈</code> and <code class="glyph">≉</code> are tolerance equality over numbers only; a same-typed text pair has no row and is a compile error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># ≈ — tolerance equality wants numbers, not text</span>
+<span class="tok-co"># =============================================================================</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># What this teaches:</span>
+<span class="tok-co">#   • `a ≈ b` holds when the pair is inside a relative tolerance, so the</span>
+<span class="tok-co">#     operator's admission law is the numeric one: both operands must be</span>
+<span class="tok-co">#     numbers of the same family.</span>
+<span class="tok-co">#   • Text has no tolerance row — two cords are either `≡` or not. The pair is</span>
+<span class="tok-co">#     refused at check time instead of failing later with no MIR primitive.</span>
+<span class="tok-co">#   • `≉` follows the same law; it is the negation of the same numeric rule.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Comparing two strings with `≈` and expecting a "close enough" text</span>
+<span class="tok-co">#     match; use `≡` for whole-value equality.</span>
+<span class="tok-co">#   • Writing string literals here and expecting a different answer — the</span>
+<span class="tok-co">#     refusal is about the carriers, not about the values.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: ≡, ≅, string</span>
+<span class="tok-co"># =============================================================================</span>
+
+<span class="tok-co"># operatores/approx-string-reject — tolerance equality over two cords</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># This exemplum intentionally fails to check: `≈` has no text row, so the</span>
+<span class="tok-co"># checker rejects the same-typed non-numeric pair rather than admitting it and</span>
+<span class="tok-co"># deferring the failure to MIR validation.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># The operands are bound names, not literals, so no constant-fold path is</span>
+<span class="tok-co"># involved: the rejection is the checker's admission law for `≈`.</span>
+
+main {
+    let string a <span class="tok-op">←</span> <span class="tok-st">"ab"</span>
+    let string b <span class="tok-op">←</span> <span class="tok-st">"ac"</span>
+    print a <span class="tok-op">≈</span> b
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupfuzzy-eqapprox-integersfab-canonical-operator-group">radix/corpus/reference/operator-group/fuzzy-eq/approx-integers.fab (canonical · operator-group)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectfuzzy-eqapprox-string-rejectfab-supporting-reject">radix/corpus/reference/reject/fuzzy-eq/approx-string-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/operator-group/fuzzy-eq/approx-integers.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

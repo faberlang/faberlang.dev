@@ -1,6 +1,6 @@
 # sum
 
-Sequential sum-reduce expression: reduce via sum from <tensor> at [i] let s.
+Sequential sum-reduce expression: `reduce` via `sum` from <tensor> at [i] `let` s.
 
 **Term** `sum` · **Section** CONCEPTS
 
@@ -49,7 +49,7 @@ main {
     let f32 summam_totam ← shifted(a)
     # The identity term must match `.summa()` under the numeric tolerance
     # contract (SFR-4), as the retired Rust property test checked.
-    assert (per_summam - plicatum).absolutum() ≤ 1e-5 * per_summam.absolutum().maximus(1.0) panic "identitatis terminus cum metodo .summa() congruat"
+    assert (per_summam - plicatum).abs() ≼ 1e-5 * per_summam.abs().maximus(1.0) panic "identitatis terminus cum metodo .summa() congruat"
     print per_summam
     print plicatum
     print summam_totam

@@ -10,7 +10,7 @@ page cannot claim something the toolchain does not produce.</p><pre class="faber
     let f64 high
 
     fn contains(f64 x) <span class="tok-op">→</span> bool {
-        return self.low <span class="tok-op">≤</span> x and x <span class="tok-op">≤</span> self.high
+        return self.low ≼ x and x ≼ self.high
     }
 
     fn center() <span class="tok-op">→</span> f64 {

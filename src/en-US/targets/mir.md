@@ -22,10 +22,10 @@ A target showing fewer scenarios than the others is not broken. It means the emi
 
 | Target | Capable | Analyzable | Coverage |
 |---|---|---|---|
-| [LLVM IR](/targets/llvm-text.html) | 534 | 577 | 93% |
-| [WebAssembly text](/targets/wasm-text.html) | 450 | 577 | 78% |
+| [LLVM IR](/targets/llvm-text.html) | — | — | — |
+| [WebAssembly text](/targets/wasm-text.html) | 523 | 642 | 81% |
 
-The matrix also measures `runner`, `sexp`, `sexp-struct`, `wasm` — MIR emit surfaces with no page here yet.
+The matrix also measures `interpreter`, `sexp`, `sexp-struct`, `wasm` — MIR emit surfaces with no page here yet.
 
 ---
 

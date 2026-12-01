@@ -42,11 +42,14 @@ Rust/Go: fac/cape emit gap (whitelist: cape/cape.fab).
 ```fab
 main {
     mut int attempt ← 0
+
     do {
         attempt ← attempt + 1
+
         if attempt ≻ 1 {
             throw "simulated failure"
         }
+
         print "attempt §"(attempt)
     }
     catch err {

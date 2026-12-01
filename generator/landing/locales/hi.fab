@@ -3,7 +3,7 @@
     बैठा f64 high
 
     फलन contains(f64 x) → तार्किक {
-        लौटाओ मैं.low ≤ x और x ≤ मैं.high
+        लौटाओ मैं.low ≼ x और x ≼ मैं.high
     }
 
     फलन center() → f64 {

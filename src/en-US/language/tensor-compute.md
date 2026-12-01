@@ -207,7 +207,7 @@ main {
     let tf32[3] clamped ← base.shift([1]).edge<clamp>()
     let tf32[3] reflected ← base.shift([1]).edge<reflect>()
     let tf32[3] wrapped ← base.shift([1]).edge<wrap>()
-    let tf32[3] filled ← base.shift([1]) coalesce 0.0
+    let tf32[3] filled ← base.shift([1]) coalesce each 0.0
     print clamped.flatten()
     print reflected.flatten()
     print wrapped.flatten()
@@ -239,7 +239,7 @@ kernel scale_fast(tf32[4] a, f32 k) relaxed → tf32[4] {
     return a * k
 }
 
-kernel double(f32 x) fragment → f32 {
+fn double(f32 x) → f32 {
     return x * 2.0
 }
 ```

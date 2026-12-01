@@ -10,7 +10,7 @@ bounds, and cross-stack type-system integration. Alongside the range work,
 exact-type equality reaches Commit C, scalar text ordering closes the
 comparison-gaps factory track, and the AI/ML foundation docs are restructured
 around <code>indexed-types</code>.</p><h3 id="scale">Scale<a class="anchor" href="#scale">#</a></h3><div class="table-scroll"><table><thead><tr><th>Signal</th><th>Count</th></tr></thead><tbody><tr><td>Commits (no merges)</td><td>24</td></tr><tr><td>Date span</td><td>2026-06-28 (single day)</td></tr></tbody></table></div><h3 id="major-tracks">Major tracks<a class="anchor" href="#major-tracks">#</a></h3><h4 id="ranget-range-primitive-commit-ac"><code>range&lt;T&gt;</code> range primitive (Commit A–C)<a class="anchor" href="#ranget-range-primitive-commit-ac">#</a></h4><ul><li><strong>Commit A — type and construction:</strong> HIR <code>Intervallum</code> type node, parser
-grammar for half-open (<code class="glyph">‥</code>) and inclusive (<code class="glyph">…</code> / <code>until</code>) range expressions,
+grammar for half-open (<code class="glyph">‥</code>) and inclusive (<code class="glyph">…</code> / <code>inclusive</code>) range expressions,
 typecheck pass (<code>intervallum.rs</code>), codegen stubs across Rust/Go/TS/Faber,
 codegen refactor of iteration control to consume the new range IR, and
 <code>faber::Intervallum&lt;T&gt;</code> runtime carrier with <code>longitudo</code> and iterator traits.

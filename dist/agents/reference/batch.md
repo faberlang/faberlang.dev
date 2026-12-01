@@ -18,8 +18,10 @@ fn attempt(bool fail) → int {
         if fail {
             throw "case"
         }
+
         return 1
-    } catch err {
+    }
+    catch err {
         return 0
     }
 }
@@ -27,9 +29,11 @@ fn attempt(bool fail) → int {
 main {
     print attempt(false)
     print attempt(true)
+
     do batch {
         print "planum"
-    } catch err {
+    }
+    catch err {
         print "interceptum"
     }
 }

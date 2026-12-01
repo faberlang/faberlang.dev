@@ -46,7 +46,7 @@ class Span {
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 
     fn center() → f64 {
@@ -78,7 +78,7 @@ genus Span {
     sit f64 high
 
     functio contains(f64 x) → bivalens {
-        redde ego.low ≤ x et x ≤ ego.high
+        redde ego.low ≼ x et x ≼ ego.high
     }
 
     functio center() → f64 {
@@ -110,7 +110,7 @@ incipit {
     กำหนด f64 high
 
     ฟังก์ชัน contains(f64 x) → ตรรกะ {
-        คืน ตัวฉัน.low ≤ x และ x ≤ ตัวฉัน.high
+        คืน ตัวฉัน.low ≼ x และ x ≼ ตัวฉัน.high
     }
 
     ฟังก์ชัน center() → f64 {
@@ -142,7 +142,7 @@ incipit {
     设 f64 high
 
     函数 contains(f64 x) → 布尔 {
-        返回 自身.low ≤ x 且 x ≤ 自身.high
+        返回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函数 center() → f64 {
@@ -174,7 +174,7 @@ incipit {
     設為 f64 high
 
     函式 contains(f64 x) → 布林 {
-        傳回 自身.low ≤ x 且 x ≤ 自身.high
+        傳回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函式 center() → f64 {
@@ -206,7 +206,7 @@ kiểu Span {
     đặt f64 high
 
     hàm contains(f64 x) → logic {
-        trả tôi.low ≤ x và x ≤ tôi.high
+        trả tôi.low ≼ x và x ≼ tôi.high
     }
 
     hàm center() → f64 {
@@ -238,7 +238,7 @@ bắt_đầu {
     ليكن f64 high
 
     دالة contains(f64 x) → منطقي {
-        أعد ذات.low ≤ x و x ≤ ذات.high
+        أعد ذات.low ≼ x و x ≼ ذات.high
     }
 
     دالة center() → f64 {
@@ -270,7 +270,7 @@ bắt_đầu {
     बैठा f64 high
 
     फलन contains(f64 x) → तार्किक {
-        लौटाओ मैं.low ≤ x और x ≤ मैं.high
+        लौटाओ मैं.low ≼ x और x ≼ मैं.high
     }
 
     फलन center() → f64 {

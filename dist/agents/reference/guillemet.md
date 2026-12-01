@@ -1,6 +1,6 @@
 # guillemet
 
-Guillemet string literals: quotes and apostrophes need no escape.
+Guillemet `string` literals: quotes and apostrophes need no escape.
 
 **Term** `guillemet` · **Section** TYPES
 

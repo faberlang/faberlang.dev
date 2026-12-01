@@ -8,6 +8,7 @@ class Person {
 
 fn names(list<span class="tok-op">&lt;</span>Person<span class="tok-op">&gt;</span> ps) <span class="tok-op">→</span> string {
     mut string out <span class="tok-op">←</span> <span class="tok-st">""</span>
+
     for from ps let p {
         if out <span class="tok-op">≡</span> <span class="tok-st">""</span> {
             out <span class="tok-op">←</span> p.name
@@ -16,6 +17,7 @@ fn names(list<span class="tok-op">&lt;</span>Person<span class="tok-op">&gt;</sp
             out <span class="tok-op">←</span> out <span class="tok-op">+</span> <span class="tok-st">" "</span> <span class="tok-op">+</span> p.name
         }
     }
+
     return out
 }
 

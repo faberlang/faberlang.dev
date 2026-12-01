@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Marks a function, closure, or function type as effect-free."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="pure — Faber"><meta property="og:description" content="Marks a function, closure, or function type as effect-free."><meta property="og:url" content="https://faberlang.dev/en-US/corpus/pure.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/corpus/pure.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>pure — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html" class="active">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en-US/corpus/">Corpus</a> &rsaquo; <a href="/en-US/corpus/bucket/functions.html">Functions &amp; modules</a> &rsaquo; pure</nav><h1>pure</h1><p><strong>Translation status:</strong> English reader-locale proof. Term names and code fences follow the <code>en</code> pack; supporting prose may still be English.</p><div class="content"><p>Marks a function, closure, or function type as effect-free.</p><p><strong>Syntax:</strong> <code>fn &lt;name&gt;(...) pure → &lt;type&gt;</code></p><h2 id="category">Category<a class="anchor" href="#category">#</a></h2><p><code>function</code></p><h2 id="related">Related<a class="anchor" href="#related">#</a></h2><ul><li><a href="/en-US/corpus/free.html">free</a></li><li><a href="/en-US/corpus/readonly.html">readonly</a></li></ul><h2 id="examples">Examples<a class="anchor" href="#examples">#</a></h2><h3 id="radixcorpusreferencemodifierpuruspurusfab-canonical-modifier">radix/corpus/reference/modifier/purus/purus.fab (canonical · modifier)<a class="anchor" href="#radixcorpusreferencemodifierpuruspurusfab-canonical-modifier">#</a></h3><p>Marks a function, closure, or function type as effect-free.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># pure — Marks a function, closure, or function type as effect-free.</span>
+<span class="tok-co"># =============================================================================</span>
+
+fn accumula(mut int acc, int delta) pure <span class="tok-op">→</span> int {
+    mut int res <span class="tok-op">←</span> acc <span class="tok-op">+</span> delta
+    acc <span class="tok-op">←</span> res
+    return res
+}
+
+main {
+    mut int x <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    let (int) pure <span class="tok-op">→</span> int inc <span class="tok-op">←</span> int n pure <span class="tok-op">→</span> int ∴ n <span class="tok-op">+</span> <span class="tok-nu">1</span>
+    let (int) <span class="tok-op">→</span> int nuda <span class="tok-op">←</span> inc
+    print accumula(mut x, <span class="tok-nu">5</span>)
+    print x
+    print nuda(<span class="tok-nu">7</span>)
+}</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>15
+15
+8
+</code></pre><h3 id="radixcorpusreferencerejectcallable-purityimported-methodfab-supporting-reject">radix/corpus/reference/reject/callable-purity/imported-method.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-purityimported-methodfab-supporting-reject">#</a></h3><p>A pure function cannot call an imported impure method.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">import from <span class="tok-st">"./util"</span> let util
+fn invoke(util.Widget w) pure <span class="tok-op">→</span> int { return w.impure_method(<span class="tok-nu">1</span>) }
+main {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-purityimpure-fieldfab-supporting-reject">radix/corpus/reference/reject/callable-purity/impure-field.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-purityimpure-fieldfab-supporting-reject">#</a></h3><p>A pure function cannot call an impure closure field.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">class Holder { let (int) <span class="tok-op">→</span> int cb }
+fn invoke(Holder h) pure <span class="tok-op">→</span> int { return h.cb(<span class="tok-nu">1</span>) }
+main {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-captured-mut-argumentfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-captured-mut-argument.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-captured-mut-argumentfab-supporting-reject">#</a></h3><p>A pure closure cannot pass a captured binding as a mutable argument.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn grow(mut int n) pure <span class="tok-op">→</span> void { n ↑ }
+class Worker {
+    fn grow(mut int n) pure <span class="tok-op">→</span> void { n ↑ }
+}
+main {
+    mut int n <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    let Worker worker <span class="tok-op">←</span> Worker {}
+    let () pure <span class="tok-op">→</span> int f <span class="tok-op">←</span> () pure <span class="tok-op">→</span> int ∴ do {
+        grow(mut n)
+        worker.grow(mut n)
+        return n
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-captured-selffab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-captured-self.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-captured-selffab-supporting-reject">#</a></h3><p>A pure closure cannot mutate its captured method receiver.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">class Holder {
+    mut int value
+
+    fn grow() pure <span class="tok-op">→</span> void { self.value ↑ }
+
+    fn assign() <span class="tok-op">→</span> () pure <span class="tok-op">→</span> int {
+        return () pure <span class="tok-op">→</span> int ∴ do {
+            self.value <span class="tok-op">←</span> <span class="tok-nu">11</span>
+            return self.value
+        }
+    }
+
+    fn increment() <span class="tok-op">→</span> () pure <span class="tok-op">→</span> int {
+        return () pure <span class="tok-op">→</span> int ∴ do {
+            self.value ↑
+            return self.value
+        }
+    }
+
+    fn call_mutator() <span class="tok-op">→</span> () pure <span class="tok-op">→</span> int {
+        return () pure <span class="tok-op">→</span> int ∴ do {
+            self.grow()
+            return self.value
+        }
+    }
+}
+main {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-outer-appendfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-append.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-outer-appendfab-supporting-reject">#</a></h3><p>A pure closure cannot call a receiver-mutating method on a captured list.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">10</span>]
+    let () pure <span class="tok-op">→</span> int inc <span class="tok-op">←</span> () pure <span class="tok-op">→</span> int ∴ do {
+        xs.append(<span class="tok-nu">99</span>)
+        return xs[<span class="tok-nu">0</span>]
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-outer-assignfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-assign.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-outer-assignfab-supporting-reject">#</a></h3><p>A pure closure cannot assign to a binding captured from an enclosing scope.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    mut int count <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    let () pure <span class="tok-op">→</span> int inc <span class="tok-op">←</span> () pure <span class="tok-op">→</span> int ∴ do {
+        count <span class="tok-op">←</span> <span class="tok-nu">11</span>
+        return count
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-outer-field-storefab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-field-store.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-outer-field-storefab-supporting-reject">#</a></h3><p>A pure closure cannot store to a field of a binding captured from an enclosing scope.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">class Holder {
+    mut int value
+}
+
+main {
+    mut Holder c <span class="tok-op">←</span> Holder { value <span class="tok-op">=</span> <span class="tok-nu">10</span> }
+    let () pure <span class="tok-op">→</span> int read <span class="tok-op">←</span> () pure <span class="tok-op">→</span> int ∴ do {
+        c.value <span class="tok-op">←</span> <span class="tok-nu">11</span>
+        return c.value
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectcallable-puritypure-outer-incdecfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-incdec.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectcallable-puritypure-outer-incdecfab-supporting-reject">#</a></h3><p>A pure closure cannot increment a binding captured from an enclosing scope.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    mut int count <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    let () pure <span class="tok-op">→</span> int inc <span class="tok-op">←</span> () pure <span class="tok-op">→</span> int ∴ do {
+        count ↑
+        return count
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectpure-host-effectpure-host-effect-rejectfab-supporting-reject">radix/corpus/reference/reject/pure-host-effect/pure-host-effect-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectpure-host-effectpure-host-effect-rejectfab-supporting-reject">#</a></h3><p>A pure callable cannot perform host I/O.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn noisy(int x) pure <span class="tok-op">→</span> int {
+    print x
+    return x
+}
+
+main {
+    print noisy(<span class="tok-nu">1</span>)
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectpure-impure-callpure-impure-call-rejectfab-supporting-reject">radix/corpus/reference/reject/pure-impure-call/pure-impure-call-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectpure-impure-callpure-impure-call-rejectfab-supporting-reject">#</a></h3><p>A pure callable cannot call an impure function.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn impure(int x) <span class="tok-op">→</span> int {
+    print x
+    return x
+}
+
+fn caller(int x) pure <span class="tok-op">→</span> int {
+    return impure(x)
+}
+
+main {
+    print caller(<span class="tok-nu">1</span>)
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencemodifierpuruspurusfab-canonical-modifier">radix/corpus/reference/modifier/purus/purus.fab (canonical · modifier)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-purityimported-methodfab-supporting-reject">radix/corpus/reference/reject/callable-purity/imported-method.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-purityimpure-fieldfab-supporting-reject">radix/corpus/reference/reject/callable-purity/impure-field.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-captured-mut-argumentfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-captured-mut-argument.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-captured-selffab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-captured-self.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-outer-appendfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-append.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-outer-assignfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-assign.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-outer-field-storefab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-field-store.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcallable-puritypure-outer-incdecfab-supporting-reject">radix/corpus/reference/reject/callable-purity/pure-outer-incdec.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectpure-host-effectpure-host-effect-rejectfab-supporting-reject">radix/corpus/reference/reject/pure-host-effect/pure-host-effect-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectpure-impure-callpure-impure-call-rejectfab-supporting-reject">radix/corpus/reference/reject/pure-impure-call/pure-impure-call-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/modifier/purus/purus.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

@@ -28,9 +28,22 @@ main {
     print q
     let int total <span class="tok-op">←</span> (h <span class="tok-op">%</span> <span class="tok-nu">1000</span> <span class="tok-op">+</span> h <span class="tok-op">%</span> <span class="tok-nu">7</span>) ↦ int
     print total
+
+<span class="tok-co">    # Checked conversions keep a quotient or remainder wide when it still</span>
+<span class="tok-co">    # exceeds the safe-number range, and normalize genuinely narrow results.</span>
+    let wrapping<span class="tok-op">&lt;</span>u64<span class="tok-op">&gt;</span> exact_h <span class="tok-op">←</span> <span class="tok-nu">18014398509481986</span>
+    let int wide_q <span class="tok-op">←</span> exact_h <span class="tok-op">/</span> <span class="tok-nu">2</span> ↦ int
+    print wide_q
+    let int wide_r <span class="tok-op">←</span> exact_h <span class="tok-op">%</span> <span class="tok-nu">18014398509481987</span> ↦ int
+    print wide_r
+    let u32 narrow_q <span class="tok-op">←</span> h <span class="tok-op">/</span> <span class="tok-nu">4000000000000</span> ↦ u32
+    print narrow_q
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>187565860
 175
 14
 4073552
 537
+9007199254740993
+18014398509481986
+4073552
 </code></pre></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceoperator-groupwrapping-u64-to-intmodular-word-u64-to-intfab-canonical-operator-group">radix/corpus/reference/operator-group/wrapping-u64-to-int/modular-word-u64-to-int.fab (canonical · operator-group)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/operator-group/wrapping-u64-to-int/modular-word-u64-to-int.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

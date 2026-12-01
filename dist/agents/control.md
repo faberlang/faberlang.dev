@@ -6,10 +6,10 @@ repeats while the condition holds.
 ```faber locale=en
 main {
     let int score ← 85
-    if score ≥ 90 {
+    if score ≽ 90 {
         print "A"
     }
-    elif score ≥ 80 {
+    elif score ≽ 80 {
         print "B"
     }
     else {
@@ -34,7 +34,7 @@ joined the same way. The lists must have the same length.
 main {
     let list<string> labels ← ["one", "two", "three"]
     let list<int> values ← [1, 2, 3]
-    for from labels and values let label and value {
+    for from labels with values let label with value {
         print label
         print value
     }

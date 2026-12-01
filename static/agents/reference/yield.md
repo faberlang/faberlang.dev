@@ -12,8 +12,8 @@ yield <expression>
 
 ## What this teaches
 
-- Yield — `yield <expression>` emits one item from a `generator` or `async_generator` callable
-- Async values use `await_const`, `await_var`, `return_await`, or `await`; `yield` is not an await form
+- Yield — `yield <expression>` emits one item from a `generator` or `async generator` callable
+- Async values use `let`/`mut … ↢`, `return await`, or `await`; `yield` is not an await form
 
 ## Common mistakes
 
@@ -50,6 +50,6 @@ main {
 }
 ```
 
-See also: [`cursor`](cursor.md), [`generator`](generator.md), [`async_generator`](async_generator.md).
+See also: [`cursor`](cursor.md), [`generator`](generator.md), [`async`](async.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

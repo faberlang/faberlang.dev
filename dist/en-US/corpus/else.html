@@ -34,7 +34,8 @@
 main {
 <span class="tok-co">    # Two-way branch: exactly one arm runs</span>
     let int puncta <span class="tok-op">←</span> <span class="tok-nu">85</span>
-    if puncta <span class="tok-op">≥</span> <span class="tok-nu">90</span> {
+
+    if puncta ≽ <span class="tok-nu">90</span> {
         print <span class="tok-st">"gradus: A"</span>
     }
     else {
@@ -44,28 +45,30 @@ main {
 
 <span class="tok-co">    # Each branch may contain several statements</span>
     let int calor <span class="tok-op">←</span> <span class="tok-nu">22</span>
+
     if calor ≻ <span class="tok-nu">30</span> {
         print <span class="tok-st">"calidum"</span>
         print <span class="tok-st">"aquam bibe"</span>
     }
     else {
-<span class="tok-co">        # 22 ≤ 30</span>
+<span class="tok-co">        # 22 ≼ 30</span>
         print <span class="tok-st">"commodum"</span>
         print <span class="tok-st">"caelum mite"</span>
     }
 
 <span class="tok-co">    # elif chains additional tests; first match wins (75 → C)</span>
     let int gradus <span class="tok-op">←</span> <span class="tok-nu">75</span>
-    if gradus <span class="tok-op">≥</span> <span class="tok-nu">90</span> {
+
+    if gradus ≽ <span class="tok-nu">90</span> {
         print <span class="tok-st">"A - optimum"</span>
     }
-    elif gradus <span class="tok-op">≥</span> <span class="tok-nu">80</span> {
+    elif gradus ≽ <span class="tok-nu">80</span> {
         print <span class="tok-st">"B - bonum"</span>
     }
-    elif gradus <span class="tok-op">≥</span> <span class="tok-nu">70</span> {
+    elif gradus ≽ <span class="tok-nu">70</span> {
         print <span class="tok-st">"C - satis"</span>
     }
-    elif gradus <span class="tok-op">≥</span> <span class="tok-nu">60</span> {
+    elif gradus ≽ <span class="tok-nu">60</span> {
         print <span class="tok-st">"D - transit"</span>
     }
     else {
@@ -105,6 +108,7 @@ C - satis
 
 main {
     let int hour <span class="tok-op">←</span> <span class="tok-nu">23</span>
+
     if hour ≺ <span class="tok-nu">12</span> {
         print <span class="tok-st">"morning"</span>
     }

@@ -56,7 +56,42 @@ main {
 Salve, Mundus!
 30
 Vale
-</code></pre><h3 id="radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/possibly-uninitialized-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">#</a></h3><p>Reading a deferred mut binding assigned on only one branch is refused.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+</code></pre><h3 id="radixcorpusreferencerejectvariahandled-fallthrough-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/handled-fallthrough-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectvariahandled-fallthrough-rejectfab-supporting-reject">#</a></h3><p>A falling-through handler cannot guarantee a protected assignment.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    mut int x
+
+    do {
+        x <span class="tok-op">←</span> <span class="tok-nu">1</span>
+    }
+    catch err {
+        print err
+    }
+
+    print x
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectvariahandler-read-protected-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/handler-read-protected-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectvariahandler-read-protected-rejectfab-supporting-reject">#</a></h3><p>A handler cannot read a protected assignment the throw may have skipped.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn parse(bool fail) <span class="tok-op">→</span> int ⇥ string {
+    if fail {
+        throw <span class="tok-st">"bad"</span>
+    }
+
+    return <span class="tok-nu">1</span>
+}
+
+fn pick() <span class="tok-op">→</span> int {
+    let int x
+
+    do {
+        x <span class="tok-op">←</span> parse(true)
+    }
+    catch err {
+        print x
+        return <span class="tok-nu">0</span>
+    }
+
+    return x
+}
+
+main {
+    print pick()
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/possibly-uninitialized-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">#</a></h3><p>Reading a deferred mut binding assigned on only one branch is refused.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># mut — A deferred mut binding must be assigned on every path before a read.</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
@@ -74,8 +109,10 @@ Vale
 
 main {
     mut int x
+
     if true {
         x <span class="tok-op">←</span> <span class="tok-nu">1</span>
     }
+
     print x
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordvariavariafab-canonical-keyword">radix/corpus/reference/keyword/varia/varia.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/possibly-uninitialized-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/varia/varia.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordvariavariafab-canonical-keyword">radix/corpus/reference/keyword/varia/varia.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectvariahandled-fallthrough-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/handled-fallthrough-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectvariahandler-read-protected-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/handler-read-protected-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectvariapossibly-uninitialized-rejectfab-supporting-reject">radix/corpus/reference/reject/varia/possibly-uninitialized-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/varia/varia.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

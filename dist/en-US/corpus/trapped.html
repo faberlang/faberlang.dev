@@ -27,6 +27,7 @@ fn half(int n) <span class="tok-op">→</span> int ⇥ string {
     if n <span class="tok-op">%</span> <span class="tok-nu">2</span> <span class="tok-op">≢</span> <span class="tok-nu">0</span> {
         throw <span class="tok-st">"odd"</span>
     }
+
     return n <span class="tok-op">/</span> <span class="tok-nu">2</span>
 }
 
@@ -40,6 +41,7 @@ main {
     let _ missed <span class="tok-op">←</span> trap {
         half(<span class="tok-nu">7</span>)
     }
+
     match missed {
         case returned let value {
             print <span class="tok-st">"returned §"</span>(value)
@@ -48,9 +50,11 @@ main {
             print <span class="tok-st">"thrown §"</span>(err)
         }
     }
+
     let _ made <span class="tok-op">←</span> trap {
         half(<span class="tok-nu">8</span>)
     }
+
     match made {
         case returned let value {
             print <span class="tok-st">"returned §"</span>(value)
@@ -64,6 +68,7 @@ main {
     let _ twinned <span class="tok-op">←</span> trap {
         twin()
     }
+
     match twinned {
         case returned let value {
             print <span class="tok-st">"twin returned §"</span>(value)

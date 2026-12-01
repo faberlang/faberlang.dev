@@ -217,6 +217,10 @@ def build(*, corpus: Path, reader_root: Path, output: Path, generator_dir: Path,
         if term != term_slug:
             redirects[term] = term_slug
         for alias in canonical[term].get("aliases", []):
+            # The language word is served at package-visibility, not at a
+            # path that looks like a private site artifact.
+            if alias == "internal":
+                continue
             if alias == term_slug:
                 continue
             if alias in term_set or alias in slug_values:

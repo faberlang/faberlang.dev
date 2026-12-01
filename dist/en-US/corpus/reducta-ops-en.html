@@ -21,8 +21,8 @@ fn some_huge(tf32[<span class="tok-nu">4</span>] a) <span class="tok-op">→</sp
     }
 }
 
-fn peak(tf32[<span class="tok-nu">4</span>] a, f32 floor) <span class="tok-op">→</span> f32 {
-    return reduce via max from a at [i] coalesce floor
+fn peak(tf32[<span class="tok-nu">4</span>] a) <span class="tok-op">→</span> f32 {
+    return reduce via max from a at [i]
 }
 
 main {
@@ -32,7 +32,7 @@ main {
     print big(a)
     print all_pos(a)
     print some_huge(a)
-    print peak(a, <span class="tok-nu">0.0</span>)
+    print peak(a)
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>18.0
 2
 true

@@ -39,14 +39,16 @@ fn divide(int a, int b) → float {
     if b ≡ 0 {
         panic "divisio per nihilum"
     }
+
     return (a ↦ float) / (b ↦ float)
 }
 
 fn accipe(list<int> numeri, int index) → int {
     # Bounds check with panic
-    if index ≺ 0 or index ≥ numeri.length() {
+    if index ≺ 0 or index ≽ numeri.length() {
         panic "index extra fines"
     }
+
     return numeri[index]
 }
 

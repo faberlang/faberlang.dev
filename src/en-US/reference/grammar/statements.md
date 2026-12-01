@@ -25,10 +25,10 @@ error channel, which lives on the [error channel](errors.html) page.
 ```faber locale=en
 main {
     let i32 score ← 85
-    if score ≥ 90 {
+    if score ≽ 90 {
         print "A"
     }
-    elif score ≥ 80 {
+    elif score ≽ 80 {
         print "B"
     }
     else {
@@ -75,23 +75,20 @@ page. The second column names the grammar rule the word belongs to.
 | [`elif`](/en-US/corpus/elif.html) | `si_tail` |
 | [`else`](/en-US/corpus/else.html) | `secus_clause` |
 | [`while`](/en-US/corpus/while.html) | `dum_stmt` |
-| [`ref`](/en-US/corpus/ref.html), [`for`](/en-US/corpus/for.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `itera_stmt` |
-| [`range`](/en-US/corpus/range.html), [`and`](/en-US/corpus/and.html), [`from`](/en-US/corpus/from.html) | `itera_clause` |
-| [`and`](/en-US/corpus/and.html) | `itera_binding` |
+| [`ref`](/en-US/corpus/ref.html), [`for`](/en-US/corpus/for.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `itera_stmt` |
+| [`range`](/en-US/corpus/range.html), [`from`](/en-US/corpus/from.html) | `itera_clause` |
 | [`at`](/en-US/corpus/at.html) | `apud_clause` |
 | [`switch`](/en-US/corpus/switch.html) | `elige_stmt` |
 | [`case`](/en-US/corpus/case.html) | `casu_elige_clause` |
 | [`default`](/en-US/corpus/default.html) | `ceterum_clause` |
 | [`match`](/en-US/corpus/match.html), [`all`](/en-US/corpus/all.html) | `discerne_stmt` |
-| [`and`](/en-US/corpus/and.html) | `discriminants` |
 | [`case`](/en-US/corpus/case.html) | `casu_variant_clause` |
 | [`guard`](/en-US/corpus/guard.html) | `custodi_stmt` |
 | [`if`](/en-US/corpus/if.html) | `si_guard_clause` |
 | [`from`](/en-US/corpus/from.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `ex_stmt` |
 | [`as`](/en-US/corpus/as.html) | `extract_field` |
 | [`rest`](/en-US/corpus/rest.html) | `ceteri_field` |
-| [`return`](/en-US/corpus/return.html) | `redde_stmt` |
-| [`return_await`](/en-US/corpus/return_await.html) | `reddet_stmt` |
+| [`return`](/en-US/corpus/return.html), [`await`](/en-US/corpus/await.html) | `redde_stmt` |
 | [`await`](/en-US/corpus/await.html) | `tacebit_stmt` |
 | [`yield`](/en-US/corpus/yield.html) | `cede_stmt` |
 | [`break`](/en-US/corpus/break.html) | `rumpe_stmt` |
@@ -100,9 +97,9 @@ page. The second column names the grammar rule the word belongs to.
 | [`assert`](/en-US/corpus/assert.html), [`panic`](/en-US/corpus/panic.html) | `adfirma_stmt` |
 | [`throw`](/en-US/corpus/throw.html), [`require`](/en-US/corpus/require.html) | `requirit_stmt` |
 | [`throw`](/en-US/corpus/throw.html), [`reject`](/en-US/corpus/reject.html) | `reice_stmt` |
-| [`warn`](/en-US/corpus/warn.html), [`write`](/en-US/corpus/write.html), [`debug`](/en-US/corpus/debug.html) | `nota_stmt` |
+| [`warn`](/en-US/corpus/warn.html), [`print`](/en-US/corpus/print.html), [`write`](/en-US/corpus/write.html), [`debug`](/en-US/corpus/debug.html) | `nota_stmt` |
 | [`while`](/en-US/corpus/while.html), [`do`](/en-US/corpus/do.html) | `fac_stmt` |
-| [`all`](/en-US/corpus/all.html) | `fac_modifier` |
+| [`eligible`](/en-US/corpus/eligible.html), [`device`](/en-US/corpus/device.html), [`all`](/en-US/corpus/all.html) | `fac_modifier` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

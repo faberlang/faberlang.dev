@@ -1,6 +1,6 @@
 # block-string
 
-Block string literals with embedded quotes and newlines.
+Block `string` literals with embedded quotes and newlines.
 
 **Term** `block-string` · **Section** TYPES · **Also** `«...»`
 

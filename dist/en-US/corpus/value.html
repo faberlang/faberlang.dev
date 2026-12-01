@@ -101,11 +101,20 @@ main {
     print boxedNumeri
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> backNumeri <span class="tok-op">←</span> boxedNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
     print backNumeri
-    let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> verba <span class="tok-op">←</span> [<span class="tok-st">"a"</span>, <span class="tok-st">"b"</span>]
-    let value boxedVerba <span class="tok-op">←</span> verba ↦ value
+    let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> words <span class="tok-op">←</span> [<span class="tok-st">"a"</span>, <span class="tok-st">"b"</span>]
+    let value boxedVerba <span class="tok-op">←</span> words ↦ value
     print boxedVerba
     let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> backVerba <span class="tok-op">←</span> boxedVerba ↦ list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span>
     print backVerba
+
+<span class="tok-co">    # Dynamic container members use the same strict FromValor extraction as</span>
+<span class="tok-co">    # scalar values: an incompatible item fails the whole conversion.</span>
+    let list<span class="tok-op">&lt;</span>value<span class="tok-op">&gt;</span> dynamicNumeri <span class="tok-op">←</span> [<span class="tok-nu">3</span>, <span class="tok-nu">4</span>]
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> extractedNumeri <span class="tok-op">←</span> dynamicNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
+    print extractedNumeri
+    let list<span class="tok-op">&lt;</span>value<span class="tok-op">&gt;</span> mixedNumeri <span class="tok-op">←</span> [<span class="tok-nu">3</span>, <span class="tok-nu">4.5</span>]
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> strictNumeri <span class="tok-op">←</span> mixedNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> ⊥ [<span class="tok-nu">99</span>]
+    print strictNumeri
 
 <span class="tok-co">    # 3. A map: keys print quoted, and the map comes back key for key.</span>
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span> }
@@ -113,6 +122,12 @@ main {
     print boxedScores
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> backScores <span class="tok-op">←</span> boxedScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
     print backScores.get(<span class="tok-st">"alpha"</span>) coalesce <span class="tok-nu">0</span>
+    let map<span class="tok-op">&lt;</span>string, value<span class="tok-op">&gt;</span> dynamicScores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span> }
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> extractedScores <span class="tok-op">←</span> dynamicScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
+    print extractedScores.get(<span class="tok-st">"alpha"</span>) coalesce <span class="tok-nu">0</span>
+    let map<span class="tok-op">&lt;</span>string, value<span class="tok-op">&gt;</span> mixedScores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10.5</span> }
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> strictScores <span class="tok-op">←</span> mixedScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> ⊥ { <span class="tok-st">"fallback"</span><span class="tok-op">:</span> <span class="tok-nu">99</span> }
+    print strictScores.get(<span class="tok-st">"fallback"</span>) coalesce <span class="tok-nu">0</span>
 
 <span class="tok-co">    # 4. A tensor: it prints flat.</span>
     let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> [<span class="tok-nu">5</span>, <span class="tok-nu">6</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
@@ -125,8 +140,12 @@ main {
 [1, 2]
 [a, b]
 [&quot;a&quot;, &quot;b&quot;]
+[3, 4]
+[99]
 {&quot;alpha&quot;: 10}
 10
+10
+99
 [5, 6]
 </code></pre><h3 id="radixcorpusreferenceconversiovalorvalor-genusfab-canonical-conversio">radix/corpus/reference/conversio/valor/valor-genus.fab (canonical · conversio)<a class="anchor" href="#radixcorpusreferenceconversiovalorvalor-genusfab-canonical-conversio">#</a></h3><p>value ↦ class extraction with missing-field defaults and mandatory-field failure via ⊥ recovery.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># value — value ↦ class extraction with missing-field defaults and mandatory-field failure via ⊥ recovery.</span>
@@ -174,6 +193,11 @@ class Persona {
     mut bool activus
 }
 
+@ json
+class NullableByte {
+    mut u8 <span class="tok-op">∪</span> none n
+}
+
 main {
     let value payload <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Marcus"</span>, <span class="tok-st">"born"</span><span class="tok-op">:</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span>, <span class="tok-st">"extra"</span><span class="tok-op">:</span> <span class="tok-st">"ignored"</span> } ↦ value
     let Persona good <span class="tok-op">←</span> payload ↦ Persona
@@ -195,9 +219,26 @@ main {
     print roundtrip.nomen
     print roundtrip.regio
     print roundtrip.born ↦ string
+
+<span class="tok-co">    # Nullable fields still convert their inner cell: an out-of-range u8</span>
+<span class="tok-co">    # fails the enclosing record conversion and selects its whole-record recovery.</span>
+    let json valid_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">255</span> } ↦ json
+    let NullableByte valid_byte <span class="tok-op">←</span> valid_doc ↦ NullableByte
+    print valid_byte.n
+    let json fallback_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">17</span> } ↦ json
+    let NullableByte fallback_byte <span class="tok-op">←</span> fallback_doc ↦ NullableByte
+    let json oversized_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">300</span> } ↦ json
+    let NullableByte recovered_byte <span class="tok-op">←</span> oversized_doc ↦ NullableByte ⊥ fallback_byte
+    print recovered_byte.n
+    let json null_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> null } ↦ json
+    let NullableByte absent_byte <span class="tok-op">←</span> null_doc ↦ NullableByte
+    print absent_byte.n
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>Marcus
 Roma
 1979-05-27T07:32:00Z
+255
+17
+none
 </code></pre><h3 id="radixcorpusreferenceconversiovalorvalor-scalariafab-canonical-conversio">radix/corpus/reference/conversio/valor/valor-scalaria.fab (canonical · conversio)<a class="anchor" href="#radixcorpusreferenceconversiovalorvalor-scalariafab-canonical-conversio">#</a></h3><p>Scalar value ↦ T extraction via FromValor (variant match, float widen, string|instant wire).</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># value — Scalar value ↦ T extraction via FromValor (variant match, float widen, string|instant wire).</span>
 <span class="tok-co"># =============================================================================</span>

@@ -36,32 +36,33 @@ main {
     let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> gap_right <span class="tok-op">←</span> <span class="tok-nu">6</span> ‥ <span class="tok-nu">9</span>
     let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> <span class="tok-op">∪</span> none no_union <span class="tok-op">←</span> gap_left.union(gap_right)
     assert no_union is none
-}</code></pre><h3 id="radixcorpusreferencetypeintervallumconversiofab-canonical-type">radix/corpus/reference/type/intervallum/conversio.fab (canonical · type)<a class="anchor" href="#radixcorpusreferencetypeintervallumconversiofab-canonical-type">#</a></h3><p>Clamp, materialize, and contain via conversion and continet.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># range — Clamp, materialize, and contain via conversion and continet</span>
+}</code></pre><h3 id="radixcorpusreferencetypeintervallumconversiofab-canonical-type">radix/corpus/reference/type/intervallum/conversio.fab (canonical · type)<a class="anchor" href="#radixcorpusreferencetypeintervallumconversiofab-canonical-type">#</a></h3><p>Clamp, materialize, and contain via clamp, conversion, and continet.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># range — Clamp, materialize, and contain via clamp, conversion, and continet</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># What this teaches:</span>
-<span class="tok-co">#   • Clamp, materialize, and contain via conversion and continet.</span>
-<span class="tok-co">#   • Related keywords: ∈, ↦, list</span>
+<span class="tok-co">#   • Clamp with `⊔`/`⊓` and `range.clamp(x)`, materialize with `↦`, and test containment with `contains`.</span>
+<span class="tok-co">#   • Related keywords: ∈, ↦, ⊔, ⊓, list</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Confusing `‥` (exclusive end) with `…` (inclusive end) — `15 ↦ 0‥10` clamps to 9, while `15 ↦ 0…10` clamps to 10.</span>
+<span class="tok-co">#   • Confusing `‥` (exclusive end) with `…` (inclusive end) — `(0 ‥ 10).clamp(15)` clamps to 9, while `(0 … 10).clamp(15)` clamps to 10.</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># See also: ∈, ↦, list</span>
+<span class="tok-co"># See also: ∈, ↦, ⊔, ⊓, list</span>
 <span class="tok-co"># =============================================================================</span>
 
-<span class="tok-co"># range — conversion clamp, materialize, and continet</span>
+<span class="tok-co"># range — clamp, conversion materialize, and continet</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># Value clamp result type is bound `int` (refinement-target special case).</span>
+<span class="tok-co"># Inline value clamping uses `x ⊔ lo ⊓ hi`; stored-range clamping uses `range.clamp(x)`.</span>
 <span class="tok-co"># Range materialize honors declared inclusivity on `‥` / `…`.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># EXPECTED OUTPUT:</span>
 <span class="tok-co">#   none — stdout not pinned for this exemplum.</span>
 
 main {
-<span class="tok-co">    # --- value clamp (half-open interior vs inclusive endpoint) ---</span>
-    let int half <span class="tok-op">←</span> <span class="tok-nu">15</span> ↦ <span class="tok-nu">0</span> ‥ <span class="tok-nu">10</span>
-    let int closed <span class="tok-op">←</span> <span class="tok-nu">15</span> ↦ <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">10</span>
+<span class="tok-co">    # --- value clamp (half-open range vs inclusive extrema chain) ---</span>
+    let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> half_window <span class="tok-op">←</span> <span class="tok-nu">0</span> ‥ <span class="tok-nu">10</span>
+    let int half <span class="tok-op">←</span> half_window.clamp(<span class="tok-nu">15</span>)
+    let int closed <span class="tok-op">←</span> <span class="tok-nu">15</span> ⊔ <span class="tok-nu">0</span> ⊓ <span class="tok-nu">10</span>
     assert half <span class="tok-op">≡</span> <span class="tok-nu">9</span>
     assert closed <span class="tok-op">≡</span> <span class="tok-nu">10</span>
 
@@ -79,7 +80,7 @@ main {
 
 <span class="tok-co">    # --- range-to-range clamp inherits target inclusivity ---</span>
     let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> wide <span class="tok-op">←</span> <span class="tok-nu">0</span> ‥ <span class="tok-nu">100</span>
-    let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> narrow <span class="tok-op">←</span> wide ↦ <span class="tok-nu">10</span> <span class="tok-op">…</span> <span class="tok-nu">50</span>
+    let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> narrow <span class="tok-op">←</span> wide.clamp(<span class="tok-nu">10</span> <span class="tok-op">…</span> <span class="tok-nu">50</span>)
     assert narrow.length() <span class="tok-op">≡</span> <span class="tok-nu">41</span>
 
 <span class="tok-co">    # --- stored containment via continet (`∈` over a range tests the same containment) ---</span>
@@ -114,10 +115,13 @@ main {
 
 main {
     let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> r <span class="tok-op">←</span> <span class="tok-nu">2</span> ‥ <span class="tok-nu">5</span>
+
     for range r let i {
         print i
     }
+
     let range<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> inclusive <span class="tok-op">←</span> <span class="tok-nu">2</span> <span class="tok-op">…</span> <span class="tok-nu">5</span>
+
     for range inclusive let j {
         print j
     }

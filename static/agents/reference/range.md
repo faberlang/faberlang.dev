@@ -1,6 +1,6 @@
 # range
 
-Selects numeric range iteration in an for loop.
+Selects numeric range iteration in a `for` loop.
 
 **Term** `range` · **Section** KEYWORDS
 

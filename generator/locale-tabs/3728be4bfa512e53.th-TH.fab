@@ -1,0 +1,8 @@
+เริ่ม {
+    กำหนด รายการ<ข้อความ> nomina ← ["Alia", "Brunus"]
+    กำหนด รายการ<จํานวน> aetates ← [34, 27]
+
+    วน ออก nomina พร้อม aetates ที่ [i] กำหนด nomen พร้อม aetas {
+        บันทึก i, nomen, aetas
+    }
+}

@@ -18,7 +18,7 @@ The round trip. Reader-locale spellings and formatting normalise to the canonica
 
 | Capable | Analyzable | Coverage |
 |---|---|---|
-| 573 | 573 | 100% |
+| 634 | 634 | 100% |
 
 From the [target matrix](/toolchain/target-matrix.html): how many corpus exempla lower to this target. Coverage is not a quality score — an emitter can lower a term and still erase a distinction.
 
@@ -31,28 +31,32 @@ Builds two shaped matrices, multiplies them, and reduces the product to a scalar
 **Faber source**
 
 ```faber locale-tabs
+importa ex "norma:console"
+
 incipit {
     sit lista<f32> flat_a ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     sit lista<f32> flat_b ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
     sit tf32[2, 3] a ← flat_a ↦ tf32[2, 3]
     sit tf32[3, 4] b ← flat_b ↦ tf32[3, 4]
     sit tf32[2, 4] product ← a.matmul(b)
-    sit f32 mean ← product.media()
-    nota mean
+    sit f32 mean ← (reducta via summa ex product apud [i, j]) ÷ 8.0
+    console.out.sink("§\n"(mean))
 }
 ```
 
-**Faber** — 9 lines in, 9 out (1.0×)
+**Faber** — 11 lines in, 11 out (1.0×)
 
 ```faber locale=la
+importa ex "norma:console"
+
 incipit {
     sit lista<f32> flat_a ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     sit lista<f32> flat_b ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
     sit tf32[2, 3] a ← flat_a ↦ tf32[2, 3]
     sit tf32[3, 4] b ← flat_b ↦ tf32[3, 4]
     sit tf32[2, 4] product ← a.matmul(b)
-    sit f32 mean ← product.media()
-    nota mean
+    sit f32 mean ← (reducta via summa ex product apud [i, j]) ÷ 8.0
+    console.out.sink("§\n"(mean))
 }
 ```
 

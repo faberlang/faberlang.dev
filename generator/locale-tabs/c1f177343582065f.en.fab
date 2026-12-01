@@ -1,0 +1,8 @@
+import from "norma:console"
+
+main {
+    let list<f32> valores ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    let tensor<f32, [2, 3]> matrix ← valores ↦ tensor<f32, [2, 3]>
+    let f32 medium ← reduce via sum from matrix at [i, j] ÷ 6.0
+    console.out.sink("§\n"(medium))
+}

@@ -56,9 +56,18 @@ IDENTITY_BY_ABSENCE: frozenset[str] = frozenset({"intrinsics"})
 # Incompleteness that exists today and is owned by another item. `--strict`
 # accepts exactly this and fails when an entry stops reproducing, so the list
 # cannot silently rot.
-# Owner: Vivi need 8349003b (locale packs: key-set drift across the eight packs).
+# Owner: radix locale packs (key-set drift across the eight packs).
 EXPECTED_INCOMPLETE: dict[tuple[str, str], tuple[str, ...]] = {
     ("keywords", "conversion"): ("en", "la"),
+    # The retired range words are present only in English for diagnostics.
+    ("keywords", "before"): ("la", "ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("keywords", "until"): ("la", "ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    # Latin has no explicit handler annotation row in its keyword pack.
+    ("keywords", "responsum"): ("la",),
+    # These intrinsic rows have not been added to the translated packs.
+    ("intrinsics", "eq"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("intrinsics", "neq"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("intrinsics", "scatter"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
 }
 
 Spelling = tuple[str, tuple[str, ...]]  # surface spelling, accepted aliases

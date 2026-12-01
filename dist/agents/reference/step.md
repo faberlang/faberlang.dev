@@ -42,6 +42,6 @@ main {
 }
 ```
 
-See also: [`before`](before.md), [`until`](until.md).
+See also: [`exclusive`](exclusive.md), [`inclusive`](inclusive.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

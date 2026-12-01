@@ -3,7 +3,7 @@
     ليكن f64 high
 
     دالة contains(f64 x) → منطقي {
-        أعد ذات.low ≤ x و x ≤ ذات.high
+        أعد ذات.low ≼ x و x ≼ ذات.high
     }
 
     دالة center() → f64 {

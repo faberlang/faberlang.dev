@@ -14,7 +14,7 @@ fn name(…) async → T
 
 - Preferred async posture word after the parameter list: `async → T`.
 - Return type is observed as `promise<T>` at call sites.
-- Consume with `await_const`, `await_var`, `return_await`, or `await`.
+- Consume with `let`/`mut … ↢`, `return await`, or `await`.
 
 ## Common mistakes
 
@@ -42,12 +42,12 @@ fn responde() async → int {
     return 42
 }
 
-async_main {
-    await_const _ responsum ← responde()
-    print responsum
+main async {
+    let _ answer ↢ responde()
+    print answer
 }
 ```
 
-See also: [`future`](future.md), [`promise`](promise.md), [`await_const`](await_const.md), [`await`](await.md).
+See also: `future`, [`promise`](promise.md), [`await`](await.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

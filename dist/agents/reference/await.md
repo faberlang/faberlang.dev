@@ -1,6 +1,6 @@
 # await
 
-Awaits a promise and discards the success value.
+Awaits a `promise` and discards the success value.
 
 **Term** `await` · **Section** KEYWORDS
 
@@ -31,12 +31,12 @@ fn responde() async → int {
     return 1
 }
 
-async_main {
+main async {
     await responde()
     print "done"
 }
 ```
 
-See also: [`await_const`](await_const.md), [`return_await`](return_await.md), [`async`](async.md), [`promise`](promise.md).
+See also: [`return`](return.md), [`async`](async.md), [`promise`](promise.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

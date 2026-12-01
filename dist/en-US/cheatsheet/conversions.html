@@ -167,44 +167,44 @@ false</code></pre><h2 id="chaining">Chaining<a class="anchor" href="#chaining">#
 }</code></pre></div></div><h2 id="bits">Bits and half floats<a class="anchor" href="#bits">#</a></h2><p>A number converts to raw bits of the same width and back. Converting into
 <code>f16</code> or <code>bf16</code> rounds to that format at the store.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-en" data-panel="lt-415e3d82381c0356-4-p-en" data-name="English" aria-controls="lt-415e3d82381c0356-4-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-la" data-panel="lt-415e3d82381c0356-4-p-la" data-name="Latin" aria-controls="lt-415e3d82381c0356-4-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-th-TH" data-panel="lt-415e3d82381c0356-4-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-415e3d82381c0356-4-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-zh-Hans" data-panel="lt-415e3d82381c0356-4-p-zh-Hans" data-name="简体中文" aria-controls="lt-415e3d82381c0356-4-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-zh-Hant" data-panel="lt-415e3d82381c0356-4-p-zh-Hant" data-name="繁體中文" aria-controls="lt-415e3d82381c0356-4-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-vi" data-panel="lt-415e3d82381c0356-4-p-vi" data-name="Tiếng Việt" aria-controls="lt-415e3d82381c0356-4-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-ar" data-panel="lt-415e3d82381c0356-4-p-ar" data-name="العربية" aria-controls="lt-415e3d82381c0356-4-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-415e3d82381c0356-4-t-hi" data-panel="lt-415e3d82381c0356-4-p-hi" data-name="हिन्दी" aria-controls="lt-415e3d82381c0356-4-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button></div><div class="fdt-panel active" id="lt-415e3d82381c0356-4-p-en" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
-    <span class="tok-kw">let</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">let</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">print</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">let</span> b32 <span class="tok-kw">bits</span> <span class="tok-op">←</span> n ↦ b32
+    <span class="tok-kw">let</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">print</span> <span class="tok-kw">bits</span>, <span class="tok-kw">bits</span> ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-la" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">incipit</span> {
     <span class="tok-kw">sit</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
-    <span class="tok-kw">sit</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">sit</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">nota</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">sit</span> b32 <span class="tok-kw">bits</span> <span class="tok-op">←</span> n ↦ b32
+    <span class="tok-kw">sit</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">nota</span> <span class="tok-kw">bits</span>, <span class="tok-kw">bits</span> ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-th-TH" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">เริ่ม</span> {
     <span class="tok-kw">กำหนด</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">กำหนด</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">กำหนด</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">บันทึก</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">กำหนด</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">บันทึก</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-zh-Hans" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">入口</span> {
     <span class="tok-kw">设</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">设</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">设</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">显示</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">设</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">显示</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-zh-Hant" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">入口</span> {
     <span class="tok-kw">設為</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">設為</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">設為</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">註記</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">設為</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">註記</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-vi" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">bắt_đầu</span> {
     <span class="tok-kw">đặt</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">đặt</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">đặt</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">ghi_chú</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">đặt</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">ghi_chú</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-ar" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">بداية</span> {
     <span class="tok-kw">ليكن</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">ليكن</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">ليكن</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">اعرض</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">ليكن</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">اعرض</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div><div class="fdt-panel" id="lt-415e3d82381c0356-4-p-hi" role="tabpanel" aria-labelledby="lt-415e3d82381c0356-4-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आरंभ</span> {
     <span class="tok-kw">बैठा</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">255</span>
     <span class="tok-kw">बैठा</span> b32 bits <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">बैठा</span> f16 half <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">दिखाओ</span> bits, bits ↦ u32, half ↦ f64
+    <span class="tok-kw">बैठा</span> f16 <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
+    <span class="tok-kw">दिखाओ</span> bits, bits ↦ u32, <span class="tok-kw">half</span> ↦ f64
 }</code></pre></div></div><p>This prints <code>0x000000ff 255 0.0999755859375</code>. A width that does not match,
 such as <code>u16 ↦ b32</code>, is <code>SEM016 bits_conversion_width_mismatch</code>.</p><h2 id="not-casting">Conversion is not casting<a class="anchor" href="#not-casting">#</a></h2><div class="table-scroll"><table><thead><tr><th>Conversion <code class="glyph">↦</code></th><th>Casting</th></tr></thead><tbody><tr><td>When</td><td>Runtime</td><td>Compile time</td></tr><tr><td>Can fail</td><td>Yes — that is why <code class="glyph">⊥</code> and the error channel exist</td><td>No</td></tr><tr><td>Means</td><td>&quot;Parse or coerce this into that&quot;</td><td>&quot;I already know this is that&quot;</td></tr></tbody></table></div><p>A conversion does work: it reads <code>&quot;42&quot;</code> and produces a number, and it has to
 cope with <code>&quot;banana&quot;</code>. A cast asserts something to the compiler and produces no

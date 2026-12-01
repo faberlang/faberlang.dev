@@ -1,6 +1,6 @@
 # call
 
-call opens a channel endpoint and materializes the stream with an explicit conversion target.
+`call` opens a `channel` endpoint and materializes the stream with an explicit `conversion` target.
 
 **Term** `call` · **Section** KEYWORDS
 

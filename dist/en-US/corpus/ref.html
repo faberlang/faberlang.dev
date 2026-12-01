@@ -27,6 +27,7 @@
 main {
 <span class="tok-co">    # Iterate over map keys</span>
     let map<span class="tok-op">&lt;</span>string, string<span class="tok-op">&gt;</span> persona <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Marcus"</span>, <span class="tok-st">"urbs"</span><span class="tok-op">:</span> <span class="tok-st">"Roma"</span> }
+
     for ref persona let clavis {
         print clavis
     }
@@ -38,12 +39,14 @@ main {
 
 <span class="tok-co">    # Iterate over list indices</span>
     let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>, <span class="tok-nu">30</span>]
+
     for ref numeri let index {
         print <span class="tok-st">"index: § valor: §"</span>(index, numeri[index])
     }
 
 <span class="tok-co">    # With numerus-valued map</span>
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> forma <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">1</span>, <span class="tok-st">"beta"</span><span class="tok-op">:</span> <span class="tok-nu">2</span> }
+
     for ref forma let k {
         print k
     }
@@ -76,10 +79,13 @@ main {
 
 main {
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> persona <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-nu">1</span>, <span class="tok-st">"aetas"</span><span class="tok-op">:</span> <span class="tok-nu">30</span> }
+
     for ref persona let clavis {
         print clavis
     }
+
     let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>, <span class="tok-nu">30</span>]
+
     for ref numeri let index {
         print index
     }

@@ -8,8 +8,8 @@ fn responde() async → int {
     return 42
 }
 
-async_main {
-    await_const int responsum ← responde()
+main async {
+    let int responsum ↢ responde()
     print responsum
 }
 ```

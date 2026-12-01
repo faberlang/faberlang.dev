@@ -106,9 +106,11 @@ FAMILIES: list[dict] = [
             kernel_decl kernel_mode
             param_list generic_params type_param_list size_param_list
             generic_param size_param generic_bound contract_ref
+            bits_param signed_param unsigned_param float_param page_param word_param
+            policy_param policy_param_list policy_arg generic_policy_default generic_policy_domain
             generic_type_default generic_size_default call_type_args
             call_type_arg call_size_arg dimension_tail parameter
-            func_modifier callable_posture return_clause alternate_exit_clause
+            func_modifier callable_posture callable_purity return_clause alternate_exit_clause
             ergo_joint clausura_joint clausura_expr compact_clausura_expr
             clausura_signature fac_block clausura_legacy_expr
             clausura_params clausura_param genus_decl genus_member
@@ -146,7 +148,7 @@ FAMILIES: list[dict] = [
             type_arguments type_argument labeled_type_argument width_type_sugar
             shape_suffix figura figura_product figura_primary figura_list
             function_type type_list spelled_lift lift_extent range_argument
-            sized_range_argument range_bound range_glyph
+            sized_range_argument range_bound range_glyph param_float_type param_int_type
         """.split(),
     },
     {
@@ -163,7 +165,7 @@ FAMILIES: list[dict] = [
             ceterum_clause discerne_stmt discriminants subject_path
             casu_variant_clause custodi_stmt si_guard_clause ex_stmt
             extract_fields extract_field ceteri_field redde_stmt reddet_stmt
-            tacebit_stmt cede_stmt rumpe_stmt perge_stmt tacet_stmt adfirma_stmt
+            tacebit_stmt cede_stmt rumpe_stmt perge_stmt siste_stmt tacet_stmt adfirma_stmt
             requirit_stmt reice_stmt inc_dec_stmt nota_stmt fac_stmt fac_modifier
         """.split(),
     },
@@ -181,14 +183,15 @@ FAMILIES: list[dict] = [
             bitwise_xor_expr bitwise_and_expr shift_expr range_expr range_tail
             additive_expr multiplicative_expr vel_expr vel_rhs vel_range_tail
             unary_expr rounding_expr gradient_expr gradient_selection gradient_place cast_expr
-            conversio_expr interval_target via_clause inline_default call_expr
+            conversio_expr conversio_tail interval_target via_clause inline_default call_expr
             call_suffix member_suffix transpose_suffix optional_suffix
             non_null_suffix argument_list argument call_marker template_argument literal
             primary ad_expr ad_opener array_literal array_element_list
             array_element iuncta_expr json_literal regex_literal json_member typed_constructor field_list field_init field_key
             construction_source json_value json_object json_array json_string
             json_number finge_expr qualified_ident praefixum_expr scriptum_expr
-            lege_expr reducta_expr reducta_op reducta_group
+            lege_expr reducta_expr carried_reducta_expr reducta_head reducta_source reducta_op reducta_group
+            implied_range implied_range_tight unbounded_range
             reducta_body reducta_identity sort_expr sort_direction sort_body
             filum_clause capta_expr group_key scan_expr scan_op scan_group
             scan_order_clause
@@ -327,7 +330,7 @@ class Span {
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 }
 
@@ -429,10 +432,10 @@ error channel, which lives on the [error channel](errors.html) page.
 ```faber locale=en
 main {
     let i32 score ← 85
-    if score ≥ 90 {
+    if score ≽ 90 {
         print "A"
     }
-    elif score ≥ 80 {
+    elif score ≽ 80 {
         print "B"
     }
     else {
@@ -487,7 +490,7 @@ main {
     let i32 a ← 7
     let i32 b ← 2
     print a / b
-    print a ≥ b and b ≢ 0
+    print a ≽ b and b ≢ 0
     print greet("munde")
 }
 ```

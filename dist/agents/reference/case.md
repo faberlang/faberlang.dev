@@ -1,6 +1,6 @@
 # case
 
-Introduces a branch inside an switch or match statement.
+Introduces a branch inside a `switch` or `match` statement.
 
 **Term** `case` · **Section** KEYWORDS
 
@@ -42,6 +42,7 @@ Cross-ref: elige/elige.fab, discerne/discerne.fab.
 ```fab
 main {
     let _ code ← 200
+
     switch code {
         case 200 {
             print "ok"

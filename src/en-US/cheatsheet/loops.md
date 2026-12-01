@@ -27,8 +27,8 @@ incipit {
 
 ### In lockstep {#lockstep}
 
-`ex` also walks several lists together. Join the sources with `et` (English
-`and`) and the binders the same way, and the loop walks them all in lockstep —
+`ex` also walks several lists together. Join the sources with `cum` (English
+`with`) and the binders the same way; the loop walks them in lockstep —
 one shared index, one value from each list per turn:
 
 ```faber locale-tabs
@@ -36,7 +36,7 @@ incipit {
     sit lista<textus> nomina ← ["Alia", "Brunus"]
     sit lista<numerus> aetates ← [34, 27]
 
-    itera ex nomina et aetates apud [i] sit nomen et aetas {
+    itera ex nomina cum aetates apud [i] sit nomen cum aetas {
         nota i, nomen, aetas
     }
 }
@@ -165,7 +165,7 @@ through their stores. Anywhere else it is refused: outside a thread loop
 (`SEM010 return_thread_with_value`), or inside a nested closure or reduction
 body (`SEM010 return_thread_in_nested_body`).
 
-```faber locale=en
+```faber locale=en outcome=rejects
 kernel lane_exit(tensor<f32, [4]> values) → void {
     for from values at [i] thread lane let value {
         return thread

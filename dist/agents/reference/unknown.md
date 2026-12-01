@@ -1,6 +1,6 @@
 # unknown
 
-Primitive types bool, void, and unknown.
+Primitive types `bool`, `void`, and `unknown`.
 
 **Term** `unknown` · **Section** KEYWORDS
 
@@ -46,11 +46,13 @@ fn ping() → void {
 
 fn describe(any value) → string {
     if value is none then return "none est"
+
     return "aliud est"
 }
 
 fn describe_boolean(bool value) → string {
     if value ≡ true then return "true est"
+
     return "aliud est"
 }
 

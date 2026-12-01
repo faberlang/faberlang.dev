@@ -52,17 +52,21 @@ Descending loop: condition becomes falsum at 0
 ```fab
 test "while counts up to its condition" {
     mut int computus ← 0
+
     while computus ≺ 5 {
         computus ← computus + 1
     }
+
     assert computus ≡ 5
 }
 
 test "while counts down to zero" {
     mut int reliquum ← 3
+
     while reliquum ≻ 0 {
         reliquum ← reliquum - 1
     }
+
     assert reliquum ≡ 0
 }
 ```

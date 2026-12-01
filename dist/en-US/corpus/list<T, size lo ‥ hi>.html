@@ -33,6 +33,7 @@ main {
 
 <span class="tok-co">    # Lengths 2 to 4: the fifth push does not fit.</span>
     mut list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">2</span> ‥ <span class="tok-nu">5</span><span class="tok-op">&gt;</span> ys <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
+
     do {
         ys.append(<span class="tok-nu">30</span>)
         ys.append(<span class="tok-nu">40</span>)
@@ -42,6 +43,7 @@ main {
     catch err {
         print <span class="tok-st">"full: §"</span>(err)
     }
+
     print ys
 
 <span class="tok-co">    # Removal stops at the minimum.</span>
@@ -54,13 +56,14 @@ main {
     catch err {
         print <span class="tok-st">"min: §"</span>(err)
     }
+
     print ys
 
 <span class="tok-co">    # The sugar and the range are one type.</span>
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> plain <span class="tok-op">←</span> [<span class="tok-nu">7</span>, <span class="tok-nu">8</span>]
     let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-op">∞</span><span class="tok-op">&gt;</span> open <span class="tok-op">←</span> plain
     let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span> sized <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-    let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">3</span><span class="tok-op">&gt;</span> same <span class="tok-op">←</span> sized
+    let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">3</span><span class="tok-op">&gt;</span> same <span class="tok-op">←</span> copy sized
     print open
     print same
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>1

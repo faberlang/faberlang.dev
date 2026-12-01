@@ -77,7 +77,7 @@ main {
 <span class="tok-co"># EXPECTED OUTPUT:</span>
 <span class="tok-co">#   Smoke asserts exit 0 only.</span>
 
-import from <span class="tok-st">"norma:time"</span> tempus
+import from <span class="tok-st">"norma:time"</span> let tempus
 
 fn epoch_wire(instant t) <span class="tok-op">→</span> string {
     return t ↦ string
@@ -118,7 +118,7 @@ main {
     let instant seconds <span class="tok-op">←</span> fine ↦ instant
     assert (seconds ↦ string) <span class="tok-op">≡</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span> panic <span class="tok-st">"narrow to seconds strips sub-second wire"</span>
     let instant<span class="tok-op">&lt;</span>ms<span class="tok-op">&gt;</span> wider <span class="tok-op">←</span> secunda ↦ instant<span class="tok-op">&lt;</span>ms<span class="tok-op">&gt;</span>
-    assert wider <span class="tok-op">≤</span> millis panic <span class="tok-st">"cross-precision comparison at coarser operand"</span>
+    assert wider ≼ millis panic <span class="tok-st">"cross-precision comparison at coarser operand"</span>
 
 <span class="tok-co">    # --- wire emit and parse-back through a value (same instant) ---</span>
     let string wire <span class="tok-op">←</span> epoch_wire(parsed)

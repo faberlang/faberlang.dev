@@ -13,40 +13,43 @@ Latin spellings are accepted lookups; the documented spelling is English.
 
 ## Keywords
 
+- [<](<.md) — Declares a type alias.
+- [>](>.md) — Declares a type alias.
 - [all](all.md) — Marks a test hook as applying to every case.
 - [args](args.md) — Binds command-line arguments for an entry point.
 - [as](as.md) — Introduces an alias name.
 - [assert](assert.md) — Asserts that a condition is true at runtime.
 - [async](async.md) — Callable posture for asynchronous finite functions.
-- [async_generator](async_generator.md) — Callable posture for asynchronous stream functions.
-- [async_main](async_main.md) — Declares the asynchronous program entry point.
 - [async_setup](async_setup.md) — Registers an async before-each test hook.
 - [async_teardown](async_teardown.md) — Registers an async after-each test hook.
-- [await](await.md) — Awaits a promissum and discards the success value.
-- [await_const](await_const.md) — Awaits a promissum and binds an immutable name.
-- [await_var](await_var.md) — Awaits a promissum and binds a mutable name.
+- [at](at.md) — One shared at [i] coordinate on a lockstep list walk.
+- [await](await.md) — Awaits a `promise` and discards the success value.
+- [axis](axis.md) — A size-generic kernel reduces along an axis of a tensor whose extents are fixed per instantiation.
 - [batch](batch.md) — do batch defers recoverable kernel errors to its owning catch.
-- [before](before.md) — Creates an exclusive range with a Latin keyword.
-- [bool](bool.md) — Primitive types bivalens, vacuum, and ignotum.
+- [bool](bool.md) — Primitive types `bool`, `void`, and `unknown`.
 - [break](break.md) — Breaks out of the innermost loop.
-- [call](call.md) — ad opens a sermo endpoint and materializes the stream with an explicit conversio target.
-- [case](case.md) — Introduces a branch inside an elige or discerne statement.
+- [call](call.md) — `call` opens a `channel` endpoint and materializes the stream with an explicit `conversion` target.
+- [case](case.md) — Introduces a branch inside a `switch` or `match` statement.
 - [catch](catch.md) — Starts a catch block.
 - [class](class.md) — Declares a concrete type with fields and methods.
+- [column](column.md) — Declares one typed column inside a schema body (experimental).
 - [comptime](comptime.md) — Computes a module constant's value at build time.
-- [const](const.md) — Declares an immutable binding.
+- [const](const.md) — Declares a compile-time constant.
 - [continue](continue.md) — Continues with the next loop iteration.
-- [cursor](cursor.md) — Compatibility annotation for stream/generator posture.
+- [cursor](cursor.md) — The generator posture word marks a synchronous stream function.
 - [debug](debug.md) — Writes a debug value to standard error.
-- [default](default.md) — Starts the default branch of an elige or discerne statement.
+- [default](default.md) — Starts the default branch of a `switch` or `match` statement.
 - [describe](describe.md) — Groups related test cases into a named suite.
 - [description](description.md) — Attaches a description string to CLI metadata.
+- [device](device.md) — A checked device region: `do device { … } catch e { … }` holds kernel launches that stay on the device, with one fault report at the block exit.
 - [do](do.md) — Starts a scoped do-while style loop.
 - [elif](elif.md) — Adds an else-if branch after a previous si branch.
+- [eligible](eligible.md) — Eligible blocks retain regular do control flow while marking active placement permission.
 - [else](else.md) — Runs the fallback branch when preceding conditional branches do not match.
 - [embed](embed.md) — Embeds a package file into a module constant at build time.
 - [enum](enum.md) — Declares an enumeration.
 - [errors](errors.md) — Marks a function parameter or binding as carrying an error value.
+- [exclusive](exclusive.md) — Creates an exclusive range with the English `exclusive` keyword.
 - [exit](exit.md) — Sets the exit code or exit expression for an entry point.
 - [expect_failure](expect_failure.md) — Defines a single test case and its modifiers.
 - [false](false.md) — Represents the false boolean value and can prefix a falsity check.
@@ -60,11 +63,13 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [global](global.md) — Marks an option or operand as global.
 - [guard](guard.md) — Groups early-exit guard checks before the main body of a function.
 - [if](if.md) — Starts a conditional branch that runs when its condition is true.
-- [implements](implements.md) — Declares that a type implements one or more implendum contracts.
+- [implements](implements.md) — Declares that a type implements one or more `interface` contracts.
 - [import](import.md) — Imports names from another module or package source.
+- [inclusive](inclusive.md) — Creates an inclusive range with the English `inclusive` keyword.
 - [instant](instant.md) — Absolute point-in-time primitive with precision contract.
 - [int](int.md) — Primitive integer number type.
 - [interface](interface.md) — Declares a behavioral contract with method signatures.
+- [internal](internal.md) — Member privacy: `@ private` is module-scoped, `@ internal` is package-scoped, and construction literals require every instance field to be visible.
 - [is](is.md) — Tests whether a value's runtime type is a given type.
 - [lambda](lambda.md) — Declares or explains an inline closure expression; compact ∴ syntax is preferred for new code.
 - [let](let.md) — Declares an inferred immutable local.
@@ -83,17 +88,19 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [only_in](only_in.md) — Restricts a test to a named environment or target.
 - [operand](operand.md) — Declares a CLI operand annotation.
 - [option](option.md) — Declares a CLI option annotation.
-- [optional](optional.md) — Marks a named declaration slot (parameter or genus field) as voluntary — the caller or provider may omit the value.
+- [optional](optional.md) — Marks a named declaration slot (parameter or `class` field) as voluntary — the caller or provider may omit the value.
 - [options](options.md) — Binds CLI options metadata to a function declaration.
+- [page](page.md) — `page` marks a page-aligned buffer generic type parameter; it cannot be combined with a `@ radix type` bound.
 - [panic](panic.md) — Raises a fatal error or panic.
 - [pass](pass.md) — Marks an explicit no-op statement.
+- [print](print.md) — Diagnostic output severities: nota, vide, and mone.
 - [private](private.md) — Marks a declaration as module-private (the default tier).
 - [promise](promise.md) — Promise-like result type associated with async finite functions.
 - [protected](protected.md) — Reserved visibility annotation rejected by semantic analysis.
 - [public](public.md) — Marks an import as re-exported from the current module.
-- [range](range.md) — Selects numeric range iteration in an itera loop.
+- [range](range.md) — Selects numeric range iteration in a `for` loop.
 - [read](read.md) — Reads input from the active input stream.
-- [readonly](readonly.md) — Marks a function as non-mutating.
+- [readonly](readonly.md) — Constrains a function not to mutate its receiver or parameters.
 - [record](record.md) — Labeled ad-hoc record type: construction, .name access, objectPattern, and holes.
 - [ref](ref.md) — Introduces borrowed iteration or borrowed parameters.
 - [reject](reject.md) — Reject a condition or throw a recoverable error.
@@ -101,8 +108,8 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [require](require.md) — Require a condition or throw a recoverable error.
 - [rest](rest.md) — Collects remaining parameters, operands, or extracted fields.
 - [return](return.md) — Returns a value from a function.
-- [return_await](return_await.md) — Awaits a promissum and returns its success value from a fiet body.
-- [selective_import](selective_import.md) — Selective imports bind exported members by name: one exported value or type per fixum local, with the imported file interface supplying the complete type.
+- [schema](schema.md) — Declares an application-owned relational heading (experimental).
+- [selective_import](selective_import.md) — Selective imports bind exported members by name with a braced object pattern.
 - [self](self.md) — Refers to the current instance inside a method.
 - [set](set.md) — Generic set collection type.
 - [setup](setup.md) — Registers a before-each test hook.
@@ -118,17 +125,18 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [timeout](timeout.md) — Sets a wall-clock timeout in seconds for a test modifier.
 - [todo](todo.md) — Marks a test case as pending future work with a reason.
 - [true](true.md) — Represents the true boolean value and can prefix a truthiness check.
-- [tuple](tuple.md) — Labeled iuncta elements: type args, construction, member access, objectPattern, and holes.
+- [tuple](tuple.md) — Labeled `tuple` elements: type args, construction, member access, objectPattern, and holes.
 - [type](type.md) — Declares a type alias.
 - [union](union.md) — Declares a tagged union with variant payloads.
-- [unknown](unknown.md) — Primitive types bivalens, vacuum, and ignotum.
-- [until](until.md) — Creates an inclusive range with a Latin keyword.
+- [unknown](unknown.md) — Primitive types `bool`, `void`, and `unknown`.
 - [variant](variant.md) — Constructs a tagged union variant.
 - [void](void.md) — Primitive no-value return type.
 - [warn](warn.md) — Writes a warning message.
 - [while](while.md) — Repeats a block while a condition remains true.
+- [word](word.md) — `word` marks a word-aligned generic type parameter; it cannot be combined with a `@ radix type` bound.
 - [write](write.md) — Writes a value to standard output.
 - [yield](yield.md) — Yields one value from a generator.
+- [∩](∩.md) — Bounds a type parameter by the intersection of two contracts.
 - [∪](∪.md) — Declares a type alias.
 
 ## Operators
@@ -136,7 +144,7 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [!(](!(.md) — Asserted member, index, and call access on known-present values.
 - [!.](!..md) — Asserted member, index, and call access on known-present values.
 - [![](![.md) — Asserted member, index, and call access on known-present values.
-- [=](=.md) — Assigns a value to a binding, field, or assignable expression.
+- [=](=.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
 - [?(](?(.md) — A `?(` call runs only when the function value is present, and gives `none` when it is absent.
 - [?.](?..md) — Null-safe member, index, and call access.
 - [?[](?[.md) — Null-safe member, index, and call access.
@@ -149,45 +157,73 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [modulus<u8>](modulus<u8>.md) — Unsigned 8-bit modular-word arithmetic and bit-pattern edges.
 - [non est](non est.md) — Bitwise or and est-negation operators.
 - [or](or.md) — Combines boolean expressions with logical or.
+- [saturating<W, 0 ‥ ROWS>](saturating<W, 0 ‥ ROWS>.md) — A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
 - [saturating<W, lo ‥ hi>](saturating<W, lo ‥ hi>.md) — A range as the second argument of saturating: a store clamps into the range, not only into the width.
+- [Sink<T> ⇇ T](Sink<T> ⇇ T.md) — Sink-into writes one exactly typed item with ⇇, the operator form of sink.sink(item).
 - [then](then.md) — Introduces a compact statement consequent.
+- [trapping<W, 0 ‥ ROWS>](trapping<W, 0 ‥ ROWS>.md) — A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
 - [trapping<W, lo ‥ hi>](trapping<W, lo ‥ hi>.md) — A range as the second argument of trapping: a store inside the range keeps its value, a store outside it traps.
 - [whole-width range](whole-width range.md) — The existing store-policy spellings are the whole-width range: saturating<u8> is saturating<u8, 0 … 255>, u8 is trapping<u8, 0 … 255>.
+- [wrapping](wrapping.md) — Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
+- [wrapping<W, 0 ‥ ROWS>](wrapping<W, 0 ‥ ROWS>.md) — A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
 - [wrapping<W, lo ‥ hi>](wrapping<W, lo ‥ hi>.md) — A range as the second argument of wrapping: a store wraps around the range, offset by its low end.
 - [§](§.md) — String-template substitution holes inside quoted literals.
-- [¬](¬.md) — Bitwise and, or, xor, not, and shifts on numerus operands.
-- [·](·.md) — Glyph inner product: vector · vector reduces to a scalar dot product.
+- [¬](¬.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
+- [¶](¶.md) — Format operator: value ¶ "spec" renders a number, `string`, or `instant` as `string`.
 - [×](×.md) — Glyph cross product: width-3 vectors × multiply into the perpendicular vector.
-- [‥](‥.md) — Half-open and inclusive range endpoints in itera ab and ∈.
-- […](….md) — Half-open and inclusive range endpoints in itera ab and ∈.
-- [←](←.md) — Assigns a value to a binding, field, or assignable expression.
-- [↑](↑.md) — Postfix increment statement for a mutable numerus place.
+- [÷](÷.md) — Tensor division semantics: floored integer ⊘, / and %, exact ÷ into float, IEEE float division by zero.
+- [π](π.md) — The math constant π: an exact real that rounds once into the width that stores it.
+- [‥](‥.md) — Half-open and inclusive range endpoints in `for` `range` and ∈.
+- […](….md) — Half-open and inclusive range endpoints in `for` `range` and ∈.
+- [←](←.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- [↑](↑.md) — Postfix increment statement for a mutable `int` place.
 - [→](→.md) — Success return type and recoverable alternate-exit type in function signatures.
-- [↓](↓.md) — Postfix increment statement for a mutable numerus place.
+- [↓](↓.md) — Postfix increment statement for a mutable `int` place.
+- [↞](↞.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- [↠](↠.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [↢](↢.md) — Awaits a `promise` while initializing an ordinary binding.
 - [↤](↤.md) — Conversion-directed assignment: evaluate the right side, convert it to the statically known type of the left place through the ↦ route, then assign.
-- [↦](↦.md) — Converts a value with explicit runtime parsing or coercion semantics.
+- [↦](↦.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
 - [⇇](⇇.md) — Copy-into: target ⇇ value writes every value of a tensor into the existing storage of another tensor; storage identity is preserved and ← only ever rebinds a name.
-- [⇐](⇐.md) — Bitwise and, or, xor, not, and shifts on numerus operands.
-- [⇒](⇒.md) — Bitwise and, or, xor, not, and shifts on numerus operands.
-- [⇜](⇜.md) — Sink-into writes one exactly typed item with ⇜, the operator form of sink.sink(item).
+- [⇐](⇐.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
+- [⇒](⇒.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [⇥](⇥.md) — Success return type and recoverable alternate-exit type in function signatures.
+- [∇](∇.md) — Postfix ∇ parses a gradient request with optional selected places, but semantic support is not implemented.
 - [∈](∈.md) — Checks whether a value appears in a collection.
-- [∧](∧.md) — Bitwise and, or, xor, not, and shifts on numerus operands.
+- [∉](∉.md) — Checks whether a value appears in a collection.
+- [√](√.md) — Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
+- [∛](∛.md) — Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
+- [∜](∜.md) — Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
+- [∧](∧.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [∨](∨.md) — Bitwise or and est-negation operators.
 - [∴](∴.md) — Compact consequent after si/dum heads via ergo, with ∴ reserved for closure bodies.
-- [∷](∷.md) — Converts a value with explicit runtime parsing or coercion semantics.
-- [≡](≡.md) — Equality and ordering comparisons returning bivalens.
-- [≢](≢.md) — Equality and ordering comparisons returning bivalens.
-- [≤](≤.md) — Equality and ordering comparisons returning bivalens.
-- [≥](≥.md) — Equality and ordering comparisons returning bivalens.
+- [∷](∷.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [≅](≅.md) — Numeric value equality (≅) after promotion join — exact, not fuzzy float.
+- [≇](≇.md) — Numeric value equality (≅) after promotion join — exact, not fuzzy float.
+- [≈](≈.md) — `≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.
+- [≉](≉.md) — `≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.
+- [≡](≡.md) — Equality and ordering comparisons returning `bool`.
+- [≢](≢.md) — Equality and ordering comparisons returning `bool`.
+- [≺](≺.md) — Whole-string ordering on text compares Unicode code points.
+- [≻](≻.md) — Whole-string ordering on text compares Unicode code points.
+- [≼](≼.md) — Inclusive less-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
+- [≽](≽.md) — Inclusive greater-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
+- [⊓](⊓.md) — Maximum/minimum infix operators on scalars, lists, and tensors, including chained clamp syntax.
+- [⊔](⊔.md) — Maximum/minimum infix operators on scalars, lists, and tensors, including chained clamp syntax.
 - [⊗](⊗.md) — Glyph outer product: vector ⊗ vector yields the rank-summed matrix of pairwise products.
-- [⊘](⊘.md) — Assigns a value to a binding, field, or assignable expression.
+- [⊘](⊘.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
 - [⊙](⊙.md) — Glyph Hadamard: identical-shape elementwise product on vectors, matrices, and tensors.
-- [⊚](⊚.md) — Assigns a value to a binding, field, or assignable expression.
-- [⊛](⊛.md) — Assigns a value to a binding, field, or assignable expression.
-- [⊜](⊜.md) — Assigns a value to a binding, field, or assignable expression.
-- [⊥](⊥.md) — Converts a value with explicit runtime parsing or coercion semantics.
-- [⊻](⊻.md) — Bitwise and, or, xor, not, and shifts on numerus operands.
+- [⊚](⊚.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- [⊛](⊛.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- [⊜](⊜.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- [⊥](⊥.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [⊺](⊺.md) — Postfix ⊺ transpose: rank-2 tensor [M,N] becomes [N,M].
+- [⊻](⊻.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
+- [⋅](⋅.md) — Glyph inner product: vector ⋅ vector reduces to a scalar dot product.
+- [⌈](⌈.md) — Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
+- [⌉](⌉.md) — Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
+- [⌊](⌊.md) — Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
+- [⌋](⌋.md) — Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
 - [✓](✓.md) — The value conditional: c ✓ a ✗ b, one level only.
 
 ## Annotations
@@ -197,48 +233,61 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [cli](cli.md) — CLI root with options, operands, subcommands, and module mounts.
 - [command](command.md) — CLI root with options, operands, subcommands, and module mounts.
 - [commands](commands.md) — CLI root with options, operands, subcommands, and module mounts.
-- [future](future.md) — Compatibility annotation for asynchronous posture.
 - [unstable](unstable.md) — Marks an interface method as planned but unavailable for a target.
 - [version](version.md) — Attaches a version string to a CLI root.
 
 ## Literals
 
+- [forma](forma.md) — Captured backtick templates for bound payloads.
 - [null](null.md) — Null literal and nullable union bindings.
-- [reshape](reshape.md) — Captured backtick templates for bound payloads.
+- [∞](∞.md) — Non-finite floating-point literals with contextual width, unary negation, and fail-closed integer contexts.
 
 ## Modifiers
 
+- [free](free.md) — Marks a closure or function type as capture-free.
+- [pure](pure.md) — Marks a function, closure, or function type as effect-free.
 - [throws](throws.md) — Marks a function as able to throw along a recoverable channel.
 
 ## Types
 
 - [atomic](atomic.md) — atomic<i32> operations are storage-sensitive compiler-owned methods.
 - [bench](bench.md) — Marks a test for metered or measured execution.
-- [block-string](block-string.md) — Block textus literals with embedded quotes and newlines.
+- [block-string](block-string.md) — Block `string` literals with embedded quotes and newlines.
 - [f16](f16.md) — the bare `f16` type-position width marker.
 - [first](first.md) — Marks a test for metered or measured execution.
-- [guillemet](guillemet.md) — Guillemet textus literals: quotes and apostrophes need no escape.
+- [guillemet](guillemet.md) — Guillemet `string` literals: quotes and apostrophes need no escape.
 - [matrix](matrix.md) — matrix<T, [R, C]> is a register-class type distinct from tensor.
 - [named-holes](named-holes.md) — Named template holes, positional rendering, and forma capture.
-- [none](none.md) — The absent-member type: none (la nihil) is the type, null (la nulla) is its value.
-- [string](string.md) — Short quoted textus string literals and template application.
+- [none](none.md) — The absent-member type: `none` is the type, `null` is its value.
+- [string](string.md) — Short quoted `string` literals and template application.
 - [take_last](take_last.md) — Marks a test for metered or measured execution.
-- [tensor](tensor.md) — tensor<T, Figura> declaration shell with rank-0 vacua.
+- [tensor](tensor.md) — tensor<T, Figura> declaration shell with a rank-0 `empty` shape.
+- [trap](trap.md) — The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
 - [trapped](trapped.md) — The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
 - [vector](vector.md) — vector type declarations: long form and vf32 sugar.
 
 ## Concepts
 
+- [bits](bits.md) — A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
+- [copy](copy.md) — D-6: a copy parameter receives a deep duplicate at entry; the caller's value is untouched.
 - [manifest](manifest.md) — faber.toml package metadata for build, run, and test.
+- [own](own.md) — An own parameter is the callee's own value: it is writable by method call, field store, reassignment, and element store.
 - [prae](prae.md) — Angle-bracket generic parameters on functions and declarations.
-- [reducta-first](reducta-first.md) — First-match reduction: reducta via prima ex <tensor> sit x { redde <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
-- [sum](sum.md) — Sequential sum-reduce expression: reducta via summa ex <tensor> apud [i] sit s.
+- [reducta-first](reducta-first.md) — First-match reduction: `reduce` via `first` ex <tensor> `let` x { `return` <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
+- [signed](signed.md) — The Latin markers `signed` and `unsigned` constrain generic type parameters to fixed signed and unsigned integer widths.
+- [sum](sum.md) — Sequential sum-reduce expression: `reduce` via `sum` ex <tensor> apud [i] `let` s.
 - [targets](targets.md) — Compilation backends listed by faber targets or radix targets.
-- [thread](thread.md) — Distributed reducta via summa ex … filum kernel inside @ nucleum.
+- [thread](thread.md) — Distributed `reduce` via `sum` ex … `thread` reduction inside an @ `kernel`.
+- [unsigned](unsigned.md) — The Latin markers `signed` and `unsigned` constrain generic type parameters to fixed signed and unsigned integer widths.
+- [∀](∀.md) — Reduction glyphs compute sums, products, and all-or-any predicates over a source.
+- [∃](∃.md) — Reduction glyphs compute sums, products, and all-or-any predicates over a source.
+- [∏](∏.md) — Reduction glyphs compute sums, products, and all-or-any predicates over a source.
+- [∑](∑.md) — Reduction glyphs compute sums, products, and all-or-any predicates over a source.
 
 ## Conversions
 
-- [Bits](Bits.md) — The Bits conversio hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
+- [Bits](Bits.md) — The Bits `conversion` hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
 - [finite](finite.md) — finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0), never via x ≢ x.
+- [via](via.md) — A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The clause binds tighter than the ⊥ default and chains.
 
 Fetch list: https://faberlang.dev/agents/index.md

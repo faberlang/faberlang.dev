@@ -1,6 +1,6 @@
 # tuple
 
-Labeled tuple elements: type args, construction, member access, objectPattern, and holes.
+Labeled `tuple` elements: type args, construction, member access, objectPattern, and holes.
 
 **Term** `tuple` · **Section** KEYWORDS
 

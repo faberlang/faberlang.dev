@@ -19,10 +19,10 @@ incipit {
 
 ## Async entry point {#async}
 
-`incipiet` — "it will begin". Use it when the program awaits anything.
+`incipit fiet` — use it when the program awaits anything.
 
 ```faber locale-tabs
-incipiet {
+incipit fiet {
     nota "async ready"
 }
 ```

@@ -1,0 +1,45 @@
+# wrapping<W, 0 ‥ ROWS>
+
+A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
+
+**Term** `wrapping<W, 0 ‥ ROWS>` · **Section** OPERATORS
+
+## Syntax
+
+```
+trapping<i32, 0 ‥ ROWS>
+```
+
+## What this teaches
+
+- `const size ROWS = 8` at module scope is a static size; naming it as an end binds the range to that snapshot, so `trapping<i32, 0 ‥ ROWS>` is `0 ‥ 8`.
+- An affine size term writes an interior: `1 ‥ ROWS - 1` is `1 ‥ 7`.
+- Every policy takes the form, and its ordinary store rule applies to the resolved range: trapping checks, wrapping wraps, saturating clamps. A size witness ends the range at run time instead of snapshotting it: a `size` parameter (`fn keep<size A>(trapping<i32, 0 ‥ A> row, …)`) or a write-once `let size N ← n`. The type checks, an index proves against the witness, and a store applies the policy to the run-time ends on the Cranelift runner and the Rust target (trapping checks, wrapping reduces modulo the witnessed span, saturating clamps). An ordinary value name is `ranged_policy_bound_value_name`; the interpreter and other emitters still refuse the type by name.
+
+## Example
+
+```fab
+const size ROWS = 8
+
+main {
+    # trapping: 3 is inside 0‥8, and 4 is inside 1‥7.
+    let trapping<i32, 0 ‥ ROWS> row ← 3
+    let trapping<i32, 1 ‥ ROWS - 1> interior ← 4
+    print row
+    print interior
+    # wrapping: 11 wraps around a ring of eight, and around 1‥7 offset by 1.
+    let wrapping<u32, 0 ‥ ROWS> ring ← 11
+    let wrapping<u32, 1 ‥ ROWS - 1> band ← 11
+    print ring
+    print band
+    # saturating: 20 clamps at 7, and at the top of 1‥7.
+    let saturating<u32, 0 ‥ ROWS> capped ← 20
+    let saturating<u32, 1 ‥ ROWS - 1> clamped ← 20
+    print capped
+    print clamped
+}
+```
+
+See also: [`trapping<W, lo ‥ hi>`](trapping<W, lo ‥ hi>.md), [`wrapping<W, lo ‥ hi>`](wrapping<W, lo ‥ hi>.md), [`saturating<W, lo ‥ hi>`](saturating<W, lo ‥ hi>.md), [`comptime`](comptime.md).
+
+Fetch list: https://faberlang.dev/agents/index.md

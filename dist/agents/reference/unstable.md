@@ -42,7 +42,7 @@ Calls to @ nondum methods fail semantic check (SEM017); do not invoke here.
 ```fab
 interface tempus {
     @ unstable { target = rs, ratio = "timer handles are not implemented yet" }
-    fn siste(int handle) → void
+    fn stop(int handle) → void
 }
 
 main {

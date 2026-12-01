@@ -14,7 +14,7 @@
 <span class="tok-co"># See also:</span>
 <span class="tok-co"># =============================================================================</span>
 
-import from <span class="tok-st">"norma:json"</span> json
+import from <span class="tok-st">"norma:json"</span>
 
 @ json
 class Payload {
@@ -33,6 +33,7 @@ main {
     print payload.name
     print wire
     print tentativa
+
     do {
         let json reparsed <span class="tok-op">←</span> json.parse(wire)
         let Payload roundtrip <span class="tok-op">←</span> reparsed ↦ Payload

@@ -15,11 +15,9 @@
 <span class="tok-co">#   • ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes</span>
 <span class="tok-co">#     both non-finite classes from finite().</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># Known residual (pinned, current behavior): the runner seam re-canonicalizes</span>
-<span class="tok-co"># non-canonical NaN spellings (0xFE00 → 0x7E00 for f16, per the bits-f16 goal</span>
-<span class="tok-co"># ledger residual; bits-conversio.fab:20 precedent). This exemplum therefore</span>
-<span class="tok-co"># pins only the canonical quiet-NaN payload, which round-trips identically on</span>
-<span class="tok-co"># both lanes.</span>
+<span class="tok-co"># Note: the f16 slot keeps a NaN's sign and payload (0xFE00 stays 0xFE00, no</span>
+<span class="tok-co"># re-canonicalization); this exemplum still pins only the canonical quiet-NaN</span>
+<span class="tok-co"># payload, which round-trips identically on both lanes.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
 <span class="tok-co">#   • NaN gate via `x ≢ x` — lane-dependent (NaN-total `≢` on the runner); read</span>
@@ -77,8 +75,7 @@ main {
     print nan(quiet_nan)
 
 <span class="tok-co">    # The canonical quiet NaN payload survives the round trip bit-identically</span>
-<span class="tok-co">    # on both lanes (the 0xFE00→0x7E00 re-canonicalization residual only</span>
-<span class="tok-co">    # touches non-canonical spellings — see the header note).</span>
+<span class="tok-co">    # on both lanes (see the header note).</span>
     let _ back <span class="tok-op">←</span> (quiet_nan ↦ b32) ↦ u32
     print back
     print back <span class="tok-op">≡</span> <span class="tok-nu">2143289344</span> ∷ u32

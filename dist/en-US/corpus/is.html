@@ -33,12 +33,15 @@
 
 fn explora(any x) <span class="tok-op">→</span> string {
     if x is none then return <span class="tok-st">"nihil est"</span>
+
     return <span class="tok-st">"aliud est"</span>
 }
 
 fn explora_bivalens(bool x) <span class="tok-op">→</span> string {
     if x <span class="tok-op">≡</span> true then return <span class="tok-st">"verum est"</span>
+
     if x <span class="tok-op">≡</span> false then return <span class="tok-st">"falsum est"</span>
+
     return <span class="tok-st">"aliud est"</span>
 }
 

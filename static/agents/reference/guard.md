@@ -41,6 +41,7 @@ fn divide(int a, int b) → int {
             return 0
         }
     }
+
     return a / b
 }
 
@@ -67,6 +68,7 @@ fn stringe(int value, int minimum, int maximum) → int {
             return maximum
         }
     }
+
     return value
 }
 

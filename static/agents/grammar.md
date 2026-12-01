@@ -9,8 +9,8 @@ These are the forms the other pages check.
 - A function is `fn name(int a) → int { return a }`. A `void` function uses a bare `return`.
 - The entry is `main { }` or `main args argv { }`.
 - Branches are `if`, `elif`, and `else`.
-- A list walk is `for from nums let item { }`. Lists walked together join with `and`: `for from xs and ys let x and y { }`. A condition loop is `while n ≺ 2 { }`.
-- Comparisons in these programs are `≺`, `≥`, `≡`, and `≢`.
+- A list walk is `for from nums let item { }`. Lists walked together join with `with`: `for from xs with ys let x with y { }`. A condition loop is `while n ≺ 2 { }`.
+- Comparisons in these programs are `≺`, `≽`, `≡`, and `≢`.
 - A missing `int` is `int ∪ none`. The missing value is `null`.
 - A list is `list<int>`. An empty list is `empty`.
 - A width is a bare marker, `i32` or `f32`, ascribed with `∷`. `b8` to `b64` are raw bits.

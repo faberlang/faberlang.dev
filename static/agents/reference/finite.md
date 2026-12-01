@@ -14,7 +14,7 @@ x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607
 
 - NaN detection must read the bit fields — exponent all-ones (0xFF) with a nonzero fraction — not rely on `x ≢ x`. The MIR runner seam is NaN-total for `≢` (value ≢ value never fires there), so a dtype.fab-style `x ≢ x then return false` finite() gate is undermined on that lane; the field-read gate below is lane-stable (native check + faber run agree).
 - `x ↦ b32 ↦ u32` gives the IEEE binary32 payload for inspection, and the canonical quiet NaN 0x7FC00000 survives the round trip bit-identically through both lanes (see conversion/bits-conversio.fab).
-- ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes both non-finite classes from finite(). Known residual (pinned, current behavior): the runner seam re-canonicalizes non-canonical NaN spellings (0xFE00 → 0x7E00 for f16, per the bits-f16 goal ledger residual; bits-conversio.fab:20 precedent). This exemplum therefore pins only the canonical quiet-NaN payload, which round-trips identically on both lanes.
+- ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes both non-finite classes from finite(). Note: the f16 slot keeps a NaN's sign and payload (0xFE00 stays 0xFE00, no re-canonicalization); this exemplum still pins only the canonical quiet-NaN payload, which round-trips identically on both lanes.
 
 ## Common mistakes
 
@@ -77,8 +77,7 @@ main {
     print nan(quiet_nan)
 
     # The canonical quiet NaN payload survives the round trip bit-identically
-    # on both lanes (the 0xFE00→0x7E00 re-canonicalization residual only
-    # touches non-canonical spellings — see the header note).
+    # on both lanes (see the header note).
     let _ back ← (quiet_nan ↦ b32) ↦ u32
     print back
     print back ≡ 2143289344 ∷ u32

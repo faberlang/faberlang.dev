@@ -29,11 +29,14 @@
 
 main {
     mut int attempt <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
     do {
         attempt <span class="tok-op">←</span> attempt <span class="tok-op">+</span> <span class="tok-nu">1</span>
+
         if attempt ≻ <span class="tok-nu">1</span> {
             throw <span class="tok-st">"simulated failure"</span>
         }
+
         print <span class="tok-st">"attempt §"</span>(attempt)
     }
     catch err {
@@ -88,9 +91,11 @@ fn custos_itera() <span class="tok-op">→</span> void {
 fn reicit(bool malum) <span class="tok-op">→</span> int ⇥ string {
     do {
         if malum { throw <span class="tok-st">"x"</span> }
+
         return <span class="tok-nu">1</span>
     } catch err {
         throw <span class="tok-st">"reicitur"</span>
     }
+
     return <span class="tok-nu">2</span>
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordcapecapefab-canonical-keyword">radix/corpus/reference/keyword/cape/cape.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectcapereceptio-declinefab-supporting-reject">radix/corpus/reference/reject/cape/receptio-decline.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/cape/cape.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

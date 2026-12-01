@@ -81,10 +81,10 @@ vel
     print inventum
 ✓ ✗ — value conditional, one level only
     let _ aetas ← 25
-    let _ condicio ← aetas ≥ 18 ✓ "adultus" ✗ "minor"
+    let _ condicio ← aetas ≽ 18 ✓ "adultus" ✗ "minor"
     print condicio
     let _ puncta ← 85
-    let _ gradus ← puncta ≥ 80 ✓ "B" ✗ "F"
+    let _ gradus ← puncta ≽ 80 ✓ "B" ✗ "F"
     print gradus
 Bit per bit
     let _ vexilla ← 10

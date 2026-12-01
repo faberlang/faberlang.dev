@@ -57,25 +57,15 @@ why = "same as `is`: the projected example fails `faber check --locale=en`, so t
 
 [[allow]]
 kind = "corpus-convert"
-subject = "radix/corpus/reference/keyword/fient/fient.fab"
-why = "faberlang/radix#2739: faber convert fails with CODEGEN006 on glued async keywords in 1.24/1.25; remove once the post-#2739 release lands"
+subject = "radix/corpus/reference/reject/page-param/page-param-radix-typus-reject.fab"
+why = "upstream radix 1.28.0 corpus fixture fails faber check with SEM008:radix_typus_bounded_param"
 
 [[allow]]
 kind = "corpus-convert"
-subject = "radix/corpus/reference/keyword/fiet/fiet.fab"
-why = "faberlang/radix#2739: faber convert fails with CODEGEN006 on glued async keywords in 1.24/1.25; remove once the post-#2739 release lands"
+subject = "radix/corpus/reference/method/sermo/sermo-close.fab"
+why = "upstream radix 1.28.0 corpus fixture emits WARN041:io_form_deprecated"
 
 [[allow]]
 kind = "corpus-convert"
-subject = "radix/corpus/reference/keyword/figendum/figendum.fab"
-why = "faberlang/radix#2739: faber convert fails with CODEGEN006 on glued async keywords in 1.24/1.25; remove once the post-#2739 release lands"
-
-[[allow]]
-kind = "corpus-convert"
-subject = "radix/corpus/reference/keyword/reddet/reddet.fab"
-why = "faberlang/radix#2739: faber convert fails with CODEGEN006 on glued async keywords in 1.24/1.25; remove once the post-#2739 release lands"
-
-[[allow]]
-kind = "corpus-convert"
-subject = "radix/corpus/reference/keyword/variandum/variandum.fab"
-why = "faberlang/radix#2739: faber convert fails with CODEGEN006 on glued async keywords in 1.24/1.25; remove once the post-#2739 release lands"
+subject = "radix/corpus/reference/reject/word-param/word-param-radix-typus-reject.fab"
+why = "upstream radix 1.28.0 corpus fixture fails faber check with SEM008:radix_typus_bounded_param"

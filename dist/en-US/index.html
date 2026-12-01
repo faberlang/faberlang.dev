@@ -52,6 +52,7 @@ capabilities.</p><h2 id="documentation">Documentation<a class="anchor" href="#do
 complete program and the meaning of every token in it.</p><h2 id="quick-example">Quick example<a class="anchor" href="#quick-example">#</a></h2><p>A simple function demonstrating key Faber patterns — type-first
 parameters, glyph return type, nullable union, and control flow:</p><pre class="faber-code"><code class="lang-faber">fn divide(int a, int b) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
     if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> then return null
+
     return a <span class="tok-op">/</span> b
 }</code></pre><h2 id="live-rendering">Live rendering<a class="anchor" href="#live-rendering">#</a></h2><p>The divide function above renders in your reader locale — the English
 reader spelling on this page. The compiler can render the same program in

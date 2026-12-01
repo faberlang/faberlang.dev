@@ -1,6 +1,6 @@
 # string
 
-Short quoted string string literals and template application.
+Short quoted `string` literals and template application.
 
 **Term** `string` · **Section** TYPES · **Also** `"..."`
 

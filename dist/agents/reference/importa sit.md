@@ -1,0 +1,8 @@
+# importa sit
+
+`importa sit` is another spelling of the entry documented at
+[`selective_import`](selective_import.md).
+
+Source: `faber explain selective_import`.
+
+Fetch list: https://faberlang.dev/agents/index.md

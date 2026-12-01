@@ -38,6 +38,7 @@ elige.expected
 main {
     # Text matching
     let string condicio ← "agens"
+
     switch condicio {
         case "pendens" {
             print "exspectat..."
@@ -52,6 +53,7 @@ main {
 
     # Numerus matching
     let int codex ← 200
+
     switch codex {
         case 200 {
             print "Recte"
@@ -66,10 +68,11 @@ main {
 
     # Multiple statements per case
     let string modus ← "opera"
+
     switch modus {
         case "labor" {
             print "modus laboris"
-            print "verba multa"
+            print "words multa"
         }
         case "opera" {
             print "modus operis"

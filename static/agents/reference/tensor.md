@@ -1,6 +1,6 @@
 # tensor
 
-tensor<T, Figura> declaration shell with rank-0 empty.
+tensor<T, Figura> declaration shell with a rank-0 `empty` shape.
 
 **Term** `tensor` · **Section** TYPES
 

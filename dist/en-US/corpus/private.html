@@ -35,75 +35,101 @@ fn privatum() <span class="tok-op">→</span> string {
 main {
     print privatum()
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>privata
-</code></pre><h3 id="radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/call-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">#</a></h3><p>Calling a <code>@ private</code> method from outside the type's own methods is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># private — private method call from outside the type</span>
+</code></pre><h3 id="radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/call-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">#</a></h3><p>Calling a <code>@ private</code> method from another module is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># private — private method call from another module</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># A `@ private` method is callable only from the type's own methods.</span>
-<span class="tok-co"># Outside the type the call is a check error: route callers through a</span>
-<span class="tok-co"># public method instead.</span>
+<span class="tok-co"># A `@ private` method is callable only inside its defining module.</span>
+<span class="tok-co"># Calling it from another module is a check error: route callers through</span>
+<span class="tok-co"># a public method instead.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Calling a private method from outside the type (`v.secret()`).</span>
+<span class="tok-co">#   • Calling a private method from another module (`v.secret()`).</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># See also: private, class</span>
 <span class="tok-co"># =============================================================================</span>
 
-class V {
-    mut int a
-    @ private
-    fn secret() <span class="tok-op">→</span> int { return <span class="tok-nu">1</span> }
-    fn open() <span class="tok-op">→</span> int { return self.secret() }
-}
+import from <span class="tok-st">"./vault"</span> let vault
 
 main {
-    let V v <span class="tok-op">←</span> V { a <span class="tok-op">=</span> <span class="tok-nu">1</span> }
-    print v.open()
+    let vault.V v <span class="tok-op">←</span> vault.make(<span class="tok-nu">1</span>)
+    print v.get()
     print v.secret()
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/read-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">#</a></h3><p>Reading a <code>@ private</code> field from outside the type's own methods is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># private — private field read from outside the type</span>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivataconstruct-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/construct-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivataconstruct-rejectfab-supporting-reject">#</a></h3><p>Constructing a class with a <code>@ private</code> field from another module is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># private — constructing a class with a private field from another module</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># A `@ private` field is reachable only from the type's own methods.</span>
-<span class="tok-co"># Outside the type it is not part of the surface: expose a method that</span>
-<span class="tok-co"># returns what callers need instead of reaching into the field.</span>
+<span class="tok-co"># A construction literal `Class { ... }` is legal only where every instance</span>
+<span class="tok-co"># field of `Class` is visible. When a field is `@ private`, callers outside</span>
+<span class="tok-co"># the defining module must construct values through an exported constructor</span>
+<span class="tok-co"># function instead.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Reading a private field from outside the type (`v.a`).</span>
+<span class="tok-co">#   • Constructing an imported class with private fields directly (`vault.V { ... }`).</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># See also: private, class</span>
 <span class="tok-co"># =============================================================================</span>
 
-class V {
-    @ private
-    mut int a
-    fn get() <span class="tok-op">→</span> int { return self.a }
-}
+import from <span class="tok-st">"./vault"</span> let vault
 
 main {
-    let V v <span class="tok-op">←</span> V { a <span class="tok-op">=</span> <span class="tok-nu">1</span> }
+    let vault.V v <span class="tok-op">←</span> vault.V { a <span class="tok-op">=</span> <span class="tok-nu">1</span>, open <span class="tok-op">=</span> <span class="tok-nu">2</span> }
+    print v.get()
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivatafrom-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/from-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivatafrom-rejectfab-supporting-reject">#</a></h3><p>Updating a class with a <code>@ private</code> field via <code>from</code> in another module is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># private — `from` update on a class with a private field from another module</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># `Class { ... } from source` requires every instance field of `Class` to be</span>
+<span class="tok-co"># visible, even when only public fields appear in the override list. Otherwise</span>
+<span class="tok-co"># an external caller could mutate a public field while leaving private derived</span>
+<span class="tok-co"># state stale.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Using `Class { public_field = v } from src` across a module boundary when</span>
+<span class="tok-co">#     `Class` holds `@ private` fields.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: private, class</span>
+<span class="tok-co"># =============================================================================</span>
+
+import from <span class="tok-st">"./vault"</span> let vault
+
+main {
+    let vault.V v <span class="tok-op">←</span> vault.make(<span class="tok-nu">1</span>)
+    let vault.V updated <span class="tok-op">←</span> vault.V { open <span class="tok-op">=</span> <span class="tok-nu">2</span> } from v
+    print updated.get()
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/read-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">#</a></h3><p>Reading a <code>@ private</code> field from another module is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># private — private field read from another module</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># A `@ private` field is reachable only inside its defining module.</span>
+<span class="tok-co"># Reading it from an importing module is a check error: expose a public</span>
+<span class="tok-co"># method or helper in the defining module instead.</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># Common mistakes:</span>
+<span class="tok-co">#   • Reading a private field from another module (`v.a`).</span>
+<span class="tok-co">#</span>
+<span class="tok-co"># See also: private, class</span>
+<span class="tok-co"># =============================================================================</span>
+
+import from <span class="tok-st">"./vault"</span> let vault
+
+main {
+    let vault.V v <span class="tok-op">←</span> vault.make(<span class="tok-nu">1</span>)
     print v.get()
     print v.a
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/write-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">#</a></h3><p>Storing to a <code>@ private</code> field from outside the type's own methods is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># private — private field store from outside the type</span>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/write-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">#</a></h3><p>Storing to a <code>@ private</code> field from another module is a check error.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># private — private field store from another module</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># A `@ private` field is writable only from the type's own methods.</span>
-<span class="tok-co"># Outside the type a store is a check error even when the binding is</span>
-<span class="tok-co"># `mut`: an exported method is the way to change private state.</span>
+<span class="tok-co"># A `@ private` field is writable only inside its defining module.</span>
+<span class="tok-co"># From another module a store is a check error even when the binding is</span>
+<span class="tok-co"># `mut`: call a public method or module helper to change private state.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Storing to a private field from outside the type (`v.a ← 4`).</span>
+<span class="tok-co">#   • Storing to a private field from another module (`v.a ← 4`).</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># See also: private, class</span>
 <span class="tok-co"># =============================================================================</span>
 
-class V {
-    @ private
-    mut int a
-    fn set(int x) <span class="tok-op">→</span> void { self.a <span class="tok-op">←</span> x }
-    fn get() <span class="tok-op">→</span> int { return self.a }
-}
+import from <span class="tok-st">"./vault"</span> let vault
 
 main {
-    mut V v <span class="tok-op">←</span> V { a <span class="tok-op">=</span> <span class="tok-nu">1</span> }
+    mut vault.V v <span class="tok-op">←</span> vault.make(<span class="tok-nu">1</span>)
     v.a <span class="tok-op">←</span> <span class="tok-nu">4</span>
     print v.get()
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordprivataprivatafab-canonical-keyword">radix/corpus/reference/keyword/privata/privata.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/call-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/read-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/write-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/privata/privata.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordprivataprivatafab-canonical-keyword">radix/corpus/reference/keyword/privata/privata.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivatacall-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/call-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivataconstruct-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/construct-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivatafrom-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/from-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivataread-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/read-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectprivatawrite-rejectfab-supporting-reject">radix/corpus/reference/reject/privata/write-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/privata/privata.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

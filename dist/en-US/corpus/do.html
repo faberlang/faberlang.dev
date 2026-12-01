@@ -37,9 +37,11 @@ main {
 
 <span class="tok-co">    # throw on second attempt; catch recovers and prints err.nuntius</span>
     mut int attempts <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
     do {
         attempts <span class="tok-op">←</span> attempts <span class="tok-op">+</span> <span class="tok-nu">1</span>
         print <span class="tok-st">"Attempt §"</span>(attempts)
+
         if attempts <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
             throw <span class="tok-st">"Simulated failure"</span>
         }
@@ -67,6 +69,7 @@ Attempt 1
 
 main {
     mut int i <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
     do {
         i <span class="tok-op">←</span> i <span class="tok-op">+</span> <span class="tok-nu">1</span>
     } while i ≺ <span class="tok-nu">3</span> catch e {

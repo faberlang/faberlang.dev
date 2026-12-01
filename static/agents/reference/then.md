@@ -37,13 +37,15 @@ Validation and grading lines for sample x, aetas, and puncta values.
 main {
     # then replaces a one-statement block body
     let _ x ← 10
+
     if x ≻ 5 {
         print "x magnum est"
     }
 
     # else then pairs else with a single consequent
     let _ aetas ← 25
-    if aetas ≥ 18 {
+
+    if aetas ≽ 18 {
         print "adultus"
     }
     else {
@@ -52,7 +54,8 @@ main {
 
     # Two-way one-liner (85 < 90 → "not A")
     let _ puncta ← 85
-    if puncta ≥ 90 {
+
+    if puncta ≽ 90 {
         print "A"
     }
     else {
@@ -61,6 +64,7 @@ main {
 
     # bool condition used directly
     let _ valet ← true
+
     if valet {
         print "Recte"
     }

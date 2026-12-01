@@ -56,6 +56,7 @@ fn porta(int x) → int {
         # early return on negative input
         return 0
     }
+
     return x * 2
 }
 

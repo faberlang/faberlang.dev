@@ -33,9 +33,12 @@
 
 <span class="tok-co"># More than two outcomes: a function that returns each case, not a chain.</span>
 fn gradus(int puncta) <span class="tok-op">→</span> string {
-    if puncta <span class="tok-op">≥</span> <span class="tok-nu">90</span> then return <span class="tok-st">"A"</span>
-    if puncta <span class="tok-op">≥</span> <span class="tok-nu">80</span> then return <span class="tok-st">"B"</span>
-    if puncta <span class="tok-op">≥</span> <span class="tok-nu">70</span> then return <span class="tok-st">"C"</span>
+    if puncta ≽ <span class="tok-nu">90</span> then return <span class="tok-st">"A"</span>
+
+    if puncta ≽ <span class="tok-nu">80</span> then return <span class="tok-st">"B"</span>
+
+    if puncta ≽ <span class="tok-nu">70</span> then return <span class="tok-st">"C"</span>
+
     return <span class="tok-st">"F"</span>
 }
 
@@ -43,7 +46,7 @@ main {
     let int aetas <span class="tok-op">←</span> <span class="tok-nu">25</span>
 
 <span class="tok-co">    # One level: two outcomes</span>
-    let string gradusaetatis <span class="tok-op">←</span> aetas <span class="tok-op">≥</span> <span class="tok-nu">18</span> ✓ <span class="tok-st">"adultus"</span> ✗ <span class="tok-st">"minor"</span>
+    let string gradusaetatis <span class="tok-op">←</span> aetas ≽ <span class="tok-nu">18</span> ✓ <span class="tok-st">"adultus"</span> ✗ <span class="tok-st">"minor"</span>
 <span class="tok-co">    # "adultus"</span>
     print gradusaetatis
 
@@ -60,7 +63,7 @@ main {
     let string solutum <span class="tok-op">←</span> forsitan not is none ✓ forsitan ✗ <span class="tok-st">"defectum"</span>
 <span class="tok-co">    # "defectum"</span>
     print solutum
-    let string licentia <span class="tok-op">←</span> aetas <span class="tok-op">≥</span> <span class="tok-nu">21</span> ✓ <span class="tok-st">"licet bibere"</span> ✗ <span class="tok-st">"bibere non licet"</span>
+    let string licentia <span class="tok-op">←</span> aetas ≽ <span class="tok-nu">21</span> ✓ <span class="tok-st">"licet bibere"</span> ✗ <span class="tok-st">"bibere non licet"</span>
     print licentia
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>adultus
 B

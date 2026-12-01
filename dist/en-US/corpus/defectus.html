@@ -36,6 +36,7 @@ fn half(int n) <span class="tok-op">→</span> int ⇥ string {
     if n <span class="tok-op">%</span> <span class="tok-nu">2</span> <span class="tok-op">≢</span> <span class="tok-nu">0</span> {
         throw <span class="tok-st">"odd"</span>
     }
+
     return n <span class="tok-op">/</span> <span class="tok-nu">2</span>
 }
 
@@ -59,6 +60,7 @@ fn fatal(int n) <span class="tok-op">→</span> int ⇥ string {
     if n <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
         panic <span class="tok-st">"fatal"</span>
     }
+
     return n
 }
 

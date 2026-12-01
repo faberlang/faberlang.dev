@@ -273,7 +273,7 @@ probandum "arithmetica" {
     probandum "implicata" {
         proba "comparatio" {
             sit _ x ← 10
-            adfirma x ≥ 10
+            adfirma x ≽ 10
         }
     }
 }

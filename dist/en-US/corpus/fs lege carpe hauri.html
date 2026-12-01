@@ -31,9 +31,9 @@
 <span class="tok-co"># concurrent runs never share a path; each read route can prove its</span>
 <span class="tok-co"># accepted result shape independently of the harness working directory.</span>
 
-import from <span class="tok-st">"norma:fs"</span> charta
+import from <span class="tok-st">"norma:fs"</span> let charta
 
-import from <span class="tok-st">"norma:process"</span> process
+import from <span class="tok-st">"norma:process"</span>
 
 main {
     let string textPath <span class="tok-op">←</span> <span class="tok-st">"§/faber-fs-lege-generic-§.txt"</span>(charta.temp_dir(), process.pid())

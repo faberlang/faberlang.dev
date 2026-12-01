@@ -1,6 +1,6 @@
 # readonly
 
-Marks a function as non-mutating.
+Constrains a function not to mutate its receiver or parameters.
 
 **Term** `readonly` · **Section** KEYWORDS
 
@@ -10,38 +10,23 @@ Marks a function as non-mutating.
 fn <name>(...) readonly → <type>
 ```
 
-## What this teaches
-
-- Marks a function as non-mutating.
-- Related keywords: throws
-
-## Common mistakes
-
-- Mutating state inside a `readonly` function — `readonly` is a non-mutation contract; modifying `mut` parameters or external state breaks the contract.
-
-## Grammar
-
-```
-funcModifier :← 'immutata'
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only function modifier (whitelist: immutata/immutata.fab).
-```
-
 ## Example
 
 ```fab
-fn inspecta() → int {
-    return 0
+fn inspect(int x) readonly → int {
+    mut int y ← x
+    y ↑
+    return y
+}
+
+# A readonly closure may mutate its own locals but not its captures.
+fn run(int x) → int {
+    let () readonly → int step ← () readonly → int ∴ do {
+        mut int t ← x
+        t ↑
+        return t
+    }
+    return step()
 }
 ```
 

@@ -41,14 +41,16 @@ fn clamp(int x, int min, int max) <span class="tok-op">→</span> int {
     if x ≺ min or x ≻ max {
         panic <span class="tok-st">"value out of range"</span>
     }
+
     return x
 }
 
 fn accessus(list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> res, int index) <span class="tok-op">→</span> int {
 <span class="tok-co">    # Unconditional panic — unchanged form</span>
-    if index ≺ <span class="tok-nu">0</span> or index <span class="tok-op">≥</span> res.length() {
+    if index ≺ <span class="tok-nu">0</span> or index ≽ res.length() {
         panic <span class="tok-st">"index out of bounds"</span>
     }
+
     return res[index]
 }
 
@@ -96,14 +98,16 @@ fn divide(int a, int b) <span class="tok-op">→</span> float {
     if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
         panic <span class="tok-st">"divisio per nihilum"</span>
     }
+
     return (a ↦ float) <span class="tok-op">/</span> (b ↦ float)
 }
 
 fn accipe(list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> numeri, int index) <span class="tok-op">→</span> int {
 <span class="tok-co">    # Bounds check with panic</span>
-    if index ≺ <span class="tok-nu">0</span> or index <span class="tok-op">≥</span> numeri.length() {
+    if index ≺ <span class="tok-nu">0</span> or index ≽ numeri.length() {
         panic <span class="tok-st">"index extra fines"</span>
     }
+
     return numeri[index]
 }
 

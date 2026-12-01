@@ -47,6 +47,10 @@ def load_pack(reader_root: Path, reader_locale: str) -> dict[str, dict[str, str]
 
 def display_slug(term: str, kind: str, pack: dict[str, dict[str, str]]) -> str:
     """Localized filename stem for one identity key, or the key itself."""
+    # The public language term is not a factory file. Give its page a
+    # descriptive URL so it is not confused with private site artifacts.
+    if term == "interna":
+        return "package-visibility"
     keywords = pack.get("keywords", {})
     types = pack.get("types", {})
     if (kind or "").lower() == "type":

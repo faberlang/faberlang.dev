@@ -22,7 +22,7 @@ record<label: type, …> { label = value }
 - positional access attempt: point[0] / point.0
 - missing label: record<f32>
 - ∪ slot: record<g: ∪>
-- record ↦ class fence: r ↦ P  (use reconstruction P { g = r.g })
+- record <-> class: a class with the same labels converts with r ↦ P
 
 ## Example
 

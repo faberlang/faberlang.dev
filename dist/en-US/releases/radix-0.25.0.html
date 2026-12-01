@@ -8,7 +8,7 @@ grammar, tests, and documentation (<code>5c945abe9</code>). The follow-up comple
 refactor in the rivus lexer/lexicon and all exempla files (<code>66b4ddaad</code>).</li><li>Tests updated from old <code>per</code> lambda references (<code>ec974eb8a</code>).</li></ul><h4 id="sectional-prefix-syntax-from">Sectional prefix syntax (<code>§ from</code>)<a class="anchor" href="#sectional-prefix-syntax-from">#</a></h4><ul><li>Both faber and rivus parsers accept the <code>§ from &quot;module&quot; import Name</code> syntax
 for imports. Bare imports remain valid as a non-breaking superset
 (<code>5f91affdb</code>). The entire codebase was mass-migrated to the prefixed form
-(<code>eefa1a11a</code>).</li></ul><h4 id="language-removals-and-deprecations">Language removals and deprecations<a class="anchor" href="#language-removals-and-deprecations">#</a></h4><ul><li><strong>Disabled `fit`/`async`/`generator`/`async_generator` return-type syntax</strong>: the return
+(<code>eefa1a11a</code>).</li></ul><h4 id="language-removals-and-deprecations">Language removals and deprecations<a class="anchor" href="#language-removals-and-deprecations">#</a></h4><ul><li><strong>Disabled `fit`/`async`/`generator`/`fient` return-type syntax</strong>: the return
 arrow (<code class="glyph">→</code>) is now the canonical form. Also added <code>@ cursor</code> annotation for
 generator functions, <code>@ commands</code> annotation parsing, keywords as method names
 in pactum declarations, and structural type-alias resolution (fixes #117,</li></ul><p>#226, #227, #228) (<code>c53e1d526</code>).</p><ul><li><strong>Removed `mut` mutation block syntax</strong>: the <code>in target { field = value }</code>
@@ -41,8 +41,8 @@ Jest/Vitest dependencies (<code>bf1c5e0de</code>).</li></ul><h4 id="rivus-compil
 (<code>88179ad37</code>).</li><li><strong>Consolidated body parsing into `parseCorpus` helpers</strong>: removed
 <code>parseCorpusBrevis</code>, added <code>parseCorpusAutSententia</code>, removed undocumented
 <code>do...fine</code> legacy block syntax (closes #220) (<code>de450b525</code>).</li><li><strong>LPAREN lookahead for keyword disambiguation</strong>: <code>write(&quot;hello&quot;)</code> is now
-correctly parsed as a function call rather than a keyword statement (fixes</li></ul><p>#195) (<code>e2587e446</code>).</p><ul><li><strong>`await_const` for async declarations</strong>: replaced explicit async handling in
-CLI commands with <code>await_const</code> (<code>459acd751</code>).</li><li><strong>Rivus as primary compiler</strong>: documentation updated to present rivus as the
+correctly parsed as a function call rather than a keyword statement (fixes</li></ul><p>#195) (<code>e2587e446</code>).</p><ul><li><strong>`figendum` for async declarations</strong>: replaced explicit async handling in
+CLI commands with <code>figendum</code> (<code>459acd751</code>).</li><li><strong>Rivus as primary compiler</strong>: documentation updated to present rivus as the
 primary compiler for new development, with faber reserved as a bootstrap
 compiler (<code>86cf46600</code>).</li></ul><h4 id="bug-fixes">Bug fixes<a class="anchor" href="#bug-fixes">#</a></h4><ul><li>Parameter alias (<code>as</code>) now correctly registers both names in scope (fixes</li></ul><p>#225) (<code>f385e0b29</code>).</p><ul><li><code>self</code> returns instance type instead of metatype inside <code>class</code> methods,
 fixing fluent/builder patterns (fixes #224) (<code>f12682d63</code>).</li><li>Destructuring patterns (<code>from obj let name, age</code>, <code>const [a, b, c] = arr</code>)

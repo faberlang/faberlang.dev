@@ -1,6 +1,6 @@
 # reducta-first
 
-First-match reduction: reduce via first from <tensor> let x { return <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
+First-match reduction: `reduce` via `first` from <tensor> `let` x { `return` <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
 
 **Term** `reducta-first` · **Section** CONCEPTS
 

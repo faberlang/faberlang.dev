@@ -38,12 +38,15 @@ est.expected
 ```fab
 fn explora(any x) → string {
     if x is none then return "nihil est"
+
     return "aliud est"
 }
 
 fn explora_bivalens(bool x) → string {
     if x ≡ true then return "verum est"
+
     if x ≡ false then return "falsum est"
+
     return "aliud est"
 }
 

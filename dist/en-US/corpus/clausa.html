@@ -41,12 +41,15 @@ main {
 <span class="tok-co">    # predicate closure</span>
     let (int) <span class="tok-op">→</span> bool paritas <span class="tok-op">←</span> int x <span class="tok-op">→</span> bool ∴ x <span class="tok-op">%</span> <span class="tok-nu">2</span> <span class="tok-op">≡</span> <span class="tok-nu">0</span>
     mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> pares <span class="tok-op">←</span> empty
+
     for from numeri let n {
         duplicati.append(duplica(n))
+
         if paritas(n) {
             pares.append(n)
         }
     }
+
     print duplicati.length()
     print duplicati[<span class="tok-nu">0</span>]
     print duplicati[<span class="tok-nu">2</span>]

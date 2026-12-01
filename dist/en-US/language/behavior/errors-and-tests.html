@@ -8,6 +8,7 @@ when the condition fails, and <code>reject</code> is its boolean opposite. Calle
 locally with a <code>do</code> / <code>catch</code> pair, so a failure stays visible at the call site
 rather than travelling up an invisible stack.</p><h2 id="shape">What it looks like<a class="anchor" href="#shape">#</a></h2><p>A fallible division, and two callers — one that succeeds, one that catches:</p><pre class="faber-code"><code class="lang-faber">fn divide(int a, int b) <span class="tok-op">→</span> int ⇥ string {
     require b <span class="tok-op">≢</span> <span class="tok-nu">0</span> throw <span class="tok-st">"division by zero"</span>
+
     return a <span class="tok-op">/</span> b
 }
 
@@ -18,6 +19,7 @@ main {
     catch err {
         print err
     }
+
     do {
         print divide(<span class="tok-nu">1</span>, <span class="tok-nu">0</span>)
     }
@@ -33,7 +35,9 @@ binary and no test module tree. Three keywords declare tests in the same file
 as the code — or in colocated <code>*.proba</code> sources — and <code>faber test</code> runs them on
 the MIR runner, with no Cargo or rustc involved:</p><div class="table-scroll"><table><thead><tr><th>Keyword</th><th>Role</th></tr></thead><tbody><tr><td><code>describe</code></td><td>a named test suite, nestable</td></tr><tr><td><code>test</code></td><td>one test case</td></tr><tr><td><code>assert</code></td><td>an assertion that must hold</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">fn saturate(int x) <span class="tok-op">→</span> int {
     if x ≺ <span class="tok-nu">0</span> then return <span class="tok-nu">0</span>
+
     if x ≻ <span class="tok-nu">255</span> then return <span class="tok-nu">255</span>
+
     return x
 }
 

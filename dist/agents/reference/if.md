@@ -41,7 +41,7 @@ skipped: 10 ≯ 20
     }
 Block body: multiple statements run together when condition holds
     let int aetas ← 25
-    if aetas ≥ 18 {
+    if aetas ≽ 18 {
         print "Adult"
         print "Can vote"
     }
@@ -54,28 +54,34 @@ Block body: multiple statements run together when condition holds
 test "if runs its body on a true condition" {
     let int x ← 10
     mut bool maior ← false
+
     if x ≻ 5 {
         maior ← true
     }
+
     assert maior
 }
 
 test "if skips its body on a false condition" {
     let int x ← 10
     mut bool maior ← false
+
     if x ≻ 20 {
         maior ← true
     }
+
     assert not maior
 }
 
 test "if block body runs every statement" {
     let int aetas ← 25
     mut int gradus ← 0
-    if aetas ≥ 18 {
+
+    if aetas ≽ 18 {
         gradus ← gradus + 1
         gradus ← gradus + 1
     }
+
     assert gradus ≡ 2
 }
 ```

@@ -102,7 +102,7 @@ declare the execution mode:
 | *(none)* | Synchronous finite | `T` |
 | `fiet` | Asynchronous finite | `promissum<T>` or `promissum<T ⇥ E>` |
 | `fiunt` | Synchronous stream (yields via `cede`) | cursor values, optionally `⇥ E` |
-| `fient` | Asynchronous stream (yields via `cede`) | async cursor values, optionally `⇥ E` |
+| `fiet fiunt` | Asynchronous stream (yields via `cede`) | async cursor values, optionally `⇥ E` |
 
 ```faber
 # Async finite — returns a promise
@@ -121,9 +121,9 @@ Await forms bind or consume the eventual value:
 
 | Form | Role |
 |------|------|
-| `figendum T x ← future` | Await-bind immutable |
-| `variandum T x ← future` | Await-bind mutable |
-| `reddet future` | Await-return (`fiet` functions only) |
+| `sit T x ↢ future` | Await-bind immutable |
+| `varia T x ↢ future` | Await-bind mutable |
+| `redde tacebit future` | Await-return (`fiet` functions only) |
 | `tacebit future` | Await and discard |
 | `cede value` | Yield a value (`fiunt` / `fient` only) |
 
@@ -132,8 +132,8 @@ functio responde() fiet → numerus {
     redde 42
 }
 
-incipiet {
-    figendum numerus responsum ← responde()
+incipit fiet {
+    sit numerus responsum ↢ responde()
     tacebit responde()
     nota "done"
 }
@@ -164,9 +164,9 @@ functio computa(numerus densitas) fiet → numerus ⇥ textus {
     redde 7
 }
 
-incipiet {
+incipit fiet {
     fac {
-        figendum numerus valor ← computa(3)
+        sit numerus valor ↢ computa(3)
         nota valor
     }
     cape err {
@@ -175,24 +175,24 @@ incipiet {
 }
 ```
 
-The await forms bind or consume both channels: `figendum` / `variandum`
-await-bind the success value, `reddet` re-emits the promise from an async
+The await forms bind or consume both channels: `sit` / `varia` with `↢`
+await-bind the success value, `redde tacebit` re-emits the promise from an async
 function, and `tacebit` awaits and discards either outcome.
 
 #### Promises in streams {#promises-in-streams}
 
 The two-channel shape composes with generators. An asynchronous stream may
-declare `fient → T ⇥ E`: every pull is itself a promise that either yields
+declare `fiet fiunt → T ⇥ E`: every pull is itself a promise that either yields
 `T`, ends, or fails with `E`, and the first failure ends the stream.
 Iteration with `itera ex` handles the channel:
 
 ```faber
-functio poll() fient → numerus ⇥ textus {
+functio poll() fiet fiunt → numerus ⇥ textus {
     cede 1
     iace "link lost"
 }
 
-incipiet {
+incipit fiet {
     itera ex poll() sit lectio {
         nota lectio
     }
@@ -293,8 +293,8 @@ incipit {
 }
 ```
 
-`incipiet` is the async entry point — the body may await (`figendum`,
-`variandum`, `reddet`, `tacebit`) and call `fiet` / `fient` functions.
+`incipit fiet` is the async entry point — the body may await (`↢`,
+`redde tacebit`, `tacebit`) and call `fiet` / `fiet fiunt` functions.
 
 ### CLI entry point {#cli-entry-point}
 
@@ -342,9 +342,9 @@ With else-if and else:
 ```faber
 incipit {
     sit _ score ← 85
-    si score ≥ 90 {
+    si score ≽ 90 {
         nota "A"
-    } sin score ≥ 80 {
+    } sin score ≽ 80 {
         nota "B"
     } secus {
         nota "C"

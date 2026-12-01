@@ -42,6 +42,7 @@ Cross-ref: si/secus.fab.
 ```fab
 main {
     let int hour ← 23
+
     if hour ≺ 12 {
         print "morning"
     }

@@ -1,6 +1,6 @@
 # default
 
-Starts the default branch of an switch or match statement.
+Starts the default branch of a `switch` or `match` statement.
 
 **Term** `default` · **Section** KEYWORDS
 
@@ -42,6 +42,7 @@ Cross-ref: elige/ceterum.fab.
 ```fab
 main {
     let _ tag ← "z"
+
     switch tag {
         case "a" {
             print "a"

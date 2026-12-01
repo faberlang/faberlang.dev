@@ -99,10 +99,12 @@ A tensor carries an element type and a shape. A flat list converts to a
 shaped tensor with `↦` (`flat ↦ tf32[2, 3]`); `vacua` is the empty collection.
 
 ```faber locale-tabs
+importa ex "norma:console"
+
 incipit {
     sit lista<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     sit tensor<f32, [2, 3]> m ← flat ↦ tensor<f32, [2, 3]>
-    nota m.media()
+    console.out.sink("§\n"((reducta via summa ex m apud [i, j]) ÷ 6.0))
 }
 ```
 
@@ -112,14 +114,16 @@ incipit {
 a signature.
 
 ```faber locale-tabs
+importa ex "norma:console"
+
 functio medium(tf32[2, 3] m) → f32 {
-    redde m.media()
+    redde (reducta via summa ex m apud [i, j]) ÷ 6.0
 }
 
 incipit {
     sit lista<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     sit tf32[2, 3] m ← flat ↦ tf32[2, 3]
-    nota medium(m)
+    console.out.sink("§\n"(medium(m)))
 }
 ```
 

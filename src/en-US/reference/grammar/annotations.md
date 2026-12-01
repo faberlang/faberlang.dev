@@ -50,11 +50,7 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
-| [`kernel`](/en-US/corpus/kernel.html) | `nucleum_sugar` |
-| [`kernel`](/en-US/corpus/kernel.html) | `nucleum_braced` |
-| [`false`](/en-US/corpus/false.html), [`true`](/en-US/corpus/true.html) | `nucleum_field` |
 | [`mut`](/en-US/corpus/mut.html), [`type`](/en-US/corpus/type.html) | `radix_directive` |
-| [`call`](/en-US/corpus/call.html) | `ad_annotation` |
 | [`unstable`](/en-US/corpus/unstable.html), [`unstable`](/en-US/corpus/unstable.html) | `nondum_annotation` |
 ## Formal grammar {#formal-grammar}
 

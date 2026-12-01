@@ -57,6 +57,7 @@ fn greet() args args → void {
     if args.verbose {
         print "verbose"
     }
+
     print "Salve, §!"(args.nomen)
 }
 

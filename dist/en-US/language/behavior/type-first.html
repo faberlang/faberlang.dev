@@ -21,7 +21,9 @@ same way. A float converts to an integer only with a rounding word,
 value can be absent or a conversion can fail, the compiler makes you say so
 rather than guessing.</p><pre class="faber-code"><code class="lang-faber">fn saturate(int x) <span class="tok-op">→</span> int {
     if x ≺ <span class="tok-nu">0</span> then return <span class="tok-nu">0</span>
+
     if x ≻ <span class="tok-nu">255</span> then return <span class="tok-nu">255</span>
+
     return x
 }
 

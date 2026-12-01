@@ -3,7 +3,7 @@
     设 f64 high
 
     函数 contains(f64 x) → 布尔 {
-        返回 自身.low ≤ x 且 x ≤ 自身.high
+        返回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函数 center() → f64 {

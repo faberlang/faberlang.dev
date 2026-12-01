@@ -42,10 +42,11 @@ Cross-ref: si/sin.fab.
 ```fab
 main {
     let int score ← 85
-    if score ≥ 90 {
+
+    if score ≽ 90 {
         print "excellent"
     }
-    elif score ≥ 80 {
+    elif score ≽ 80 {
         print "good"
     }
     else {

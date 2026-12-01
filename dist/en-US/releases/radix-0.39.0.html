@@ -10,7 +10,7 @@ stdlib interface (<code>stdlib/norma/hal/http.fab</code>) and Radix codegen brid
 lowers <code>norma:hal/http</code> calls to the Rust runtime (<code>0832baa86</code>, <code>4a5fd1859</code>,
 <code>7dcb6a322</code>).</li><li><strong>Tempus (clock/sleep)</strong>: <code>hal/tempus.rs</code> exposing wall clock, monotonic
 clock, process uptime, async dormiet, and millisecond duration constants;
-<code>destina</code>/<code>repeat</code>/<code>siste</code> gated behind <code>@ unstable</code> (<code>7aea83903</code>).</li><li><strong>Aleator (random)</strong>: <code>hal/aleator.rs</code> with subsidia-backed
+<code>destina</code>/<code>repeat</code>/<code>stop</code> gated behind <code>@ unstable</code> (<code>7aea83903</code>).</li><li><strong>Aleator (random)</strong>: <code>hal/aleator.rs</code> with subsidia-backed
 fractum/sortire/octetos/uuid/semina, plus YAML Valor ABI migration that
 pushes <code>yaml.rs</code> through <code>TryFrom</code>/<code>try_to_yaml</code> via <code>norma::datum::Valor</code>
 (<code>0cab42ab9</code>).</li><li><strong>Nondum availability annotation</strong>: <code>@ unstable</code> gating syntax, parser,
@@ -49,10 +49,10 @@ behavior fixtures (<code>609f0aced</code>).</li><li><strong>Phase 025</strong>: 
 methods (primus, ultimus, inversa, inverte, sort, appende); <code>innatum</code>
 reaches compile-valid Wasm 72/101 (<code>331400b1a</code>).</li><li><strong>Phase 028 adjunct</strong>: Wasm option map union shapes emitted from MIR
 adjunct (<code>3d475a012</code>).</li><li><strong>Optional member correctness</strong>: Wasm optional member handling advanced
-(<code>07bdce389</code>).</li></ul><h4 id="itera-range-range-syntax">Itera <code>range</code> range syntax<a class="anchor" href="#itera-range-range-syntax">#</a></h4><ul><li>Refactor range syntax from <code>per</code> to <code>range</code>: <code>range 0 until 10</code> replaces
-<code>per 0 until 10</code>, with lexer/parser/HIR/MIR/codegen/cross-target changes
+(<code>07bdce389</code>).</li></ul><h4 id="itera-range-range-syntax">Itera <code>range</code> range syntax<a class="anchor" href="#itera-range-range-syntax">#</a></h4><ul><li>Refactor range syntax from <code>per</code> to <code>range</code>: <code>range 0 inclusive 10</code> replaces
+<code>per 0 inclusive 10</code>, with lexer/parser/HIR/MIR/codegen/cross-target changes
 across 41 files (<code>01d767caa</code>).</li><li>Latin naming boundary enforced so <code>range</code> keeps Latin mode naming (<code>805c8f21e</code>).</li></ul><h4 id="language-and-naming-boundary">Language and naming boundary<a class="anchor" href="#language-and-naming-boundary">#</a></h4><ul><li><strong>Contextual keywords as identifiers</strong>: <code>parse_contextual_ident</code> driven by
-<code>KeywordOwner</code> policy allows <code>only</code>, <code>args</code>, <code>public</code>, <code>async_main</code> in
+<code>KeywordOwner</code> policy allows <code>only</code>, <code>args</code>, <code>public</code>, <code>incipiet</code> in
 pactum declarations and parameter positions (<code>2107735dc</code>).</li><li><strong>Naming boundary alignment</strong>: Compiler enum variants renamed to match Faber
 source markers (<code>ref</code>/<code>mut</code>/<code>from</code>, <code>private</code>/<code>public</code>); parser-level enums
 aligned, semantic/MIR families kept English (<code>62a012fff</code>).</li></ul><h4 id="stdlib-hygiene">Stdlib hygiene<a class="anchor" href="#stdlib-hygiene">#</a></h4><ul><li>HIR lowering tracks lexical type parameters in function/genus/pactum/discretio

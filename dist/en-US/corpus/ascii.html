@@ -21,7 +21,7 @@ main {
     let ascii route <span class="tok-op">←</span> <span class="tok-st">'pg:query'</span>
     print route
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>pg:query
-</code></pre><h3 id="radixcorpusreferencerejectasciiascii-methods-argument-rejectfab-supporting-reject">radix/corpus/reference/reject/ascii/ascii-methods-argument-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectasciiascii-methods-argument-rejectfab-supporting-reject">#</a></h3><p>Rejected: a multi-byte ascii&lt;size N&gt; value is not an implicit string argument of a text method.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+</code></pre><h3 id="radixcorpusreferencerejectasciiascii-methods-argument-rejectfab-supporting-reject">radix/corpus/reference/reject/ascii/ascii-methods-argument-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectasciiascii-methods-argument-rejectfab-supporting-reject">#</a></h3><p>Rejected: a multi-byte ascii&lt;size N&gt; value cannot implicitly fill a text argument.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># ascii&lt;size N&gt; argument to a text method — rejected</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>

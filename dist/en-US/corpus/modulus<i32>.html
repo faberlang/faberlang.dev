@@ -25,10 +25,12 @@
 
 fn javaHash(list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> codes) <span class="tok-op">→</span> wrapping<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> {
     mut wrapping<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> h <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
     for from codes let c {
         let wrapping<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> code <span class="tok-op">←</span> c ↦ wrapping<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span>
         h <span class="tok-op">←</span> <span class="tok-nu">31</span> <span class="tok-op">*</span> h <span class="tok-op">+</span> code
     }
+
     return h
 }
 

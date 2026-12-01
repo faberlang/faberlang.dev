@@ -27,14 +27,13 @@ Meaning lives in HIR. A reader locale is a rendering of that core. One source fi
 | Equality | `≡` |
 | Return | `return` |
 | Nullable | `int ∪ none`, and the missing value is `null` |
-| Comments | a `#` line by itself |
+| Comments | `#` (own line or end-of-line) |
 
 ## Do not write
 
 - `name: T`
 - `int?`
 - `//`
-- a `#` after code on the same line
 
 ## Programs
 

@@ -749,7 +749,7 @@ main {
     let int row ← 1
     print m[[0, 1]]
     m[[row, 0]] ← 7.5
-    print m.get([row, 5]) coalesce 0.0
+    print m.get([row, 1]) coalesce 0.0
     print m.at([row, 1]) ⊥ 0.0
     print m
 }
@@ -850,7 +850,7 @@ class Tally implements Sink<int> {
 main {
     mut Tally tally ← Tally { total = 0 }
     tally.sink(3)
-    tally ⇜ 4
+    tally ⇇ 4
     print tally.total
 }
 ```
@@ -863,8 +863,8 @@ This prints `7`. Lists and sets are sinks too: `⇜` appends to a list
 main {
     mut list<string> log ← []
     log.append("begin")
-    log ⇜ "step"
-    log ⇜ "step"
+    log ⇇ "step"
+    log ⇇ "step"
     print log
 }
 ```
@@ -955,7 +955,7 @@ main {
     let ascii<size 8> b ← 'cd'
     print a + b
     print a ≺ b
-    print 'ab' ≥ 'cd'
+    print 'ab' ≽ 'cd'
 }
 ```
 
@@ -975,12 +975,12 @@ no handler.
 
 ```faber locale=en
 fn window(string s, int lo, int hi) → string {
-    return s.slice(lo, hi) ⊥ "reported"
+    return s.slice(lo, hi)
 }
 
 main {
     let string s ← "héllo"
-    print s.slice(1, 3) ⊥ "reported"
+    print s.slice(1, 3)
     print window(s, 2, 99)
     print window(s, 4, 2)
     do {

@@ -33,11 +33,13 @@ equality. `redde` returns.
 A whole program, doing real work:
 
 ```faber locale-tabs
+importa ex "norma:console"
+
 incipit {
     sit lista<f32> valores ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     sit tensor<f32, [2, 3]> matrix ← valores ↦ tensor<f32, [2, 3]>
-    sit f32 medium ← matrix.media()
-    nota medium
+    sit f32 medium ← (reducta via summa ex matrix apud [i, j]) ÷ 6.0
+    console.out.sink("§\n"(medium))
 }
 ```
 

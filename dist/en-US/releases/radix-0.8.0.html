@@ -23,7 +23,7 @@ sites must be inside a <code>cura</code> block. (<code>14bb1368d</code>)</p><h4 
 identifiers in positions where context disambiguates intent — field names in
 class declarations, parameter names, loop variables, catch parameters,
 match variant bindings, lambda parameters, and object keys. Structural
-contexts (statement start, declarations) remain strict. (<code>b4011e2e7</code>)</p><h4 id="test-syntax-setup-teardown-test-hooks">Test syntax: <code>setup</code> / <code>teardown</code> test hooks<a class="anchor" href="#test-syntax-setup-teardown-test-hooks">#</a></h4><p>Replaces the overloaded <code>cura</code> test-hook keywords (<code>cura before</code>, <code>cura post</code>)
+contexts (statement start, declarations) remain strict. (<code>b4011e2e7</code>)</p><h4 id="test-syntax-setup-teardown-test-hooks">Test syntax: <code>setup</code> / <code>teardown</code> test hooks<a class="anchor" href="#test-syntax-setup-teardown-test-hooks">#</a></h4><p>Replaces the overloaded <code>cura</code> test-hook keywords (<code>cura exclusive</code>, <code>cura post</code>)
 with dedicated <code>setup</code> / <code>teardown</code> keyword pairs. Adds <code>-bit</code> suffix for
 async variants (<code>async_setup</code>, <code>async_teardown</code>). <code>cura</code> is now resource-
 management only. Updates all codegen targets (TS, Python, Rust, C++, Zig,

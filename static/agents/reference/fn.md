@@ -40,8 +40,8 @@ fn saluta() → void {
 }
 
 # Function with parameter, no explicit return type
-fn dic(string verbum) → void {
-    print verbum
+fn dic(string word) → void {
+    print word
 }
 
 # Function with return type
@@ -63,6 +63,6 @@ main {
 }
 ```
 
-See also: [`→`](→.md), [`⇥`](⇥.md), [`return`](return.md), [`optional`](optional.md), [`rest`](rest.md), [`prae`](prae.md), [`future`](future.md), [`cursor`](cursor.md).
+See also: [`→`](→.md), [`⇥`](⇥.md), [`return`](return.md), [`optional`](optional.md), [`rest`](rest.md), [`prae`](prae.md), `future`, [`cursor`](cursor.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

@@ -36,6 +36,7 @@ main {
     if aetas <span class="tok-op">∈</span> [<span class="tok-nu">18</span>, <span class="tok-nu">21</span>, <span class="tok-nu">65</span>] {
         print <span class="tok-st">"aetas insignis"</span>
     }
+
     print <span class="tok-st">"exempla ∈"</span>
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>condicio valida
 aetas insignis
@@ -132,6 +133,7 @@ fn classify(Color c) <span class="tok-op">→</span> void {
     if c <span class="tok-op">∈</span> [Color.rubrum, Color.viridis] {
         print <span class="tok-st">"enum in"</span>
     }
+
     if c <span class="tok-op">∉</span> [Color.rubrum, Color.caeruleum] {
         print <span class="tok-st">"enum out"</span>
     }
@@ -140,9 +142,11 @@ fn classify(Color c) <span class="tok-op">→</span> void {
 main {
 <span class="tok-co">    # list</span>
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> primi <span class="tok-op">←</span> [<span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">5</span>, <span class="tok-nu">7</span>]
+
     if <span class="tok-nu">5</span> <span class="tok-op">∈</span> primi {
         print <span class="tok-st">"list in"</span>
     }
+
     if <span class="tok-nu">4</span> <span class="tok-op">∉</span> primi {
         print <span class="tok-st">"list out"</span>
     }
@@ -151,9 +155,11 @@ main {
     mut set<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> visi <span class="tok-op">←</span> empty
     visi.add(<span class="tok-st">"alpha"</span>)
     visi.add(<span class="tok-st">"beta"</span>)
+
     if <span class="tok-st">"alpha"</span> <span class="tok-op">∈</span> visi {
         print <span class="tok-st">"set in"</span>
     }
+
     if <span class="tok-st">"gamma"</span> <span class="tok-op">∉</span> visi {
         print <span class="tok-st">"set out"</span>
     }
@@ -164,9 +170,11 @@ main {
     puncta[<span class="tok-st">"beta"</span>] <span class="tok-op">←</span> <span class="tok-nu">2</span>
     let string present <span class="tok-op">←</span> <span class="tok-st">"beta"</span>
     let string absent <span class="tok-op">←</span> <span class="tok-st">"gamma"</span>
+
     if present <span class="tok-op">∈</span> puncta {
         print <span class="tok-st">"map key in"</span>
     }
+
     if absent <span class="tok-op">∉</span> puncta {
         print <span class="tok-st">"map key out"</span>
     }

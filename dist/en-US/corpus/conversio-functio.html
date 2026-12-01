@@ -44,6 +44,7 @@ fn toGauged(Reading r) <span class="tok-op">→</span> Gauged ⇥ string {
     if r.value ≺ <span class="tok-nu">0</span> {
         throw <span class="tok-st">"negative reading"</span>
     }
+
     return Gauged { value <span class="tok-op">=</span> r.value }
 }
 

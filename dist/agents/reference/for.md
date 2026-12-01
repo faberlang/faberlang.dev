@@ -12,18 +12,18 @@ for <mode> <expression> <binding> <block>
 
 ## What this teaches
 
-- for-each iteration using stream functions — consumes values yielded via `yield` from `generator` and `async_generator` functions
-- sync and async stream modes — `generator` and `async_generator` function signatures
+- for-each iteration using stream functions — consumes values yielded via `yield` from `generator` and `async generator` functions
+- sync and async stream modes — `generator` and `async generator` function signatures
 
 ## Common mistakes
 
-- Forgetting that stream functions must use `generator` or `async_generator` and yield values with `yield`.
+- Forgetting that stream functions must use `generator` or `async generator` and yield values with `yield`.
 
 ## Grammar
 
 ```
 forInStmt  :← 'itera' 'ex' callExpr 'sit' ident block
-cursorDecl :← funcDecl 'fiunt' | funcDecl 'fient'
+cursorDecl :← funcDecl 'fiunt' | funcDecl 'fiet' 'fiunt'
 ```
 
 ## Expected output
@@ -35,8 +35,9 @@ Sync cursor values and collected lista of doubled results.
 ## Backend
 
 ```
-Rust lowers `async_generator` through the async-cursor carrier. Go supports the
-`generator` half and reports `async_generator` as an explicit target gap.
+Rust lowers `async generator` through the async-cursor carrier. Go lowers both
+`generator` and `async generator` as lazy range-over-func iterators; awaits in an `async generator`
+producer are emitted synchronously.
 Multi-value sync stream function that yields values via cede
 ```
 
@@ -44,33 +45,37 @@ Multi-value sync stream function that yields values via cede
 
 ```fab
 fn grena(int n) generator → int {
-    for range 0 ‥ n let i {
+    for exclusive n let i {
         yield i
     }
 }
 
 # Multi-value async stream function that yields values via yield
-fn grena_futurum(int n) async_generator → int {
-    for range 0 ‥ n let i {
+fn grena_futurum(int n) async generator → int {
+    for exclusive n let i {
         yield i
     }
 }
 
-async_main {
+main async {
     # Direct consumption of cursor yield stream
     print "Sync cursor iteration:"
+
     for from grena(3) let n {
         print "  int: §"(n)
     }
 
     # Collect all results from cursor function
     mut list<int> effecta ← []
+
     for from grena(5) let n {
         effecta.append(n * 2)
     }
+
     print "Sync collected:"
     print effecta
     print "Async cursor iteration:"
+
     for from grena_futurum(3) let n {
         print "  async int: §"(n)
     }

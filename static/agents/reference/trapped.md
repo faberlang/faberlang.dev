@@ -30,6 +30,7 @@ fn half(int n) → int ⇥ string {
     if n % 2 ≢ 0 {
         throw "odd"
     }
+
     return n / 2
 }
 
@@ -43,6 +44,7 @@ main {
     let _ missed ← trap {
         half(7)
     }
+
     match missed {
         case returned let value {
             print "returned §"(value)
@@ -51,9 +53,11 @@ main {
             print "thrown §"(err)
         }
     }
+
     let _ made ← trap {
         half(8)
     }
+
     match made {
         case returned let value {
             print "returned §"(value)
@@ -67,6 +71,7 @@ main {
     let _ twinned ← trap {
         twin()
     }
+
     match twinned {
         case returned let value {
             print "twin returned §"(value)

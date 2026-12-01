@@ -1,29 +1,28 @@
 # cursor
 
-Compatibility annotation for stream/generator posture.
+The generator posture word marks a synchronous stream function.
 
 **Term** `cursor` · **Section** KEYWORDS
 
 ## Syntax
 
 ```
-@ iterator
+fn name() generator → T
 ```
 
 ## What this teaches
 
-- Preferred stream posture — write `generator` for a synchronous stream or `async_generator` for an asynchronous stream.
-- Compatibility annotation — `@ iterator` remains accepted and preserved as the legacy spelling for stream/generator posture.
+- Preferred stream posture — write `generator` for a synchronous stream or `async generator` for an asynchronous stream.
+- The `generator` posture word follows the function parameters.
 
 ## Common mistakes
 
-- Using `yield` outside a stream body — `yield` is valid only inside `generator` or `async_generator` bodies, including compatible `@ iterator` declarations.
+- Using `yield` outside a stream body — `yield` is valid only inside `generator` or `async generator` bodies.
 
 ## Grammar
 
 ```
-annotation :← '@' 'cursor'
-callablePosture :← 'fiunt' | 'fient'
+callablePosture :← 'fiunt' | 'fiet' 'fiunt'
 ```
 
 ## Expected output
@@ -41,8 +40,7 @@ Cross-ref: futura/futura.fab, itera/cursor-iteratio.fab; Go whitelist: cursor/cu
 ## Example
 
 ```fab
-@ cursor
-fn stream() → int {
+fn stream() generator → int {
     yield 1
     yield 2
 }
@@ -52,6 +50,6 @@ main {
 }
 ```
 
-See also: [`generator`](generator.md), [`async_generator`](async_generator.md), [`yield`](yield.md).
+See also: [`generator`](generator.md), [`async`](async.md), [`yield`](yield.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

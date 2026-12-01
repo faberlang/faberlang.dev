@@ -7,7 +7,7 @@ Imports names from another module or package source.
 ## Syntax
 
 ```
-import from <source> [public] (<name> [as <alias>] | * as <alias>)
+import from <source> [public] [let <name> | let { <member> [as <alias>], … }]
 ```
 
 ## What this teaches
@@ -22,8 +22,8 @@ import from <source> [public] (<name> [as <alias>] | * as <alias>)
 ## Grammar
 
 ```
-importa ex "<path>" <name> [ut <alias>]
-importa ex "<path>" publica <name>   (re-export)
+importa ex "<path>" sit <name>
+importa ex "<path>" publica sit <name> (re-export)
 Requires module layout: importa/importa.fab imports from importa/auxilium.fab.
 Harness compiles single files in isolation — sibling resolution needs package
 or module mode (faber check --package), not bare single-file emit.
@@ -39,7 +39,7 @@ BACKEND: Rust/Go e2e whitelist — single-file compile cannot resolve sibling.
 ## Example
 
 ```fab
-import from "./auxilium" auxilium
+import from "./auxilium"
 
 main {
     print auxilium.saluta("Marcus")

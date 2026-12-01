@@ -32,6 +32,7 @@ main {
     let bool intravit <span class="tok-op">←</span> true
 <span class="tok-co">    # has permission</span>
     let bool licet <span class="tok-op">←</span> true
+
     if intravit {
 <span class="tok-co">        # Inner branch: permission check after login succeeds</span>
         if licet {
@@ -49,28 +50,34 @@ main {
 </code></pre><h3 id="radixcorpusreferencekeywordsisifab-canonical-keyword">radix/corpus/reference/keyword/si/si.fab (canonical · keyword)<a class="anchor" href="#radixcorpusreferencekeywordsisifab-canonical-keyword">#</a></h3><p>Starts a conditional branch that runs when its condition is true.</p><pre class="faber-code"><code class="lang-faber outcome=compiles">test <span class="tok-st">"si runs its body on a verum condition"</span> {
     let int x <span class="tok-op">←</span> <span class="tok-nu">10</span>
     mut bool maior <span class="tok-op">←</span> false
+
     if x ≻ <span class="tok-nu">5</span> {
         maior <span class="tok-op">←</span> true
     }
+
     assert maior
 }
 
 test <span class="tok-st">"si skips its body on a falsum condition"</span> {
     let int x <span class="tok-op">←</span> <span class="tok-nu">10</span>
     mut bool maior <span class="tok-op">←</span> false
+
     if x ≻ <span class="tok-nu">20</span> {
         maior <span class="tok-op">←</span> true
     }
+
     assert not maior
 }
 
 test <span class="tok-st">"si block body runs every statement"</span> {
     let int aetas <span class="tok-op">←</span> <span class="tok-nu">25</span>
     mut int gradus <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    if aetas <span class="tok-op">≥</span> <span class="tok-nu">18</span> {
+
+    if aetas ≽ <span class="tok-nu">18</span> {
         gradus <span class="tok-op">←</span> gradus <span class="tok-op">+</span> <span class="tok-nu">1</span>
         gradus <span class="tok-op">←</span> gradus <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
+
     assert gradus <span class="tok-op">≡</span> <span class="tok-nu">2</span>
 }
 <span class="tok-co"># =============================================================================</span>
@@ -102,9 +109,11 @@ test <span class="tok-st">"si block body runs every statement"</span> {
 main {
 <span class="tok-co">    # Simple truthy branch — only the first condition matches</span>
     let int x <span class="tok-op">←</span> <span class="tok-nu">10</span>
+
     if x ≻ <span class="tok-nu">5</span> {
         print <span class="tok-st">"x maior quam 5"</span>
     }
+
     if x ≻ <span class="tok-nu">20</span> {
 <span class="tok-co">        # skipped: 10 ≯ 20</span>
         print <span class="tok-st">"x maior quam 20"</span>
@@ -112,7 +121,8 @@ main {
 
 <span class="tok-co">    # Block body: multiple statements run together when condition holds</span>
     let int aetas <span class="tok-op">←</span> <span class="tok-nu">25</span>
-    if aetas <span class="tok-op">≥</span> <span class="tok-nu">18</span> {
+
+    if aetas ≽ <span class="tok-nu">18</span> {
         print <span class="tok-st">"Adult"</span>
         print <span class="tok-st">"Can vote"</span>
     }
@@ -127,7 +137,16 @@ Can vote
 
 main {
     let int n <span class="tok-op">←</span> <span class="tok-nu">5</span>
+
     if n ≺ <span class="tok-nu">0</span> { print <span class="tok-st">"a"</span> } else if n ≺ <span class="tok-nu">10</span> { print <span class="tok-st">"b"</span> } else { print <span class="tok-st">"c"</span> }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-en.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">#</a></h3><p>The condition's equality typo ends at the condition and the compiler reports the missing body.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    let int a <span class="tok-op">←</span> <span class="tok-nu">1</span>
+
+    if a <span class="tok-op">==</span> <span class="tok-nu">1</span> { print a }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-la.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">#</a></h3><p>The condition's equality typo ends at the condition and the compiler reports the missing body.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    let int a <span class="tok-op">←</span> <span class="tok-nu">1</span>
+
+    if a <span class="tok-op">==</span> <span class="tok-nu">1</span> { print a }
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsishadow-rejectfab-supporting-reject">radix/corpus/reference/reject/si/shadow-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsishadow-rejectfab-supporting-reject">#</a></h3><p>Shadowing a local name is refused in a nested block.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># if — local variable shadowing is refused</span>
 <span class="tok-co">#</span>
@@ -136,9 +155,11 @@ main {
 
 main {
     let int x <span class="tok-op">←</span> <span class="tok-nu">1</span>
+
     if true {
         let int x <span class="tok-op">←</span> <span class="tok-nu">2</span>
         print x
     }
+
     print x
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordsinidificatusfab-canonical-keyword">radix/corpus/reference/keyword/si/nidificatus.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordsisifab-canonical-keyword">radix/corpus/reference/keyword/si/si.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsielse-if-rejectfab-supporting-reject">radix/corpus/reference/reject/si/else-if-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsishadow-rejectfab-supporting-reject">radix/corpus/reference/reject/si/shadow-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/si/nidificatus.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordsinidificatusfab-canonical-keyword">radix/corpus/reference/keyword/si/nidificatus.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordsisifab-canonical-keyword">radix/corpus/reference/keyword/si/si.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsielse-if-rejectfab-supporting-reject">radix/corpus/reference/reject/si/else-if-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-en.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-la.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectsishadow-rejectfab-supporting-reject">radix/corpus/reference/reject/si/shadow-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/si/nidificatus.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

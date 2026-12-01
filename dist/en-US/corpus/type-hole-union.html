@@ -30,7 +30,9 @@
 <span class="tok-co"># `_` infers exactly one inhabitant type from the initializer: `n` is `int`.</span>
 fn member_count(list<span class="tok-op">&lt;</span>string <span class="tok-op">∪</span> int<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> int {
     let _ n <span class="tok-op">←</span> xs.length()
+
     if n ≻ <span class="tok-nu">0</span> then return <span class="tok-nu">1</span>
+
     return <span class="tok-nu">0</span>
 }
 
@@ -45,6 +47,7 @@ fn consume(string <span class="tok-op">∪</span> int value) <span class="tok-op
             if s <span class="tok-op">≡</span> <span class="tok-st">"x"</span> then return <span class="tok-nu">2</span>
         }
     }
+
     return <span class="tok-nu">0</span>
 }
 

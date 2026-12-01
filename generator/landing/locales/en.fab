@@ -3,7 +3,7 @@ class Span {
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 
     fn center() → f64 {

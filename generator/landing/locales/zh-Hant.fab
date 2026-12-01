@@ -3,7 +3,7 @@
     設為 f64 high
 
     函式 contains(f64 x) → 布林 {
-        傳回 自身.low ≤ x 且 x ≤ 自身.high
+        傳回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函式 center() → f64 {

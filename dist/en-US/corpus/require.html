@@ -35,6 +35,7 @@ union GuardError {
 
 fn guarded(int value) <span class="tok-op">→</span> int ⇥ GuardError {
     require value ≻ <span class="tok-nu">0</span> throw variant Invalid { causa <span class="tok-op">=</span> <span class="tok-st">"value must be positive"</span> }
+
     return value
 }
 

@@ -1,6 +1,6 @@
 # implements
 
-Declares that a type implements one or more interface contracts.
+Declares that a type implements one or more `interface` contracts.
 
 **Term** `implements` · **Section** KEYWORDS
 

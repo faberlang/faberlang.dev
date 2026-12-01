@@ -91,10 +91,10 @@ main {
 
 <span class="tok-co">    # ✓ ✗ — value conditional, one level only</span>
     let _ aetas <span class="tok-op">←</span> <span class="tok-nu">25</span>
-    let _ condicio <span class="tok-op">←</span> aetas <span class="tok-op">≥</span> <span class="tok-nu">18</span> ✓ <span class="tok-st">"adultus"</span> ✗ <span class="tok-st">"minor"</span>
+    let _ condicio <span class="tok-op">←</span> aetas ≽ <span class="tok-nu">18</span> ✓ <span class="tok-st">"adultus"</span> ✗ <span class="tok-st">"minor"</span>
     print condicio
     let _ puncta <span class="tok-op">←</span> <span class="tok-nu">85</span>
-    let _ gradus <span class="tok-op">←</span> puncta <span class="tok-op">≥</span> <span class="tok-nu">80</span> ✓ <span class="tok-st">"B"</span> ✗ <span class="tok-st">"F"</span>
+    let _ gradus <span class="tok-op">←</span> puncta ≽ <span class="tok-nu">80</span> ✓ <span class="tok-st">"B"</span> ✗ <span class="tok-st">"F"</span>
     print gradus
 
 <span class="tok-co">    # Bit per bit</span>

@@ -52,6 +52,7 @@ main {
 
     # throw with interpolated message
     let int code ← 404
+
     do {
         throw "Error code: §"(code)
     }
@@ -61,10 +62,12 @@ main {
 
     # Conditional throw inside do — validation guard
     let int value ← -5
+
     do {
         if value ≺ 0 {
             throw "Value must be non-negative"
         }
+
         print "Value is valid"
     }
     catch err {

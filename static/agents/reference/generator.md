@@ -17,7 +17,7 @@ fn name(…) generator → T
 
 ## Common mistakes
 
-- Using `@ iterator` only when teaching preferred morphology — prefer `generator`.
+- Use the `generator` posture word instead of the retired `@ iterator` annotation.
 
 ## Grammar
 
@@ -48,6 +48,6 @@ main {
 }
 ```
 
-See also: [`cursor`](cursor.md), [`yield`](yield.md), [`async_generator`](async_generator.md).
+See also: [`cursor`](cursor.md), [`yield`](yield.md), [`async`](async.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

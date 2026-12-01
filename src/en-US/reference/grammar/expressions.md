@@ -30,7 +30,7 @@ main {
     let i32 a ← 7
     let i32 b ← 2
     print a / b
-    print a ≥ b and b ≢ 0
+    print a ≽ b and b ≢ 0
     print greet("munde")
 }
 ```
@@ -54,12 +54,14 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
+| [`exclusive`](/en-US/corpus/exclusive.html), [`step`](/en-US/corpus/step.html), [`inclusive`](/en-US/corpus/inclusive.html) | `implied_range` |
+| [`step`](/en-US/corpus/step.html) | `unbounded_range` |
 | [`or`](/en-US/corpus/or.html) | `aut_expr` |
 | [`and`](/en-US/corpus/and.html) | `et_expr` |
 | [`is`](/en-US/corpus/is.html), [`is`](/en-US/corpus/is.html), [`not`](/en-US/corpus/not.html) | `equality_tail` |
-| [`before`](/en-US/corpus/before.html), [`step`](/en-US/corpus/step.html), [`until`](/en-US/corpus/until.html) | `range_tail` |
+| [`exclusive`](/en-US/corpus/exclusive.html), [`step`](/en-US/corpus/step.html), [`inclusive`](/en-US/corpus/inclusive.html) | `range_tail` |
 | [`coalesce`](/en-US/corpus/coalesce.html) | `vel_expr` |
-| [`before`](/en-US/corpus/before.html), [`step`](/en-US/corpus/step.html), [`until`](/en-US/corpus/until.html) | `vel_range_tail` |
+| [`exclusive`](/en-US/corpus/exclusive.html), [`step`](/en-US/corpus/step.html), [`inclusive`](/en-US/corpus/inclusive.html) | `vel_range_tail` |
 | [`not`](/en-US/corpus/not.html) | `unary_expr` |
 | [`spread`](/en-US/corpus/spread.html) | `argument` |
 | [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `call_marker` |
@@ -73,12 +75,13 @@ page. The second column names the grammar rule the word belongs to.
 | [`comptime`](/en-US/corpus/comptime.html) | `praefixum_expr` |
 | [`format`](/en-US/corpus/format.html) | `scriptum_expr` |
 | [`read`](/en-US/corpus/read.html), [`line`](/en-US/corpus/line.html) | `lege_expr` |
-| [`from`](/en-US/corpus/from.html) | `reducta_expr` |
+| [`and`](/en-US/corpus/and.html), [`from`](/en-US/corpus/from.html) | `reducta_expr` |
 | [`all`](/en-US/corpus/all.html), [`sum`](/en-US/corpus/sum.html) | `reducta_op` |
+| [`exclusive`](/en-US/corpus/exclusive.html), [`step`](/en-US/corpus/step.html), [`inclusive`](/en-US/corpus/inclusive.html) | `implied_range_tight` |
 | [`per`](/en-US/corpus/step.html) | `reducta_group` |
-| [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `reducta_body` |
-| [`coalesce`](/en-US/corpus/coalesce.html) | `reducta_identity` |
-| [`from`](/en-US/corpus/from.html), [`let`](/en-US/corpus/let.html) | `scan_expr` |
+| [`and`](/en-US/corpus/and.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `reducta_body` |
+| [`ref`](/en-US/corpus/ref.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`as`](/en-US/corpus/as.html), [`mut`](/en-US/corpus/mut.html) | `carried_reducta_expr` |
+| [`from`](/en-US/corpus/from.html), [`exclusive`](/en-US/corpus/exclusive.html), [`inclusive`](/en-US/corpus/inclusive.html), [`let`](/en-US/corpus/let.html) | `scan_expr` |
 | [`all`](/en-US/corpus/all.html), [`sum`](/en-US/corpus/sum.html) | `scan_op` |
 | [`per`](/en-US/corpus/step.html) | `scan_group` |
 | [`ref`](/en-US/corpus/ref.html), [`from`](/en-US/corpus/from.html) | `sort_expr` |

@@ -49,7 +49,7 @@ class Span {
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 }
 
@@ -69,18 +69,20 @@ page. The second column names the grammar rule the word belongs to.
 | Term | Grammar rule |
 |---|---|
 | [`embed`](/en-US/corpus/embed.html) | `insere_expr` |
-| [`const`](/en-US/corpus/const.html), [`const`](/en-US/corpus/const.html), [`mut`](/en-US/corpus/mut.html) | `fixum_decl` |
-| [`await_const`](/en-US/corpus/await_const.html), [`await_var`](/en-US/corpus/await_var.html) | `figendum_decl` |
+| [`const`](/en-US/corpus/const.html), [`const`](/en-US/corpus/const.html) | `fixum_decl` |
+| [`mut`](/en-US/corpus/mut.html) | `varia_decl` |
 | [`let`](/en-US/corpus/let.html), [`let`](/en-US/corpus/let.html) | `sit_decl` |
 | [`ref`](/en-US/corpus/ref.html) | `ref_decl` |
 | [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `array_destruct` |
 | [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `object_destruct` |
 | [`fn`](/en-US/corpus/fn.html) | `functio_decl` |
-| [`kernel`](/en-US/corpus/kernel.html) | `kernel_decl` |
+| [`float`](/en-US/corpus/float.html) | `float_param` |
+| [`bits`](/en-US/corpus/bits.html) | `bits_param` |
 | [`implements`](/en-US/corpus/implements.html) | `generic_bound` |
 | [`rest`](/en-US/corpus/rest.html), [`optional`](/en-US/corpus/optional.html), [`as`](/en-US/corpus/as.html), [`coalesce`](/en-US/corpus/coalesce.html) | `parameter` |
-| [`args`](/en-US/corpus/args.html), [`errors`](/en-US/corpus/errors.html), [`exit`](/en-US/corpus/exit.html), [`throws`](/en-US/corpus/throws.html), [`readonly`](/en-US/corpus/readonly.html), [`options`](/en-US/corpus/options.html) | `func_modifier` |
-| [`async_generator`](/en-US/corpus/async_generator.html), [`async`](/en-US/corpus/async.html), [`generator`](/en-US/corpus/generator.html) | `callable_posture` |
+| [`args`](/en-US/corpus/args.html), [`errors`](/en-US/corpus/errors.html), [`exit`](/en-US/corpus/exit.html), [`throws`](/en-US/corpus/throws.html), [`readonly`](/en-US/corpus/readonly.html), [`free`](/en-US/corpus/free.html), [`options`](/en-US/corpus/options.html), [`pure`](/en-US/corpus/pure.html) | `func_modifier` |
+| [`readonly`](/en-US/corpus/readonly.html), [`free`](/en-US/corpus/free.html), [`pure`](/en-US/corpus/pure.html) | `callable_purity` |
+| [`async`](/en-US/corpus/async.html), [`generator`](/en-US/corpus/generator.html), [`generator`](/en-US/corpus/generator.html) | `callable_posture` |
 | [`then`](/en-US/corpus/then.html) | `ergo_joint` |
 | [`do`](/en-US/corpus/do.html) | `fac_block` |
 | [`lambda`](/en-US/corpus/lambda.html) | `clausura_legacy_expr` |

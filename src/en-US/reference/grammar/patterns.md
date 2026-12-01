@@ -40,7 +40,6 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
-| [`and`](/en-US/corpus/and.html) | `patterns` |
 | [`or`](/en-US/corpus/or.html) | `pattern` |
 | [`let`](/en-US/corpus/let.html), [`as`](/en-US/corpus/as.html), [`mut`](/en-US/corpus/mut.html) | `ut_pattern` |
 | [`as`](/en-US/corpus/as.html) | `pattern_binding` |

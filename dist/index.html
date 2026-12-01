@@ -23,9 +23,9 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="hud" aria-hidden="true">
   <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-  <span class="lbl l1">Faber · 1.19.1</span><span class="lbl l2" id="hud-clock">UTC --:--:--</span>
+  <span class="lbl l1">Faber · 1.28.0</span><span class="lbl l2" id="hud-clock">UTC --:--:--</span>
   <i class="ruler"></i>
-  <div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>Faber 1.19.1</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>307 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div><div class="ticker-group"><span>Faber 1.19.1</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>307 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div></div></div>
+  <div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>Faber 1.28.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>327 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div><div class="ticker-group"><span>Faber 1.28.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>327 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div></div></div>
 </div>
 
 <header class="site-top">
@@ -68,11 +68,11 @@
     <section class="pass-wrap" aria-label="Install Faber">
       <article class="pass" aria-label="Agent pass">
         <div class="pass-main">
-          <div class="pass-top"><span>Faber · agent pass</span><span>v1.19.1</span></div>
+          <div class="pass-top"><span>Faber · agent pass</span><span>v1.28.0</span></div>
           <h2 class="pass-title">Give your model this link</h2>
           <a class="channel" href="/install.md">faberlang.dev<wbr>/install.md</a>
           <dl class="fields">
-            <div class="row"><dt>Version</dt><i class="ld"></i><dd>1.19.1</dd></div>
+            <div class="row"><dt>Version</dt><i class="ld"></i><dd>1.28.0</dd></div>
             <div class="row"><dt>Platforms</dt><i class="ld"></i><dd>macOS arm64 · Linux x64</dd></div>
             <div class="row"><dt>License</dt><i class="ld"></i><dd>MIT OR Apache-2.0</dd></div>
           </dl>
@@ -120,7 +120,7 @@
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 
     fn center() → f64 {
@@ -143,7 +143,7 @@ main {
     sit f64 high
 
     functio contains(f64 x) → bivalens {
-        redde ego.low ≤ x et x ≤ ego.high
+        redde ego.low ≼ x et x ≼ ego.high
     }
 
     functio center() → f64 {
@@ -166,7 +166,7 @@ incipit {
     กำหนด f64 high
 
     ฟังก์ชัน contains(f64 x) → ตรรกะ {
-        คืน ตัวฉัน.low ≤ x และ x ≤ ตัวฉัน.high
+        คืน ตัวฉัน.low ≼ x และ x ≼ ตัวฉัน.high
     }
 
     ฟังก์ชัน center() → f64 {
@@ -189,7 +189,7 @@ incipit {
     设 f64 high
 
     函数 contains(f64 x) → 布尔 {
-        返回 自身.low ≤ x 且 x ≤ 自身.high
+        返回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函数 center() → f64 {
@@ -212,7 +212,7 @@ incipit {
     設為 f64 high
 
     函式 contains(f64 x) → 布林 {
-        傳回 自身.low ≤ x 且 x ≤ 自身.high
+        傳回 自身.low ≼ x 且 x ≼ 自身.high
     }
 
     函式 center() → f64 {
@@ -235,7 +235,7 @@ incipit {
     đặt f64 high
 
     hàm contains(f64 x) → logic {
-        trả tôi.low ≤ x và x ≤ tôi.high
+        trả tôi.low ≼ x và x ≼ tôi.high
     }
 
     hàm center() → f64 {
@@ -258,7 +258,7 @@ bắt_đầu {
     ليكن f64 high
 
     دالة contains(f64 x) → منطقي {
-        أعد ذات.low ≤ x و x ≤ ذات.high
+        أعد ذات.low ≼ x و x ≼ ذات.high
     }
 
     دالة center() → f64 {
@@ -281,7 +281,7 @@ bắt_đầu {
     बैठा f64 high
 
     फलन contains(f64 x) → तार्किक {
-        लौटाओ मैं.low ≤ x और x ≤ मैं.high
+        लौटाओ मैं.low ≼ x और x ≼ मैं.high
     }
 
     फलन center() → f64 {
@@ -357,7 +357,7 @@ outside
       <li>
         <h3>A mechanical grammar</h3>
         <p>
-          307 grammar productions, generated and checked as the parser’s
+          327 grammar productions, generated and checked as the parser’s
           authority. One construct has one spelling. Arrows mean runtime effects
           (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel);
           <code>=</code> and <code>:</code> only state compile-time facts.
@@ -690,7 +690,7 @@ extension Span: CustomStringConvertible {
       <p class="kicker"><i class="sq" aria-hidden="true"></i>Grammar</p>
       <h2>A grammar you can read in one sitting</h2>
       <p>
-        The language is specified as 307 productions in a single
+        The language is specified as 327 productions in a single
         EBNF, generated from one source and published in full. It is large
         enough to be expressive and regular enough to hold in your head or a
         model’s context. The reference pages are generated from the same source,
@@ -748,7 +748,7 @@ extension Span: CustomStringConvertible {
       </a>
       <a class="fl-door" href="/en-US/reference/grammar.html">
         <strong>Grammar</strong>
-        <span>All 307 productions, generated from one EBNF.</span>
+        <span>All 327 productions, generated from one EBNF.</span>
       </a>
       <a class="fl-door" href="/en-US/start/">
         <strong>Start</strong>

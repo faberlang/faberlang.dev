@@ -49,7 +49,7 @@ describe "arithmetica" {
     describe "implicata" {
         test "comparatio" {
             let _ x ← 10
-            assert x ≥ 10
+            assert x ≽ 10
         }
     }
 }

@@ -3,7 +3,7 @@ kiểu Span {
     đặt f64 high
 
     hàm contains(f64 x) → logic {
-        trả tôi.low ≤ x và x ≤ tôi.high
+        trả tôi.low ≼ x và x ≼ tôi.high
     }
 
     hàm center() → f64 {

@@ -1,13 +1,13 @@
 # thread
 
-Distributed reduce via sum from … thread kernel inside @ kernel.
+Distributed `reduce` via `sum` from … `thread` reduction inside an @ `kernel`.
 
 **Term** `thread` · **Section** CONCEPTS
 
 ## Syntax
 
 ```
-reduce via sum from <tf32[32]> at [i] thread f let s { return <term> }
+reduce via sum from <tf32[32]> at [i] thread lane let s { return <term> }
 ```
 
 ## What this teaches
@@ -30,7 +30,7 @@ locale = "la"
 +++ faber
 @ public
 kernel column_dot(tensor<f32, [33]> a, mut tensor<f32, [1]> out) → void {
-    let f32 total ← reduce via sum from a at [i] thread f let s {
+    let f32 total ← reduce via sum from a at [i] thread lane let s {
         mut f32 t ← s * 1.4140625
         return t
     }

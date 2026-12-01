@@ -17,7 +17,7 @@ break
 
 ## Common mistakes
 
-- Using `break` outside a breakable block — `while`, `for`, `do`, `send`, or `recv` (SEM030).
+- Using `break` outside a breakable block — `while`, `for`, `do`, `send`, or `receive` (SEM030).
 
 ## Grammar
 
@@ -37,25 +37,31 @@ breakStmt :← 'rumpe'
 main {
     # Break when reaching 5
     mut int i ← 0
+
     while i ≺ 10 {
         if i ≡ 5 {
             break
         }
+
         print i
         i ← i + 1
     }
 
     # Break in nested loop
     mut int exterior ← 0
+
     while exterior ≺ 3 {
         mut int interior ← 0
+
         while interior ≺ 10 {
             if interior ≡ 2 {
                 break
             }
+
             print "exterior←§, interior←§"(exterior, interior)
             interior ← interior + 1
         }
+
         exterior ← exterior + 1
     }
 }

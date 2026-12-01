@@ -14,7 +14,7 @@ externa declarations, <code>any</code> → <code>any</code> mapping, operator pr
 (<code>52d86e6b3</code>)</li><li>Add README documenting nanus purpose, architecture, and key design decisions
 (<code>071b43c12</code>)</li></ul><h4 id="constvaria-binding-unification">const/varia binding unification<a class="anchor" href="#constvaria-binding-unification">#</a></h4><p>Replaced <code>per</code>/<code>fit</code>/<code>async</code> across all binding contexts with <code>const</code> (immutable)
 and <code>mut</code> (mutable), making mutability explicit in loop bindings, <code>cura</code>
-bindings, and variable declarations. The old <code>fit</code>/<code>async</code>/<code>generator</code>/<code>async_generator</code>
+bindings, and variable declarations. The old <code>fit</code>/<code>async</code>/<code>generator</code>/<code>fient</code>
 keywords are removed from binding contexts (async returns deferred).</p><ul><li>Mass replace <code>per</code> with <code>const</code> across 69 rivus source files (<code>975fc2659</code>)</li><li>feat(rivus): Unify binding expressions with <code>const</code>/<code>mut</code> in loops, <code>cura</code>,
 and AST — add <code>mutabilis</code> field, codegen <code>let</code>/<code>const</code> (<code>c1ef07dea</code>)</li><li>feat(faber): Same unification in faber parser, AST, and codegen (<code>85718c903</code>)</li><li>Support array destructuring in bindings (<code>492d5fa88</code>)</li></ul><h4 id="cli-annotation-toolkit">CLI annotation toolkit<a class="anchor" href="#cli-annotation-toolkit">#</a></h4><p>A coordinated faber+rivus change set introducing <code>@ option</code> with boolean flag
 support, <code>@ operand rest</code> for variadic positional arguments, and

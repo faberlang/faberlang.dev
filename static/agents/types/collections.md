@@ -66,7 +66,7 @@ TypeScript, Swift and Python targets refuse `⇜` by name.
 main {
     mut list<string> log ← []
     log.append("begin")
-    log ⇜ "step"
+    log ⇇ "step"
     print log
 }
 ```

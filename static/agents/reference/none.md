@@ -1,6 +1,6 @@
 # none
 
-The absent-member type: none (la none) is the type, null (la null) is its value.
+The absent-member type: `none` is the type, `null` is its value.
 
 **Term** `none` · **Section** TYPES
 

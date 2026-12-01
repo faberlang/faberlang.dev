@@ -1,6 +1,6 @@
 # optional
 
-Marks a named declaration slot (parameter or class field) as voluntary — the caller or provider may omit the value.
+Marks a named declaration slot (parameter or `class` field) as voluntary — the caller or provider may omit the value.
 
 **Term** `optional` · **Section** KEYWORDS · **Also** `voluntary`
 
@@ -44,7 +44,7 @@ fn greet(string name, string titulus optional) → string {
     return name
 }
 
-fn paginate(int pagina optional coalesce 1) → string {
+fn paginate(int page optional coalesce 1) → string {
     return "page"
 }
 

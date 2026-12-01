@@ -44,35 +44,43 @@ fn quadratum(int n) <span class="tok-op">→</span> int {
 <span class="tok-co"># A loop that calls a pure function.</span>
 const int SUMMA_QUADRATORUM <span class="tok-op">=</span> comptime {
     mut int total <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
     for range <span class="tok-nu">1</span> ‥ <span class="tok-nu">11</span> let i {
         total <span class="tok-op">←</span> total <span class="tok-op">+</span> quadratum(i)
     }
+
     return total
 }
 
 <span class="tok-co"># A collection built at build time.</span>
 const list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> PRIMI <span class="tok-op">=</span> comptime {
     mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> found <span class="tok-op">←</span> empty
+
     for range <span class="tok-nu">2</span> ‥ <span class="tok-nu">30</span> let n {
         mut bool isPrime <span class="tok-op">←</span> true
+
         for range <span class="tok-nu">2</span> ‥ n let d {
             if n <span class="tok-op">%</span> d <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
                 isPrime <span class="tok-op">←</span> false
             }
         }
+
         if isPrime {
             found.append(n)
         }
     }
+
     return found
 }
 
 <span class="tok-co"># Text and a class value.</span>
 const string LINEA <span class="tok-op">=</span> comptime {
     mut string stripe <span class="tok-op">←</span> <span class="tok-st">""</span>
-    for range <span class="tok-nu">0</span> ‥ <span class="tok-nu">8</span> let i {
+
+    for exclusive <span class="tok-nu">8</span> let i {
         stripe <span class="tok-op">←</span> stripe <span class="tok-op">+</span> <span class="tok-st">"="</span>
     }
+
     return stripe
 }
 
