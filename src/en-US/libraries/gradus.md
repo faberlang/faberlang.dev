@@ -72,13 +72,8 @@ is no type re-export — import the leaf that owns what you use.
 | `gradus:model/*` | Model admission and architecture leaves: GGUF, Safetensors, capsules, dense and MoE graphs |
 | `gradus:gradus` | Package map facade only — holds no genera |
 
-```faber mode=package
-importa ex "gradus:tensor" tensor
-importa ex "gradus:math" math
-importa ex "gradus:gradient" gradient
-importa ex "gradus:loss" loss
-importa ex "gradus:optimize" optimize
-```
+The import paths in the table require Gradus to be declared as a Cista
+dependency in the consuming package.
 
 The `gradus:tensor` / `gradus:gradient` split is the one to internalise:
 tensor values are plain data, and differentiability is a property of the
