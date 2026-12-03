@@ -82,9 +82,9 @@ faberlang.dev/
 
 ### Deploy workflow
 
-The live site deploys from `origin/main` via GitHub Actions:
+The live site deploys from a pushed `vX.Y.Z` tag via GitHub Actions:
 
-1. **Trigger:** Push to `main` branch
+1. **Trigger:** Push of a `vX.Y.Z` tag matching the Faber release it documents; `main` is staging and does not publish
 2. **Workflow file:** `.github/workflows/deploy-pages.yml`
 3. **Artifact:** Uploads the committed `dist/` directory as a GitHub Pages artifact
 4. **Deploy:** `actions/deploy-pages@v4` publishes the artifact
@@ -99,8 +99,9 @@ The deploy pipeline is:
    redirects and retired-locale meta-refresh aliases, and runs gates
 2. **Commit:** `dist/` is committed to the repo. The renderer is Python;
    source generation may call the Faber CLI locally.
-3. **Deploy:** Push to `main` triggers `.github/workflows/deploy-pages.yml`,
-   which uploads `dist/` as a GitHub Pages artifact and deploys it
+3. **Deploy:** Push a `vX.Y.Z` tag to trigger `.github/workflows/deploy-pages.yml`,
+   which uploads `dist/` as a GitHub Pages artifact and deploys it. `main` is
+   staging; a push to `main` does not publish.
 
 **URL scheme (Decision 18a):** content lives at `/{locale}/…`
 including English (`/en-US/…`). Root `/` is the **locale-less landing page**
@@ -130,12 +131,17 @@ bash generator/scripts/build-site.sh
 # 2. Commit both source and rendered output
 git add src/ dist/ static/
 git commit -m "content: update pages"
+
+# 3. Push to staging (`main`), then tag the release commit
 git push origin main
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
-The push triggers the deploy automatically. GitHub Pages typically updates
-within 1-2 minutes. The build halts on any gate failure (broken links,
-leakage, missing discovery surfaces).
+The `vX.Y.Z` tag triggers the deploy automatically; `main` is staging and a
+push to it does not publish. Tag only a commit whose `dist/` is current.
+GitHub Pages typically updates within 1-2 minutes. The build halts on any gate
+failure (broken links, leakage, missing discovery surfaces).
 
 ## Speculum generator
 
@@ -491,8 +497,9 @@ See `docs/factory/site-implementation/CAMPAIGN.md` for full detail.
 
 ## Rules for agents
 
-- **Never merge to main without a deploy workflow.** The old workflow was
-  deleted; merging without a replacement will blank the live site.
+- **Never push a release tag without a deploy workflow.** A `vX.Y.Z` tag push
+  is what publishes the live site; the old workflow was deleted, so tagging
+  without a replacement will blank it.
 - **Never commit `generator/target/` or `.DS_Store`.** See `.gitignore`.
 - **Faber comment rule:** `#` only, on its own line. No inline comments
   (`//` or trailing `#`). Violations throw `LEX006`/`LEX007`.

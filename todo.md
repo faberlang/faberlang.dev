@@ -21,7 +21,7 @@ Actions or build problem.
 Cloudflare Pages, git-connected, **zero build step**:
 
 ```
-push to main → Cloudflare checks out repo → serves dist/ → edge
+push vX.Y.Z tag → Cloudflare checks out repo → serves dist/ → edge
                (no build command, no GitHub Actions, no GitHub Pages backend)
 ```
 
