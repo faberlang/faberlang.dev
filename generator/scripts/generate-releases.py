@@ -171,6 +171,9 @@ def collect() -> dict[str, list[Version]]:
         if not m:
             continue
         product, version = m.group(1), m.group(2)
+        # Nightly tags are pruned, so their release pages would become dead links.
+        if re.search(r"-nightly\.", version):
+            continue
         found[(product, version)] = Version(
             product=product,
             version=version,
