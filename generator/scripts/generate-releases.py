@@ -64,6 +64,10 @@ PRODUCTS = {
 # Notes files that document something other than a shipped version.
 NOTES_SKIP = re.compile(r"(-dev-notes|-sibling-pins)$")
 
+# Nightly prereleases of main are pruned after a few days, so a page for one
+# would turn into a dead link. They are not releases.
+NIGHTLY = re.compile(r"-nightly\.")
+
 
 def is_prerelease(version: str) -> bool:
     return "-" in version
@@ -156,14 +160,19 @@ def faber_license(version: str) -> str:
     return "MIT OR Apache-2.0" if nums >= (1, 14, 0) else "MIT"
 
 
-def collect() -> dict[str, list[Version]]:
+def collect(releases: list[dict] | None = None) -> dict[str, list[Version]]:
+    """Join published tags with the release notes.
+
+    `releases` overrides the GitHub query (tests pass a synthetic list).
+    """
     found: dict[tuple[str, str], Version] = {}
 
-    try:
-        releases = fetch_releases()
-    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-        print(f"  warning: no tag data ({exc}); notes only", file=sys.stderr)
-        releases = []
+    if releases is None:
+        try:
+            releases = fetch_releases()
+        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+            print(f"  warning: no tag data ({exc}); notes only", file=sys.stderr)
+            releases = []
 
     for rel in releases:
         tag = rel.get("tag_name", "")
@@ -171,6 +180,8 @@ def collect() -> dict[str, list[Version]]:
         if not m:
             continue
         product, version = m.group(1), m.group(2)
+        if NIGHTLY.search(version):
+            continue
         found[(product, version)] = Version(
             product=product,
             version=version,
