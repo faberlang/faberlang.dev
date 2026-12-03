@@ -41,7 +41,7 @@ These are locale-less and live at the site root, not under `/reference/`:
 |---|---|
 | [`/llms.txt`](/llms.txt) | index for models — start here |
 | [`/llms-full.txt`](/llms-full.txt) | expanded corpus frontmatter reference |
-| [`/agents/index.md`](/agents/index.md) | learning path for agents |
+| [`/agents/index.md`](/agents/index.md) | agent reference and guided tutorial |
 | [`/.well-known/agent-skills/`](/.well-known/agent-skills/index.json) | focused skill guides |
 
 ## Pages here {#pages}

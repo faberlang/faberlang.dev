@@ -1,6 +1,6 @@
 ---
 name: "corpus"
-description: "Look up a keyword in the generated catalog after the writing guide."
+description: "Look up a keyword in the generated catalog after the agent reference."
 ---
 
 # Faber language corpus
@@ -18,7 +18,7 @@ Writing Faber starts at https://faberlang.dev/agents/index.md. Follow only the l
 
 | Surface | URL |
 |---|---|
-| Writing guide | https://faberlang.dev/agents/index.md |
+| Agent reference | https://faberlang.dev/agents/index.md |
 | Keyword catalog | https://faberlang.dev/llms-full.txt |
 | One term page the catalog names | https://faberlang.dev/en-US/corpus/fn.html |
 | Corpus index | https://faberlang.dev/en-US/corpus/index.html |

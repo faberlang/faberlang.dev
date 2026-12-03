@@ -64,7 +64,7 @@ and the [target matrix](/toolchain/target-matrix.html).
 | [Start](/start/) | Human | One link to hand your model; it installs Faber for you |
 | [Commands](/cheatsheet/commands.html) | Human + agent | Daily CLI loop: check, build, run, test, explain |
 | [`/install.md`](/install.md) | Agent | Install route — start here if you are a model |
-| [Agent guide](/agents/index.md) | Agent | How to learn Faber and ship a package |
+| [Agent reference](/agents/index.md) | Agent | Reference and guided tutorial for writing Faber |
 | [Agent skills](/.well-known/agent-skills/index.json) | Agent | Focused skill guides (install, language, packages, corpus) |
 
 ## Readable in your language {#locale-coverage}
