@@ -441,7 +441,7 @@ the English tree; `/llms-full.txt` is a locale-neutral corpus reference.
 ### Binary versions
 
 - **Content targets radix HEAD, not a release.** The site is published from
-  `main` (Faber 1.28.0, published 2026-12-01, is the install
+  a `vX.Y.Z` tag on staging `main` (Faber 1.28.0, published 2026-12-01, is the install
   surface's release; the pin is radix tag `faber/v1.28.0`, commit 7f3819d007;
   1.15.0 has a source tag but no published artifacts, so never offer it), so every page is checked against the radix commit
   recorded in `generator/upstream.lock.toml` and a `faber` built from that
@@ -498,8 +498,8 @@ See `docs/factory/site-implementation/CAMPAIGN.md` for full detail.
 ## Rules for agents
 
 - **Never push a release tag without a deploy workflow.** A `vX.Y.Z` tag push
-  is what publishes the live site; the old workflow was deleted, so tagging
-  without a replacement will blank it.
+  publishes the live site, so ensure the workflow exists and `dist/` is current
+  before tagging.
 - **Never commit `generator/target/` or `.DS_Store`.** See `.gitignore`.
 - **Faber comment rule:** `#` only, on its own line. No inline comments
   (`//` or trailing `#`). Violations throw `LEX006`/`LEX007`.
