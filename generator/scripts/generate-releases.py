@@ -64,6 +64,10 @@ PRODUCTS = {
 # Notes files that document something other than a shipped version.
 NOTES_SKIP = re.compile(r"(-dev-notes|-sibling-pins)$")
 
+# Only an X.Y.Z tag is a release anyone can install. Nightly and release
+# candidate tags are build artifacts, not published versions.
+RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+
 
 def is_prerelease(version: str) -> bool:
     return "-" in version
@@ -171,6 +175,8 @@ def collect() -> dict[str, list[Version]]:
         if not m:
             continue
         product, version = m.group(1), m.group(2)
+        if not RELEASE_VERSION.fullmatch(version):
+            continue
         found[(product, version)] = Version(
             product=product,
             version=version,
@@ -202,8 +208,9 @@ def collect() -> dict[str, list[Version]]:
                 # version anyone can install. Its own notes usually say so in
                 # as many words ("no tag, no push, no public download"), and
                 # listing it puts a version at the top of the table that is
-                # newer than anything shipped. Tagged prereleases stay: those
-                # were published on purpose.
+                # newer than anything shipped. Tagged nightlies and release
+                # candidates are dropped in the tag loop above for the same
+                # reason: only an X.Y.Z tag is a published release.
                 if is_prerelease(version):
                     continue
                 entry = Version(product=product, version=version)

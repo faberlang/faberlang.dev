@@ -30,9 +30,10 @@ together. `AGENTS.md` covers the pin, generated pages and checks.
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy-pages.yml`, which uploads
+Pushing a `vX.Y.Z` tag runs `.github/workflows/deploy-pages.yml`, which uploads
 `dist/` as a GitHub Pages artifact and publishes it at https://faberlang.dev.
-The workflow does not build anything, so `dist/` must be current when you push.
+`main` is staging and does not publish. The workflow does not build anything, so
+`dist/` must be current in the tagged commit.
 
 ## License
 
