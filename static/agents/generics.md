@@ -4,8 +4,8 @@ A function names its type parameter in `<T>` and uses that parameter as a
 type. The call writes the type argument.
 
 ```faber locale=en
-fn identitas<T>(T valor) → T {
-    return valor
+fn identitas<T>(T value) → T {
+    return value
 }
 
 main {

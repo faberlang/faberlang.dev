@@ -22,7 +22,7 @@ These are the forms the other pages check.
 - An async function writes `async` before `→`. The caller is `async_main` and binds with `await_const`.
 - A module import is `import from "./greet" greet`. An exported function is marked `@ public`.
 - A library import is `import from "norma:text" text`.
-- A generic function is `fn identitas<T>(T valor) → T`.
+- A generic function is `fn identitas<T>(T value) → T`.
 - A kernel is `kernel scale(f32 x) → f32 { return x }`. A mode word, `relaxed`, `unsafe`, or `fragment`, follows the parameter list.
 - A comment is a `#` line by itself, or a `#` after a complete statement or an opening `{` on the same line.
 - A file may label its parts with whole-line markers: `+++ toml` (header), `+++ faber` (program), `+++ faber test` (tests), `+++ text stdout` (expected output). A file with no markers is all program.
@@ -31,8 +31,8 @@ Do not write `name: T`. Do not write `int?`. Do not write `//`. Do not put `#` i
 
 ```faber locale=en
 # English source.
-fn salve(string nomen) → string {
-    let string msg ← "Salve, §!"(nomen)
+fn salve(string name) → string {
+    let string msg ← "Salve, §!"(name)
     return msg
 }
 

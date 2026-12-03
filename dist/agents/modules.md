@@ -23,8 +23,8 @@ kind = "bin"
 
 ```faber locale=en
 @ public
-fn saluta(string nomen) → string {
-    return "Salve, §!"(nomen)
+fn saluta(string name) → string {
+    return "Salve, §!"(name)
 }
 ```
 

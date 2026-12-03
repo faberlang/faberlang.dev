@@ -22,8 +22,8 @@ kind = "bin"
 `src/main.fab`:
 
 ```faber locale=en
-fn salve(string nomen) → string {
-    let string msg ← "Salve, §!"(nomen)
+fn salve(string name) → string {
+    let string msg ← "Salve, §!"(name)
     return msg
 }
 

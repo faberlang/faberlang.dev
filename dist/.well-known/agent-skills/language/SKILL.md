@@ -13,7 +13,7 @@ description: "Write Faber in the English reader spelling. Start at the agent can
 
 ## Authority
 
-Fetch https://faberlang.dev/agents/index.md and follow only the links that page names. Those pages are the writing guide. The programs there are English.
+Fetch https://faberlang.dev/agents/index.md and follow only the links that page names. That page is the reference hub; start at https://faberlang.dev/agents/tutorial.md, which is the guided read and is written in English.
 
 Meaning lives in HIR. A reader locale is a rendering of that core. One source file uses one pack.
 

@@ -105,16 +105,16 @@ def emit_llms_txt(terms: list[Term], aliases: dict[str, list[str]], distinct_ter
         "semantic core (HIR); reader locales and codegen targets are renderings",
         "of that core. Write the English reader spelling unless asked otherwise.",
         "",
-        "The writing guide is https://faberlang.dev/agents/index.md.",
+        "The agent reference is https://faberlang.dev/agents/index.md.",
         "Follow only /agents/ links from that page.",
-        "This file is the generated keyword catalog, not the writing guide.",
+        "This file is the generated keyword catalog, not that reference.",
     ]
 
     write_section(lines, "Start here")
     lines.extend([
         "1. Fetch https://faberlang.dev/agents/index.md and follow it.",
         "2. Host: https://faberlang.dev. `/` is the product landing page. `/porta/` is the locale chooser.",
-        "3. The records below are a term lookup. They are not the writing guide.",
+        "3. The records below are a term lookup. They are not the reference.",
         "4. Install the CLI by following https://faberlang.dev/install.md.",
     ])
 
