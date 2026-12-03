@@ -1,6 +1,6 @@
 ---
 name: "language"
-description: "Write Faber in the English reader spelling. Start at the agent canon and follow its links."
+description: "Write Faber in the English reader spelling. Start at the agent reference and follow its links."
 ---
 
 # Faber language shape
