@@ -22,16 +22,27 @@ fn accumula(mut int acc, int delta) pure → int {
     return res
 }
 
+type PurusCallback = (int) pure → int
+
 main {
     mut int x ← 10
-    let (int) pure → int inc ← (int n) pure → int ∴ n + 1
+    let (int) pure → int inc ← fn (int n) pure → int ∴ n + 1
     let (int) → int nuda ← inc
+    let PurusCallback ∪ none opt ← fn (int n) pure → int ∴ n + 2
+
+    if opt is not none then write opt(5)
+
+    let string ∪ (int) pure → int mixta ← fn (int n) pure → int ∴ n + 2
+
+    if mixta est string then write mixta
+    else then write mixta(3)
+
     write accumula(mut x, 5)
     write x
     write nuda(7)
 }
 ```
 
-See also: [`free`](free.md), [`readonly`](readonly.md).
+See also: [`capture`](capture.md), [`readonly`](readonly.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

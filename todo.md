@@ -21,8 +21,8 @@ Actions or build problem.
 Cloudflare Pages, git-connected, **zero build step**:
 
 ```
-push to main → Cloudflare checks out repo → serves dist/ → edge
-               (no build command, no GitHub Actions, no GitHub Pages backend)
+push vX.Y.Z release tag → Cloudflare checks out tagged commit → serves dist/ → edge
+                          (main stays staging; no build command, no GitHub Pages backend)
 ```
 
 The only remaining GitHub dependency is git hosting (push + repo read), which is
@@ -73,8 +73,8 @@ not failing. Both Actions and the Pages serving queue leave the path entirely.
    dir does not exist; only `.wrangler` in `.gitignore` remains).
 
 10. Remove `.github/workflows/deploy-pages.yml` (or leave it disabled as a
-    documented fallback). Do this **last** — the AGENTS.md rule "never merge to
-    main without a deploy workflow" exists so the site doesn't go blank.
+    documented fallback). Do this **last** — the AGENTS.md rule "never push a
+    release tag without a working deploy workflow" exists so the site doesn't go blank.
 
 ## Decisions still open
 

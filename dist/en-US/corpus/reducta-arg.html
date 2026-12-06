@@ -34,7 +34,7 @@ main {
     print optimum(a)
     print infimum(a)
     print optimum_corpus(a)
-    let list<span class="tok-op">&lt;</span>f64<span class="tok-op">&gt;</span> flat_nan <span class="tok-op">←</span> [nan, <span class="tok-nu">3.0</span>, <span class="tok-nu">1.0</span>, <span class="tok-nu">3.0</span>]
+    let list<span class="tok-op">&lt;</span>f64<span class="tok-op">&gt;</span> flat_nan <span class="tok-op">←</span> [NaN, <span class="tok-nu">3.0</span>, <span class="tok-nu">1.0</span>, <span class="tok-nu">3.0</span>]
     let tf64[<span class="tok-nu">4</span>] a_nan <span class="tok-op">←</span> flat_nan ↦ tensor<span class="tok-op">&lt;</span>f64, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
     print optimum_nan(a_nan)
     let list<span class="tok-op">&lt;</span>f32<span class="tok-op">&gt;</span> flat2 <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">0.0</span>, <span class="tok-nu">1.0</span>]

@@ -2,7 +2,7 @@
 title = "Faber 1.24.0"
 description = "Release notes and install details for Faber 1.24.0."
 section = "releases"
-order = 14
+order = 18
 sources = []
 +++
 
@@ -47,7 +47,7 @@ Faber 1.24 adds four math prefix words, `exp`, `ln`, `abs` and `sigmoid`, and a 
 
 **`sigmoid`.** `sigmoid` is a new method on `f32` and `f64` and a prefix word: `sigmoid v` is `v.sigmoid()`, the logistic function 1 / (1 + e⁻ˣ). It applies elementwise to a tensor. It is computed as `0.5 * (1 + tanh(x / 2))`, so a large argument gives 1, a very negative one gives 0, and neither overflows. As with the other prefix words, `sigmoid -x` means `sigmoid - x`; write `sigmoid (-x)`.
 
-**A binding named like a math word.** The sixteen math words are still not reserved. When a binding with the same spelling is in scope, the prefix form (`cos x`) is refused with `SEM001 math_word_shadowed`, which names the word and the binding. Operand uses such as `exp - 127` and calls such as `abs(x)` refer to the binding. Declaring such a binding gives the warning `WARN021 builtin_word_shadowed`. The method form (`x.cos()`) and a qualified name (`m.cos`) still reach the built-in.
+**A binding named like a math word.** The sixteen math words are still not reserved. When a binding with the same spelling is in scope, the prefix form (`cos x`, `abs(x)`, or `abs (x)`) is refused with `SEM001 math_word_shadowed`, which names the word and the binding. Operand uses such as `exp - 127` refer to the binding. Declaring such a binding gives the warning `WARN021 builtin_word_shadowed`. The method form (`x.cos()`) and a qualified name (`m.cos`) still reach the built-in.
 
 **Range words are `exclusive` and `inclusive`.** In English, `0 exclusive n` is the word form of `0 ‥ n` and `0 inclusive n` is the word form of `0 … n`; `step` gives the stride, as before. The old words are retired: `0 before n` and `0 until n` are refused with `PARSE001 range_keyword_retired`, and the message names the word to write instead. Outside the position of a range operator, `before` and `until` are ordinary names. Latin keeps `ante`, `usque` and `per`.
 

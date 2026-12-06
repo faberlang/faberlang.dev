@@ -75,7 +75,7 @@ page. The second column names the grammar rule the word belongs to.
 | [`elif`](/en-US/corpus/elif.html) | `si_tail` |
 | [`else`](/en-US/corpus/else.html) | `secus_clause` |
 | [`while`](/en-US/corpus/while.html) | `dum_stmt` |
-| [`ref`](/en-US/corpus/ref.html), [`for`](/en-US/corpus/for.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `itera_stmt` |
+| [`ref`](/en-US/corpus/ref.html), [`until`](/en-US/corpus/until.html), [`while`](/en-US/corpus/while.html), [`for`](/en-US/corpus/for.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `itera_stmt` |
 | [`range`](/en-US/corpus/range.html), [`from`](/en-US/corpus/from.html) | `itera_clause` |
 | [`at`](/en-US/corpus/at.html) | `apud_clause` |
 | [`switch`](/en-US/corpus/switch.html) | `elige_stmt` |
@@ -88,9 +88,9 @@ page. The second column names the grammar rule the word belongs to.
 | [`from`](/en-US/corpus/from.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `ex_stmt` |
 | [`as`](/en-US/corpus/as.html) | `extract_field` |
 | [`rest`](/en-US/corpus/rest.html) | `ceteri_field` |
-| [`return`](/en-US/corpus/return.html), [`await`](/en-US/corpus/await.html) | `redde_stmt` |
-| [`await`](/en-US/corpus/await.html) | `tacebit_stmt` |
-| [`yield`](/en-US/corpus/yield.html) | `cede_stmt` |
+| [`await`](/en-US/corpus/await.html), [`return`](/en-US/corpus/return.html) | `redde_stmt` |
+| [`await`](/en-US/corpus/await.html) | `exspecta_stmt` |
+| [`yield`](/en-US/corpus/yield.html), [`await`](/en-US/corpus/await.html) | `cede_stmt` |
 | [`break`](/en-US/corpus/break.html) | `rumpe_stmt` |
 | [`continue`](/en-US/corpus/continue.html) | `perge_stmt` |
 | [`pass`](/en-US/corpus/pass.html) | `tacet_stmt` |
@@ -99,7 +99,7 @@ page. The second column names the grammar rule the word belongs to.
 | [`throw`](/en-US/corpus/throw.html), [`reject`](/en-US/corpus/reject.html) | `reice_stmt` |
 | [`warn`](/en-US/corpus/warn.html), [`print`](/en-US/corpus/print.html), [`write`](/en-US/corpus/write.html), [`debug`](/en-US/corpus/debug.html) | `nota_stmt` |
 | [`while`](/en-US/corpus/while.html), [`do`](/en-US/corpus/do.html) | `fac_stmt` |
-| [`eligible`](/en-US/corpus/eligible.html), [`device`](/en-US/corpus/device.html), [`all`](/en-US/corpus/all.html) | `fac_modifier` |
+| [`static`](/en-US/corpus/static.html), [`eligible`](/en-US/corpus/eligible.html), [`readonly`](/en-US/corpus/readonly.html), [`device`](/en-US/corpus/device.html), [`all`](/en-US/corpus/all.html), [`pure`](/en-US/corpus/pure.html) | `fac_modifier` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

@@ -1,28 +1,28 @@
 # lambda
 
-Declares or explains an inline closure expression; compact ∴ syntax is preferred for new code.
+Anonymous functions use a lexical block, a single then statement, or an expression body.
 
 **Term** `lambda` · **Section** KEYWORDS
 
 ## Syntax
 
 ```
-<type> <name> [→ <type>] [⇥ <error-type>] ∴ <expression|do-block>
+fn (<parameters>) [→ <type>] [⇥ <error-type>] { ... } | then <statement> | ∴ <expression>
 ```
 
 ## What this teaches
 
-- Closure basics — `∴` (therefore) introduces a closure body after the parameter list
-- Compact syntax — the `∴` form is preferred over block-delimited closures for simple expressions
+- Write `fn (...)` (la `fn (...)`), even for no parameters.
+- A body is a lexical block, `then` plus a statement, or `∴` plus a value.
 
 ## Common mistakes
 
-- confusing `∴` (lambda joint for compact closures) with `then` (single-statement body joint for `if`, `while`, `case`) — they are not interchangeable
+- `∴` also introduces valued-return bodies for `if`, `while`, and `case`; `then` takes a full statement, so the joints are not generally interchangeable
 
 ## Grammar
 
 ```
-closureExpr :← paramList '∴' expr
+closureExpr :← 'fn' '(' params? ')' ('{' ... '}' | 'then' stmt | '∴' expr)
 ```
 
 ## Expected output
@@ -41,9 +41,9 @@ Cross-ref: clausa/clausa.fab.
 
 ```fab
 main {
-    let (int) → int dupla ← int x ∴ x * 2
+    let (int) → int dupla ← fn (int x) ∴ x * 2
     print dupla(5)
-    let (int, int) → int sum ← (int a, int b) → int ∴ a + b
+    let (int, int) → int sum ← fn (int a, int b) → int ∴ a + b
     print sum(2, 3)
 }
 ```

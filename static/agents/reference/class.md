@@ -17,7 +17,7 @@ class <name> [<type-params>] <block>
 
 ## Common mistakes
 
-- Using retired bare object literals (`{ key = expr }`) — use `GenusName { field = expr }` instead; bare `{ }` is now a JSON value literal.
+- Confusing a bare field literal (`{ key ← expr }`) with JSON (`{ "key": constant }`); use `GenusName { field ← expr }` to name the class.
 
 ## Grammar
 
@@ -49,12 +49,12 @@ class Persona {
 
 main {
     # Instantiate with all required fields
-    let Punctum p ← Punctum { x = 10, y = 20 }
+    let Punctum p ← Punctum { x ← 10, y ← 20 }
     print p.x
     print p.y
 
     # Instantiate with required + optional defaults
-    let Persona marcus ← Persona { nomen = "Marcus" }
+    let Persona marcus ← Persona { nomen ← "Marcus" }
     print marcus.nomen
     # 0 from default
     print marcus.aetas
@@ -62,7 +62,7 @@ main {
     print marcus.activus
 
     # Override defaults explicitly
-    let Persona julia ← Persona { nomen = "Julia", aetas = 25, activus = false }
+    let Persona julia ← Persona { nomen ← "Julia", aetas ← 25, activus ← false }
     print julia.nomen
     print julia.aetas
     print julia.activus

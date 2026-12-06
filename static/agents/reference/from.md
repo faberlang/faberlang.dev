@@ -46,7 +46,7 @@ class Persona {
 }
 
 main {
-    let _ p ← Persona { nomen = "Marcus", aetas = 30 }
+    let _ p ← Persona { nomen ← "Marcus", aetas ← 30 }
     let string nomen ← p.nomen
     let int aetas ← p.aetas
     print nomen

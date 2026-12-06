@@ -283,11 +283,21 @@ class RealRegistryTests(unittest.TestCase):
         self.assertGreaterEqual(len(entries), 190)
         self.assertIn("non est", [entry["term"] for entry in entries])
 
+    def test_case_only_collision_gets_distinct_casefold_slugs(self) -> None:
+        entries = [
+            {"term": "Bits", "kind": "type"},
+            {"term": "bits", "kind": "type"},
+        ]
+        slugs, collisions = assign_slugs(entries, {})
+        self.assertEqual(len({s.casefold() for s in slugs.values()}), 2)
+        self.assertEqual(len(collisions), 1)
+
     def test_a_real_body_has_an_example_and_parseable_prose(self) -> None:
         import json
 
         result = subprocess.run([self.faber, "explain", "ab", "--json"], capture_output=True, text=True)
-        payload = json.loads(result.stdout)
+        raw = json.loads(result.stdout)
+        payload = raw["entry"] if isinstance(raw.get("entry"), dict) else raw
         prose, examples = split_body(payload["body"])
         _preamble, blocks = parse_prose(prose)
         self.assertEqual(len(examples), 1)

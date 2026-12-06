@@ -1,8 +1,8 @@
 # import
 
-Imports names from another module or package source.
+Imports names from another module or package source, including the `norma:*` stdlib.
 
-**Term** `import` · **Section** KEYWORDS
+**Term** `import` · **Section** KEYWORDS · **Also** `fs`, `read_file`, `norma`, `console`, `process`
 
 ## Syntax
 
@@ -14,10 +14,13 @@ import from <source> [public] [let <name> | let { <member> [as <alias>], … }]
 
 - Imports names from another module or package source.
 - Related keywords: from, public, as
+- Stdlib pointer — `faber doc norma` lists the Norma modules and `faber doc norma:fs` documents one; import one with `import from "norma:fs"`
+- Common Norma modules — `norma:fs` (`read_file<T>`), `norma:console` (`print`), `norma:process` (`argv`), `norma:json`, `norma:text`
 
 ## Common mistakes
 
 - Missing the `from` source in the import record — an import record requires a `from` source path.
+- Looking for `fs`, `read_file`, `norma`, `console` or `process` as language terms — they are stdlib modules and functions: run `faber doc norma` (or `faber doc norma:<module>`) and import from `norma:*`
 
 ## Grammar
 

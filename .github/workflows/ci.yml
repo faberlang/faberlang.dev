@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      faber:
+        description: "faber binary to check with: local (runner build) or a faberlang/releases tag (e.g. faber-v1.32.0)"
+        required: false
+        default: local
+      full:
+        description: "Run a full clean site rebuild (--full)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: [self-hosted, faber-check]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 30
+    env:
+      TRIPLE: aarch64-apple-darwin
+      FABER_TAG: ${{ inputs.faber || 'local' }}
+      WANT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Prepare lane checkout (${{ env.WANT }})
+        run: |
+          set -euo pipefail
+          : "${LANE_DIR:?this runner is not a lane}"
+          repo="$LANE_DIR/repos/${GITHUB_REPOSITORY#*/}"
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p "$LANE_DIR/repos"
+          if [ ! -d "$repo/.git" ]; then
+            rm -rf "$repo"
+            git clone -q --no-checkout "$url" "$repo"
+          fi
+          find "$repo/.git" -name '*.lock' -delete 2>/dev/null || true
+          git -C "$repo" config core.hooksPath /dev/null
+          git -C "$repo" rebase --abort >/dev/null 2>&1 || true
+          git -C "$repo" merge --abort >/dev/null 2>&1 || true
+          git -C "$repo" cherry-pick --abort >/dev/null 2>&1 || true
+          rm -rf "$repo/.git/rebase-merge" "$repo/.git/rebase-apply"
+          git -C "$repo" fetch -q origin "$WANT" 2>/dev/null || git -C "$repo" fetch -q origin
+          git -C "$repo" checkout -q -f --detach "$WANT"
+          git -C "$repo" clean -q -ffd
+          echo "REPO_DIR=$repo" >> "$GITHUB_ENV"
+          echo "lane ${LANE_NAME:-check} at ${WANT:0:10}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sync public faber upstream
+        run: |
+          set -euo pipefail
+          upstream="$LANE_DIR/repos/faber"
+          if [ ! -d "$upstream/.git" ]; then
+            rm -rf "$upstream"
+            git clone -q --filter=blob:none https://github.com/faberlang/faber.git "$upstream"
+          else
+            find "$upstream/.git" -name '*.lock' -delete 2>/dev/null || true
+            git -C "$upstream" fetch -q --tags origin main
+          fi
+          pinned=$(python3 - "$REPO_DIR/generator/upstream.lock.toml" <<'PY'
+          import sys, tomllib
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          data = tomllib.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+          print(data.get("radix", {}).get("commit", ""))
+          PY
+          )
+          if [ -n "$pinned" ] && ! git -C "$upstream" cat-file -e "${pinned}^{commit}" 2>/dev/null; then
+            git -C "$upstream" fetch -q origin "$pinned" 2>/dev/null || git -C "$upstream" fetch -q --tags origin
+          fi
+          echo "FABER_UPSTREAM_DIR=$upstream" >> "$GITHUB_ENV"
+
+      - name: Resolve faber compiler (${{ env.FABER_TAG }})
+        id: faber
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$FABER_TAG" = local ]; then
+            : "${FABER_BUILD_DIR:?FABER_BUILD_DIR is not set on this runner}"
+            d=$(cd "$FABER_BUILD_DIR" && pwd -P)
+            [ -f "$d/ok" ] || { echo "::error::$d is not a complete build"; exit 1; }
+            echo "FABER_BIN=$d/faber" >> "$GITHUB_ENV"
+            echo "RADIX=$d/faber" >> "$GITHUB_ENV"
+            echo "$d" >> "$GITHUB_PATH"
+            echo "faber: $("$d/faber" --version 2>&1 | head -n 1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            d="$RUNNER_TEMP/faber"; rm -rf "$d"; mkdir -p "$d"
+            gh release download "$FABER_TAG" --repo faberlang/releases --dir "$d" \
+              --pattern "faber-v*-$TRIPLE.tar.gz" --pattern "faber-v*-$TRIPLE.tar.gz.sha256"
+            (cd "$d" && shasum -a 256 -c ./*.tar.gz.sha256)
+            tar xzf "$d"/*.tar.gz -C "$d"
+            echo "FABER_BIN=$d/bin/faber" >> "$GITHUB_ENV"
+            echo "RADIX=$d/bin/faber" >> "$GITHUB_ENV"
+            echo "$d/bin" >> "$GITHUB_PATH"
+            echo "faber ($FABER_TAG): $("$d/bin/faber" --version 2>&1 | head -n 1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Generator unit tests
+        working-directory: ${{ env.REPO_DIR }}
+        run: python3 -m unittest discover -s generator/scripts -p '*_test.py' -v
+
+      - name: Release fact consistency
+        working-directory: ${{ env.REPO_DIR }}
+        run: python3 generator/scripts/bump_release.py --check
+
+      - name: Build site and run gates
+        working-directory: ${{ env.REPO_DIR }}
+        run: |
+          set -euo pipefail
+          args=(--faber "$FABER_BIN")
+          if [ "${{ inputs.full }}" = "true" ]; then
+            args+=(--full)
+          fi
+          bash generator/scripts/build-site.sh "${args[@]}"
+
+      - name: Validate Faber code fences
+        working-directory: ${{ env.REPO_DIR }}
+        run: |
+          set -euo pipefail
+          bash generator/scripts/validate-fences.sh src/en-US
+          bash generator/scripts/validate-fences.sh static/agents

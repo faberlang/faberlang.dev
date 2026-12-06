@@ -25,12 +25,12 @@ main {
         print label
     }
 
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> bases <span class="tok-op">←</span> [<span class="tok-nu">100</span>, <span class="tok-nu">200</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> keys <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> payloads <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
+    let list<span class="tok-op">&lt;</span>i16<span class="tok-op">&gt;</span> bases <span class="tok-op">←</span> [<span class="tok-nu">100</span>, <span class="tok-nu">200</span>]
+    let list<span class="tok-op">&lt;</span>i8<span class="tok-op">&gt;</span> keys <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
+    let list<span class="tok-op">&lt;</span>i8<span class="tok-op">&gt;</span> payloads <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
 
     for from bases with keys with payloads at [slot] let base with key with payload {
-        let int total <span class="tok-op">←</span> slot <span class="tok-op">+</span> base <span class="tok-op">+</span> key <span class="tok-op">+</span> payload
+        let int total <span class="tok-op">←</span> ((slot ↦ i8) <span class="tok-op">+</span> base) <span class="tok-op">+</span> (key <span class="tok-op">+</span> payload)
         print total
     }
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>0

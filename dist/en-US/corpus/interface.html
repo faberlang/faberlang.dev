@@ -47,8 +47,8 @@ class Quadratum implements Figurabile {
 }
 
 main {
-    let Circulus circulus <span class="tok-op">←</span> Circulus { radius <span class="tok-op">=</span> <span class="tok-nu">25</span> }
-    let Quadratum quadratum <span class="tok-op">←</span> Quadratum { latus <span class="tok-op">=</span> <span class="tok-nu">15</span> }
+    let Circulus circulus <span class="tok-op">←</span> Circulus { radius <span class="tok-op">←</span> <span class="tok-nu">25</span> }
+    let Quadratum quadratum <span class="tok-op">←</span> Quadratum { latus <span class="tok-op">←</span> <span class="tok-nu">15</span> }
     circulus.depinge()
     quadratum.depinge()
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>circulus radius: 25

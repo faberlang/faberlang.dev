@@ -41,6 +41,6 @@ main {
 }
 ```
 
-See also: [`∪`](∪.md), [`optional`](optional.md).
+See also: [`∪`](∪.md), [`optional`](optional.md), [`null`](null.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

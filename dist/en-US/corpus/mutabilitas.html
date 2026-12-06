@@ -120,7 +120,7 @@ main {
     const int x <span class="tok-op">←</span> <span class="tok-nu">5</span>
     print x
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectmutabilitasconst-share-into-var-rejectfab-supporting-reject">radix/corpus/reference/reject/mutabilitas/const-share-into-var-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectmutabilitasconst-share-into-var-rejectfab-supporting-reject">#</a></h3><p>A let list is read-only all the way down and cannot be shared into a mut name (SEM065).</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># mutabilitas — let shared into mut (need 38a83ac8, rule 2)</span>
+<span class="tok-co"># mutabilitas — let shared into mut (need, rule 2)</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># `mut list&lt;int&gt; ys ← xs` with `xs` a `let` would let `ys.append(2)` change `xs`.</span>
 <span class="tok-co"># Write `← copy xs` for an independent value or `← own xs` to take it over.</span>
@@ -244,7 +244,7 @@ fn eat(own list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</spa
 
 main {
     mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> a <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-    let () <span class="tok-op">→</span> int size <span class="tok-op">←</span> () <span class="tok-op">→</span> int ∴ a.length()
+    let () capture <span class="tok-op">→</span> int size <span class="tok-op">←</span> () capture <span class="tok-op">→</span> int ∴ a.length()
     eat(own a)
     print size()
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectmutabilitasown-arg-elementfab-supporting-reject">radix/corpus/reference/reject/mutabilitas/own-arg-element.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectmutabilitasown-arg-elementfab-supporting-reject">#</a></h3><p>An own argument must be a whole local binding: an element is own_argument_not_local_binding.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
@@ -316,7 +316,7 @@ main {
     mut list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> a <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
     mut bool again <span class="tok-op">←</span> true
 
-    while again {
+    for <span class="tok-op">∞</span> while again {
         eat(own a)
         again <span class="tok-op">←</span> false
     }

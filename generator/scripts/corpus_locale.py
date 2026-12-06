@@ -65,6 +65,10 @@ def display_slug(term: str, kind: str, pack: dict[str, dict[str, str]]) -> str:
             return "null"
     for table in (primary, secondary):
         native = table.get(term)
+        if native and native != term:
+            return native
+    for table in (primary, secondary):
+        native = table.get(term)
         if native:
             return native
     return term

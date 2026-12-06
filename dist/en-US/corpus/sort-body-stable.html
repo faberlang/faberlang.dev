@@ -13,7 +13,7 @@ fn append_name(string out, Person p) <span class="tok-op">→</span> string {
 }
 
 fn names(list<span class="tok-op">&lt;</span>Person<span class="tok-op">&gt;</span> ps) <span class="tok-op">→</span> string {
-    return ps.reduce((string out, Person p) ∴ append_name(out, p), <span class="tok-st">""</span>)
+    return ps.reduce(fn (string out, Person p) capture ∴ append_name(out, p), <span class="tok-st">""</span>)
 }
 
 main {

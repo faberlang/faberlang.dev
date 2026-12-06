@@ -1,6 +1,6 @@
 # finite
 
-finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0), never via x ≢ x.
+finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0).
 
 **Term** `finite` · **Section** CONVERSIONS
 
@@ -12,13 +12,12 @@ x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607
 
 ## What this teaches
 
-- NaN detection must read the bit fields — exponent all-ones (0xFF) with a nonzero fraction — not rely on `x ≢ x`. The MIR runner seam is NaN-total for `≢` (value ≢ value never fires there), so a dtype.fab-style `x ≢ x then return false` finite() gate is undermined on that lane; the field-read gate below is lane-stable (native check + faber run agree).
+- NaN detection can read the bit fields — exponent all-ones (0xFF) with a nonzero fraction. IEEE `x ≢ x` also detects NaN.
 - `x ↦ b32 ↦ u32` gives the IEEE binary32 payload for inspection, and the canonical quiet NaN 0x7FC00000 survives the round trip bit-identically through both lanes (see conversion/bits-conversio.fab).
 - ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes both non-finite classes from finite(). Note: the f16 slot keeps a NaN's sign and payload (0xFE00 stays 0xFE00, no re-canonicalization); this exemplum still pins only the canonical quiet-NaN payload, which round-trips identically on both lanes.
 
 ## Common mistakes
 
-- NaN gate via `x ≢ x` — lane-dependent (NaN-total `≢` on the runner); read the exponent/fraction fields instead.
 - Testing only exponent 0xFF — that class is NaN and ±Inf; the fraction field distinguishes them.
 
 ## Expected output

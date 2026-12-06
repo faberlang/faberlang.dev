@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+
+# Expose the lane's prebuilt `faber` compiler when FABER_BUILD_DIR is provided by the runner.
+if [ -n "${FABER_BUILD_DIR:-}" ] && [ -d "$FABER_BUILD_DIR" ]; then
+  d=$(cd "$FABER_BUILD_DIR" && pwd -P)
+  if [ -f "$d/ok" ] && [ -x "$d/faber" ]; then
+    printf '%s\n' "$d" >> "$GITHUB_PATH"
+    printf 'FABER_BIN=%s/faber\n' "$d" >> "$GITHUB_ENV"
+    printf 'RADIX=%s/faber\n' "$d" >> "$GITHUB_ENV"
+  fi
+fi
+
+# Ensure a public faberlang/faber checkout is available for site builds on lane runners.
+if [ -n "${LANE_DIR:-}" ] && [ -d "$LANE_DIR" ]; then
+  upstream="$LANE_DIR/repos/faber"
+  if [ ! -d "$upstream/.git" ]; then
+    mkdir -p "$LANE_DIR/repos"
+    git clone -q --filter=blob:none https://github.com/faberlang/faber.git "$upstream" 2>/dev/null || true
+  fi
+  if [ -d "$upstream/.git" ]; then
+    printf 'FABER_UPSTREAM_DIR=%s\n' "$upstream" >> "$GITHUB_ENV"
+  fi
+fi

@@ -1,0 +1,29 @@
+#!/bin/bash
+# check-changed: repo-local verification hook for Shipyard agents on faberlang.dev.
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+python3 -m unittest discover -s generator/scripts -p '*_test.py'
+python3 generator/scripts/bump_release.py --check
+
+faber_bin="${FABER_BIN:-${RADIX:-$(command -v faber || true)}}"
+if [ -n "$faber_bin" ] && [ -x "$faber_bin" ]; then
+  # Validate fences in changed Markdown files (or all if scripts changed).
+  changed=$(git diff --name-only origin/main...HEAD 2>/dev/null; git diff --name-only; git ls-files --others --exclude-standard)
+  if printf '%s\n' "$changed" | grep -qE '^generator/scripts/validate-fences\.sh$'; then
+    RADIX="$faber_bin" bash generator/scripts/validate-fences.sh src/en-US
+    RADIX="$faber_bin" bash generator/scripts/validate-fences.sh static/agents
+  else
+    while IFS= read -r md; do
+      [ -n "$md" ] && [ -f "$md" ] || continue
+      RADIX="$faber_bin" bash generator/scripts/validate-fences.sh "$md"
+    done < <(printf '%s\n' "$changed" | grep -E '^(src/en-US|static/agents)/.*\.md$' | sort -u || true)
+  fi
+
+  # Run site build + gates whenever site sources, static files, or generators changed.
+  if printf '%s\n' "$changed" | grep -qE '^(src|static|generator)/'; then
+    bash generator/scripts/build-site.sh --faber "$faber_bin"
+  fi
+fi

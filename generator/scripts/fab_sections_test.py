@@ -73,6 +73,15 @@ class SplitTest(unittest.TestCase):
         parts = fs.split(f"+++ faber\nmain {{ }}\n\n+++ base64 stdout sha256:{digest}\naGk=\n")
         self.assertEqual(fs.stream_text(parts, "stdout"), "hi")
 
+    def test_sexp_ir_sections_parse_with_and_without_digest(self) -> None:
+        digest = "b" * 64
+        parts = fs.split(
+            f"+++ faber\nmain {{ }}\n\n+++ sexp hir sha256:{digest}\n(module)\n\n+++ sexp mir\n(mir)\n"
+        )
+        self.assertEqual(parts.program, "main { }\n")
+        self.assertEqual(parts.sexp_ir["hir"], "(module)\n")
+        self.assertEqual(parts.sexp_ir["mir"], "(mir)\n")
+
     def test_marker_lines_split_at_lf_only(self) -> None:
         parts = fs.split('+++ faber\nlet s ← "a +++ b"\n')
         self.assertEqual(parts.program, 'let s ← "a +++ b"\n')

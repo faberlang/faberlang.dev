@@ -48,7 +48,7 @@ class Punctum {
 main {
 <span class="tok-co">    # --- Records: object_pattern over list of class elements ---</span>
 
-    let _ puncta <span class="tok-op">←</span> [Punctum { x <span class="tok-op">=</span> <span class="tok-nu">1</span>, y <span class="tok-op">=</span> <span class="tok-nu">2</span> }, Punctum { x <span class="tok-op">=</span> <span class="tok-nu">3</span>, y <span class="tok-op">=</span> <span class="tok-nu">4</span> }]
+    let _ puncta <span class="tok-op">←</span> [Punctum { x <span class="tok-op">←</span> <span class="tok-nu">1</span>, y <span class="tok-op">←</span> <span class="tok-nu">2</span> }, Punctum { x <span class="tok-op">←</span> <span class="tok-nu">3</span>, y <span class="tok-op">←</span> <span class="tok-nu">4</span> }]
 
     for from puncta let {x, y} {
         print x <span class="tok-op">+</span> y
@@ -121,21 +121,21 @@ main {
 
 main {
 <span class="tok-co">    # Iterate over number list</span>
-    let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">5</span><span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>, <span class="tok-nu">5</span>]
+    let list<span class="tok-op">&lt;</span>int, [<span class="tok-nu">5</span>]<span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>, <span class="tok-nu">5</span>]
 
     for from numeri let n {
         print n
     }
 
 <span class="tok-co">    # Iterate over string list</span>
-    let list<span class="tok-op">&lt;</span>string, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span> nomina <span class="tok-op">←</span> [<span class="tok-st">"Marcus"</span>, <span class="tok-st">"Julia"</span>, <span class="tok-st">"Claudia"</span>]
+    let list<span class="tok-op">&lt;</span>string, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> nomina <span class="tok-op">←</span> [<span class="tok-st">"Marcus"</span>, <span class="tok-st">"Julia"</span>, <span class="tok-st">"Claudia"</span>]
 
     for from nomina let name {
         print name
     }
 
 <span class="tok-co">    # Transform values</span>
-    let list<span class="tok-op">&lt;</span>int, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span> valores <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>, <span class="tok-nu">30</span>]
+    let list<span class="tok-op">&lt;</span>int, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> valores <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>, <span class="tok-nu">30</span>]
 
     for from valores let v {
         let int duplex <span class="tok-op">←</span> v <span class="tok-op">*</span> <span class="tok-nu">2</span>
@@ -184,7 +184,7 @@ class Persona {
 }
 
 main {
-    let _ p <span class="tok-op">←</span> Persona { nomen <span class="tok-op">=</span> <span class="tok-st">"Marcus"</span>, aetas <span class="tok-op">=</span> <span class="tok-nu">30</span> }
+    let _ p <span class="tok-op">←</span> Persona { nomen <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span>, aetas <span class="tok-op">←</span> <span class="tok-nu">30</span> }
     let string nomen <span class="tok-op">←</span> p.nomen
     let int aetas <span class="tok-op">←</span> p.aetas
     print nomen
@@ -375,7 +375,7 @@ class Vestis {
 main {
 <span class="tok-co">    # --- Basic field extraction ---</span>
 
-    let _ persona <span class="tok-op">←</span> Persona { nomen <span class="tok-op">=</span> <span class="tok-st">"Marcus"</span>, aetas <span class="tok-op">=</span> <span class="tok-nu">30</span>, urbs <span class="tok-op">=</span> <span class="tok-st">"Roma"</span> }
+    let _ persona <span class="tok-op">←</span> Persona { nomen <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span>, aetas <span class="tok-op">←</span> <span class="tok-nu">30</span>, urbs <span class="tok-op">←</span> <span class="tok-st">"Roma"</span> }
     let string nomen <span class="tok-op">←</span> persona.nomen
     let int aetas <span class="tok-op">←</span> persona.aetas
     print nomen
@@ -383,7 +383,7 @@ main {
 
 <span class="tok-co">    # --- Extract with alias using 'as' ---</span>
 
-    let _ civis <span class="tok-op">←</span> Civis { nomen <span class="tok-op">=</span> <span class="tok-st">"Julia"</span>, epistula <span class="tok-op">=</span> <span class="tok-st">"julia@roma.com"</span> }
+    let _ civis <span class="tok-op">←</span> Civis { nomen <span class="tok-op">←</span> <span class="tok-st">"Julia"</span>, epistula <span class="tok-op">←</span> <span class="tok-st">"julia@roma.com"</span> }
     let string cognomen <span class="tok-op">←</span> civis.nomen
     let string epistula2 <span class="tok-op">←</span> civis.epistula
     print cognomen
@@ -391,7 +391,7 @@ main {
 
 <span class="tok-co">    # --- Mutable destructuring with mut ---</span>
 
-    let _ datum <span class="tok-op">←</span> Datum { numerus <span class="tok-op">=</span> <span class="tok-nu">100</span>, activus <span class="tok-op">=</span> true }
+    let _ datum <span class="tok-op">←</span> Datum { numerus <span class="tok-op">←</span> <span class="tok-nu">100</span>, activus <span class="tok-op">←</span> true }
     mut int numerus <span class="tok-op">←</span> datum.numerus
     mut bool activus <span class="tok-op">←</span> datum.activus
     print numerus
@@ -403,7 +403,7 @@ main {
 
 <span class="tok-co">    # --- Mixed alias and regular fields ---</span>
 
-    let _ forma <span class="tok-op">←</span> Forma { hospes <span class="tok-op">=</span> <span class="tok-st">"localis"</span>, portus <span class="tok-op">=</span> <span class="tok-nu">8080</span>, tutus <span class="tok-op">=</span> true }
+    let _ forma <span class="tok-op">←</span> Forma { hospes <span class="tok-op">←</span> <span class="tok-st">"localis"</span>, portus <span class="tok-op">←</span> <span class="tok-nu">8080</span>, tutus <span class="tok-op">←</span> true }
     let string hospes <span class="tok-op">←</span> forma.hospes
     let int porta <span class="tok-op">←</span> forma.portus
     let bool tutus <span class="tok-op">←</span> forma.tutus
@@ -413,7 +413,7 @@ main {
 
 <span class="tok-co">    # --- Rest pattern with rest ---</span>
 
-    let Plenus plenus <span class="tok-op">←</span> Plenus { signum <span class="tok-op">=</span> <span class="tok-nu">1</span>, nomen <span class="tok-op">=</span> <span class="tok-st">"Gaius"</span>, epistula <span class="tok-op">=</span> <span class="tok-st">"g@roma.com"</span>, munus <span class="tok-op">=</span> <span class="tok-st">"admin"</span> }
+    let Plenus plenus <span class="tok-op">←</span> Plenus { signum <span class="tok-op">←</span> <span class="tok-nu">1</span>, nomen <span class="tok-op">←</span> <span class="tok-st">"Gaius"</span>, epistula <span class="tok-op">←</span> <span class="tok-st">"g@roma.com"</span>, munus <span class="tok-op">←</span> <span class="tok-st">"admin"</span> }
     let {signum, rest reliqua} <span class="tok-op">←</span> plenus
     print signum
     print reliqua
@@ -423,15 +423,18 @@ main {
 
 <span class="tok-co">    # --- Destructura from nested path ---</span>
 
-    let _ responsum <span class="tok-op">←</span> Responsum { datum <span class="tok-op">=</span> Relatus { civis <span class="tok-op">=</span> Sodalis { nomen <span class="tok-op">=</span> <span class="tok-st">"Claudia"</span>, probatus <span class="tok-op">=</span> true } } }
+    let _ responsum <span class="tok-op">←</span> Responsum { datum <span class="tok-op">←</span> Relatus { civis <span class="tok-op">←</span> Sodalis { nomen <span class="tok-op">←</span> <span class="tok-st">"Claudia"</span>, probatus <span class="tok-op">←</span> true } } }
     let string internum <span class="tok-op">←</span> responsum.datum.civis.nomen
     let bool probatus <span class="tok-op">←</span> responsum.datum.civis.probatus
     print internum
     print probatus
 
+    let record<span class="tok-op">&lt;</span>abs<span class="tok-op">:</span> d64<span class="tok-op">&gt;</span> named <span class="tok-op">←</span> { abs <span class="tok-op">←</span> <span class="tok-nu">4.2</span> }
+    print named
+
 <span class="tok-co">    # --- Single field extraction ---</span>
 
-    let _ vestis <span class="tok-op">←</span> Vestis { modus <span class="tok-op">=</span> <span class="tok-st">"nigrum"</span>, lingua <span class="tok-op">=</span> <span class="tok-st">"la"</span> }
+    let _ vestis <span class="tok-op">←</span> Vestis { modus <span class="tok-op">←</span> <span class="tok-st">"nigrum"</span>, lingua <span class="tok-op">←</span> <span class="tok-st">"la"</span> }
     let string modus <span class="tok-op">←</span> vestis.modus
     print modus
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>Marcus
@@ -451,5 +454,6 @@ admin
 { nomen = &quot;Gaius&quot;, epistula = &quot;g@roma.com&quot;, signum = 1 }
 Claudia
 true
+{ abs = 4.2 }
 nigrum
 </code></pre></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordexdestructuringfab-canonical-keyword">radix/corpus/reference/keyword/ex/destructuring.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordexex-in-iterafab-canonical-keyword">radix/corpus/reference/keyword/ex/ex-in-itera.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordexexfab-canonical-keyword">radix/corpus/reference/keyword/ex/ex.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordexlistafab-canonical-keyword">radix/corpus/reference/keyword/ex/lista.fab (canonical · keyword)</a></li><li class="toc-3"><a href="#radixcorpusreferencekeywordexobjectumfab-canonical-keyword">radix/corpus/reference/keyword/ex/objectum.fab (canonical · keyword)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/keyword/ex/destructuring.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

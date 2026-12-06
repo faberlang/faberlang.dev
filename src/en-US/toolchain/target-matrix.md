@@ -248,7 +248,7 @@ a device row is not a statement about the device route.
 | <a id="sparge"></a>`sparge` | ✓ | ✓ | ✓ | ✓ |
 | <a id="sponte"></a>`sponte` | ✓ | ✓ | ✓ | ✓ |
 | <a id="tabula"></a>`tabula` | ✓ | ✓ | ✓ | ✓ |
-| <a id="tacebit"></a>`tacebit` | ✓ | ✓ | ✓ | ✓ |
+| <a id="exspecta"></a>`exspecta` | ✓ | ✓ | ✓ | ✓ |
 | <a id="tacet"></a>`tacet` | ✓ | ✓ | ✓ | ✓ |
 | <a id="tag"></a>`tag` | ✓ | ✓ | ✓ | ✓ |
 | <a id="temporis"></a>`temporis` | ✓ | ✓ | ✓ | ✓ |
@@ -429,7 +429,7 @@ a device row is not a statement about the device route.
 | <a id="sparge"></a>`sparge` | ✓ | ✓ | ◐ | ◐ | ✓ |
 | <a id="sponte"></a>`sponte` | ◐ | ◐ | ✓ | ✓ | ◐ |
 | <a id="tabula"></a>`tabula` | ◐ | ◐ | ✓ | ✓ | ◐ |
-| <a id="tacebit"></a>`tacebit` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| <a id="exspecta"></a>`exspecta` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | <a id="tacet"></a>`tacet` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | <a id="tag"></a>`tag` | ✓ | ✓ | ✓ | ✓ | ✕ |
 | <a id="temporis"></a>`temporis` | ✓ | ✓ | ✓ | ✓ | ✕ |

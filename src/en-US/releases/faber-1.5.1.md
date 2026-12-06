@@ -2,7 +2,7 @@
 title = "Faber 1.5.1"
 description = "Release notes and install details for Faber 1.5.1."
 section = "releases"
-order = 36
+order = 40
 sources = []
 +++
 
@@ -36,7 +36,7 @@ faber --version
 
 ## Release notes {#notes}
 
-No release notes were recorded for this version.
+Patch release: language packs ship beside the binary (packaging fix); consumer smoke-test gate added; supersedes 1.5.0.
 
 ---
 

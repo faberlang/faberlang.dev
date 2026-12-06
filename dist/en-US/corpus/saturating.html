@@ -13,7 +13,8 @@
 <span class="tok-co">#     (declaration, assignment, argument, return, `↑`/`↓`, …).</span>
 <span class="tok-co">#   • Clamp once, at the store — a chain clamps where the value lands:</span>
 <span class="tok-co">#     `high + 200 - 100` is 255 (exact 350), not 155, and `low - 300 + 100` is 0</span>
-<span class="tok-co">#     (exact −190). An inferred slot (`_`) keeps the word and clamps the same way.</span>
+<span class="tok-co">#     (exact −190). An inferred slot (`let _`) drops the policy and takes the</span>
+<span class="tok-co">#     range-rule plain type instead.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
 <span class="tok-co">#   • Mixing families — `saturating&lt;u8&gt; + u8` is an error; convert with `↦`.</span>

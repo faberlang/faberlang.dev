@@ -9,7 +9,7 @@ refactor in the rivus lexer/lexicon and all exempla files (<code>66b4ddaad</code
 for imports. Bare imports remain valid as a non-breaking superset
 (<code>5f91affdb</code>). The entire codebase was mass-migrated to the prefixed form
 (<code>eefa1a11a</code>).</li></ul><h4 id="language-removals-and-deprecations">Language removals and deprecations<a class="anchor" href="#language-removals-and-deprecations">#</a></h4><ul><li><strong>Disabled `fit`/`async`/`generator`/`fient` return-type syntax</strong>: the return
-arrow (<code class="glyph">→</code>) is now the canonical form. Also added <code>@ cursor</code> annotation for
+arrow (<code class="glyph">→</code>) is now the canonical form. Also added <code>@ iterator</code> annotation for
 generator functions, <code>@ commands</code> annotation parsing, keywords as method names
 in pactum declarations, and structural type-alias resolution (fixes #117,</li></ul><p>#226, #227, #228) (<code>c53e1d526</code>).</p><ul><li><strong>Removed `mut` mutation block syntax</strong>: the <code>in target { field = value }</code>
 form is gone; the explicit <code>target.field = value</code> is canonical (closes #222)

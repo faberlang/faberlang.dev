@@ -21,7 +21,7 @@ fn inspect(int x) readonly → int {
 
 # A readonly closure may mutate its own locals but not its captures.
 fn run(int x) → int {
-    let () readonly → int step ← () readonly → int ∴ do {
+    let () capture readonly → int step ← fn () capture readonly → int {
         mut int t ← x
         t ↑
         return t

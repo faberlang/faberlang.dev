@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Static wide integers (signed[2..=65535], unsigned[1..=65535]) and raw bits (bits[1..=65535]) with power-of-two shorthands (i128..b512), power-of-two let _ wi..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="wide-int — Faber"><meta property="og:description" content="Static wide integers (signed[2..=65535], unsigned[1..=65535]) and raw bits (bits[1..=65535]) with power-of-two shorthands (i128..b512), power-of-two let _ wi..."><meta property="og:url" content="https://faberlang.dev/en-US/corpus/wide-int.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/corpus/wide-int.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>wide-int — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html" class="active">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en-US/corpus/">Corpus</a> &rsaquo; <a href="/en-US/corpus/bucket/operators.html">Operators &amp; expressions</a> &rsaquo; wide-int</nav><h1>wide-int</h1><p><strong>Translation status:</strong> English reader-locale proof. Term names and code fences follow the <code>en</code> pack; supporting prose may still be English.</p><div class="content"><p>Static wide integers (<code>signed[2..=65535]</code>, <code>unsigned[1..=65535]</code>) and raw bits (<code>bits[1..=65535]</code>) with power-of-two shorthands (<code>i128</code>..<code>b512</code>), power-of-two <code>let _</code> widening, exact host intermediates without a 64-bit cap, and fixed-limb bitcasts and masked operations.</p><p><strong>Syntax:</strong> <code>signed[W] / unsigned[W] / bits[W] / i128 / u128 / b128 / i256 / u256 / b256 / i512 / u512 / b512</code></p><h2 id="category">Category<a class="anchor" href="#category">#</a></h2><p><code>arithmetic</code></p><h2 id="related">Related<a class="anchor" href="#related">#</a></h2><ul><li><a href="/en-US/corpus/param-bits.html">param-bits</a></li><li><a href="/en-US/corpus/int.html">int</a></li><li>inf</li></ul><h2 id="examples">Examples<a class="anchor" href="#examples">#</a></h2><h3 id="radixcorpusreferencetypewide-intwide-intfab-canonical-type">radix/corpus/reference/type/wide-int/wide-int.fab (canonical · type)<a class="anchor" href="#radixcorpusreferencetypewide-intwide-intfab-canonical-type">#</a></h3><p>Static wide integers (<code>signed[2..=65535]</code>, <code>unsigned[1..=65535]</code>) and raw bits (<code>bits[1..=65535]</code>) with power-of-two shorthands (<code>i128</code>..<code>b512</code>), power-of-two <code>let _</code> widening, exact host intermediates without a 64-bit cap, and fixed-limb bitcasts and masked operations.</p><pre class="faber-code"><code class="lang-faber outcome=compiles">fn accept_u128(u128 x) <span class="tok-op">→</span> u128 {
+    return x
+}
+
+fn accept_i128(i128 x) <span class="tok-op">→</span> i128 {
+    return x
+}
+
+fn accept_u256(u256 x) <span class="tok-op">→</span> u256 {
+    return x
+}
+
+main {
+<span class="tok-co">    # 1. Exact host intermediate arithmetic without a 64-bit cap:</span>
+    let u64 u64_max <span class="tok-op">←</span> <span class="tok-nu">18446744073709551615</span>
+    let u64 avg <span class="tok-op">←</span> (u64_max <span class="tok-op">+</span> u64_max) <span class="tok-op">/</span> <span class="tok-nu">2</span>
+    print <span class="tok-st">"avg=§"</span>(avg)
+
+<span class="tok-co">    # 2. Power-of-two `let _` widening:</span>
+    let _ sum_u128 <span class="tok-op">←</span> u64_max <span class="tok-op">+</span> u64_max
+    let _ diff_i128 <span class="tok-op">←</span> <span class="tok-nu">0</span> ∷ u64 <span class="tok-op">-</span> u64_max
+    let i8 neg_two <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">2</span>
+    let _ mixed_i128 <span class="tok-op">←</span> u64_max <span class="tok-op">+</span> neg_two
+    print <span class="tok-st">"u128=§"</span>(accept_u128(sum_u128))
+    print <span class="tok-st">"i128_diff=§"</span>(accept_i128(diff_i128))
+    print <span class="tok-st">"i128_mixed=§"</span>(accept_i128(mixed_i128))
+
+<span class="tok-co">    # 3. Native 128-bit shorthands (`i128`, `u128`, `b128`):</span>
+    let u128 big_u128 <span class="tok-op">←</span> <span class="tok-nu">340282366920938463463374607431768211455</span>
+    let _ sum_u256 <span class="tok-op">←</span> big_u128 <span class="tok-op">+</span> <span class="tok-nu">1</span>
+    print <span class="tok-st">"u256_widened=§"</span>(accept_u256(sum_u256))
+
+    let i128 neg_i128 <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">1</span>
+    let b128 neg_b128 ↤ neg_i128
+    let i128 back_i128 ↤ neg_b128
+    print <span class="tok-st">"b128=§"</span>(neg_b128)
+    print <span class="tok-st">"back_i128=§"</span>(back_i128)
+
+<span class="tok-co">    # 4. Multi-limb 256-bit and 512-bit shorthands (`i256`, `u256`, `b256`, `i512`, `u512`, `b512`):</span>
+    let u256 a256 <span class="tok-op">←</span> <span class="tok-nu">18446744073709551616</span>
+    let u256 b256_val <span class="tok-op">←</span> a256 <span class="tok-op">*</span> a256
+    print <span class="tok-st">"u256_mul=§"</span>(b256_val)
+
+    let i256 s256 <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">42</span>
+    let b256 raw256 ↤ s256
+    let i256 back256 ↤ raw256
+    print <span class="tok-st">"back_i256=§"</span>(back256)
+
+    let i512 s512 <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">1000000000000000000000000000000</span>
+    let u512 u512_val <span class="tok-op">←</span> <span class="tok-nu">1000000000000000000000000000000</span>
+    let _ sum512 <span class="tok-op">←</span> s512 <span class="tok-op">+</span> u512_val
+    print <span class="tok-st">"sum512=§"</span>(sum512)
+    let b512 raw512 <span class="tok-op">←</span> <span class="tok-nu">255</span>
+    print <span class="tok-st">"b512_not_lo=§"</span>(raw512 ⊻ <span class="tok-nu">255</span>)
+
+<span class="tok-co">    # 5. Non-power-of-two wide widths (`signed[200]`, `bits[1024]`) bitcasts &amp; masked ops:</span>
+    let signed[<span class="tok-nu">200</span>] s200 <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">1</span>
+    let bits[<span class="tok-nu">200</span>] b200 ↤ s200
+    let signed[<span class="tok-nu">200</span>] back200 ↤ b200
+    print <span class="tok-st">"back_s200=§"</span>(back200)
+    print <span class="tok-st">"b200_not=§"</span>(<span class="tok-op">¬</span> b200)
+
+    let bits[<span class="tok-nu">1024</span>] b1024_one <span class="tok-op">←</span> <span class="tok-nu">1</span>
+    let bits[<span class="tok-nu">1024</span>] b1024_hi <span class="tok-op">←</span> b1024_one ⇐ <span class="tok-nu">1023</span>
+    let bits[<span class="tok-nu">1024</span>] b1024_back <span class="tok-op">←</span> b1024_hi ⇒ <span class="tok-nu">1023</span>
+    print <span class="tok-st">"b1024_rt=§"</span>(b1024_back <span class="tok-op">≡</span> b1024_one)
+    print <span class="tok-st">"b1024_zero=§"</span>(b1024_hi ⇐ <span class="tok-nu">1</span> <span class="tok-op">≡</span> <span class="tok-nu">0</span>)
+
+<span class="tok-co">    # 6. Wrapping &amp; saturating wide stores:</span>
+    let wrapping<span class="tok-op">&lt;</span>u128<span class="tok-op">&gt;</span> wrap128 <span class="tok-op">←</span> big_u128 <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    let saturating<span class="tok-op">&lt;</span>u128<span class="tok-op">&gt;</span> sat128 <span class="tok-op">←</span> big_u128 <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    print <span class="tok-st">"wrap128=§"</span>(wrap128)
+    print <span class="tok-st">"sat128=§"</span>(sat128 <span class="tok-op">≅</span> big_u128)
+
+<span class="tok-co">    # 7. Runtime left shift above 128 bits never truncates before division or store:</span>
+    let u8 sh <span class="tok-op">←</span> <span class="tok-nu">128</span>
+    let u256 shifted_half <span class="tok-op">←</span> (<span class="tok-nu">1</span> ⇐ sh) <span class="tok-op">/</span> <span class="tok-nu">2</span>
+    let u256 shifted_full <span class="tok-op">←</span> <span class="tok-nu">1</span> ⇐ sh
+    print <span class="tok-st">"sh_half=§"</span>(shifted_half)
+    print <span class="tok-st">"sh_full=§"</span>(shifted_full)
+}</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>avg=18446744073709551615
+u128=36893488147419103230
+i128_diff=-18446744073709551615
+i128_mixed=18446744073709551613
+u256_widened=340282366920938463463374607431768211456
+b128=0xffffffffffffffffffffffffffffffff
+back_i128=-1
+u256_mul=340282366920938463463374607431768211456
+back_i256=-42
+sum512=0
+b512_not_lo=0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+back_s200=-1
+b200_not=0x00000000000000000000000000000000000000000000000000
+b1024_rt=true
+b1024_zero=true
+wrap128=1
+sat128=true
+sh_half=170141183460469231731687303715884105728
+sh_full=340282366920938463463374607431768211456
+</code></pre><h3 id="radixcorpusreferencerejectwide-intsigned-over-65535-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/signed-over-65535-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectwide-intsigned-over-65535-rejectfab-supporting-reject">#</a></h3><p><code>signed[65536]</code> is rejected because static signed integer widths must lie in <code>2..=65535</code>.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn bad(signed[<span class="tok-nu">65536</span>] x) {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectwide-intsigned-width-1-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/signed-width-1-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectwide-intsigned-width-1-rejectfab-supporting-reject">#</a></h3><p><code>signed[1]</code> is rejected because signed integer widths require at least 2 bits (<code>2..=65535</code>).</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn bad(signed[<span class="tok-nu">1</span>] x) {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectwide-intunsigned-over-65535-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/unsigned-over-65535-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectwide-intunsigned-over-65535-rejectfab-supporting-reject">#</a></h3><p><code>unsigned[65536]</code> is rejected because static unsigned integer widths must lie in <code>1..=65535</code>.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn bad(unsigned[<span class="tok-nu">65536</span>] x) {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectwide-intunsigned-width-0-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/unsigned-width-0-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectwide-intunsigned-width-0-rejectfab-supporting-reject">#</a></h3><p><code>unsigned[0]</code> is rejected because static unsigned integer widths must be at least 1 bit (<code>1..=65535</code>).</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn bad(unsigned[<span class="tok-nu">0</span>] x) {}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferencetypewide-intwide-intfab-canonical-type">radix/corpus/reference/type/wide-int/wide-int.fab (canonical · type)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectwide-intsigned-over-65535-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/signed-over-65535-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectwide-intsigned-width-1-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/signed-width-1-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectwide-intunsigned-over-65535-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/unsigned-over-65535-reject.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferencerejectwide-intunsigned-width-0-rejectfab-supporting-reject">radix/corpus/reference/reject/wide-int/unsigned-width-0-reject.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/type/wide-int/wide-int.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

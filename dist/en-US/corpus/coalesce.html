@@ -6,9 +6,9 @@
 }
 
 test <span class="tok-st">"vel preserves non-nihil values"</span> {
-    let _ nihilum <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    let _ vacuus <span class="tok-op">←</span> <span class="tok-st">""</span>
-    let _ falsus2 <span class="tok-op">←</span> false
+    let int <span class="tok-op">∪</span> none nihilum <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    let string <span class="tok-op">∪</span> none vacuus <span class="tok-op">←</span> <span class="tok-st">""</span>
+    let bool <span class="tok-op">∪</span> none falsus2 <span class="tok-op">←</span> false
     assert nihilum coalesce <span class="tok-nu">999</span> <span class="tok-op">≡</span> <span class="tok-nu">0</span>
     assert vacuus coalesce <span class="tok-st">"defectum"</span> <span class="tok-op">≡</span> <span class="tok-st">""</span>
     assert falsus2 coalesce true <span class="tok-op">≡</span> false
@@ -71,9 +71,9 @@ main {
     print ostensum2
 
 <span class="tok-co">    # Difference from logical or: vel only checks none</span>
-    let _ nihilum <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    let _ vacuus <span class="tok-op">←</span> <span class="tok-st">""</span>
-    let _ falsus2 <span class="tok-op">←</span> false
+    let int <span class="tok-op">∪</span> none nihilum <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    let string <span class="tok-op">∪</span> none vacuus <span class="tok-op">←</span> <span class="tok-st">""</span>
+    let bool <span class="tok-op">∪</span> none falsus2 <span class="tok-op">←</span> false
 
 <span class="tok-co">    # vel preserves non-nihil values</span>
 <span class="tok-co">    # 0</span>

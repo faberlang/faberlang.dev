@@ -24,7 +24,7 @@ closeout.</p><ul><li><strong>Stage 3 (SA-002):</strong> Conversion target-width 
 numeric literals against the target <code>NumericWidth</code> so the stepper matches Rust
 codegen's fallible <code>parse::&lt;T&gt;()</code> behavior (<code>8dcfa00e8</code>)</li><li><strong>Stage 4 (SA-003):</strong> Cede / CursorStream stepper handlers — <code>Cede</code> is
 dual-mode (synchronous await vs generator yield); <code>CursorStream</code> collects a
-<code>@cursor</code> generator's yields into <code>list&lt;T&gt;</code> (<code>f9782d0aa</code>)</li><li>Phase-6 ratchet closeout and capability matrix updates (<code>bdd03e0ff</code>)</li></ul><h4 id="rust-e2e-failures-matrix">Rust e2e failures matrix<a class="anchor" href="#rust-e2e-failures-matrix">#</a></h4><p>Structured classification of expected Rust compile/runtime failures with a
+<code>@iterator</code> generator's yields into <code>list&lt;T&gt;</code> (<code>f9782d0aa</code>)</li><li>Phase-6 ratchet closeout and capability matrix updates (<code>bdd03e0ff</code>)</li></ul><h4 id="rust-e2e-failures-matrix">Rust e2e failures matrix<a class="anchor" href="#rust-e2e-failures-matrix">#</a></h4><p>Structured classification of expected Rust compile/runtime failures with a
 ratchetted regression ledger.</p><ul><li>Expected compile failure classification for script kernel, vector builtins,
 matrix host, AD runtime, library imports (<code>132f524af</code>, <code>c249dbbe4</code>,
 <code>9589c1957</code>, <code>98ae481f3</code>, <code>b52f1a037</code>)</li><li>Expected runtime failure classification and exit-code acceptance

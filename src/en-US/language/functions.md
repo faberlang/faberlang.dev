@@ -123,9 +123,9 @@ Await forms bind or consume the eventual value:
 |------|------|
 | `sit T x ↢ future` | Await-bind immutable |
 | `varia T x ↢ future` | Await-bind mutable |
-| `redde tacebit future` | Await-return (`fiet` functions only) |
-| `tacebit future` | Await and discard |
-| `cede value` | Yield a value (`fiunt` / `fient` only) |
+| `redde exspecta future` | Await-return (`fiet` functions only) |
+| `exspecta future` | Await and discard |
+| `cede value` | Yield a value (`fiunt` / `fiet fiunt` only) |
 
 ```faber
 functio responde() fiet → numerus {
@@ -134,7 +134,7 @@ functio responde() fiet → numerus {
 
 incipit fiet {
     sit numerus responsum ↢ responde()
-    tacebit responde()
+    exspecta responde()
     nota "done"
 }
 ```
@@ -145,7 +145,7 @@ to failable; failable does not narrow.
 
 The `@ futura` and `@ cursor` annotations remain accepted compatibility
 spellings, but the posture words above are the canonical surface — prefer
-`fiet` over `@ futura`, and `fiunt` / `fient` over `@ cursor`.
+`fiet` over `@ futura`, and `fiunt` / `fiet fiunt` over `@ cursor`.
 
 #### Two-channel promises {#two-channel-promises}
 
@@ -176,8 +176,8 @@ incipit fiet {
 ```
 
 The await forms bind or consume both channels: `sit` / `varia` with `↢`
-await-bind the success value, `redde tacebit` re-emits the promise from an async
-function, and `tacebit` awaits and discards either outcome.
+await-bind the success value, `redde exspecta` re-emits the promise from an async
+function, and `exspecta` awaits and discards either outcome.
 
 #### Promises in streams {#promises-in-streams}
 
@@ -294,7 +294,7 @@ incipit {
 ```
 
 `incipit fiet` is the async entry point — the body may await (`↢`,
-`redde tacebit`, `tacebit`) and call `fiet` / `fiet fiunt` functions.
+`redde exspecta`, `exspecta`) and call `fiet` / `fiet fiunt` functions.
 
 ### CLI entry point {#cli-entry-point}
 

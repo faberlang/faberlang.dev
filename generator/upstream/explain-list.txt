@@ -35,7 +35,7 @@ KEYWORDS
   embed                    comptime    Embeds a package file into a module constant at build time.
   enum                     variant     Declares an enumeration.
   errors                   function    Marks a function parameter or binding as carrying an error value.
-  exclusive                range       Creates an exclusive range with the English `exclusive` keyword.
+  exclusive                range       Creates an implied zero-start exclusive range with the English `exclusive` keyword.
   exit                     function    Sets the exit code or exit expression for an entry point.
   expect_failure           testing     Defines a single test case and its modifiers.
   false                    logic       Represents the false boolean value and can prefix a falsity check.
@@ -50,20 +50,20 @@ KEYWORDS
   guard                    branch      Groups early-exit guard checks before the main body of a function.
   if                       branch      Starts a conditional branch that runs when its condition is true.
   implements               class       Declares that a type implements one or more `interface` contracts.
-  import                   package     Imports names from another module or package source.
-  inclusive                range       Creates an inclusive range with the English `inclusive` keyword.
+  import                   package     Imports names from another module or package source, including the `norma:*` stdlib.
+  inclusive                range       Creates an implied zero-start inclusive range with the English `inclusive` keyword.
   instant                  type        Absolute point-in-time primitive with precision contract.
   int                      type        Primitive integer number type.
   interface                class       Declares a behavioral contract with method signatures.
   internal                 class       Member privacy: `@ private` is module-scoped, `@ internal` is package-scoped, and construction literals require every instance field to be visible.
   is                       logic       Tests whether a value's runtime type is a given type.
-  lambda                   function    Declares or explains an inline closure expression; compact ∴ syntax is preferred for new code.
+  lambda                   function    Anonymous functions use a lexical block, a single then statement, or an expression body.
   let                      binding     Declares an inferred immutable local.
   line                     console     Reads one line of input.
-  list                     list        Generic ordered collection type.
+  list                     list        Built-in ordered list type: literals, indexed access, and the collection method surface.
   list<b8>                 bits        A byte buffer is a list<b8>; hex literals like |de ad be ef| write one.
   main                     function    Declares the synchronous program entry point.
-  map                      map         Generic key/value map type.
+  map                      map         Built-in key/value map type: literals, bracket access, and the map method surface.
   match                    branch      Starts an exhaustive pattern match over a value or values.
   mut                      binding     Declares a mutable binding.
   mut (function)           function    Marks a mutable borrowed parameter.
@@ -84,10 +84,10 @@ KEYWORDS
   promise                  async       Promise-like result type associated with async finite functions.
   protected                class       Reserved visibility annotation rejected by semantic analysis.
   public                   class       Marks an import as re-exported from the current module.
-  range                    loop        Selects numeric range iteration in a `for` loop.
+  range (loop)             loop        Selects numeric range iteration in a `for` loop.
+  ratio                    type        Labeled ad-hoc record type: construction, .name access, objectPattern, and holes.
   read                     console     Reads input from the active input stream.
   readonly                 function    Constrains a function not to mutate its receiver or parameters.
-  record                   type        Labeled ad-hoc record type: construction, .name access, objectPattern, and holes.
   ref                      loop        Introduces borrowed iteration or borrowed parameters.
   reject                   error       Reject a condition or throw a recoverable error.
   repeat                   testing     Runs a test N times and passes only if every run passes.
@@ -97,7 +97,7 @@ KEYWORDS
   schema                   type        Declares an application-owned relational heading (experimental).
   selective_import         package     Selective imports bind exported members by name with a braced object pattern.
   self                     class       Refers to the current instance inside a method.
-  set                      set         Generic set collection type.
+  set                      set         Built-in set collection type: membership and the set algebra method surface.
   setup                    testing     Registers a before-each test hook.
   skip                     testing     Marks a test case as skipped with a reason.
   spread                   list        Spreads an array or collection literal into its surrounding expression.
@@ -115,6 +115,7 @@ KEYWORDS
   type                     type        Declares a type alias.
   union                    variant     Declares a tagged union with variant payloads.
   unknown                  type        Primitive types `bool`, `void`, and `unknown`.
+  until                    loop        Stop guard (`until` / `until`) on a `for` loop head that breaks when true before optional `if` filtering and body entry.
   variant                  class       Constructs a tagged union variant.
   void                     type        Primitive no-value return type.
   warn                     console     Writes a warning message.
@@ -129,6 +130,7 @@ OPERATORS
   !(                       type        Asserted member, index, and call access on known-present values.
   !.                       type        Asserted member, index, and call access on known-present values.
   ![                       type        Asserted member, index, and call access on known-present values.
+  +                        arithmetic  `+` adds two numbers and concatenates two strings.
   =                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
   ?(                       type        A `?(` call runs only when the function value is present, and gives `none` when it is absent.
   ?.                       type        Null-safe member, index, and call access.
@@ -148,6 +150,7 @@ OPERATORS
   then                     branch      Introduces a compact statement consequent.
   trapping<W, 0 ‥ ROWS>    arithmetic  A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
   trapping<W, lo ‥ hi>     arithmetic  A range as the second argument of trapping: a store inside the range keeps its value, a store outside it traps.
+  when                     branch      The value conditional: when c then a else b, one level only.
   whole-width range        arithmetic  The existing store-policy spellings are the whole-width range: saturating<u8> is saturating<u8, 0 … 255>, u8 is trapping<u8, 0 … 255>.
   wrapping                 arithmetic  Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
   wrapping<W, 0 ‥ ROWS>    arithmetic  A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
@@ -160,6 +163,7 @@ OPERATORS
   π                        arithmetic  The math constant π: an exact real that rounds once into the width that stores it.
   ‥                        range       Half-open and inclusive range endpoints in `for` `range` and ∈.
   …                        range       Half-open and inclusive range endpoints in `for` `range` and ∈.
+  ⅈ                        arithmetic  Postfix ⅈ rotates a complex value by the imaginary unit.
   ←                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
   ↑                        arithmetic  Postfix increment statement for a mutable `int` place.
   →                        function    Success return type and recoverable alternate-exit type in function signatures.
@@ -181,7 +185,7 @@ OPERATORS
   ∜                        arithmetic  Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
   ∧                        bits        Bitwise and, or, xor, not, and shifts on `int` operands.
   ∨                        logic       Bitwise or and est-negation operators.
-  ∴                        branch      Compact consequent after si/dum heads via ergo, with ∴ reserved for closure bodies.
+  ∴                        branch      Compact statement bodies via ergo and valued-return bodies via ∴.
   ∷                        conversion  Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
   ≅                        comparison  Numeric value equality (≅) after promotion join — exact, not fuzzy float.
   ≇                        comparison  Numeric value equality (≅) after promotion join — exact, not fuzzy float.
@@ -193,6 +197,14 @@ OPERATORS
   ≻                        comparison  Whole-string ordering on text compares Unicode code points.
   ≼                        comparison  Inclusive less-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
   ≽                        comparison  Inclusive greater-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
+  ⊂                        comparison  Tests strict and inclusive subset and superset relations on sets.
+  ⊃                        comparison  Tests strict and inclusive subset and superset relations on sets.
+  ⊆                        comparison  Tests strict and inclusive subset and superset relations on sets.
+  ⊇                        comparison  Tests strict and inclusive subset and superset relations on sets.
+  ⊏                        comparison  Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
+  ⊐                        comparison  Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
+  ⊑                        comparison  Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
+  ⊒                        comparison  Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
   ⊓                        reduction   Maximum/minimum infix operators on scalars, lists, and tensors, including chained clamp syntax.
   ⊔                        reduction   Maximum/minimum infix operators on scalars, lists, and tensors, including chained clamp syntax.
   ⊗                        tensor      Glyph outer product: vector ⊗ vector yields the rank-summed matrix of pairwise products.
@@ -209,7 +221,7 @@ OPERATORS
   ⌉                        arithmetic  Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
   ⌊                        arithmetic  Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
   ⌋                        arithmetic  Rounding glyphs: floor, ceiling, and nearest with ties to the even neighbour.
-  ✓                        branch      The value conditional: c ✓ a ✗ b, one level only.
+  ✓                        branch      The value conditional: when c then a else b, one level only.
 
 ANNOTATIONS
   @                        annotation  Introduces an annotation for the following declaration or statement.
@@ -217,6 +229,7 @@ ANNOTATIONS
   cli                      cli         CLI root with options, operands, subcommands, and module mounts.
   command                  cli         CLI root with options, operands, subcommands, and module mounts.
   commands                 cli         CLI root with options, operands, subcommands, and module mounts.
+  faber                    annotation  Marks declarations deprecated and configures scoped diagnostic policy under the reserved @ faber annotation root.
   unstable                 annotation  Marks an interface method as planned but unavailable for a target.
   version                  cli         Attaches a version string to a CLI root.
 
@@ -226,21 +239,24 @@ LITERALS
   ∞                        literal     Non-finite floating-point literals with contextual width, unary negation, and fail-closed integer contexts.
 
 MODIFIERS
-  free                     function    Marks a closure or function type as capture-free.
+  capture                  function    Marks a closure or function type as capturing outer bindings.
   pure                     function    Marks a function, closure, or function type as effect-free.
+  static                   function    Marks a function, method, closure, or function type as allocation-free.
   throws                   error       Marks a function as able to throw along a recoverable channel.
 
 TYPES
   atomic                   device      atomic<i32> operations are storage-sensitive compiler-owned methods.
   bench                    testing     Marks a test for metered or measured execution.
   block-string             literal     Block `string` literals with embedded quotes and newlines.
+  char                     literal     Built-in one-scalar char type: literals, comparisons, classification predicates and conversions.
   f16                      device      the bare `f16` type-position width marker.
   first                    testing     Marks a test for metered or measured execution.
   guillemet                literal     Guillemet `string` literals: quotes and apostrophes need no escape.
   matrix                   device      matrix<T, [R, C]> is a register-class type distinct from tensor.
   named-holes              literal     Named template holes, positional rendering, and forma capture.
   none                     logic       The absent-member type: `none` is the type, `null` is its value.
-  string                   literal     Short quoted `string` literals and template application.
+  range                    range       Built-in range type: exclusive `‥`, inclusive `…`, stepped ranges, printing and iteration.
+  string                   literal     Built-in string type: quoted literals, template application, and the text method surface.
   take_last                testing     Marks a test for metered or measured execution.
   tensor                   tensor      tensor<T, Figura> declaration shell with a rank-0 `empty` shape.
   trap                     error       The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
@@ -266,5 +282,5 @@ CONCEPTS
 
 CONVERSIONS
   Bits                     conversion  The Bits `conversion` hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
-  finite                   conversion  finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0), never via x ≢ x.
+  finite                   conversion  finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0).
   via                      conversion  A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The clause binds tighter than the ⊥ default and chains.

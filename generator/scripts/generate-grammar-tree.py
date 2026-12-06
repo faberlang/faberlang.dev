@@ -83,9 +83,9 @@ FAMILIES: list[dict] = [
         ),
         "ids": """
             fab_file frontmatter toml_section faber_section faber_test_section
-            file_section stream_section program regio_decl statement
+            file_section stream_section sexp_ir_section program regio_decl statement
             ad_handler_decl nondum_functio_decl
-            statement_core importa_decl importa_record import_field_list
+            statement_core statement_body importa_decl importa_record import_field_list
             import_field ex_field visibilitas_field nomen_field ut_field
             omnia_field importa_sugar import_target publica named_import wildcard_import
             selective_import import_value_binding entry_header incipit_stmt
@@ -106,7 +106,7 @@ FAMILIES: list[dict] = [
             kernel_decl kernel_mode
             param_list generic_params type_param_list size_param_list
             generic_param size_param generic_bound contract_ref
-            bits_param signed_param unsigned_param float_param page_param word_param
+            bits_param signed_param unsigned_param float_param decimal_param page_param word_param
             policy_param policy_param_list policy_arg generic_policy_default generic_policy_domain
             generic_type_default generic_size_default call_type_args
             call_type_arg call_size_arg dimension_tail parameter
@@ -130,6 +130,8 @@ FAMILIES: list[dict] = [
             annotation_field annotation_sugar nucleum_annotation nucleum_sugar
             nucleum_braced nucleum_modifier nucleum_tier nucleum_field_list nucleum_field
             radix_annotation radix_directive ad_annotation nondum_annotation
+            faber_annotation faber_directive faber_deprecated_directive
+            faber_diagnostic_directive faber_diagnostic_target
         """.split(),
     },
     {
@@ -140,7 +142,7 @@ FAMILIES: list[dict] = [
             "aliases, enums, tagged unions, and relational schemas."
         ),
         "ids": """
-            implendum_decl implendum_method_decl typus_decl ordo_decl
+            implendum_decl implendum_method_decl implendum_size_decl typus_decl ordo_decl
             enum_member discretio_decl union_fields union_member variant
             variant_fields schema_decl schema_column type_annotation
             concrete_type union_hole_type intersection_type owned_type base_type
@@ -149,6 +151,7 @@ FAMILIES: list[dict] = [
             shape_suffix figura figura_product figura_primary figura_list
             function_type type_list spelled_lift lift_extent range_argument
             sized_range_argument range_bound range_glyph param_float_type param_int_type
+            param_bits_type param_decimal_type bounded_text_type
         """.split(),
     },
     {
@@ -165,7 +168,7 @@ FAMILIES: list[dict] = [
             ceterum_clause discerne_stmt discriminants subject_path
             casu_variant_clause custodi_stmt si_guard_clause ex_stmt
             extract_fields extract_field ceteri_field redde_stmt reddet_stmt
-            tacebit_stmt cede_stmt rumpe_stmt perge_stmt siste_stmt tacet_stmt adfirma_stmt
+            tacebit_stmt exspecta_stmt cede_stmt rumpe_stmt perge_stmt siste_stmt tacet_stmt adfirma_stmt
             requirit_stmt reice_stmt inc_dec_stmt nota_stmt fac_stmt fac_modifier
         """.split(),
     },
@@ -178,16 +181,16 @@ FAMILIES: list[dict] = [
             "collection and JSON forms."
         ),
         "ids": """
-            expression transfer sink_into value_marker assignment place ternary aut_expr et_expr
+            expression transfer sink_into value_marker assignment await_rhs place ternary aut_expr et_expr
             equality equality_tail comparison format_expr bitwise_or_expr
             bitwise_xor_expr bitwise_and_expr shift_expr range_expr range_tail
             additive_expr multiplicative_expr vel_expr vel_rhs vel_range_tail
             unary_expr rounding_expr gradient_expr gradient_selection gradient_place cast_expr
             conversio_expr conversio_tail interval_target via_clause inline_default call_expr
             call_suffix member_suffix transpose_suffix optional_suffix
-            non_null_suffix argument_list argument call_marker template_argument literal
+            non_null_suffix argument_list argument call_marker template_argument literal imaginary_suffix
             primary ad_expr ad_opener array_literal array_element_list
-            array_element iuncta_expr json_literal regex_literal json_member typed_constructor field_list field_init field_key
+            array_element iuncta_expr mapa_expr json_literal regex_literal json_member typed_constructor field_list field_init field_key
             construction_source json_value json_object json_array json_string
             json_number finge_expr qualified_ident praefixum_expr scriptum_expr
             lege_expr reducta_expr carried_reducta_expr reducta_head reducta_source reducta_op reducta_group
