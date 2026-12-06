@@ -224,6 +224,11 @@ validate_fence() {
     # `build` takes the code locale from frontmatter, not a flag
     local check_cmd=(check ${mode_arg:+"$mode_arg"} ${pack_arg:+"$pack_arg"} ${library_arg:+"$library_arg"})
     if [ -n "$target" ]; then
+        if printf '%s\n' "${TARGETS_TABLE_VF:-}" | grep -qE "^${target}[[:space:]].*build=no([[:space:]]|$)"; then
+            log_skip "$label — target '${target}' not compiled into this faber binary"
+            SKIP=$((SKIP + 1))
+            return
+        fi
         if [ "$(head -1 "$tmpfile")" != "+++" ]; then
             { printf '+++\nlocale = "%s"\n+++\n' "$locale"; cat "$tmpfile"; } > "${tmpfile}.tmp"
             mv "${tmpfile}.tmp" "$tmpfile"
@@ -280,6 +285,7 @@ main() {
     echo "Validating fences in: $target"
     echo "Using: ${RADIX} ($("$RADIX" --version 2>/dev/null || echo unknown))"
     echo ""
+    TARGETS_TABLE_VF="$("$RADIX" targets 2>/dev/null || true)"
 
     # Collect Markdown files
     local md_files=()
