@@ -43,7 +43,7 @@ jobs:
           mkdir -p "$LANE_DIR/repos"
           if [ ! -d "$repo/.git" ]; then
             rm -rf "$repo"
-            git clone -q "$url" "$repo"
+            git clone -q --no-checkout "$url" "$repo"
           fi
           find "$repo/.git" -name '*.lock' -delete 2>/dev/null || true
           git -C "$repo" config core.hooksPath /dev/null
@@ -51,10 +51,9 @@ jobs:
           git -C "$repo" merge --abort >/dev/null 2>&1 || true
           git -C "$repo" cherry-pick --abort >/dev/null 2>&1 || true
           rm -rf "$repo/.git/rebase-merge" "$repo/.git/rebase-apply"
-          git -C "$repo" reset -q --hard
-          git -C "$repo" clean -q -ffd
           git -C "$repo" fetch -q origin "$WANT" 2>/dev/null || git -C "$repo" fetch -q origin
-          git -C "$repo" checkout -q --detach "$WANT"
+          git -C "$repo" checkout -q -f --detach "$WANT"
+          git -C "$repo" clean -q -ffd
           echo "REPO_DIR=$repo" >> "$GITHUB_ENV"
           echo "lane ${LANE_NAME:-check} at ${WANT:0:10}" >> "$GITHUB_STEP_SUMMARY"
 

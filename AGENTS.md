@@ -127,15 +127,20 @@ stubs (the landing and portal `index.html` files are exempt). Agent surfaces (`/
 # 1. Render all pages (includes post-build gates, sitemap, canonical tags)
 bash generator/scripts/build-site.sh
 
-# 2. Commit both source and rendered output
+# 2. Commit both source and rendered output to staging (main)
 git add src/ dist/ static/
 git commit -m "content: update pages"
 git push origin main
+
+# 3. Publish live by pushing the matching release tag
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
-The push triggers the deploy automatically. GitHub Pages typically updates
-within 1-2 minutes. The build halts on any gate failure (broken links,
-leakage, missing discovery surfaces).
+Pushing `main` updates staging only; pushing a `vX.Y.Z` tag triggers
+`.github/workflows/deploy-pages.yml` and publishes `dist/` to GitHub Pages
+(typically within 1-2 minutes). The build halts on any gate failure (broken
+links, leakage, missing discovery surfaces).
 
 ## Speculum generator
 
@@ -492,8 +497,9 @@ See `docs/factory/site-implementation/CAMPAIGN.md` for full detail.
 
 ## Rules for agents
 
-- **Never merge to main without a deploy workflow.** The old workflow was
-  deleted; merging without a replacement will blank the live site.
+- **Never push a release tag without a working deploy workflow.** `.github/workflows/deploy-pages.yml`
+  publishes `dist/` on `vX.Y.Z` tags; removing it before a replacement is live
+  will break or blank the live site.
 - **Never commit `generator/target/` or `.DS_Store`.** See `.gitignore`.
 - **Faber comment rule:** `#` only, on its own line. No inline comments
   (`//` or trailing `#`). Violations throw `LEX006`/`LEX007`.
