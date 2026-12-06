@@ -31,8 +31,8 @@ main {
     let list<span class="tok-op">&lt;</span>b8<span class="tok-op">&gt;</span> empty <span class="tok-op">←</span> <span class="tok-op">||</span>
     print <span class="tok-st">"octeti typus notus"</span>
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>octeti typus notus
-</code></pre><h3 id="radixcorpusreferencerejectlist-b8conversio-octeti-to-octeti-declinefab-supporting-reject">radix/corpus/reference/reject/list-b8/conversio-octeti-to-octeti-decline.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectlist-b8conversio-octeti-to-octeti-declinefab-supporting-reject">#</a></h3><p>Decline: bounded list&lt;b8, size N&gt; cannot resize directly to bounded list&lt;b8, size M&gt;.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># bounded list&lt;b8, size N&gt; resize — unsupported conversion decline</span>
+</code></pre><h3 id="radixcorpusreferencerejectlist-b8conversio-octeti-to-octeti-declinefab-supporting-reject">radix/corpus/reference/reject/list-b8/conversio-octeti-to-octeti-decline.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectlist-b8conversio-octeti-to-octeti-declinefab-supporting-reject">#</a></h3><p>Decline: bounded list&lt;b8, [N]&gt; cannot resize directly to bounded list&lt;b8, [M]&gt;.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># bounded list&lt;b8, [N]&gt; resize — unsupported conversion decline</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># What this teaches:</span>
@@ -43,10 +43,10 @@ main {
 <span class="tok-co"># Common mistakes:</span>
 <span class="tok-co">#   • expecting a bounded byte conversion to truncate or pad silently.</span>
 
-fn resize(list<span class="tok-op">&lt;</span>b8, size <span class="tok-nu">8</span><span class="tok-op">&gt;</span> raw) <span class="tok-op">→</span> list<span class="tok-op">&lt;</span>b8, size <span class="tok-nu">4</span><span class="tok-op">&gt;</span> {
-    return raw ↦ list<span class="tok-op">&lt;</span>b8, size <span class="tok-nu">4</span><span class="tok-op">&gt;</span>
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectlist-b8conversio-octeti-to-textus-declinefab-supporting-reject">radix/corpus/reference/reject/list-b8/conversio-octeti-to-textus-decline.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectlist-b8conversio-octeti-to-textus-declinefab-supporting-reject">#</a></h3><p>Decline: bounded list&lt;b8, size N&gt; cannot convert directly to unbounded string.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
-<span class="tok-co"># bounded list&lt;b8, size N&gt; to string — unsupported conversion decline</span>
+fn resize(list<span class="tok-op">&lt;</span>b8, [<span class="tok-nu">8</span>]<span class="tok-op">&gt;</span> raw) <span class="tok-op">→</span> list<span class="tok-op">&lt;</span>b8, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> {
+    return raw ↦ list<span class="tok-op">&lt;</span>b8, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectlist-b8conversio-octeti-to-textus-declinefab-supporting-reject">radix/corpus/reference/reject/list-b8/conversio-octeti-to-textus-decline.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectlist-b8conversio-octeti-to-textus-declinefab-supporting-reject">#</a></h3><p>Decline: bounded list&lt;b8, [N]&gt; cannot convert directly to unbounded string.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
+<span class="tok-co"># bounded list&lt;b8, [N]&gt; to string — unsupported conversion decline</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># What this teaches:</span>
@@ -57,7 +57,7 @@ fn resize(list<span class="tok-op">&lt;</span>b8, size <span class="tok-nu">8</s
 <span class="tok-co">#   • assuming byte decoding is the same as a bounded-width copy — decoding</span>
 <span class="tok-co">#     needs an explicit list&lt;b8&gt;/textus library route, not this conversion.</span>
 
-fn widen(list<span class="tok-op">&lt;</span>b8, size <span class="tok-nu">8</span><span class="tok-op">&gt;</span> raw) <span class="tok-op">→</span> string {
+fn widen(list<span class="tok-op">&lt;</span>b8, [<span class="tok-nu">8</span>]<span class="tok-op">&gt;</span> raw) <span class="tok-op">→</span> string {
     return raw ↦ string
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectlist-b8literal-invalid-char-rejectfab-supporting-reject">radix/corpus/reference/reject/list-b8/literal-invalid-char-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectlist-b8literal-invalid-char-rejectfab-supporting-reject">#</a></h3><p>Byte-list literals take hex digits only: |zz| rejects with SEM011:octeti_literal_invalid_character naming the offending character.</p><pre class="faber-code"><code class="lang-faber outcome=rejects"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># list&lt;b8&gt; — Byte-list literals take hex digits only.</span>

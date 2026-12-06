@@ -19,7 +19,7 @@ page cannot claim something the toolchain does not produce.</p><pre class="faber
 }
 
 fn choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(bool first, T a, T b) <span class="tok-op">→</span> T {
-    return first ✓ a ✗ b
+    return when first then a else b
 }
 
 main {

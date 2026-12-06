@@ -28,8 +28,8 @@
 <span class="tok-co">#   32.0</span>
 
 main {
-    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span>
-    let vf32[<span class="tok-nu">3</span>] b <span class="tok-op">←</span> [<span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">3</span>] b <span class="tok-op">←</span> [<span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span>
     let f32 d <span class="tok-op">←</span> a ⋅ b
     let f32 method_d <span class="tok-op">←</span> a.dot(b)
     print d
@@ -53,8 +53,8 @@ main {
 
 <span class="tok-co"># ⋅ over widths 3 and 4: the inner dimension must agree.</span>
 main {
-    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span>
-    let vf32[<span class="tok-nu">4</span>] b <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">4</span><span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">4</span>] b <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
     let f32 d <span class="tok-op">←</span> a ⋅ b
     print d
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejecttensordot-glyph-retired-rejectfab-supporting-reject">radix/corpus/reference/reject/tensor/dot-glyph-retired-reject.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejecttensordot-glyph-retired-rejectfab-supporting-reject">#</a></h3><p>Retired middle dot is diagnosed and recovered as the inner-product operator.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {

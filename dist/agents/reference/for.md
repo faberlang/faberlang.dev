@@ -82,6 +82,6 @@ main async {
 }
 ```
 
-See also: [`from`](from.md), [`ref`](ref.md), [`range`](range.md).
+See also: [`from`](from.md), [`ref`](ref.md), [`range (loop)`](range (loop).md).
 
 Fetch list: https://faberlang.dev/agents/index.md

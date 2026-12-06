@@ -15,6 +15,10 @@ The user-facing CLI: check, build, run, test, format, explain.
 
 | Version | Published | Downloads | Notes |
 |---|---|---|---|
+| [Faber 1.32.0](/releases/faber-1.32.0.html) | 2026-12-06 | 2 | yes |
+| [Faber 1.31.0](/releases/faber-1.31.0.html) | 2026-12-04 | 2 | yes |
+| [Faber 1.30.0](/releases/faber-1.30.0.html) | 2026-12-03 | 2 | yes |
+| [Faber 1.29.0](/releases/faber-1.29.0.html) | 2026-12-04 | 2 | yes |
 | [Faber 1.28.0](/releases/faber-1.28.0.html) | 2026-12-01 | 2 | yes |
 | [Faber 1.27.0](/releases/faber-1.27.0.html) | 2026-11-30 | 2 | yes |
 | [Faber 1.26.0](/releases/faber-1.26.0.html) | 2026-11-29 | 2 | yes |
@@ -41,7 +45,7 @@ The user-facing CLI: check, build, run, test, format, explain.
 | [Faber 1.8.0](/releases/faber-1.8.0.html) | 2026-08-24 | 2 | yes |
 | [Faber 1.7.0](/releases/faber-1.7.0.html) | 2026-08-15 | 2 | yes |
 | [Faber 1.6.0](/releases/faber-1.6.0.html) | 2026-08-10 | 2 | yes |
-| [Faber 1.5.1](/releases/faber-1.5.1.html) | 2026-08-10 | 1 | — |
+| [Faber 1.5.1](/releases/faber-1.5.1.html) | 2026-08-10 | 1 | yes |
 | [Faber 1.5.0](/releases/faber-1.5.0.html) | 2026-08-08 | 2 | yes |
 | [Faber 1.4.0](/releases/faber-1.4.0.html) | 2026-07-31 | 2 | yes |
 | [Faber 1.3.0](/releases/faber-1.3.0.html) | 2026-07-31 | 2 | yes |

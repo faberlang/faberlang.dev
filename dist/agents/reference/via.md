@@ -19,7 +19,7 @@ A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The claus
 
 ## Common mistakes
 
-- writing the hint as a type argument — `int<u32, Be>` is the retired form; write `u32 via be`
+- writing the hint as a type argument — `int<u32, be>` is the retired form; write `u32 via be`
 - an unknown hint, or a hint on a target that takes none — `n ↦ string via hex` is rejected
 
 ## Expected output

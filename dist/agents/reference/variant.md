@@ -7,7 +7,7 @@ Constructs a tagged union variant.
 ## Syntax
 
 ```
-variant <variant> [{ <field> = <expr>, ... }] [∷ <type>]
+variant <variant> [{ <field> ← <expr>, ... }] [∷ <type>]
 ```
 
 ## What this teaches
@@ -17,7 +17,7 @@ variant <variant> [{ <field> = <expr>, ... }] [∷ <type>]
 
 ## Common mistakes
 
-- Constructing a variant with the wrong field names — `variant Varians { field = expr } ∷ DiscretioNomen` must match the variant's declared fields exactly.
+- Constructing a variant with the wrong field names — `variant Varians { field ← expr } ∷ DiscretioNomen` must match the variant's declared fields exactly.
 
 ## Grammar
 
@@ -69,14 +69,14 @@ main {
 
     # --- Payload variants with explicit type ---
 
-    let Nuntius e1 ← variant Pulsus { x = 100, y = 200 } ∷ Nuntius
-    let Nuntius e2 ← variant Clavis { clavis = "intro" } ∷ Nuntius
+    let Nuntius e1 ← variant Pulsus { x ← 100, y ← 200 } ∷ Nuntius
+    let Nuntius e2 ← variant Clavis { clavis ← "intro" } ∷ Nuntius
     let Nuntius e3 ← variant Finis ∷ Nuntius
 
     # --- Responsum variants ---
 
-    let Responsum r1 ← variant Bonum { nuntius = "opus perfectum" } ∷ Responsum
-    let Responsum r2 ← variant Malum { causa = "opus fractum" } ∷ Responsum
+    let Responsum r1 ← variant Bonum { nuntius ← "opus perfectum" } ∷ Responsum
+    let Responsum r2 ← variant Malum { causa ← "opus fractum" } ∷ Responsum
     print "variant expressiones paratae"
 }
 ```

@@ -63,6 +63,7 @@ page. The second column names the grammar rule the word belongs to.
 | Term | Grammar rule |
 |---|---|
 | [`interface`](/en-US/corpus/interface.html) | `implendum_decl` |
+| [`const`](/en-US/corpus/const.html) | `implendum_size_decl` |
 | [`fn`](/en-US/corpus/fn.html) | `implendum_method_decl` |
 | [`type`](/en-US/corpus/type.html) | `typus_decl` |
 | [`enum`](/en-US/corpus/enum.html) | `ordo_decl` |
@@ -72,7 +73,8 @@ page. The second column names the grammar rule the word belongs to.
 | [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `union_hole_type` |
 | [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `owned_type` |
 | [`float`](/en-US/corpus/float.html) | `param_float_type` |
-| [`record`](/en-US/corpus/record.html) | `ratio_type` |
+| [`bits`](/en-US/corpus/bits.html) | `param_bits_type` |
+| [`ratio`](/en-US/corpus/record.html) | `ratio_type` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

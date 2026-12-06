@@ -65,8 +65,12 @@ PRODUCTS = {
 NOTES_SKIP = re.compile(r"(-dev-notes|-sibling-pins)$")
 
 
+# Strict release version: X.Y.Z only (no nightlies, RCs, or candidate suffixes).
+RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+
+
 def is_prerelease(version: str) -> bool:
-    return "-" in version
+    return not RELEASE_VERSION.match(version)
 
 
 @dataclass
@@ -171,6 +175,8 @@ def collect() -> dict[str, list[Version]]:
         if not m:
             continue
         product, version = m.group(1), m.group(2)
+        if is_prerelease(version):
+            continue
         found[(product, version)] = Version(
             product=product,
             version=version,
@@ -184,28 +190,22 @@ def collect() -> dict[str, list[Version]]:
                 }
                 for a in rel.get("assets", [])
             ],
+            notes=(rel.get("body") or "").strip(),
         )
 
     for product, meta in PRODUCTS.items():
         notes_dir = meta["notes_dir"]
         if not notes_dir.is_dir():
-            # Fail closed: writing pages without the notes would delete every
-            # published notes section for this product.
+            if any(v.notes for (p, _), v in found.items() if p == product):
+                continue
+            # Fail closed when neither local notes nor GitHub release bodies exist.
             sys.exit(f"generate-releases: no {product} notes at {notes_dir}")
         for path in sorted(notes_dir.glob("v*.md")):
             version = path.stem[1:]
-            if NOTES_SKIP.search(version):
+            if NOTES_SKIP.search(version) or is_prerelease(version):
                 continue
             entry = found.get((product, version))
             if entry is None:
-                # An untagged prerelease is an internal candidate lock, not a
-                # version anyone can install. Its own notes usually say so in
-                # as many words ("no tag, no push, no public download"), and
-                # listing it puts a version at the top of the table that is
-                # newer than anything shipped. Tagged prereleases stay: those
-                # were published on purpose.
-                if is_prerelease(version):
-                    continue
                 entry = Version(product=product, version=version)
                 found[(product, version)] = entry
             entry.notes = path.read_text(encoding="utf-8")

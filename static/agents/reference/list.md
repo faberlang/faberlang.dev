@@ -1,13 +1,13 @@
 # list
 
-Generic ordered collection type.
+Built-in ordered list type: literals, indexed access, and the collection method surface.
 
 **Term** `list` · **Section** KEYWORDS · **Also** `array`
 
 ## Syntax
 
 ```
-list<T>
+list<T> | [<element>, …] | xs.append(x) | xs.length() | xs[i] | xs.slice(from, to)
 ```
 
 ## What this teaches
@@ -15,10 +15,13 @@ list<T>
 - list literal syntax — `[elem, ...]` with typed empty collections using `empty`
 - the `spread` operator — splicing one list into another literal
 - basic access: `longitudo()` and indexed reads via `[n]`
+- the full method surface: length() / is_empty()          size queries get(i) / at(i)                 checked element read first() / last()               bounded reads as T ∪ none slice(from, to)                sub-list contains(x) / position(x)      membership queries append(x) / extend(xs)         growth insert(i, x) / swap(i, j)      in-place checked edits remove_first() / remove_last() removal sort() / sorted() / reverse()  ordering filter(f) / map(f) / reduce(f, seed)  bulk transforms find(f) / any(f) / all(f)      predicate queries sum() / join(sep)              reductions
 
 ## Common mistakes
 
 - Using empty without an explicit type annotation — empty requires a declared collection type like list<T>.
+- Writing len(xs) or xs.size() — the length method is `xs.length()`
+- Reaching for array indexing on a `set` — a set has no index; use `has(x)`
 
 ## Grammar
 

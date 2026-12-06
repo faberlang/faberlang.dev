@@ -47,7 +47,7 @@ truthiness lowering with driver tests and <code>numeric-bool.fab</code> exemplum
 and <code>octeti ↦ bool</code> rejected at typecheck with clear diagnostics.
 (<code>d6dfefca2</code>)</li><li><strong>Collection Tier 1 Rust codegen:</strong> Eight cross-collection <code class="glyph">↦</code> lowerings:
 <code>list↔set</code>, <code>list↔tensor</code> (1-d), tensor flatten via <code>ad_lista</code>, map
-key/value projection, and eager <code>list↔cursor</code> bridges. (<code>2321d9a3f</code>)</li><li><strong>Reject ambiguous collections:</strong> Typecheck validates allowed cross-collection
+key/value projection, and eager <code>list↔iterator</code> bridges. (<code>2321d9a3f</code>)</li><li><strong>Reject ambiguous collections:</strong> Typecheck validates allowed cross-collection
 <code class="glyph">↦</code> pairs and rejects holdouts (<code>list↦map</code>, <code>promise</code> async boundaries);
 collection matrix regression suite. (<code>1fcb8a5d</code>)</li><li><strong>Tensor element-width conversion:</strong> <code>tensor&lt;A&gt; ↦ tensor&lt;B&gt;</code> lowers through
 <code>Tensor::convert_elements</code> with per-slot scalar casts. (<code>5a937c039</code>)</li><li><strong>Validate tensor conversion:</strong> Typecheck allows element-width tensor <code class="glyph">↦</code>

@@ -16,7 +16,7 @@ fn f<word W>(W x) → W
 +++ toml
 locale = "la"
 +++ faber
-@ radix type W in w4 w8
+@ radix type W in words[4] words[8]
 fn bad<verbum W>(W a) → W {
     return a
 }

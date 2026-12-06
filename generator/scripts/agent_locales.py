@@ -59,15 +59,11 @@ IDENTITY_BY_ABSENCE: frozenset[str] = frozenset({"intrinsics"})
 # Owner: radix locale packs (key-set drift across the eight packs).
 EXPECTED_INCOMPLETE: dict[tuple[str, str], tuple[str, ...]] = {
     ("keywords", "conversion"): ("en", "la"),
-    # The retired range words are present only in English for diagnostics.
-    ("keywords", "before"): ("la", "ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
-    ("keywords", "until"): ("la", "ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
     # Latin has no explicit handler annotation row in its keyword pack.
     ("keywords", "responsum"): ("la",),
-    # These intrinsic rows have not been added to the translated packs.
-    ("intrinsics", "eq"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
-    ("intrinsics", "neq"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
-    ("intrinsics", "scatter"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    # These intrinsic rows have not been added to the translated packs yet.
+    ("intrinsics", "argsort"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("intrinsics", "topk"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
 }
 
 Spelling = tuple[str, tuple[str, ...]]  # surface spelling, accepted aliases

@@ -7,16 +7,16 @@ A length range on a list: growing past the maximum or shrinking below the minimu
 ## Syntax
 
 ```
-list<int, size 4 ‥ 8> — lengths 4 to 7; list<int, size 1 … ∞> — never empty
+list<int, [4 ‥ 8]> — lengths 4 to 7; list<int, [1 … ∞]> — never empty
 ```
 
 ## What this teaches
 
-- `list<T, size lo ‥ hi>` holds lo up to hi-1 elements (`‥` is half open); `list<T, size lo … hi>` holds lo up to hi (`…` is inclusive); `∞` is no limit.
+- `list<T, [lo ‥ hi]>` holds lo up to hi-1 elements (`‥` is half open); `list<T, [lo … hi]>` holds lo up to hi (`…` is inclusive); `∞` is no limit.
 - `append` past the maximum and `remove_first` / `remove_last` below the minimum report on the error channel; the list keeps its length when they fail.
 - A range with a minimum of at least one is never empty, so `first()` and `last()` return the element itself, not `T ∪ none`.
-- `list<T>` is `list<T, size 0 … ∞>` and `list<T, size N>` is `list<T, size 0 … N>`: the sugar and the range are one type.
-- `size` says the range bounds a count. A bare range bounds a value (`trapping<u8, 0 … 255>`), so a list takes its range only after `size`.
+- `list<T>` is `list<T, [0 … ∞]>` and `list<T, [N]>` is `list<T, [0 … N]>`: the sugar and the range are one type.
+- Brackets say the range bounds a count. A bare range bounds a value (`trapping<u8, 0 … 255>`).
 
 ## Common mistakes
 
@@ -28,7 +28,7 @@ list<int, size 4 ‥ 8> — lengths 4 to 7; list<int, size 1 … ∞> — never 
 ```fab
 main {
     # Never empty: first and last are plain ints.
-    mut list<int, size 1 … ∞> xs ← [1, 2, 3]
+    mut list<int, [1 … ∞]> xs ← [1, 2, 3]
     print xs.first()
     print xs.last()
     print xs.length()
@@ -36,7 +36,7 @@ main {
     print xs
 
     # Lengths 2 to 4: the fifth push does not fit.
-    mut list<int, size 2 ‥ 5> ys ← [10, 20]
+    mut list<int, [2 ‥ 5]> ys ← [10, 20]
 
     do {
         ys.append(30)
@@ -65,9 +65,9 @@ main {
 
     # The sugar and the range are one type.
     let list<int> plain ← [7, 8]
-    let list<int, size 0 … ∞> open ← plain
-    let list<int, size 3> sized ← [1, 2, 3]
-    let list<int, size 0 … 3> same ← copy sized
+    let list<int, [0 … ∞]> open ← plain
+    let list<int, [3]> sized ← [1, 2, 3]
+    let list<int, [0 … 3]> same ← copy sized
     print open
     print same
 }

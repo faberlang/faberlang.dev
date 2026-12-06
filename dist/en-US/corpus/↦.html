@@ -67,7 +67,7 @@ true
 <span class="tok-co">#</span>
 <span class="tok-co"># What this teaches:</span>
 <span class="tok-co">#   • No list converts to text, whatever its element type; the checker refuses</span>
-<span class="tok-co">#     `list&lt;T&gt; ↦ string` with one named diagnostic (need 03277dd2).</span>
+<span class="tok-co">#     `list&lt;T&gt; ↦ string` with one named diagnostic.</span>
 <span class="tok-co">#   • Say the meaning instead: list&lt;b8|b16|b32&gt; first, then ↦ string; or the</span>
 <span class="tok-co">#     format string "§"(xs).</span>
 <span class="tok-co">#</span>
@@ -89,7 +89,7 @@ main {
 <span class="tok-co">#     parse is refused by name (SEM016 decimal_radix_hint_rejected) instead of</span>
 <span class="tok-co">#     falling through to a generic type mismatch.</span>
 <span class="tok-co">#   • The same issue covers the reverse direction: a decimal source packed</span>
-<span class="tok-co">#     into `ascii&lt;size N&gt; via hex` is refused for the same reason.</span>
+<span class="tok-co">#     into `ascii[N] via hex` is refused for the same reason.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># How to make it legal:</span>
 <span class="tok-co">#   • an integer with a radix:   "ff" ↦ i32 via hex</span>
@@ -140,7 +140,7 @@ main {
 <span class="tok-co">#</span>
 <span class="tok-co"># What this teaches:</span>
 <span class="tok-co">#   • A bare `float ↦ int` is a compile error: the checker refuses it with one</span>
-<span class="tok-co">#     named diagnostic (SEM016 float_to_integer_requires_rounding, need ea7cfde1).</span>
+<span class="tok-co">#     named diagnostic (SEM016 float_to_integer_requires_rounding, need).</span>
 <span class="tok-co">#   • Say the rounding: `via floor`, `via ceil`, `via half_even` or `via trunc`.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
@@ -160,15 +160,15 @@ main {
 <span class="tok-co">#     number-to-bytes conversion leaves both the width and the endianness</span>
 <span class="tok-co">#     unstated, so the checker refuses it (SEM016 numeric_to_octeti_unspecified).</span>
 <span class="tok-co">#   • Choose the width and byte order first: a sized numeric scalar writes</span>
-<span class="tok-co">#     into a fixed-width carrier with `n ↦ list&lt;b8, size N&gt; via be` (or `via le`),</span>
+<span class="tok-co">#     into a fixed-width carrier with `n ↦ list&lt;b8, [N]&gt; via be` (or `via le`),</span>
 <span class="tok-co">#     where N is the source's exact byte width.</span>
 <span class="tok-co">#   • The bit pattern works too, once the source is a sized slot:</span>
 <span class="tok-co">#     `n ↦ b64` gives the bits and `bits ↦ list&lt;b8&gt;` gives their octets.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># How to make it legal:</span>
 <span class="tok-co">#   • let i64 n ← 300</span>
-<span class="tok-co">#     let list&lt;b8, size 8&gt; raw ← n ↦ list&lt;b8, size 8&gt; via be      (big endian)</span>
-<span class="tok-co">#   • let list&lt;b8, size 8&gt; raw ← n ↦ list&lt;b8, size 8&gt; via le      (little endian)</span>
+<span class="tok-co">#     let list&lt;b8, [8]&gt; raw ← n ↦ list&lt;b8, [8]&gt; via be      (big endian)</span>
+<span class="tok-co">#   • let list&lt;b8, [8]&gt; raw ← n ↦ list&lt;b8, [8]&gt; via le      (little endian)</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
 <span class="tok-co">#   • assuming a default width — a number has no implicit byte layout.</span>
@@ -189,7 +189,7 @@ main {
 <span class="tok-co"># What this teaches:</span>
 <span class="tok-co">#   • A string is not a list of strings — the element type does not say which</span>
 <span class="tok-co">#     encoding, so the checker refuses "abc" ↦ list&lt;string&gt; with one named</span>
-<span class="tok-co">#     diagnostic (SEM016 textus_to_lista_unsupported, need 5dccc092).</span>
+<span class="tok-co">#     diagnostic (SEM016 textus_to_lista_unsupported, need).</span>
 <span class="tok-co">#   • Say the encoding: ↦ list&lt;b8&gt; gives the UTF-8 octets (list&lt;b16&gt; and</span>
 <span class="tok-co">#     list&lt;b32&gt; are the wider rows), or build the character list explicitly.</span>
 <span class="tok-co">#</span>

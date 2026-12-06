@@ -208,29 +208,34 @@ def assign_slugs(
     The first term in sorted order keeps a contested slug; a later term keeps
     its own name, and if that is taken too it takes a numeric suffix. Without
     the suffix two distinct canonicals that share one English word (`unio` and
-    `union`) would overwrite each other's page.
+    `union`) — or differ only by letter case (`Bits` and `bits`) on
+    case-insensitive filesystems — would overwrite each other's page.
     """
-    wanted = {entry["term"]: slug_for(entry["term"], entry.get("kind", ""), pack) for entry in entries}
+    wanted = {
+        entry["term"]: slug_for(entry["term"], entry.get("kind", ""), pack).replace("/", "-")
+        for entry in entries
+    }
     taken: dict[str, str] = {}
     slugs: dict[str, str] = {}
     collisions: list[tuple[str, str, str]] = []
     for term in sorted(wanted):
         slug = wanted[term]
-        owner = taken.get(slug)
+        key = slug.casefold()
+        owner = taken.get(key)
         if owner is None:
-            taken[slug] = term
+            taken[key] = term
             slugs[term] = slug
             continue
         if owner == term:
             slugs[term] = slug
             continue
-        fallback = term
+        fallback = term.replace("/", "-")
         index = 2
-        while fallback in taken:
-            fallback = f"{term}-{index}"
+        while fallback.casefold() in taken:
+            fallback = f"{term.replace('/', '-')}-{index}"
             index += 1
         collisions.append((term, slug, owner))
-        taken[fallback] = term
+        taken[fallback.casefold()] = term
         slugs[term] = fallback
     return slugs, collisions
 

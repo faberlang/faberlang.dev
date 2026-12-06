@@ -18,7 +18,7 @@ await future
 ## Grammar
 
 ```
-awaitDiscard :← 'tacebit' expr
+awaitDiscard :← 'exspecta' expr
 ```
 
 ## Example

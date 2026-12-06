@@ -91,7 +91,7 @@ test <span class="tok-st">"si block body runs every statement"</span> {
 <span class="tok-co">#     condition independently</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Using a non-`bool` expression as the `if` condition (SEM011), or using `∴` instead of `then` for a single-statement body.</span>
+<span class="tok-co">#   • Using a non-`bool` expression as the `if` condition (SEM011), or using a statement rather than an expression after `∴` (use `then` for a full statement).</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># See also: elif, else, then</span>
 <span class="tok-co"># =============================================================================</span>
@@ -139,11 +139,11 @@ main {
     let int n <span class="tok-op">←</span> <span class="tok-nu">5</span>
 
     if n ≺ <span class="tok-nu">0</span> { print <span class="tok-st">"a"</span> } else if n ≺ <span class="tok-nu">10</span> { print <span class="tok-st">"b"</span> } else { print <span class="tok-st">"c"</span> }
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-en.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">#</a></h3><p>The condition's equality typo ends at the condition and the compiler reports the missing body.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-en.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-enfab-supporting-reject">#</a></h3><p>The condition's ASCII <code class="glyph">==</code> is refused as a retired equality spelling; the compiler recovers as <code class="glyph">≡</code> so the block still parses.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
     let int a <span class="tok-op">←</span> <span class="tok-nu">1</span>
 
     if a <span class="tok-op">==</span> <span class="tok-nu">1</span> { print a }
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-la.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">#</a></h3><p>The condition's equality typo ends at the condition and the compiler reports the missing body.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">radix/corpus/reference/reject/si/parse022-body-keyword-la.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferencerejectsiparse022-body-keyword-lafab-supporting-reject">#</a></h3><p>The condition's ASCII <code class="glyph">==</code> is refused as a retired equality spelling; the compiler recovers as <code class="glyph">≡</code> so the block still parses.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
     let int a <span class="tok-op">←</span> <span class="tok-nu">1</span>
 
     if a <span class="tok-op">==</span> <span class="tok-nu">1</span> { print a }

@@ -27,19 +27,19 @@
 <span class="tok-co"># See also: call, channel, receive, do, catch</span>
 <span class="tok-co"># =============================================================================</span>
 
-@ call <span class="tok-st">'numeri:bis'</span>
+@ answer <span class="tok-st">'numeri:bis'</span>
 fn bis(int n) <span class="tok-op">→</span> int {
     return n <span class="tok-op">*</span> <span class="tok-nu">2</span>
 }
 
-@ call <span class="tok-st">'numeri:numera'</span>
+@ answer <span class="tok-st">'numeri:numera'</span>
 fn numera(int n) generator <span class="tok-op">→</span> int {
     for exclusive n let i {
         yield i
     }
 }
 
-@ call <span class="tok-st">'numeri:defice'</span>
+@ answer <span class="tok-st">'numeri:defice'</span>
 fn defice(int n) <span class="tok-op">→</span> int ⇥ string {
     throw <span class="tok-st">"defecit §"</span>(n)
 }
@@ -115,7 +115,7 @@ verum
 <span class="tok-co">#   • treating the words as reserved: `channel`, `frame`, `send` and `receive`</span>
 <span class="tok-co">#     are type names only, and stay ordinary identifiers elsewhere</span>
 <span class="tok-co">#</span>
-<span class="tok-co"># See also: call, channel, frame, send, receive, cursor</span>
+<span class="tok-co"># See also: call, channel, frame, send, receive, iterator</span>
 <span class="tok-co"># =============================================================================</span>
 
 fn count_items(channel s) <span class="tok-op">→</span> int {

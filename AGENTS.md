@@ -82,9 +82,9 @@ faberlang.dev/
 
 ### Deploy workflow
 
-The live site deploys from `origin/main` via GitHub Actions:
+`main` is staging. The live site deploys from a release tag via GitHub Actions:
 
-1. **Trigger:** Push to `main` branch
+1. **Trigger:** Push a `vX.Y.Z` tag (matching the Faber release documented on `main`) or manual `workflow_dispatch`
 2. **Workflow file:** `.github/workflows/deploy-pages.yml`
 3. **Artifact:** Uploads the committed `dist/` directory as a GitHub Pages artifact
 4. **Deploy:** `actions/deploy-pages@v4` publishes the artifact
@@ -97,9 +97,9 @@ The deploy pipeline is:
 1. **Local render:** `generator/scripts/build-site.sh` (a launcher for
    `build.py`) renders only `src/en-US/` to `dist/en-US/`, writes root IA
    redirects and retired-locale meta-refresh aliases, and runs gates
-2. **Commit:** `dist/` is committed to the repo. The renderer is Python;
+2. **Commit:** `dist/` is committed to the repo on `main`. The renderer is Python;
    source generation may call the Faber CLI locally.
-3. **Deploy:** Push to `main` triggers `.github/workflows/deploy-pages.yml`,
+3. **Deploy:** Pushing a `vX.Y.Z` tag triggers `.github/workflows/deploy-pages.yml`,
    which uploads `dist/` as a GitHub Pages artifact and deploys it
 
 **URL scheme (Decision 18a):** content lives at `/{locale}/…`
@@ -434,10 +434,11 @@ the English tree; `/llms-full.txt` is a locale-neutral corpus reference.
 
 ### Binary versions
 
-- **Content targets radix HEAD, not a release.** The site is published from
-  `main` (Faber 1.28.0, published 2026-12-01, is the install
-  surface's release; the pin is radix tag `faber/v1.28.0`, commit 7f3819d007;
-  1.15.0 has a source tag but no published artifacts, so never offer it), so every page is checked against the radix commit
+- **Content targets compiler HEAD, not a frozen release.** `main` is staging
+  and tracks the public `faberlang/faber` repository (Faber 1.32.0, published
+  2026-12-06, is the install surface's release; the pin is `faberlang/faber`
+  commit `478022bd4e`; 1.15.0 has a source tag but no published artifacts, so
+  never offer it), so every page is checked against the pinned compiler commit
   recorded in `generator/upstream.lock.toml` and a `faber` built from that
   commit. Pass it
   with `build-site.sh --faber <path>`: the convert cache is keyed on the binary's

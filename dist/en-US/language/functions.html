@@ -39,7 +39,7 @@ fn responde() async <span class="tok-op">→</span> int {
 fn stream() generator <span class="tok-op">→</span> int {
     yield <span class="tok-nu">1</span>
     yield <span class="tok-nu">2</span>
-}</code></pre><p>Await forms bind or consume the eventual value:</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Role</th></tr></thead><tbody><tr><td><code>let T x ↢ future</code></td><td>Await-bind immutable</td></tr><tr><td><code>mut T x ↢ future</code></td><td>Await-bind mutable</td></tr><tr><td><code>return await future</code></td><td>Await-return (<code>async</code> functions only)</td></tr><tr><td><code>await future</code></td><td>Await and discard</td></tr><tr><td><code>yield value</code></td><td>Yield a value (<code>generator</code> / <code>fient</code> only)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">fn responde() async <span class="tok-op">→</span> int {
+}</code></pre><p>Await forms bind or consume the eventual value:</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Role</th></tr></thead><tbody><tr><td><code>let T x ↢ future</code></td><td>Await-bind immutable</td></tr><tr><td><code>mut T x ↢ future</code></td><td>Await-bind mutable</td></tr><tr><td><code>return await future</code></td><td>Await-return (<code>async</code> functions only)</td></tr><tr><td><code>await future</code></td><td>Await and discard</td></tr><tr><td><code>yield value</code></td><td>Yield a value (<code>generator</code> / <code>async generator</code> only)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">fn responde() async <span class="tok-op">→</span> int {
     return <span class="tok-nu">42</span>
 }
 
@@ -49,9 +49,9 @@ main async {
     print <span class="tok-st">"done"</span>
 }</code></pre><p><code>promise&lt;T&gt;</code> is infallible shorthand for <code>promise&lt;T ⇥ numquam&gt;</code>;
 <code>promise&lt;T ⇥ E&gt;</code> preserves an alternate error channel. Infallible widens
-to failable; failable does not narrow.</p><p>The <code>@ future</code> and <code>@ cursor</code> annotations remain accepted compatibility
+to failable; failable does not narrow.</p><p>The <code>@ future</code> and <code>@ iterator</code> annotations remain accepted compatibility
 spellings, but the posture words above are the canonical surface — prefer
-<code>async</code> over <code>@ future</code>, and <code>generator</code> / <code>fient</code> over <code>@ cursor</code>.</p><h4 id="two-channel-promises">Two-channel promises<a class="anchor" href="#two-channel-promises">#</a></h4><p>A <code>async</code> function returns a <code>promise</code> — but the promise carries <strong>both</strong>
+<code>async</code> over <code>@ future</code>, and <code>generator</code> / <code>async generator</code> over <code>@ iterator</code>.</p><h4 id="two-channel-promises">Two-channel promises<a class="anchor" href="#two-channel-promises">#</a></h4><p>A <code>async</code> function returns a <code>promise</code> — but the promise carries <strong>both</strong>
 channels, not just the eventual value. <code>promise&lt;T&gt;</code> is the infallible
 form: shorthand for <code>promise&lt;T ⇥ numquam&gt;</code>. <code>promise&lt;T ⇥ E&gt;</code> keeps the
 <strong>delayed alternate channel</strong> alongside the success value, so a failable
@@ -170,7 +170,6 @@ main args args {
     }
 }</code></pre><h4 id="compact-branch-with-ergo">Compact branch with then<a class="anchor" href="#compact-branch-with-ergo">#</a></h4><p>A single-statement branch body uses <code>then</code>:</p><pre class="faber-code"><code class="lang-faber">fn classify(int b, bool ready, int value) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
     if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> then return null
-
     if ready then return value
 
     return null
@@ -267,7 +266,7 @@ main {
 }</code></pre><h3 id="generic-genus">Generic class<a class="anchor" href="#generic-genus">#</a></h3><pre class="faber-code"><code class="lang-faber">class Par<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> {
     let T primus
     let T secundus
-}</code></pre><h3 id="size-parameters">Size parameters<a class="anchor" href="#size-parameters">#</a></h3><p><code>size</code> declares a size parameter in generic parameter lists, bound by the bounded collection it appears in. The collection spells its capacity with the same marker, <code>list&lt;T, magnitudo N&gt;</code>; a bare <code>list&lt;T, N&gt;</code> is retired:</p><pre class="faber-code"><code class="lang-faber">fn longitudo<span class="tok-op">&lt;</span>T, size N<span class="tok-op">&gt;</span>(list<span class="tok-op">&lt;</span>T, size N<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> int {
+}</code></pre><h3 id="size-parameters">Size parameters<a class="anchor" href="#size-parameters">#</a></h3><p><code>size</code> declares a size parameter in generic parameter lists, bound by the bounded collection it appears in. The collection spells its capacity with the same marker, <code>list&lt;T, magnitudo N&gt;</code>; a bare <code>list&lt;T, N&gt;</code> is retired:</p><pre class="faber-code"><code class="lang-faber">fn longitudo<span class="tok-op">&lt;</span>T, size N<span class="tok-op">&gt;</span>(list<span class="tok-op">&lt;</span>T, [N]<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> int {
     return xs.length()
 }</code></pre><p>A call that names a size argument writes the marker too, as the signature declares the parameter (<code>f&lt;int, size 4&gt;(x)</code> in English); a bare natural there is <code>SEM057 size_marker_required</code>.</p><p>A size can also come from a run-time value. <code>let size N ← n</code> (Latin `let
 size N ← n<code>) lifts an </code>int` into a size at the declaration: the lift

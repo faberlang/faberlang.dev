@@ -3,7 +3,7 @@ branch_prefix = "agent"
 trusted_bots = ["github-actions[bot]", "shipyard-agents[bot]", "faber-romanus-agents[bot]"]
 gate_label = "language"
 gate_ruled_label = "language:ruled"
-required_checks = ["pr-review"]
+required_checks = ["check", "pr-review"]
 skip_labels = [
   "language",
   "epic",

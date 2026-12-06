@@ -20,11 +20,12 @@ def load_mapping(pack_path: Path) -> dict[str, str]:
     with pack_path.open("rb") as handle:
         pack = tomllib.load(handle)
     types = {str(k): str(v).strip() for k, v in (pack.get("types") or {}).items()}
-    mapping = dict(types)
-    mapping.update({str(k): str(v).strip() for k, v in (pack.get("keywords") or {}).items()})
+    keywords = {str(k): str(v).strip() for k, v in (pack.get("keywords") or {}).items()}
+    mapping = {key: value for key, value in types.items() if value and value != key}
+    mapping.update({key: value for key, value in keywords.items() if value and value != key})
     if types.get("nihil"):
         mapping["nihil"] = types["nihil"]
-    return {key: value for key, value in mapping.items() if value and value != key}
+    return mapping
 
 
 def _whole_token(text: str, start: int, end: int) -> bool:

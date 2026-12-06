@@ -60,7 +60,7 @@ class Tabula {
 <span class="tok-co"># Same-file constructor function: legal because `@ private` is module-scoped.</span>
 @ public
 fn crea(string nomen) <span class="tok-op">→</span> Tabula {
-    return Tabula { summa <span class="tok-op">=</span> <span class="tok-nu">0</span>, numerus <span class="tok-op">=</span> <span class="tok-nu">0</span>, nomen <span class="tok-op">=</span> nomen }
+    return Tabula { summa <span class="tok-op">←</span> <span class="tok-nu">0</span>, numerus <span class="tok-op">←</span> <span class="tok-nu">0</span>, nomen <span class="tok-op">←</span> nomen }
 }
 
 main {
@@ -72,7 +72,7 @@ main {
     print t.nomen
 
 <span class="tok-co">    # Same-module `from` update is legal because every field is visible here.</span>
-    let Tabula copia <span class="tok-op">←</span> Tabula { nomen <span class="tok-op">=</span> <span class="tok-st">"copia"</span> } from t
+    let Tabula copia <span class="tok-op">←</span> Tabula { nomen <span class="tok-op">←</span> <span class="tok-st">"copia"</span> } from t
     print copia.totum()
     print copia.mensura()
     print copia.nomen

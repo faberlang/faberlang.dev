@@ -17,7 +17,7 @@ if <condition> <block>
 
 ## Common mistakes
 
-- Using a non-`bool` expression as the `if` condition (SEM011), or using `∴` instead of `then` for a single-statement body.
+- Using a non-`bool` expression as the `if` condition (SEM011), or using a statement rather than an expression after `∴` (use `then` for a full statement).
 
 ## Grammar
 

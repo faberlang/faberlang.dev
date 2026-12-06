@@ -77,7 +77,8 @@ def main() -> int:
     payloads: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = pool.map(lambda e: json.loads(explain(faber, e["term"], "--json")), listing)
-        for entry, payload in zip(listing, fetched):
+        for entry, raw in zip(listing, fetched):
+            payload = raw["entry"] if isinstance(raw.get("entry"), dict) else raw
             payloads[entry["term"]] = payload
             entry["kind"] = payload.get("kind", "")
 
@@ -117,6 +118,7 @@ def main() -> int:
         return text
 
     pages: dict[str, str] = {}
+    reserved_ci = {slug.casefold() for slug in slugs.values()} | {"index"}
     for entry in listing:
         term = entry["term"]
         payload = payloads[term]
@@ -141,12 +143,14 @@ def main() -> int:
             project_example=lambda text: example_for(text, slugs[term]),
         )
         for alias in payload.get("aliases") or []:
-            if alias in pages or alias in slugs:
+            safe_alias = alias.replace("/", "-")
+            if safe_alias.casefold() in reserved_ci:
                 continue
+            reserved_ci.add(safe_alias.casefold())
             # The stub's only variable is the registry term, which the reader
             # needs verbatim: projecting it would print a lookup that reads
             # differently from the one in the page it points at.
-            pages[alias] = render_stub(slug=alias, target=slugs[term], source=f"`faber explain {term}`")
+            pages[safe_alias] = render_stub(slug=alias, target=slugs[term], source=f"`faber explain {term}`")
 
     index = render_index(sections=sections, entries=listing, slugs=slugs)
 

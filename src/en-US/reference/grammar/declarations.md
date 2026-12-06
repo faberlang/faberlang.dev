@@ -80,15 +80,15 @@ page. The second column names the grammar rule the word belongs to.
 | [`bits`](/en-US/corpus/bits.html) | `bits_param` |
 | [`implements`](/en-US/corpus/implements.html) | `generic_bound` |
 | [`rest`](/en-US/corpus/rest.html), [`optional`](/en-US/corpus/optional.html), [`as`](/en-US/corpus/as.html), [`coalesce`](/en-US/corpus/coalesce.html) | `parameter` |
-| [`args`](/en-US/corpus/args.html), [`errors`](/en-US/corpus/errors.html), [`exit`](/en-US/corpus/exit.html), [`throws`](/en-US/corpus/throws.html), [`readonly`](/en-US/corpus/readonly.html), [`free`](/en-US/corpus/free.html), [`options`](/en-US/corpus/options.html), [`pure`](/en-US/corpus/pure.html) | `func_modifier` |
-| [`readonly`](/en-US/corpus/readonly.html), [`free`](/en-US/corpus/free.html), [`pure`](/en-US/corpus/pure.html) | `callable_purity` |
+| [`args`](/en-US/corpus/args.html), [`errors`](/en-US/corpus/errors.html), [`exit`](/en-US/corpus/exit.html), [`static`](/en-US/corpus/static.html), [`throws`](/en-US/corpus/throws.html), [`readonly`](/en-US/corpus/readonly.html), [`options`](/en-US/corpus/options.html), [`pure`](/en-US/corpus/pure.html) | `func_modifier` |
+| [`capture`](/en-US/corpus/capture.html), [`static`](/en-US/corpus/static.html), [`readonly`](/en-US/corpus/readonly.html), [`pure`](/en-US/corpus/pure.html) | `callable_purity` |
 | [`async`](/en-US/corpus/async.html), [`generator`](/en-US/corpus/generator.html), [`generator`](/en-US/corpus/generator.html) | `callable_posture` |
 | [`then`](/en-US/corpus/then.html) | `ergo_joint` |
 | [`do`](/en-US/corpus/do.html) | `fac_block` |
 | [`lambda`](/en-US/corpus/lambda.html) | `clausura_legacy_expr` |
 | [`class`](/en-US/corpus/class.html), [`implements`](/en-US/corpus/implements.html) | `genus_decl` |
 | [`fn`](/en-US/corpus/fn.html) | `nondum_method_decl` |
-| [`let`](/en-US/corpus/let.html), [`optional`](/en-US/corpus/optional.html), [`mut`](/en-US/corpus/mut.html) | `genus_field_decl` |
+| [`const`](/en-US/corpus/const.html), [`let`](/en-US/corpus/let.html), [`optional`](/en-US/corpus/optional.html), [`mut`](/en-US/corpus/mut.html) | `genus_field_decl` |
 | [`const`](/en-US/corpus/const.html) | `genus_const_decl` |
 | [`let`](/en-US/corpus/let.html), [`optional`](/en-US/corpus/optional.html), [`mut`](/en-US/corpus/mut.html) | `field_decl` |
 | [`fn`](/en-US/corpus/fn.html) | `functio_method_decl` |

@@ -44,7 +44,7 @@ class Capsa {
 }
 
 main {
-    let Capsa capsa ← Capsa { titulus = "first" }
+    let Capsa capsa ← Capsa { titulus ← "first" }
     print capsa.narra()
 }
 ```

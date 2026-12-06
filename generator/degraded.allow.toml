@@ -56,16 +56,16 @@ subject = "list<b8>"
 why = "same as `is`: the projected example fails `faber check --locale=en`, so the registry text ships"
 
 [[allow]]
-kind = "corpus-convert"
-subject = "radix/corpus/reference/reject/page-param/page-param-radix-typus-reject.fab"
-why = "upstream radix 1.28.0 corpus fixture fails faber check with SEM008:radix_typus_bounded_param"
+kind = "agent-reference-slug-collision"
+subject = "bits"
+why = "`Bits` and `bits` differ only by case and collide on case-insensitive filesystems (macOS APFS); `bits` takes the disambiguated slug `bits-2`"
 
 [[allow]]
 kind = "corpus-convert"
-subject = "radix/corpus/reference/method/sermo/sermo-close.fab"
-why = "upstream radix 1.28.0 corpus fixture emits WARN041:io_form_deprecated"
+subject = "radix/corpus/reference/reject/page-param/page-param-radix-typus-reject.fab"
+why = "upstream corpus fixture fails faber check with SEM008:radix_typus_bounded_param"
 
 [[allow]]
 kind = "corpus-convert"
 subject = "radix/corpus/reference/reject/word-param/word-param-radix-typus-reject.fab"
-why = "upstream radix 1.28.0 corpus fixture fails faber check with SEM008:radix_typus_bounded_param"
+why = "upstream corpus fixture fails faber check with SEM008:radix_typus_bounded_param"

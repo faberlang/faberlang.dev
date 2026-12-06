@@ -15,6 +15,7 @@ every generator reads from there through `radix_root()`.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import tarfile
 import io
@@ -39,7 +40,14 @@ class UpstreamError(RuntimeError):
 
 
 def radix_checkout() -> Path:
-    """The radix git checkout used only to read pinned objects and to refresh."""
+    """The upstream Faber/Radix git checkout used to read pinned objects and refresh."""
+    override = os.environ.get("FABER_UPSTREAM_DIR", "").strip()
+    if override:
+        return Path(override).expanduser().resolve()
+    for name in ("radix", "faber"):
+        candidate = REPO_DIR.parent / name
+        if (candidate / ".git").exists():
+            return candidate
     return REPO_DIR.parent / "radix"
 
 

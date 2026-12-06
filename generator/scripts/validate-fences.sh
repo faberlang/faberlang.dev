@@ -42,9 +42,12 @@ set -euo pipefail
 SCRIPT_DIR_VF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_VF="$(cd "${SCRIPT_DIR_VF}/../../.." && pwd)"
 if [ -z "${RADIX:-}" ]; then
-    for candidate in "${WORKSPACE_VF}/radix/target/debug/radix" \
+    for candidate in "${FABER_BIN:-}" \
+                     "${WORKSPACE_VF}/radix/target/debug/radix" \
                      "${WORKSPACE_VF}/radix/target/release/radix" \
+                     faber \
                      radix; do
+        [ -n "$candidate" ] || continue
         if [ -x "$candidate" ] || command -v "$candidate" >/dev/null 2>&1; then
             RADIX="$candidate"
             break
@@ -52,7 +55,15 @@ if [ -z "${RADIX:-}" ]; then
     done
 fi
 RADIX="${RADIX:-radix}"
-LOCALE_PACK_DIR="${WORKSPACE_VF}/radix/locale"
+if [ -n "${FABER_UPSTREAM_DIR:-}" ] && [ -d "${FABER_UPSTREAM_DIR}/locale" ]; then
+    LOCALE_PACK_DIR="${FABER_UPSTREAM_DIR}/locale"
+elif [ -d "${WORKSPACE_VF}/radix/locale" ]; then
+    LOCALE_PACK_DIR="${WORKSPACE_VF}/radix/locale"
+elif [ -d "${WORKSPACE_VF}/faber/locale" ]; then
+    LOCALE_PACK_DIR="${WORKSPACE_VF}/faber/locale"
+else
+    LOCALE_PACK_DIR="${SCRIPT_DIR_VF}/../target/upstream/radix/locale"
+fi
 
 # Build the code-locale argument for a fence's declared locale. Latin is
 # passed explicitly too: `faber check` reads an untagged file as English, so
@@ -191,7 +202,22 @@ validate_fence() {
     done < <(grep -o '"\./[A-Za-z0-9_/]*"' "$tmpfile" | tr -d '"' | sort -u)
 
     local library_arg=""
-    if [ -n "$LIBRARY_HOME_VF" ] && grep -qE '"(triga|gradus|tela):' "$tmpfile"; then
+    local needed_libs
+    needed_libs="$(grep -oE '"(triga|gradus|tela):' "$tmpfile" | tr -d '":' | sort -u || true)"
+    if [ -n "$needed_libs" ]; then
+        local missing_lib=""
+        local lib
+        for lib in $needed_libs; do
+            if [ -z "$LIBRARY_HOME_VF" ] || [ ! -d "${LIBRARY_HOME_VF}/${lib}/src" ]; then
+                missing_lib="$lib"
+                break
+            fi
+        done
+        if [ -n "$missing_lib" ]; then
+            log_skip "$label — external library '${missing_lib}' checkout not present"
+            SKIP=$((SKIP + 1))
+            return
+        fi
         library_arg="--library-home=${LIBRARY_HOME_VF}"
     fi
 

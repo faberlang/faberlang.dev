@@ -36,11 +36,7 @@ Odd integers 1–9, then nested pairs skipping interior == 3.
 ```fab
 main {
     # Skip even numbers
-    mut int i ← 0
-
-    while i ≺ 10 {
-        i ← i + 1
-
+    for range 1 … 10 let i {
         if i % 2 ≡ 0 {
             continue
         }
@@ -49,26 +45,18 @@ main {
     }
 
     # Continue in nested loop
-    mut int exterior ← 0
-
-    while exterior ≺ 3 {
-        mut int interior ← 0
-
-        while interior ≺ 5 {
-            interior ← interior + 1
-
+    for exclusive 3 let exterior {
+        for range 1 … 5 let interior {
             if interior ≡ 3 {
                 continue
             }
 
             print "exterior←§, interior←§"(exterior, interior)
         }
-
-        exterior ← exterior + 1
     }
 }
 ```
 
-See also: [`break`](break.md), [`while`](while.md).
+See also: [`break`](break.md), [`for`](for.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

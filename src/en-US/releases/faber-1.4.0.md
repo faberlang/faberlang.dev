@@ -2,7 +2,7 @@
 title = "Faber 1.4.0"
 description = "Release notes and install details for Faber 1.4.0."
 section = "releases"
-order = 38
+order = 42
 sources = []
 +++
 

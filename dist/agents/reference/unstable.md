@@ -22,7 +22,7 @@ Marks an interface method as planned but unavailable for a target.
 ## Grammar
 
 ```
-interfaceMethod :← '@' 'nondum' target? stringLit
+interfaceMethod :← '@' 'unstable' target? stringLit
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ nondum implendum declared
 ## Backend
 
 ```
-Calls to @ nondum methods fail semantic check (SEM017); do not invoke here.
+Calls to @ unstable methods fail semantic check (SEM017); do not invoke here.
 ```
 
 ## Example

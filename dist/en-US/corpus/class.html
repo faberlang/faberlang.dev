@@ -8,7 +8,7 @@
 <span class="tok-co">#   • Related keywords: interface, implements</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># Common mistakes:</span>
-<span class="tok-co">#   • Using retired bare object literals (`{ key = expr }`) — use `GenusName { field = expr }` instead; bare `{ }` is now a JSON value literal.</span>
+<span class="tok-co">#   • Confusing a bare field literal (`{ key ← expr }`) with JSON (`{ "key": constant }`); use `GenusName { field ← expr }` to name the class.</span>
 <span class="tok-co">#</span>
 <span class="tok-co"># See also: interface, implements</span>
 <span class="tok-co"># =============================================================================</span>
@@ -41,12 +41,12 @@ class Persona {
 
 main {
 <span class="tok-co">    # Instantiate with all required fields</span>
-    let Punctum p <span class="tok-op">←</span> Punctum { x <span class="tok-op">=</span> <span class="tok-nu">10</span>, y <span class="tok-op">=</span> <span class="tok-nu">20</span> }
+    let Punctum p <span class="tok-op">←</span> Punctum { x <span class="tok-op">←</span> <span class="tok-nu">10</span>, y <span class="tok-op">←</span> <span class="tok-nu">20</span> }
     print p.x
     print p.y
 
 <span class="tok-co">    # Instantiate with required + optional defaults</span>
-    let Persona marcus <span class="tok-op">←</span> Persona { nomen <span class="tok-op">=</span> <span class="tok-st">"Marcus"</span> }
+    let Persona marcus <span class="tok-op">←</span> Persona { nomen <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span> }
     print marcus.nomen
 <span class="tok-co">    # 0 from default</span>
     print marcus.aetas
@@ -54,7 +54,7 @@ main {
     print marcus.activus
 
 <span class="tok-co">    # Override defaults explicitly</span>
-    let Persona julia <span class="tok-op">←</span> Persona { nomen <span class="tok-op">=</span> <span class="tok-st">"Julia"</span>, aetas <span class="tok-op">=</span> <span class="tok-nu">25</span>, activus <span class="tok-op">=</span> false }
+    let Persona julia <span class="tok-op">←</span> Persona { nomen <span class="tok-op">←</span> <span class="tok-st">"Julia"</span>, aetas <span class="tok-op">←</span> <span class="tok-nu">25</span>, activus <span class="tok-op">←</span> false }
     print julia.nomen
     print julia.aetas
     print julia.activus

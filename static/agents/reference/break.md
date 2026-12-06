@@ -36,37 +36,27 @@ breakStmt :← 'rumpe'
 ```fab
 main {
     # Break when reaching 5
-    mut int i ← 0
-
-    while i ≺ 10 {
+    for exclusive 10 let i {
         if i ≡ 5 {
             break
         }
 
         print i
-        i ← i + 1
     }
 
     # Break in nested loop
-    mut int exterior ← 0
-
-    while exterior ≺ 3 {
-        mut int interior ← 0
-
-        while interior ≺ 10 {
+    for exclusive 3 let exterior {
+        for exclusive 10 let interior {
             if interior ≡ 2 {
                 break
             }
 
             print "exterior←§, interior←§"(exterior, interior)
-            interior ← interior + 1
         }
-
-        exterior ← exterior + 1
     }
 }
 ```
 
-See also: [`continue`](continue.md), [`while`](while.md).
+See also: [`continue`](continue.md), [`for`](for.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

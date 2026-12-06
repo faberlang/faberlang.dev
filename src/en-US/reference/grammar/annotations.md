@@ -50,6 +50,8 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
+| [`faber`](/en-US/corpus/faber.html) | `faber_annotation` |
+| [`warn`](/en-US/corpus/warn.html) | `faber_diagnostic_directive` |
 | [`mut`](/en-US/corpus/mut.html), [`type`](/en-US/corpus/type.html) | `radix_directive` |
 | [`unstable`](/en-US/corpus/unstable.html), [`unstable`](/en-US/corpus/unstable.html) | `nondum_annotation` |
 ## Formal grammar {#formal-grammar}

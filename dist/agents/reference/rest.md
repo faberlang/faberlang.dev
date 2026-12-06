@@ -35,13 +35,7 @@ none
 
 ```fab
 fn sum(list<int> numeri) → int {
-    mut _ total ← 0
-
-    for from numeri let n {
-        total ← total + n
-    }
-
-    return total
+    return numeri.reduce(fn (int acc, int n) ∴ acc + n, 0)
 }
 
 main {

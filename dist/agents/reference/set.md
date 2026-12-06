@@ -1,23 +1,26 @@
 # set
 
-Generic set collection type.
+Built-in set collection type: membership and the set algebra method surface.
 
 **Term** `set` · **Section** KEYWORDS
 
 ## Syntax
 
 ```
-set<T>
+set<T> | s.add(x) | s.has(x) | s.union(t) | s.intersection(t) | s.length()
 ```
 
 ## What this teaches
 
 - Generic set collection type.
 - Related keywords: list, map, ∈
+- the full method surface: length() / is_empty()          size queries add(x)                         insert one member has(x) / contains(x)           membership delete(x)                      remove one member union(t) / intersection(t)     set algebra, returning new sets difference(t) / difference_symmetric(t) subset(t) / subseteq(t)        inclusion tests supset(t) / supseteq(t)        inclusion tests
 
 ## Common mistakes
 
 - Using `set<T>` without an explicit type — `empty` requires an explicit type annotation like `set<int>` (SEM014).
+- Writing len(s) or s.size() — the length method is `s.length()`
+- Indexing a set with `s[i]` — a set is unordered and has no index; `has(x)` is membership
 
 ## Grammar
 

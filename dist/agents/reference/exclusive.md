@@ -1,42 +1,30 @@
 # exclusive
 
-Creates an exclusive range with the English `exclusive` keyword.
+Creates an implied zero-start exclusive range with the English `exclusive` keyword.
 
 **Term** `exclusive` · **Section** KEYWORDS
 
 ## Syntax
 
 ```
-<expression> exclusive <expression>
+for exclusive <expression> let <name> { … }
 ```
 
 ## What this teaches
 
-- Exclusive range iteration — `for range <initium> exclusive <finis>` iterates from initium up to (but not including) finis
-- Range keyword pattern — `exclusive` provides a natural-language alternative to symbolic range syntax
+- Exclusive zero-start iteration — `for exclusive <finis>` iterates ascending from 0 up to (but not including) finis
+- Explicit two-bound ranges use the `‥` glyph (`for range 0 ‥ 4`)
 
 ## Common mistakes
 
-- confusing `exclusive` (exclusive upper bound) with `inclusive` (inclusive) — `0 exclusive 4` yields 0,1,2,3 while `0 inclusive 4` yields 0,1,2,3,4
-
-## Grammar
-
-```
-iterStmt :← 'itera' 'ab' expr 'ante' expr binding '{' stmt* '}'
-```
-
-## Expected output
-
-```
-none
-```
+- confusing `exclusive` (stops before finis) with `inclusive` (includes finis) — `for exclusive 4` yields 0, 1, 2, 3 while `for inclusive 4` yields 0, 1, 2, 3, 4
 
 ## Example
 
 ```fab
 main {
     # i = 0, 1, 2, 3 (stops before 4)
-    for range 0 ‥ 4 let i {
+    for exclusive 4 let i {
         print i
     }
 }

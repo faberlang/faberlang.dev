@@ -27,8 +27,8 @@
 <span class="tok-co">#   [-3.0, 6.0, -3.0]</span>
 
 main {
-    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span>
-    let vf32[<span class="tok-nu">3</span>] b <span class="tok-op">←</span> [<span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, size <span class="tok-nu">3</span><span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span>
+    let vf32[<span class="tok-nu">3</span>] b <span class="tok-op">←</span> [<span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">3</span>]<span class="tok-op">&gt;</span>
     let vf32[<span class="tok-nu">3</span>] c <span class="tok-op">←</span> a <span class="tok-op">×</span> b
     print c
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>[-3.0, 6.0, -3.0]

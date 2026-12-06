@@ -50,9 +50,9 @@ With present value
 "Marcus"
     print ostensum2
 Difference from logical aut: vel only checks nihil
-    let _ nihilum ← 0
-    let _ vacuus ← ""
-    let _ falsus2 ← false
+    let int ∪ none nihilum ← 0
+    let string ∪ none vacuus ← ""
+    let bool ∪ none falsus2 ← false
 vel preserves non-nihil values
 0
     print nihilum coalesce 999
@@ -87,9 +87,9 @@ test "vel supplies a fallback for none" {
 }
 
 test "vel preserves non-nihil values" {
-    let _ nihilum ← 0
-    let _ vacuus ← ""
-    let _ falsus2 ← false
+    let int ∪ none nihilum ← 0
+    let string ∪ none vacuus ← ""
+    let bool ∪ none falsus2 ← false
     assert nihilum coalesce 999 ≡ 0
     assert vacuus coalesce "defectum" ≡ ""
     assert falsus2 coalesce true ≡ false

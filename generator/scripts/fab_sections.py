@@ -36,6 +36,7 @@ DELIMITER = "+++"
 BOM = "﻿"
 FORMATS = ("text", "json", "jsonl", "base64")
 STREAMS = ("stdin", "stdout", "stderr")
+SEXP_IR_KINDS = ("hir", "mir", "kir")
 _SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
@@ -64,6 +65,7 @@ class Split:
     program: str
     test: str | None = None
     streams: list[Stream] = field(default_factory=list)
+    sexp_ir: dict[str, str] = field(default_factory=dict)
 
     def stream(self, name: str) -> Stream | None:
         return next((s for s in self.streams if s.stream == name), None)
@@ -71,7 +73,7 @@ class Split:
 
 @dataclass(frozen=True)
 class _Marker:
-    kind: str  # "bare", "toml", "faber", "test" or "stream"
+    kind: str  # "bare", "toml", "faber", "test", "sexp" or "stream"
     start: int  # offset of the marker line's first character
     after_line: int  # offset just past the marker line and its ending
     line: int  # one-based physical line
@@ -100,6 +102,18 @@ def _parse_marker(text: str, line: int) -> _Marker:
     if words[0] in ("toml", "faber"):
         raise SectionError("unknown_section_name", line, " ".join(words))
     fmt, rest = words[0], words[1:]
+    if fmt == "sexp":
+        if not rest:
+            raise SectionError("malformed_section_marker", line, text)
+        name = rest[0]
+        if name not in SEXP_IR_KINDS:
+            raise SectionError("unknown_section_name", line, f"sexp {name}")
+        if len(rest) == 2:
+            if not _SHA256.match(rest[1]):
+                raise SectionError("malformed_section_marker", line, text)
+        elif len(rest) != 1:
+            raise SectionError("malformed_section_marker", line, text)
+        return _Marker("sexp", 0, 0, line, "sexp", name)
     if fmt not in FORMATS:
         raise SectionError("unknown_section_format", line, fmt)
     if not rest:
@@ -163,6 +177,7 @@ def split(source: str) -> Split:
     program: tuple[int, int] | None = None
     test: str | None = None
     streams: list[Stream] = []
+    sexp_ir: dict[str, str] = {}
 
     def set_program(marker: _Marker, end: int) -> None:
         nonlocal program
@@ -208,6 +223,12 @@ def split(source: str) -> Split:
             if not source[marker.after_line:end].strip():
                 raise SectionError("empty_faber_test_section", marker.line)
             test = source[marker.after_line:end]
+        elif kind == "sexp":
+            if marker.stream in sexp_ir:
+                raise SectionError("duplicate_section", marker.line, marker.section())
+            if not source[marker.after_line:end].strip():
+                raise SectionError("empty_sexp_ir_section", marker.line)
+            sexp_ir[marker.stream] = source[marker.after_line:end]
         else:
             if any(s.stream == marker.stream for s in streams):
                 raise SectionError("duplicate_section", marker.line, marker.section())
@@ -216,7 +237,7 @@ def split(source: str) -> Split:
     if program is None and test is None:
         raise SectionError("missing_faber_section")
     body = source[program[0]:program[1]] if program else ""
-    return Split(header=header, program=body, test=test, streams=streams)
+    return Split(header=header, program=body, test=test, streams=streams, sexp_ir=sexp_ir)
 
 
 def normalize_text(text: str) -> str:

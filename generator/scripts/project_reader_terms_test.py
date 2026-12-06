@@ -3,10 +3,21 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
+import upstream
 from project_reader_terms import load_mapping, project_markdown
 
 
-PACK = Path(__file__).resolve().parents[3] / "radix" / "locale" / "en" / "pack.toml"
+def _find_en_pack() -> Path:
+    for candidate in (
+        upstream.radix_checkout() / "locale" / "en" / "pack.toml",
+        upstream.radix_root() / "locale" / "en" / "pack.toml",
+    ):
+        if candidate.is_file():
+            return candidate
+    return upstream.radix_checkout() / "locale" / "en" / "pack.toml"
+
+
+PACK = _find_en_pack()
 
 
 class ReaderTermProjectionTest(unittest.TestCase):

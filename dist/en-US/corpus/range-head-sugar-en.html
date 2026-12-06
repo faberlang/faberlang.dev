@@ -106,6 +106,9 @@
         print i, j
     }
 
+    for exclusive <span class="tok-nu">0</span> with exclusive <span class="tok-nu">0</span> let i with j {
+    }
+
     print <span class="tok-st">"nested implied ranges"</span>
 
     for exclusive <span class="tok-nu">2</span>, inclusive <span class="tok-nu">1</span> let i, j {
@@ -194,38 +197,38 @@
     print reduce via sum inclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
     print reduce via count inclusive <span class="tok-nu">0</span>
     print reduce via count exclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
-    print reduce via count from <span class="tok-nu">1</span> ‥ <span class="tok-nu">10</span> step <span class="tok-nu">2</span>
-    print reduce via count from <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span>
+    print reduce via count from <span class="tok-nu">1</span> ‥ <span class="tok-nu">10</span> step <span class="tok-nu">2</span> let k { return true }
+    print reduce via count from <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span> let k { return true }
     print reduce via product exclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
     print reduce via product inclusive <span class="tok-nu">0</span>
     print reduce via product exclusive <span class="tok-nu">0</span>
     print reduce via count inclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
     print reduce via max inclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
     print reduce via min exclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
-    print reduce via first inclusive <span class="tok-op">-</span><span class="tok-nu">3</span>
-    print reduce via first inclusive <span class="tok-nu">0</span>
+    print reduce via first inclusive <span class="tok-op">-</span><span class="tok-nu">3</span> let k { return true }
+    print reduce via first inclusive <span class="tok-nu">0</span> let k { return true }
 
     print reduce via sum exclusive negative_bound
     print reduce via sum inclusive negative_bound
     print reduce via sum exclusive zero_bound
     print reduce via sum inclusive zero_bound
     print reduce via sum exclusive <span class="tok-nu">0</span> let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum inclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum exclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum inclusive <span class="tok-nu">0</span> let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via count exclusive zero_bound
     print reduce via count inclusive zero_bound
     print reduce via count inclusive negative_bound
     print reduce via sum inclusive <span class="tok-nu">0</span> let k {
-        return k <span class="tok-op">*</span> <span class="tok-nu">2</span>
+        return (k ↦ i32) <span class="tok-op">*</span> <span class="tok-nu">2</span>
     }
     print reduce via all inclusive negative_bound let k {
         return k ≻ <span class="tok-nu">0</span>
@@ -262,43 +265,64 @@
     print reduce via count exclusive zero_bound step <span class="tok-nu">2</span>
     print reduce via count inclusive zero_bound step <span class="tok-nu">2</span>
 
+    print <span class="tok-st">"bodyless negative identities"</span>
+    print reduce via sum exclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via sum inclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via product exclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via product inclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via count exclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via count inclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via max exclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via max inclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via min exclusive negative_bound step <span class="tok-nu">2</span>
+    print reduce via min inclusive negative_bound step <span class="tok-nu">2</span>
+
     print <span class="tok-st">"empty reduction body identities"</span>
+    print reduce via all exclusive negative_bound let k {
+        return false
+    }
+    print reduce via any inclusive negative_bound let k {
+        return true
+    }
+    print reduce via first exclusive negative_bound let k {
+        return true
+    }
     print reduce via product inclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via count exclusive negative_bound let k {
         return k ≻ <span class="tok-nu">0</span>
     }
     print reduce via max exclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via min inclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
 
     print <span class="tok-st">"empty reduction bodies are not evaluated"</span>
     print reduce via sum exclusive negative_bound let k {
-        return <span class="tok-nu">1</span> <span class="tok-op">/</span> (k <span class="tok-op">-</span> k)
+        return <span class="tok-nu">1</span> <span class="tok-op">/</span> ((k ↦ i32) <span class="tok-op">-</span> (k ↦ i32))
     }
     print reduce via product inclusive negative_bound let k {
-        return <span class="tok-nu">1</span> <span class="tok-op">/</span> (k <span class="tok-op">-</span> k)
+        return <span class="tok-nu">1</span> <span class="tok-op">/</span> ((k ↦ i32) <span class="tok-op">-</span> (k ↦ i32))
     }
     print reduce via sum inclusive <span class="tok-nu">0</span> let k {
-        return <span class="tok-nu">1</span> <span class="tok-op">/</span> (k <span class="tok-op">+</span> <span class="tok-nu">1</span>)
+        return <span class="tok-nu">1</span> <span class="tok-op">/</span> ((k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>)
     }
 
     print <span class="tok-st">"dynamic reduction bodies"</span>
     print reduce via sum exclusive zero_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum inclusive zero_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum exclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
     print reduce via sum inclusive negative_bound let k {
-        return k <span class="tok-op">+</span> <span class="tok-nu">1</span>
+        return (k ↦ i32) <span class="tok-op">+</span> <span class="tok-nu">1</span>
     }
 
     let u64 wide_bound <span class="tok-op">←</span> <span class="tok-nu">3</span>
@@ -407,7 +431,21 @@ none
 0
 0
 1
+bodyless negative identities
+0
+0
+1
+1
+0
+0
+none
+none
+none
+none
 empty reduction body identities
+true
+false
+none
 1
 0
 none
@@ -428,8 +466,25 @@ u64 bound
 0
 1
 2
-</code></pre><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-descending-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">#</a></h3><p>An empty implied range does not match an explicit descending range of length three.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+</code></pre><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-effectful-reduction-bodyfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-effectful-reduction-body.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-effectful-reduction-bodyfab-supporting-reject">#</a></h3><p>A range reduction body cannot print its terms.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    print reduce via sum exclusive <span class="tok-nu">3</span> let k {
+        print k
+        return k
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-descending-step-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-descending-step-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-descending-step-mismatchfab-supporting-reject">#</a></h3><p>Descending aligned ranges with unequal stepped lengths are rejected.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    for range <span class="tok-nu">10</span> <span class="tok-op">…</span> <span class="tok-nu">0</span> step <span class="tok-nu">5</span> with <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">5</span> step <span class="tok-nu">5</span> let i with j {
+        print i, j
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-empty-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-empty-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-empty-mismatchfab-supporting-reject">#</a></h3><p>An empty implied range cannot align with a nonempty range.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
     for exclusive <span class="tok-op">-</span><span class="tok-nu">3</span> with <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span> let i with j {
+        print i, j
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-full-width-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-full-width-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-full-width-mismatchfab-supporting-reject">#</a></h3><p>A full-width inclusive range cannot align with an empty range.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    for range <span class="tok-op">-</span><span class="tok-nu">9223372036854775807</span> <span class="tok-op">-</span> <span class="tok-nu">1</span> <span class="tok-op">…</span> <span class="tok-nu">9223372036854775807</span> with exclusive <span class="tok-nu">0</span> let i with j {
+        print i, j
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-descending-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">#</a></h3><p>A two-member implied range does not match an explicit descending range of length three.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    for exclusive <span class="tok-nu">2</span> with <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span> let i with j {
         print i, j
     }
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-mismatchfab-supporting-reject">#</a></h3><p>Lockstep implied ranges with unequal lengths are rejected rather than truncated.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
@@ -437,7 +492,11 @@ u64 bound
         print i, j
     }
 }</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-reduction-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-reduction-mismatch.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-reduction-mismatchfab-supporting-reject">#</a></h3><p>An empty implied reduction source does not match an explicit descending range.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">fn mismatch() <span class="tok-op">→</span> int {
-    return reduce via sum exclusive <span class="tok-op">-</span><span class="tok-nu">3</span> and <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span> let i and j {
+    return reduce via sum exclusive <span class="tok-op">-</span><span class="tok-nu">3</span> with <span class="tok-nu">0</span> ‥ <span class="tok-op">-</span><span class="tok-nu">3</span> let i with j {
         return i <span class="tok-op">+</span> j
     }
-}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-enrange-head-sugar-enfab-canonical-concept">radix/corpus/reference/concept/range-head-sugar-en/range-head-sugar-en.fab (canonical · concept)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-descending-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-reduction-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-reduction-mismatch.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/concept/range-head-sugar-en/range-head-sugar-en.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p><h3 id="radixcorpusreferenceconceptrange-head-sugar-eninvalid-static-aligned-emptyfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-static-aligned-empty.fab (supporting · reject)<a class="anchor" href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-static-aligned-emptyfab-supporting-reject">#</a></h3><p>A statically empty axis still checks the other aligned axis.</p><pre class="faber-code"><code class="lang-faber outcome=rejects">main {
+    for exclusive <span class="tok-op">-</span><span class="tok-nu">1</span> with inclusive <span class="tok-nu">0</span> let i with j {
+        print <span class="tok-st">"unreachable"</span>, i, j
+    }
+}</code></pre><p><strong>Expected:</strong> compilation rejects this example.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#category">Category</a></li><li class="toc-2"><a href="#related">Related</a></li><li class="toc-2"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-enrange-head-sugar-enfab-canonical-concept">radix/corpus/reference/concept/range-head-sugar-en/range-head-sugar-en.fab (canonical · concept)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-effectful-reduction-bodyfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-effectful-reduction-body.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-descending-step-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-descending-step-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-empty-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-empty-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-full-width-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-full-width-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-descending-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-descending-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-implied-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-implied-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-lockstep-reduction-mismatchfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-lockstep-reduction-mismatch.fab (supporting · reject)</a></li><li class="toc-3"><a href="#radixcorpusreferenceconceptrange-head-sugar-eninvalid-static-aligned-emptyfab-supporting-reject">radix/corpus/reference/concept/range-head-sugar-en/invalid-static-aligned-empty.fab (supporting · reject)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[&quot;radix/corpus/reference/concept/range-head-sugar-en/range-head-sugar-en.fab&quot;]</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

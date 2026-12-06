@@ -7,7 +7,7 @@
 ## Syntax
 
 ```
-fn f<page P>(ref P x) → w32
+fn f<page P>(ref P x) → words[32]
 ```
 
 ## Example
@@ -16,8 +16,8 @@ fn f<page P>(ref P x) → w32
 +++ toml
 locale = "la"
 +++ faber
-@ radix type P in p1 p4
-fn bad<pagina P>(ref P x) → w32 {
+@ radix type P in pages[1] pages[4]
+fn bad<pagina P>(ref P x) → words[32] {
     return x[0]
 }
 ```
