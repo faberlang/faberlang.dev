@@ -1,0 +1,33 @@
+импорт из "norma:console"
+
+начало {
+    для диапазон 0 ‥ 3 пусть i {
+        console.print("§"(i))
+    }
+
+    для диапазон 5 … 3 пусть down {
+        console.print("§"(down))
+    }
+
+    для исключая 4 пусть j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    для включая 2 пусть k {
+        console.print("§"(k))
+    }
+
+    для ∞ пусть n {
+        если n ≽ 3 {
+            прерви
+        }
+
+        console.print("§"(n))
+    }
+
+    пусть интервал<целое, 2> evens ← 0 … 10 шаг 2
+
+    для диапазон evens пусть even {
+        console.print("§"(even))
+    }
+}

@@ -1,0 +1,22 @@
+импорт из "norma:console"
+
+функция load(целое id) асинхронный → целое ⇥ текст {
+    требуй id ≻ 0 брось "invalid id"
+
+    верни id * 10
+}
+
+начало асинхронный {
+    изменяемый целое loaded ← 0
+
+    делай {
+        пусть обещание<целое ⇥ текст> job ← load(4)
+        пусть целое value ↢ job
+        loaded ← value
+    }
+    поймай err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

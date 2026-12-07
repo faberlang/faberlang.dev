@@ -1,0 +1,9 @@
+import from "norma:console"
+
+main {
+    let int n ↤ "42"
+    let string s ↤ 42
+    let f64 f ↤ "3.14159"
+    let string roundtrip ← ("42" ↦ int) ↦ string
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

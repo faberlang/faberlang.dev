@@ -1,0 +1,15 @@
+beschreibe "arithmetica" {
+    aufbau {
+        sei _ ? ← 1
+    }
+    abbau {
+        sei _ ? ← 0
+    }
+    test "additio" {
+        prüfe 1 + 1 ≡ 2
+    }
+
+    test "multiplicatio" {
+        prüfe 2 * 3 ≡ 6
+    }
+}

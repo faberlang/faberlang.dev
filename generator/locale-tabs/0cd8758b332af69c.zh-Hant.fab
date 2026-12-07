@@ -1,0 +1,14 @@
+匯入 取自 "norma:console"
+
+類型 Punctum {
+    設為 整數 x
+    設為 整數 y
+}
+
+入口 {
+    設為 _ p ← Punctum { x ← 1, y ← 2 }
+    設為 {x, y} ← p
+    設為 [primus, ?] ← [10, 20]
+    設為 整數 px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

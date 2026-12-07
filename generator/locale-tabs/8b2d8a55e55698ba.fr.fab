@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+fonction applica((entier) capturant → entier f, entier v) → entier {
+    retourner f(v)
+}
+
+fonction inc(entier x) statique → entier {
+    retourner x + 1
+}
+
+principal {
+    soit entier offset ← 10
+    soit (entier) → entier pure_add ← fonction (entier x) → entier ∴ x + 2
+    soit (entier) capturant → entier add_offset ← fonction (entier x) capturant → entier ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+fonction elige_extrema<via P ∈ [croissant, décroissant] = croissant>(entier a, entier b) → entier {
+    selon P {
+        cas ascendens {
+            retourner a ⊓ b
+        }
+        cas descendens {
+            retourner a ⊔ b
+        }
+    }
+}
+
+principal {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<via décroissant>(3, 9)))
+}

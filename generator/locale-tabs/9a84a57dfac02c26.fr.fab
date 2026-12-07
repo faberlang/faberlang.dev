@@ -1,0 +1,33 @@
+importer de "norma:console"
+
+principal {
+    pour plage 0 ‥ 3 soit i {
+        console.print("§"(i))
+    }
+
+    pour plage 5 … 3 soit down {
+        console.print("§"(down))
+    }
+
+    pour exclusif 4 soit j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    pour inclusif 2 soit k {
+        console.print("§"(k))
+    }
+
+    pour ∞ soit n {
+        si n ≽ 3 {
+            rompre
+        }
+
+        console.print("§"(n))
+    }
+
+    soit intervalle<entier, 2> evens ← 0 … 10 pas 2
+
+    pour plage evens soit even {
+        console.print("§"(even))
+    }
+}

@@ -1,0 +1,16 @@
+आयात सेवन "norma:console"
+
+फलन divide(संख्या a, संख्या b) → संख्या ⇥ पाठ {
+    यदि b ≡ 0 {
+        इधरफेंको "division by zero"
+    }
+
+    लौटाओ a / b
+}
+
+आरंभ {
+    बैठा संख्या safe ← divide(10, 0) ⊥ 0
+    बैठा संख्या ∪ कुछनहीं maybe ← अभाव
+    बैठा संख्या present ← maybe डिफ़ॉल्ट 42
+    console.print("§ §"(safe, present))
+}

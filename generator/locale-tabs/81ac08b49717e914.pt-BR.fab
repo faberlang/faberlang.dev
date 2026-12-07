@@ -1,0 +1,9 @@
+importe de "norma:console"
+
+principal {
+    seja cf32 from_real ↤ 3.0
+    seja cf64 z ← 1.0 + 2.0 ⅈ
+    seja cf32 narrow ↤ z
+    seja lista<b8> bytes ↤ narrow via le
+    console.print("§ § §"(from_real.re, narrow.im, bytes.comprimento()))
+}

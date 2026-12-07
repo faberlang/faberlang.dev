@@ -1,0 +1,8 @@
+นำเข้า ออก "norma:console"
+
+@ cli { ชื่อ = "salve" }
+@ ตัวเลือก { binding = nomen, สั้น = "n", ยาว = "nomen", ชนิดนามแฝง = ข้อความ, คำอธิบาย = "who to greet" }
+@ ตัวเลือก { binding = quotiens, ยาว = "quotiens", ชนิดนามแฝง = จํานวน, คำอธิบาย = "how many times" }
+เริ่ม อาร์กิวเมนต์ args {
+    console.print("§ §"(args.nomen, args.quotiens))
+}

@@ -1,0 +1,19 @@
+импорт из "norma:console"
+
+начало {
+    пусть список<целое> numeri ← [10, 20, 30]
+
+    для из numeri пусть n {
+        console.print("§"(n))
+    }
+
+    пусть словарь<текст, текст> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    для ссылка persona пусть clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    для из numeri {
+        console.print("tick")
+    }
+}

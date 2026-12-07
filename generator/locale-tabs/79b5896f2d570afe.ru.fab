@@ -1,0 +1,16 @@
+импорт из "norma:console"
+
+тип Nomen = текст
+
+тип Puncta = список<целое>
+
+класс Persona {
+    пусть Nomen nomen
+    пусть целое aetas
+}
+
+начало {
+    пусть Puncta p ← [1, 2, 3]
+    пусть _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.длина()))
+}

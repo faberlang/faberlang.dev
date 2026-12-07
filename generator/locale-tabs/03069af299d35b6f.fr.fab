@@ -1,0 +1,26 @@
+importer de "norma:console"
+
+fonction parse(chaîne raw) → entier ⇥ chaîne {
+    si raw ≡ "" {
+        lever "empty input"
+    }
+
+    retourner raw ↦ entier ⊥ 0
+}
+
+fonction duplum(chaîne raw) → entier ⇥ chaîne {
+    retourner parse(raw) * 2
+}
+
+principal {
+    mutable entier result ← 0
+
+    faire {
+        result ← duplum("21")
+    }
+    attraper err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

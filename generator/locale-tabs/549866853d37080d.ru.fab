@@ -1,0 +1,7 @@
+импорт из "norma:console"
+
+начало {
+    пусть целое n ← -4
+    пусть текст signum ← когда n ≺ 0 тогда "negative" иначе "non-negative"
+    console.print(signum)
+}

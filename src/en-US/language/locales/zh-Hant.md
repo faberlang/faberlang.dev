@@ -1,7 +1,7 @@
 +++
 title = "Traditional Chinese reader locale"
 section = "locales"
-order = 17
+order = 22
 sources = [
   "radix/locale/<locale>/pack.toml",
 ]
@@ -19,7 +19,7 @@ translate_spans = false
 | **Script** | Han (Traditional) |
 | **Direction** | left-to-right |
 
-A sibling pack, not a variant spelling: it carries different vocabulary (定值 against 常量) over the same semantics.
+A standalone Traditional Chinese pack over the same semantics, carrying its own vocabulary (such as 設為 and 常數) independently of zh-Hans.
 
 ## English ↔ Traditional Chinese {#mapping}
 

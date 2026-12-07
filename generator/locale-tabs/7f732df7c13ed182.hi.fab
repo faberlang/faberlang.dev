@@ -1,0 +1,16 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा सूची<पाठ> nomina ← ["Alia", "Brunus"]
+    बैठा सूची<संख्या> aetates ← [34, 27]
+
+    दोहराओ सेवन nomina साथ aetates पर [i] बैठा nomen साथ aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    दोहराओ पहले 2 बैठा row {
+        दोहराओ पहले 2 बैठा col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

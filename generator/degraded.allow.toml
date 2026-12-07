@@ -22,26 +22,6 @@ why = "from 1.15 the English pack spells both the range-loop keyword `ab` (`for 
 
 [[allow]]
 kind = "transcode"
-subject = "cheatsheet/imports.md"
-why = "one fence is an import fragment with no inferable name; the page shows its source unchanged"
-
-[[allow]]
-kind = "transcode"
-subject = "language/capabilities.md"
-why = "five fences are partial snippets (unknown types, bare statements) that `faber convert` rejects; the page shows their source unchanged"
-
-[[allow]]
-kind = "transcode"
-subject = "language/errors.md"
-why = "two fences reference identifiers they do not declare; the page shows their source unchanged"
-
-[[allow]]
-kind = "transcode"
-subject = "language/reader-locales.md"
-why = "five fences show other locales' own spellings, which cannot be read as Latin source; the page shows them unchanged"
-
-[[allow]]
-kind = "transcode"
 subject = "releases/radix-0.78.0.md"
 why = "a generated release-notes fence carries an inline comment the lexer refuses (LEX007); the page shows its source unchanged"
 

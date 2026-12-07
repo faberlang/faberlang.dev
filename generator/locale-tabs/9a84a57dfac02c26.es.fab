@@ -1,0 +1,33 @@
+importar desde "norma:console"
+
+inicio {
+    iterar rango 0 ‥ 3 sea i {
+        console.print("§"(i))
+    }
+
+    iterar rango 5 … 3 sea down {
+        console.print("§"(down))
+    }
+
+    iterar excluyente 4 sea j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    iterar incluyente 2 sea k {
+        console.print("§"(k))
+    }
+
+    iterar ∞ sea n {
+        si n ≽ 3 {
+            romper
+        }
+
+        console.print("§"(n))
+    }
+
+    sea intervalo<entero, 2> evens ← 0 … 10 paso 2
+
+    iterar rango evens sea even {
+        console.print("§"(even))
+    }
+}

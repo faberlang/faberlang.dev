@@ -1,0 +1,26 @@
+importa ex "norma:console"
+
+functio serva_f<fractus F = f32>(F x) → F {
+    redde x
+}
+
+functio serva_i<signatus I>(I x) → I {
+    redde x
+}
+
+functio serva_u<insignatus U>(U x) → U {
+    redde x
+}
+
+functio serva_b<bits B>(B x) → B {
+    redde x
+}
+
+functio serva_d<decimalis D>(D x) → D {
+    redde x
+}
+
+incipit {
+    sit b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

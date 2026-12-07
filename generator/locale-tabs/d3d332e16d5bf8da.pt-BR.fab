@@ -1,0 +1,15 @@
+importe de "norma:console"
+
+principal {
+    seja inteiro n ← 2
+
+    se n ≡ 1 {
+        console.print("one")
+    }
+    senão_se n ≡ 2 {
+        console.print("two")
+    }
+    senão {
+        console.print("many")
+    }
+}

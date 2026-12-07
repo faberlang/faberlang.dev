@@ -1,0 +1,18 @@
+import from "norma:console"
+
+fn gradus(int score) → string {
+    guard {
+        if score ≺ 0 {
+            return "invalid"
+        }
+        if score ≻ 100 {
+            return "invalid"
+        }
+    }
+
+    return when score ≽ 60 then "pass" else "fail"
+}
+
+main {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

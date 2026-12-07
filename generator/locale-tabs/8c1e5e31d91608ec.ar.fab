@@ -1,0 +1,13 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن u32 from_hex ↤ "ff" عبر ست_عشري ⊥ 0
+    ليكن u32 from_bin ↤ "1010" عبر ثنائي ⊥ 0
+    ليكن u32 from_oct ↤ "77" عبر ثماني ⊥ 0
+    ليكن حرف ch ← 'A'
+    ليكن u32 cp ↤ ch عبر رمز
+    ليكن u32 n ← 256
+    ليكن قائمة<b8, [4]> raw ↤ n عبر le
+    ليكن u32 back ↤ raw عبر le ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

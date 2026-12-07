@@ -1,0 +1,7 @@
+importar desde "norma:console"
+
+inicio {
+    sea i32 narrow ← 7
+    sea entero widened ← narrow ∷ entero
+    console.print("§"(widened))
+}

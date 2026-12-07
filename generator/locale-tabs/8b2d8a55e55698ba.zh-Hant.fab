@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+函式 applica((整數) 截獲 → 整數 f, 整數 v) → 整數 {
+    傳回 f(v)
+}
+
+函式 inc(整數 x) 靜態 → 整數 {
+    傳回 x + 1
+}
+
+入口 {
+    設為 整數 offset ← 10
+    設為 (整數) → 整數 pure_add ← 函式 (整數 x) → 整數 ∴ x + 2
+    設為 (整數) 截獲 → 整數 add_offset ← 函式 (整數 x) 截獲 → 整數 ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

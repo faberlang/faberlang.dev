@@ -1,0 +1,13 @@
+importiere aus "norma:console"
+
+klasse Punctum {
+    sei ganzzahl x
+    sei ganzzahl y
+}
+
+start {
+    sei datensatz<y: ganzzahl, x: ganzzahl> r ← _ { y ← 2, x ← 1 }
+    sei Punctum p ↤ r
+    sei datensatz<x: ganzzahl, y: ganzzahl> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

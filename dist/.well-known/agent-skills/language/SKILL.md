@@ -1,6 +1,6 @@
 ---
 name: "language"
-description: "Write Faber in the English reader spelling. Start at the agent canon and follow its links."
+description: "Write Faber in the English reader spelling using the embedded CLI skills and agent canon."
 ---
 
 # Faber language shape
@@ -13,9 +13,31 @@ description: "Write Faber in the English reader spelling. Start at the agent can
 
 ## Authority
 
-Fetch https://faberlang.dev/agents/index.md and follow only the links that page names. Those pages are the writing guide. The programs there are English.
+Start with the embedded skills shipped inside the `faber` binary:
 
-Meaning lives in HIR. A reader locale is a rendering of that core. One source file uses one pack.
+```bash
+faber skill list
+faber skill read faber
+faber skill read faber-types
+faber skill read faber-collections
+faber skill read faber-packages
+faber skill read faber-errors
+faber skill read faber-norma
+faber skill read faber-kernels
+faber skill read canonical-faber
+```
+
+Use `faber doc norma` (`faber doc norma:<module>`) for live standard-library
+APIs, `faber explain <term|type|glyph|code>` for syntax and diagnostics, and
+`faber corpus search <words>` for verified runnable examples.
+
+On the web, fetch https://faberlang.dev/agents/index.md and follow only the
+links that page names. Those pages are the writing guide. The programs there
+are English.
+
+Meaning lives in HIR. Any of the thirteen reader locales (`en`, `la`, `ar`,
+`de`, `es`, `fr`, `hi`, `pt-BR`, `ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`) is
+a sealed rendering of that core. One source file uses one pack.
 
 ## Signals
 
@@ -23,17 +45,19 @@ Meaning lives in HIR. A reader locale is a rendering of that core. One source fi
 |---|---|
 | Type-first | `string name`, `int n` |
 | Functions | `fn name(int a) → int` |
-| Bind | `←` |
-| Equality | `≡` |
-| Return | `return` |
-| Nullable | `int ∪ none`, and the missing value is `null` |
+| Bind / convert-assign / write-into | `←`, `↤`, `⇇` |
+| Equality | `≡` (and `≢`) |
+| Return / error channel | `→` / `⇥` (inline fallback `⊥`) |
+| Nullable | `int ∪ none`, missing value `null`, coalescing `coalesce` |
 | Comments | `#` (own line or end-of-line) |
+| Console I/O | `import from "norma:console"` + `console.print(...)` or `console.out ⇇ "§\n"(...)` |
 
 ## Do not write
 
 - `name: T`
 - `int?`
 - `//`
+- Deprecated `print x` (`W0064`) or retired bare imports `import from "norma:text" text` (`W0059`)
 
 ## Programs
 

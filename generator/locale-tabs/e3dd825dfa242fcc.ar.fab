@@ -1,0 +1,60 @@
+استورد من "norma:console"
+
+ترتيب Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+تمايز Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+دالة area(Forma f) → f64 {
+    طابق f {
+        حالة Circulus ليكن radius {
+            أعد π * radius * radius
+        }
+        حالة Rectangulum ليكن latus, altum {
+            أعد latus * altum
+        }
+    }
+}
+
+دالة mixtura(Color a, Color b) → نص {
+    طابق a مع b {
+        حالة Ruber مع Ruber {
+            أعد "warm"
+        }
+        حالة Viridis أو Caeruleus مع _ {
+            أعد "cool"
+        }
+        حالة _ مع _ {
+            أعد "mixed"
+        }
+    }
+}
+
+دالة lege(نص ∪ سجل<x: عدد> v) → نص {
+    طابق v {
+        حالة سجل كـ r {
+            أعد "§"(r.x)
+        }
+        حالة _ {
+            أعد "text"
+        }
+    }
+}
+
+بداية {
+    ليكن سجل<x: عدد> rec ← _ { x ← 7 }
+    console.print("§"(area(أنشئ Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

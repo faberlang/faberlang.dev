@@ -1,0 +1,13 @@
+importiere aus "norma:console"
+
+start {
+    # a declaration
+    sei ganzzahl count ← 0
+    # another
+    sei text name ← "Marcus"
+    # a generic
+    sei liste<ganzzahl> scores ← [1, 2, 3]
+    # a nullable
+    sei ganzzahl ∪ nichts maybe ← null
+    console.out ⇇ "§ § § §\n"(count, name, scores, maybe)
+}

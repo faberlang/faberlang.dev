@@ -1,0 +1,22 @@
+匯入 取自 "norma:console"
+
+函式 load(整數 id) 異步 → 整數 ⇥ 文字 {
+    需要 id ≻ 0 拋出 "invalid id"
+
+    傳回 id * 10
+}
+
+入口 異步 {
+    可變 整數 loaded ← 0
+
+    執行 {
+        設為 承諾<整數 ⇥ 文字> job ← load(4)
+        設為 整數 value ↢ job
+        loaded ← value
+    }
+    捕捉 err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

@@ -1,0 +1,19 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus total ← reducta via summa ex 1 … 4
+    sit numerus sym_sum ← reducta via summa ex 1 … 4
+    sit numerus prod ← reducta via factum ex 1 … 4
+    sit bivalens all_pos ← ∀ ex 1 … 4 sit x ∴ x ≻ 0
+    sit bivalens has_even ← ∃ ex 1 … 4 sit x ∴ x % 2 ≡ 0
+
+    sit lista<numerus> xs ← [1, 2, 3, 4]
+    sit numerus capped ← reducta ex xs fer 0 ut acc sit v {
+        si acc + v ≻ 6 {
+            siste
+        }
+
+        redde acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

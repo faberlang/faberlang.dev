@@ -1,0 +1,60 @@
+nhập từ "norma:console"
+
+liệt_kê Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+hợp_nhất Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+hàm area(Forma f) → f64 {
+    phân_tích f {
+        trường_hợp Circulus đặt radius {
+            trả π * radius * radius
+        }
+        trường_hợp Rectangulum đặt latus, altum {
+            trả latus * altum
+        }
+    }
+}
+
+hàm mixtura(Color a, Color b) → văn_bản {
+    phân_tích a cùng b {
+        trường_hợp Ruber cùng Ruber {
+            trả "warm"
+        }
+        trường_hợp Viridis hoặc Caeruleus cùng _ {
+            trả "cool"
+        }
+        trường_hợp _ cùng _ {
+            trả "mixed"
+        }
+    }
+}
+
+hàm lege(văn_bản ∪ bản_ghi<x: số> v) → văn_bản {
+    phân_tích v {
+        trường_hợp bản_ghi như r {
+            trả "§"(r.x)
+        }
+        trường_hợp _ {
+            trả "text"
+        }
+    }
+}
+
+bắt_đầu {
+    đặt bản_ghi<x: số> rec ← _ { x ← 7 }
+    console.print("§"(area(tạo Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

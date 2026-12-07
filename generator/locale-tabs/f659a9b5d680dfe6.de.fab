@@ -1,0 +1,18 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl limit ← 10
+    änderbar ganzzahl count ← 0
+    sei text status
+
+    count ← count + 1
+
+    wenn count ≺ limit {
+        status ← "running"
+    }
+    sonst {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

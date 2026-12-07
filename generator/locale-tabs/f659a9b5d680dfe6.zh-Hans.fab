@@ -1,0 +1,18 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 整数 limit ← 10
+    可变 整数 count ← 0
+    设 文本 status
+
+    count ← count + 1
+
+    如果 count ≺ limit {
+        status ← "running"
+    }
+    否则 {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

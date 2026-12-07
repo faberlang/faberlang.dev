@@ -2,21 +2,13 @@
 
 package main
 
-import (
-    "faber/rt"
-    "fmt"
-)
+import "faber/rt"
 
-func summa(p_numeri []int) int {
-    l_total := 0
+func summa(p_numeri []int32) int32 {
+    l_total := int32(0)
     for _, l_n := range p_numeri {
-        l_total = int(rt.ExactStore[int64](rt.ExactAdd(rt.ExactI(int64(l_total)), rt.ExactI(int64(l_n))), "assignment to `total`"))
+        l_total = rt.ExactStore[int32](rt.ExactAdd(rt.ExactI(int64(l_total)), rt.ExactI(int64(l_n))), "assignment to `total`")
     }
-    return l_total
+    return int32(l_total)
 }
 
-func main() {
-    defer rt.TrapHandle()
-    l_valores := []int{1, 2, 3, 4, 5}
-    fmt.Println(summa(l_valores))
-}

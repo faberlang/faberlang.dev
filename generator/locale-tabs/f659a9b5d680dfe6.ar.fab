@@ -1,0 +1,18 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن عدد limit ← 10
+    قابل_للتغيير عدد count ← 0
+    ليكن نص status
+
+    count ← count + 1
+
+    إذا count ≺ limit {
+        status ← "running"
+    }
+    وإلا {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

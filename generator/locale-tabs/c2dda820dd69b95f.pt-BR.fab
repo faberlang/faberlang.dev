@@ -1,0 +1,15 @@
+descreva "arithmetica" {
+    prepare {
+        seja _ ? ← 1
+    }
+    desmonte {
+        seja _ ? ← 0
+    }
+    teste "additio" {
+        afirme 1 + 1 ≡ 2
+    }
+
+    teste "multiplicatio" {
+        afirme 2 * 3 ≡ 6
+    }
+}

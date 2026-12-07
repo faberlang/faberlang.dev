@@ -1,0 +1,13 @@
+匯入 取自 "norma:console"
+
+類型 Punctum {
+    設為 整數 x
+    設為 整數 y
+}
+
+入口 {
+    設為 記錄<y: 整數, x: 整數> r ← _ { y ← 2, x ← 1 }
+    設為 Punctum p ↤ r
+    設為 記錄<x: 整數, y: 整數> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

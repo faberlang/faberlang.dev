@@ -1,0 +1,13 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा u32 from_hex ↤ "ff" द्वारा hex ⊥ 0
+    बैठा u32 from_bin ↤ "1010" द्वारा bin ⊥ 0
+    बैठा u32 from_oct ↤ "77" द्वारा oct ⊥ 0
+    बैठा अक्षर ch ← 'A'
+    बैठा u32 cp ↤ ch द्वारा कोड
+    बैठा u32 n ← 256
+    बैठा सूची<b8, [4]> raw ↤ n द्वारा le
+    बैठा u32 back ↤ raw द्वारा le ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

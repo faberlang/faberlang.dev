@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+hàm computa() async → số {
+    trả 21 * 2
+}
+
+bắt_đầu async {
+    đặt số parsed ↤ "42" ⊥ 0
+    đặt ten_xo<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    khả_biến ten_xo<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    đặt số answer ↢ computa()
+    đặt số ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

@@ -1,0 +1,9 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt số n ↤ "42"
+    đặt văn_bản s ↤ 42
+    đặt f64 f ↤ "3.14159"
+    đặt văn_bản roundtrip ← ("42" ↦ số) ↦ văn_bản
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

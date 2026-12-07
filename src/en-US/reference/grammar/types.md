@@ -19,22 +19,22 @@ set of named constants, `union` is a tagged choice with variants, and
 
 Absence is a union, not a question mark. A missing integer is
 `i32 ∪ none`; the missing value is `null`. There is no `i32?`. Widths are
-bare markers — `i32`, `f32` — written in type position.
+bare markers (`i32`, `f32`, `b8`, `d64`, `cf32`) or parameterized forms
+(`signed[W]`, `unsigned[W]`, `bits[W]`, `float[E, M]`, `decimal[W, S]`),
+and bounded capacities use brackets (`string[N]`, `list<T, [N]>`).
 
 Everyday types, type first:
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let string name ← "Marcus"
     let i32 age ← 30
     let bool flag ← true
     let list<i32> nums ← [1, 2, 3]
     let i32 ∪ none missing ← null
-    print name
-    print age
-    print flag
-    print nums
-    print missing
+    console.print("§ (§) flag=§ nums=§ missing=§"(name, age, flag, nums, missing))
 }
 ```
 
@@ -42,14 +42,15 @@ A `type` alias is a transparent name. It does not create a new kind of
 value:
 
 ```faber locale=en
+import from "norma:console"
+
 type Signum = i32
 type Nomina = list<string>
 
 main {
     let Signum signum ← 42
     let Nomina sodales ← ["Gaius", "Lucius"]
-    print signum
-    print sodales
+    console.print("§ §"(signum, sodales))
 }
 ```
 
@@ -63,18 +64,24 @@ page. The second column names the grammar rule the word belongs to.
 | Term | Grammar rule |
 |---|---|
 | [`interface`](/en-US/corpus/interface.html) | `implendum_decl` |
-| [`const`](/en-US/corpus/const.html) | `implendum_size_decl` |
+| [`const`](/en-US/corpus/const.html), [`size`](/en-US/corpus/generics.html) | `implendum_size_decl` |
 | [`fn`](/en-US/corpus/fn.html) | `implendum_method_decl` |
 | [`type`](/en-US/corpus/type.html) | `typus_decl` |
 | [`enum`](/en-US/corpus/enum.html) | `ordo_decl` |
 | [`union`](/en-US/corpus/union.html) | `discretio_decl` |
 | [`schema`](/en-US/corpus/schema.html) | `schema_decl` |
 | [`column`](/en-US/corpus/column.html) | `schema_column` |
-| [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `union_hole_type` |
-| [`ref`](/en-US/corpus/ref.html), [`mut`](/en-US/corpus/mut.html) | `owned_type` |
+| `copy`, [`ref`](/en-US/corpus/ref.html), `own`, [`mut`](/en-US/corpus/mut.html) | `union_hole_type` |
+| `copy`, [`ref`](/en-US/corpus/ref.html), `own`, [`mut`](/en-US/corpus/mut.html) | `owned_type` |
+| `unsigned`, `signed` | `param_int_type` |
 | [`float`](/en-US/corpus/float.html) | `param_float_type` |
+| `decimal` | `param_decimal_type` |
 | [`bits`](/en-US/corpus/bits.html) | `param_bits_type` |
-| [`ratio`](/en-US/corpus/record.html) | `ratio_type` |
+| [`record`](/en-US/corpus/record.html) | `ratio_type` |
+| `wrapping` | `type_head` |
+| [`size`](/en-US/corpus/generics.html) | `sized_range_argument` |
+| [`size`](/en-US/corpus/generics.html) | `range_bound` |
+| [`size`](/en-US/corpus/generics.html) | `spelled_lift` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

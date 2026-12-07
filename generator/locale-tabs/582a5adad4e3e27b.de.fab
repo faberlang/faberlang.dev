@@ -1,0 +1,16 @@
+importiere aus "norma:console"
+
+funktion nihil_agit() → leere {
+    sei _ ? ← 0
+}
+
+start {
+    sei text nomen ← "Marcus"
+    sei zeichen initialis ← 'M'
+    sei i32 aetas ← 30
+    sei boolesch ready ← wahr
+    sei liste<ganzzahl> vacua_lista ← leer
+    sei ganzzahl ∪ nichts missing ← null
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.länge(), missing sonstwert 0))
+}

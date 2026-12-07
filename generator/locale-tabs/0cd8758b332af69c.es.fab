@@ -1,0 +1,14 @@
+importar desde "norma:console"
+
+clase Punctum {
+    sea entero x
+    sea entero y
+}
+
+inicio {
+    sea _ p ← Punctum { x ← 1, y ← 2 }
+    sea {x, y} ← p
+    sea [primus, ?] ← [10, 20]
+    sea entero px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

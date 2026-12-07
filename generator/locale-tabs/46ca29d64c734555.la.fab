@@ -1,0 +1,9 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus n ↤ "42"
+    sit textus s ↤ 42
+    sit f64 f ↤ "3.14159"
+    sit textus roundtrip ← ("42" ↦ numerus) ↦ textus
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

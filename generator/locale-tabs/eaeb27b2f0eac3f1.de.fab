@@ -1,0 +1,7 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl good ↤ "42" ⊥ 0
+    sei ganzzahl bad ↤ "not a number" ⊥ 0
+    console.print("§ §"(good, bad))
+}

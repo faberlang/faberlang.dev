@@ -1,0 +1,15 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด รายการ<ข้อความ> raw ← ["1", "two", "3"]
+    แก้ไขได้ รายการ<จํานวน> parsed ← เซตว่าง
+
+    วน ออก raw กำหนด item {
+        กำหนด จํานวน n ↤ item
+        parsed.ต่อท้าย(n)
+    } จับ err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.ความยาว()))
+}

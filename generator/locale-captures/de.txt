@@ -1,0 +1,8 @@
+error[E0064] lex generator/locale-captures/error.fab
+phase: lex
+file: generator/locale-captures/error.fab
+span: 170..184
+source: fixum textus nuntius = "Salve, munde!
+message: nicht abgeschlossenes String-Literal (Zeilenumbruch im String)
+help: Text-Strings in doppelten Anführungszeichen sind einzeilig; schreibe `\n` für einen Zeilenumbruch oder verwende `«...»` für mehrzeiligen Text
+explain: faber explain E0064

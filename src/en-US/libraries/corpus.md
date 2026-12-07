@@ -1,18 +1,17 @@
 +++
 title = "The language corpus"
 section = "libraries"
-order = 3
+order = 7
 sources = [
-  "radix/corpus/ (304 .fab files, 185 registry terms, index.toml)",
-  "radix/corpus/README.md",
-  "examples/corpus/README.md (relocation stub)",
+  "radix/corpus/",
+  "faber corpus --help",
+  "faber explain --help",
 ]
 +++
 
-The Faber language corpus is the language dictionary: one top-level
-directory per keyword, operator group, or language type surface. It is the
-development source for `faber explain` and the primary input for
-multi-target compile matrices.
+The Faber language corpus is the executable language dictionary and behavioral
+test suite. It backs `faber explain`, drives `faber corpus`, and serves as the
+primary input for multi-target compile and execution matrices.
 
 ## Location {#location}
 
@@ -20,48 +19,44 @@ Corpus content is divided by shape:
 
 | Content | Lives in |
 |---------|----------|
-| Single-file language exempla (keywords, operators, types, concepts) | `radix/corpus/reference/` |
-| Package-shaped corpus fixtures | `radix/corpus/product/` |
-| Complete simulation programs | `radix/corpus/simulations/` |
+| Single-file language exempla (keywords, operators, types, concepts, rejects) | `radix/corpus/reference/` |
+| Black-box compile-accept, compile-reject, and output behavior cases | `radix/corpus/behavior/` |
+| Device kernel compilation and execution cases | `radix/corpus/device/` |
+| Package-shaped corpus fixtures (`faber.toml` per case) | `radix/corpus/product/` |
 | The Norma suite, one proof package per case | `radix/corpus/norma/` |
-| Application demos | `examples/` (sibling dirs) |
+| Formatter input/output cases | `radix/corpus/format/` |
+| Complete physical and numerical simulations (10 programs) | [Proof](/libraries/proof.html) (`faberlang/proof/simulations/`) |
 
-The old `examples/corpus/` path is a redirect stub. The generated corpus
-pages on this site are built from `radix/corpus/`.
+The generated corpus pages on this site are built from `radix/corpus/`.
 
 ## Simulations {#simulations}
 
-Complete programs live in `corpus/simulations/`, each with a README, a small
-smoke and its provenance. Before 1.19 the directory was `corpus-simulations/`.
-1.18 shipped four of them, and 1.19 adds four more:
-
-| Program | What it does |
-|---|---|
-| `fusion-containment` | Particle orbits from one Latin source, on the reference route, multicore CPU and Metal |
-| `drone-mission` | Branchy aircraft mission evaluation, where each GPU lane flies a whole mission |
-| `swarm-decimal` | A deterministic many-actor simulation in fixed-point decimals |
-| `h264-encoder` | A constrained-baseline H.264 encoder on native multicore CPU workers; no GPU acceleration is claimed |
-| `a2-flood` | A regional flood solver at corpus size: run-time extent stencil kernels and a device-resident clock, pinned against an independent binary64 reference |
-| `chemical-diffusion` | Coupled spatial chemistry, checked against an independent reference, with CPU worker and partition controls |
-| `rocket-nozzle-flow` | Quasi-one-dimensional compressible nozzle flow: geometry, a host solver and `f32` device primitives |
-| `structural-fea` | Static three-dimensional linear elasticity on eight-node hexahedral elements, solved matrix-free with preconditioned conjugate gradients (paused spike) |
-
-Device execution and the native Rust emitter are in the released `faber` binary,
-not the open-source build. Each README gives its exact route requirements.
+The 10 complete physical and numerical simulation programs (`a2-flood`,
+`chemical-diffusion`, `drone-mission`, `fusion-containment`, `global-flood`,
+`h264-encoder`, `rocket-nozzle-flow`, `schelling-nd`, `structural-fea`, and
+`swarm-decimal`) live in [Proof](/libraries/proof.html) under
+`faberlang/proof/simulations/`, each with a self-contained smoke, reference
+oracle, `README.md`, and `PROVENANCE.md`.
 
 ## Size {#stats}
 
-The corpus holds several hundred `.fab` exemplar files, one directory per
-keyword, operator group, or concept. Each term has one owning file, and the
-`faber` build embeds the corpus, so there is no separate index to maintain.
-`faber explain --list` prints the current term list.
+The corpus tree in Faber 1.32.0 contains over 8,000 `.fab` files:
+
+- `corpus/behavior/` — over 5,500 black-box behavior, accept, and reject cases
+- `corpus/reference/` — over 2,100 single-file language exempla organized by term
+- `corpus/product/` — over 200 package-shaped multi-file fixtures
+- `corpus/device/` — over 110 device kernel cases
+- `corpus/norma/` — 85+ Norma library proof packages
+
+The `faber` binary embeds the corpus directly, so `faber explain` and
+`faber corpus` work anywhere without a separate checkout or index file.
 
 ## Layout {#layout}
 
-Since 1.19 one `corpus/` tree holds every suite, and each subtree says what its
-cases are. A language exemplum lives at `reference/<kind>/<term>/<file>.fab`.
+One `corpus/` tree holds every suite, and each subtree states what its cases
+cover. A language exemplum lives at `reference/<kind>/<term>/<file>.fab`.
 
-```
+```text
 corpus/
   reference/         # language exempla, one directory per term
     keyword/         #   keywords (itera/, functio/, …)
@@ -69,49 +64,75 @@ corpus/
     operator-group/  #   glyph and operator groups
     reject/          #   programs the compiler must refuse
     ...
+  behavior/          # black-box accept, reject, and stdout/stderr behavior cases
+  device/            # device kernel cases (CPU, Metal, CUDA, AMD)
   product/           # package-shaped fixtures, one faber.toml per case
-  simulations/       # complete programs with smoke packages
   norma/             # the Norma suite
   format/            # faber format inputs and their expected output
-  ...
 ```
 
 A case's expected output lives in the file itself, in `+++ text stdout` (or
-`stderr`, `json`, `jsonl`, `base64`) sections; a reject case names its
-diagnostics in its header. There are no `.expected` sidecars.
+`stderr`, `json`, `jsonl`, `base64`) sections; a reject case names its expected
+flat diagnostic codes (`diagnostics = ["E####"]`) in its `+++ toml` header.
+There are no `.expected` or `.stdin` sidecar files.
 
 ## File format {#file-format}
 
-Each `.fab` file begins with TOML frontmatter describing the term:
+Each `.fab` file begins with a `+++ toml` section, followed by `+++ faber`
+source and optional expectation sections such as `+++ text stdout`:
 
-```toml
-+++
-term = "functio"
+```faber locale=en
++++ toml
+term = "fn"
 kind = "keyword"
 category = "function"
 canonical = false
 summary = "Declares a named function or method."
-syntax = "functio <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>"
-related = ["→", "⇥", "redde", "sponte"]
+syntax = "fn <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>"
+related = ["→", "⇥", "return"]
 locale = "en"
-+++
 
-functio saluta() {
-    nota "Salve, Mundus!"
++++ faber
+import from "norma:console"
+
+fn greet() → string {
+    return "Salve, Mundus!"
 }
+
+main {
+    console.print(greet())
+}
+
++++ text stdout
+Salve, Mundus!
 ```
 
 ## Usage {#usage}
 
+Browse and verify the embedded corpus with `faber corpus`:
+
 ```bash
-faber explain functio       # show keyword reference
-faber explain ≡             # show glyph reference
-faber explain --search query # search across corpus
-faber explain --list         # list all terms
+faber corpus list                     # list embedded corpus entries (filterable)
+faber corpus search <query>           # full-text search across embedded entries
+faber corpus show <id>                # render an entry in a reader locale
+faber corpus emit <id> -t <target>    # emit live target code for an entry
+faber corpus run [id_or_path]         # verify the embedded corpus or a path/suite
+```
+
+Look up language terms, glyphs, and diagnostic codes with `faber explain`:
+
+```bash
+faber explain fn                      # show keyword reference (in active locale)
+faber explain ≡                       # show glyph reference
+faber explain E1739                   # explain a diagnostic code
+faber explain --search <query>        # ranked search across explain entries
+faber explain --list                  # list all canonical explain terms
+faber explain --codes                 # list diagnostic codes in active locale
+faber explain --category <CATEGORY>   # list entries in one category
 ```
 
 ## Categories {#categories}
 
-Terms are organised by category, for example `function`, `control-flow`,
-`type`, `collection`, `conversion` and `testing`. List one category with
+Terms are organized by category — for example `function`, `control-flow`,
+`type`, `collection`, `conversion`, and `testing`. List one category with
 `faber explain --category <CATEGORY>`.

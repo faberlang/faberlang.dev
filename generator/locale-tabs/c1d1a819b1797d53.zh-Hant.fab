@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+函式 divide(整數 a, 整數 b) → 整數 ⇥ 文字 {
+    若 b ≡ 0 {
+        拋出 "division by zero"
+    }
+
+    傳回 a / b
+}
+
+入口 {
+    設為 整數 safe ← divide(10, 0) ⊥ 0
+    設為 整數 ∪ 無 maybe ← 缺失
+    設為 整數 present ← maybe 或取 42
+    console.print("§ §"(safe, present))
+}

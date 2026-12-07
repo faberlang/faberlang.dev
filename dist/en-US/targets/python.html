@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Python target (Python source): HIR projection with single-file emission and `faber run --target python`."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Python — Faber"><meta property="og:description" content="Python target (Python source): HIR projection with single-file emission and `faber run --target python`."><meta property="og:url" content="https://faberlang.dev/en-US/targets/python.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/targets/python.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Python — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/" class="active">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Python</h1><div class="content"><p>HIR projection with single-file emission and <code>faber run --target python</code>.</p><p>Part of the <a href="/en-US/targets/hir.html">HIR lane</a>. Every panel below is compiler output.</p><h2 id="reading">How to read it<a class="anchor" href="#reading">#</a></h2><p>Readable Python for quick integration and prototyping against checked Faber semantics.</p><h2 id="tensores">Typed tensors<a class="anchor" href="#tensores">#</a></h2><p>Builds two shaped matrices, multiplies them, and reduces the product to a scalar. Exercises shape-bearing types and a reduction.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn mean_matmul(tf32[<span class="tok-nu">2</span>, <span class="tok-nu">3</span>] a, tf32[<span class="tok-nu">3</span>, <span class="tok-nu">4</span>] b) <span class="tok-op">→</span> f32 {
+    let tf32[<span class="tok-nu">2</span>, <span class="tok-nu">4</span>] product <span class="tok-op">←</span> a.matmul(b)
+    return (reduce via sum from product at [i, j]) <span class="tok-op">÷</span> <span class="tok-nu">8.0</span>
+}</code></pre><p><strong>Python</strong> — 5 lines in, 1241 out (248.2×)</p><pre class="faber-code"><code class="lang-python"># Generated by radix from checked HIR.
+
+class FaberError(Exception):
+    def __init__(self, value):
+        super().__init__(value)
+        self.value = value
+
+class FaberTrap(Exception):
+    def __init__(self, text, cls, abort=False):
+        super().__init__(text)
+        self.text = text
+        self.cls = cls
+        self.abort = abort
+
+_FABER_ABORT_CLASS = {
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+}
+_FABER_WS = frozenset(chr(cp) for cp in [9, 10, 11, 12, 13, 32, 133, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288])
+
+def _faber_abort_class(r):
+    for code, cls in _FABER_ABORT_CLASS.items():
+        if r.startswith(code) and len(r) &gt; len(code) and r[len(code)] in _FABER_WS:
+            return cls
+    return 70
+
+_FABER_TRAP_PREFIX = &quot;error: &quot;
+_FABER_ABORT_PREFIX = &quot;abort: &quot;
+def _faber_conv_trap(f):
+    try:
+        return f()
+    except FaberError as e:
+        raise FaberTrap(str(e.value), 65)
+
+def _faber_store_round(value, mode, ty, at, inferred):
+    import math
+    if not math.isfinite(value):
+        value = 0 if math.isnan(value) else (-9223372036854775808 if value &lt; 0 else 9223372036854775807)
+        note = ''
+        raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+    return {'floor': math.floor, 'ceil': math.ceil, 'halfeven': round, 'trunc': math.trunc}[mode](value)
+
+def _faber_store(value, lo, hi, ty, at, inferred):
+    if lo &lt;= value &lt;= hi:
+        return value
+    note = &quot; (a negative value cannot be stored in an unsigned slot)&quot; if value &lt; 0 and lo == 0 else &quot;&quot;
+    raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+
+def _faber_i64(value, at):
+    if -9223372036854775808 &lt;= value &lt;= 9223372036854775807:
+        return value
+    raise FaberTrap(f&quot;{value} does not fit in `i64` ({at})&quot;, 70)
+
+def _faber_wrap(value, lo, hi):
+    return (value - lo) % (hi - lo + 1) + lo
+
+def _faber_clamp(value, lo, hi):
+    return min(max(value, lo), hi)
+
+def _faber_store_list(values, lo, hi, ty, at, inferred):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_store(v, lo, hi, ty, at, inferred) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_store, lo, hi, ty, at, inferred))
+    return items
+
+def _faber_wrap_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_wrap(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_wrap, lo, hi))
+    return items
+
+def _faber_clamp_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_clamp(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_clamp, lo, hi))
+    return items
+
+def _faber_fstore(value, tie, ty, at, inferred):
+    if value != value or abs(value) &gt;= tie:
+        if value != value:
+            text = &quot;NaN&quot;
+        elif ty == &quot;f32&quot; or abs(value) == float(&quot;inf&quot;):
+            text = &quot;-inf&quot; if value &lt; 0 else &quot;inf&quot;
+        else:
+            text = repr(value)
+        raise FaberTrap(f&quot;{text} does not fit in `{ty}` ({at}){inferred}&quot;, 70)
+    return value
+
+import struct as _faber_f32_struct
+def _faber_f32(value):
+    try:
+        return _faber_f32_struct.unpack(&quot;f&quot;, _faber_f32_struct.pack(&quot;f&quot;, value))[0]
+    except OverflowError:
+        return float(&quot;inf&quot;) if value &gt; 0 else float(&quot;-inf&quot;)
+
+def _faber_reduce_f32(value):
+    try:
+        return __import__(&quot;struct&quot;).unpack(&quot;f&quot;, __import__(&quot;struct&quot;).pack(&quot;f&quot;, value))[0]
+    except OverflowError:
+        return float(&quot;inf&quot;) if value &gt; 0 else float(&quot;-inf&quot;)
+
+def _faber_reduce_int(value, bits=0, signed=False):
+    lo = -(1 &lt;&lt; (bits - 1)) if bits and signed else (0 if bits else -9223372036854775808)
+    hi = (1 &lt;&lt; (bits - (1 if signed else 0))) - 1 if bits else 18446744073709551615
+    if value &lt; lo or value &gt; hi:
+        raise FaberTrap(&quot;integer overflow&quot;, 70)
+    return value
+
+def _faber_range_first(values):
+    seen = False
+    result = None
+    for value, matches in values:
+        if matches and not seen:
+            result = value
+            seen = True
+    return result
+
+def _faber_range_reduce(values, op, floating=False, narrow=False, empty=None, has_empty=False, unbounded=False, bits=0, signed=False):
+    seen = False
+    if op == &quot;sum&quot;:
+        total = 0.0
+    elif op == &quot;product&quot;:
+        total = 1.0 if floating else 1
+    elif op == &quot;all&quot;:
+        total = True
+    elif op == &quot;any&quot; or op == &quot;count&quot;:
+        total = False if op == &quot;any&quot; else 0
+    for value in values:
+        if op == &quot;sum&quot;:
+            if narrow:
+                value = _faber_reduce_f32(value)
+            total = total + value
+            if narrow:
+                total = _faber_reduce_f32(total)
+        elif op == &quot;product&quot;:
+            if floating:
+                if narrow:
+                    value = _faber_reduce_f32(value)
+                total = total * value
+                if narrow:
+                    total = _faber_reduce_f32(total)
+            elif unbounded:
+                total = total * value
+            else:
+                total = _faber_reduce_int(total * value, bits, signed)
+        elif op == &quot;max&quot; or op == &quot;min&quot;:
+            if not seen or _faber_arg_takes(value, total, op == &quot;max&quot;):
+                total = value
+        elif op == &quot;all&quot;:
+            total = total and value
+        elif op == &quot;any&quot;:
+            total = total or value
+        elif op == &quot;count&quot; and value:
+            total = total + 1
+        seen = True
+    if not seen and (op == &quot;max&quot; or op == &quot;min&quot;):
+        return empty if has_empty else None
+    return total
+
+def _faber_arg_takes(candidate, best, want_max):
+    if candidate != candidate:
+        return False
+    return best != best or (candidate &gt; best if want_max else candidate &lt; best)
+
+def _faber_grid_reduce(source, term, op, coordinate_rank=0, floating=False, narrow=False, empty=None, has_empty=False, group_axes=None, group_store=None):
+    if coordinate_rank and hasattr(source, &quot;_coordinate_items&quot;):
+        items = source._coordinate_items()
+    elif coordinate_rank:
+        items = (((index,), value) for index, value in enumerate(source))
+    else:
+        items = (((), value) for value in source)
+    items = list(items)
+    if group_axes is not None:
+        if not hasattr(source, &quot;shape&quot;):
+            raise TypeError(&quot;grouped reduction requires a tensor source&quot;)
+        group_shape = [source.shape[axis] for axis in group_axes]
+        bucket_count = _FaberTensor._element_count(group_shape)
+        initial = empty if has_empty else (0.0 if floating else 0)
+        values = [initial for _ in range(bucket_count)]
+        seen = [False for _ in range(bucket_count)]
+        for coordinate, source_value in items:
+            bucket = 0
+            for axis in group_axes:
+                bucket = bucket * source.shape[axis] + coordinate[axis]
+            value = term((coordinate, source_value))
+            if op == &quot;sum&quot;:
+                if narrow:
+                    value = _faber_reduce_f32(value)
+                values[bucket] = values[bucket] + value
+                if narrow:
+                    values[bucket] = _faber_reduce_f32(values[bucket])
+                elif not floating:
+                    values[bucket] = _faber_reduce_int(values[bucket])
+            elif op == &quot;max&quot; or op == &quot;min&quot;:
+                if not seen[bucket] or (op == &quot;max&quot; and value &gt; values[bucket]) or (op == &quot;min&quot; and value &lt; values[bucket]):
+                    values[bucket] = value
+            seen[bucket] = True
+        return _FaberTensor.from_flat(values, group_shape, group_store)
+    worker_count = globals().get(&quot;_FABER_WORKER_COUNT&quot;)
+    if worker_count is None:
+        worker_count = max(1, (__import__(&quot;os&quot;).cpu_count() or 1) // 2)
+    batch_size = max(1, (len(items) + worker_count * 4 - 1) // (worker_count * 4))
+    batches = (items[start:start + batch_size] for start in range(0, len(items), batch_size))
+    with __import__(&quot;concurrent.futures&quot;).futures.ThreadPoolExecutor(max_workers=worker_count) as workers:
+        value_batches = workers.map(lambda batch: [term(item) for item in batch], batches)
+        values = [value for batch in value_batches for value in batch]
+    if not values:
+        if has_empty:
+            return empty
+        if op == &quot;sum&quot;:
+            return 0.0 if floating else 0
+        if op == &quot;product&quot;:
+            return 1.0 if floating else 1
+        if op == &quot;all&quot;:
+            return True
+        if op == &quot;any&quot;:
+            return False
+        if op == &quot;count&quot;:
+            return 0
+        return None
+    if op == &quot;sum&quot; or op == &quot;product&quot;:
+        if floating:
+            partials = []
+            for start in range(0, len(values), 1024):
+                partial = 0.0 if op == &quot;sum&quot; else 1.0
+                for value in values[start:start + 1024]:
+                    if narrow:
+                        value = _faber_reduce_f32(value)
+                    if op == &quot;sum&quot;:
+                        partial = partial + value
+                        if narrow:
+                            partial = _faber_reduce_f32(partial)
+                    else:
+                        partial = partial * value
+                        if narrow:
+                            partial = _faber_reduce_f32(partial)
+                partials.append(partial)
+            total = 0.0 if op == &quot;sum&quot; else 1.0
+            for partial in partials:
+                if op == &quot;sum&quot;:
+                    total = total + partial
+                    if narrow:
+                        total = _faber_reduce_f32(total)
+                else:
+                    total = total * partial
+                    if narrow:
+                        total = _faber_reduce_f32(total)
+            return total
+        total = 0 if op == &quot;sum&quot; else 1
+        for value in values:
+            if op == &quot;sum&quot;:
+                total = _faber_reduce_int(total + value)
+            else:
+                total = _faber_reduce_int(total * value)
+        return total
+    if op == &quot;max&quot; or op == &quot;min&quot;:
+        total = values[0]
+        for value in values[1:]:
+            if (op == &quot;max&quot; and value &gt; total) or (op == &quot;min&quot; and value &lt; total):
+                total = value
+        return total
+    if op == &quot;argmax&quot; or op == &quot;argmin&quot;:
+        want_max = op == &quot;argmax&quot;
+        partials = []
+        for start in range(0, len(values), 1024):
+            chunk = values[start:start + 1024]
+            partial = (chunk[0], start)
+            for offset in range(1, len(chunk)):
+                if _faber_arg_takes(chunk[offset], partial[0], want_max):
+                    partial = (chunk[offset], start + offset)
+            partials.append(partial)
+        total = partials[0]
+        for partial in partials[1:]:
+            if _faber_arg_takes(partial[0], total[0], want_max):
+                total = partial
+        return total[1]
+    if op == &quot;all&quot;:
+        return all(values)
+    if op == &quot;any&quot;:
+        return any(values)
+    if op == &quot;count&quot;:
+        return sum(int(value) for value in values)
+    raise ValueError(&quot;unsupported grid reduction operator&quot;)
+
+_FABER_TENSOR_ERRORS = {
+    &quot;accipe&quot;: &quot;tensor get invalid index&quot;,
+    &quot;broadcast_shape&quot;: &quot;tensor broadcast shape mismatch&quot;,
+    &quot;bounded_conversion&quot;: &quot;bounded list to tensor conversion failed&quot;,
+    &quot;bytes_tensor_length&quot;: &quot;list&lt;b8&gt; tensor length mismatch&quot;,
+    &quot;conversion_count_mismatch&quot;: &quot;tensor conversion expected {expected} elements, got {actual}&quot;,
+    &quot;copy_into&quot;: &quot;tensor copy into shape mismatch&quot;,
+    &quot;crea_shape&quot;: &quot;tensor create invalid shape&quot;,
+    &quot;edge_not_shifted&quot;: &quot;tensor edge resolution requires an unresolved shifted view&quot;,
+    &quot;edge_policy&quot;: &quot;tensor edge policy produced an invalid coordinate&quot;,
+    &quot;edge_rank&quot;: &quot;tensor edge coordinate rank does not match tensor rank&quot;,
+    &quot;edge_read_only&quot;: &quot;tensor edge views do not support writes&quot;,
+    &quot;edge_unresolved&quot;: &quot;tensor flatten cannot read an unresolved shifted optional element&quot;,
+    &quot;element_count_overflow&quot;: &quot;tensor element count overflow&quot;,
+    &quot;forma_element_count&quot;: &quot;tensor reshape element count mismatch&quot;,
+    &quot;forma_reshape&quot;: &quot;tensor reshape element count mismatch&quot;,
+    &quot;gather_index&quot;: &quot;tensor gather index out of range&quot;,
+    &quot;matmul_argument_rank&quot;: &quot;tensor matmul requires rank-2 tensor argument&quot;,
+    &quot;matmul_batch_dimension&quot;: &quot;tensor matmul batch dimensions do not match receiver prefix&quot;,
+    &quot;matmul_inner_dimension&quot;: &quot;tensor matmul inner dimension mismatch&quot;,
+    &quot;matmul_receiver_rank&quot;: &quot;tensor matmul requires rank-2 tensor receiver&quot;,
+    &quot;materialize_unresolved&quot;: &quot;tensor materialize cannot copy unresolved shifted optional elements&quot;,
+    &quot;negative_dim&quot;: &quot;tensor shape dimension must be non-negative&quot;,
+    &quot;permute_axis_out_of_range&quot;: &quot;tensor permute axis out of range&quot;,
+    &quot;permute_duplicate_axis&quot;: &quot;tensor permute axis must appear exactly once&quot;,
+    &quot;permute_negative_axis&quot;: &quot;tensor permute axis must be non-negative&quot;,
+    &quot;permute_rank&quot;: &quot;tensor permute axis count must equal tensor rank&quot;,
+    &quot;ponde&quot;: &quot;tensor set invalid index&quot;,
+    &quot;relu_element_type&quot;: &quot;tensor relu element type mismatch&quot;,
+    &quot;sectio&quot;: &quot;tensor slice invalid bounds&quot;,
+    &quot;softmax_empty&quot;: &quot;softmax empty tensor&quot;,
+    &quot;softmax_nonfinite&quot;: &quot;softmax non-finite input&quot;,
+    &quot;transpose_rank&quot;: &quot;tensor transpose requires rank-2 tensor&quot;,
+}
+
+# Generated tensor carrier for Python modules that declare or use a tensor.
+# Trap values are supplied by the emitter from radix-runtime-contract.
+
+import math as _faber_tensor_math
+import struct as _faber_tensor_struct
+import sys as _faber_tensor_sys
+
+def _faber_indices(index):
+    return list(index) if isinstance(index, (tuple, list)) else [index]
+
+def _faber_tensor_f32(value):
+    try:
+        return _faber_tensor_struct.unpack(&quot;f&quot;, _faber_tensor_struct.pack(&quot;f&quot;, value))[0]
+    except OverflowError:
+        return float(&quot;inf&quot;) if value &gt; 0 else float(&quot;-inf&quot;)
+
+def _faber_div(a, b, kind=&quot;integer&quot;):
+    if b == 0:
+        raise FaberTrap(f&quot;{kind} division failed&quot;, 70)
+    return a // b
+
+def _faber_mod(a, b, kind=&quot;integer&quot;):
+    if b == 0:
+        raise FaberTrap(f&quot;{kind} division failed&quot;, 70)
+    return a % b
+
+def _faber_tdiv(a, b, narrow=False):
+    if b == 0:
+        raise FaberTrap(&quot;integer division failed&quot;, 70)
+    quotient = float(a) / float(b)
+    return _faber_tensor_f32(quotient) if narrow else quotient
+
+def _faber_fdiv(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        if a != a or a == 0:
+            return float(&quot;nan&quot;)
+        import math
+        negative = (a &lt; 0) != (math.copysign(1.0, b) &lt; 0)
+        return float(&quot;-inf&quot;) if negative else float(&quot;inf&quot;)
+
+def _faber_fmod(a, b):
+    if b == 0:
+        return float(&quot;nan&quot;)
+    return a % b
+
+def _faber_bit_mask(value, mask):
+    return int(value) &amp; mask
+
+
+class _FaberTensorPolicy:
+    &quot;&quot;&quot;Picklable store policy wrapper for `_FaberTensor`.&quot;&quot;&quot;
+
+    def __init__(self, fn, *args):
+        self.fn = fn
+        self.args = args
+
+    def __call__(self, value):
+        return self.fn(value, *self.args)
+
+
+class _FaberTensor:
+    &quot;&quot;&quot;Flat row-major tensor storage carried by a shared Python object handle.&quot;&quot;&quot;
+
+    def __init__(self, data, shape, store_policy=None):
+        self.data = list(data)
+        self.shape = list(shape)
+        self._store_policy = store_policy if store_policy is not None else self._identity_store
+        self.edgeShift = None
+        self.edgePolicy = None
+
+    @staticmethod
+    def _identity_store(value):
+        return value
+
+    @staticmethod
+    def _error(name):
+        return _FABER_TENSOR_ERRORS[name]
+
+    @staticmethod
+    def _element_count(shape, negative_error=None):
+        count = 1
+        for dim in shape:
+            if dim &lt; 0:
+                error = negative_error or _FaberTensor._error(&quot;negative_dim&quot;)
+                raise FaberTrap(error, 70)
+            count *= dim
+            if count &gt; _faber_tensor_sys.maxsize:
+                raise FaberTrap(_FaberTensor._error(&quot;element_count_overflow&quot;), 70)
+        return count
+
+    @staticmethod
+    def _offset(shape, indices, negative_error):
+        if any(index &lt; 0 for index in indices):
+            raise FaberTrap(_FaberTensor._error(negative_error), 70)
+        if len(indices) != len(shape):
+            return None
+        offset = 0
+        stride = 1
+        for axis in range(len(shape) - 1, -1, -1):
+            index = indices[axis]
+            dim = shape[axis]
+            if index &gt;= dim:
+                return None
+            offset += index * stride
+            stride *= dim
+        return offset
+
+    @staticmethod
+    def _checked_offset(shape, indices):
+        if len(indices) != len(shape):
+            return None
+        offset = 0
+        stride = 1
+        for axis in range(len(shape) - 1, -1, -1):
+            index = indices[axis]
+            dim = shape[axis]
+            if not index &gt;= 0 or index &gt;= dim:
+                return None
+            offset += index * stride
+            stride *= dim
+        return offset
+
+    @staticmethod
+    def _indices(indices):
+        return indices if isinstance(indices, (list, tuple)) else [indices]
+
+    @staticmethod
+    def from_flat(data, shape, store_policy=None):
+        count = _FaberTensor._element_count(shape)
+        if count != len(data):
+            raise FaberTrap(
+                _FaberTensor._error(&quot;conversion_count_mismatch&quot;).format(
+                    expected=count, actual=len(data)
+                ), 70)
+        policy = store_policy if store_policy is not None else _FaberTensor._identity_store
+        return _FaberTensor([policy(value) for value in data], shape, policy)
+
+    @staticmethod
+    def from_array(source, shape, store_policy=None, fallback=None):
+        data = []
+        _FaberTensor._flatten(source, data)
+        try:
+            return _FaberTensor.from_flat(data, shape, store_policy)
+        except FaberTrap:
+            if fallback is None:
+                raise
+            return fallback() if callable(fallback) else fallback
+
+    @staticmethod
+    def _flatten(source, out):
+        if isinstance(source, (list, tuple)):
+            for value in source:
+                _FaberTensor._flatten(value, out)
+        else:
+            out.append(source)
+
+    @staticmethod
+    def fromArray(source, shape, convert=None, fallback=None, failureText=None):
+        data = []
+        _FaberTensor._flatten(source, data)
+        converter = convert if convert is not None else (lambda value: value)
+        data = [converter(value) for value in data]
+        if _FaberTensor._element_count(shape) != len(data):
+            if fallback is not None:
+                return fallback
+            expected = _FaberTensor._element_count(shape)
+            raise FaberTrap(
+                _FaberTensor._error(&quot;conversion_count_mismatch&quot;).format(
+                    expected=expected, actual=len(data)
+                ), 70)
+        return _FaberTensor(data, shape)
+
+    @staticmethod
+    def fromBounded(source, shape, convert, fill, fallback=None, store_policy=None):
+        data = []
+        _FaberTensor._flatten(source, data)
+        count = _FaberTensor._element_count(shape)
+        if len(data) &gt; count:
+            if fallback is not None:
+                return fallback
+            raise FaberTrap(_FaberTensor._error(&quot;bounded_conversion&quot;), 70)
+        values = [fill for _ in range(count)]
+        for index, value in enumerate(data):
+            values[index] = convert(value)
+        return _FaberTensor.from_flat(values, shape, store_policy)
+
+    @staticmethod
+    def fromBytes(bytes_, shape, getter, little, fallback=None):
+        formats = {
+            &quot;getInt8&quot;: &quot;b&quot;, &quot;getUint8&quot;: &quot;B&quot;, &quot;getInt16&quot;: &quot;h&quot;, &quot;getUint16&quot;: &quot;H&quot;,
+            &quot;getInt32&quot;: &quot;i&quot;, &quot;getUint32&quot;: &quot;I&quot;, &quot;getInt64&quot;: &quot;q&quot;, &quot;getUint64&quot;: &quot;Q&quot;,
+            &quot;getFloat32&quot;: &quot;f&quot;, &quot;getFloat64&quot;: &quot;d&quot;,
+        }
+        fmt = formats[getter]
+        size = _faber_tensor_struct.calcsize(fmt)
+        count = _FaberTensor._element_count(shape)
+        if len(bytes_) != count * size:
+            if fallback is not None:
+                return fallback
+            raise FaberError(_FaberTensor._error(&quot;bytes_tensor_length&quot;))
+        prefix = &quot;&lt;&quot; if little else &quot;&gt;&quot;
+        packed = bytes(byte &amp; 255 for byte in bytes_)
+        data = [
+            _faber_tensor_struct.unpack_from(prefix + fmt, packed, index * size)[0]
+            for index in range(count)
+        ]
+        return _FaberTensor(data, shape)
+
+    @staticmethod
+    def empty(shape=None, store_policy=None):
+        return _FaberTensor([], [] if shape is None else shape, store_policy)
+
+    def crea(self, fill, shape):
+        count = self._element_count(shape, self._error(&quot;crea_shape&quot;))
+        return _FaberTensor([self._store_policy(fill) for _ in range(count)], shape, self._store_policy)
+
+    def strue(self, data, shape):
+        if self._element_count(shape) != len(data):
+            raise FaberTrap(self._error(&quot;forma_element_count&quot;), 70)
+        return _FaberTensor(data, shape, self._store_policy)
+
+    def longitudo(self):
+        return self._element_count(self.shape)
+
+    def __len__(self):
+        return self.longitudo()
+
+    def rank(self):
+        return len(self.shape)
+
+    def norm(self):
+        return _faber_tensor_math.sqrt(sum(float(value) ** 2 for value in self.data))
+
+    def shape_list(self):
+        return self.shape.copy()
+
+    def reshape(self, shape):
+        if self._element_count(shape, self._error(&quot;forma_reshape&quot;)) != len(self.data):
+            raise FaberTrap(self._error(&quot;forma_reshape&quot;), 70)
+        return _FaberTensor(self.data, shape, self._store_policy)
+
+    def expande(self, shape):
+        count = self._element_count(shape)
+        source_rank = len(self.shape)
+        target_rank = len(shape)
+        impossible = float(&quot;inf&quot;)
+
+        def stretch_cost(source_axis, target_axis):
+            if self.shape[source_axis] == shape[target_axis]:
+                return 0
+            if self.shape[source_axis] == 1:
+                return 1
+            return impossible
+
+        costs = [[0 if axis == source_rank else impossible for _ in range(target_rank + 1)]
+                 for axis in range(source_rank + 1)]
+        for source_axis in range(source_rank - 1, -1, -1):
+            for target_axis in range(target_rank - 1, -1, -1):
+                costs[source_axis][target_axis] = min(
+                    costs[source_axis][target_axis + 1],
+                    stretch_cost(source_axis, target_axis)
+                    + costs[source_axis + 1][target_axis + 1],
+                )
+        if costs[0][0] == impossible:
+            raise FaberTrap(self._error(&quot;broadcast_shape&quot;), 70)
+
+        target_to_source = [-1] * target_rank
+        source_axis = 0
+        target_axis = 0
+        while source_axis &lt; source_rank:
+            skip_target = costs[source_axis][target_axis + 1]
+            map_target = (
+                stretch_cost(source_axis, target_axis)
+                + costs[source_axis + 1][target_axis + 1]
+            )
+            if skip_target &lt;= map_target:
+                target_axis += 1
+            else:
+                target_to_source[target_axis] = source_axis
+                source_axis += 1
+                target_axis += 1
+
+        source_strides = [0] * source_rank
+        stride = 1
+        for axis in range(source_rank - 1, -1, -1):
+            source_strides[axis] = stride
+            stride *= self.shape[axis]
+        strides = [
+            source_strides[source] if source &gt;= 0 and self.shape[source] == shape[axis] else 0
+            for axis, source in enumerate(target_to_source)
+        ]
+        counters = [0] * target_rank
+        position = 0
+        data = []
+        for _ in range(count):
+            data.append(self.data[position])
+            for axis in range(target_rank - 1, -1, -1):
+                counters[axis] += 1
+                if counters[axis] &lt; shape[axis]:
+                    position += strides[axis]
+                    break
+                counters[axis] = 0
+                position -= strides[axis] * (shape[axis] - 1)
+        return _FaberTensor(data, shape, self._store_policy)
+
+    def accipe(self, indices):
+        offset = self._checked_offset(self.shape, self._indices(indices))
+        if offset is None:
+            raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+        return self.data[offset]
+
+    def get(self, indices):
+        offset = self._checked_offset(self.shape, self._indices(indices))
+        if offset is None:
+            raise FaberError(self._error(&quot;accipe&quot;))
+        return self.data[offset]
+
+    def set(self, indices, value):
+        # Method form: an out-of-range store reports on the error channel.
+        offset = self._checked_offset(self.shape, self._indices(indices))
+        if offset is None:
+            raise FaberError(self._error(&quot;ponde&quot;))
+        self.data[offset] = self._store_policy(value)
+
+    def __getitem__(self, indices):
+        offset = self._offset(self.shape, self._indices(indices), &quot;accipe&quot;)
+        if offset is None:
+            raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+        return self.data[offset]
+
+    def __setitem__(self, indices, value):
+        self.ponde(indices, value)
+
+    def accipeChecked(self, indices):
+        offset = self._checked_offset(self.shape, self._indices(indices))
+        if offset is None:
+            return {&quot;ok&quot;: False, &quot;error&quot;: self._error(&quot;accipe&quot;)}
+        return {&quot;ok&quot;: True, &quot;value&quot;: self.data[offset]}
+
+    def pondeChecked(self, indices, value):
+        offset = self._checked_offset(self.shape, self._indices(indices))
+        if offset is None:
+            return {&quot;ok&quot;: False, &quot;error&quot;: self._error(&quot;ponde&quot;)}
+        self.data[offset] = self._store_policy(value)
+        return {&quot;ok&quot;: True, &quot;value&quot;: None}
+
+    def ponde(self, indices, value):
+        offset = self._offset(self.shape, self._indices(indices), &quot;ponde&quot;)
+        if offset is None:
+            raise FaberTrap(self._error(&quot;ponde&quot;), 70)
+        self.data[offset] = self._store_policy(value)
+
+    def writeValues(self, source):
+        if self.edgeShift is not None:
+            raise FaberTrap(self._error(&quot;edge_read_only&quot;), 70)
+        if self.shape != source.shape:
+            raise FaberTrap(self._error(&quot;copy_into&quot;), 70)
+        if source.edgeShift is not None:
+            source = source.materialize()
+        for index in range(len(self.data)):
+            self.data[index] = self._store_policy(source.data[index])
+
+    def reple(self, value):
+        if self.edgeShift is not None:
+            raise FaberTrap(self._error(&quot;edge_read_only&quot;), 70)
+        for index in range(len(self.data)):
+            self.data[index] = self._store_policy(value)
+
+    def reple_bound(self, value):
+        return self.crea(value, list(self.shape))
+
+    def flatten(self):
+        if self.edgeShift is not None:
+            return self.materialize().data.copy()
+        return self.data.copy()
+
+    def __repr__(self):
+        return repr(self.flatten())
+
+    def sectio(self, start, end):
+        if start &lt; 0 or end &lt; 0 or end &lt; start:
+            raise FaberTrap(self._error(&quot;sectio&quot;), 70)
+        inner = self._element_count(self.shape[1:])
+        shape = [end - start, *self.shape[1:]]
+        return _FaberTensor(
+            self.data[start * inner:end * inner], shape, self._store_policy
+        )
+
+    def disloco(self, offsets):
+        if self.edgeShift is not None:
+            raise FaberTrap(self._error(&quot;edge_not_shifted&quot;), 70)
+        if len(offsets) != len(self.shape):
+            raise FaberTrap(self._error(&quot;edge_rank&quot;), 70)
+        view = _FaberTensor(self.data, self.shape, self._store_policy)
+        view.edgeShift = list(offsets)
+        return view
+
+    def limes(self, policy):
+        if self.edgeShift is None or self.edgePolicy is not None:
+            raise FaberTrap(self._error(&quot;edge_not_shifted&quot;), 70)
+        view = _FaberTensor(self.data, self.shape, self._store_policy)
+        view.edgeShift = self.edgeShift.copy()
+        view.edgePolicy = policy
+        return view
+
+    def materialize(self):
+        if self.edgeShift is None:
+            return _FaberTensor(self.data, self.shape, self._store_policy)
+        if self.edgePolicy is None:
+            raise FaberTrap(self._error(&quot;materialize_unresolved&quot;), 70)
+        count = self._element_count(self.shape)
+        counters = [0] * len(self.shape)
+        data = []
+        for _ in range(count):
+            data.append(self._edge_read(counters.copy(), self.edgeShift, self.edgePolicy))
+            for axis in range(len(self.shape) - 1, -1, -1):
+                counters[axis] += 1
+                if counters[axis] &lt; self.shape[axis]:
+                    break
+                counters[axis] = 0
+        return _FaberTensor(data, self.shape, self._store_policy)
+
+    def _edge_read(self, coordinate, shift, policy):
+        shifted = [value + shift[axis] for axis, value in enumerate(coordinate)]
+        if isinstance(policy, dict) and &quot;kind&quot; in policy:
+            mapped = [
+                self._map_edge_axis(policy[&quot;kind&quot;], value, self.shape[axis])
+                for axis, value in enumerate(shifted)
+            ]
+            offset = self._offset(self.shape, mapped, &quot;accipe&quot;)
+            if offset is None:
+                raise FaberTrap(self._error(&quot;edge_policy&quot;), 70)
+            return self.data[offset]
+        direct = self._checked_offset(self.shape, shifted)
+        if policy is None:
+            return self.data[direct] if direct is not None else None
+        if direct is not None:
+            return self.data[direct]
+        try:
+            remapped = policy[&quot;remap&quot;](shifted)
+            offset = self._checked_offset(self.shape, remapped)
+            if offset is None:
+                raise FaberTrap(self._error(&quot;edge_policy&quot;), 70)
+            transform = policy.get(&quot;transform&quot;)
+            return self.data[offset] if transform is None else transform(shifted, self.data[offset])
+        except (KeyError, TypeError, ValueError):
+            raise FaberTrap(self._error(&quot;edge_policy&quot;), 70) from None
+
+    @staticmethod
+    def _map_edge_axis(policy, coordinate, extent):
+        if extent &lt;= 0:
+            raise FaberTrap(_FaberTensor._error(&quot;edge_policy&quot;), 70)
+        if extent == 1:
+            return 0
+        if policy == &quot;clamp&quot;:
+            return min(max(coordinate, 0), extent - 1)
+        if policy == &quot;wrap&quot;:
+            return ((coordinate % extent) + extent) % extent
+        if policy == &quot;reflect&quot;:
+            period = 2 * (extent - 1)
+            folded = ((coordinate % period) + period) % period
+            return folded if folded &lt; extent else period - folded
+        raise FaberTrap(_FaberTensor._error(&quot;edge_policy&quot;), 70)
+
+    def __iter__(self):
+        return iter(self.data)
+
+    def _coordinate_items(self):
+        for flat_index, value in enumerate(self.data):
+            remaining = flat_index
+            coordinates = [0] * len(self.shape)
+            for axis in range(len(self.shape) - 1, -1, -1):
+                extent = self.shape[axis]
+                coordinates[axis] = remaining % extent
+                remaining //= extent
+            yield tuple(coordinates), value
+
+    @staticmethod
+    def _broadcast_shape(left, right):
+        rank = max(len(left), len(right))
+        result = [1] * rank
+        for axis in range(rank):
+            ldim = left[axis - rank] if axis &gt;= rank - len(left) else 1
+            rdim = right[axis - rank] if axis &gt;= rank - len(right) else 1
+            if ldim != rdim and ldim != 1 and rdim != 1:
+                raise FaberTrap(_FaberTensor._error(&quot;broadcast_shape&quot;), 70)
+            result[axis] = max(ldim, rdim)
+        return result
+
+    @staticmethod
+    def _broadcast_coordinate(position, result_shape, source_shape):
+        if not source_shape:
+            return []
+        coordinates = [0] * len(result_shape)
+        for axis in range(len(result_shape) - 1, -1, -1):
+            extent = result_shape[axis]
+            coordinates[axis] = position % extent if extent else 0
+            position = position // extent if extent else 0
+        shift = len(result_shape) - len(source_shape)
+        return [
+            0 if source_shape[axis] == 1 else coordinates[axis + shift]
+            for axis in range(len(source_shape))
+        ]
+
+    @staticmethod
+    def _broadcast_offset(position, result_shape, source_shape):
+        coordinates = _FaberTensor._broadcast_coordinate(
+            position, result_shape, source_shape
+        )
+        offset = 0
+        stride = 1
+        for axis in range(len(source_shape) - 1, -1, -1):
+            offset += coordinates[axis] * stride
+            stride *= source_shape[axis]
+        return offset
+
+    def _broadcast_value(self, index, result_shape):
+        &quot;&quot;&quot;Read one broadcast element, resolving an edge view at its own coordinate.&quot;&quot;&quot;
+        if self.edgeShift is None:
+            offset = _FaberTensor._broadcast_offset(index, result_shape, self.shape)
+            return self.data[offset]
+        return self._edge_read(
+            _FaberTensor._broadcast_coordinate(index, result_shape, self.shape),
+            self.edgeShift,
+            self.edgePolicy,
+        )
+
+    def _binary_values(self, other, operation, preserve_store=True):
+        store_policy = self._store_policy if preserve_store else None
+        if isinstance(other, _FaberTensor):
+            shape = self._broadcast_shape(self.shape, other.shape)
+            count = self._element_count(shape)
+            values = [
+                operation(
+                    self._broadcast_value(index, shape),
+                    other._broadcast_value(index, shape),
+                )
+                for index in range(count)
+            ]
+            return _FaberTensor(values, shape, store_policy)
+        return _FaberTensor(
+            [operation(left, other) for left in self.data],
+            self.shape,
+            store_policy,
+        )
+
+    def __truediv__(self, other):
+        def divide(left, right):
+            if type(left) is int and type(right) is int:
+                return left // right
+            return left / right
+        return self._binary_values(other, divide)
+
+    def __rtruediv__(self, other):
+        return self._binary_values_left(other, lambda left, right: left // right
+                                        if type(left) is int and type(right) is int
+                                        else left / right)
+
+    def __mod__(self, other):
+        return self._binary_values(other, lambda left, right: left % right)
+
+    def __rmod__(self, other):
+        return self._binary_values_left(other, lambda left, right: left % right)
+
+    def _binary_values_left(self, left, operation):
+        return _FaberTensor(
+            [operation(left, value) for value in self.data],
+            self.shape,
+            self._store_policy,
+        )
+
+    def __add__(self, other):
+        return self.addita(other)
+
+    def __radd__(self, other):
+        return self._binary_values_left(other, lambda left, right: left + right)
+
+    def __sub__(self, other):
+        return self._binary_values(other, lambda left, right: left - right)
+
+    def __rsub__(self, other):
+        return self._binary_values_left(other, lambda left, right: left - right)
+
+    def __mul__(self, other):
+        return self.multiplicata(other)
+
+    def __rmul__(self, other):
+        return self._binary_values_left(other, lambda left, right: left * right)
+
+    def __eq__(self, other):
+        return self._binary_values(other, lambda left, right: left == right, False)
+
+    def __ne__(self, other):
+        return self._binary_values(other, lambda left, right: left != right, False)
+
+    __hash__ = None
+
+    @staticmethod
+    def lift(left, right, operation, store_policy=None):
+        if isinstance(left, _FaberTensor) and isinstance(right, _FaberTensor):
+            shape = _FaberTensor._broadcast_shape(left.shape, right.shape)
+            count = _FaberTensor._element_count(shape)
+            values = [
+                operation(
+                    left._broadcast_value(index, shape),
+                    right._broadcast_value(index, shape),
+                )
+                for index in range(count)
+            ]
+        elif isinstance(left, _FaberTensor):
+            shape = left.shape
+            if left.edgeShift is None:
+                values = [operation(value, right) for value in left.data]
+            else:
+                values = [
+                    operation(
+                        left._edge_read(list(coordinate), left.edgeShift, left.edgePolicy),
+                        right,
+                    )
+                    for coordinate in __import__(&quot;itertools&quot;).product(
+                        *(range(dim) for dim in shape)
+                    )
+                ]
+        elif isinstance(right, _FaberTensor):
+            shape = right.shape
+            if right.edgeShift is None:
+                values = [operation(left, value) for value in right.data]
+            else:
+                values = [
+                    operation(
+                        left,
+                        right._edge_read(list(coordinate), right.edgeShift, right.edgePolicy),
+                    )
+                    for coordinate in __import__(&quot;itertools&quot;).product(
+                        *(range(dim) for dim in shape)
+                    )
+                ]
+        else:
+            raise TypeError
+        return _FaberTensor.from_flat(values, shape, store_policy)
+
+    @staticmethod
+    def map(source, operation, store_policy=None):
+        return _FaberTensor.from_flat(
+            [operation(value) for value in source.data], source.shape, store_policy
+        )
+
+    @staticmethod
+    def select(mask, when_true, when_false, store_policy=None):
+        paired = _FaberTensor.lift(mask, when_true, lambda flag, value: (flag, value))
+        return _FaberTensor.lift(
+            paired,
+            when_false,
+            lambda pair, other: pair[1] if pair[0] else other,
+            store_policy,
+        )
+
+    def addita(self, other):
+        return self._binary_values(other, lambda left, right: left + right)
+
+    def subtracta(self, other):
+        return self._binary_values(other, lambda left, right: left - right)
+
+    def multiplicata(self, other):
+        return self._binary_values(other, lambda left, right: left * right)
+
+    def maximus(self, bound):
+        return self.lift(self, bound, lambda value, other: max(value, other))
+
+    def minimus(self, bound):
+        return self.lift(self, bound, lambda value, other: min(value, other))
+
+    def sum(self):
+        return sum(self.data)
+
+    def mean(self):
+        return sum(self.data) / len(self.data) if self.data else float(&quot;nan&quot;)
+
+    def max(self):
+        return max(self.data) if self.data else None
+
+    def min(self):
+        return min(self.data) if self.data else None
+
+    def matmul(self, other, single=False):
+        if len(self.shape) &lt; 2:
+            raise FaberTrap(self._error(&quot;matmul_receiver_rank&quot;), 70)
+        vector = len(other.shape) == 1
+        if len(other.shape) != 2 and not vector:
+            raise FaberTrap(self._error(&quot;matmul_argument_rank&quot;), 70)
+        rank = len(self.shape)
+        leading = self.shape[:rank - 2]
+        inner = self.shape[-1]
+        rows = self._element_count(self.shape) // inner if inner else 0
+        other_inner, columns = (other.shape[0], 1) if vector else other.shape
+        if inner != other_inner:
+            raise FaberTrap(self._error(&quot;matmul_inner_dimension&quot;), 70)
+        data = [0] * (rows * columns)
+        for row in range(rows):
+            left_base = row * inner
+            out_base = row * columns
+            for k in range(inner):
+                left = self.data[left_base + k]
+                right_base = k * columns
+                for column in range(columns):
+                    data[out_base + column] += left * other.data[right_base + column]
+        if single:
+            import struct
+            data = [struct.unpack(&quot;f&quot;, struct.pack(&quot;f&quot;, value))[0] for value in data]
+        shape = [*leading, self.shape[-2]]
+        if not vector:
+            shape.append(columns)
+        return _FaberTensor(data, shape)
+
+    def gather(self, ids):
+        count = self._element_count(ids.shape)
+        rest = self.shape[1:]
+        row_size = self._element_count(rest)
+        rows = self.shape[0] if self.shape else 0
+        output = []
+        for index in range(count):
+            row = ids.data[index]
+            if not isinstance(row, int) or row &lt; 0 or row &gt;= rows:
+                raise FaberTrap(self._error(&quot;gather_index&quot;), 70)
+            start = row * row_size
+            output.extend(self.data[start:start + row_size])
+        return _FaberTensor(output, [count, *rest])
+
+    def slice(self, indices):
+        # One slot per axis, as `sectio_nd_strided` reads it: a mapping
+        # slices (`lo`, `hi`, optional `step`, and the range kind) and keeps
+        # its axis, an integer drops its axis at that coordinate.
+        rank = len(self.shape)
+        specs = list(indices)
+        if len(specs) != rank:
+            raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+        strides = [1] * rank
+        for axis in range(rank - 2, -1, -1):
+            strides[axis] = strides[axis + 1] * self.shape[axis + 1]
+        picks = []
+        extents = []
+        for axis, spec in enumerate(specs):
+            if isinstance(spec, dict):
+                step = spec.get(&quot;step&quot;, 1)
+                if step &lt;= 0:
+                    raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+                start = spec[&quot;lo&quot;]
+                end = spec[&quot;hi&quot;] + (1 if spec[&quot;inclusive&quot;] else 0)
+                if start &lt; 0 or end &lt; start or end &gt; self.shape[axis]:
+                    raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+                picks.append(list(range(start, end, step)))
+                extents.append(len(picks[axis]))
+            else:
+                if spec &lt; 0 or spec &gt;= self.shape[axis]:
+                    raise FaberTrap(self._error(&quot;accipe&quot;), 70)
+                picks.append([spec])
+        count = self._element_count(extents)
+        output = []
+        for linear in range(count):
+            remainder = linear
+            coordinate = [0] * rank
+            for axis in range(rank - 1, -1, -1):
+                if isinstance(specs[axis], dict):
+                    size = len(picks[axis])
+                    coordinate[axis] = picks[axis][remainder % size]
+                    remainder = remainder // size
+                else:
+                    coordinate[axis] = picks[axis][0]
+            offset = sum(
+                value * stride for value, stride in zip(coordinate, strides)
+            )
+            output.append(self.data[offset])
+        return _FaberTensor(output, extents)
+
+    def transpose(self):
+        if len(self.shape) &lt;= 1:
+            return _FaberTensor(self.data, self.shape, self._store_policy)
+        if len(self.shape) != 2:
+            raise FaberTrap(self._error(&quot;transpose_rank&quot;), 70)
+        rows, columns = self.shape
+        data = [None] * (rows * columns)
+        for column in range(columns):
+            for row in range(rows):
+                data[column * rows + row] = self.data[row * columns + column]
+        return _FaberTensor(data, [columns, rows], self._store_policy)
+
+    def softmax(self):
+        if not self.data or not self.shape:
+            raise FaberTrap(self._error(&quot;softmax_empty&quot;), 70)
+        last_dim = self.shape[-1]
+        batch = len(self.data) // last_dim
+        output = [0.0] * len(self.data)
+        for batch_index in range(batch):
+            base = batch_index * last_dim
+            row = [float(value) for value in self.data[base:base + last_dim]]
+            if any(not _faber_tensor_math.isfinite(value) for value in row):
+                raise FaberTrap(self._error(&quot;softmax_nonfinite&quot;), 70)
+            maximum = max(row)
+            exps = [_faber_tensor_math.exp(value - maximum) for value in row]
+            total = sum(exps)
+            output[base:base + last_dim] = [value / total for value in exps]
+        return _FaberTensor(output, self.shape)
+
+    def relu(self):
+        output = []
+        for value in self.data:
+            if not isinstance(value, (int, float)):
+                raise FaberTrap(self._error(&quot;relu_element_type&quot;), 70)
+            output.append(0 if value != value else max(value, 0))
+        return _FaberTensor(output, self.shape)
+
+
+def _faber_tensor_slice(tensor, indices):
+    # A rank-one tensor rides a Python list, so a rank-one slice stays one.
+    if not isinstance(tensor, _FaberTensor):
+        tensor = _FaberTensor(tensor, [len(tensor)])
+    result = tensor.slice(indices)
+    return result.data if len(result.shape) == 1 else result
+
+
+def _faber_edge_policy(policy_class):
+    policy = policy_class()
+    return {&quot;remap&quot;: policy.remap, &quot;transform&quot;: getattr(policy, &quot;transform&quot;, None)}
+
+
+def _faber_tensor_flat(value):
+    return value.flatten() if isinstance(value, _FaberTensor) else list(value)
+
+
+def _faber_tensor_to_sparse(source, fallback_shape, zero):
+    if isinstance(source, _FaberTensor):
+        shape = source.shape
+        data = source.flatten()
+    else:
+        shape = fallback_shape
+        data = list(source)
+    expected = _FaberTensor._element_count(shape)
+    if len(data) != expected:
+        raise FaberTrap(
+            _FaberTensor._error(&quot;conversion_count_mismatch&quot;).format(
+                expected=expected, actual=len(data)
+            ), 70)
+    cells = {}
+    coordinates = __import__(&quot;itertools&quot;).product(*(range(dim) for dim in shape))
+    for coordinate, value in zip(coordinates, data):
+        if value != zero:
+            cells[tuple(coordinate)] = value
+    return cells
+
+
+def _faber_sparse_to_tensor(cells, shape, zero, store_policy=None):
+    coordinates = __import__(&quot;itertools&quot;).product(*(range(dim) for dim in shape))
+    data = [cells.get(coordinate, zero) for coordinate in coordinates]
+    if len(shape) == 1:
+        return [store_policy(value) for value in data] if store_policy else data
+    return _FaberTensor.from_flat(data, shape, store_policy)
+
+
+def _faber_tensor_list_coordinate(indices):
+    if isinstance(indices, (list, tuple)):
+        return indices[0] if len(indices) == 1 else None
+    return indices
+
+
+def _faber_tensor_list_read(values, indices):
+    index = _faber_tensor_list_coordinate(indices)
+    if index is None or index &lt; 0 or index &gt;= len(values):
+        raise FaberTrap(_FABER_TENSOR_ERRORS[&quot;accipe&quot;], 70)
+    return values[index]
+
+
+def _faber_tensor_list_get(values, indices):
+    # Method form: an out-of-range read reports on the error channel.
+    index = _faber_tensor_list_coordinate(indices)
+    if index is None or index &lt; 0 or index &gt;= len(values):
+        raise FaberError(_FABER_TENSOR_ERRORS[&quot;accipe&quot;])
+    return values[index]
+
+
+def _faber_tensor_list_write(values, indices, value):
+    # Method form: an out-of-range store reports on the error channel.
+    index = _faber_tensor_list_coordinate(indices)
+    if index is None or index &lt; 0 or index &gt;= len(values):
+        raise FaberError(_FABER_TENSOR_ERRORS[&quot;ponde&quot;])
+    values[index] = value
+
+
+def _faber_tensor_list_store(values, indices, value):
+    # Bracket form: an out-of-range store dies with the read's trap.
+    index = _faber_tensor_list_coordinate(indices)
+    if index is None or index &lt; 0 or index &gt;= len(values):
+        raise FaberTrap(_FABER_TENSOR_ERRORS[&quot;ponde&quot;], 70)
+    values[index] = value
+
+def mean_matmul(p_a: _FaberTensor, p_b: _FaberTensor) -&gt; float:
+    l_product = p_a.matmul(p_b)
+    return _faber_f32((_faber_grid_reduce(l_product, lambda __faber_reduce_item: __faber_reduce_item[1], &quot;sum&quot;, coordinate_rank=2, floating=True, narrow=True) / 8.0))
+
+if __name__ == &quot;__main__&quot;:
+    __import__(&quot;sys&quot;).stderr.write(&quot;error: no entry function in MIR program\n&quot;)
+    __import__(&quot;sys&quot;).exit(70)</code></pre><h2 id="fallibilis">The error channel<a class="anchor" href="#fallibilis">#</a></h2><p>A function that may fail, and a caller that catches. Shows how the <code class="glyph">⇥</code> channel becomes each target's own error idiom.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn divide(i32 a, i32 b) <span class="tok-op">→</span> i32 <span class="tok-op">⇥</span> string {
+    if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
+        throw <span class="tok-st">"division by zero"</span>
+    }
+
+    return a <span class="tok-op">/</span> b
+}
+
+@ public
+fn safe_divide(i32 a, i32 b) <span class="tok-op">→</span> i32 {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        return <span class="tok-nu">0</span>
+    }
+}</code></pre><p><strong>Python</strong> — 15 lines in, 116 out (7.7×)</p><pre class="faber-code"><code class="lang-python"># Generated by radix from checked HIR.
+
+class FaberError(Exception):
+    def __init__(self, value):
+        super().__init__(value)
+        self.value = value
+
+class FaberTrap(Exception):
+    def __init__(self, text, cls, abort=False):
+        super().__init__(text)
+        self.text = text
+        self.cls = cls
+        self.abort = abort
+
+_FABER_ABORT_CLASS = {
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+}
+_FABER_WS = frozenset(chr(cp) for cp in [9, 10, 11, 12, 13, 32, 133, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288])
+
+def _faber_abort_class(r):
+    for code, cls in _FABER_ABORT_CLASS.items():
+        if r.startswith(code) and len(r) &gt; len(code) and r[len(code)] in _FABER_WS:
+            return cls
+    return 70
+
+_FABER_TRAP_PREFIX = &quot;error: &quot;
+_FABER_ABORT_PREFIX = &quot;abort: &quot;
+def _faber_conv_trap(f):
+    try:
+        return f()
+    except FaberError as e:
+        raise FaberTrap(str(e.value), 65)
+
+def _faber_store_round(value, mode, ty, at, inferred):
+    import math
+    if not math.isfinite(value):
+        value = 0 if math.isnan(value) else (-9223372036854775808 if value &lt; 0 else 9223372036854775807)
+        note = ''
+        raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+    return {'floor': math.floor, 'ceil': math.ceil, 'halfeven': round, 'trunc': math.trunc}[mode](value)
+
+def _faber_store(value, lo, hi, ty, at, inferred):
+    if lo &lt;= value &lt;= hi:
+        return value
+    note = &quot; (a negative value cannot be stored in an unsigned slot)&quot; if value &lt; 0 and lo == 0 else &quot;&quot;
+    raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+
+def _faber_i64(value, at):
+    if -9223372036854775808 &lt;= value &lt;= 9223372036854775807:
+        return value
+    raise FaberTrap(f&quot;{value} does not fit in `i64` ({at})&quot;, 70)
+
+def _faber_wrap(value, lo, hi):
+    return (value - lo) % (hi - lo + 1) + lo
+
+def _faber_clamp(value, lo, hi):
+    return min(max(value, lo), hi)
+
+def _faber_store_list(values, lo, hi, ty, at, inferred):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_store(v, lo, hi, ty, at, inferred) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_store, lo, hi, ty, at, inferred))
+    return items
+
+def _faber_wrap_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_wrap(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_wrap, lo, hi))
+    return items
+
+def _faber_clamp_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_clamp(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_clamp, lo, hi))
+    return items
+
+def _faber_div(a, b, kind=&quot;integer&quot;):
+    if b == 0:
+        raise FaberTrap(f&quot;{kind} division failed&quot;, 70)
+    return a // b
+
+def divide(p_a: int, p_b: int) -&gt; int:
+    if (p_b == 0):
+        raise FaberError(&quot;division by zero&quot;)
+    return _faber_store(_faber_div(p_a, p_b), -2147483648, 2147483647, &quot;i32&quot;, &quot;return&quot;, &quot;&quot;)
+
+def safe_divide(p_a_2: int, p_b_2: int) -&gt; int:
+    try:
+        return divide(p_a_2, p_b_2)
+    except FaberError as _e:
+        l_err = _e.value
+        return 0
+
+if __name__ == &quot;__main__&quot;:
+    __import__(&quot;sys&quot;).stderr.write(&quot;error: no entry function in MIR program\n&quot;)
+    __import__(&quot;sys&quot;).exit(70)</code></pre><h2 id="collectiones">Collections and iteration<a class="anchor" href="#collectiones">#</a></h2><p>A list folded to a total with <code>for from</code>. The plainest possible read on how loops lower.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn sum(list<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> numeri) <span class="tok-op">→</span> i32 {
+    mut i32 total <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
+    for from numeri let n {
+        total <span class="tok-op">←</span> total <span class="tok-op">+</span> n
+    }
+
+    return total
+}</code></pre><p><strong>Python</strong> — 8 lines in, 100 out (12.5×)</p><pre class="faber-code"><code class="lang-python"># Generated by radix from checked HIR.
+
+class FaberTrap(Exception):
+    def __init__(self, text, cls, abort=False):
+        super().__init__(text)
+        self.text = text
+        self.cls = cls
+        self.abort = abort
+
+_FABER_ABORT_CLASS = {
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+}
+_FABER_WS = frozenset(chr(cp) for cp in [9, 10, 11, 12, 13, 32, 133, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288])
+
+def _faber_abort_class(r):
+    for code, cls in _FABER_ABORT_CLASS.items():
+        if r.startswith(code) and len(r) &gt; len(code) and r[len(code)] in _FABER_WS:
+            return cls
+    return 70
+
+_FABER_TRAP_PREFIX = &quot;error: &quot;
+_FABER_ABORT_PREFIX = &quot;abort: &quot;
+def _faber_conv_trap(f):
+    try:
+        return f()
+    except FaberError as e:
+        raise FaberTrap(str(e.value), 65)
+
+def _faber_store_round(value, mode, ty, at, inferred):
+    import math
+    if not math.isfinite(value):
+        value = 0 if math.isnan(value) else (-9223372036854775808 if value &lt; 0 else 9223372036854775807)
+        note = ''
+        raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+    return {'floor': math.floor, 'ceil': math.ceil, 'halfeven': round, 'trunc': math.trunc}[mode](value)
+
+def _faber_store(value, lo, hi, ty, at, inferred):
+    if lo &lt;= value &lt;= hi:
+        return value
+    note = &quot; (a negative value cannot be stored in an unsigned slot)&quot; if value &lt; 0 and lo == 0 else &quot;&quot;
+    raise FaberTrap(f&quot;{value} does not fit in `{ty}` ({at}){inferred}{note}&quot;, 70)
+
+def _faber_i64(value, at):
+    if -9223372036854775808 &lt;= value &lt;= 9223372036854775807:
+        return value
+    raise FaberTrap(f&quot;{value} does not fit in `i64` ({at})&quot;, 70)
+
+def _faber_wrap(value, lo, hi):
+    return (value - lo) % (hi - lo + 1) + lo
+
+def _faber_clamp(value, lo, hi):
+    return min(max(value, lo), hi)
+
+def _faber_store_list(values, lo, hi, ty, at, inferred):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_store(v, lo, hi, ty, at, inferred) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_store, lo, hi, ty, at, inferred))
+    return items
+
+def _faber_wrap_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_wrap(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_wrap, lo, hi))
+    return items
+
+def _faber_clamp_list(values, lo, hi):
+    is_tensor = type(values).__name__ == &quot;_FaberTensor&quot;
+    source = values.flatten() if is_tensor else values
+    items = [_faber_clamp(v, lo, hi) for v in source]
+    if is_tensor:
+        return type(values)(items, list(values.shape), _FaberTensorPolicy(_faber_clamp, lo, hi))
+    return items
+
+def sum(p_numeri: list[int]) -&gt; int:
+    l_total = 0
+    for l_n in p_numeri:
+        l_total = _faber_store((l_total + l_n), -2147483648, 2147483647, &quot;i32&quot;, &quot;assignment to `total`&quot;, &quot;&quot;)
+    return l_total
+
+if __name__ == &quot;__main__&quot;:
+    __import__(&quot;sys&quot;).stderr.write(&quot;error: no entry function in MIR program\n&quot;)
+    __import__(&quot;sys&quot;).exit(70)</code></pre><p>---</p><p><a href="/en-US/targets/">All targets</a> · <a href="/en-US/toolchain/target-matrix.html">Measured support per term</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reading">How to read it</a></li><li class="toc-2"><a href="#tensores">Typed tensors</a></li><li class="toc-2"><a href="#fallibilis">The error channel</a></li><li class="toc-2"><a href="#collectiones">Collections and iteration</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

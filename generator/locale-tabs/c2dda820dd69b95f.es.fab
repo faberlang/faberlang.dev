@@ -1,0 +1,15 @@
+describir "arithmetica" {
+    preparar {
+        sea _ ? ← 1
+    }
+    desmontar {
+        sea _ ? ← 0
+    }
+    prueba "additio" {
+        afirmar 1 + 1 ≡ 2
+    }
+
+    prueba "multiplicatio" {
+        afirmar 2 * 3 ≡ 6
+    }
+}

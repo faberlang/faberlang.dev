@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+函式 identitas<T>(T datum) → T {
+    傳回 datum
+}
+
+函式 primum<T>(列表<T> res) → T ∪ 無 {
+    若 res.長度() ≡ 0 則 傳回 缺失
+
+    傳回 res[0]
+}
+
+入口 {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) 或取 0))
+}

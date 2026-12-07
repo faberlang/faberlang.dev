@@ -1,0 +1,9 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा _ nomen ← "Marcus"
+    बैठा _ numeri ← [1, 2, 3]
+    बैठा संख्या ? ← 99
+    बैठा tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.लंबाई(), vec[2]))
+}

@@ -1,0 +1,15 @@
+आयात सेवन "norma:console"
+
+फलन absolute(संख्या n) → संख्या {
+    यदि n ≺ 0 अतः लौटाओ 0 - n
+
+    लौटाओ n
+}
+
+फलन duplica(संख्या n) → संख्या {
+    लौटाओ n * 2
+}
+
+आरंभ {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

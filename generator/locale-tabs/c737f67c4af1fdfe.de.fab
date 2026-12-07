@@ -1,0 +1,14 @@
+funktion summa(liste<ganzzahl> numeri) → ganzzahl {
+    änderbar ganzzahl total ← 0
+
+    für aus numeri sei n {
+        total ← total + n
+    }
+
+    rückgabe total
+}
+
+start {
+    sei liste<ganzzahl> valores ← [1, 2, 3, 4, 5]
+    drucke summa(valores)
+}

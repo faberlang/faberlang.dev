@@ -1,0 +1,18 @@
+استورد من "norma:console"
+
+دالة gradus(عدد score) → نص {
+    احرس {
+        إذا score ≺ 0 {
+            أعد "invalid"
+        }
+        إذا score ≻ 100 {
+            أعد "invalid"
+        }
+    }
+
+    أعد عندما score ≽ 60 إذن "pass" وإلا "fail"
+}
+
+بداية {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

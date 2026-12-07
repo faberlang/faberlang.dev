@@ -1,3 +1,5 @@
+nhập từ "norma:console"
+
 kiểu Span {
     đặt f64 low
     đặt f64 high
@@ -11,13 +13,13 @@ kiểu Span {
     }
 }
 
-hàm choose<T>(logic first, T a, T b) → T {
-    trả first ✓ a ✗ b
+hàm choose<T>(logic first, T left, T right) → T {
+    trả khi first do_đó left khác right
 }
 
 bắt_đầu {
-    đặt Span bytes ← Span { low = 0.0, high = 255.0 }
-    ghi_chú bytes.center()
-    ghi_chú choose(bytes.contains(300.0), "inside", "outside")
-    ghi_chú -7 / 2
+    đặt Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

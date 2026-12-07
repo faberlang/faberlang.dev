@@ -1,0 +1,15 @@
+importa ex "norma:console"
+
+functio computa() fiet → numerus {
+    redde 21 * 2
+}
+
+incipit fiet {
+    sit numerus parsed ↤ "42" ⊥ 0
+    sit tensor<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    varia tensor<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    sit numerus answer ↢ computa()
+    sit numerus ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

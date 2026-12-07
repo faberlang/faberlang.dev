@@ -30,8 +30,10 @@ try:
 except ModuleNotFoundError:  # pragma: no cover - Python < 3.11 fallback
     import tomli as tomllib  # type: ignore
 
-# Column order. English first, Latin second as one locale among eight.
-PACK_COLUMNS: tuple[str, ...] = ("en", "la", "ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant")
+# Column order. English first, Latin second as one locale among thirteen.
+PACK_COLUMNS: tuple[str, ...] = (
+    "en", "la", "ar", "de", "es", "fr", "hi", "pt-BR", "ru", "th-TH", "vi", "zh-Hans", "zh-Hant",
+)
 COLUMN_LABELS: dict[str, str] = {"en": "English", "la": "Latin"}
 
 SECTIONS: tuple[str, ...] = ("keywords", "types", "intrinsics")
@@ -62,8 +64,8 @@ EXPECTED_INCOMPLETE: dict[tuple[str, str], tuple[str, ...]] = {
     # Latin has no explicit handler annotation row in its keyword pack.
     ("keywords", "responsum"): ("la",),
     # These intrinsic rows have not been added to the translated packs yet.
-    ("intrinsics", "argsort"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
-    ("intrinsics", "topk"): ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("intrinsics", "argsort"): ("ar", "de", "es", "fr", "hi", "pt-BR", "ru", "th-TH", "vi", "zh-Hans", "zh-Hant"),
+    ("intrinsics", "topk"): ("ar", "de", "es", "fr", "hi", "pt-BR", "ru", "th-TH", "vi", "zh-Hans", "zh-Hant"),
 }
 
 Spelling = tuple[str, tuple[str, ...]]  # surface spelling, accepted aliases

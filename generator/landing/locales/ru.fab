@@ -1,0 +1,25 @@
+импорт из "norma:console"
+
+класс Span {
+    пусть f64 low
+    пусть f64 high
+
+    функция contains(f64 x) → булево {
+        верни сам.low ≼ x и x ≼ сам.high
+    }
+
+    функция center() → f64 {
+        верни (сам.low + сам.high) ÷ 2.0
+    }
+}
+
+функция choose<T>(булево first, T left, T right) → T {
+    верни когда first тогда left иначе right
+}
+
+начало {
+    пусть Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}

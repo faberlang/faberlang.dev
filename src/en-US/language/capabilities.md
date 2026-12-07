@@ -2,123 +2,140 @@
 title = "Capabilities and frames"
 section = "language"
 order = 7
+translate_spans = false
 sources = []
 +++
 
 *The seam between Faber and every way an operating system can implement I/O.*
 
-`ad` is Faber's low-level capability call primitive — the boundary
+`call` (Latin `ad`) is Faber's low-level capability primitive — the boundary
 between Faber code and the outside world. It opens a typed conversation
-(`sermo`) with a host resource identified by a route string, then
-exchanges structured frames (`scrinium`) over directional half-streams.
-The runtime dispatches each route to the native leaf that serves it, and that
-leaf implements the actual I/O — filesystem, networking, console, time,
-randomness, or anything else the OS can do.
+(`channel`, Latin `sermo`) with a host resource identified by an ASCII route
+string, then exchanges structured frames (`frame<T>`, Latin `scrinium<T>`) over
+directional half-streams. The runtime dispatches each route to the native leaf
+that serves it, and that leaf implements the actual I/O — filesystem,
+networking, console, processes, time, randomness, SQLite, or host
+introspection.
 
-## The `ad` primitive {#ad}
+## The `call` primitive {#ad}
 
-`ad` is a keyword, not a function. It opens an opaque conversation
-with a route named by an `ascii` literal and optional opener data:
+`call` is a keyword, not a function. It opens an opaque conversation with a
+route named by a single-quoted `ascii` literal and optional opener data:
 
-```text
-# Simple materialized call: open, send opener, drain response
-sit textus content ← ad 'solum:lege' ("config.toml") ↦ textus
+```faber locale=en
+fn read_config() → string ⇥ value {
+    # Simple materialized call: open, send opener, drain response
+    let string content ← call 'solum:lege' ("config.toml") ↦ string
+    return content
+}
 
-# Typed conversation handle for streaming interaction
-sit sermo s ← ad 'processus:exsequi' ("ls -la")
+fn open_listing() → channel {
+    # Typed conversation handle for streaming interaction
+    let channel s ← call 'processus:exsequi' ("ls -la")
+    return s
+}
 ```
 
 The route string follows a `prefix:verb` pattern. Dispatch matches on the
 **prefix** — the leaf that owns a prefix handles all verbs under it:
 
 ```text
-solum:lege   ─┐
-solum:modum  ─┼─►  prefix "solum"  ──►  filesystem leaf
-solum:vincula─┘
+'solum:lege'   ─┐
+'solum:modum'  ─┼─►  prefix "solum"  ──►  filesystem leaf
+'solum:vincula'─┘
 ```
 
-`ad` is not a foreign function interface. It does not call C
-functions, load dynamic libraries, or embed inline assembly. It is a
-structured message passing boundary: Faber sends typed frames and receives
-typed frames, without knowing whether the answering side runs in-process,
-delegates to a system call, or forwards to a remote host.
+`call` is not a foreign function interface. It does not call C functions, load
+dynamic libraries, or embed inline assembly. It is a structured message-passing
+boundary: Faber sends typed frames and receives typed frames without knowing
+whether the answering side runs in-process, delegates to a system call, or
+forwards to a remote host.
 
 ## Frame types {#types}
 
-Five compiler-owned types form the frame system:
+Five compiler-owned types form the frame system (English spellings first, with
+Latin identity keys in parentheses):
 
 | Type | Role | Key surface |
-|------|------|-------------|
-| `sermo` | Conversation handle — an in-flight bidirectional exchange | Created by `ad`; drained via `↦ T` or split into views |
-| `scrinium<T>` | Frame envelope — one structured message in a conversation | Fields: `id`, `call`, `status`, `data`, `created_ms`, `from`, `trace` |
-| `status` | Lifecycle marker enum | `request`, `item`, `byte`, `bulk`, `done`, `error`, `cancel` |
-| `meus<T>` | Outbound half-stream — send frames to the provider | `da(T)`, `fini() → status` |
-| `tuus<T>` | Inbound half-stream — receive frames from the provider | `accipe()`, `cursor()`, `exhauri()`, `fini()` |
+|---|---|---|
+| `channel` (`sermo`) | Conversation handle — an in-flight bidirectional exchange | Created by `call`; drained via `↦ T` or split into views |
+| `frame<T>` (`scrinium<T>`) | Frame envelope — one structured message in a conversation | Fields: `id`, `call`, `status`, `data`, `created_ms`, `from`, `trace` |
+| `status` (`status`) | Lifecycle marker enum | `request`, `item`, `byte`, `bulk`, `done`, `error`, `cancel` |
+| `send<T>` (`meus<T>`) | Outbound half-stream — send frames to the provider | `sink(T)`, `finish() → status` |
+| `receive<T>` (`tuus<T>`) | Inbound half-stream — receive frames from the provider | `get()`, `iterator()`, `drain()`, `finish()` |
 
 ### Using directional views {#using-directional-views}
 
-```text
-# Open a conversation, get directional views
-sit sermo s ← ad 'solum:scribe' ("output.txt")
-sit meus<textus> out ← s.meus<textus>()
-sit tuus<textus> input ← s.tuus<textus>()
+```faber locale=en
+import from "norma:console"
+import from "norma:fault"
 
-# Send content frames
-out.da("line one")
-out.da("line two")
-out.fini()
+fn stream_lines() → status ⇥ fault.IoFault {
+    # Open a conversation and split directional views
+    let channel s ← call 'solum:scribe' ("output.txt")
+    let send<string> out ← s.send<string>()
+    let receive<string> input ← s.receive<string>()
 
-# Read response frames
-itera ex input.cursor() fixum frame {
-    nota frame.data
+    # Send content frames
+    out.sink("line one")
+    out.sink("line two")
+    let status ? ← out.finish()
+
+    # Read response frames from the inbound iterator
+    for from input.iterator() let item {
+        console.print(item.data)
+    }
+    return input.finish()
 }
-sit status inbound ← input.fini()
 ```
 
 ### Simple materialization {#simple-materialization}
 
 For the common case — open, send opener, drain all response frames into one
-value — `sermo ↦ T` collapses the conversation:
+value — `channel ↦ T` collapses the conversation:
 
-```text
-# Read a file: open + drain into textus
-sit textus body ← ad 'solum:lege' ("config.toml") ↦ textus
-
-# Parse JSON from a file
-sit json data ← ad 'solum:lege' ("data.json") ↦ json
+```faber locale=en
+fn load_config() → string ⇥ value {
+    # Open + drain into string
+    let string body ← call 'solum:lege' ("config.toml") ↦ string
+    return body
+}
 ```
 
-Materialization uses a type-directed collector: `↦ textus`
-concatenates all inbound frames, `↦ json` parses the concatenated
-payload, `↦ lista<T>` collects frames into a list.
+Materialization uses a type-directed collector: `↦ string` concatenates inbound
+text, `↦ list<b8>` collects raw bytes, `↦ list<T>` collects typed frames,
+`↦ value` produces a dynamic value, and `↦ void` drains for side effects only.
 
 ## Native leaves {#providers}
 
-Each effect family is served by a native leaf in the `faber-leaf` crate
-(`radix/crates/faber-leaf`). The MIR runner and generated Rust share it. Each leaf owns all verbs under its prefix:
+Ten native leaves ship in `faber-leaf` and are shared by `runtime/clif` (the
+Cranelift native and JIT runtime), generated Rust, and the opt-in MIR
+interpreter. Each leaf owns all verbs under its prefix:
 
-| Leaf | Prefix | I/O domain |
-|------|--------|------------|
-| filesystem | `solum:*` | Read, write, metadata, directory operations |
-| stdio | `consolum:*` | Console I/O: stdin, stdout, stderr |
-| process | `processus:*` | Process execution, environment, working directory |
-| clock | `tempus:*` | Time: now, monotonic, sleep |
-| entropy | `aleator:*` | Randomness: floats, integers, bytes, uuid |
-| tcp | `caelum:*` | TCP listen, connect, accept, read, write |
-| http | `http:*` | HTTP client calls |
-| websocket | `websocket:*` | WebSocket connect, accept, send, receive |
+| Leaf | Route prefix | I/O domain |
+|---|---|---|
+| `fs` | `'solum:*'` | File read/write, metadata, directories, symlinks |
+| `stdio` | `'consolum:*'` | Console stdin/stdout/stderr, TTY mode and key reads |
+| `process` | `'processus:*'` | Subprocess execution, `argv`, environment, working directory |
+| `clock` | `'tempus:*'` | Wall-clock and monotonic time, sleeps |
+| `entropy` | `'aleator:*'` | Random floats, integers, bytes, UUIDs |
+| `tcp` | `'caelum:*'` | TCP listen, connect, accept, read, write |
+| `http` | `'http:*'` | HTTP client requests and HTTP/1.1 server listeners |
+| `websocket` | `'websocket:*'` | WebSocket client connect, server accept, send, receive |
+| `db` | `'db:*'` | Owned SQLite connections, transactions, prepared statements |
+| `machine` | `'machina:*'` | Host CPU, memory, and device snapshots |
 
-A route that no leaf serves is refused at run time. Faber code can also
-answer a route itself with an `@ ad 'prefix:name'` handler on a top-level
-function.
+A route that no leaf serves is refused at run time. Faber code can also answer
+a route itself with an `@ answer 'prefix:name'` annotation (Latin
+`@ responsum 'prefix:name'`) directly above a top-level function.
 
 ## Layer stack {#layers}
 
 ```text
-Faber source:     ad 'solum:lege' (path) ↦ textus
-Compiler:         sermo open + generic attach (no leaf crate names)
-Runtime:          route lookup + conversation protocol
-Leaf:             the filesystem leaf reads the file, returns content
+Faber source:     call 'solum:lege' (path) ↦ string
+Compiler:         channel open + generic dispatch (no leaf crate names)
+Runtime:          route lookup + conversation protocol (runtime/clif, Rust, MIR)
+Leaf:             the filesystem leaf reads the file and returns frames
 ```
 
 The compiler emits generic dispatch — it never embeds leaf crate names into
@@ -127,32 +144,31 @@ it.
 
 ## Norma wrappers {#stdlib}
 
-Most Faber code does not call `ad` directly. The Norma standard
-library wraps common `ad` routes in typed functions:
+Most Faber code never writes `call` directly. The Norma standard library wraps
+capability routes in typed, reviewed functions carrying `⇥ fault.IoFault`:
 
-```text
-# Norma wraps ad in typed, reviewed functions
-functio lege(textus via) → textus {
-    redde ad 'solum:lege' (via) ↦ textus
+```faber locale=en
+import from "norma:fault"
+
+@ conversion
+fn io_fault_from(value raw) → fault.IoFault {
+    return fault.io_fault_from(raw)
 }
 
-functio scribe(textus via, textus content) → vacuum {
-    sit vacuum _ ← ad 'solum:scribe' (via, content) ↦ vacuum
+fn read_text(string path) → string ⇥ fault.IoFault {
+    return call 'solum:lege' (path) ↦ string
 }
 
-functio exsequi(textus command) → textus {
-    redde ad 'processus:exsequi' (command) ↦ textus
+fn write_text(string path, string content) → void ⇥ fault.IoFault {
+    let void ? ← call 'solum:scribe' ([path, content]) ↦ void
+}
+
+fn run_command(string command) → string ⇥ fault.IoFault {
+    return call 'processus:exsequi' (command) ↦ string
 }
 ```
 
-These wrapper functions provide type safety, documentation, and error
-handling without hiding the fact that I/O crosses the `ad`
-boundary. The Norma wrappers live under `radix/lib/norma/src/`.
-
-## References {#references}
-
-1. `radix/docs/design/frame-stream-types.md` — full spec for sermo, scrinium, status, meus, tuus
-2. `radix/grammar/EBNF.md` — the `ad` expression and `@ ad` handlers (Capability Calls)
-3. `radix/crates/faber-leaf/` — the native leaves
-4. `radix/lib/norma/src/` — Norma wrappers over the routes
-5. `radix/corpus/ad/` — sermo exempla files
+These wrappers expose clean English module names (`norma:fs`, `norma:console`,
+`norma:process`, `norma:http`, `norma:db`, `norma:machine`, and more) and typed
+`fault.IoFault` error channels without hiding the fact that I/O crosses the
+capability boundary. Run `faber doc norma` to inspect every module.

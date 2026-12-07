@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Faber source can be read in eight human languages. Not translated — rendered. The compiler holds one analyzed program and prints it in whichever reader local..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Localization — Faber"><meta property="og:description" content="Faber source can be read in eight human languages. Not translated — rendered. The compiler holds one analyzed program and prints it in whichever reader local..."><meta property="og:url" content="https://faberlang.dev/en-US/localization.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/localization.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Localization — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><h1>Localization</h1><div class="content"><p>Faber source can be read in eight human languages. Not translated — <em>rendered</em>.
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Faber source can be read in thirteen human languages. Not translated — rendered. The compiler holds one analyzed program and prints it in whichever reader lo..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Localization — Faber"><meta property="og:description" content="Faber source can be read in thirteen human languages. Not translated — rendered. The compiler holds one analyzed program and prints it in whichever reader lo..."><meta property="og:url" content="https://faberlang.dev/en-US/localization.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/localization.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Localization — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Localization</h1><div class="content"><p>Faber source can be read in thirteen human languages. Not translated — <em>rendered</em>.
 The compiler holds one analyzed program and prints it in whichever reader
 locale you ask for, so keywords and type names change while identifiers, string
 literals, and the glyphs carrying structure stay exactly where they were.</p><p>That is what makes cross-language review possible: two people can hold the same
-package open in different languages and be editing one program.</p><h2 id="why">Why these languages<a class="anchor" href="#why">#</a></h2><p>The set is not the eight largest languages, and it is not a wish list. Each
-pack was selected against three axes:</p><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Question</th></tr></thead><tbody><tr><td><strong>Access</strong></td><td>Does this population face a real English barrier when programming?</td></tr><tr><td><strong>Reach</strong></td><td>How many developers does it serve?</td></tr><tr><td><strong>Architectural stress</strong></td><td>Does it force the compiler to confront a Unicode or emission problem no other pack does?</td></tr></tbody></table></div><p>The third axis is the lever. A set chosen for population alone proves nothing
+package open in different languages and be editing one program.</p><h2 id="why">Why these languages<a class="anchor" href="#why">#</a></h2><p>Each pack was selected against three axes:</p><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Question</th></tr></thead><tbody><tr><td><strong>Access</strong></td><td>Does this population face a real English barrier when programming?</td></tr><tr><td><strong>Reach</strong></td><td>How many developers does it serve?</td></tr><tr><td><strong>Architectural stress</strong></td><td>Does it force the compiler to confront a Unicode or emission problem no other pack does?</td></tr></tbody></table></div><p>The third axis is the lever. A set chosen for population alone proves nothing
 the substrate did not already handle; a set chosen for
 <strong>collective architectural coverage</strong> turns &quot;pick languages&quot; into
 &quot;derive architecture.&quot;
 Every major Unicode axis — spaceless tokenization, width normalization,
 bidirectional rendering, consonant clusters, diacritic-heavy Latin — is
-stressed by at least one language here, on purpose.</p><h2 id="en">English<a class="anchor" href="#en">#</a></h2><p><strong>Base surface.</strong> The spelling most people write day to day, and the one English-trained models emit most reliably. It is a reader pack like any other — not a privileged default — but it is where most source starts.</p><p><em>Architectural stress:</em> None unique. It is the baseline the others are measured against.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">class</span> Span {
+stressed by at least one language here, on purpose.</p><h2 id="en">English<a class="anchor" href="#en">#</a></h2><p><strong>Base surface.</strong> The spelling most people write day to day, and the one English-trained models emit most reliably. It is a reader pack like any other — not a privileged default — but it is where most source starts.</p><p><em>Architectural stress:</em> None unique. It is the baseline the others are measured against.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">class</span> Span {
     <span class="tok-kw">let</span> f64 low
     <span class="tok-kw">let</span> f64 high
 
     <span class="tok-kw">fn</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">bool</span> {
-        <span class="tok-kw">return</span> <span class="tok-kw">self</span>.low ≼ x <span class="tok-kw">and</span> x ≼ <span class="tok-kw">self</span>.high
+        <span class="tok-kw">return</span> <span class="tok-kw">self</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">and</span> x <span class="tok-op">≼</span> <span class="tok-kw">self</span>.high
     }
 
     <span class="tok-kw">fn</span> center() <span class="tok-op">→</span> f64 {
@@ -23,21 +24,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">fn</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">bool</span> <span class="tok-kw">first</span>, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">return</span> <span class="tok-kw">first</span> ✓ a ✗ b
+<span class="tok-kw">fn</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">bool</span> <span class="tok-kw">first</span>, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">return</span> <span class="tok-kw">first</span> <span class="tok-op">✓</span> left <span class="tok-op">✗</span> right
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">print</span> bytes.center()
-    <span class="tok-kw">print</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">print</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="la">Latin<a class="anchor" href="#la">#</a></h2><p><strong>Identity pack.</strong> The pack files are keyed by Latin spellings because Latin is <strong>neutral relative to every modern national language</strong>. No living population has a claim on it, so no reader pack has to be the one that everyone else is a translation of.</p><p><em>Architectural stress:</em> None unique — by design. It is the complete template every translated pack is built from.</p><pre class="faber-code"><code class="lang-faber locale=la"><span class="tok-kw">genus</span> Span {
+    <span class="tok-kw">let</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(bytes.center()))
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="la">Latin<a class="anchor" href="#la">#</a></h2><p><strong>Identity pack.</strong> The pack files are keyed by Latin spellings because Latin is <strong>neutral relative to every modern national language</strong>. No living population has a claim on it, so no reader pack has to be the one that everyone else is a translation of.</p><p><em>Architectural stress:</em> None unique — by design. It is the complete template every translated pack is built from.</p><pre class="faber-code"><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">genus</span> Span {
     <span class="tok-kw">sit</span> f64 low
     <span class="tok-kw">sit</span> f64 high
 
     <span class="tok-kw">functio</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">bivalens</span> {
-        <span class="tok-kw">redde</span> <span class="tok-kw">ego</span>.low ≼ x <span class="tok-kw">et</span> x ≼ <span class="tok-kw">ego</span>.high
+        <span class="tok-kw">redde</span> <span class="tok-kw">ego</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">et</span> x <span class="tok-op">≼</span> <span class="tok-kw">ego</span>.high
     }
 
     <span class="tok-kw">functio</span> center() <span class="tok-op">→</span> f64 {
@@ -45,21 +48,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">functio</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">bivalens</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">redde</span> first ✓ a ✗ b
+<span class="tok-kw">functio</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">bivalens</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">redde</span> ubi first <span class="tok-kw">ergo</span> left <span class="tok-kw">secus</span> right
 }
 
 <span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">nota</span> bytes.center()
-    <span class="tok-kw">nota</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">nota</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="th-th">ภาษาไทย — Thai<a class="anchor" href="#th-th">#</a></h2><p><strong>The tokenizer stress test.</strong> The original access-wedge choice: a large developer population with low English proficiency and no existing native-programming-language tradition. It tests the access thesis directly rather than theoretically.</p><p><em>Architectural stress:</em> <strong>Spaceless script.</strong> Thai has no inter-word boundaries, so a tokenizer that quietly assumed whitespace separates words breaks immediately. Combining vowel and tone marks stack on base characters, so a keyword is not a run of independent code points.</p><pre class="faber-code"><code class="lang-faber locale=th-TH"><span class="tok-kw">ชนิด</span> Span {
+    <span class="tok-kw">sit</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="th-th">ภาษาไทย — Thai<a class="anchor" href="#th-th">#</a></h2><p><strong>The tokenizer stress test.</strong> The original access-wedge choice: a large developer population with low English proficiency and no existing native-programming-language tradition. It tests the access thesis directly rather than theoretically.</p><p><em>Architectural stress:</em> <strong>Spaceless script.</strong> Thai has no inter-word boundaries, so a tokenizer that quietly assumed whitespace separates words breaks immediately. Combining vowel and tone marks stack on base characters, so a keyword is not a run of independent code points.</p><pre class="faber-code"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ชนิด</span> Span {
     <span class="tok-kw">กำหนด</span> f64 low
     <span class="tok-kw">กำหนด</span> f64 high
 
     <span class="tok-kw">ฟังก์ชัน</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">ตรรกะ</span> {
-        <span class="tok-kw">คืน</span> <span class="tok-kw">ตัวฉัน</span>.low ≼ x <span class="tok-kw">และ</span> x ≼ <span class="tok-kw">ตัวฉัน</span>.high
+        <span class="tok-kw">คืน</span> <span class="tok-kw">ตัวฉัน</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">และ</span> x <span class="tok-op">≼</span> <span class="tok-kw">ตัวฉัน</span>.high
     }
 
     <span class="tok-kw">ฟังก์ชัน</span> center() <span class="tok-op">→</span> f64 {
@@ -67,21 +72,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">ฟังก์ชัน</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">ตรรกะ</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">คืน</span> first ✓ a ✗ b
+<span class="tok-kw">ฟังก์ชัน</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">ตรรกะ</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">คืน</span> เมื่อ first <span class="tok-kw">ดังนั้น</span> left <span class="tok-kw">มิฉะนั้น</span> right
 }
 
 <span class="tok-kw">เริ่ม</span> {
-    <span class="tok-kw">กำหนด</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">บันทึก</span> bytes.center()
-    <span class="tok-kw">บันทึก</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">บันทึก</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="zh-hans">简体中文 — Simplified Chinese<a class="anchor" href="#zh-hans">#</a></h2><p><strong>Width, pairing, and emission fidelity.</strong> Optimizes for reach while surfacing the deepest set of script problems beyond tokenization.</p><p><em>Architectural stress:</em> <strong>Full-width and half-width punctuation</strong> collapse under NFKC normalization, so the compiler cannot treat visually distinct characters as distinct tokens. <strong>Paired keywords</strong> (如果 / 否则) are single tokens rather than multi-token phrases, which is what forced reader packs to support keyword groups at all.</p><pre class="faber-code"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">类</span> Span {
+    <span class="tok-kw">กำหนด</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="zh-hans">简体中文 — Simplified Chinese<a class="anchor" href="#zh-hans">#</a></h2><p><strong>Width, pairing, and emission fidelity.</strong> Optimizes for reach while surfacing the deepest set of script problems beyond tokenization.</p><p><em>Architectural stress:</em> <strong>Full-width and half-width punctuation</strong> collapse under NFKC normalization, so the compiler cannot treat visually distinct characters as distinct tokens. <strong>Paired keywords</strong> (如果 / 否则) are single tokens rather than multi-token phrases, which is what forced reader packs to support keyword groups at all.</p><pre class="faber-code"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">类</span> Span {
     <span class="tok-kw">设</span> f64 low
     <span class="tok-kw">设</span> f64 high
 
     <span class="tok-kw">函数</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">布尔</span> {
-        <span class="tok-kw">返回</span> <span class="tok-kw">自身</span>.low ≼ x <span class="tok-kw">且</span> x ≼ <span class="tok-kw">自身</span>.high
+        <span class="tok-kw">返回</span> <span class="tok-kw">自身</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">且</span> x <span class="tok-op">≼</span> <span class="tok-kw">自身</span>.high
     }
 
     <span class="tok-kw">函数</span> center() <span class="tok-op">→</span> f64 {
@@ -89,21 +96,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">函数</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">布尔</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">返回</span> first ✓ a ✗ b
+<span class="tok-kw">函数</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">布尔</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">返回</span> 每<span class="tok-kw">当</span> first <span class="tok-kw">则</span> left <span class="tok-kw">否则</span> right
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">显示</span> bytes.center()
-    <span class="tok-kw">显示</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">显示</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="zh-hant">繁體中文 — Traditional Chinese<a class="anchor" href="#zh-hant">#</a></h2><p><strong>Sibling-pack divergence.</strong> Not a variant spelling of Simplified — a separate pack with genuinely different vocabulary. <code class="glyph">常量</code> against <code class="glyph">定值</code> for the same concept.</p><p><em>Architectural stress:</em> <strong>Sibling packs.</strong> Two packs for one language proved the substrate could carry divergent vocabulary over identical semantics, and forced the vocabulary-governance rules that keep them from drifting apart.</p><pre class="faber-code"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">類型</span> Span {
+    <span class="tok-kw">设</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="zh-hant">繁體中文 — Traditional Chinese<a class="anchor" href="#zh-hant">#</a></h2><p><strong>Sibling-pack divergence.</strong> Not a variant spelling of Simplified — a separate pack with genuinely different vocabulary. <code class="glyph">常量</code> against <code class="glyph">定值</code> for the same concept.</p><p><em>Architectural stress:</em> <strong>Sibling packs.</strong> Two packs for one language proved the substrate could carry divergent vocabulary over identical semantics, and forced the vocabulary-governance rules that keep them from drifting apart.</p><pre class="faber-code"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">類型</span> Span {
     <span class="tok-kw">設為</span> f64 low
     <span class="tok-kw">設為</span> f64 high
 
     <span class="tok-kw">函式</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">布林</span> {
-        <span class="tok-kw">傳回</span> <span class="tok-kw">自身</span>.low ≼ x <span class="tok-kw">且</span> x ≼ <span class="tok-kw">自身</span>.high
+        <span class="tok-kw">傳回</span> <span class="tok-kw">自身</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">且</span> x <span class="tok-op">≼</span> <span class="tok-kw">自身</span>.high
     }
 
     <span class="tok-kw">函式</span> center() <span class="tok-op">→</span> f64 {
@@ -111,21 +120,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">函式</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">布林</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">傳回</span> first ✓ a ✗ b
+<span class="tok-kw">函式</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">布林</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">傳回</span> <span class="tok-kw">每</span><span class="tok-kw">當</span> first <span class="tok-kw">則</span> left <span class="tok-kw">否則</span> right
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">設為</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">註記</span> bytes.center()
-    <span class="tok-kw">註記</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">註記</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="vi">Tiếng Việt — Vietnamese<a class="anchor" href="#vi">#</a></h2><p><strong>The Latin-script control.</strong> The control case. Without it the architecture could be &quot;works on exotic scripts, unproven on Latin&quot; — correct for the hard cases and quietly wrong for the familiar one.</p><p><em>Architectural stress:</em> <strong>Heavy diacritics on Latin script.</strong> NFKC edge cases and accent-sensitive suggestion matching, where two spellings look nearly identical and must not be confused. Multi-word keywords join with underscores: <code>bắt_đầu</code>.</p><pre class="faber-code"><code class="lang-faber locale=vi"><span class="tok-kw">kiểu</span> Span {
+    <span class="tok-kw">設為</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="vi">Tiếng Việt — Vietnamese<a class="anchor" href="#vi">#</a></h2><p><strong>The Latin-script control.</strong> The control case. Without it the architecture could be &quot;works on exotic scripts, unproven on Latin&quot; — correct for the hard cases and quietly wrong for the familiar one.</p><p><em>Architectural stress:</em> <strong>Heavy diacritics on Latin script.</strong> NFKC edge cases and accent-sensitive suggestion matching, where two spellings look nearly identical and must not be confused. Multi-word keywords join with underscores: <code>bắt_đầu</code>.</p><pre class="faber-code"><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">kiểu</span> Span {
     <span class="tok-kw">đặt</span> f64 low
     <span class="tok-kw">đặt</span> f64 high
 
     <span class="tok-kw">hàm</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">logic</span> {
-        <span class="tok-kw">trả</span> <span class="tok-kw">tôi</span>.low ≼ x <span class="tok-kw">và</span> x ≼ <span class="tok-kw">tôi</span>.high
+        <span class="tok-kw">trả</span> <span class="tok-kw">tôi</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">và</span> x <span class="tok-op">≼</span> <span class="tok-kw">tôi</span>.high
     }
 
     <span class="tok-kw">hàm</span> center() <span class="tok-op">→</span> f64 {
@@ -133,21 +144,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">hàm</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">logic</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">trả</span> first ✓ a ✗ b
+<span class="tok-kw">hàm</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">logic</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">trả</span> khi first <span class="tok-kw">do_đó</span> left <span class="tok-kw">khác</span> right
 }
 
 <span class="tok-kw">bắt_đầu</span> {
-    <span class="tok-kw">đặt</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">ghi_chú</span> bytes.center()
-    <span class="tok-kw">ghi_chú</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">ghi_chú</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="ar">العربية — Arabic<a class="anchor" href="#ar">#</a></h2><p><strong>The required RTL pack.</strong> The only right-to-left language in the set. Without it the architecture can ship code that is correct on paper and renders wrong on screen — and nobody would find out from a test suite.</p><p><em>Architectural stress:</em> <strong>Bidirectional text.</strong> Contextual glyph shaping, ligatures, and the split between logical and visual order. Diagnostics have to bidi-isolate the source they quote, or an error message points at the wrong character.</p><pre class="faber-code"><code class="lang-faber locale=ar"><span class="tok-kw">صنف</span> Span {
+    <span class="tok-kw">đặt</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="ar">العربية — Arabic<a class="anchor" href="#ar">#</a></h2><p><strong>The required RTL pack.</strong> The only right-to-left language in the set. Without it the architecture can ship code that is correct on paper and renders wrong on screen — and nobody would find out from a test suite.</p><p><em>Architectural stress:</em> <strong>Bidirectional text.</strong> Contextual glyph shaping, ligatures, and the split between logical and visual order. Diagnostics have to bidi-isolate the source they quote, or an error message points at the wrong character.</p><pre class="faber-code"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">صنف</span> Span {
     <span class="tok-kw">ليكن</span> f64 low
     <span class="tok-kw">ليكن</span> f64 high
 
     <span class="tok-kw">دالة</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">منطقي</span> {
-        <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.low ≼ x <span class="tok-kw">و</span> x ≼ <span class="tok-kw">ذات</span>.high
+        <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">و</span> x <span class="tok-op">≼</span> <span class="tok-kw">ذات</span>.high
     }
 
     <span class="tok-kw">دالة</span> center() <span class="tok-op">→</span> f64 {
@@ -155,21 +168,23 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">دالة</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">منطقي</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">أعد</span> first ✓ a ✗ b
+<span class="tok-kw">دالة</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">منطقي</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">أعد</span> <span class="tok-kw">عند</span>ما first <span class="tok-kw">إذن</span> left <span class="tok-kw">وإلا</span> right
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">اعرض</span> bytes.center()
-    <span class="tok-kw">اعرض</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">اعرض</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
-}</code></pre><h2 id="hi">हिन्दी — Hindi<a class="anchor" href="#hi">#</a></h2><p><strong>The Indic-family representative.</strong> Stands in for the whole Indic family. A pack that handles Devanagari proves the path for Bengali, Tamil, Telugu, Gujarati, and the rest — they inherit the substrate this one established.</p><p><em>Architectural stress:</em> <strong>Matra and virama consonant clusters</strong>, where a grapheme spans several code points and NFKC equivalence has to hold. It is also the pack that confirmed <strong>Indic numerals</strong> (०-९) stay rejected inside numeric literals — a digit that looks like a number but is not one.</p><pre class="faber-code"><code class="lang-faber locale=hi"><span class="tok-kw">वर्ग</span> Span {
+    <span class="tok-kw">ليكن</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="hi">हिन्दी — Hindi<a class="anchor" href="#hi">#</a></h2><p><strong>The Indic-family representative.</strong> Stands in for the whole Indic family. A pack that handles Devanagari proves the path for Bengali, Tamil, Telugu, Gujarati, and the rest — they inherit the substrate this one established.</p><p><em>Architectural stress:</em> <strong>Matra and virama consonant clusters</strong>, where a grapheme spans several code points and NFKC equivalence has to hold. It is also the pack that confirmed <strong>Indic numerals</strong> (०-९) stay rejected inside numeric literals — a digit that looks like a number but is not one.</p><pre class="faber-code"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">वर्ग</span> Span {
     <span class="tok-kw">बैठा</span> f64 low
     <span class="tok-kw">बैठा</span> f64 high
 
     <span class="tok-kw">फलन</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">तार्किक</span> {
-        <span class="tok-kw">लौटाओ</span> <span class="tok-kw">मैं</span>.low ≼ x <span class="tok-kw">और</span> x ≼ <span class="tok-kw">मैं</span>.high
+        <span class="tok-kw">लौटाओ</span> <span class="tok-kw">मैं</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">और</span> x <span class="tok-op">≼</span> <span class="tok-kw">मैं</span>.high
     }
 
     <span class="tok-kw">फलन</span> center() <span class="tok-op">→</span> f64 {
@@ -177,17 +192,137 @@ stressed by at least one language here, on purpose.</p><h2 id="en">English<a cla
     }
 }
 
-<span class="tok-kw">फलन</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">तार्किक</span> first, T a, T b) <span class="tok-op">→</span> T {
-    <span class="tok-kw">लौटाओ</span> first ✓ a ✗ b
+<span class="tok-kw">फलन</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">तार्किक</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">लौटाओ</span> जब first <span class="tok-kw">अतः</span> left <span class="tok-kw">अन्यथा</span> right
 }
 
 <span class="tok-kw">आरंभ</span> {
-    <span class="tok-kw">बैठा</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">=</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">=</span> <span class="tok-nu">255.0</span> }
-    <span class="tok-kw">दिखाओ</span> bytes.center()
-    <span class="tok-kw">दिखाओ</span> choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)
-    <span class="tok-kw">दिखाओ</span> <span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">बैठा</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="de">Deutsch — German<a class="anchor" href="#de">#</a></h2><p><strong>Compound-word discipline.</strong> Extends the Latin-script pack set with single-word German keywords, umlauts, and full diagnostic translations.</p><p><em>Architectural stress:</em> <strong>Umlauts and single-word keywords.</strong> Keeps every keyword a single identifier token while preserving case-sensitive type/value distinctions.</p><pre class="faber-code"><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">klasse</span> Span {
+    <span class="tok-kw">sei</span> f64 low
+    <span class="tok-kw">sei</span> f64 high
+
+    <span class="tok-kw">funktion</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">boolesch</span> {
+        <span class="tok-kw">rückgabe</span> <span class="tok-kw">selbst</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">und</span> x <span class="tok-op">≼</span> <span class="tok-kw">selbst</span>.high
+    }
+
+    <span class="tok-kw">funktion</span> center() <span class="tok-op">→</span> f64 {
+        <span class="tok-kw">rückgabe</span> (<span class="tok-kw">selbst</span>.low <span class="tok-op">+</span> <span class="tok-kw">selbst</span>.high) <span class="tok-op">÷</span> <span class="tok-nu">2.0</span>
+    }
+}
+
+<span class="tok-kw">funktion</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">boolesch</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">rückgabe</span> falls first <span class="tok-kw">dann</span> left <span class="tok-kw">sonst</span> right
+}
+
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="es">Español — Spanish<a class="anchor" href="#es">#</a></h2><p><strong>Global Romance reach.</strong> Brings native-language reading and localized compiler diagnostics to one of the largest developer populations.</p><p><em>Architectural stress:</em> <strong>Accented keywords and edit-distance hints.</strong> Diacritics on common keywords exercise locale-aware suggestion matching.</p><pre class="faber-code"><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">clase</span> Span {
+    <span class="tok-kw">sea</span> f64 low
+    <span class="tok-kw">sea</span> f64 high
+
+    <span class="tok-kw">función</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">booleano</span> {
+        <span class="tok-kw">devolver</span> <span class="tok-kw">propio</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">y</span> x <span class="tok-op">≼</span> <span class="tok-kw">propio</span>.high
+    }
+
+    <span class="tok-kw">función</span> center() <span class="tok-op">→</span> f64 {
+        <span class="tok-kw">devolver</span> (<span class="tok-kw">propio</span>.low <span class="tok-op">+</span> <span class="tok-kw">propio</span>.high) <span class="tok-op">÷</span> <span class="tok-nu">2.0</span>
+    }
+}
+
+<span class="tok-kw">función</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">booleano</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">devolver</span> cuando first <span class="tok-kw">entonces</span> left <span class="tok-kw">sino</span> right
+}
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="fr">Français — French<a class="anchor" href="#fr">#</a></h2><p><strong>Diacritic-rich Romance pack.</strong> Provides native French keywords, types, intrinsics, and diagnostics over the same HIR.</p><p><em>Architectural stress:</em> <strong>Accented keywords and short-word collisions.</strong> Ensures keyword-like identifier warnings stay accurate under French spellings.</p><pre class="faber-code"><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">classe</span> Span {
+    <span class="tok-kw">soit</span> f64 low
+    <span class="tok-kw">soit</span> f64 high
+
+    <span class="tok-kw">fonction</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">booléen</span> {
+        <span class="tok-kw">retourner</span> <span class="tok-kw">soi</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">et</span> x <span class="tok-op">≼</span> <span class="tok-kw">soi</span>.high
+    }
+
+    <span class="tok-kw">fonction</span> center() <span class="tok-op">→</span> f64 {
+        <span class="tok-kw">retourner</span> (<span class="tok-kw">soi</span>.low <span class="tok-op">+</span> <span class="tok-kw">soi</span>.high) <span class="tok-op">÷</span> <span class="tok-nu">2.0</span>
+    }
+}
+
+<span class="tok-kw">fonction</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">booléen</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">retourner</span> quand first <span class="tok-kw">alors</span> left <span class="tok-kw">sinon</span> right
+}
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="pt-br">Português (Brasil) — Brazilian Portuguese<a class="anchor" href="#pt-br">#</a></h2><p><strong>Regional BCP-47 pack.</strong> Proves regional BCP-47 locale tagging alongside full keyword, type, and diagnostic localization for Brazil.</p><p><em>Architectural stress:</em> <strong>Regional locale resolution (`pt-BR`).</strong> Exercises exact BCP-47 pack lookup across CLI, frontmatter, and manifests.</p><pre class="faber-code"><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">classe</span> Span {
+    <span class="tok-kw">seja</span> f64 low
+    <span class="tok-kw">seja</span> f64 high
+
+    <span class="tok-kw">função</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">booleano</span> {
+        <span class="tok-kw">retorne</span> <span class="tok-kw">próprio</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">e</span> x <span class="tok-op">≼</span> <span class="tok-kw">próprio</span>.high
+    }
+
+    <span class="tok-kw">função</span> center() <span class="tok-op">→</span> f64 {
+        <span class="tok-kw">retorne</span> (<span class="tok-kw">próprio</span>.low <span class="tok-op">+</span> <span class="tok-kw">próprio</span>.high) <span class="tok-op">÷</span> <span class="tok-nu">2.0</span>
+    }
+}
+
+<span class="tok-kw">função</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">booleano</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">retorne</span> quando first <span class="tok-kw">então</span> left <span class="tok-kw">senão</span> right
+}
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
+}</code></pre><h2 id="ru">Русский — Russian<a class="anchor" href="#ru">#</a></h2><p><strong>The Cyrillic pack.</strong> Adds Cyrillic script coverage over the same grammar, glyphs, and diagnostic catalog.</p><p><em>Architectural stress:</em> <strong>Cyrillic script and confusables.</strong> Separates visually similar Cyrillic/Latin tokens cleanly under sealed packs.</p><pre class="faber-code"><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">класс</span> Span {
+    <span class="tok-kw">пусть</span> f64 low
+    <span class="tok-kw">пусть</span> f64 high
+
+    <span class="tok-kw">функция</span> contains(f64 x) <span class="tok-op">→</span> <span class="tok-kw">булево</span> {
+        <span class="tok-kw">верни</span> <span class="tok-kw">сам</span>.low <span class="tok-op">≼</span> x <span class="tok-kw">и</span> x <span class="tok-op">≼</span> <span class="tok-kw">сам</span>.high
+    }
+
+    <span class="tok-kw">функция</span> center() <span class="tok-op">→</span> f64 {
+        <span class="tok-kw">верни</span> (<span class="tok-kw">сам</span>.low <span class="tok-op">+</span> <span class="tok-kw">сам</span>.high) <span class="tok-op">÷</span> <span class="tok-nu">2.0</span>
+    }
+}
+
+<span class="tok-kw">функция</span> choose<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">булево</span> first, T left, T right) <span class="tok-op">→</span> T {
+    <span class="tok-kw">верни</span> когда first <span class="tok-kw">тогда</span> left <span class="tok-kw">иначе</span> right
+}
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> Span bytes <span class="tok-op">←</span> Span { low <span class="tok-op">←</span> <span class="tok-nu">0.0</span>, high <span class="tok-op">←</span> <span class="tok-nu">255.0</span> }
+    console.print(<span class="tok-st">"§"</span>(bytes.center()))
+    console.print(<span class="tok-st">"§"</span>(choose(bytes.contains(<span class="tok-nu">300.0</span>), <span class="tok-st">"inside"</span>, <span class="tok-st">"outside"</span>)))
+    console.print(<span class="tok-st">"§"</span>(<span class="tok-op">-</span><span class="tok-nu">7</span> <span class="tok-op">/</span> <span class="tok-nu">2</span>))
 }</code></pre><h2 id="why-not">Why not others<a class="anchor" href="#why-not">#</a></h2><p>Reasonable languages that are deliberately absent, and what it would take to
-add them:</p><div class="table-scroll"><table><thead><tr><th>Language</th><th>Why not yet</th></tr></thead><tbody><tr><td><strong>Japanese</strong></td><td>The natural next addition. Its concerns — Kanji/Kana mixing, paired constructs — overlap heavily with Chinese, so it adds reach more than new architecture. If the set grows, this is next.</td></tr><tr><td><strong>Korean</strong></td><td>Hangul handles cleanly under XID identifier rules, so it needs no new substrate work.</td></tr><tr><td><strong>Spanish · French · Russian · Portuguese</strong></td><td>Little unique architectural stress, and weaker access wedges — these populations broadly reach English already. Adding them is vocabulary work, not compiler work.</td></tr><tr><td><strong>Bengali · Tamil · Telugu · Gujarati</strong></td><td>Subsumed by Hindi as the Indic representative. Their packs inherit the substrate Hindi proved; they are additions, not new problems.</td></tr><tr><td><strong>Swahili · Hausa</strong></td><td>A genuine access wedge, but current LLM coverage is thin and developer populations small, so the authoring loop does not close yet. Worth revisiting as coverage improves.</td></tr></tbody></table></div><p>Absence is not judgement. A language missing from this list is missing because
+add them:</p><div class="table-scroll"><table><thead><tr><th>Language</th><th>Why not yet</th></tr></thead><tbody><tr><td><strong>Japanese</strong></td><td>The natural next addition. Its concerns — Kanji/Kana mixing, paired constructs — overlap heavily with Chinese, so it adds reach more than new architecture. If the set grows, this is next.</td></tr><tr><td><strong>Korean</strong></td><td>Hangul handles cleanly under XID identifier rules, so it needs no new substrate work.</td></tr><tr><td><strong>Bengali · Tamil · Telugu · Gujarati</strong></td><td>Subsumed by Hindi as the Indic representative. Their packs inherit the substrate Hindi proved; they are additions, not new problems.</td></tr><tr><td><strong>Swahili · Hausa</strong></td><td>A genuine access wedge, but current LLM coverage is thin and developer populations small, so the authoring loop does not close yet. Worth revisiting as coverage improves.</td></tr></tbody></table></div><p>Absence is not judgement. A language missing from this list is missing because
 it would not teach the compiler anything new — which means adding it later is
 mostly translation, not architecture.</p><h2 id="invariant">What does not change<a class="anchor" href="#invariant">#</a></h2><p>Across every pack above:</p><ul><li><strong>Glyphs</strong> — <code class="glyph">←</code> <code class="glyph">→</code> <code class="glyph">∴</code> <code class="glyph">≡</code> <code class="glyph">∪</code> <code class="glyph">⇥</code> — never localize. Structure reads the
 same everywhere.</li><li><strong>Identifiers and string literals</strong> stay exactly as written.</li><li><strong>The machine interior</strong> — HIR, stable diagnostic codes, <code>norma:*</code> package
@@ -196,5 +331,5 @@ target.</li></ul><p>Diagnostics render in your reader locale too. An error at th
 English prose sitting inside Thai source.</p><h2 id="switching">Switching locale<a class="anchor" href="#switching">#</a></h2><pre class="faber-code"><code class="lang-bash"><span class="tok-fn">faber</span> convert <span class="tok-op">--to</span> th-TH &lt;package&gt;</code></pre><p>A reader locale is a rendering choice, not a fork. There is one grammar; only
 its surface spelling moves.</p><p>Related: <a href="/en-US/language/reader-locales.html">Reader locales</a> for the full
 mechanism · <a href="/en-US/language/glyphs.html">Glyphs and Latin</a> for why the glyphs hold
-still · <a href="/en-US/cheatsheet/">Cheat sheet</a> where every example carries all eight
-surfaces</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#why">Why these languages</a></li><li class="toc-2"><a href="#en">English</a></li><li class="toc-2"><a href="#la">Latin</a></li><li class="toc-2"><a href="#th-th">ภาษาไทย — Thai</a></li><li class="toc-2"><a href="#zh-hans">简体中文 — Simplified Chinese</a></li><li class="toc-2"><a href="#zh-hant">繁體中文 — Traditional Chinese</a></li><li class="toc-2"><a href="#vi">Tiếng Việt — Vietnamese</a></li><li class="toc-2"><a href="#ar">العربية — Arabic</a></li><li class="toc-2"><a href="#hi">हिन्दी — Hindi</a></li><li class="toc-2"><a href="#why-not">Why not others</a></li><li class="toc-2"><a href="#invariant">What does not change</a></li><li class="toc-2"><a href="#switching">Switching locale</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+still · <a href="/en-US/cheatsheet/">Cheat sheet</a> where every example carries all thirteen
+surfaces</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#why">Why these languages</a></li><li class="toc-2"><a href="#en">English</a></li><li class="toc-2"><a href="#la">Latin</a></li><li class="toc-2"><a href="#th-th">ภาษาไทย — Thai</a></li><li class="toc-2"><a href="#zh-hans">简体中文 — Simplified Chinese</a></li><li class="toc-2"><a href="#zh-hant">繁體中文 — Traditional Chinese</a></li><li class="toc-2"><a href="#vi">Tiếng Việt — Vietnamese</a></li><li class="toc-2"><a href="#ar">العربية — Arabic</a></li><li class="toc-2"><a href="#hi">हिन्दी — Hindi</a></li><li class="toc-2"><a href="#de">Deutsch — German</a></li><li class="toc-2"><a href="#es">Español — Spanish</a></li><li class="toc-2"><a href="#fr">Français — French</a></li><li class="toc-2"><a href="#pt-br">Português (Brasil) — Brazilian Portuguese</a></li><li class="toc-2"><a href="#ru">Русский — Russian</a></li><li class="toc-2"><a href="#why-not">Why not others</a></li><li class="toc-2"><a href="#invariant">What does not change</a></li><li class="toc-2"><a href="#switching">Switching locale</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

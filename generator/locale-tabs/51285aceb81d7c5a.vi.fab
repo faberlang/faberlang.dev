@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+hàm medium(tf32[2, 3] m) → f32 {
+    trả (rút_gọn thông_qua tổng từ m tại [i, j]) ÷ 6.0
+}
+
+bắt_đầu {
+    đặt danh_sách<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    đặt tf32[2, 3] m ↤ flat
+    đặt vf32[4] v ↤ [1.0, 2.0, 3.0, 4.0]
+    đặt tf32[2] a ↤ [1.0, 2.0]
+    đặt tf32[2] b ↤ [3.0, 4.0]
+    đặt logic all_below ← a ⊏ b
+    console.print("§ § §"(medium(m), v.norm(), all_below))
+}

@@ -1,0 +1,26 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน parse(ข้อความ raw) → จํานวน ⇥ ข้อความ {
+    ถ้า raw ≡ "" {
+        โยน "empty input"
+    }
+
+    คืน raw ↦ จํานวน ⊥ 0
+}
+
+ฟังก์ชัน duplum(ข้อความ raw) → จํานวน ⇥ ข้อความ {
+    คืน parse(raw) * 2
+}
+
+เริ่ม {
+    แก้ไขได้ จํานวน result ← 0
+
+    ทำ {
+        result ← duplum("21")
+    }
+    จับ err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

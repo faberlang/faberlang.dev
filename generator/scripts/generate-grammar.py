@@ -92,8 +92,9 @@ def english_projection(path: Path) -> dict[str, str]:
         die(f"{path}: no [keywords] table")
     result = dict(types)
     result.update(keywords)
-    if types.get("nihil"):
-        result["nihil"] = types["nihil"]
+    for key in ("nihil", "ratio"):
+        if types.get(key):
+            result[key] = types[key]
     return result
 
 

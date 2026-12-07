@@ -1,0 +1,17 @@
+importe de "norma:console"
+
+principal {
+    seja inteiro n ← 2
+
+    escolha n {
+        caso 1, 2 {
+            console.print("small")
+        }
+        caso 3 {
+            console.print("three")
+        }
+        padrão {
+            console.print("many")
+        }
+    }
+}

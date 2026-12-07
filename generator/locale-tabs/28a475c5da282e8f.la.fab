@@ -1,0 +1,15 @@
+importa ex "norma:console"
+
+functio identitas<T>(T datum) → T {
+    redde datum
+}
+
+functio primum<T>(lista<T> res) → T ∪ nihil {
+    si res.longitudo() ≡ 0 ergo redde nulla
+
+    redde res[0]
+}
+
+incipit {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) vel 0))
+}

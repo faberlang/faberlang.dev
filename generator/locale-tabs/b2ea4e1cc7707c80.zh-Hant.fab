@@ -1,0 +1,20 @@
+匯入 取自 "norma:console"
+
+待實作介面 Mensurabilis {
+    定值 尺寸 N
+    函式 capax() → 整數
+}
+
+類型 Capsa<T, 尺寸 K> 實作 Mensurabilis {
+    定值 尺寸 N = K
+    設為 T datum
+
+    函式 capax() → 整數 {
+        傳回 Capsa.N
+    }
+}
+
+入口 {
+    設為 _ c ← Capsa<整數, 尺寸 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

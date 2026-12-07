@@ -1,13 +1,15 @@
-functio divide(numerus a, numerus b) → numerus ⇥ textus {
+@ publica
+functio divide(i32 a, i32 b) → i32 ⇥ textus {
     si b ≡ 0 ergo iace "division by zero"
     redde a / b
 }
 
-incipit {
+@ publica
+functio safe_divide(i32 a, i32 b) → i32 {
     fac {
-        nota divide(10, 2)
+        redde divide(a, b)
     }
     cape err {
-        mone err
+        redde 0
     }
 }

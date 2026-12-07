@@ -1,0 +1,7 @@
+importe de "norma:console"
+
+principal {
+    seja inteiro good ↤ "42" ⊥ 0
+    seja inteiro bad ↤ "not a number" ⊥ 0
+    console.print("§ §"(good, bad))
+}

@@ -1,0 +1,16 @@
+导入 取自 "norma:console"
+
+函数 elige_extrema<经由 P ∈ [升序, 降序] = 升序>(整数 a, 整数 b) → 整数 {
+    匹配 P {
+        情况 ascendens {
+            返回 a ⊓ b
+        }
+        情况 descendens {
+            返回 a ⊔ b
+        }
+    }
+}
+
+入口 {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<经由 降序>(3, 9)))
+}

@@ -1,0 +1,7 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus n ← -4
+    sit textus signum ← ubi n ≺ 0 ergo "negative" secus "non-negative"
+    console.print(signum)
+}

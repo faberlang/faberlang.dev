@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+hàm identitas<T>(T datum) → T {
+    trả datum
+}
+
+hàm primum<T>(danh_sách<T> res) → T ∪ hư_không {
+    nếu res.độ_dài() ≡ 0 do_đó trả vắng
+
+    trả res[0]
+}
+
+bắt_đầu {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) hoặc_nếu_rỗng 0))
+}

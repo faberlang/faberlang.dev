@@ -17,9 +17,11 @@ lane, or capability applies.
 
 The generic shape is `@` plus a name, optionally with fields in braces.
 `@ public` marks a function an importer can see. `@ cli` names the binary
-a package produces. The same family covers `@ radix`, `@ call`, and the
-accepted legacy kernel annotation `@ kernel` — specialized directives most
-source meets later. The table below lists the words those directives use.
+a package produces. The same family covers `@ faber` (compiler directives
+such as `lane`, `backward`, `deprecated`, and `allow`/`deny`; `@ radix` is
+the deprecated compatibility spelling), `@ answer` (capability route
+handlers), and the accepted legacy kernel annotation `@ kernel`. The table
+below lists the words those directives use.
 
 ```faber locale=en
 @ public
@@ -31,12 +33,14 @@ fn saluta(string nomen) → string {
 A command-line entry uses the same `@` shape above `main args`:
 
 ```faber locale=en
+import from "norma:console"
+
 @ cli { name = "echo" }
 @ description "Prints text"
 @ operand { rest = true, type = string, binding = words }
 main args argv {
     for from argv.words let word {
-        print word
+        console.print(word)
     }
 }
 ```
@@ -50,10 +54,17 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
+| `fragment` | `annotation_name` |
+| `kernel` | `nucleum_sugar` |
+| `kernel` | `nucleum_braced` |
+| `unsafe`, `relaxed` | `nucleum_tier` |
 | [`faber`](/en-US/corpus/faber.html) | `faber_annotation` |
-| [`warn`](/en-US/corpus/warn.html) | `faber_diagnostic_directive` |
-| [`mut`](/en-US/corpus/mut.html), [`type`](/en-US/corpus/type.html) | `radix_directive` |
-| [`unstable`](/en-US/corpus/unstable.html), [`unstable`](/en-US/corpus/unstable.html) | `nondum_annotation` |
+| `deprecated` | `faber_deprecated_directive` |
+| [`warn`](/en-US/corpus/warn.html), `deny`, `allow` | `faber_diagnostic_directive` |
+| `radix` | `radix_annotation` |
+| `in`, [`type`](/en-US/corpus/type.html) | `radix_directive` |
+| `answer` | `ad_annotation` |
+| [`unstable`](/en-US/corpus/unstable.html) | `nondum_annotation` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

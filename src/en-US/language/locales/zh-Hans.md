@@ -1,7 +1,7 @@
 +++
 title = "Simplified Chinese reader locale"
 section = "locales"
-order = 16
+order = 21
 sources = [
   "radix/locale/<locale>/pack.toml",
 ]

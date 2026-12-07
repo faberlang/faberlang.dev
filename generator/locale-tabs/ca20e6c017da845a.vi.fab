@@ -1,0 +1,13 @@
+nhập từ "norma:console"
+
+kiểu Punctum {
+    đặt số x
+    đặt số y
+}
+
+bắt_đầu {
+    đặt bản_ghi<y: số, x: số> r ← _ { y ← 2, x ← 1 }
+    đặt Punctum p ↤ r
+    đặt bản_ghi<x: số, y: số> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

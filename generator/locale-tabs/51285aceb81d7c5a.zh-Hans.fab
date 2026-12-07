@@ -1,0 +1,15 @@
+导入 取自 "norma:console"
+
+函数 medium(tf32[2, 3] m) → f32 {
+    返回 (归约 经由 求和 取自 m 在 [i, j]) ÷ 6.0
+}
+
+入口 {
+    设 列表<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    设 tf32[2, 3] m ↤ flat
+    设 vf32[4] v ↤ [1.0, 2.0, 3.0, 4.0]
+    设 tf32[2] a ↤ [1.0, 2.0]
+    设 tf32[2] b ↤ [3.0, 4.0]
+    设 布尔 all_below ← a ⊏ b
+    console.print("§ § §"(medium(m), v.norm(), all_below))
+}

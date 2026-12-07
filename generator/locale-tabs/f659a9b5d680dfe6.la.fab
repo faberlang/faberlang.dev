@@ -1,0 +1,18 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus limit ← 10
+    varia numerus count ← 0
+    sit textus status
+
+    count ← count + 1
+
+    si count ≺ limit {
+        status ← "running"
+    }
+    secus {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

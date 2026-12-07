@@ -1,0 +1,17 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl n ← 2
+
+    wähle n {
+        fall 1, 2 {
+            console.print("small")
+        }
+        fall 3 {
+            console.print("three")
+        }
+        standard {
+            console.print("many")
+        }
+    }
+}

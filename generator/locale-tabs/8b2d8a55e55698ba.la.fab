@@ -1,0 +1,16 @@
+importa ex "norma:console"
+
+functio applica((numerus) captura → numerus f, numerus v) → numerus {
+    redde f(v)
+}
+
+functio inc(numerus x) generis → numerus {
+    redde x + 1
+}
+
+incipit {
+    sit numerus offset ← 10
+    sit (numerus) → numerus pure_add ← functio (numerus x) → numerus ∴ x + 2
+    sit (numerus) captura → numerus add_offset ← functio (numerus x) captura → numerus ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

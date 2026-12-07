@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+funktion absolute(ganzzahl n) → ganzzahl {
+    wenn n ≺ 0 dann rückgabe 0 - n
+
+    rückgabe n
+}
+
+funktion duplica(ganzzahl n) → ganzzahl {
+    rückgabe n * 2
+}
+
+start {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

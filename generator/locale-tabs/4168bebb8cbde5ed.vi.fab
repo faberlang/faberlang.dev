@@ -1,0 +1,31 @@
+nhập từ "norma:console"
+
+giao_ước Nominabilis {
+    hàm titulus() → văn_bản
+}
+
+giao_ước Mensura {
+    hàm pondus() → số
+}
+
+kiểu Res thực_thi Nominabilis, Mensura {
+    đặt văn_bản nomen
+    đặt số massa
+
+    hàm titulus() → văn_bản {
+        trả tôi.nomen
+    }
+
+    hàm pondus() → số {
+        trả tôi.massa
+    }
+}
+
+hàm describe<T thực_thi Nominabilis ∩ Mensura>(T item) → văn_bản {
+    trả "§ (§)"(item.titulus(), item.pondus())
+}
+
+bắt_đầu {
+    đặt _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

@@ -44,6 +44,7 @@ SCRIPT_CLASSES: dict[str, str] = {
     "简体中文": "zh",
     "繁體中文": "zh",
     "Latin": "",
+    "Кириллица": "",
     "العربية": "ar",
     "देवनागरी": "hi",
 }
@@ -53,8 +54,8 @@ RTL_READER_LOCALES: set[str] = {"ar"}
 # The glyphs at the centre of the ring: they never localize.
 GLYPHS: list[str] = ["←", "→", "∴", "≡", "∪", "⇥"]
 
-# The stylesheet places 5..10 ring nodes (speculum.css section 15).
-RING_SIZES = range(5, 11)
+# The stylesheet places 5..14 ring nodes (speculum.css section 15).
+RING_SIZES = range(5, 15)
 
 # Short status line under each ring node (honest, not mockup "proposed")
 STATUS_LINE: dict[str, str] = {
@@ -65,11 +66,16 @@ STATUS_LINE: dict[str, str] = {
 # One-line architectural stress for the index (design pack, updated for site)
 STRESS: dict[str, str] = {
     "en-US": "maintained English documentation",
+    "de": "German reader pack; single-word keywords & umlauts",
+    "es": "Spanish reader pack; accented keywords",
+    "fr": "French reader pack; diacritic keywords",
+    "pt-BR": "Brazilian Portuguese reader pack; accented single-word keywords",
+    "ru": "Cyrillic reader pack over the same AST and glyphs",
     "th-TH": "spaceless script; Thai reader mapping",
     "zh-Hans": "paired keywords; NFKC width collapse",
-    "zh-Hant": "sibling of zh-Hans; traditional forms",
+    "zh-Hant": "standalone Traditional Chinese reader pack",
     "vi": "Latin-but-not-English; NFKC diacritics",
-    "ar": "right-to-left; bidi isolation",
+    "ar": "right-to-left; Unicode bidi isolation",
     "hi": "Devanagari clusters; Indic numerals",
 }
 
@@ -362,6 +368,11 @@ def main() -> None:
     )
     hreflang_map = {
         "en-US": "en-US",
+        "de": "de",
+        "es": "es",
+        "fr": "fr",
+        "pt-BR": "pt-BR",
+        "ru": "ru",
         "th-TH": "th-TH",
         "zh-Hans": "zh-Hans",
         "zh-Hant": "zh-Hant",
@@ -417,10 +428,10 @@ def main() -> None:
 <meta property="og:type" content="website">
 <meta property="og:title" content="Faber · porta">
 <meta property="og:description" content="{html_mod.escape(portal_desc)}">
-<meta property="og:url" content="https://faberlang.dev/">
+<meta property="og:url" content="https://faberlang.dev/porta/">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="{icon}">
-<link rel="canonical" href="https://faberlang.dev/">
+<link rel="canonical" href="https://faberlang.dev/porta/">
 {hreflang_links}<link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index">
 <link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide">
 <link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills">

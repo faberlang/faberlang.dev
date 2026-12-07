@@ -3,29 +3,31 @@ title = "MIR: explicit execution and a validation boundary"
 section = "compiler-mir"
 order = 3
 sources = [
-  "faberlang/faber v1.18.1: docs/internals/mir.md",
+  "faberlang/faber 1.32.0",
 ]
 +++
 
-MIR is the mid-level intermediate representation consumed by the interpreter
-and native backend, and carried in portable MIR images. It makes storage,
-evaluation order, calls, and control-flow edges explicit. It is not target
-assembly, not a second typechecker, and not a globally single-assignment IR.
+MIR is the mid-level intermediate representation in Faber 1.32.0's four-IR
+spine (HIR, AIR, MIR, KIR). It is consumed by Cranelift native/JIT compilation,
+device kernel lowering into KIR, portable MIR images, and the opt-in MIR
+interpreter. It makes storage, evaluation order, calls, and control-flow edges
+explicit. It is not target assembly, not a second typechecker, and not a
+globally single-assignment IR.
 
-See [HIR](/compiler/hir.html) for its semantic input and the [overview](/compiler/) for
-product routing.
+See [HIR](/compiler/hir.html) for its semantic input and the
+[overview](/compiler/) for product routing.
 
 ## Owners and entry points
 
 | Responsibility | Public source |
 | --- | --- |
-| Core nodes and ID types | [radix-mir/src/nodes.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/nodes.rs). |
-| Traversal and successor enumeration | [visit.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/visit.rs). |
-| HIR-to-MIR orchestration | [radix-mir-lower/src/lower.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-lower/src/lower.rs), `lower_analyzed_unit`. |
-| Validator and proof token | [validate/validator.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/validator.rs). |
-| Semantic validation metadata | [validate/context.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/context.rs), `MirValidationContext`. |
-| Human-readable dump | [dump.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/dump.rs). |
-| Package preparation/linking | [radix-program/src/mir/driver.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/driver.rs). |
+| Core nodes and ID types | [radix-mir/src/nodes.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/nodes.rs). |
+| Traversal and successor enumeration | [visit.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/visit.rs). |
+| HIR-to-MIR orchestration | [radix-mir-lower/src/lower.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir-lower/src/lower.rs), `lower_analyzed_unit`. |
+| Validator and proof token | [validate/validator.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/validator.rs). |
+| Semantic validation metadata | [validate/context.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/context.rs), `MirValidationContext`. |
+| Human-readable dump | [dump.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/dump.rs). |
+| Package preparation/linking | [radix-program/src/mir/driver.rs](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/driver.rs). |
 
 `lower_analyzed_unit` accepts an `AnalyzedModuleApplicationView` and
 `MirLoweringOptions`. It reads the analyzed unit immutably, clones its type
@@ -35,24 +37,27 @@ its `ValidatedMir` token and carries auxiliary data such as monomorphizations,
 closure environments, generic templates, device metadata, and display tokens.
 Those facts are not all fields of `MirProgram`.
 
-Errors are `MirError` values with an issue, primary span, and optional definition
-span. Unsupported HIR, missing semantic types, construction misuse, and invalid
-produced MIR are distinct causes even when reported through the same result
-channel. A successful semantic check does not imply that every consumer can
-lower or execute that program.
+Errors are `MirError` values with an issue, primary span, and optional
+definition span. Unsupported HIR, missing semantic types, construction misuse,
+and invalid produced MIR are distinct causes even when reported through the
+same result channel. A successful semantic check does not imply that every
+consumer can lower or execute that program.
 
 ## Program, function, and block
 
-[The node definitions](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/nodes.rs) establish this shape:
+[The node definitions](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/nodes.rs)
+establish this shape:
 
 - `MirProgram` is a vector of `MirFunction` values. Function order gives stable
   rendering order; it is not the function-ID lookup table.
-- `MirFunction` has a `MirFunctionId`, optional source `DefId` and name, parameters,
-  locals, temporaries, blocks, return and optional alternate-exit types,
-  async/generator posture, shader stage, and span. A synthetic function may have
-  no source definition; that does not determine its device role or visibility.
-- `MirParam` binds a typed parameter to a local slot. Its `MirParamMode` retains
-  the parameter's access posture rather than making a backend rediscover it.
+- `MirFunction` has a `MirFunctionId`, optional source `DefId` and name,
+  parameters, locals, temporaries, blocks, return and optional alternate-exit
+  types, async/generator posture, shader stage, and span. A synthetic function
+  may have no source definition; that does not determine its device role or
+  visibility.
+- `MirParam` binds a typed parameter to a local slot. Its `MirParamMode`
+  retains the parameter's access posture rather than making a backend
+  rediscover it.
 - `MirBlock` has a `MirBlockId`, a sequence of statements, and **exactly one**
   `MirTerminator`. Block adjacency is not a control-flow edge.
 
@@ -61,8 +66,8 @@ temporaries, and value uses are interpreted in their function/block context.
 Do not cast an ID into a vector index and assume it identifies that element.
 `MirFunctionIndex` is the shared function lookup mechanism;
 `MirProgram::allocate_function_id` allocates `max + 1` with checked overflow.
-`MirFunction::block_by_id` checks its dense fast path and falls back to a search,
-so sparse or reordered block IDs remain meaningful.
+`MirFunction::block_by_id` checks its dense fast path and falls back to a
+search, so sparse or reordered block IDs remain meaningful.
 
 ## Places, operands, values, and statements
 
@@ -75,17 +80,18 @@ These types are deliberately different:
 | `MirValue` | A typed computation with a `MirValueId`, kind, type, and source span. |
 | `MirStatement` | An operation in the current block; it does not choose a CFG successor. |
 
-`MirValueKind` includes operand, closure, unary/binary, option, and tensor-extent
-computations. `MirStatementKind` separates assignment from ordinary calls,
-runtime calls, and aggregate construction. Calls can write to an optional
-destination; constructors write an aggregate into a place. A value's ID is not
-the destination's storage ID.
+`MirValueKind` includes operand, closure, unary/binary, option, and
+tensor-extent computations. `MirStatementKind` separates assignment from
+ordinary calls, runtime calls, and aggregate construction. Calls can write to
+an optional destination; constructors write an aggregate into a place. A
+value's ID is not the destination's storage ID.
 
 **Value ordering invariant:** a `MirOperand::Value` is usable only after its
 defining assignment has been processed in the **same block**. In
-[statement validation](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/stmt.rs), the value
-map is cleared for each block and populated after validating the assigned
-value. [Operand validation](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/value.rs)
+[statement validation](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/stmt.rs),
+the value map is cleared for each block and populated after validating the
+assigned value.
+[Operand validation](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/value.rs)
 rejects an unknown value ID. This is not cross-block SSA dominance. To carry a
 result across control-flow edges, the representation uses addressable locals
 or temporaries, not an earlier block's value ID.
@@ -109,9 +115,10 @@ evaluation sequencing, especially around effects, traps, and calls.
 A failable call is a terminator because it selects a normal or error edge. An
 ordinary statement call must not silently discard that split. The validator
 checks successor existence, branch/return/call typing, and CFG structure; see
-[stmt.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/stmt.rs). Use
-`terminator_successors` in [visit.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/visit.rs) rather
-than maintaining a private, incomplete edge enumerator.
+[stmt.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/stmt.rs).
+Use `terminator_successors` in
+[visit.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/visit.rs)
+rather than maintaining a private, incomplete edge enumerator.
 
 An illustrative control-flow sketch, **not dump syntax or a Rust constructor**:
 
@@ -130,7 +137,7 @@ because `then` precedes it in the block vector.
 `MirType` wraps a semantic `TypeId` and an optional `MirLayoutId`. Semantic
 identity comes from the matching type arena; a layout handle is not an inferred
 replacement type. Layout and physical representation helpers live in
-[layout.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/layout.rs).
+[layout.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/layout.rs).
 
 `MirValidationContext` carries the type table, layout table, optional interner,
 function signatures, external identities, struct/variant field maps and order,
@@ -143,11 +150,11 @@ The validator is split by obligation:
 
 | Checks | Implementation |
 | --- | --- |
-| Program/function declarations, statement destinations, calls/returns, CFG | [stmt.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/stmt.rs). |
-| Computations, operands, projections, call arguments, closures | [value.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/value.rs). |
-| Type validity and assignability helpers | [type.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/type.rs). |
-| Aggregate fields and element representation | [aggregate.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/aggregate.rs). |
-| Runtime intrinsic signatures and operation constraints | [intrinsic.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/intrinsic.rs). |
+| Program/function declarations, statement destinations, calls/returns, CFG | [stmt.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/stmt.rs). |
+| Computations, operands, projections, call arguments, closures | [value.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/value.rs). |
+| Type validity and assignability helpers | [type.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/type.rs). |
+| Aggregate fields and element representation | [aggregate.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/aggregate.rs). |
+| Runtime intrinsic signatures and operation constraints | [validate/intrinsic/](https://github.com/faberlang/faber/tree/main/crates/radix-mir/src/validate/intrinsic). |
 
 This is a navigation summary, not a claim that validation proves all dynamic
 properties. Validation is a well-formedness/type/structural boundary. Runtime
@@ -156,9 +163,9 @@ traps, target capability refusals, and host capability failures still exist.
 ## The `ValidatedMir` proof token
 
 `validate_program` checks a borrowed program/context and returns success or
-`MirValidationError` values. `ValidatedMir::new` consumes the program and context,
-runs validation, and constructs the owned token. Public runner/native-emission
-entry points take this token instead of arbitrary bare MIR.
+`MirValidationError` values. `ValidatedMir::new` consumes the program and
+context, runs validation, and constructs the owned token. Public execution and
+native-emission entry points take this token instead of arbitrary bare MIR.
 
 The token has no unrestricted mutable program accessor:
 
@@ -173,11 +180,12 @@ The token has no unrestricted mutable program accessor:
   constructor for arbitrary MIR.
 
 The implementation is in
-[validator.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/validator.rs). Explicit
-role-aware constructors additionally enforce device composition obligations.
-A transformed program must not retain a token for an older program snapshot.
+[validator.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/validator.rs).
+Explicit role-aware constructors additionally enforce device composition
+obligations. A transformed program must not retain a token for an older program
+snapshot.
 
-[validated_mir_reject.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/tests/validated_mir_reject.rs)
+[validated_mir_reject.rs](https://github.com/faberlang/faber/blob/main/crates/radix-mir/tests/validated_mir_reject.rs)
 constructs malformed programs to prove rejection, including missing block
 edges and invalid return forms. These tests are a useful companion to the
 positive lowering tests; acceptance alone cannot establish the rejection gate.
@@ -186,39 +194,53 @@ positive lowering tests; acceptance alone cannot establish the rejection gate.
 
 ### Package linking
 
-[Package MIR preparation](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/driver.rs) composes
-analysis, import linking, unit lowering, merging, and validation. The
-[linker](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/link.rs),
-[unit/merge lowering](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/lower.rs), and
-[remapper](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/remap.rs) preserve identities across
-independently allocated unit arenas. A numerical `TypeId`, `Symbol`, `DefId`, or
-function ID from one unit is not automatically valid in the merged program.
-Generic templates, closure metadata, display tokens, and device-origin facts
-must accompany the functions that need them.
+[Package MIR preparation](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/driver.rs)
+composes analysis, import linking, unit lowering, merging, and validation. The
+[linker](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/link.rs),
+[unit/merge lowering](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/lower.rs),
+and
+[remapper](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/remap.rs)
+preserve identities across independently allocated unit arenas. A numerical
+`TypeId`, `Symbol`, `DefId`, or function ID from one unit is not automatically
+valid in the merged program. Generic templates, closure metadata, display
+tokens, and device-origin facts must accompany the functions that need them.
 
 ### Portable images
 
-[radix-mir-fmir](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-fmir/src/lib.rs) owns the FMIR schema and
-TOML-text/postcard-binary codecs. Package image assembly and reconstruction live
-in [image.rs](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-program/src/mir/image.rs). Version/tag and wire
-integrity checks do not replace rebuilding the execution context and validating
-loaded MIR. Do not treat a text dump as the FMIR wire format.
+[radix-mir-fmir](https://github.com/faberlang/faber/blob/main/crates/radix-mir-fmir/src/lib.rs)
+owns the FMIR schema and TOML-text/postcard-binary codecs. Package image
+assembly and reconstruction live in
+[image.rs](https://github.com/faberlang/faber/blob/main/crates/radix-program/src/mir/image.rs).
+Version/tag and wire integrity checks do not replace rebuilding the execution
+context and validating loaded MIR. Do not treat a text dump as the FMIR wire
+format.
 
 ### Consumers
 
-- [radix-mir-runner](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-runner/src/lib.rs) interprets validated
-  MIR. `run_entry` uses the default kernel-refusal policy. Other entry points
-  carry explicit policies/limits; choosing a runner does not prove device
-  support. [Host](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-runner/src/host.rs) is its process-effect
-  seam, including diagnostic output and provider dispatch. Concrete hosts can
-  expose or refuse capabilities.
-- [radix-mir-clif](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-clif/src/emit.rs) accepts validated MIR
-  for object or JIT emission and applies its own capability classification.
-  [runtime/clif](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/runtime/clif/src/lib.rs) supplies host runtime symbols;
-  [product build](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/faber/src/package/clif_build.rs) and
-  [JIT orchestration](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/faber/src/package/clif_jit.rs) own linking or
-  in-process launch. Structurally valid MIR can still be outside this backend's
-  supported subset.
+- **Cranelift JIT and native objects (default execution):**
+  [radix-mir-clif](https://github.com/faberlang/faber/blob/main/crates/radix-mir-clif/src/emit.rs)
+  accepts `ValidatedMir` for object or JIT emission and applies its own
+  capability classification.
+  [runtime/clif](https://github.com/faberlang/faber/blob/main/runtime/clif/src/lib.rs)
+  supplies host runtime symbols;
+  [product build](https://github.com/faberlang/faber/blob/main/crates/faber/src/package/clif_build.rs)
+  and
+  [JIT orchestration](https://github.com/faberlang/faber/blob/main/crates/faber/src/package/clif_jit.rs)
+  own linking or in-process launch. Structurally valid MIR can still be outside
+  this backend's supported subset; a JIT compile decline fails closed with
+  `E0051` (exit 69) rather than falling back silently.
+- **Device kernel lowering (KIR):** device kernel functions in validated MIR
+  lower into KIR (`radix-kir-lower`) for Metal MSL, NVIDIA PTX, AMDGCN LLVM IR,
+  and multicore CPU Cranelift execution.
+- **Opt-in MIR interpreter:**
+  [radix-mir-interpreter](https://github.com/faberlang/faber/blob/main/crates/radix-mir-interpreter/src/lib.rs)
+  interprets `ValidatedMir` on top of the shared value/effect layer in
+  [radix-mir-values](https://github.com/faberlang/faber/blob/main/crates/radix-mir-values/src/lib.rs)
+  and its [Host](https://github.com/faberlang/faber/blob/main/crates/radix-mir-values/src/host.rs)
+  seam. The interpreter is compiled only in source builds with
+  `--features interpreter` and selected explicitly with `--device interpreter`.
+  `run_entry` uses the default kernel-refusal policy; concrete hosts can expose
+  or refuse capabilities.
 
 ## Debugging the boundary
 
@@ -227,11 +249,15 @@ Use the narrowest observation that distinguishes the failure:
 1. `faber check` failing: investigate front-end analysis first.
 2. `faber check --lower` failing: inspect the structured lowering/validation
    issue and source span; no execution is needed to reproduce a bad CFG.
-3. `faber mir` showing wrong sequencing or edges: investigate the producer in
-   `radix-mir-lower` and package transformations, not the runner.
-4. Correct MIR but wrong result: investigate runner operations, host effects, or
-   the native lowering, with the same program/context as the failing run.
-5. Failure only after serialization or linking: compare reconstructed arenas,
+3. `faber debug mir` showing wrong sequencing or edges: investigate the
+   producer in `radix-mir-lower` and package transformations, not the runtime.
+4. `faber run` exiting 69 with `E0051`: inspect the JIT decline reason in
+   `radix-mir-clif` (or test against an `--features interpreter` build with
+   `--device interpreter`).
+5. Correct MIR but wrong result: investigate Cranelift lowering, `runtime/clif`,
+   or `radix-mir-interpreter` / `radix-mir-values::Host` with the same
+   program/context as the failing run.
+6. Failure only after serialization or linking: compare reconstructed arenas,
    metadata, and validation, not just the printed function bodies.
 
 These commands are investigative suggestions, not execution proofs for this

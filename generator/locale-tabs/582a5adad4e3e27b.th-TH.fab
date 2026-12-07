@@ -1,0 +1,16 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน nihil_agit() → เปล่า {
+    กำหนด _ ? ← 0
+}
+
+เริ่ม {
+    กำหนด ข้อความ nomen ← "Marcus"
+    กำหนด อักขระ initialis ← 'M'
+    กำหนด i32 aetas ← 30
+    กำหนด ตรรกะ ready ← จริง
+    กำหนด รายการ<จํานวน> vacua_lista ← เซตว่าง
+    กำหนด จํานวน ∪ ไม่มี missing ← ขาดหาย
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.ความยาว(), missing หรือว่าง 0))
+}

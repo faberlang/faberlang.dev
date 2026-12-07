@@ -1,0 +1,37 @@
+décrire "modifiers" {
+    test "stable" étiquette "fast" {
+        affirmer vrai
+    }
+
+    test "every run" répéter 3 {
+        affirmer vrai
+    }
+
+    test "not written yet" prévu "waiting on parser" {
+        affirmer vrai
+    }
+
+    test "deferred" ignorer "covered by integration suite" {
+        affirmer vrai
+    }
+
+    test "known failure" échec {
+        affirmer faux paniquer "expected fail"
+    }
+
+    test "focused" seul {
+        affirmer vrai
+    }
+
+    test "bounded time" délai 5000 {
+        affirmer vrai
+    }
+
+    test "benchmark" mesurer {
+        affirmer 1 + 1 ≡ 2
+    }
+
+    test "ci only" uniquement "ci" {
+        affirmer vrai
+    }
+}

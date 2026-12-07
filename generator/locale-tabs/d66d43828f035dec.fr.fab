@@ -1,0 +1,14 @@
+importer de "norma:console"
+
+fonction primum(liste<entier> res) → entier ∪ rien {
+    si res.longueur() ≡ 0 alors retourner nul
+
+    retourner res[0]
+}
+
+principal {
+    soit chaîne ∪ entier mixed ← 7
+    soit liste<chaîne ∪ entier> both ← [1, "two", 3]
+    soit entier ∪ rien head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.longueur(), head coalescer 0))
+}

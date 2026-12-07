@@ -1,0 +1,26 @@
+importiere aus "norma:console"
+
+funktion parse(text raw) → ganzzahl ⇥ text {
+    wenn raw ≡ "" {
+        wirf "empty input"
+    }
+
+    rückgabe raw ↦ ganzzahl ⊥ 0
+}
+
+funktion duplum(text raw) → ganzzahl ⇥ text {
+    rückgabe parse(raw) * 2
+}
+
+start {
+    änderbar ganzzahl result ← 0
+
+    tue {
+        result ← duplum("21")
+    }
+    fange err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

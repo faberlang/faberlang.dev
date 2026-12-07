@@ -1,0 +1,18 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा संख्या limit ← 10
+    परिवर्तनीय संख्या count ← 0
+    बैठा पाठ status
+
+    count ← count + 1
+
+    यदि count ≺ limit {
+        status ← "running"
+    }
+    अन्यथा {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

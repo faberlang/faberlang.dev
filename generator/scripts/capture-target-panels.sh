@@ -55,9 +55,9 @@ FABER="${FABER:-faber}"
 echo "toolchain: $("$FABER" --version 2>/dev/null || echo unknown) at ${FABER}"
 
 # Application and systems lanes take ordinary programs; the device lanes need
-# an `@ nucleum` kernel, which is a different kind of source.
-HOST_TARGETS="rust ts go faber llvm-text wasm-text"
-DEVICE_TARGETS="wgsl-text metal-text"
+# a `nucleum` (kernel) declaration, which is a different kind of source.
+HOST_TARGETS="rust ts go c swift python faber wasm-text"
+DEVICE_TARGETS="metal-text ptx-text wgsl-text"
 HOST_PROGRAMS="tensores fallibilis collectiones"
 DEVICE_PROGRAMS="nucleum"
 

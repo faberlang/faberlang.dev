@@ -1,0 +1,16 @@
+função divide(inteiro a, inteiro b) → inteiro ⇥ texto {
+    se b ≡ 0 {
+        lance "division by zero"
+    }
+
+    retorne a / b
+}
+
+principal {
+    faça {
+        imprima divide(10, 2)
+    }
+    capture err {
+        alerte err
+    }
+}

@@ -1,0 +1,26 @@
+importer de "norma:console"
+
+principal {
+    mutable entier i ← 0
+
+    pendant i ≺ 3 {
+        i ← i + 1
+    }
+
+    mutable entier j ← 0
+
+    faire {
+        j ← j + 1
+    } pendant j ≺ 2
+
+    pour de [1, 2, 3, 4, 5] soit n {
+        si n ≡ 2 {
+            continuer
+        }
+        si n ≻ 3 {
+            rompre
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

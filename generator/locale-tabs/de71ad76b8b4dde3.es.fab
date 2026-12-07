@@ -1,0 +1,18 @@
+importar desde "norma:console"
+
+función gradus(entero score) → texto {
+    custodiar {
+        si score ≺ 0 {
+            devolver "invalid"
+        }
+        si score ≻ 100 {
+            devolver "invalid"
+        }
+    }
+
+    devolver cuando score ≽ 60 entonces "pass" sino "fail"
+}
+
+inicio {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

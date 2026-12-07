@@ -1,0 +1,16 @@
+importe de "norma:console"
+
+função nihil_agit() → vazio {
+    seja _ ? ← 0
+}
+
+principal {
+    seja texto nomen ← "Marcus"
+    seja caractere initialis ← 'M'
+    seja i32 aetas ← 30
+    seja booleano ready ← verdadeiro
+    seja lista<inteiro> vacua_lista ← vazio
+    seja inteiro ∪ nenhum missing ← nulo
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.comprimento(), missing coalesça 0))
+}

@@ -1,0 +1,19 @@
+importer de "norma:console"
+
+principal {
+    soit liste<entier> numeri ← [10, 20, 30]
+
+    pour de numeri soit n {
+        console.print("§"(n))
+    }
+
+    soit table<chaîne, chaîne> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    pour réf persona soit clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    pour de numeri {
+        console.print("tick")
+    }
+}

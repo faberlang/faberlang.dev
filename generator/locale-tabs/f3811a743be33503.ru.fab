@@ -1,0 +1,22 @@
+функция divide(целое a, целое b) → целое ⇥ текст {
+    требуй b ≢ 0 брось "division by zero"
+
+    верни a / b
+}
+
+функция exige_positivum(целое value) → целое ⇥ текст {
+    отклони value ≺ 0 брось "negative value"
+
+    верни value
+}
+
+функция bounded_step(целое count) → целое ⇥ текст {
+    если count ≡ 0 {
+        брось "zero step"
+    }
+    если count ≺ 0 {
+        паника "count must never be negative"
+    }
+
+    верни count
+}

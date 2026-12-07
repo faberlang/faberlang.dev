@@ -1,0 +1,8 @@
+import from "norma:console"
+
+main {
+    let wrapping<u8> wrapped ← 250
+    let saturating<u8, 0 ‥ 100> pct ← 95
+    let trapping<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

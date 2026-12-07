@@ -1,0 +1,22 @@
+nhập từ "norma:console"
+
+hàm load(số id) async → số ⇥ văn_bản {
+    yêu_cầu id ≻ 0 ném "invalid id"
+
+    trả id * 10
+}
+
+bắt_đầu async {
+    khả_biến số loaded ← 0
+
+    làm {
+        đặt lời_hứa<số ⇥ văn_bản> job ← load(4)
+        đặt số value ↢ job
+        loaded ← value
+    }
+    bắt err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

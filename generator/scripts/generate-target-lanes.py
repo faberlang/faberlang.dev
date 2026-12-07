@@ -76,8 +76,7 @@ TARGETS = {
         "lane": "hir",
         "emits": "Rust source",
         "fence": "rust",
-        "note": "HIR projection. The package product path compiles this through "
-                "Cargo.",
+        "note": "HIR projection. `faber build -t rust` compiles a full Cargo package.",
         "read": "Close to one-for-one with the source. That is the point of this "
                 "emitter: generated Rust is meant to be *read* and reviewed, so "
                 "it keeps the shape of the Faber it came from rather than "
@@ -88,7 +87,7 @@ TARGETS = {
         "lane": "hir",
         "emits": "TypeScript source",
         "fence": "ts",
-        "note": "HIR projection with file emission and end-to-end floors.",
+        "note": "HIR projection. `faber build -t ts` writes a self-contained Node project; `faber run --target ts` builds and runs it.",
         "read": "The largest expansion among the host languages, because Faber's "
                 "typed numerics and tensors have no TypeScript counterpart and "
                 "arrive as generated runtime scaffolding.",
@@ -98,11 +97,35 @@ TARGETS = {
         "lane": "hir",
         "emits": "Go source",
         "fence": "go",
-        "note": "HIR projection with file emission and end-to-end floors.",
+        "note": "HIR projection. `faber build -t go` writes a self-contained Go module; `faber run --target go` builds and runs it.",
         "read": "Go has no generics-free way to express some Faber types, so the "
                 "emitter materialises helpers the source never wrote. Borrow "
-                "modes (`de` / `in` / `ex`) erase here — they lower, but they do "
+                "modes (`ref` / `mut` / `own`) erase here — they lower, but they do "
                 "not survive as distinctions.",
+    },
+    "c": {
+        "label": "C",
+        "lane": "hir",
+        "emits": "C11 source",
+        "fence": "c",
+        "note": "Open-source HIR projection. `faber build -t c` emits one unit per module and links a native binary with the host C compiler.",
+        "read": "Readable C11 backed by the header-only runtime in `runtime/c/faber.h`, with unsupported constructs refused by name rather than silently miscompiled.",
+    },
+    "swift": {
+        "label": "Swift",
+        "lane": "hir",
+        "emits": "Swift source",
+        "fence": "swift",
+        "note": "HIR projection with single-file emission and `faber run --target swift`.",
+        "read": "Value-oriented Swift emission that keeps caller labels and structured error handling legible.",
+    },
+    "python": {
+        "label": "Python",
+        "lane": "hir",
+        "emits": "Python source",
+        "fence": "python",
+        "note": "HIR projection with single-file emission and `faber run --target python`.",
+        "read": "Readable Python for quick integration and prototyping against checked Faber semantics.",
     },
     "faber": {
         "label": "Faber",
@@ -119,45 +142,40 @@ TARGETS = {
                 "normalise to the canonical surface, which is how a program "
                 "written in one locale can be reviewed in another.",
     },
-    "llvm-text": {
-        "label": "LLVM IR",
-        "lane": "mir",
-        "emits": "LLVM IR text",
-        "fence": "llvm-text",
-        "note": "MIR staging text for external LLVM tools. Also the route CUDA "
-                "device programs take, via NVVM → PTX.",
-        "read": "The widest ratio on the site, and the least surprising one: SSA "
-                "form names every intermediate. Read it for what the compiler "
-                "knows about your program, not as something to maintain.",
-    },
     "wasm-text": {
         "label": "WebAssembly text",
         "lane": "mir",
         "emits": "WebAssembly text",
         "fence": "wasm-text",
-        "note": "WAT emission from the same MIR.",
+        "note": "WAT emission from checked MIR; `faber build -t wasm` emits a package-aware module set and link manifest.",
         "read": "A stack machine, so the arithmetic reads inside out. Useful as "
                 "a check on what actually crosses into a sandboxed runtime.",
-    },
-    "wgsl-text": {
-        "label": "WGSL",
-        "lane": "gpu",
-        "emits": "WGSL compute shader",
-        "fence": "wgsl-text",
-        "note": "WebGPU compute shader source.",
-        "read": "Bindings, workgroup declarations, and bounds guards that the "
-                "kernel never spells out. This is the case for writing kernels "
-                "in Faber: the source stays about the computation.",
     },
     "metal-text": {
         "label": "Metal",
         "lane": "gpu",
         "emits": "Metal MSL",
         "fence": "metal-text",
-        "note": "Apple GPU compute shader source (MSL).",
-        "read": "The same kernel, a different ABI. Compare it against the WGSL "
-                "beside it — one Faber function, two unrelated shading "
-                "languages, neither written by hand.",
+        "note": "Apple GPU compute shader source (MSL) from KIR; executed in process via `faber run --device metal`.",
+        "read": "Buffer bindings, threadgroup indexing, and bounds guards generated from one `kernel` declaration. Compare it beside the PTX output below.",
+    },
+    "ptx-text": {
+        "label": "CUDA PTX",
+        "lane": "gpu",
+        "emits": "NVIDIA PTX",
+        "fence": "text",
+        "note": "NVIDIA PTX assembly printed directly from KIR (no LLVM/clang/nvcc); executed in process via `faber run --device cuda`.",
+        "read": "Direct PTX emission targeting `sm_80+` that the NVIDIA driver JIT-compiles straight to GPU SASS, with zero CUDA toolkit dependency.",
+    },
+    "wgsl-text": {
+        "label": "WGSL",
+        "lane": "gpu",
+        "emits": "WGSL compute shader",
+        "fence": "wgsl-text",
+        "note": "WebGPU compute shader source (emit-only validation surface in 1.32).",
+        "read": "Bindings, workgroup declarations, and bounds guards that the "
+                "kernel never spells out. This is the case for writing kernels "
+                "in Faber: the source stays about the computation.",
     },
 }
 
@@ -180,18 +198,23 @@ LANES = {
         "short": "MIR",
         "kind": "the systems lane",
         "order": 62,
-        "blurb": "MIR is where meaning takes execution-shaped form: lower-level "
-                 "targets, validation surfaces, and package runtimes.",
-        "detail": "Expect large expansion ratios here and do not read them as "
-                  "waste. An IR names every intermediate value on purpose.",
+        "blurb": "MIR is where meaning takes execution-shaped form: Cranelift "
+                 "native (`clif`) and in-memory JIT (`clif-jit`, the default for "
+                 "`faber build`, `faber run`, `faber test`, and `fsh`), plus "
+                 "WebAssembly text (`wasm-text`) and Racket `sexp` validation.",
+        "detail": "Cranelift compiles directly to host machine code (relocatable "
+                  "object files or in-memory JIT), so it has no text dump panel "
+                  "below; WebAssembly text shows the lowered MIR form in readable "
+                  "stack-machine syntax.",
     },
     "gpu": {
-        "title": "GPU — the device lane",
+        "title": "GPU — the device lane (KIR)",
         "short": "GPU",
         "kind": "the device lane",
         "order": 63,
-        "blurb": "A `kernel` declaration is a compute kernel. The device "
-                 "lane links the compiler to real Metal and CUDA execution.",
+        "blurb": "A `kernel` declaration lowers through KIR (Kernel IR) to "
+                 "in-process CPU, Metal, CUDA (direct PTX), and AMD (HIP) "
+                 "device sessions, plus WGSL compute shader text.",
         "detail": "The shader text below is the lowering surface. Real device "
                   "execution — `faber run --device metal|cuda` — is the "
                   "narrower product proof, recorded in the "
@@ -623,20 +646,24 @@ def render_index() -> str:
         lines.append("")
 
     lines += [
-        "## Other lanes {#other-lanes}",
+        "## Other lanes & execution routes {#other-lanes}",
         "",
-        "Three more compiler lanes carry no source-text target of their own "
-        "and so have no page here: **Locale** renders reader spellings (see "
-        "[reader locales](/localization.html)), **AIR** is the autograd "
-        "surface between typed HIR and MIR, and **Packaging** produces the "
-        "FHIR and FMIR artifacts a package ships.",
+        "Several compiler lanes compile directly to native code, binary IR, or "
+        "in-process device sessions rather than text panels:",
         "",
-        "This is the honest target list: a page exists only for a lane the "
-        "compiler exposes as a text target. There is no CUDA page — CUDA "
-        "device programs are produced on the NVVM → PTX path and run with "
-        "`faber run --device cuda`, not emitted as source text. The "
-        "[target matrix](/toolchain/target-matrix.html) measures a few more "
-        "emit surfaces than the site gives pages to.",
+        "- **Cranelift (`clif` / `clif-jit`)** — the default native object "
+        "compiler for `faber build` and default in-memory JIT for `faber run`, "
+        "`faber test`, and `fsh` (`faber shell`).",
+        "- **AIR (`stablehlo`)** — the autograd and fusion IR between typed HIR "
+        "and MIR, emitting StableHLO MLIR via `faber emit -t stablehlo`.",
+        "- **Device sessions (`--device cpu|metal|cuda|amd`)** — KIR-backed "
+        "kernel execution on CPU workers, Apple Metal, NVIDIA CUDA (direct PTX), "
+        "and AMD HIP.",
+        "- **Packaging (`fhir`)** — portable analyzed-HIR package envelopes via "
+        "`faber build -t fhir`, plus inspectable IR dumps (`-t hir`, `-t mir`, "
+        "`-t kir`).",
+        "- **Reader locales** — renders the same program across thirteen reader "
+        "surfaces (see [reader locales](/language/reader-locales.html)).",
         "",
         "## The scenarios {#scenarios}",
         "",

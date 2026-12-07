@@ -1,0 +1,13 @@
+importa ex "norma:console"
+
+incipit {
+    sit lista<numerus> xs ← [1, 2, 3, 4, 5, 6]
+
+    itera ex xs sit n dum n ≺ 5 si n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    itera ex xs sit n donec n ≡ 4 {
+        console.print("§"(n))
+    }
+}

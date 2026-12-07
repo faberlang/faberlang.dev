@@ -1,0 +1,10 @@
+principal {
+    soit i32 narrow ← 7 ∷ i32
+    soit u64 wide ← 255 ∷ u64
+    soit f32 single ← 1.5 ∷ f32
+    soit u128 big ← 1000000
+    soit _ ? ← narrow
+    soit _ ? ← wide
+    soit _ ? ← single
+    soit _ ? ← big
+}

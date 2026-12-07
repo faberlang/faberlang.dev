@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+دالة nihil_agit() → فراغ {
+    ليكن _ ? ← 0
+}
+
+بداية {
+    ليكن نص nomen ← "Marcus"
+    ليكن حرف initialis ← 'M'
+    ليكن i32 aetas ← 30
+    ليكن منطقي ready ← صواب
+    ليكن قائمة<عدد> vacua_lista ← فارغ
+    ليكن عدد ∪ لاشيء missing ← غائب
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.طول(), missing عوض 0))
+}

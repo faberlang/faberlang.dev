@@ -1,0 +1,20 @@
+импорт из "norma:console"
+
+интерфейс Mensurabilis {
+    константа размер N
+    функция capax() → целое
+}
+
+класс Capsa<T, размер K> реализует Mensurabilis {
+    константа размер N = K
+    пусть T datum
+
+    функция capax() → целое {
+        верни Capsa.N
+    }
+}
+
+начало {
+    пусть _ c ← Capsa<целое, размер 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

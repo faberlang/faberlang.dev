@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+دالة divide(عدد a, عدد b) → عدد ⇥ نص {
+    إذا b ≡ 0 {
+        ارم "division by zero"
+    }
+
+    أعد a / b
+}
+
+بداية {
+    ليكن عدد safe ← divide(10, 0) ⊥ 0
+    ليكن عدد ∪ لاشيء maybe ← غائب
+    ليكن عدد present ← maybe عوض 42
+    console.print("§ §"(safe, present))
+}

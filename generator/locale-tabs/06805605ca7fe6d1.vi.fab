@@ -1,0 +1,9 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt _ nomen ← "Marcus"
+    đặt _ numeri ← [1, 2, 3]
+    đặt số ? ← 99
+    đặt tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.độ_dài(), vec[2]))
+}

@@ -1,0 +1,14 @@
+função summa(lista<inteiro> numeri) → inteiro {
+    mutável inteiro total ← 0
+
+    para de numeri seja n {
+        total ← total + n
+    }
+
+    retorne total
+}
+
+principal {
+    seja lista<inteiro> valores ← [1, 2, 3, 4, 5]
+    imprima summa(valores)
+}

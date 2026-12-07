@@ -1,0 +1,16 @@
+导入 取自 "norma:console"
+
+类型 Nomen = 文本
+
+类型 Puncta = 列表<整数>
+
+类 Persona {
+    设 Nomen nomen
+    设 整数 aetas
+}
+
+入口 {
+    设 Puncta p ← [1, 2, 3]
+    设 _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.长度()))
+}

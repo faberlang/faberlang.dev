@@ -1,0 +1,7 @@
+importer de "norma:console"
+
+principal {
+    soit i32 narrow ← 7
+    soit entier widened ← narrow ∷ entier
+    console.print("§"(widened))
+}

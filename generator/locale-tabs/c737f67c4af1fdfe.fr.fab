@@ -1,0 +1,14 @@
+fonction summa(liste<entier> numeri) → entier {
+    mutable entier total ← 0
+
+    pour de numeri soit n {
+        total ← total + n
+    }
+
+    retourner total
+}
+
+principal {
+    soit liste<entier> valores ← [1, 2, 3, 4, 5]
+    afficher summa(valores)
+}

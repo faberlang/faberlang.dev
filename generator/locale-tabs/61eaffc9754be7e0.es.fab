@@ -1,0 +1,23 @@
+importar desde "norma:console"
+
+inicio {
+    sea texto[8] tag ← "hello"
+    sea ascii plain ↤ "abc"
+    sea ascii[8] code ↤ plain
+    sea lista<entero, [1 … 4]> bounded ← [10, 20]
+    sea lb8 raw ← [1, 2]
+
+    mutable lista<entero> xs ← [3, 1, 2]
+    xs.insertar(1, 9)
+    xs.permutar(0, 1)
+    sea entero idx ← xs.bisecar(2)
+    sea entero ∪ nada pos ← xs.posición(función (entero v) captura → booleano ∴ v ≡ 9)
+    sea lista<texto> parts ← ["a", "b", "c"]
+    sea texto joined ← parts.une("-")
+
+    sea conjunto<entero> s1 ↤ [1, 2]
+    sea conjunto<entero> s2 ↤ [1, 2, 3]
+    sea booleano is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.primero(), raw.longitud(), idx, pos suplir (-1), joined, is_sub))
+}

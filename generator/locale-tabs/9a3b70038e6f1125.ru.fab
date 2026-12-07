@@ -1,0 +1,17 @@
+импорт из "norma:console"
+
+начало {
+    пусть целое n ← 2
+
+    выбери n {
+        случай 1, 2 {
+            console.print("small")
+        }
+        случай 3 {
+            console.print("three")
+        }
+        прочее {
+            console.print("many")
+        }
+    }
+}

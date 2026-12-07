@@ -1,0 +1,17 @@
+importer de "norma:console"
+
+classe Punctum {
+    constante entier DIMENSIO = 2
+    soit entier x
+    mutable entier y
+
+    fonction summa() → entier {
+        retourner soi.x + soi.y
+    }
+}
+
+principal {
+    mutable _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

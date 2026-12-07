@@ -1,0 +1,19 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด รายการ<จํานวน> numeri ← [10, 20, 30]
+
+    วน ออก numeri กำหนด n {
+        console.print("§"(n))
+    }
+
+    กำหนด ตาราง<ข้อความ, ข้อความ> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    วน จาก persona กำหนด clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    วน ออก numeri {
+        console.print("tick")
+    }
+}

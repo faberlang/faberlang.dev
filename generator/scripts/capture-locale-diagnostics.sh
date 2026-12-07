@@ -33,8 +33,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 # Ordered join, same as agent_locales.PACK_COLUMNS. English first; Latin second
-# as one locale among eight.
-LOCALES=(en la ar hi th-TH vi zh-Hans zh-Hant)
+# as one locale among thirteen.
+LOCALES=(en la ar de es fr hi pt-BR ru th-TH vi zh-Hans zh-Hant)
 
 # Reader packs. A normal checkout has them one directory up from the repo; a
 # git worktree does not, so the workspace fallback is next. Override either way
@@ -77,8 +77,8 @@ mkdir -p "$OUT"
 # stops at the same place, so the failure is identical everywhere.
 cat > "$FIXTURE" <<'FAB'
 # The closing quote is missing, so the string literal runs to the end of the
-# line. Every reader pack renders the same LEX001 in its own language.
-fixum textus nuntius ← "Salve, munde!
+# line. Every reader pack renders the same E0064 in its own language.
+fixum textus nuntius = "Salve, munde!
 FAB
 
 echo "toolchain: $("$FABER" --version 2>/dev/null || echo unknown) at ${FABER}"
@@ -96,13 +96,13 @@ for loc in "${LOCALES[@]}"; do
     # absolute path would differ between a checkout and a worktree, and a
     # capture that changes with the directory it ran in is not a capture.
     set +e
-    (cd "$REPO" && "$FABER" check --locale "$loc" \
+    (cd "$REPO" && "$FABER" check --locale la --diagnostics-locale "$loc" \
         "generator/locale-captures/error.fab") 2>&1 \
         | sed "s|${REPO}/||g" > "${OUT}/${loc}.txt"
     set -e
 
-    if [ ! -s "${OUT}/${loc}.txt" ] || ! grep -q 'LEX001' "${OUT}/${loc}.txt"; then
-        echo "  ${loc} — FAILED to capture a LEX001 diagnostic" >&2
+    if [ ! -s "${OUT}/${loc}.txt" ] || ! grep -q 'E0064' "${OUT}/${loc}.txt"; then
+        echo "  ${loc} — FAILED to capture an E0064 diagnostic" >&2
         exit 1
     fi
     installed=$((installed + 1))

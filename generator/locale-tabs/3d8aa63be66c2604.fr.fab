@@ -1,0 +1,15 @@
+importer de "norma:console"
+
+principal {
+    soit i128 wide_i ← 100
+    soit u128 wide_u ← 100
+    soit b128 wide_b ↤ wide_u
+    soit signé[24] s24 ← -5
+    soit non_signé[12] u12 ← 4095
+    soit bits[12] b12 ↤ u12
+    soit flottant[0, 8, 0] ocp ↤ 2.0
+    soit décimal[2] price ← 19.95
+    soit cf64 z ← 3.0 + 4.0 ⅈ
+    soit f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

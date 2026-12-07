@@ -1,0 +1,16 @@
+import from "norma:console"
+
+fn divide(int a, int b) → int ⇥ string {
+    if b ≡ 0 {
+        throw "division by zero"
+    }
+
+    return a / b
+}
+
+main {
+    let int safe ← divide(10, 0) ⊥ 0
+    let int ∪ none maybe ← null
+    let int present ← maybe coalesce 42
+    console.print("§ §"(safe, present))
+}

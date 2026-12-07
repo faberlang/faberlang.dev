@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faber Romanus — a programming language models write well, in the language you read</title>
-<meta name="description" content="Faber Romanus is a statically typed programming language for coding agents and human authors: a mechanical grammar, explicit generic types and math-oriented operators, rendered in eight reader-pack surfaces and compiled to Rust, TypeScript, Go, Swift and more.">
+<meta name="description" content="Faber Romanus is a statically typed programming language for coding agents and human authors: a mechanical grammar, explicit generic types and math-oriented operators, rendered in thirteen reader-pack surfaces and compiled to native Cranelift, Rust, TypeScript, Go, C, Swift and more.">
 <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://faberlang.dev/">
 <link rel="stylesheet" href="/speculum.css">
 <meta property="og:title" content="Faber Romanus — a programming language models write well, in the language you read">
-<meta property="og:description" content="Faber Romanus is a statically typed programming language for coding agents and human authors: a mechanical grammar, explicit generic types and math-oriented operators, rendered in eight reader-pack surfaces and compiled to Rust, TypeScript, Go, Swift and more.">
+<meta property="og:description" content="Faber Romanus is a statically typed programming language for coding agents and human authors: a mechanical grammar, explicit generic types and math-oriented operators, rendered in thirteen reader-pack surfaces and compiled to native Cranelift, Rust, TypeScript, Go, C, Swift and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faberlang.dev/">
 <meta property="og:image" content="https://faberlang.dev/images/triga-budapest.png">
@@ -25,7 +25,7 @@
   <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
   <span class="lbl l1">Faber · 1.32.0</span><span class="lbl l2" id="hud-clock">UTC --:--:--</span>
   <i class="ruler"></i>
-  <div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>Faber 1.32.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>344 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div><div class="ticker-group"><span>Faber 1.32.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>8 reader locales</span><i></i><span>20 targets</span><i></i><span>344 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div></div></div>
+  <div class="ticker"><div class="ticker-track"><div class="ticker-group"><span>Faber 1.32.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>13 reader locales</span><i></i><span>16 targets</span><i></i><span>344 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div><div class="ticker-group"><span>Faber 1.32.0</span><i></i><span>MIT OR Apache-2.0</span><i></i><span>13 reader locales</span><i></i><span>16 targets</span><i></i><span>344 grammar productions</span><i></i><span>No accounts</span><i></i><span>Experimental through version 1</span><i></i><span>System fonts · zero external requests</span><i></i></div></div></div>
 </div>
 
 <header class="site-top">
@@ -54,10 +54,10 @@
       <div class="rule" aria-hidden="true"></div>
       <p class="subhook">
         Faber Romanus has a clear mechanical grammar, explicit static and generic types,
-        and math-oriented operators. The same program renders in eight reader
-        pack surfaces, and compiles to Rust, TypeScript, Go, Swift and
-        more — so a library you write once can go into the project you already
-        have.
+        and math-oriented operators. The same program renders in thirteen reader
+        pack surfaces, runs in memory via Cranelift JIT, and compiles to native
+        executables, Rust, TypeScript, Go, C, Swift and more — so a library you
+        write once can go into the project you already have.
       </p>
       <p class="fl-no-model">
         No model? <a href="/en-US/start/#without-a-model">Install and run it yourself</a>
@@ -91,10 +91,10 @@
     </section>
 
     <p class="fl-open-source">
-      The compiler front end, runner, standard library, and grammar are open
-      source under <strong>MIT OR Apache-2.0</strong>. The official release
-      also carries code generators that are not in the public source. Faber is
-      experimental through version 1.
+      The compiler front end, Cranelift and C codegens, standard library, and
+      grammar are open source under <strong>MIT OR Apache-2.0</strong>. The
+      official release also carries additional code generators that are not in
+      the public source. Faber is experimental through version 1.
     </p>
   </section>
 
@@ -108,14 +108,21 @@
     <div class="fdt-tabs" role="tablist" aria-label="Reader locale">
     <button class="fdt-tab" role="tab" id="fl-loc-t-en" data-panel="fl-loc-p-en" data-name="English" aria-controls="fl-loc-p-en" title="en" aria-selected="true" tabindex="0">English</button>
     <button class="fdt-tab" role="tab" id="fl-loc-t-la" data-panel="fl-loc-p-la" data-name="Latin" aria-controls="fl-loc-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-ar" data-panel="fl-loc-p-ar" data-name="العربية" aria-controls="fl-loc-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-de" data-panel="fl-loc-p-de" data-name="Deutsch" aria-controls="fl-loc-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-es" data-panel="fl-loc-p-es" data-name="Español" aria-controls="fl-loc-p-es" title="es" aria-selected="false" tabindex="-1">Español</button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-fr" data-panel="fl-loc-p-fr" data-name="Français" aria-controls="fl-loc-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-hi" data-panel="fl-loc-p-hi" data-name="हिन्दी" aria-controls="fl-loc-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-pt-BR" data-panel="fl-loc-p-pt-BR" data-name="Português" aria-controls="fl-loc-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-ru" data-panel="fl-loc-p-ru" data-name="Русский" aria-controls="fl-loc-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button>
     <button class="fdt-tab" role="tab" id="fl-loc-t-th-TH" data-panel="fl-loc-p-th-TH" data-name="ภาษาไทย" aria-controls="fl-loc-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button>
+    <button class="fdt-tab" role="tab" id="fl-loc-t-vi" data-panel="fl-loc-p-vi" data-name="Tiếng Việt" aria-controls="fl-loc-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button>
     <button class="fdt-tab" role="tab" id="fl-loc-t-zh-Hans" data-panel="fl-loc-p-zh-Hans" data-name="简体中文" aria-controls="fl-loc-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button>
     <button class="fdt-tab" role="tab" id="fl-loc-t-zh-Hant" data-panel="fl-loc-p-zh-Hant" data-name="繁體中文" aria-controls="fl-loc-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button>
-    <button class="fdt-tab" role="tab" id="fl-loc-t-vi" data-panel="fl-loc-p-vi" data-name="Tiếng Việt" aria-controls="fl-loc-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button>
-    <button class="fdt-tab" role="tab" id="fl-loc-t-ar" data-panel="fl-loc-p-ar" data-name="العربية" aria-controls="fl-loc-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button>
-    <button class="fdt-tab" role="tab" id="fl-loc-t-hi" data-panel="fl-loc-p-hi" data-name="हिन्दी" aria-controls="fl-loc-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button>
     </div>
-    <div class="fdt-panel active" id="fl-loc-p-en" role="tabpanel" aria-labelledby="fl-loc-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface — the base spelling for everyday source</span></div><pre><code class="lang-faber locale=en">class Span {
+    <div class="fdt-panel active" id="fl-loc-p-en" role="tabpanel" aria-labelledby="fl-loc-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface — the base spelling for everyday source</span></div><pre><code class="lang-faber locale=en">import from &quot;norma:console&quot;
+
+class Span {
     let f64 low
     let f64 high
 
@@ -128,17 +135,19 @@
     }
 }
 
-fn choose&lt;T&gt;(bool first, T a, T b) → T {
-    return first ✓ a ✗ b
+fn choose&lt;T&gt;(bool first, T left, T right) → T {
+    return first ✓ left ✗ right
 }
 
 main {
-    let Span bytes ← Span { low = 0.0, high = 255.0 }
-    print bytes.center()
-    print choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    print -7 / 2
+    let Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
 }</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-la" role="tabpanel" aria-labelledby="fl-loc-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— Latin — the classical surface the language is named for</span></div><pre><code class="lang-faber locale=la">genus Span {
+    <div class="fdt-panel" id="fl-loc-p-la" role="tabpanel" aria-labelledby="fl-loc-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— Latin — the classical surface the language is named for</span></div><pre><code class="lang-faber locale=la">importa ex &quot;norma:console&quot;
+
+genus Span {
     sit f64 low
     sit f64 high
 
@@ -151,109 +160,19 @@ main {
     }
 }
 
-functio choose&lt;T&gt;(bivalens first, T a, T b) → T {
-    redde first ✓ a ✗ b
+functio choose&lt;T&gt;(bivalens first, T left, T right) → T {
+    redde ubi first ergo left secus right
 }
 
 incipit {
-    sit Span bytes ← Span { low = 0.0, high = 255.0 }
-    nota bytes.center()
-    nota choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    nota -7 / 2
+    sit Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
 }</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-th-TH" role="tabpanel" aria-labelledby="fl-loc-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai — spaceless script</span></div><pre class="th"><code class="lang-faber locale=th-TH">ชนิด Span {
-    กำหนด f64 low
-    กำหนด f64 high
+    <div class="fdt-panel" id="fl-loc-p-ar" role="tabpanel" aria-labelledby="fl-loc-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic — right-to-left, bidi isolated</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar">استورد من &quot;norma:console&quot;
 
-    ฟังก์ชัน contains(f64 x) → ตรรกะ {
-        คืน ตัวฉัน.low ≼ x และ x ≼ ตัวฉัน.high
-    }
-
-    ฟังก์ชัน center() → f64 {
-        คืน (ตัวฉัน.low + ตัวฉัน.high) ÷ 2.0
-    }
-}
-
-ฟังก์ชัน choose&lt;T&gt;(ตรรกะ first, T a, T b) → T {
-    คืน first ✓ a ✗ b
-}
-
-เริ่ม {
-    กำหนด Span bytes ← Span { low = 0.0, high = 255.0 }
-    บันทึก bytes.center()
-    บันทึก choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    บันทึก -7 / 2
-}</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-zh-Hans" role="tabpanel" aria-labelledby="fl-loc-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans">类 Span {
-    设 f64 low
-    设 f64 high
-
-    函数 contains(f64 x) → 布尔 {
-        返回 自身.low ≼ x 且 x ≼ 自身.high
-    }
-
-    函数 center() → f64 {
-        返回 (自身.low + 自身.high) ÷ 2.0
-    }
-}
-
-函数 choose&lt;T&gt;(布尔 first, T a, T b) → T {
-    返回 first ✓ a ✗ b
-}
-
-入口 {
-    设 Span bytes ← Span { low = 0.0, high = 255.0 }
-    显示 bytes.center()
-    显示 choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    显示 -7 / 2
-}</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-zh-Hant" role="tabpanel" aria-labelledby="fl-loc-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant">類型 Span {
-    設為 f64 low
-    設為 f64 high
-
-    函式 contains(f64 x) → 布林 {
-        傳回 自身.low ≼ x 且 x ≼ 自身.high
-    }
-
-    函式 center() → f64 {
-        傳回 (自身.low + 自身.high) ÷ 2.0
-    }
-}
-
-函式 choose&lt;T&gt;(布林 first, T a, T b) → T {
-    傳回 first ✓ a ✗ b
-}
-
-入口 {
-    設為 Span bytes ← Span { low = 0.0, high = 255.0 }
-    註記 bytes.center()
-    註記 choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    註記 -7 / 2
-}</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-vi" role="tabpanel" aria-labelledby="fl-loc-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi">kiểu Span {
-    đặt f64 low
-    đặt f64 high
-
-    hàm contains(f64 x) → logic {
-        trả tôi.low ≼ x và x ≼ tôi.high
-    }
-
-    hàm center() → f64 {
-        trả (tôi.low + tôi.high) ÷ 2.0
-    }
-}
-
-hàm choose&lt;T&gt;(logic first, T a, T b) → T {
-    trả first ✓ a ✗ b
-}
-
-bắt_đầu {
-    đặt Span bytes ← Span { low = 0.0, high = 255.0 }
-    ghi_chú bytes.center()
-    ghi_chú choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    ghi_chú -7 / 2
-}</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-ar" role="tabpanel" aria-labelledby="fl-loc-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic — right-to-left, bidi isolated</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar">صنف Span {
+صنف Span {
     ليكن f64 low
     ليكن f64 high
 
@@ -266,17 +185,94 @@ bắt_đầu {
     }
 }
 
-دالة choose&lt;T&gt;(منطقي first, T a, T b) → T {
-    أعد first ✓ a ✗ b
+دالة choose&lt;T&gt;(منطقي first, T left, T right) → T {
+    أعد عندما first إذن left وإلا right
 }
 
 بداية {
-    ليكن Span bytes ← Span { low = 0.0, high = 255.0 }
-    اعرض bytes.center()
-    اعرض choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    اعرض -7 / 2
+    ليكن Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
 }</code></pre></div>
-    <div class="fdt-panel" id="fl-loc-p-hi" role="tabpanel" aria-labelledby="fl-loc-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi — Devanagari</span></div><pre class="hi"><code class="lang-faber locale=hi">वर्ग Span {
+    <div class="fdt-panel" id="fl-loc-p-de" role="tabpanel" aria-labelledby="fl-loc-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de">importiere aus &quot;norma:console&quot;
+
+klasse Span {
+    sei f64 low
+    sei f64 high
+
+    funktion contains(f64 x) → boolesch {
+        rückgabe selbst.low ≼ x und x ≼ selbst.high
+    }
+
+    funktion center() → f64 {
+        rückgabe (selbst.low + selbst.high) ÷ 2.0
+    }
+}
+
+funktion choose&lt;T&gt;(boolesch first, T left, T right) → T {
+    rückgabe falls first dann left sonst right
+}
+
+start {
+    sei Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-es" role="tabpanel" aria-labelledby="fl-loc-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es">importar desde &quot;norma:console&quot;
+
+clase Span {
+    sea f64 low
+    sea f64 high
+
+    función contains(f64 x) → booleano {
+        devolver propio.low ≼ x y x ≼ propio.high
+    }
+
+    función center() → f64 {
+        devolver (propio.low + propio.high) ÷ 2.0
+    }
+}
+
+función choose&lt;T&gt;(booleano first, T left, T right) → T {
+    devolver cuando first entonces left sino right
+}
+
+inicio {
+    sea Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-fr" role="tabpanel" aria-labelledby="fl-loc-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr">importer de &quot;norma:console&quot;
+
+classe Span {
+    soit f64 low
+    soit f64 high
+
+    fonction contains(f64 x) → booléen {
+        retourner soi.low ≼ x et x ≼ soi.high
+    }
+
+    fonction center() → f64 {
+        retourner (soi.low + soi.high) ÷ 2.0
+    }
+}
+
+fonction choose&lt;T&gt;(booléen first, T left, T right) → T {
+    retourner quand first alors left sinon right
+}
+
+principal {
+    soit Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-hi" role="tabpanel" aria-labelledby="fl-loc-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi — Devanagari</span></div><pre class="hi"><code class="lang-faber locale=hi">आयात सेवन &quot;norma:console&quot;
+
+वर्ग Span {
     बैठा f64 low
     बैठा f64 high
 
@@ -289,15 +285,165 @@ bắt_đầu {
     }
 }
 
-फलन choose&lt;T&gt;(तार्किक first, T a, T b) → T {
-    लौटाओ first ✓ a ✗ b
+फलन choose&lt;T&gt;(तार्किक first, T left, T right) → T {
+    लौटाओ जब first अतः left अन्यथा right
 }
 
 आरंभ {
-    बैठा Span bytes ← Span { low = 0.0, high = 255.0 }
-    दिखाओ bytes.center()
-    दिखाओ choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)
-    दिखाओ -7 / 2
+    बैठा Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-pt-BR" role="tabpanel" aria-labelledby="fl-loc-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR">importe de &quot;norma:console&quot;
+
+classe Span {
+    seja f64 low
+    seja f64 high
+
+    função contains(f64 x) → booleano {
+        retorne próprio.low ≼ x e x ≼ próprio.high
+    }
+
+    função center() → f64 {
+        retorne (próprio.low + próprio.high) ÷ 2.0
+    }
+}
+
+função choose&lt;T&gt;(booleano first, T left, T right) → T {
+    retorne quando first então left senão right
+}
+
+principal {
+    seja Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-ru" role="tabpanel" aria-labelledby="fl-loc-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian — Cyrillic</span></div><pre><code class="lang-faber locale=ru">импорт из &quot;norma:console&quot;
+
+класс Span {
+    пусть f64 low
+    пусть f64 high
+
+    функция contains(f64 x) → булево {
+        верни сам.low ≼ x и x ≼ сам.high
+    }
+
+    функция center() → f64 {
+        верни (сам.low + сам.high) ÷ 2.0
+    }
+}
+
+функция choose&lt;T&gt;(булево first, T left, T right) → T {
+    верни когда first тогда left иначе right
+}
+
+начало {
+    пусть Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-th-TH" role="tabpanel" aria-labelledby="fl-loc-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai — spaceless script</span></div><pre class="th"><code class="lang-faber locale=th-TH">นำเข้า ออก &quot;norma:console&quot;
+
+ชนิด Span {
+    กำหนด f64 low
+    กำหนด f64 high
+
+    ฟังก์ชัน contains(f64 x) → ตรรกะ {
+        คืน ตัวฉัน.low ≼ x และ x ≼ ตัวฉัน.high
+    }
+
+    ฟังก์ชัน center() → f64 {
+        คืน (ตัวฉัน.low + ตัวฉัน.high) ÷ 2.0
+    }
+}
+
+ฟังก์ชัน choose&lt;T&gt;(ตรรกะ first, T left, T right) → T {
+    คืน เมื่อ first ดังนั้น left มิฉะนั้น right
+}
+
+เริ่ม {
+    กำหนด Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-vi" role="tabpanel" aria-labelledby="fl-loc-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi">nhập từ &quot;norma:console&quot;
+
+kiểu Span {
+    đặt f64 low
+    đặt f64 high
+
+    hàm contains(f64 x) → logic {
+        trả tôi.low ≼ x và x ≼ tôi.high
+    }
+
+    hàm center() → f64 {
+        trả (tôi.low + tôi.high) ÷ 2.0
+    }
+}
+
+hàm choose&lt;T&gt;(logic first, T left, T right) → T {
+    trả khi first do_đó left khác right
+}
+
+bắt_đầu {
+    đặt Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-zh-Hans" role="tabpanel" aria-labelledby="fl-loc-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans">导入 取自 &quot;norma:console&quot;
+
+类 Span {
+    设 f64 low
+    设 f64 high
+
+    函数 contains(f64 x) → 布尔 {
+        返回 自身.low ≼ x 且 x ≼ 自身.high
+    }
+
+    函数 center() → f64 {
+        返回 (自身.low + 自身.high) ÷ 2.0
+    }
+}
+
+函数 choose&lt;T&gt;(布尔 first, T left, T right) → T {
+    返回 每当 first 则 left 否则 right
+}
+
+入口 {
+    设 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
+}</code></pre></div>
+    <div class="fdt-panel" id="fl-loc-p-zh-Hant" role="tabpanel" aria-labelledby="fl-loc-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant">匯入 取自 &quot;norma:console&quot;
+
+類型 Span {
+    設為 f64 low
+    設為 f64 high
+
+    函式 contains(f64 x) → 布林 {
+        傳回 自身.low ≼ x 且 x ≼ 自身.high
+    }
+
+    函式 center() → f64 {
+        傳回 (自身.low + 自身.high) ÷ 2.0
+    }
+}
+
+函式 choose&lt;T&gt;(布林 first, T left, T right) → T {
+    傳回 每當 first 則 left 否則 right
+}
+
+入口 {
+    設為 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print(&quot;§&quot;(bytes.center()))
+    console.print(&quot;§&quot;(choose(bytes.contains(300.0), &quot;inside&quot;, &quot;outside&quot;)))
+    console.print(&quot;§&quot;(-7 / 2))
 }</code></pre></div>
   </div>
     <div class="term fl-out brackets" role="group" aria-label="Output">
@@ -308,7 +454,7 @@ outside
 -4</pre>
     </div>
     <p class="fl-note">
-      One program, eight readings. Every tab is the compiler’s own rendering
+      One program, thirteen readings. Every tab is the compiler’s own rendering
       (<code>faber convert</code>), and each one runs. Keywords, types and
       diagnostics change; identifiers and string literals do not.
     </p>
@@ -329,12 +475,17 @@ outside
     <div class="fl-locs" role="list" aria-label="Documentation by language">
       <a class="fl-loc" href="/en-US/" hreflang="en" lang="en"><span class="fl-loc-name"><span>English</span></span><span class="fl-loc-code">en</span></a>
       <a class="fl-loc" href="/en-US/language/locales/la.html" hreflang="la" lang="la"><span class="fl-loc-name"><span>Latin</span></span><span class="fl-loc-code">la</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/ar.html" hreflang="ar" lang="ar"><span class="fl-loc-name"><span class="ar" dir="rtl">العربية</span></span><span class="fl-loc-code">ar</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/de.html" hreflang="de" lang="de"><span class="fl-loc-name"><span>Deutsch</span></span><span class="fl-loc-code">de</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/es.html" hreflang="es" lang="es"><span class="fl-loc-name"><span>Español</span></span><span class="fl-loc-code">es</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/fr.html" hreflang="fr" lang="fr"><span class="fl-loc-name"><span>Français</span></span><span class="fl-loc-code">fr</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/hi.html" hreflang="hi" lang="hi"><span class="fl-loc-name"><span class="hi">हिन्दी</span></span><span class="fl-loc-code">hi</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/pt-BR.html" hreflang="pt-BR" lang="pt-BR"><span class="fl-loc-name"><span>Português</span></span><span class="fl-loc-code">pt-BR</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/ru.html" hreflang="ru" lang="ru"><span class="fl-loc-name"><span>Русский</span></span><span class="fl-loc-code">ru</span></a>
       <a class="fl-loc" href="/en-US/language/locales/th-TH.html" hreflang="th-TH" lang="th-TH"><span class="fl-loc-name"><span class="th">ภาษาไทย</span></span><span class="fl-loc-code">th-TH</span></a>
+      <a class="fl-loc" href="/en-US/language/locales/vi.html" hreflang="vi" lang="vi"><span class="fl-loc-name"><span>Tiếng Việt</span></span><span class="fl-loc-code">vi</span></a>
       <a class="fl-loc" href="/en-US/language/locales/zh-Hans.html" hreflang="zh-Hans" lang="zh-Hans"><span class="fl-loc-name"><span class="zh">简体中文</span></span><span class="fl-loc-code">zh-Hans</span></a>
       <a class="fl-loc" href="/en-US/language/locales/zh-Hant.html" hreflang="zh-Hant" lang="zh-Hant"><span class="fl-loc-name"><span class="zh">繁體中文</span></span><span class="fl-loc-code">zh-Hant</span></a>
-      <a class="fl-loc" href="/en-US/language/locales/vi.html" hreflang="vi" lang="vi"><span class="fl-loc-name"><span>Tiếng Việt</span></span><span class="fl-loc-code">vi</span></a>
-      <a class="fl-loc" href="/en-US/language/locales/ar.html" hreflang="ar" lang="ar"><span class="fl-loc-name"><span class="ar" dir="rtl">العربية</span></span><span class="fl-loc-code">ar</span></a>
-      <a class="fl-loc" href="/en-US/language/locales/hi.html" hreflang="hi" lang="hi"><span class="fl-loc-name"><span class="hi">हिन्दी</span></span><span class="fl-loc-code">hi</span></a>
     </div>
     <p class="fl-note">
       Latin is the pack the language is named for. Reader
@@ -378,8 +529,8 @@ outside
         <h3>Math-oriented operators</h3>
         <p>
           Integer <code>/</code> floors, so <code>-7 / 2</code> is <code>-4</code>; true
-          division is <code>÷</code>. Comparisons read as math (<code>≤ ≥ ≢ ≈</code>),
-          and tensor work has its own operators (<code>·</code> matmul,
+          division is <code>÷</code>. Comparisons read as math (<code>≼ ≽ ≢ ≈</code>),
+          and tensor work has its own operators (<code>⋅</code> inner product / matmul,
           <code>⊙</code> elementwise). When math and hardware convention disagree,
           Faber follows the math.
           <a href="/en-US/language/glyphs.html">Glyphs and Latin</a>
@@ -388,9 +539,10 @@ outside
       <li>
         <h3>Machine-readable by design</h3>
         <p>
-          Diagnostics are coded and explainable. The documentation ships an agent
-          index and focused skill guides at fixed paths, so a model can learn the
-          language from the site itself.
+          Diagnostics carry flat codes (<code>E####</code>) and built-in help.
+          The binary ships embedded skills (<code>faber skill</code>) and live
+          stdlib docs (<code>faber doc norma</code>), while the site publishes
+          machine-readable guides at fixed root paths.
           <a href="/llms.txt">/llms.txt</a>
         </p>
       </li>
@@ -418,7 +570,7 @@ class Span {
     let f64 high
 
     fn contains(f64 x) → bool {
-        return self.low ≤ x and x ≤ self.high
+        return self.low ≼ x and x ≼ self.high
     }
 
     fn center() → f64 {
@@ -439,7 +591,7 @@ class Span {
     <button class="fdt-tab" role="tab" id="fl-tgt-t-go" data-panel="fl-tgt-p-go" data-name="Go" aria-controls="fl-tgt-p-go" title="go" aria-selected="false" tabindex="-1">Go</button>
     <button class="fdt-tab" role="tab" id="fl-tgt-t-swift" data-panel="fl-tgt-p-swift" data-name="Swift" aria-controls="fl-tgt-p-swift" title="swift" aria-selected="false" tabindex="-1">Swift</button>
     </div>
-    <div class="fdt-panel active" id="fl-tgt-p-rust" role="tabpanel" aria-labelledby="fl-tgt-t-rust"><div class="fdt-panel-label"><code>faber emit --target rust span.fab</code> <span class="fdt-note">— builds as a Cargo package with faber build; uses the small faber runtime crate</span></div><pre><code class="lang-rust">// … 9 lines of generated header and runtime shim elided …
+    <div class="fdt-panel active" id="fl-tgt-p-rust" role="tabpanel" aria-labelledby="fl-tgt-t-rust"><div class="fdt-panel-label"><code>faber emit --target rust span.fab</code> <span class="fdt-note">— builds as a Cargo package with faber build -t rust; uses the small faber runtime crate</span></div><pre><code class="lang-rust">// … 9 lines of generated header and runtime shim elided …
 
 #[derive(Clone, PartialEq)]
 pub struct Span {
@@ -470,7 +622,7 @@ impl Span {
         (self.low + self.high) / 2.0
     }
 }</code></pre></div>
-    <div class="fdt-panel" id="fl-tgt-p-ts" role="tabpanel" aria-labelledby="fl-tgt-t-ts"><div class="fdt-panel-label"><code>faber emit --target ts span.fab</code> <span class="fdt-note">— a source file you add to your project; imports @faber/runtime, which is not on npm yet</span></div><pre><code class="lang-ts">// … 5 lines of generated header and runtime shim elided …
+    <div class="fdt-panel" id="fl-tgt-p-ts" role="tabpanel" aria-labelledby="fl-tgt-t-ts"><div class="fdt-panel-label"><code>faber emit --target ts span.fab</code> <span class="fdt-note">— builds as a self-contained Node project with faber build -t ts or runs via faber run --target ts</span></div><pre><code class="lang-ts">// … 5 lines of generated header and runtime shim elided …
 
 class Span {
     low!: number;
@@ -478,14 +630,19 @@ class Span {
     toString(): string {
         return &quot;Span { low = &quot; + display.value(this.low, &quot;fractus&quot;, { true_: &quot;true&quot;, false_: &quot;false&quot;, none: &quot;none&quot; }) + &quot;, high = &quot; + display.value(this.high, &quot;fractus&quot;, { true_: &quot;true&quot;, false_: &quot;false&quot;, none: &quot;none&quot; }) + &quot; }&quot;;
     }
+    get contains$m() { return this.contains; }
     contains(p_x: number): boolean {
         return (this.low &lt;= p_x) &amp;&amp; (p_x &lt;= this.high);
     }
+    get center$m() { return this.center; }
     center(): number {
         return ((this.low + this.high) / 2);
     }
-}</code></pre></div>
-    <div class="fdt-panel" id="fl-tgt-p-go" role="tabpanel" aria-labelledby="fl-tgt-t-go"><div class="fdt-panel-label"><code>faber emit --target go span.fab</code> <span class="fdt-note">— a source file in package main</span></div><pre><code class="lang-go">// Code generated by faber. DO NOT EDIT.
+}
+
+(globalThis as any).console.error(&quot;error: no entry function in MIR program&quot;);
+(globalThis as any).process.exitCode = 70;</code></pre></div>
+    <div class="fdt-panel" id="fl-tgt-p-go" role="tabpanel" aria-labelledby="fl-tgt-t-go"><div class="fdt-panel-label"><code>faber emit --target go span.fab</code> <span class="fdt-note">— builds as a self-contained Go module with faber build -t go or runs via faber run --target go</span></div><pre><code class="lang-go">// Code generated by faber. DO NOT EDIT.
 
 package main
 
@@ -568,6 +725,92 @@ func faberFractus32(_ value: Float) -&gt; String {
     return faberFractusPlain(value.description)
 }
 
+#if canImport(Darwin)
+import func Darwin.fputs
+import var Darwin.stderr
+import func Darwin.exit
+#else
+import func Glibc.fputs
+import var Glibc.stderr
+import func Glibc.exit
+#endif
+
+func faberFail(_ message: String, _ status: Int32) -&gt; Never {
+    fputs(&quot;error: \(message)\n&quot;, stderr)
+    exit(status)
+}
+func faberFailOr&lt;T&gt;(_ message: String, _ status: Int32) -&gt; T {
+    faberFail(message, status)
+}
+private let faberAbortClassTable: [String: Int32] = [
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+]
+private let faberWhitespace: Set&lt;UInt32&gt; = [
+    0x9, 0xA, 0xB, 0xC, 0xD, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000
+]
+private func faberAbortClass(_ message: String) -&gt; Int32 {
+    var code = &quot;&quot;
+    for scalar in message.unicodeScalars {
+        if faberWhitespace.contains(scalar.value) {
+            return faberAbortClassTable[code] ?? 70
+        }
+        code.append(String(scalar))
+    }
+    return 70
+}
+func faberAbort(_ message: String) -&gt; Never {
+    fputs(&quot;abort: \(message)\n&quot;, stderr)
+    exit(faberAbortClass(message))
+}
+extension Optional {
+    var faberUnwrapped: Wrapped {
+        get {
+            guard let unwrapped = self else { faberAbort(&quot;unwrap of none&quot;) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberAbort(&quot;unwrap of none&quot;) }
+            yield &amp;self!
+        }
+    }
+    var faberMapValue: Wrapped {
+        get {
+            guard let unwrapped = self else { faberFail(&quot;map missing key&quot;, 70) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberFail(&quot;map missing key&quot;, 70) }
+            yield &amp;self!
+        }
+    }
+}
+extension Array {
+    subscript(faberChecked index: Int) -&gt; Element {
+        get {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            return self[index]
+        }
+        _modify {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            yield &amp;self[index]
+        }
+    }
+}
+
 class Span {
     var low: Double
     var high: Double
@@ -588,15 +831,21 @@ class Span {
 
 extension Span: CustomStringConvertible {
     var description: String { return &quot;Span { low = \(faberFractus64(self.low)), high = \(faberFractus64(self.high)) }&quot; }
-}</code></pre></div>
+}
+
+extension Span: Equatable {
+    static func == (lhs: Span, rhs: Span) -&gt; Bool { return lhs.low == rhs.low &amp;&amp; lhs.high == rhs.high }
+}
+
+faberFail(&quot;no entry function in MIR program&quot;, 70)</code></pre></div>
   </div>
     </div>
     <p class="fl-note">
-      Rust builds as a Cargo package today. TypeScript, Go and Swift give you
-      source files to add to your project; assembling them into installable
-      packages is not built yet. Support is stated target by target: generics and
-      some operators do not lower to every target, and the target matrix records
-      where. <a href="/en-US/toolchain/target-matrix.html">Read the target matrix</a>
+      <code>faber build</code> defaults to a native Cranelift executable, and
+      <code>Rust</code>, <code>TypeScript</code>, <code>Go</code>, <code>C</code>
+      and <code>WebAssembly</code> all assemble packages. Support is stated
+      target by target, and the target matrix records every measured detail.
+      <a href="/en-US/toolchain/target-matrix.html">Read the target matrix</a>
     </p>
     <div class="fl-cap-wrap">
     <table class="fl-cap">
@@ -604,21 +853,21 @@ extension Span: CustomStringConvertible {
       <thead><tr><th>Target</th><th>Emits</th><th>Package</th><th>Runs</th><th>In practice</th></tr></thead>
       <tbody>
         <tr class="fl-cap-group"><th colspan="5" scope="colgroup">Source for your existing project</th></tr>
-        <tr><td><strong>Rust</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>The primary target: a full Cargo package, and runnable through faber.</td></tr>
-        <tr><td><strong>TypeScript</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Source emission; package assembly is not built yet.</td></tr>
-        <tr><td><strong>Go</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Source emission; package assembly is not built yet.</td></tr>
-        <tr><td><strong>Swift</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-ok">yes</td><td>Source emission; a subset.</td></tr>
-        <tr><td><strong>Python</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-ok">yes</td><td>Source emission; a limited subset.</td></tr>
-        <tr><td><strong>Haskell</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-defer">—</td><td>Source emission; a limited subset.</td></tr>
+        <tr><td><strong>Rust</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>Full Cargo package via `faber build -t rust`.</td></tr>
+        <tr><td><strong>TypeScript</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Self-contained Node package (`faber build -t ts`, `faber run --target ts`).</td></tr>
+        <tr><td><strong>Go</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Self-contained Go module (`faber build -t go`, `faber run --target go`).</td></tr>
+        <tr><td><strong>C</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Readable C11 units linked into a native binary with the host C compiler.</td></tr>
+        <tr><td><strong>Swift</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-ok">yes</td><td>Single-file emission and execution (`faber run --target swift`).</td></tr>
+        <tr><td><strong>Python</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-ok">yes</td><td>Single-file emission and execution (`faber run --target python`).</td></tr>
+        <tr><td><strong>Haskell</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-defer">—</td><td>Single-file source emission.</td></tr>
         <tr class="fl-cap-group"><th colspan="5" scope="colgroup">Systems, native and device</th></tr>
-        <tr><td><strong>Native executable</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>MIR lowered to LLVM, linked for the local host.</td></tr>
-        <tr><td><strong>WebAssembly</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-defer">—</td><td>WAT text; binary conversion uses external tools.</td></tr>
-        <tr><td><strong>LLVM IR</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Text for LLVM tooling; also the CUDA device route.</td></tr>
-        <tr><td><strong>Metal</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>Shader source; device execution through the Metal route.</td></tr>
+        <tr><td><strong>Cranelift native</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-defer">—</td><td>Default `faber build` native executable and default `faber run` / `faber test` JIT (`clif-jit`).</td></tr>
+        <tr><td><strong>WebAssembly</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>Package-aware WAT module set and link manifest (`faber build -t wasm`).</td></tr>
+        <tr><td><strong>Metal</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-ok">yes</td><td>MSL shader source and in-process Apple GPU execution (`--device metal`).</td></tr>
         <tr><td><strong>WGSL</strong></td><td class="st-ok">yes</td><td class="st-defer">—</td><td class="st-defer">—</td><td>WebGPU compute shader source.</td></tr>
+        <tr><td><strong>StableHLO</strong></td><td class="st-defer">—</td><td class="st-defer">—</td><td class="st-defer">—</td><td>AIR-backed StableHLO MLIR text.</td></tr>
         <tr class="fl-cap-group"><th colspan="5" scope="colgroup">Portable package images</th></tr>
-        <tr><td><strong>FHIR</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>A portable analyzed-program package envelope.</td></tr>
-        <tr><td><strong>FMIR</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>A source-independent package image that faber can run.</td></tr>
+        <tr><td><strong>FHIR</strong></td><td class="st-ok">yes</td><td class="st-ok">yes</td><td class="st-defer">—</td><td>A portable analyzed-HIR package envelope (`faber build -t fhir`).</td></tr>
       </tbody>
     </table>
     </div>
@@ -638,12 +887,12 @@ extension Span: CustomStringConvertible {
       <a class="fl-lib" href="/en-US/libraries/norma.html">
         <strong>Norma</strong>
         <em>the standard library</em>
-        <span>The default public library: text, JSON, TOML and YAML, files, HTTP, time, crypto, collections and math, imported as <code>norma:*</code>.</span>
+        <span>The embedded standard library: console, text, JSON, TOML, CSV, SQLite, files, HTTP, WebSockets, time, crypto, math and tensors, imported as <code>norma:*</code>.</span>
       </a>
       <a class="fl-lib" href="/en-US/libraries/gradus.html">
         <strong>Gradus</strong>
         <em>autograd and ML</em>
-        <span>Automatic differentiation, losses, optimizers and neural-network primitives. Models are pure functions; the backward pass is compiler-generated code.</span>
+        <span>Automatic differentiation, losses, optimizers, LoRA fine-tuning, 39 quantization formats and neural-network primitives written in pure Faber.</span>
       </a>
       <a class="fl-lib" href="/en-US/libraries/triga.html">
         <strong>Triga</strong>
@@ -655,15 +904,15 @@ extension Span: CustomStringConvertible {
         <em>early; UI and view protocol</em>
         <span>Typed HTML and SVG view values with fail-closed validation and deterministic HTML and CSS output. The static renderer comes first.</span>
       </a>
-      <a class="fl-lib" href="/en-US/libraries/inferentia.html">
-        <strong>Inferentia</strong>
-        <em>in development</em>
-        <span>A local-first GGUF inference server written in Faber. Today it is a command-line shell; model loading and HTTP serving are the next stages.</span>
+      <a class="fl-lib" href="/en-US/libraries/proof.html">
+        <strong>Proof</strong>
+        <em>benchmarks and workloads</em>
+        <span>Public benchmark and simulation suite: 10 physics simulations, SmolLM2 inference and training ladders, stencils, and cross-target performance suites.</span>
       </a>
-      <a class="fl-lib" href="/en-US/toolchain/packages.html">
-        <strong>Cista</strong>
-        <em>package store</em>
-        <span>The package manager: install, resolve, inspect and cache Faber packages, independent of the compiler.</span>
+      <a class="fl-lib" href="/en-US/libraries/demos.html">
+        <strong>Demos</strong>
+        <em>hardware showcases</em>
+        <span>Self-contained, reproducible GPU demonstrations compiled straight from .fab to PTX on 1× and 8× NVIDIA B300 hardware with metered receipts and costs.</span>
       </a>
     </div>
     <div class="fl-frames">
@@ -711,7 +960,8 @@ extension Span: CustomStringConvertible {
       <h2>Compute is one thing you can build</h2>
       <p>
         The same language carries numeric and device work. Tensor operators and
-        <code>kernel</code> declarations lower to WGSL, Metal and CUDA routes, and
+        <code>kernel</code> declarations lower to CPU, Metal, CUDA (PTX), AMD
+        (HIP) and WGSL routes, and
         <a href="/en-US/libraries/gradus.html">Gradus</a> uses them for
         autograd. Device execution is explicit and fail-closed: a requested
         backend never silently falls back to CPU. It is under active
@@ -743,8 +993,8 @@ extension Span: CustomStringConvertible {
         <span>Measured lowerability, every term × every backend.</span>
       </a>
       <a class="fl-door" href="/en-US/libraries/">
-        <strong>Libraries</strong>
-        <span>Norma, Gradus, Triga, Tela, Inferentia, Cista.</span>
+        <strong>Libraries &amp; proofs</strong>
+        <span>Norma, Gradus, Triga, Tela, Proof, Demos.</span>
       </a>
       <a class="fl-door" href="/en-US/reference/grammar.html">
         <strong>Grammar</strong>

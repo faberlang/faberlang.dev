@@ -1,0 +1,18 @@
+nhập từ "norma:console"
+
+hàm gradus(số score) → văn_bản {
+    canh_gác {
+        nếu score ≺ 0 {
+            trả "invalid"
+        }
+        nếu score ≻ 100 {
+            trả "invalid"
+        }
+    }
+
+    trả khi score ≽ 60 do_đó "pass" khác "fail"
+}
+
+bắt_đầu {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

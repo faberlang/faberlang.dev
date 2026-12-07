@@ -1,0 +1,16 @@
+импорт из "norma:console"
+
+функция elige_extrema<через P ∈ [возрастание, убывание] = возрастание>(целое a, целое b) → целое {
+    сопоставь P {
+        случай ascendens {
+            верни a ⊓ b
+        }
+        случай descendens {
+            верни a ⊔ b
+        }
+    }
+}
+
+начало {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<через убывание>(3, 9)))
+}

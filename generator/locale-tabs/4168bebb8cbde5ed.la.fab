@@ -1,0 +1,31 @@
+importa ex "norma:console"
+
+implendum Nominabilis {
+    functio titulus() → textus
+}
+
+implendum Mensura {
+    functio pondus() → numerus
+}
+
+genus Res implet Nominabilis, Mensura {
+    sit textus nomen
+    sit numerus massa
+
+    functio titulus() → textus {
+        redde ego.nomen
+    }
+
+    functio pondus() → numerus {
+        redde ego.massa
+    }
+}
+
+functio describe<T implet Nominabilis ∩ Mensura>(T item) → textus {
+    redde "§ (§)"(item.titulus(), item.pondus())
+}
+
+incipit {
+    sit _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

@@ -1,0 +1,13 @@
+importiere aus "norma:console"
+
+funktion saturate(ganzzahl x) → ganzzahl {
+    wenn x ≺ 0 dann rückgabe 0
+    wenn x ≻ 255 dann rückgabe 255
+
+    rückgabe x
+}
+
+start {
+    sei ganzzahl v ← saturate(300)
+    console.print("§"(v))
+}

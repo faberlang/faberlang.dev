@@ -1,0 +1,15 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus n ← 2
+
+    si n ≡ 1 {
+        console.print("one")
+    }
+    sin n ≡ 2 {
+        console.print("two")
+    }
+    secus {
+        console.print("many")
+    }
+}

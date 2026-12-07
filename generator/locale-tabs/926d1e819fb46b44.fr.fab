@@ -1,0 +1,15 @@
+importer de "norma:console"
+
+fonction absolute(entier n) → entier {
+    si n ≺ 0 alors retourner 0 - n
+
+    retourner n
+}
+
+fonction duplica(entier n) → entier {
+    retourner n * 2
+}
+
+principal {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

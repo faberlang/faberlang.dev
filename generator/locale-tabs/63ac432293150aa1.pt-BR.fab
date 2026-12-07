@@ -1,0 +1,37 @@
+descreva "modifiers" {
+    teste "stable" etiqueta "fast" {
+        afirme verdadeiro
+    }
+
+    teste "every run" repita 3 {
+        afirme verdadeiro
+    }
+
+    teste "not written yet" pendente "waiting on parser" {
+        afirme verdadeiro
+    }
+
+    teste "deferred" pule "covered by integration suite" {
+        afirme verdadeiro
+    }
+
+    teste "known failure" falhará {
+        afirme falso pânico "expected fail"
+    }
+
+    teste "focused" somente {
+        afirme verdadeiro
+    }
+
+    teste "bounded time" prazo 5000 {
+        afirme verdadeiro
+    }
+
+    teste "benchmark" meça {
+        afirme 1 + 1 ≡ 2
+    }
+
+    teste "ci only" unicamente "ci" {
+        afirme verdadeiro
+    }
+}

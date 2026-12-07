@@ -1,0 +1,20 @@
+importiere aus "norma:console"
+
+schnittstelle Mensurabilis {
+    konstante größe N
+    funktion capax() → ganzzahl
+}
+
+klasse Capsa<T, größe K> implementiert Mensurabilis {
+    konstante größe N = K
+    sei T datum
+
+    funktion capax() → ganzzahl {
+        rückgabe Capsa.N
+    }
+}
+
+start {
+    sei _ c ← Capsa<ganzzahl, größe 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

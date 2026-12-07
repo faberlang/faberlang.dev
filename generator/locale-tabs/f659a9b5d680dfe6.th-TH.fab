@@ -1,0 +1,18 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด จํานวน limit ← 10
+    แก้ไขได้ จํานวน count ← 0
+    กำหนด ข้อความ status
+
+    count ← count + 1
+
+    ถ้า count ≺ limit {
+        status ← "running"
+    }
+    มิฉะนั้น {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

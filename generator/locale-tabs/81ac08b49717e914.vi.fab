@@ -1,0 +1,9 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt cf32 from_real ↤ 3.0
+    đặt cf64 z ← 1.0 + 2.0 ⅈ
+    đặt cf32 narrow ↤ z
+    đặt danh_sách<b8> bytes ↤ narrow thông_qua le
+    console.print("§ § §"(from_real.re, narrow.im, bytes.độ_dài()))
+}

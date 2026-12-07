@@ -1,0 +1,9 @@
+importer de "norma:console"
+
+principal {
+    soit cf32 from_real ↤ 3.0
+    soit cf64 z ← 1.0 + 2.0 ⅈ
+    soit cf32 narrow ↤ z
+    soit liste<b8> bytes ↤ narrow via le
+    console.print("§ § §"(from_real.re, narrow.im, bytes.longueur()))
+}

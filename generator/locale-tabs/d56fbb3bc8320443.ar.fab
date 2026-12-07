@@ -1,0 +1,22 @@
+استورد من "norma:console"
+
+دالة load(عدد id) غيرمتزامن → عدد ⇥ نص {
+    يتطلب id ≻ 0 ارم "invalid id"
+
+    أعد id * 10
+}
+
+بداية غيرمتزامن {
+    قابل_للتغيير عدد loaded ← 0
+
+    افعل {
+        ليكن وعد<عدد ⇥ نص> job ← load(4)
+        ليكن عدد value ↢ job
+        loaded ← value
+    }
+    التقط err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

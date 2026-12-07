@@ -1,0 +1,15 @@
+आयात सेवन "norma:console"
+
+फलन computa() async → संख्या {
+    लौटाओ 21 * 2
+}
+
+आरंभ async {
+    बैठा संख्या parsed ↤ "42" ⊥ 0
+    बैठा टेंसर<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    परिवर्तनीय टेंसर<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    बैठा संख्या answer ↢ computa()
+    बैठा संख्या ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

@@ -1,0 +1,19 @@
+importa ex "norma:console"
+
+functio base() fiet → numerus {
+    redde 21
+}
+
+functio forwarded() fiet → numerus {
+    redde exspecta base()
+}
+
+functio stream_one() fiet fiunt → numerus {
+    cede exspecta base()
+}
+
+incipit fiet {
+    sit numerus v ↢ forwarded()
+    sit _ ? ← stream_one()
+    console.print("§"(v))
+}

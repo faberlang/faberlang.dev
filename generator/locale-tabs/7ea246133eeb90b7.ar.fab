@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+بداية {
+    قابل_للتغيير عدد i ← 0
+
+    طالما i ≺ 3 {
+        i ← i + 1
+
+        إذا i ≡ 2 {
+            ارم "halfway"
+        }
+    } التقط err {
+        console.warn_line(err)
+    }
+}

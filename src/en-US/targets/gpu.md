@@ -1,11 +1,11 @@
 +++
-title = "GPU — the device lane"
+title = "GPU — the device lane (KIR)"
 section = "targets"
 order = 63
 sources = []
 +++
 
-A `kernel` declaration is a compute kernel. The device lane links the compiler to real Metal and CUDA execution.
+A `kernel` declaration lowers through KIR (Kernel IR) to in-process CPU, Metal, CUDA (direct PTX), and AMD (HIP) device sessions, plus WGSL compute shader text.
 
 The shader text below is the lowering surface. Real device execution — `faber run --device metal|cuda` — is the narrower product proof, recorded in the [device kernel support summary](/toolchain/target-matrix.html#device-kernel-support).
 
@@ -13,8 +13,9 @@ The shader text below is the lowering surface. Real device execution — `faber 
 
 | Target | Emits | Scenarios shown |
 |---|---|---|
+| [Metal](/targets/metal-text.html) | Metal MSL | 1 of 1 |
+| [CUDA PTX](/targets/ptx-text.html) | NVIDIA PTX | 1 of 1 |
 | [WGSL](/targets/wgsl-text.html) | WGSL compute shader | 0 of 1 |
-| [Metal](/targets/metal-text.html) | Metal MSL | 0 of 1 |
 
 A target showing fewer scenarios than the others is not broken. It means the emitter declines that shape, which the pages state directly rather than hiding.
 

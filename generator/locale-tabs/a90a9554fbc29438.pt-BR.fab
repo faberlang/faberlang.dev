@@ -1,0 +1,26 @@
+importe de "norma:console"
+
+função serva_f<flutuante F = f32>(F x) → F {
+    retorne x
+}
+
+função serva_i<sinalizado I>(I x) → I {
+    retorne x
+}
+
+função serva_u<sem_sinal U>(U x) → U {
+    retorne x
+}
+
+função serva_b<bits B>(B x) → B {
+    retorne x
+}
+
+função serva_d<decimal D>(D x) → D {
+    retorne x
+}
+
+principal {
+    seja b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

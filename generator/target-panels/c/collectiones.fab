@@ -1,0 +1,8 @@
+@ publica
+functio summa(lista<i32> numeri) → i32 {
+    varia i32 total ← 0
+    itera ex numeri sit n {
+        total ← total + n
+    }
+    redde total
+}

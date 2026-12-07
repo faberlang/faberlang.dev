@@ -1,0 +1,16 @@
+importiere aus "norma:console"
+
+funktion elige_extrema<über P ∈ [aufsteigend, absteigend] = aufsteigend>(ganzzahl a, ganzzahl b) → ganzzahl {
+    unterscheide P {
+        fall ascendens {
+            rückgabe a ⊓ b
+        }
+        fall descendens {
+            rückgabe a ⊔ b
+        }
+    }
+}
+
+start {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<über absteigend>(3, 9)))
+}

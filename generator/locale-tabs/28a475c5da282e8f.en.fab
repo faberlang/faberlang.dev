@@ -1,0 +1,15 @@
+import from "norma:console"
+
+fn identitas<T>(T datum) → T {
+    return datum
+}
+
+fn primum<T>(list<T> res) → T ∪ none {
+    if res.length() ≡ 0 then return null
+
+    return res[0]
+}
+
+main {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) coalesce 0))
+}

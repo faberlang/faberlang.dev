@@ -1,0 +1,9 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा cf32 from_real ↤ 3.0
+    बैठा cf64 z ← 1.0 + 2.0 ⅈ
+    बैठा cf32 narrow ↤ z
+    बैठा सूची<b8> bytes ↤ narrow द्वारा le
+    console.print("§ § §"(from_real.re, narrow.im, bytes.लंबाई()))
+}

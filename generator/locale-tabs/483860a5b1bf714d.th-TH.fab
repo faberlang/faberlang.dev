@@ -1,0 +1,14 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    ทำ เป็นชุด {
+        console.print("batched region")
+    }
+    จับ err {
+        console.warn_line("§"(err))
+    }
+
+    ทำ เข้าเกณฑ์ บริสุทธิ์ {
+        กำหนด _ ? ← 1 + 2
+    }
+}

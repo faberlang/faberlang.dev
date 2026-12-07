@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+principal {
+    soit liste<chaîne> nomina ← ["Alia", "Brunus"]
+    soit liste<entier> aetates ← [34, 27]
+
+    pour de nomina avec aetates à [i] soit nomen avec aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    pour exclusif 2 soit row {
+        pour exclusif 2 soit col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

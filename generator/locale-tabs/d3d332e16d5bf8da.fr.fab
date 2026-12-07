@@ -1,0 +1,15 @@
+importer de "norma:console"
+
+principal {
+    soit entier n ← 2
+
+    si n ≡ 1 {
+        console.print("one")
+    }
+    sinon_si n ≡ 2 {
+        console.print("two")
+    }
+    sinon {
+        console.print("many")
+    }
+}

@@ -1,0 +1,14 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt f64 x ← 2.5
+    đặt f64 y ← 3.5
+    đặt f64 z ← -2.5
+    đặt số a ↤ x thông_qua làm_tròn_xuống
+    đặt số b ↤ x thông_qua làm_tròn_lên
+    đặt số c ↤ x thông_qua nửa_chẵn
+    đặt số d ↤ y thông_qua nửa_chẵn
+    đặt số e ↤ z thông_qua cắt_bỏ
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

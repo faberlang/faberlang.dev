@@ -1,0 +1,9 @@
+importer de "norma:console"
+
+principal {
+    soit entier n ↤ "42"
+    soit chaîne s ↤ 42
+    soit f64 f ↤ "3.14159"
+    soit chaîne roundtrip ← ("42" ↦ entier) ↦ chaîne
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

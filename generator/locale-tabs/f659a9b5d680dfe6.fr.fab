@@ -1,0 +1,18 @@
+importer de "norma:console"
+
+principal {
+    soit entier limit ← 10
+    mutable entier count ← 0
+    soit chaîne status
+
+    count ← count + 1
+
+    si count ≺ limit {
+        status ← "running"
+    }
+    sinon {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

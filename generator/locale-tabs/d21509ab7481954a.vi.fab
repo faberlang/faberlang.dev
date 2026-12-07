@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt danh_sách<văn_bản> raw ← ["1", "two", "3"]
+    khả_biến danh_sách<số> parsed ← tập_rỗng
+
+    lặp từ raw đặt item {
+        đặt số n ↤ item
+        parsed.nối_đuôi(n)
+    } bắt err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.độ_dài()))
+}

@@ -1,0 +1,22 @@
+fn divide(int a, int b) → int ⇥ string {
+    require b ≢ 0 throw "division by zero"
+
+    return a / b
+}
+
+fn exige_positivum(int value) → int ⇥ string {
+    reject value ≺ 0 throw "negative value"
+
+    return value
+}
+
+fn bounded_step(int count) → int ⇥ string {
+    if count ≡ 0 {
+        throw "zero step"
+    }
+    if count ≺ 0 {
+        panic "count must never be negative"
+    }
+
+    return count
+}

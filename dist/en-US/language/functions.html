@@ -1,280 +1,310 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Functions in Faber are declared with fn, using type-first parameter syntax and a glyph return type."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Functions and control flow — Faber"><meta property="og:description" content="Functions in Faber are declared with fn, using type-first parameter syntax and a glyph return type."><meta property="og:url" content="https://faberlang.dev/en-US/language/functions.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/functions.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Functions and control flow — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><h1>Functions and control flow</h1><div class="content"><h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2><p>Functions in Faber are declared with <code>fn</code>, using type-first parameter
-syntax and a glyph return type.</p><h3 id="basic-syntax">Basic syntax<a class="anchor" href="#basic-syntax">#</a></h3><pre class="faber-code"><code class="lang-faber">fn twice(int n) <span class="tok-op">→</span> int {
-    return n
-}</code></pre><p>With an error channel:</p><pre class="faber-code"><code class="lang-faber">fn parse(string input) <span class="tok-op">→</span> int ⇥ string {
-    return <span class="tok-nu">0</span>
-}</code></pre><h3 id="examples">Examples<a class="anchor" href="#examples">#</a></h3><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># No parameters, no return</span>
-fn saluta() <span class="tok-op">→</span> void {
-    print <span class="tok-st">"Salve, Mundus!"</span>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Functions in Faber are declared with fn (Latin functio), using type-first parameter syntax and → for the return type."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Functions and control flow — Faber"><meta property="og:description" content="Functions in Faber are declared with fn (Latin functio), using type-first parameter syntax and → for the return type."><meta property="og:url" content="https://faberlang.dev/en-US/language/functions.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/functions.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Functions and control flow — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/" class="active">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Functions and control flow</h1><div class="content"><h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2><p>Functions in Faber are declared with <code>fn</code> (Latin <code class="kw">functio</code>), using type-first
+parameter syntax and <code class="glyph">→</code> for the return type.</p><h3 id="basic-syntax">Basic syntax<a class="anchor" href="#basic-syntax">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> double(<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
 }
 
-<span class="tok-co"># Parameter, no explicit return</span>
-fn dic(string word) <span class="tok-op">→</span> void {
-    print word
+<span class="tok-kw">fn</span> add(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> a <span class="tok-op">+</span> b
 }
 
-<span class="tok-co"># Parameter and return type</span>
-fn duplica(int n) <span class="tok-op">→</span> int {
-    return n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+<span class="tok-kw">fn</span> parse_positive(<span class="tok-kw">string</span> raw) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">⇥</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> n <span class="tok-op">↤</span> raw
+    <span class="tok-kw">require</span> n <span class="tok-op">≻</span> <span class="tok-nu">0</span> <span class="tok-kw">throw</span> <span class="tok-st">"must be positive"</span>
+    <span class="tok-kw">return</span> n
+}</code></pre><p>Single-expression return bodies can use <code class="glyph">∴</code> instead of braces:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> square(<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∴</span> n <span class="tok-op">*</span> n</code></pre><h3 id="return-values">Return values<a class="anchor" href="#return-values">#</a></h3><p>Use <code>return</code> for normal returns; a compact branch writes <code>then return expr</code> (or
+<code>then return</code> for <code>void</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> clamp_positive(<span class="tok-kw">int</span> x) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">if</span> x <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">return</span> x <span class="tok-op">*</span> <span class="tok-nu">2</span>
 }
 
-<span class="tok-co"># Multiple parameters</span>
-fn adde(int a, int b) <span class="tok-op">→</span> int {
-    return a <span class="tok-op">+</span> b
-}</code></pre><h3 id="return-values">Return values<a class="anchor" href="#return-values">#</a></h3><p>Use <code>return</code> for normal returns:</p><pre class="faber-code"><code class="lang-faber">fn porta(int x) <span class="tok-op">→</span> int {
-    if x ≺ <span class="tok-nu">0</span> then return <span class="tok-nu">0</span>
+<span class="tok-kw">fn</span> noop() <span class="tok-op">→</span> <span class="tok-kw">void</span> {
+    <span class="tok-kw">return</span>
+}</code></pre><h3 id="closures">Closures<a class="anchor" href="#closures">#</a></h3><p>Closures are <strong>capture-free by default</strong>: a closure reads only its own
+parameters and module constants unless it explicitly opts in with postfix
+<code>capture</code> (<code>(int x) capture → int ∴ x + k</code>; reading an outer local without
+<code>capture</code> is <code>E0887</code>). Use <code>static</code> for a closure guaranteed to capture nothing:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    return x <span class="tok-op">*</span> <span class="tok-nu">2</span>
-}</code></pre><p>Bare <code>return</code> for <code>void</code> return type:</p><pre class="faber-code"><code class="lang-faber">fn tace() <span class="tok-op">→</span> void {
-    return
-}</code></pre><h3 id="async-and-streams">Async and streams<a class="anchor" href="#async-and-streams">#</a></h3><p>Callable posture is a signature slot after modifiers and before <code class="glyph">→</code> / <code class="glyph">⇥</code>
-or the body. A bare function is synchronous finite; the posture words
-declare the execution mode:</p><div class="table-scroll"><table><thead><tr><th>Posture</th><th>Meaning</th><th>Typical return</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>Synchronous finite</td><td><code>T</code></td></tr><tr><td><code>async</code></td><td>Asynchronous finite</td><td><code>promise&lt;T&gt;</code> or <code>promise&lt;T ⇥ E&gt;</code></td></tr><tr><td><code>generator</code></td><td>Synchronous stream (yields via <code>yield</code>)</td><td>cursor values, optionally <code>⇥ E</code></td></tr><tr><td><code>async generator</code></td><td>Asynchronous stream (yields via <code>yield</code>)</td><td>async cursor values, optionally <code>⇥ E</code></td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># Async finite — returns a promise</span>
-fn responde() async <span class="tok-op">→</span> int {
-    return <span class="tok-nu">42</span>
+<span class="tok-kw">fn</span> apply_pure(<span class="tok-kw">int</span> x, (<span class="tok-kw">int</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> f) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> f(x)
 }
 
-<span class="tok-co"># Synchronous stream — yields values</span>
-fn stream() generator <span class="tok-op">→</span> int {
-    yield <span class="tok-nu">1</span>
-    yield <span class="tok-nu">2</span>
-}</code></pre><p>Await forms bind or consume the eventual value:</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Role</th></tr></thead><tbody><tr><td><code>let T x ↢ future</code></td><td>Await-bind immutable</td></tr><tr><td><code>mut T x ↢ future</code></td><td>Await-bind mutable</td></tr><tr><td><code>return await future</code></td><td>Await-return (<code>async</code> functions only)</td></tr><tr><td><code>await future</code></td><td>Await and discard</td></tr><tr><td><code>yield value</code></td><td>Yield a value (<code>generator</code> / <code>async generator</code> only)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">fn responde() async <span class="tok-op">→</span> int {
-    return <span class="tok-nu">42</span>
+<span class="tok-kw">fn</span> apply_cap(<span class="tok-kw">int</span> x, (<span class="tok-kw">int</span>) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> f) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> f(x)
 }
 
-main async {
-    let int answer ↢ responde()
-    await responde()
-    print <span class="tok-st">"done"</span>
-}</code></pre><p><code>promise&lt;T&gt;</code> is infallible shorthand for <code>promise&lt;T ⇥ numquam&gt;</code>;
-<code>promise&lt;T ⇥ E&gt;</code> preserves an alternate error channel. Infallible widens
-to failable; failable does not narrow.</p><p>The <code>@ future</code> and <code>@ iterator</code> annotations remain accepted compatibility
-spellings, but the posture words above are the canonical surface — prefer
-<code>async</code> over <code>@ future</code>, and <code>generator</code> / <code>async generator</code> over <code>@ iterator</code>.</p><h4 id="two-channel-promises">Two-channel promises<a class="anchor" href="#two-channel-promises">#</a></h4><p>A <code>async</code> function returns a <code>promise</code> — but the promise carries <strong>both</strong>
-channels, not just the eventual value. <code>promise&lt;T&gt;</code> is the infallible
-form: shorthand for <code>promise&lt;T ⇥ numquam&gt;</code>. <code>promise&lt;T ⇥ E&gt;</code> keeps the
-<strong>delayed alternate channel</strong> alongside the success value, so a failable
-async call fails exactly like a failable sync call — the error is delivered
-with the result, not through a separate callback, channel, or thrown
-exception. Awaiting a failable promise is itself a failable operation, so it
-happens inside a <code>do</code> / <code>catch</code> boundary:</p><pre class="faber-code"><code class="lang-faber">fn computa(int densitas) async <span class="tok-op">→</span> int ⇥ string {
-    if densitas ≺ <span class="tok-nu">0</span> {
-        throw <span class="tok-st">"invalid input"</span>
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> factor <span class="tok-op">←</span> <span class="tok-nu">3</span>
+    <span class="tok-kw">let</span> (<span class="tok-kw">int</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> doubled <span class="tok-op">←</span> (<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∴</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">let</span> (<span class="tok-kw">int</span>) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> scaled <span class="tok-op">←</span> (<span class="tok-kw">int</span> n) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∴</span> n <span class="tok-op">*</span> factor
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(apply_pure(<span class="tok-nu">5</span>, doubled), apply_cap(<span class="tok-nu">5</span>, scaled))
+}</code></pre><p>A closure cannot capture a bounded buffer from an outer named place (<code>E1664</code>);
+pass it as a parameter instead.</p><h3 id="async-and-streams">Async and streams<a class="anchor" href="#async-and-streams">#</a></h3><p>Callable posture is a signature slot after parameters and before <code class="glyph">→</code> / <code class="glyph">⇥</code>:</p><div class="table-scroll"><table><thead><tr><th>Posture (English / Latin)</th><th>Meaning</th><th>Return type</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>Synchronous finite</td><td><code>T</code></td></tr><tr><td><code>async</code> (<code>async</code>)</td><td>Asynchronous finite</td><td><code>promise&lt;T&gt;</code> or <code>promise&lt;T ⇥ E&gt;</code></td></tr><tr><td><code>generator</code> (<code>generator</code>)</td><td>Synchronous stream (yields via <code>yield</code>)</td><td><code>iterator&lt;T&gt;</code>, optionally <code>⇥ E</code></td></tr><tr><td><code>async generator</code> (<code>async generator</code>)</td><td>Asynchronous stream (yields via <code>yield</code>)</td><td>async <code>iterator&lt;T&gt;</code>, optionally <code>⇥ E</code></td></tr></tbody></table></div><p>The old <code>@ future</code> / <code>@ async</code> and <code>@ iterator</code> / <code>@ generator</code> annotations are
+retired (<code>E0297</code> and <code>E0293</code>); always write the postfix posture words.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> <span class="tok-kw">answer</span>() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-nu">42</span>
+}
+
+<span class="tok-kw">fn</span> count_two() <span class="tok-kw">generator</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">yield</span> <span class="tok-nu">1</span>
+    <span class="tok-kw">yield</span> <span class="tok-nu">2</span>
+}</code></pre><p>Await forms consume <code>promise&lt;T&gt;</code> (or <code>promise&lt;T ⇥ E&gt;</code>) inside <code>main async</code>,
+<code>async</code> functions, and <code>async generator</code> bodies (<code>await</code> is not a nested
+expression operator — bind or lift it instead of nesting inside arguments or
+operators, <code>E1850</code>):</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Role</th></tr></thead><tbody><tr><td><code>let T x ↢ future</code> / <code>mut T x ↢ future</code></td><td>Await-directed declaration initializer</td></tr><tr><td><code>let T ? ↢ future</code></td><td>Await, type-check, and discard</td></tr><tr><td><code>let T x ← await future</code> / <code>let [a, b] ← await future</code></td><td>Declaration or destructuring await</td></tr><tr><td><code>return await future</code></td><td>Await and return (<code>async</code> bodies)</td></tr><tr><td><code>yield await future</code></td><td>Await and yield (<code>async generator</code> bodies)</td></tr><tr><td><code>await future</code></td><td>Await and discard (infallible promises; discarding a failable promise is <code>E1820</code>)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> <span class="tok-kw">answer</span>() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-nu">42</span>
+}
+
+<span class="tok-kw">fn</span> forwarded() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-kw">await</span> <span class="tok-kw">answer</span>()
+}
+
+<span class="tok-kw">main</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> a <span class="tok-op">↢</span> <span class="tok-kw">answer</span>()
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> b <span class="tok-op">←</span> <span class="tok-kw">await</span> forwarded()
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-op">?</span> <span class="tok-op">↢</span> <span class="tok-kw">answer</span>()
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(a, b)
+}</code></pre><h4 id="two-channel-promises">Two-channel promises<a class="anchor" href="#two-channel-promises">#</a></h4><p><code>promise&lt;T&gt;</code> is infallible shorthand for <code>promise&lt;T ⇥ never&gt;</code>, while
+<code>promise&lt;T ⇥ E&gt;</code> preserves the error channel alongside the eventual value
+(using <code class="glyph">→</code> instead of <code class="glyph">⇥</code> in <code>promise&lt;…&gt;</code> is <code>E0432</code>). Awaiting a failable
+promise is a failable operation handled with <code>do</code>/<code>catch</code>, <code class="glyph">⊥</code>, or an enclosing
+<code>⇥ E</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> compute(<span class="tok-kw">int</span> density) <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">⇥</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">require</span> density <span class="tok-op">≽</span> <span class="tok-nu">0</span> <span class="tok-kw">throw</span> <span class="tok-st">"invalid input"</span>
+    <span class="tok-kw">return</span> density <span class="tok-op">*</span> <span class="tok-nu">7</span>
+}
+
+<span class="tok-kw">fn</span> run_compute(<span class="tok-kw">int</span> d) <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">do</span> {
+        <span class="tok-kw">let</span> <span class="tok-kw">int</span> val <span class="tok-op">↢</span> compute(d)
+        <span class="tok-kw">return</span> <span class="tok-st">"§"</span>(val)
     }
-
-    return <span class="tok-nu">7</span>
+    <span class="tok-kw">catch</span> err {
+        <span class="tok-kw">return</span> err
+    }
 }
 
-main async {
-    do {
-        let int value ↢ computa(<span class="tok-nu">3</span>)
-        print value
-    }
-    catch err {
-        print err
-    }
-}</code></pre><p>The await forms bind or consume both channels: <code>let</code> / <code>mut</code> with <code class="glyph">↢</code>
-await-bind the success value, <code>return await</code> re-emits the promise from an async
-function, and <code>await</code> awaits and discards either outcome.</p><h4 id="promises-in-streams">Promises in streams<a class="anchor" href="#promises-in-streams">#</a></h4><p>The two-channel shape composes with generators. An asynchronous stream may
-declare <code>async generator → T ⇥ E</code>: every pull is itself a promise that either yields
-<code>T</code>, ends, or fails with <code>E</code>, and the first failure ends the stream.
-Iteration with <code>for from</code> handles the channel:</p><pre class="faber-code"><code class="lang-faber">fn poll() async generator <span class="tok-op">→</span> int ⇥ string {
-    yield <span class="tok-nu">1</span>
-    throw <span class="tok-st">"link lost"</span>
+<span class="tok-kw">main</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> msg <span class="tok-op">↢</span> run_compute(<span class="tok-nu">3</span>)
+    console.<span class="tok-kw">print</span>(msg)
+}</code></pre><h4 id="promises-in-streams">Promises in streams<a class="anchor" href="#promises-in-streams">#</a></h4><p>An asynchronous stream declares <code>async generator → T ⇥ E</code> and can <code>yield await</code>
+promises; a synchronous stream may also declare <code>generator → T ⇥ E</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> fetch_one() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-nu">10</span>
 }
 
-main async {
-    for from poll() let lectio {
-        print lectio
-    }
-}</code></pre><p>A synchronous stream may also carry an alternate channel (<code>generator → T ⇥ E</code>);
-the stream call is then failable, so the consuming code handles it with
-<code>do</code> / <code>catch</code>:</p><pre class="faber-code"><code class="lang-faber">fn stream() generator <span class="tok-op">→</span> int ⇥ string {
-    yield <span class="tok-nu">1</span>
+<span class="tok-kw">fn</span> poll() <span class="tok-kw">async</span> <span class="tok-kw">generator</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">⇥</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">yield</span> <span class="tok-kw">await</span> fetch_one()
+    <span class="tok-kw">throw</span> <span class="tok-st">"link lost"</span>
 }
 
-main {
-    do {
-        for from stream() let item {
-            print item
+<span class="tok-kw">fn</span> drain_poll() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> seen <span class="tok-op">←</span> <span class="tok-kw">empty</span>
+    <span class="tok-kw">do</span> {
+        <span class="tok-kw">for</span> <span class="tok-kw">from</span> poll() <span class="tok-kw">let</span> reading {
+            seen.append(reading)
         }
     }
-    catch err {
-        print err
+    <span class="tok-kw">catch</span> err {
+        <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> err
     }
-}</code></pre><h3 id="borrowing-and-mutability">Borrowing and mutability (ref, mut, from)<a class="anchor" href="#borrowing-and-mutability">#</a></h3><p>Faber marks how a value is passed with short prepositions on parameters:</p><div class="table-scroll"><table><thead><tr><th>Marker</th><th>Intent</th><th>Typical Rust lowering</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>Read-only value (a bare parameter is <code>ref</code>)</td><td><code>T</code> by value</td></tr><tr><td><code>ref</code> (en <code>ref</code>)</td><td>Shared borrow (read-only)</td><td><code>&amp;T</code></td></tr><tr><td><code>mut</code> (en <code>mut</code>)</td><td>Mutable borrow</td><td><code>&amp;mut T</code></td></tr><tr><td><code>own</code></td><td>Consume (move into callee)</td><td><code>T</code> by move</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># Shared borrow</span>
-fn imprime(ref string label) <span class="tok-op">→</span> void {
-    print label
+    <span class="tok-kw">return</span> seen
 }
 
-<span class="tok-co"># Mutable borrow</span>
-fn duplica(mut int value) <span class="tok-op">→</span> void {
-    value <span class="tok-op">←</span> value <span class="tok-op">*</span> <span class="tok-nu">2</span>
+<span class="tok-kw">main</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> items <span class="tok-op">↢</span> drain_poll()
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(items))
+}</code></pre><h3 id="borrowing-and-mutability">Borrowing, ownership, and parameter modes<a class="anchor" href="#borrowing-and-mutability">#</a></h3><p>Faber marks parameter passing with explicit prepositions, governed by the
+three-kind type model:</p><div class="table-scroll"><table><thead><tr><th>Parameter marker</th><th>Intent</th><th>Call-site marker</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>Read-only (scalars/vectors/matrices copy; containers &amp; classes borrow read-only)</td><td>none</td></tr><tr><td><code>ref</code> (<code>ref</code>)</td><td>Shared read-only reference/view (containers, bounded buffers, classes; refused on scalars with <code>E0739</code>)</td><td>none</td></tr><tr><td><code>mut</code> (<code>mut</code>)</td><td>Mutable borrow — callee may modify caller's binding/storage</td><td><code>mut arg</code> (<code>E1550</code> if omitted)</td></tr><tr><td><code>own</code> (<code>penes</code>)</td><td>Consume — moves ownership into callee</td><td><code>own arg</code> (<code>E1550</code> if omitted)</td></tr><tr><td><code>copy</code> (<code>exemplum</code>)</td><td>Deep independent copy (refused on scalars <code>E0739</code> and non-duplicable resources <code>E1663</code>)</td><td><code>copy arg</code> when acquiring bounded buffers (<code>E1666</code>)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> show_first(<span class="tok-kw">ref</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> xs[<span class="tok-nu">0</span>]
 }
 
-<span class="tok-co"># Consume</span>
-fn consume(own string buffer) <span class="tok-op">→</span> string {
-    return buffer
+<span class="tok-kw">fn</span> double_in_place(<span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">void</span> {
+    <span class="tok-kw">value</span> <span class="tok-op">←</span> <span class="tok-kw">value</span> <span class="tok-op">*</span> <span class="tok-nu">2</span>
 }
 
-<span class="tok-co"># Unmarked: read-only</span>
-fn salve(string name) <span class="tok-op">→</span> string {
-    return <span class="tok-st">"Salve, §!"</span>(name)
+<span class="tok-kw">fn</span> take_list(<span class="tok-kw">own</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> buf) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> buf.length()
 }
 
-main {
-    mut int n <span class="tok-op">←</span> <span class="tok-nu">4</span>
-    let string t <span class="tok-op">←</span> <span class="tok-st">"abc"</span>
-    imprime(t)
-    duplica(mut n)
-    print consume(own t)
-    print salve(<span class="tok-st">"Marcus"</span>)
-}</code></pre><p>An unmarked parameter is read-only all the way down: it cannot be assigned to,
-and sharing a list parameter into a writable binding (<code>mut list&lt;int&gt; ys ← xs</code>)
-is <code>SEM065 const_shared_into_var</code>. A writable copy is written
-<code>mut list&lt;int&gt; ys ← copy xs</code>. Since 1.18 <code>copy</code> is refused for a value that
-reaches something with identity, such as a channel or a <code>Closable</code> class: see <a href="/en-US/language/types.html#copy-resources">what <code>copy</code> will not duplicate</a>.
-<code>mut</code> (en <code>mut</code>) and <code>own</code> are repeated at the call site, as in <code>duplica(mut n)</code> and <code>consume(own t)</code>; leaving the marker off
-is <code>SEM057 call_marker_missing</code>. A <code>ref</code> argument takes no call-site marker.</p><p>The same words (<code>ref</code>, <code>from</code>) are reused in other constructs — do not read
-every <code>from</code> as &quot;consume&quot;:</p><div class="table-scroll"><table><thead><tr><th>Surface</th><th>Role</th></tr></thead><tbody><tr><td><code>ref string name</code> on parameter</td><td>Shared borrow</td></tr><tr><td><code>mut int count</code> on parameter</td><td>Mutable borrow</td></tr><tr><td><code>own string buffer</code> on parameter</td><td>Move into callee</td></tr><tr><td><code>for from items let item</code></td><td>Iterate values</td></tr><tr><td><code>for ref map let key</code></td><td>Iterate keys</td></tr><tr><td><code>from source let x, rest rest</code></td><td>Destructure fields</td></tr><tr><td><code>import from &quot;path&quot;</code></td><td>Import from module</td></tr></tbody></table></div><h3 id="entry-point">Entry point<a class="anchor" href="#entry-point">#</a></h3><p>The program entry point is <code>main</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    print <span class="tok-st">"ingressus"</span>
-}</code></pre><p><code>main async</code> is the async entry point — the body may await (<code class="glyph">↢</code>,
-<code>return await</code>, <code>await</code>) and call <code>async</code> / <code>async generator</code> functions.</p><h3 id="cli-entry-point">CLI entry point<a class="anchor" href="#cli-entry-point">#</a></h3><p>For CLI programs, <code>main args</code> receives parsed command arguments:</p><pre class="faber-code"><code class="lang-faber">@ cli { name <span class="tok-op">=</span> <span class="tok-st">"echo"</span> }
-@ description <span class="tok-st">"Prints text"</span>
-@ operand { rest <span class="tok-op">=</span> true, type <span class="tok-op">=</span> string, binding <span class="tok-op">=</span> words }
-main args args {
-    for from args.words let word {
-        print word
-    }
-}</code></pre><h3 id="passing-mode-sponte">Passing mode — <code>optional</code><a class="anchor" href="#passing-mode-sponte">#</a></h3><p><code>optional</code> marks a parameter that may be omitted by the caller:</p><pre class="faber-code"><code class="lang-faber">fn connect(string host, int port optional) <span class="tok-op">→</span> void {
-    print host
-}</code></pre><h2 id="control-flow">Control flow<a class="anchor" href="#control-flow">#</a></h2><h3 id="conditional-branching">Conditional branching<a class="anchor" href="#conditional-branching">#</a></h3><h4 id="si-sin-secus">if / elif / else<a class="anchor" href="#si-sin-secus">#</a></h4><pre class="faber-code"><code class="lang-faber">main {
-    let _ condition <span class="tok-op">←</span> true
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-nu">4</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> head <span class="tok-op">←</span> show_first(xs)
+    double_in_place(<span class="tok-kw">mut</span> n)
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> len <span class="tok-op">←</span> take_list(<span class="tok-kw">own</span> xs)
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § §\n"</span>(head, n, len)
+}</code></pre><p>An unmarked parameter is deeply read-only: storing a read-only container
+parameter into a writable <code>mut</code> cell without <code>copy</code> or <code>own</code> is <code>E1662</code>.
+Passing a <code>mut</code> or <code>own</code> argument without repeating the call-site marker is
+<code>E1550</code>.</p><h3 id="passing-mode-sponte">Optional parameters — <code>optional</code> and <code>coalesce</code><a class="anchor" href="#passing-mode-sponte">#</a></h3><p><code>optional</code> (Latin <code>sponte</code>) marks a parameter that callers may omit (making it
+<code>T ∪ none</code> inside the body); <code>coalesce &lt;expr&gt;</code> gives a default value directly:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> connect(<span class="tok-kw">string</span> host, <span class="tok-kw">int</span> port <span class="tok-kw">optional</span>, <span class="tok-kw">int</span> retries <span class="tok-kw">coalesce</span> <span class="tok-nu">3</span>) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> p <span class="tok-op">←</span> port <span class="tok-kw">coalesce</span> <span class="tok-nu">443</span>
+    <span class="tok-kw">return</span> <span class="tok-st">"§:§ (retries=§)"</span>(host, p, retries)
+}</code></pre><h3 id="entry-point">Entry points<a class="anchor" href="#entry-point">#</a></h3><ul><li><code>main { … }</code> — synchronous entry point</li><li><code>main async { … }</code> — asynchronous entry point (permits <code class="glyph">↢</code> and <code>await</code>)</li><li><code>main args args { … }</code> — entry point receiving raw command-line arguments, or
+parsed CLI arguments when annotated with <code>@ cli</code> / <code>@ option</code> / <code>@ operand</code></li></ul><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    if condition {
-<span class="tok-co">        # truthy branch</span>
-        print <span class="tok-st">"matched"</span>
+@ <span class="tok-kw">cli</span> <span class="tok-st">"echo"</span>
+@ <span class="tok-kw">description</span> <span class="tok-st">"Prints text"</span>
+@ <span class="tok-kw">operand</span> <span class="tok-kw">rest</span> <span class="tok-kw">string</span> <span class="tok-kw">words</span>
+<span class="tok-kw">main</span> <span class="tok-kw">args</span> <span class="tok-kw">args</span> {
+    <span class="tok-kw">for</span> <span class="tok-kw">from</span> <span class="tok-kw">args</span>.<span class="tok-kw">words</span> <span class="tok-kw">let</span> <span class="tok-kw">word</span> {
+        console.<span class="tok-kw">print</span>(<span class="tok-kw">word</span>)
     }
-}</code></pre><p>With else-if and else:</p><pre class="faber-code"><code class="lang-faber">main {
-    let _ score <span class="tok-op">←</span> <span class="tok-nu">85</span>
+}</code></pre><h2 id="control-flow">Control flow<a class="anchor" href="#control-flow">#</a></h2><h3 id="conditional-branching">Conditional branching — <code>if</code> / <code>elif</code> / <code>else</code><a class="anchor" href="#conditional-branching">#</a></h3><p>No parentheses around conditions. Single-statement arms use <code>then</code>; valued
+returns use <code class="glyph">∴</code> or <code>then return</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> grade(<span class="tok-kw">int</span> score) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">if</span> score <span class="tok-op">≽</span> <span class="tok-nu">90</span> {
+        <span class="tok-kw">return</span> <span class="tok-st">"A"</span>
+    }
+    <span class="tok-kw">elif</span> score <span class="tok-op">≽</span> <span class="tok-nu">80</span> {
+        <span class="tok-kw">return</span> <span class="tok-st">"B"</span>
+    }
+    <span class="tok-kw">else</span> {
+        <span class="tok-kw">return</span> <span class="tok-st">"C"</span>
+    }
+}
 
-    if score ≽ <span class="tok-nu">90</span> {
-        print <span class="tok-st">"A"</span>
-    }
-    elif score ≽ <span class="tok-nu">80</span> {
-        print <span class="tok-st">"B"</span>
-    }
-    else {
-        print <span class="tok-st">"C"</span>
-    }
-}</code></pre><h4 id="compact-branch-with-ergo">Compact branch with then<a class="anchor" href="#compact-branch-with-ergo">#</a></h4><p>A single-statement branch body uses <code>then</code>:</p><pre class="faber-code"><code class="lang-faber">fn classify(int b, bool ready, int value) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
-    if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> then return null
-    if ready then return value
+<span class="tok-kw">fn</span> classify(<span class="tok-kw">int</span> b, <span class="tok-kw">bool</span> ready, <span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∪</span> <span class="tok-kw">none</span> {
+    <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-nu">0</span> <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">null</span>
+    <span class="tok-kw">if</span> ready <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">value</span>
+    <span class="tok-kw">return</span> <span class="tok-kw">null</span>
+}</code></pre><h3 id="iteration">Iteration — <code>for</code><a class="anchor" href="#iteration">#</a></h3><p>Every written <code>for</code> binder opens with <code>let</code> or <code>mut</code> (never <code>ref</code>, <code>E0304</code>);
+omit binders altogether (<code>for from xs { … }</code>) or write <code>let ?</code> to discard an
+unused slot:</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody><tr><td><code>for from xs let x { … }</code></td><td>Iterate collection or cursor values</td></tr><tr><td><code>for ref table let k { … }</code></td><td>Iterate map keys</td></tr><tr><td><code>for range 0 ‥ 10 let i { … }</code></td><td>Iterate an explicit two-bound range (bidirectional: <code>5 ‥ 0</code> counts down)</td></tr><tr><td><code>for exclusive 5 let i { … }</code></td><td>Zero-start ascending <code>0, 1, 2, 3, 4</code> (negative or 0 runs zero times)</td></tr><tr><td><code>for inclusive 5 let i { … }</code></td><td>Zero-start ascending <code>0, 1, 2, 3, 4, 5</code> (inclusive 0 yields <code>0</code>)</td></tr><tr><td><code>for ∞ [step k] let i { … }</code></td><td>Unbounded host loop (<code>for range start ‥ ±∞</code> also supported; banned in kernels <code>E0695</code>)</td></tr><tr><td><code>… with b let x with y</code></td><td>Lockstep iteration over multiple sources</td></tr><tr><td><code>… at [i, j]</code></td><td>Bind coordinates (outer-first)</td></tr><tr><td><code>… let j ↦ f32</code></td><td>Per-iteration conversion tail on a loop binder</td></tr><tr><td><code>… while cond</code> / <code>… until cond</code></td><td>Termination guard (checked every iteration before <code>if</code> and body)</td></tr><tr><td><code>… if cond</code></td><td>Filter guard (skips non-matching elements like <code>continue</code>)</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    return null
-}</code></pre><h3 id="iteration">Iteration<a class="anchor" href="#iteration">#</a></h3><h4 id="values-itera-ex">Values — for from<a class="anchor" href="#values-itera-ex">#</a></h4><pre class="faber-code"><code class="lang-faber">fn inveni(list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> items, int target) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
-    for from items let item {
-        if item <span class="tok-op">≡</span> target then return item
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>, <span class="tok-nu">30</span>, <span class="tok-nu">40</span>]
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> ys <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>]
+    <span class="tok-kw">mut</span> f32 <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-nu">0.0</span>
+
+    <span class="tok-kw">for</span> <span class="tok-kw">from</span> xs <span class="tok-kw">with</span> ys <span class="tok-kw">let</span> x <span class="tok-kw">with</span> y <span class="tok-op">↦</span> f32 <span class="tok-kw">while</span> x <span class="tok-op">≺</span> <span class="tok-nu">35</span> <span class="tok-kw">if</span> x <span class="tok-op">≻</span> <span class="tok-nu">10</span> {
+        <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-kw">total</span> <span class="tok-op">+</span> (x <span class="tok-op">↦</span> f32) <span class="tok-op">+</span> y
     }
 
-    return null
-}</code></pre><h4 id="keys-itera-de">Keys — for ref<a class="anchor" href="#keys-itera-de">#</a></h4><pre class="faber-code"><code class="lang-faber">main {
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> map <span class="tok-op">←</span> { <span class="tok-st">"unus"</span><span class="tok-op">:</span> <span class="tok-nu">1</span>, <span class="tok-st">"duo"</span><span class="tok-op">:</span> <span class="tok-nu">2</span> }
-
-    for ref map let key {
-        print key
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">sum</span> <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">for</span> <span class="tok-kw">exclusive</span> <span class="tok-nu">5</span> <span class="tok-kw">let</span> i {
+        <span class="tok-kw">sum</span> <span class="tok-op">←</span> <span class="tok-kw">sum</span> <span class="tok-op">+</span> i
     }
-}</code></pre><h4 id="range-itera-ab">Range — for range<a class="anchor" href="#range-itera-ab">#</a></h4><pre class="faber-code"><code class="lang-faber">for range <span class="tok-nu">0</span> ‥ <span class="tok-nu">10</span> let i {
-    print i
-}</code></pre><h3 id="while-loops">While loops<a class="anchor" href="#while-loops">#</a></h3><pre class="faber-code"><code class="lang-faber">main {
-    let _ condition <span class="tok-op">←</span> true
 
-    while condition {
-<span class="tok-co">        # body</span>
-        pass
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(<span class="tok-kw">total</span>, <span class="tok-kw">sum</span>)
+}</code></pre><h3 id="while-loops"><code>while</code> and <code>do … while</code> loops<a class="anchor" href="#while-loops">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> count_down(<span class="tok-kw">int</span> start) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> start
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> steps <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">while</span> n <span class="tok-op">≻</span> <span class="tok-nu">0</span> {
+        n <span class="tok-op">↓</span>
+        steps <span class="tok-op">↑</span>
     }
-}</code></pre><h3 id="guard-sections-custodi">Guard sections — guard<a class="anchor" href="#guard-sections-custodi">#</a></h3><p><code>guard</code> groups early-exit checks before a function's main body.
-Each <code>if</code> clause is a sequential guard:</p><pre class="faber-code"><code class="lang-faber">fn divide(int a, int b) <span class="tok-op">→</span> int {
-    guard {
-        if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
-            return <span class="tok-nu">0</span>
+
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> passes <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">do</span> {
+        passes <span class="tok-op">↑</span>
+    } <span class="tok-kw">while</span> passes <span class="tok-op">≺</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">return</span> steps <span class="tok-op">+</span> passes
+}</code></pre><h3 id="guard-sections-custodi">Guard sections — <code>guard</code><a class="anchor" href="#guard-sections-custodi">#</a></h3><p><code>guard</code> (Latin <code>custodi</code>) groups early-exit checks before a function's main
+body:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> safe_ratio(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">guard</span> {
+        <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">return</span> <span class="tok-nu">0</span>
         }
     }
-
-    return a <span class="tok-op">/</span> b
-}</code></pre><p><code>guard</code> is not breakable in v1 — it is a guard rail, not a loop.</p><h3 id="pattern-matching-elige">Pattern matching — switch<a class="anchor" href="#pattern-matching-elige">#</a></h3><p><code>switch</code> selects the first matching arm:</p><pre class="faber-code"><code class="lang-faber">fn describe(int value) <span class="tok-op">→</span> string {
-    switch value {
-        case <span class="tok-nu">1</span> {
-            return <span class="tok-st">"one"</span>
-        }
-        case <span class="tok-nu">2</span> {
-            return <span class="tok-st">"two"</span>
-        }
-        default {
-            return <span class="tok-st">"many"</span>
-        }
+    <span class="tok-kw">return</span> a <span class="tok-op">/</span> b
+}</code></pre><h3 id="pattern-matching-elige">Open branching — <code>switch</code><a class="anchor" href="#pattern-matching-elige">#</a></h3><p><code>switch</code> (Latin <code class="kw">elige</code>) tests open scrutinees such as numbers or strings:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> <span class="tok-kw">describe</span>(<span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">switch</span> <span class="tok-kw">value</span> {
+        <span class="tok-kw">case</span> <span class="tok-nu">1</span> { <span class="tok-kw">return</span> <span class="tok-st">"one"</span> }
+        <span class="tok-kw">case</span> <span class="tok-nu">2</span> { <span class="tok-kw">return</span> <span class="tok-st">"two"</span> }
+        <span class="tok-kw">default</span> { <span class="tok-kw">return</span> <span class="tok-st">"many"</span> }
     }
-}</code></pre><h3 id="tagged-union-matching-discerne">Tagged union matching — match<a class="anchor" href="#tagged-union-matching-discerne">#</a></h3><p><code>match</code> exhaustively matches <code>union</code> variants:</p><pre class="faber-code"><code class="lang-faber">union Exitus {
-    Bonum {
-        string nuntius
-    },
-    Malum {
-        string causa
+}</code></pre><h3 id="tagged-union-matching-discerne">Exhaustive closed-set matching — <code>match</code><a class="anchor" href="#tagged-union-matching-discerne">#</a></h3><p><code>match</code> (Latin <code class="kw">discerne</code>) matches <strong>closed sets only</strong> (unions, enums, <code>bool</code>;
+open scrutinees are <code>E0870</code>). It supports variant payloads, <code class="glyph">?</code> name holes, OR
+patterns (<code>case A or B</code>), family patterns (<code>case record as r</code>, <code>case tensor as t</code>),
+wildcard <code>case _</code>, and multi-subject matching:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">union</span> Outcome {
+    Ok { <span class="tok-kw">string</span> message },
+    Fail { <span class="tok-kw">string</span> reason },
+    Skipped
+}
+
+<span class="tok-kw">fn</span> report(Outcome ev) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">match</span> ev {
+        <span class="tok-kw">case</span> Ok <span class="tok-kw">let</span> message { <span class="tok-kw">return</span> message }
+        <span class="tok-kw">case</span> Fail <span class="tok-kw">let</span> reason { <span class="tok-kw">return</span> <span class="tok-st">"Error: §"</span>(reason) }
+        <span class="tok-kw">case</span> Skipped { <span class="tok-kw">return</span> <span class="tok-st">"skipped"</span> }
     }
 }
 
-fn refer(Exitus eventus) <span class="tok-op">→</span> string {
-    match eventus {
-        case Bonum let nuntius {
-            return nuntius
-        }
-        case Malum let causa {
-            return <span class="tok-st">"Error: §"</span>(causa)
-        }
+<span class="tok-kw">fn</span> describe_pair(<span class="tok-kw">bool</span> a, <span class="tok-kw">bool</span> b) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">match</span> a <span class="tok-kw">with</span> b {
+        <span class="tok-kw">case</span> <span class="tok-kw">true</span> <span class="tok-kw">with</span> <span class="tok-kw">true</span> { <span class="tok-kw">return</span> <span class="tok-st">"both"</span> }
+        <span class="tok-kw">case</span> _ <span class="tok-kw">with</span> _ { <span class="tok-kw">return</span> <span class="tok-st">"not both"</span> }
     }
-}</code></pre><h3 id="try-blocks-fac-cape">Try blocks — do / catch<a class="anchor" href="#try-blocks-fac-cape">#</a></h3><p><code>do</code> opens a block that may throw, and <code>catch</code> recovers:</p><pre class="faber-code"><code class="lang-faber">fn divide(int a, int b) <span class="tok-op">→</span> int {
-    return a <span class="tok-op">/</span> b
 }
 
-fn tutus(int a, int b) <span class="tok-op">→</span> int {
-    do {
-        return divide(a, b)
+<span class="tok-kw">fn</span> classify_union(<span class="tok-kw">int</span> <span class="tok-op">∪</span> <span class="tok-kw">record</span><span class="tok-op">&lt;</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">&gt;</span> <span class="tok-op">∪</span> <span class="tok-kw">string</span> v) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">match</span> v {
+        <span class="tok-kw">case</span> <span class="tok-kw">record</span> <span class="tok-kw">as</span> r { <span class="tok-kw">return</span> <span class="tok-st">"record x=§"</span>(r.x) }
+        <span class="tok-kw">case</span> <span class="tok-kw">int</span> <span class="tok-kw">or</span> <span class="tok-kw">string</span> { <span class="tok-kw">return</span> <span class="tok-st">"scalar"</span> }
     }
-    catch err {
-        warn err
-        return <span class="tok-nu">0</span>
+}</code></pre><h3 id="try-blocks-fac-cape">Try blocks — <code>do</code> / <code>catch</code><a class="anchor" href="#try-blocks-fac-cape">#</a></h3><p><code>do</code> opens a block for failable calls and <code>catch</code> handles errors from the <code class="glyph">⇥</code>
+channel:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> divide(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">⇥</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">require</span> b <span class="tok-op">≢</span> <span class="tok-nu">0</span> <span class="tok-kw">throw</span> <span class="tok-st">"division by zero"</span>
+    <span class="tok-kw">return</span> a <span class="tok-op">/</span> b
+}
+
+<span class="tok-kw">fn</span> safe_divide(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">do</span> {
+        <span class="tok-kw">return</span> divide(a, b)
     }
-}</code></pre><h2 id="generics">Generics<a class="anchor" href="#generics">#</a></h2><p>Functions, type aliases, <code>class</code>, and <code>interface</code> accept type parameters
-with <code>&lt;T&gt;</code> syntax.</p><h3 id="generic-functions">Generic functions<a class="anchor" href="#generic-functions">#</a></h3><pre class="faber-code"><code class="lang-faber">fn identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T value) <span class="tok-op">→</span> T {
-    return value
+    <span class="tok-kw">catch</span> err {
+        <span class="tok-kw">let</span> <span class="tok-kw">string</span> <span class="tok-op">?</span> <span class="tok-op">←</span> err
+        <span class="tok-kw">return</span> <span class="tok-nu">0</span>
+    }
+}</code></pre><h2 id="generics">Generics<a class="anchor" href="#generics">#</a></h2><p>Functions, classes, interfaces, and type aliases accept generic parameter lists
+in <code class="glyph">&lt;&gt;</code>, ordered as <strong>type parameters</strong>, then <strong>`size` parameters</strong>, then
+<strong>`via` policy parameters</strong>:</p><pre class="faber-code"><code class="lang-text">fn name&lt;T, float F, signed I, unsigned U, bits B, decimal D, size N, via P ∈ Domain = default&gt;(…)</code></pre><h3 id="generic-functions">Type and constrained numeric parameters<a class="anchor" href="#generic-functions">#</a></h3><ul><li>Unconstrained <code>&lt;T&gt;</code> (optionally bounded with <code>implements Contract</code>)</li><li>Constrained numeric family parameters: <code>&lt;float F = f32&gt;</code>, <code>&lt;signed I&gt;</code>,
+<code>&lt;unsigned U&gt;</code>, <code>&lt;bits B&gt;</code>, <code>&lt;decimal D&gt;</code>, <code>&lt;word W&gt;</code>, <code>&lt;page P&gt;</code></li></ul><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> identity<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T <span class="tok-kw">value</span>) <span class="tok-op">→</span> T {
+    <span class="tok-kw">return</span> <span class="tok-kw">value</span>
 }
 
-fn primum<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(list<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> res) <span class="tok-op">→</span> T <span class="tok-op">∪</span> none {
-    return res.first()
-}</code></pre><h3 id="explicit-callsite-type-arguments">Explicit call-site type arguments<a class="anchor" href="#explicit-callsite-type-arguments">#</a></h3><pre class="faber-code"><code class="lang-faber">fn identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T value) <span class="tok-op">→</span> T {
-    return value
+<span class="tok-kw">fn</span> keep_float<span class="tok-op">&lt;</span><span class="tok-kw">float</span> F<span class="tok-op">&gt;</span>(F <span class="tok-kw">value</span>) <span class="tok-op">→</span> F {
+    <span class="tok-kw">return</span> <span class="tok-kw">value</span>
 }
 
-fn primum<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(list<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> res) <span class="tok-op">→</span> T <span class="tok-op">∪</span> none {
-    return null
+<span class="tok-kw">fn</span> widen_twice<span class="tok-op">&lt;</span><span class="tok-kw">signed</span> I<span class="tok-op">&gt;</span>(I x) <span class="tok-op">→</span> I {
+    <span class="tok-kw">return</span> x <span class="tok-op">+</span> x
 }
 
-main {
-    let _ seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-    let _ maybe <span class="tok-op">←</span> primum<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>([seven])
-}</code></pre><h3 id="generic-genus">Generic class<a class="anchor" href="#generic-genus">#</a></h3><pre class="faber-code"><code class="lang-faber">class Par<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> {
-    let T primus
-    let T secundus
-}</code></pre><h3 id="size-parameters">Size parameters<a class="anchor" href="#size-parameters">#</a></h3><p><code>size</code> declares a size parameter in generic parameter lists, bound by the bounded collection it appears in. The collection spells its capacity with the same marker, <code>list&lt;T, magnitudo N&gt;</code>; a bare <code>list&lt;T, N&gt;</code> is retired:</p><pre class="faber-code"><code class="lang-faber">fn longitudo<span class="tok-op">&lt;</span>T, size N<span class="tok-op">&gt;</span>(list<span class="tok-op">&lt;</span>T, [N]<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> int {
-    return xs.length()
-}</code></pre><p>A call that names a size argument writes the marker too, as the signature declares the parameter (<code>f&lt;int, size 4&gt;(x)</code> in English); a bare natural there is <code>SEM057 size_marker_required</code>.</p><p>A size can also come from a run-time value. <code>let size N ← n</code> (Latin `let
-size N ← n<code>) lifts an </code>int` into a size at the declaration: the lift
-checks that <code>n</code> is not negative and snapshots it, and <code>N</code> may then name an
-extent in a type. A size reads as a plain <code>int</code> wherever a number is wanted.
-The witness needs its initializer; a deferred <code>let size N</code>, <code>mut size</code> and
-<code>ref size</code> are not witnesses. <code>const size N = 64</code> is the static form, and since
-1.19 the old run-time <code>const size N ← n</code> is <code>PARSE010 runtime_const_retired</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> runtime_extent(<span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+<span class="tok-kw">class</span> Pair<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> {
+    <span class="tok-kw">let</span> T <span class="tok-kw">first</span>
+    <span class="tok-kw">let</span> T second
+}</code></pre><p>Call sites infer type and size parameters from arguments whenever unambiguous,
+or pass explicit arguments (<code>identity&lt;int&gt;(7)</code>).</p><h3 id="associated-sizes"><code>implements</code> and associated <code>const size</code><a class="anchor" href="#associated-sizes">#</a></h3><p>An interface may declare associated <code>const size N</code> requirements alongside its
+methods. An implementing class supplies each associated size with a literal or
+one of its own <code>size</code> parameters (missing an associated size is <code>E0894</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">interface</span> Block {
+    <span class="tok-kw">const</span> <span class="tok-kw">size</span> WIDTH
+    <span class="tok-kw">fn</span> lane_count() <span class="tok-op">→</span> <span class="tok-kw">int</span>
+}
+
+<span class="tok-kw">class</span> Tile <span class="tok-kw">implements</span> Block {
+    <span class="tok-kw">const</span> <span class="tok-kw">size</span> WIDTH <span class="tok-op">=</span> <span class="tok-nu">8</span>
+
+    <span class="tok-kw">fn</span> lane_count() <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+        <span class="tok-kw">return</span> Tile.WIDTH
+    }
+}</code></pre><h3 id="size-parameters">Size parameters and runtime witnesses<a class="anchor" href="#size-parameters">#</a></h3><p><code>size N</code> declares a compile-time size parameter used in bracketed capacities
+and tensor shapes (<code>list&lt;T, [N]&gt;</code>, <code>tensor&lt;f32, [N]&gt;</code>). Explicit call-site size
+arguments carry the <code>size</code> marker (<code>len&lt;int, size 4&gt;(xs)</code>); omitting the marker
+is <code>E1570</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> fixed_len<span class="tok-op">&lt;</span>T, <span class="tok-kw">size</span> N<span class="tok-op">&gt;</span>(<span class="tok-kw">list</span><span class="tok-op">&lt;</span>T, [N]<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> xs.length()
+}</code></pre><p>A runtime integer becomes a type-usable size through the write-once witness
+<code>let size N ← n</code> (non-negative checked and snapshotted once; <code>const size N = 64</code>
+is the static form, while runtime <code>const size N ← n</code> is <code>E0310</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> runtime_extent(<span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
     <span class="tok-kw">return</span> <span class="tok-kw">value</span>
 }
 
@@ -282,7 +312,21 @@ The witness needs its initializer; a deferred <code>let size N</code>, <code>mut
     <span class="tok-kw">mut</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> runtime_extent(<span class="tok-nu">3</span>)
     <span class="tok-kw">let</span> <span class="tok-kw">size</span> N <span class="tok-op">←</span> n
     n <span class="tok-op">←</span> n <span class="tok-op">+</span> <span class="tok-nu">10</span>
-    <span class="tok-kw">print</span> N
-    <span class="tok-kw">print</span> n
-    <span class="tok-kw">print</span> N <span class="tok-op">+</span> <span class="tok-nu">1</span>
-}</code></pre><p>This prints <code>3</code>, <code>13</code> and <code>4</code>: the later store to <code>n</code> leaves <code>N</code> alone.</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#functions">Functions</a></li><li class="toc-3"><a href="#basic-syntax">Basic syntax</a></li><li class="toc-3"><a href="#examples">Examples</a></li><li class="toc-3"><a href="#return-values">Return values</a></li><li class="toc-3"><a href="#async-and-streams">Async and streams</a></li><li class="toc-3"><a href="#borrowing-and-mutability">Borrowing and mutability (ref, mut, from)</a></li><li class="toc-3"><a href="#entry-point">Entry point</a></li><li class="toc-3"><a href="#cli-entry-point">CLI entry point</a></li><li class="toc-3"><a href="#passing-mode-sponte">Passing mode — optional</a></li><li class="toc-2"><a href="#control-flow">Control flow</a></li><li class="toc-3"><a href="#conditional-branching">Conditional branching</a></li><li class="toc-3"><a href="#iteration">Iteration</a></li><li class="toc-3"><a href="#while-loops">While loops</a></li><li class="toc-3"><a href="#guard-sections-custodi">Guard sections — guard</a></li><li class="toc-3"><a href="#pattern-matching-elige">Pattern matching — switch</a></li><li class="toc-3"><a href="#tagged-union-matching-discerne">Tagged union matching — match</a></li><li class="toc-3"><a href="#try-blocks-fac-cape">Try blocks — do / catch</a></li><li class="toc-2"><a href="#generics">Generics</a></li><li class="toc-3"><a href="#generic-functions">Generic functions</a></li><li class="toc-3"><a href="#explicit-callsite-type-arguments">Explicit call-site type arguments</a></li><li class="toc-3"><a href="#generic-genus">Generic class</a></li><li class="toc-3"><a href="#size-parameters">Size parameters</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § §\n"</span>(N, n, N <span class="tok-op">+</span> <span class="tok-nu">1</span>)
+}</code></pre><p>This prints <code>3 13 4</code>: updating <code>n</code> later leaves the snapshotted witness <code>N</code>
+unchanged.</p><h3 id="policy-parameters">Policy parameters — <code>&lt;via P ∈ …&gt;</code> and <code>via _</code><a class="anchor" href="#policy-parameters">#</a></h3><p>A <code>via</code> generic parameter threads a compile-time mode or operator through
+generic functions and kernels, optionally scoped to an enum or inline domain
+with a default (<code>&lt;via P ∈ [asc, desc] = asc&gt;</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> order_list<span class="tok-op">&lt;</span><span class="tok-kw">via</span> Dir <span class="tok-op">∈</span> [<span class="tok-kw">asc</span>, <span class="tok-kw">desc</span>] <span class="tok-op">=</span> <span class="tok-kw">asc</span><span class="tok-op">&gt;</span>(<span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> {
+    <span class="tok-kw">return</span> <span class="tok-kw">sort</span> <span class="tok-kw">via</span> Dir <span class="tok-kw">from</span> xs
+}
+
+<span class="tok-kw">fn</span> dispatch_mode<span class="tok-op">&lt;</span><span class="tok-kw">via</span> M <span class="tok-op">∈</span> [fast, exact]<span class="tok-op">&gt;</span>(<span class="tok-kw">int</span> x) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">match</span> M {
+        <span class="tok-kw">case</span> fast { <span class="tok-kw">return</span> x }
+        <span class="tok-kw">case</span> exact { <span class="tok-kw">return</span> x <span class="tok-op">*</span> <span class="tok-nu">2</span> }
+    }
+}</code></pre><p>Inside a generic body, <code>match P</code> and <code>P ≡ member</code> fold at specialization time
+with zero runtime branch overhead. Policy parameters also forward directly into
+<code>reduce via V</code>, <code>scan via V</code>, <code>sort via Dir</code>, and conversion <code>via V</code> clauses.
+At call sites or type positions where a policy can be inferred, write the
+policy hole <code>via _</code> (bare <code class="glyph">_</code> there is <code>E0705</code>).</p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#functions">Functions</a></li><li class="toc-3"><a href="#basic-syntax">Basic syntax</a></li><li class="toc-3"><a href="#return-values">Return values</a></li><li class="toc-3"><a href="#closures">Closures</a></li><li class="toc-3"><a href="#async-and-streams">Async and streams</a></li><li class="toc-3"><a href="#borrowing-and-mutability">Borrowing, ownership, and parameter modes</a></li><li class="toc-3"><a href="#passing-mode-sponte">Optional parameters — optional and coalesce</a></li><li class="toc-3"><a href="#entry-point">Entry points</a></li><li class="toc-2"><a href="#control-flow">Control flow</a></li><li class="toc-3"><a href="#conditional-branching">Conditional branching — if / elif / else</a></li><li class="toc-3"><a href="#iteration">Iteration — for</a></li><li class="toc-3"><a href="#while-loops">while and do … while loops</a></li><li class="toc-3"><a href="#guard-sections-custodi">Guard sections — guard</a></li><li class="toc-3"><a href="#pattern-matching-elige">Open branching — switch</a></li><li class="toc-3"><a href="#tagged-union-matching-discerne">Exhaustive closed-set matching — match</a></li><li class="toc-3"><a href="#try-blocks-fac-cape">Try blocks — do / catch</a></li><li class="toc-2"><a href="#generics">Generics</a></li><li class="toc-3"><a href="#generic-functions">Type and constrained numeric parameters</a></li><li class="toc-3"><a href="#associated-sizes">implements and associated const size</a></li><li class="toc-3"><a href="#size-parameters">Size parameters and runtime witnesses</a></li><li class="toc-3"><a href="#policy-parameters">Policy parameters — &lt;via P ∈ …&gt; and via _</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

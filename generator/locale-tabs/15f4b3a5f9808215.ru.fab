@@ -1,0 +1,23 @@
+импорт из "norma:console"
+
+функция divide(целое a, целое b) → целое ⇥ текст {
+    если b ≡ 0 {
+        брось "division by zero"
+    }
+
+    верни a / b
+}
+
+функция tutum(целое a, целое b) → текст {
+    делай {
+        верни "§"(divide(a, b))
+    }
+    поймай err {
+        верни "failed: §"(err)
+    }
+}
+
+начало {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

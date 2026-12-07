@@ -1,0 +1,23 @@
+importe de "norma:console"
+
+principal {
+    seja texto[8] tag ← "hello"
+    seja ascii plain ↤ "abc"
+    seja ascii[8] code ↤ plain
+    seja lista<inteiro, [1 … 4]> bounded ← [10, 20]
+    seja lb8 raw ← [1, 2]
+
+    mutável lista<inteiro> xs ← [3, 1, 2]
+    xs.inserir(1, 9)
+    xs.trocar(0, 1)
+    seja inteiro idx ← xs.bissectar(2)
+    seja inteiro ∪ nenhum pos ← xs.posição(função (inteiro v) captura → booleano ∴ v ≡ 9)
+    seja lista<texto> parts ← ["a", "b", "c"]
+    seja texto joined ← parts.junte("-")
+
+    seja conjunto<inteiro> s1 ↤ [1, 2]
+    seja conjunto<inteiro> s2 ↤ [1, 2, 3]
+    seja booleano is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.primeiro(), raw.comprimento(), idx, pos coalesça (-1), joined, is_sub))
+}

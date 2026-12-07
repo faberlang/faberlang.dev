@@ -1,0 +1,14 @@
++++ toml
+locale = "ru"
+
++++ faber
+импорт из "norma:console"
+
+функция greet(текст who) → текст {
+    пусть текст msg ← "Salve, §!"(who)
+    верни msg
+}
+
+начало {
+    console.print(greet("munde"))
+}

@@ -868,98 +868,39 @@ def finge_branch(label, href, section, children):
 
 
 def nav_tree():
-    behavior_children = [
-        finge_en_item("Types before names", "/language/behavior/type-first.html", "behavior-type-first"),
-        finge_en_item("The glyph law", "/language/behavior/glyph-law.html", "behavior-glyph-law"),
-        finge_en_item("Math in the ether", "/language/behavior/numeric-widths.html", "behavior-numeric-widths"),
-        finge_en_item("Sealed reader locales", "/language/behavior/sealed-locales.html", "behavior-sealed-locales"),
-        finge_en_item("A program is a package", "/language/behavior/packages.html", "behavior-packages"),
-        finge_en_item("Errors as values, tests as declarations", "/language/behavior/errors-and-tests.html", "behavior-errors-and-tests"),
-    ]
-
-    grammar_children = [
-        finge_item("Grammar overview", "/reference/grammar.html", "grammar"),
-        finge_en_item("Programs, regions & imports", "/reference/grammar/program.html", "grammar-program"),
-        finge_en_item("Declarations & bindings", "/reference/grammar/declarations.html", "grammar-declarations"),
-        finge_en_item("Annotations & directives", "/reference/grammar/annotations.html", "grammar-annotations"),
-        finge_en_item("Types & contracts", "/reference/grammar/types.html", "grammar-types"),
-        finge_en_item("Statements & control flow", "/reference/grammar/statements.html", "grammar-statements"),
-        finge_en_item("Expressions & operators", "/reference/grammar/expressions.html", "grammar-expressions"),
-        finge_en_item("Patterns & destructuring", "/reference/grammar/patterns.html", "grammar-patterns"),
-        finge_en_item("Error channel", "/reference/grammar/errors.html", "grammar-errors"),
-        finge_en_item("Lexical structure & glyphs", "/reference/grammar/lexical.html", "grammar-lexical"),
-    ]
-
     start_items = [
+        finge_en_item("Site index", "/", "home"),
         finge_item("Start here", "/start/", "start"),
         finge_en_item("Releases", "/releases/", "releases"),
     ]
 
     language_items = [
+        finge_en_item("Language guide", "/language/", "language"),
         finge_en_item("Overview", "/language/overview.html", "overview"),
-        finge_branch("Behavior", "", "", behavior_children),
-        finge_branch("Grammar", "", "", grammar_children),
-        finge_item("Terms A–Z", "/corpus/az.html", "corpus"),
+        finge_item("Grammar", "/reference/grammar.html", "grammar"),
         finge_item("Cheat sheet", "/cheatsheet/", "cheatsheet"),
+        finge_item("Terms A–Z", "/corpus/az.html", "corpus"),
+        finge_item("Reader locales", "/language/reader-locales.html", "locales"),
     ]
 
-    hir_children = [
-        finge_en_item("Rust", "/targets/rust.html", "rust"),
-        finge_en_item("TypeScript", "/targets/ts.html", "ts"),
-        finge_en_item("Go", "/targets/go.html", "go"),
-        finge_en_item("Faber", "/targets/faber.html", "faber"),
-    ]
-
-    mir_children = [
-        finge_en_item("LLVM IR", "/targets/llvm-text.html", "llvm-text"),
-        finge_en_item("WebAssembly text", "/targets/wasm-text.html", "wasm-text"),
-    ]
-
-    gpu_children = [
-        finge_en_item("Metal", "/targets/metal-text.html", "metal-text"),
-        finge_en_item("WGSL", "/targets/wgsl-text.html", "wgsl-text"),
-    ]
-
-    targets_items = [
-        finge_en_item("All targets", "/targets/", "targets"),
-        finge_branch("Application · HIR", "", "", hir_children),
-        finge_branch("Systems · MIR", "", "", mir_children),
-        finge_branch("Device · GPU", "", "", gpu_children),
+    toolchain_items = [
+        finge_en_item("Toolchain & CLI", "/toolchain/", "toolchain"),
+        finge_en_item("Targets", "/targets/", "targets"),
         finge_item("Target matrix", "/toolchain/target-matrix.html", "target-matrix"),
     ]
 
-    locales_items = [
-        finge_item("Reader locales", "/language/reader-locales.html", "locales"),
-        finge_en_item("Keyword reference", "/language/locales/keywords.html", "locales"),
-        finge_en_item("Locale examples", "/language/locales/examples.html", "locales"),
-        finge_en_item("Diagnostics by locale", "/language/locales/diagnostics.html", "locales"),
-    ]
-
-    libraries_items = [
-        finge_item("Norma — stdlib", "/libraries/norma.html", "libraries"),
-        finge_item("Triga — graphics", "/libraries/triga.html", "libraries"),
-        finge_item("Gradus — autograd", "/libraries/gradus.html", "libraries"),
-        finge_item("Tela — views", "/libraries/tela.html", "libraries"),
-        finge_item("Inferentia — inference", "/libraries/inferentia.html", "libraries"),
-        finge_item("The corpus", "/libraries/corpus.html", "libraries"),
-    ]
-
-    internals_items = [
-        finge_en_item("Compiler overview", "/compiler/", "compiler"),
-        finge_en_item("HIR", "/compiler/hir.html", "compiler-hir"),
-        finge_en_item("MIR", "/compiler/mir.html", "compiler-mir"),
-        finge_en_item("Adding a target", "/compiler/adding-a-target.html", "compiler-adding-a-target"),
-        finge_en_item("Documentation standard", "/compiler/documentation-standard.html",
-                      "compiler-documentation-standard"),
+    ecosystem_items = [
+        finge_en_item("Libraries & proofs", "/libraries/", "libraries"),
+        finge_en_item("Compiler internals", "/compiler/", "compiler"),
+        finge_en_item("Reference & design", "/reference/", "reference"),
+        finge_en_item("Open source", "/open-source.html", "open-source"),
     ]
 
     return [
         {"id": "start", "label": "Start", "items": start_items},
         {"id": "language", "label": "The Language", "items": language_items},
-        {"id": "targets", "label": "Targets", "items": targets_items},
-        {"id": "locales", "label": "Reader locales", "items": locales_items},
-        {"id": "libraries", "label": "Libraries", "items": libraries_items},
-        {"id": "internals", "label": "Internals", "items": internals_items},
+        {"id": "toolchain", "label": "Toolchain & Targets", "items": toolchain_items},
+        {"id": "ecosystem", "label": "Ecosystem & Internals", "items": ecosystem_items},
     ]
 
 
@@ -1280,11 +1221,11 @@ def genera_renderbar(site_locale):
     mark = ir_leaf("span", [attr("class", "portal-mark"),
                             attr("aria-hidden", "true")], "←")
     home = ir_element("a", [attr("class", "portal-home"),
-                            attr("href", "/"),
+                            attr("href", "/porta/"),
                             attr("title", "porta · all languages"),
                             attr("aria-label", "porta · all languages")], [mark])
     loclink = ir_leaf("a", [attr("class", "loclink"),
-                            attr("href", "/"),
+                            attr("href", "/porta/"),
                             attr("title", "porta · change language"),
                             attr("aria-label", "porta · change language")], site_locale)
     search_input = ir_void("input", [attr("type", "search"),

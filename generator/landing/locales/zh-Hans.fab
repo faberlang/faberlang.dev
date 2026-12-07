@@ -1,3 +1,5 @@
+导入 取自 "norma:console"
+
 类 Span {
     设 f64 low
     设 f64 high
@@ -11,13 +13,13 @@
     }
 }
 
-函数 choose<T>(布尔 first, T a, T b) → T {
-    返回 first ✓ a ✗ b
+函数 choose<T>(布尔 first, T left, T right) → T {
+    返回 每当 first 则 left 否则 right
 }
 
 入口 {
-    设 Span bytes ← Span { low = 0.0, high = 255.0 }
-    显示 bytes.center()
-    显示 choose(bytes.contains(300.0), "inside", "outside")
-    显示 -7 / 2
+    设 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

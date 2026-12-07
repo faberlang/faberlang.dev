@@ -1,0 +1,8 @@
+importiere aus "norma:console"
+
+start {
+    sei zyklisch<u8> wrapped ← 250
+    sei sättigend<u8, 0 ‥ 100> pct ← 95
+    sei abfangend<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

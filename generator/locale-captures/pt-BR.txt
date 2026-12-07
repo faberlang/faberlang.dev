@@ -1,0 +1,8 @@
+error[E0064] lex generator/locale-captures/error.fab
+phase: lex
+file: generator/locale-captures/error.fab
+span: 170..184
+source: fixum textus nuntius = "Salve, munde!
+message: literal de string não terminado (quebra de linha na string)
+help: strings entre aspas duplas são de linha única; escreva `\n` para quebra de linha ou use `«...»` para texto multilinha
+explain: faber explain E0064

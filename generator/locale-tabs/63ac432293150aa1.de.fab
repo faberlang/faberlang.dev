@@ -1,0 +1,37 @@
+beschreibe "modifiers" {
+    test "stable" marke "fast" {
+        prüfe wahr
+    }
+
+    test "every run" wiederhole 3 {
+        prüfe wahr
+    }
+
+    test "not written yet" unerledigt "waiting on parser" {
+        prüfe wahr
+    }
+
+    test "deferred" überspringe "covered by integration suite" {
+        prüfe wahr
+    }
+
+    test "known failure" sollscheitern {
+        prüfe falsch panik "expected fail"
+    }
+
+    test "focused" nur {
+        prüfe wahr
+    }
+
+    test "bounded time" zeitlimit 5000 {
+        prüfe wahr
+    }
+
+    test "benchmark" messen {
+        prüfe 1 + 1 ≡ 2
+    }
+
+    test "ci only" ausschließlich "ci" {
+        prüfe wahr
+    }
+}

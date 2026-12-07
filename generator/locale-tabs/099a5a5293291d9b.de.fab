@@ -1,0 +1,14 @@
+importiere aus "norma:console"
+
+start {
+    sei f64 x ← 2.5
+    sei f64 y ← 3.5
+    sei f64 z ← -2.5
+    sei ganzzahl a ↤ x über abrunden
+    sei ganzzahl b ↤ x über aufrunden
+    sei ganzzahl c ↤ x über geraderunden
+    sei ganzzahl d ↤ y über geraderunden
+    sei ganzzahl e ↤ z über abschneiden
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

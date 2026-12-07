@@ -1,0 +1,16 @@
+import from "norma:console"
+
+fn nihil_agit() → void {
+    let _ ? ← 0
+}
+
+main {
+    let string nomen ← "Marcus"
+    let char initialis ← 'M'
+    let i32 aetas ← 30
+    let bool ready ← true
+    let list<int> vacua_lista ← empty
+    let int ∪ none missing ← null
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.length(), missing coalesce 0))
+}

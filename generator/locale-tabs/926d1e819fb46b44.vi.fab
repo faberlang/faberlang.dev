@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+hàm absolute(số n) → số {
+    nếu n ≺ 0 do_đó trả 0 - n
+
+    trả n
+}
+
+hàm duplica(số n) → số {
+    trả n * 2
+}
+
+bắt_đầu {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+fonction nihil_agit() → néant {
+    soit _ ? ← 0
+}
+
+principal {
+    soit chaîne nomen ← "Marcus"
+    soit caractère initialis ← 'M'
+    soit i32 aetas ← 30
+    soit booléen ready ← vrai
+    soit liste<entier> vacua_lista ← vide
+    soit entier ∪ rien missing ← nul
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.longueur(), missing coalescer 0))
+}

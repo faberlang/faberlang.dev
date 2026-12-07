@@ -1,9 +1,14 @@
-hàm salve(vănbản nomen) → vănbản {
-    đặt vănbản msg ← "Xin chào, §!"(nomen)
++++ toml
+locale = "vi"
+
++++ faber
+nhập từ "norma:console"
+
+hàm greet(văn_bản who) → văn_bản {
+    đặt văn_bản msg ← "Salve, §!"(who)
     trả msg
 }
 
-bắtđầu {
-    đặt vănbản m ← salve("thế giới")
-    in m
+bắt_đầu {
+    console.print(greet("munde"))
 }

@@ -2,7 +2,7 @@
 title = "Faber"
 description = "Faber target (Canonical Faber): Canonical re-emission — the compiler printing the program back."
 section = "targets"
-order = 73
+order = 76
 sources = []
 +++
 
@@ -31,32 +31,20 @@ Builds two shaped matrices, multiplies them, and reduces the product to a scalar
 **Faber source**
 
 ```faber locale-tabs
-importa ex "norma:console"
-
-incipit {
-    sit lista<f32> flat_a ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
-    sit lista<f32> flat_b ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
-    sit tf32[2, 3] a ← flat_a ↦ tf32[2, 3]
-    sit tf32[3, 4] b ← flat_b ↦ tf32[3, 4]
+@ publica
+functio mean_matmul(tf32[2, 3] a, tf32[3, 4] b) → f32 {
     sit tf32[2, 4] product ← a.matmul(b)
-    sit f32 mean ← (reducta via summa ex product apud [i, j]) ÷ 8.0
-    console.out.sink("§\n"(mean))
+    redde (reducta via summa ex product apud [i, j]) ÷ 8.0
 }
 ```
 
-**Faber** — 11 lines in, 11 out (1.0×)
+**Faber** — 5 lines in, 5 out (1.0×)
 
 ```faber locale=la
-importa ex "norma:console"
-
-incipit {
-    sit lista<f32> flat_a ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
-    sit lista<f32> flat_b ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
-    sit tf32[2, 3] a ← flat_a ↦ tf32[2, 3]
-    sit tf32[3, 4] b ← flat_b ↦ tf32[3, 4]
+@ publica
+functio mean_matmul(tf32[2, 3] a, tf32[3, 4] b) → f32 {
     sit tf32[2, 4] product ← a.matmul(b)
-    sit f32 mean ← (reducta via summa ex product apud [i, j]) ÷ 8.0
-    console.out.sink("§\n"(mean))
+    redde (reducta via summa ex product apud [i, j]) ÷ 8.0
 }
 ```
 
@@ -67,35 +55,39 @@ A function that may fail, and a caller that catches. Shows how the `⇥` channel
 **Faber source**
 
 ```faber locale-tabs
-functio divide(numerus a, numerus b) → numerus ⇥ textus {
+@ publica
+functio divide(i32 a, i32 b) → i32 ⇥ textus {
     si b ≡ 0 ergo iace "division by zero"
     redde a / b
 }
 
-incipit {
+@ publica
+functio safe_divide(i32 a, i32 b) → i32 {
     fac {
-        nota divide(10, 2)
+        redde divide(a, b)
     }
     cape err {
-        mone err
+        redde 0
     }
 }
 ```
 
-**Faber** — 13 lines in, 13 out (1.0×)
+**Faber** — 15 lines in, 15 out (1.0×)
 
 ```faber locale=la
-functio divide(numerus a, numerus b) → numerus ⇥ textus {
+@ publica
+functio divide(i32 a, i32 b) → i32 ⇥ textus {
     si b ≡ 0 ergo iace "division by zero"
     redde a / b
 }
 
-incipit {
+@ publica
+functio safe_divide(i32 a, i32 b) → i32 {
     fac {
-        nota divide(10, 2)
+        redde divide(a, b)
     }
     cape err {
-        mone err
+        redde 0
     }
 }
 ```
@@ -107,34 +99,26 @@ A list folded to a total with `itera ex`. The plainest possible read on how loop
 **Faber source**
 
 ```faber locale-tabs
-functio summa(lista<numerus> numeri) → numerus {
-    varia numerus total ← 0
+@ publica
+functio summa(lista<i32> numeri) → i32 {
+    varia i32 total ← 0
     itera ex numeri sit n {
         total ← total + n
     }
     redde total
-}
-
-incipit {
-    sit lista<numerus> valores ← [1, 2, 3, 4, 5]
-    nota summa(valores)
 }
 ```
 
-**Faber** — 12 lines in, 12 out (1.0×)
+**Faber** — 8 lines in, 8 out (1.0×)
 
 ```faber locale=la
-functio summa(lista<numerus> numeri) → numerus {
-    varia numerus total ← 0
+@ publica
+functio summa(lista<i32> numeri) → i32 {
+    varia i32 total ← 0
     itera ex numeri sit n {
         total ← total + n
     }
     redde total
-}
-
-incipit {
-    sit lista<numerus> valores ← [1, 2, 3, 4, 5]
-    nota summa(valores)
 }
 ```
 

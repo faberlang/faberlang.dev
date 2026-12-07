@@ -1,0 +1,14 @@
+นำเข้า ออก "norma:console"
+
+ชนิด Punctum {
+    กำหนด จํานวน x
+    กำหนด จํานวน y
+}
+
+เริ่ม {
+    กำหนด _ p ← Punctum { x ← 1, y ← 2 }
+    กำหนด {x, y} ← p
+    กำหนด [primus, ?] ← [10, 20]
+    กำหนด จํานวน px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

@@ -1,0 +1,8 @@
+importar desde "norma:console"
+
+inicio {
+    sea lista<f32> valores ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    sea tensor<f32, [2, 3]> matrix ↤ valores
+    sea f32 medium ← (reducir vía suma desde matrix en [i, j]) ÷ 6.0
+    console.print("§"(medium))
+}

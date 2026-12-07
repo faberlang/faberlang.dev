@@ -1,0 +1,15 @@
+импорт из "norma:console"
+
+начало {
+    пусть целое n ← 2
+
+    если n ≡ 1 {
+        console.print("one")
+    }
+    иначе_если n ≡ 2 {
+        console.print("two")
+    }
+    иначе {
+        console.print("many")
+    }
+}

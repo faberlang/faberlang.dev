@@ -1,0 +1,7 @@
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    wenn b ≡ 0 {
+        wirf "division by zero"
+    }
+
+    rückgabe a / b
+}

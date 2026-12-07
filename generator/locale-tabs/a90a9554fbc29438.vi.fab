@@ -1,0 +1,26 @@
+nhập từ "norma:console"
+
+hàm serva_f<thập_phân F = f32>(F x) → F {
+    trả x
+}
+
+hàm serva_i<có_dấu I>(I x) → I {
+    trả x
+}
+
+hàm serva_u<không_dấu U>(U x) → U {
+    trả x
+}
+
+hàm serva_b<bit B>(B x) → B {
+    trả x
+}
+
+hàm serva_d<số_thập_phân D>(D x) → D {
+    trả x
+}
+
+bắt_đầu {
+    đặt b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

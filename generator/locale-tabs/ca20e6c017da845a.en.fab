@@ -1,0 +1,13 @@
+import from "norma:console"
+
+class Punctum {
+    let int x
+    let int y
+}
+
+main {
+    let record<y: int, x: int> r ← _ { y ← 2, x ← 1 }
+    let Punctum p ↤ r
+    let record<x: int, y: int> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

@@ -1,0 +1,7 @@
+importiere aus "norma:console"
+
+start {
+    sei i32 narrow ← 7
+    sei ganzzahl widened ← narrow ∷ ganzzahl
+    console.print("§"(widened))
+}

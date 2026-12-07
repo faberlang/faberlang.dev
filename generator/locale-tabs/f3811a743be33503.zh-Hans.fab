@@ -1,0 +1,22 @@
+函数 divide(整数 a, 整数 b) → 整数 ⇥ 文本 {
+    需求 b ≢ 0 抛错 "division by zero"
+
+    返回 a / b
+}
+
+函数 exige_positivum(整数 value) → 整数 ⇥ 文本 {
+    拒绝 value ≺ 0 抛错 "negative value"
+
+    返回 value
+}
+
+函数 bounded_step(整数 count) → 整数 ⇥ 文本 {
+    如果 count ≡ 0 {
+        抛错 "zero step"
+    }
+    如果 count ≺ 0 {
+        崩溃 "count must never be negative"
+    }
+
+    返回 count
+}

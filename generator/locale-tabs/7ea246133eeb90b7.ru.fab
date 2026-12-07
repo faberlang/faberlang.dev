@@ -1,0 +1,15 @@
+импорт из "norma:console"
+
+начало {
+    изменяемый целое i ← 0
+
+    пока i ≺ 3 {
+        i ← i + 1
+
+        если i ≡ 2 {
+            брось "halfway"
+        }
+    } поймай err {
+        console.warn_line(err)
+    }
+}

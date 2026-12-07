@@ -1,0 +1,22 @@
+importa ex "norma:console"
+
+functio load(numerus id) fiet → numerus ⇥ textus {
+    requirit id ≻ 0 iace "invalid id"
+
+    redde id * 10
+}
+
+incipit fiet {
+    varia numerus loaded ← 0
+
+    fac {
+        sit promissum<numerus ⇥ textus> job ← load(4)
+        sit numerus value ↢ job
+        loaded ← value
+    }
+    cape err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

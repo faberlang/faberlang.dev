@@ -3,8 +3,6 @@ title = "Tela — views and the browser seam"
 section = "libraries"
 order = 4
 sources = [
-  "sibling tela/ repository",
-  "tela/AGENTS.md",
   "tela/faber.toml",
   "tela/src/tela.fab",
   "tela/src/validate.fab",
@@ -16,8 +14,9 @@ sources = [
 
 Tela is Faber's view library: typed HTML and SVG view values, a serializer that
 turns them into markup, and the DOM and Canvas2D contracts that let a Faber
-program talk to a browser. It is imported as `tela:*`. The name is the Latin
-for *web, fabric*.
+program talk to a browser. It is imported as `tela:*` from a library home
+configured via `--library-home <DIR>` or `[paths] library_home` in `faber.toml`.
+The name is the Latin for *web, fabric*.
 
 The idea is that a view is data, not a string. You build a tree of typed
 values, Tela checks the tree, and only a valid tree becomes markup. Nothing is
@@ -31,12 +30,13 @@ planning work on it — it is early.
 
 Build a value, serialize it. The text contains a bare `&`; Tela escapes it.
 
-```faber mode=package
-importa ex "tela:tela" tela
+```faber locale=en mode=package
+import from "tela:tela"
+import from "norma:console"
 
-incipit {
-    sit tela.View greeting ← tela.element_view(tela.html_space(), "p", [tela.text_view("Fish & chips")])
-    nota tela.html_view(greeting) vel "invalid"
+main {
+    let tela.View greeting ← tela.element_view(tela.html_space(), "p", [tela.text_view("Fish & chips")])
+    console.print(tela.html_view(greeting) coalesce "invalid")
 }
 ```
 

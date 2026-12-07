@@ -1,0 +1,16 @@
+importiere aus "norma:console"
+
+funktion applica((ganzzahl) erfassend → ganzzahl f, ganzzahl v) → ganzzahl {
+    rückgabe f(v)
+}
+
+funktion inc(ganzzahl x) statisch → ganzzahl {
+    rückgabe x + 1
+}
+
+start {
+    sei ganzzahl offset ← 10
+    sei (ganzzahl) → ganzzahl pure_add ← funktion (ganzzahl x) → ganzzahl ∴ x + 2
+    sei (ganzzahl) erfassend → ganzzahl add_offset ← funktion (ganzzahl x) erfassend → ganzzahl ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

@@ -1,0 +1,15 @@
+importar desde "norma:console"
+
+inicio {
+    sea lista<texto> raw ← ["1", "two", "3"]
+    mutable lista<entero> parsed ← vacía
+
+    iterar desde raw sea item {
+        sea entero n ↤ item
+        parsed.agregar(n)
+    } capturar err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.longitud()))
+}

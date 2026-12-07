@@ -26,13 +26,13 @@ shapes, not the vocabulary of the language. A short program that is
 mostly those tokens:
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 narrow ← 7 ∷ i32
     let f32 single ← 1.5 ∷ f32
     let string name ← "Marcus"
-    print name
-    print narrow
-    print single
+    console.print("§ § §"(name, narrow, single))
 }
 ```
 

@@ -1,0 +1,14 @@
+导入 取自 "norma:console"
+
+入口 {
+    执行 批量 {
+        console.print("batched region")
+    }
+    捕获 err {
+        console.warn_line("§"(err))
+    }
+
+    执行 合格 纯 {
+        设 _ ? ← 1 + 2
+    }
+}

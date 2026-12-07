@@ -1,0 +1,7 @@
+importe de "norma:console"
+
+importe de "norma:process"
+
+principal argumentos args {
+    console.print("§ §"(args.comprimento(), process.argv().comprimento()))
+}

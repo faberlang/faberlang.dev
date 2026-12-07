@@ -1,0 +1,7 @@
+importar desde "norma:console"
+
+importar desde "norma:process"
+
+inicio argumentos args {
+    console.print("§ §"(args.longitud(), process.argv().longitud()))
+}

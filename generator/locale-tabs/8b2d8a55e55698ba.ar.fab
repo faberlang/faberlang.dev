@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+دالة applica((عدد) التقاط → عدد f, عدد v) → عدد {
+    أعد f(v)
+}
+
+دالة inc(عدد x) سكوني → عدد {
+    أعد x + 1
+}
+
+بداية {
+    ليكن عدد offset ← 10
+    ليكن (عدد) → عدد pure_add ← دالة (عدد x) → عدد ∴ x + 2
+    ليكن (عدد) التقاط → عدد add_offset ← دالة (عدد x) التقاط → عدد ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

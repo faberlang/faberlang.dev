@@ -1,0 +1,20 @@
+nhập từ "norma:console"
+
+giao_ước Mensurabilis {
+    hằng kích_thước N
+    hàm capax() → số
+}
+
+kiểu Capsa<T, kích_thước K> thực_thi Mensurabilis {
+    hằng kích_thước N = K
+    đặt T datum
+
+    hàm capax() → số {
+        trả Capsa.N
+    }
+}
+
+bắt_đầu {
+    đặt _ c ← Capsa<số, kích_thước 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

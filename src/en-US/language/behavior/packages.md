@@ -1,39 +1,43 @@
 +++
-title = "A program is a package"
+title = "Packages and modules"
 section = "language"
 order = 14
-sources = [
-  "cista/README.md",
-]
+sources = []
 +++
 
-Faber has no bare source file as its unit. A program is a **package**: a
-`faber.toml` manifest and a source tree, compiled as one analyzed whole. The
-manifest names the package, points at the entry module, and can select the target;
-the entry module declares `main`, and that is where the program starts.
+Faber scales cleanly from a single `.fab` file or executable `fsh` script up to
+a multi-module **package** described by `faber.toml`. Single files check, run,
+test, and build directly with `faber check`, `faber run`, `faber test`,
+`faber build`, and `fsh`; once a project spans multiple modules or declares
+build/device settings, a `faber.toml` manifest turns the directory into one
+analyzed package.
 
-Making the package the unit has a consequence a reader can rely on: the
-compiler always sees the whole program. Imports resolve against real files, and
-nothing depends on the order in which a shell happened to pass arguments.
-Names are brought in explicitly — `import from "./math" duplica` imports exactly
-`duplica`, and `public` re-exports it when the widening is deliberate.
+In a package, the compiler sees the whole module graph at once. Relative imports
+resolve against sibling files, and names are brought in explicitly:
+
+- `import from "./math"` binds the module namespace `math` (`math.double(21)`).
+- `import from "./math" let m` binds the module namespace under an alias `m`.
+- `import from "./math" let { double }` imports the named item `double` directly.
+- `@ public` exports a declaration from its module.
+
+Standard-library imports use the same form with embedded English module names:
+`import from "norma:console"`, `import from "norma:fs"`, `import from "norma:json"`.
 
 ## Module scope is compile-time {#module-scope}
 
-A top-level binding is a compile-time constant. `const int LIMIT = 255` at module
-scope is known while compiling; **module-level mutable state does not exist**.
-Runtime state starts at `main` and lives in functions. This is the glyph law
-extended to the module: `=` at the top level is a fact, not an initialization
-that runs. Because the top level holds no state, a package can be analyzed,
-checked, emitted, or tested without running any of it — which is what lets one
-package target many backends.
+A top-level binding is a compile-time constant. `const int LIMIT = 255` at
+module scope is settled while compiling; **module-level mutable state does not
+exist**. Runtime state starts at `main` and lives inside functions. This is the
+glyph law extended to the module: `=` at the top level is a compile-time fact,
+and `←` at module scope is refused (`E1642`). Because top-level modules hold no
+hidden startup code, a package can be analyzed, checked, emitted, or tested
+without running arbitrary static initializers.
 
 ```toml
 # faber.toml
 [package]
 name = "demo"
 version = "0.1.0"
-edition = "2026"
 
 [paths]
 source = "src"
@@ -41,22 +45,25 @@ entry = "main.fab"
 
 [build]
 kind = "bin"
-target = "rust"
+target = "clif"
 
 [locale]
 locale = "en"
 ```
 
-`faber init` writes `[package]`, `[paths]` and `[build] kind`; the `target` key
-and the `[locale]` table are optional.
+`faber init` scaffolds `[package]`, `[paths]`, and `[build] kind = "bin"`; the
+`target` key (defaulting to native Cranelift `clif`) and `[locale]` table
+(defaulting to `en`) are optional.
 
-```faber
-functio duplica(numerus n) → numerus {
-    redde n * 2
+```faber locale=en
+import from "norma:console"
+
+fn double(int n) → int {
+    return n * 2
 }
 
-incipit {
-    nota duplica(21)
+main {
+    console.print("§"(double(21)))
 }
 ```
 
@@ -65,13 +72,13 @@ $ faber run
 42
 ```
 
-A mutable binding at module scope is rejected, because there is no run time for
-it to belong to:
+A mutable binding at module scope is rejected because there is no runtime frame
+for it to belong to:
 
-```faber outcome=rejects
-varia numerus counter ← 0
+```faber locale=en outcome=rejects
+mut int counter ← 0
 ```
 
-See [Packages with Cista](/toolchain/packages.html) for resolution and the
-[command line](/toolchain/cli.html) for `faber check`, `faber run` and
-`faber test`.
+See [Packages](/toolchain/packages.html) for manifest keys and module
+resolution, and [Command line](/toolchain/cli.html) for `faber init`,
+`faber check`, `faber run`, `faber build`, `faber test`, and `fsh`.

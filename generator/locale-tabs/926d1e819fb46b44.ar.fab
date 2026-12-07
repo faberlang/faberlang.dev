@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+دالة absolute(عدد n) → عدد {
+    إذا n ≺ 0 إذن أعد 0 - n
+
+    أعد n
+}
+
+دالة duplica(عدد n) → عدد {
+    أعد n * 2
+}
+
+بداية {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

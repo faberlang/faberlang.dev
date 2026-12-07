@@ -1,0 +1,17 @@
+importa ex "norma:console"
+
+genus Punctum {
+    fixum numerus DIMENSIO = 2
+    sit numerus x
+    varia numerus y
+
+    functio summa() → numerus {
+        redde ego.x + ego.y
+    }
+}
+
+incipit {
+    varia _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

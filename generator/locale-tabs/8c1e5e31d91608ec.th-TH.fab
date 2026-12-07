@@ -1,0 +1,13 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด u32 from_hex ↤ "ff" ผ่านทาง ฐานสิบหก ⊥ 0
+    กำหนด u32 from_bin ↤ "1010" ผ่านทาง ฐานสอง ⊥ 0
+    กำหนด u32 from_oct ↤ "77" ผ่านทาง ฐานแปด ⊥ 0
+    กำหนด อักขระ ch ← 'A'
+    กำหนด u32 cp ↤ ch ผ่านทาง รหัส
+    กำหนด u32 n ← 256
+    กำหนด รายการ<b8, [4]> raw ↤ n ผ่านทาง le
+    กำหนด u32 back ↤ raw ผ่านทาง le ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

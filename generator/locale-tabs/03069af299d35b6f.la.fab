@@ -1,0 +1,26 @@
+importa ex "norma:console"
+
+functio parse(textus raw) → numerus ⇥ textus {
+    si raw ≡ "" {
+        iace "empty input"
+    }
+
+    redde raw ↦ numerus ⊥ 0
+}
+
+functio duplum(textus raw) → numerus ⇥ textus {
+    redde parse(raw) * 2
+}
+
+incipit {
+    varia numerus result ← 0
+
+    fac {
+        result ← duplum("21")
+    }
+    cape err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

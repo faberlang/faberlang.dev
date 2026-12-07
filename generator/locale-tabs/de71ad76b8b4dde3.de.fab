@@ -1,0 +1,18 @@
+importiere aus "norma:console"
+
+funktion gradus(ganzzahl score) → text {
+    wächter {
+        wenn score ≺ 0 {
+            rückgabe "invalid"
+        }
+        wenn score ≻ 100 {
+            rückgabe "invalid"
+        }
+    }
+
+    rückgabe falls score ≽ 60 dann "pass" sonst "fail"
+}
+
+start {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

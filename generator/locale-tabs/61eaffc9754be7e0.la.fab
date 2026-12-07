@@ -1,0 +1,23 @@
+importa ex "norma:console"
+
+incipit {
+    sit textus[8] tag ← "hello"
+    sit ascii plain ↤ "abc"
+    sit ascii[8] code ↤ plain
+    sit lista<numerus, [1 … 4]> bounded ← [10, 20]
+    sit lb8 raw ← [1, 2]
+
+    varia lista<numerus> xs ← [3, 1, 2]
+    xs.insere(1, 9)
+    xs.commuta(0, 1)
+    sit numerus idx ← xs.biseca(2)
+    sit numerus ∪ nihil pos ← xs.positio(functio (numerus v) captura → bivalens ∴ v ≡ 9)
+    sit lista<textus> parts ← ["a", "b", "c"]
+    sit textus joined ← parts.conglutina("-")
+
+    sit copia<numerus> s1 ↤ [1, 2]
+    sit copia<numerus> s2 ↤ [1, 2, 3]
+    sit bivalens is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.primus(), raw.longitudo(), idx, pos vel (-1), joined, is_sub))
+}

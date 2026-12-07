@@ -1,0 +1,8 @@
+error[E0064] lex generator/locale-captures/error.fab
+phase: lex
+file: generator/locale-captures/error.fab
+span: 170..184
+source: fixum textus nuntius = "Salve, munde!
+message: littéral de chaîne non terminé (saut de ligne dans la chaîne)
+help: les chaînes de texte entre guillemets doubles tiennent sur une seule ligne ; écrivez `\n` pour un saut de ligne ou utilisez `«...»` pour du texte multiligne
+explain: faber explain E0064

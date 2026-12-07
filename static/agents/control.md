@@ -1,57 +1,126 @@
 # Control
 
-`if`, `elif`, and `else` choose a branch. `for from` walks a list. `while`
-repeats while the condition holds.
+`if`, `elif`, and `else` choose a branch without parentheses around the
+condition. The value conditional is `c ✓ a ✗ b` (`?:` is `E0383`). `for from`
+walks a collection, `while` repeats while a condition holds, and `until`
+repeats until a condition becomes true.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let int score ← 85
     if score ≽ 90 {
-        print "A"
+        console.print("A")
     }
     elif score ≽ 80 {
-        print "B"
+        console.print("B")
     }
     else {
-        print "C"
+        console.print("C")
     }
+    let string status ← score ≽ 70 ✓ "pass" ✗ "fail"
+    console.print(status)
+
     let list<int> nums ← [1, 2, 3]
     for from nums let item {
-        print item
+        console.print("§"(item))
     }
     mut int n ← 0
     while n ≺ 2 {
         n ← n + 1
     }
-    print n
+    console.print("§"(n))
 }
 ```
 
-`and` walks several lists in one loop, in lockstep, with one binder per source
-joined the same way. The lists must have the same length.
+## `match` vs. `switch`
+
+`match` dispatches over **closed sets** only (unions, enums, variants; an open
+scrutinee is `E0870`). Use `switch` for open values such as `int` or `string`:
 
 ```faber locale=en
+import from "norma:console"
+
+enum Mode {
+    Fast,
+    Safe
+}
+
 main {
-    let list<string> labels ← ["one", "two", "three"]
-    let list<int> values ← [1, 2, 3]
-    for from labels with values let label with value {
-        print label
-        print value
+    let Mode mode ← Mode.Fast
+    match mode {
+        case Fast {
+            console.print("fast")
+        }
+        case Safe {
+            console.print("safe")
+        }
+    }
+
+    let int code ← 2
+    switch code {
+        case 1 {
+            console.print("one")
+        }
+        case 2 {
+            console.print("two")
+        }
+        default {
+            console.print("other")
+        }
     }
 }
 ```
 
-A comma in a loop head means the next loop in, and each clause after it starts
-with `from` or `range`. `for from a, b` is refused (`PARSE001`
-`itera_bare_comma_source`). In 1.19 nested comma clauses are not lowered
-(`SEM008 itera_nested_clause_unsupported`): write nested loops.
+## Ranges, lockstep `with`, nested clauses, and loop guards
+
+- `for exclusive n let i` counts `0` up to `n - 1`; `for inclusive n let i`
+  counts `0` through `n`; `for ∞ [step k] let i` is a host unbounded loop
+  (banned in kernels).
+- `with` walks several sources in lockstep with one binder per source joined
+  the same way (lists must have equal length).
+- A comma opens the next nested loop inward; each clause after a comma starts
+  with `from`, `range`, `exclusive`, or `inclusive` (a bare `for from a, b` is
+  `E0176`).
+- Single-clause and lockstep `for` heads accept an optional termination guard
+  (`while <cond>` breaks when false; `until <cond>` breaks when true) and an
+  optional filter guard (`if <cond>` skips non-matching iterations).
+
+```faber locale=en
+import from "norma:console"
+
+main {
+    let list<string> labels ← ["one", "two", "three"]
+    let list<int> values ← [1, 2, 3]
+    for from labels with values let label with value {
+        console.print("§: §"(label, value))
+    }
+
+    for exclusive 4 let i if i % 2 ≡ 0 {
+        console.print("even: §"(i))
+    }
+
+    for inclusive 3 let i {
+        console.print("inc: §"(i))
+    }
+
+    for ∞ let i until i ≡ 3 {
+        console.print("unbounded: §"(i))
+    }
+
+    for exclusive 2, exclusive 2 let row, col {
+        console.print("§,§"(row, col))
+    }
+}
+```
+
+## Threaded lane loops
 
 A `thread` loop (`for from t at [i] thread lane let v { … }`) runs its
 iterations as independent lanes. `continue` skips the rest of one lane; `break`
-and a plain `return` are refused (`SEM010 break_in_thread_body`,
-`return_in_thread_body`). `return thread` ends the current lane from any depth
-of the lane body, takes no value, and is refused outside a thread loop
-(`SEM010 return_thread_outside_lane`). In 1.19 it is checked but not compiled:
-code generation refuses it with `return_thread_lowering_pending`.
+and a plain `return` are refused (`E0847`, `E1035`). `return thread` ends the
+current lane from any depth of the lane body, takes no value (`E1039`), and is
+refused outside a thread loop (`E1038`; lowering is currently pending: `E1037`).
 
 Fetch list: https://faberlang.dev/agents/index.md

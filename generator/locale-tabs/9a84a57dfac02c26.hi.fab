@@ -1,0 +1,33 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    दोहराओ सीमा 0 ‥ 3 बैठा i {
+        console.print("§"(i))
+    }
+
+    दोहराओ सीमा 5 … 3 बैठा down {
+        console.print("§"(down))
+    }
+
+    दोहराओ पहले 4 बैठा j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    दोहराओ तक 2 बैठा k {
+        console.print("§"(k))
+    }
+
+    दोहराओ ∞ बैठा n {
+        यदि n ≽ 3 {
+            तोड़ो
+        }
+
+        console.print("§"(n))
+    }
+
+    बैठा अंतराल<संख्या, 2> evens ← 0 … 10 प्रति 2
+
+    दोहराओ सीमा evens बैठा even {
+        console.print("§"(even))
+    }
+}

@@ -1,0 +1,9 @@
+importer de "norma:console"
+
+principal {
+    soit _ nomen ← "Marcus"
+    soit _ numeri ← [1, 2, 3]
+    soit entier ? ← 99
+    soit tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.longueur(), vec[2]))
+}

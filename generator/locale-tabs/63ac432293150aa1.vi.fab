@@ -1,0 +1,37 @@
+đối_tượng_kiểm_thử "modifiers" {
+    kiểm_thử "stable" nhãn "fast" {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "every run" lặp_lại 3 {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "not written yet" việc_cần_làm "waiting on parser" {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "deferred" bỏ_qua "covered by integration suite" {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "known failure" mong_đợi_thất_bại {
+        khẳng_định sai chết "expected fail"
+    }
+
+    kiểm_thử "focused" chỉ {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "bounded time" thời_gian 5000 {
+        khẳng_định đúng
+    }
+
+    kiểm_thử "benchmark" đo_lường {
+        khẳng_định 1 + 1 ≡ 2
+    }
+
+    kiểm_thử "ci only" chỉ_trong "ci" {
+        khẳng_định đúng
+    }
+}

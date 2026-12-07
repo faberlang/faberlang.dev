@@ -1,0 +1,33 @@
+importiere aus "norma:console"
+
+start {
+    für bereich 0 ‥ 3 sei i {
+        console.print("§"(i))
+    }
+
+    für bereich 5 … 3 sei down {
+        console.print("§"(down))
+    }
+
+    für exklusiv 4 sei j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    für inklusiv 2 sei k {
+        console.print("§"(k))
+    }
+
+    für ∞ sei n {
+        wenn n ≽ 3 {
+            abbruch
+        }
+
+        console.print("§"(n))
+    }
+
+    sei intervall<ganzzahl, 2> evens ← 0 … 10 schritt 2
+
+    für bereich evens sei even {
+        console.print("§"(even))
+    }
+}

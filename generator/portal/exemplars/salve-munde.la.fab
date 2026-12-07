@@ -1,9 +1,14 @@
-functio salve(textus nomen) → textus {
-    sit textus msg ← "Salve, §!"(nomen)
++++ toml
+locale = "la"
+
++++ faber
+importa ex "norma:console"
+
+functio greet(textus who) → textus {
+    sit textus msg ← "Salve, §!"(who)
     redde msg
 }
 
 incipit {
-    sit textus m ← salve("munde")
-    nota m
+    console.print(greet("munde"))
 }

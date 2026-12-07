@@ -1,0 +1,22 @@
+importiere aus "norma:console"
+
+funktion load(ganzzahl id) asynchron → ganzzahl ⇥ text {
+    erfordert id ≻ 0 wirf "invalid id"
+
+    rückgabe id * 10
+}
+
+start asynchron {
+    änderbar ganzzahl loaded ← 0
+
+    tue {
+        sei versprechen<ganzzahl ⇥ text> job ← load(4)
+        sei ganzzahl value ↢ job
+        loaded ← value
+    }
+    fange err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

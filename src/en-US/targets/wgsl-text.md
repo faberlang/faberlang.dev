@@ -1,12 +1,12 @@
 +++
 title = "WGSL"
-description = "WGSL target (WGSL compute shader): WebGPU compute shader source."
+description = "WGSL target (WGSL compute shader): WebGPU compute shader source (emit-only validation surface in 1.32)."
 section = "targets"
-order = 76
+order = 80
 sources = []
 +++
 
-WebGPU compute shader source.
+WebGPU compute shader source (emit-only validation surface in 1.32).
 
 Part of the [GPU lane](/targets/gpu.html). Every panel below is compiler output.
 

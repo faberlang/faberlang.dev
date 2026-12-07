@@ -1,0 +1,14 @@
+función summa(lista<entero> numeri) → entero {
+    mutable entero total ← 0
+
+    iterar desde numeri sea n {
+        total ← total + n
+    }
+
+    devolver total
+}
+
+inicio {
+    sea lista<entero> valores ← [1, 2, 3, 4, 5]
+    imprimir summa(valores)
+}

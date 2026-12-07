@@ -1,0 +1,14 @@
+импорт из "norma:console"
+
+класс Punctum {
+    пусть целое x
+    пусть целое y
+}
+
+начало {
+    пусть _ p ← Punctum { x ← 1, y ← 2 }
+    пусть {x, y} ← p
+    пусть [primus, ?] ← [10, 20]
+    пусть целое px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

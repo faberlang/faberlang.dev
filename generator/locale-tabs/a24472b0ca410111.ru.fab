@@ -1,0 +1,8 @@
+импорт из "norma:console"
+
+@ консоль { имя = "salve" }
+@ опция { binding = nomen, краткий = "n", длинный = "nomen", тип = текст, описание = "who to greet" }
+@ опция { binding = quotiens, длинный = "quotiens", тип = целое, описание = "how many times" }
+начало аргументы args {
+    console.print("§ §"(args.nomen, args.quotiens))
+}

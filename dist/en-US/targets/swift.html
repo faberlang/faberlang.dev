@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Swift target (Swift source): HIR projection with single-file emission and `faber run --target swift`."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Swift — Faber"><meta property="og:description" content="Swift target (Swift source): HIR projection with single-file emission and `faber run --target swift`."><meta property="og:url" content="https://faberlang.dev/en-US/targets/swift.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/targets/swift.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Swift — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/" class="active">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Swift</h1><div class="content"><p>HIR projection with single-file emission and <code>faber run --target swift</code>.</p><p>Part of the <a href="/en-US/targets/hir.html">HIR lane</a>. Every panel below is compiler output.</p><h2 id="reading">How to read it<a class="anchor" href="#reading">#</a></h2><p>Value-oriented Swift emission that keeps caller labels and structured error handling legible.</p><h2 id="tensores">Typed tensors<a class="anchor" href="#tensores">#</a></h2><p>Builds two shaped matrices, multiplies them, and reduces the product to a scalar. Exercises shape-bearing types and a reduction.</p><p><strong>Swift does not lower this scenario.</strong> That is a measured gap, not an omission — the emitter rejects it rather than producing something that would not run.</p><h2 id="fallibilis">The error channel<a class="anchor" href="#fallibilis">#</a></h2><p>A function that may fail, and a caller that catches. Shows how the <code class="glyph">⇥</code> channel becomes each target's own error idiom.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn divide(i32 a, i32 b) <span class="tok-op">→</span> i32 <span class="tok-op">⇥</span> string {
+    if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
+        throw <span class="tok-st">"division by zero"</span>
+    }
+
+    return a <span class="tok-op">/</span> b
+}
+
+@ public
+fn safe_divide(i32 a, i32 b) <span class="tok-op">→</span> i32 {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        return <span class="tok-nu">0</span>
+    }
+}</code></pre><p><strong>Swift</strong> — 15 lines in, 273 out (18.2×)</p><pre class="faber-code"><code class="lang-swift">// Generated by radix - do not edit
+
+func faberXChk(_ v: Int128) -&gt; Int128 {
+    if v &lt; -9223372036854775808 || v &gt; 18446744073709551615 { faberFail(&quot;integer overflow&quot;, 70) }
+    return v
+}
+
+func faberXAdd(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a + b) }
+
+func faberXAddInt(_ a: Int, _ b: Int) -&gt; Int128 {
+    let (v, overflow) = a.addingReportingOverflow(b)
+    if !overflow { return Int128(v) }
+    return faberXChk(Int128(a) + Int128(b))
+}
+
+func faberXAddIntStore(_ a: Int, _ b: Int, _ pos: String, _ extra: String) -&gt; Int {
+    let (v, overflow) = a.addingReportingOverflow(b)
+    if !overflow { return v }
+    return faberXStore(faberXAddInt(a, b), Int.self, &quot;i64&quot;, pos, extra)
+}
+
+func faberXSub(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a - b) }
+
+func faberXMul(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    let (v, o) = a.multipliedReportingOverflow(by: b)
+    if o { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(v)
+}
+
+func faberXMulInt(_ a: Int, _ b: Int) -&gt; Int128 {
+    let (v, overflow) = a.multipliedReportingOverflow(by: b)
+    if !overflow { return Int128(v) }
+    let (wide, wideOverflow) = Int128(a).multipliedReportingOverflow(by: Int128(b))
+    if wideOverflow { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(wide)
+}
+
+func faberXMulIntStore(_ a: Int, _ b: Int, _ pos: String, _ extra: String) -&gt; Int {
+    let (v, overflow) = a.multipliedReportingOverflow(by: b)
+    if !overflow { return v }
+    return faberXStore(faberXMulInt(a, b), Int.self, &quot;i64&quot;, pos, extra)
+}
+
+func faberXSum&lt;T: BinaryInteger&gt;(_ values: [T]) -&gt; Int128 {
+    var total: Int128 = 0
+    for value in values { total = faberXAdd(total, Int128(value)) }
+    return total
+}
+
+func faberXAbs(_ a: Int128) -&gt; Int128 { return faberXChk(a &lt; 0 ? -a : a) }
+
+func faberXPow(_ base: Int128, _ exponent: Int128) -&gt; Int128 {
+    if exponent &lt; 0 { faberFail(&quot;integer power failed: negative exponent&quot;, 70) }
+    var accumulator: Int128 = 1
+    var b = base
+    var e = exponent
+    while e &gt; 0 {
+        if e % 2 != 0 { accumulator = faberXMul(accumulator, b) }
+        e /= 2
+        if e &gt; 0 { b = faberXMul(b, b) }
+    }
+    return accumulator
+}
+
+func faberXDiv(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    var q = a / b
+    if a % b != 0 &amp;&amp; ((a &lt; 0) != (b &lt; 0)) { q -= 1 }
+    return faberXChk(q)
+}
+
+func faberXMod(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    var r = a % b
+    if r != 0 &amp;&amp; ((r &lt; 0) != (b &lt; 0)) { r += b }
+    return faberXChk(r)
+}
+
+func faberXShl(_ a: Int128, _ n: Int128) -&gt; Int128 {
+    if n &lt; 0 { faberFail(&quot;negative shift count&quot;, 70) }
+    if a == 0 { return 0 }
+    if n &gt; 64 { faberFail(&quot;integer overflow&quot;, 70) }
+    let (v, o) = a.multipliedReportingOverflow(by: Int128(1) &lt;&lt; n)
+    if o { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(v)
+}
+
+func faberXShr(_ a: Int128, _ n: Int128) -&gt; Int128 {
+    if n &lt; 0 { faberFail(&quot;negative shift count&quot;, 70) }
+    if n &gt;= 127 { return a &lt; 0 ? -1 : 0 }
+    return a &gt;&gt; n
+}
+
+func faberXAnd(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a &amp; b) }
+
+func faberXOr(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a | b) }
+
+func faberXXor(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a ^ b) }
+
+func faberXNeg(_ a: Int128) -&gt; Int128 { return faberXChk(-a) }
+
+func faberXNot(_ a: Int128) -&gt; Int128 { return faberXChk(-a - 1) }
+
+func faberXDivF&lt;F: BinaryFloatingPoint&gt;(_ a: Int128, _ b: Int128, _ ty: F.Type) -&gt; F {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    return F(a) / F(b)
+}
+
+func faberXCmpF(_ a: Int128, _ f: Double) -&gt; Int? {
+    if f.isNaN { return nil }
+    if f &gt;= 18446744073709551616.0 { return -1 }
+    if f &lt; -9223372036854775808.0 { return 1 }
+    let w = f.rounded(.towardZero)
+    let wx = Int128(w)
+    if a &lt; wx { return -1 }
+    if a &gt; wx { return 1 }
+    let fr = f - w
+    if fr &gt; 0 { return -1 }
+    if fr &lt; 0 { return 1 }
+    return 0
+}
+
+func faberXLtF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &lt; 0 }; return false }
+
+func faberXLeF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &lt;= 0 }; return false }
+
+func faberXGtF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &gt; 0 }; return false }
+
+func faberXGeF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &gt;= 0 }; return false }
+
+func faberXEqF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c == 0 }; return false }
+
+// `≈` on integers: 10^9 * |a - b| &lt;= max(|a|, |b|), exactly. |a - b| &lt; 2^66, so
+// the scaled distance fits Int128.
+func faberXApprox(_ a: Int128, _ b: Int128) -&gt; Bool {
+    let distance = a &gt; b ? a - b : b - a
+    let (am, bm) = (a &lt; 0 ? -a : a, b &lt; 0 ? -b : b)
+    return 1000000000 * distance &lt;= (am &gt; bm ? am : bm)
+}
+
+func faberXStore&lt;T: FixedWidthInteger&gt;(_ a: Int128, _ ty: T.Type, _ name: String, _ pos: String, _ extra: String) -&gt; T {
+    if let v = T(exactly: a) { return v }
+    var msg = &quot;\(a) does not fit in `\(name)` (\(pos))\(extra)&quot;
+    if a &lt; 0 &amp;&amp; !T.isSigned { msg += &quot; (a negative value cannot be stored in an unsigned slot)&quot; }
+    faberFail(msg, 70)
+}
+
+func faberInfNarrowed&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type) -&gt; T? {
+    if T.isSigned { return value.toInt64().flatMap { T(exactly: $0) } }
+    return value.toUInt64().flatMap { T(exactly: $0) }
+}
+
+func faberInfNarrow&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type, _ name: String) -&gt; T {
+    if let narrowed = faberInfNarrowed(value, ty) { return narrowed }
+    faberFail(&quot;integer conversion out of range&quot;, 65)
+}
+
+func faberInfStore&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type, _ name: String, _ pos: String, _ extra: String) -&gt; T {
+    if let narrowed = faberInfNarrowed(value, ty) { return narrowed }
+    var msg = &quot;\(value) does not fit in `\(name)` (\(pos))\(extra)&quot;
+    if value.isNegative &amp;&amp; !T.isSigned { msg += &quot; (a negative value cannot be stored in an unsigned slot)&quot; }
+    faberFail(msg, 70)
+}
+
+#if canImport(Darwin)
+import func Darwin.fputs
+import var Darwin.stderr
+import func Darwin.exit
+#else
+import func Glibc.fputs
+import var Glibc.stderr
+import func Glibc.exit
+#endif
+
+func faberFail(_ message: String, _ status: Int32) -&gt; Never {
+    fputs(&quot;error: \(message)\n&quot;, stderr)
+    exit(status)
+}
+func faberFailOr&lt;T&gt;(_ message: String, _ status: Int32) -&gt; T {
+    faberFail(message, status)
+}
+private let faberAbortClassTable: [String: Int32] = [
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+]
+private let faberWhitespace: Set&lt;UInt32&gt; = [
+    0x9, 0xA, 0xB, 0xC, 0xD, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000
+]
+private func faberAbortClass(_ message: String) -&gt; Int32 {
+    var code = &quot;&quot;
+    for scalar in message.unicodeScalars {
+        if faberWhitespace.contains(scalar.value) {
+            return faberAbortClassTable[code] ?? 70
+        }
+        code.append(String(scalar))
+    }
+    return 70
+}
+func faberAbort(_ message: String) -&gt; Never {
+    fputs(&quot;abort: \(message)\n&quot;, stderr)
+    exit(faberAbortClass(message))
+}
+extension Optional {
+    var faberUnwrapped: Wrapped {
+        get {
+            guard let unwrapped = self else { faberAbort(&quot;unwrap of none&quot;) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberAbort(&quot;unwrap of none&quot;) }
+            yield &amp;self!
+        }
+    }
+    var faberMapValue: Wrapped {
+        get {
+            guard let unwrapped = self else { faberFail(&quot;map missing key&quot;, 70) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberFail(&quot;map missing key&quot;, 70) }
+            yield &amp;self!
+        }
+    }
+}
+extension Array {
+    subscript(faberChecked index: Int) -&gt; Element {
+        get {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            return self[index]
+        }
+        _modify {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            yield &amp;self[index]
+        }
+    }
+}
+
+import FaberRuntime
+
+func divide(a p_a: Int32, b p_b: Int32) throws -&gt; Int32 {
+    if (p_b == 0) {
+        throw FaberRuntimeError.error(&quot;division by zero&quot;)
+    }
+
+    return faberXStore(faberXDiv(Int128(p_a), Int128(p_b)), Int32.self, &quot;i32&quot;, &quot;return&quot;, &quot;&quot;)
+}
+
+func safe_divide(a p_a: Int32, b p_b: Int32) -&gt; Int32 {
+    do {
+        repeat {
+            return try divide(a: p_a, b: p_b)
+        } while true
+
+    } catch {
+        let l_err = FaberRuntimeError.message(from: error)
+        return 0
+    }
+}
+
+faberFail(&quot;no entry function in MIR program&quot;, 70)</code></pre><h2 id="collectiones">Collections and iteration<a class="anchor" href="#collectiones">#</a></h2><p>A list folded to a total with <code>for from</code>. The plainest possible read on how loops lower.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn sum(list<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> numeri) <span class="tok-op">→</span> i32 {
+    mut i32 total <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
+    for from numeri let n {
+        total <span class="tok-op">←</span> total <span class="tok-op">+</span> n
+    }
+
+    return total
+}</code></pre><p><strong>Swift</strong> — 8 lines in, 262 out (32.8×)</p><pre class="faber-code"><code class="lang-swift">// Generated by radix - do not edit
+
+func faberXChk(_ v: Int128) -&gt; Int128 {
+    if v &lt; -9223372036854775808 || v &gt; 18446744073709551615 { faberFail(&quot;integer overflow&quot;, 70) }
+    return v
+}
+
+func faberXAdd(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a + b) }
+
+func faberXAddInt(_ a: Int, _ b: Int) -&gt; Int128 {
+    let (v, overflow) = a.addingReportingOverflow(b)
+    if !overflow { return Int128(v) }
+    return faberXChk(Int128(a) + Int128(b))
+}
+
+func faberXAddIntStore(_ a: Int, _ b: Int, _ pos: String, _ extra: String) -&gt; Int {
+    let (v, overflow) = a.addingReportingOverflow(b)
+    if !overflow { return v }
+    return faberXStore(faberXAddInt(a, b), Int.self, &quot;i64&quot;, pos, extra)
+}
+
+func faberXSub(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a - b) }
+
+func faberXMul(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    let (v, o) = a.multipliedReportingOverflow(by: b)
+    if o { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(v)
+}
+
+func faberXMulInt(_ a: Int, _ b: Int) -&gt; Int128 {
+    let (v, overflow) = a.multipliedReportingOverflow(by: b)
+    if !overflow { return Int128(v) }
+    let (wide, wideOverflow) = Int128(a).multipliedReportingOverflow(by: Int128(b))
+    if wideOverflow { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(wide)
+}
+
+func faberXMulIntStore(_ a: Int, _ b: Int, _ pos: String, _ extra: String) -&gt; Int {
+    let (v, overflow) = a.multipliedReportingOverflow(by: b)
+    if !overflow { return v }
+    return faberXStore(faberXMulInt(a, b), Int.self, &quot;i64&quot;, pos, extra)
+}
+
+func faberXSum&lt;T: BinaryInteger&gt;(_ values: [T]) -&gt; Int128 {
+    var total: Int128 = 0
+    for value in values { total = faberXAdd(total, Int128(value)) }
+    return total
+}
+
+func faberXAbs(_ a: Int128) -&gt; Int128 { return faberXChk(a &lt; 0 ? -a : a) }
+
+func faberXPow(_ base: Int128, _ exponent: Int128) -&gt; Int128 {
+    if exponent &lt; 0 { faberFail(&quot;integer power failed: negative exponent&quot;, 70) }
+    var accumulator: Int128 = 1
+    var b = base
+    var e = exponent
+    while e &gt; 0 {
+        if e % 2 != 0 { accumulator = faberXMul(accumulator, b) }
+        e /= 2
+        if e &gt; 0 { b = faberXMul(b, b) }
+    }
+    return accumulator
+}
+
+func faberXDiv(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    var q = a / b
+    if a % b != 0 &amp;&amp; ((a &lt; 0) != (b &lt; 0)) { q -= 1 }
+    return faberXChk(q)
+}
+
+func faberXMod(_ a: Int128, _ b: Int128) -&gt; Int128 {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    var r = a % b
+    if r != 0 &amp;&amp; ((r &lt; 0) != (b &lt; 0)) { r += b }
+    return faberXChk(r)
+}
+
+func faberXShl(_ a: Int128, _ n: Int128) -&gt; Int128 {
+    if n &lt; 0 { faberFail(&quot;negative shift count&quot;, 70) }
+    if a == 0 { return 0 }
+    if n &gt; 64 { faberFail(&quot;integer overflow&quot;, 70) }
+    let (v, o) = a.multipliedReportingOverflow(by: Int128(1) &lt;&lt; n)
+    if o { faberFail(&quot;integer overflow&quot;, 70) }
+    return faberXChk(v)
+}
+
+func faberXShr(_ a: Int128, _ n: Int128) -&gt; Int128 {
+    if n &lt; 0 { faberFail(&quot;negative shift count&quot;, 70) }
+    if n &gt;= 127 { return a &lt; 0 ? -1 : 0 }
+    return a &gt;&gt; n
+}
+
+func faberXAnd(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a &amp; b) }
+
+func faberXOr(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a | b) }
+
+func faberXXor(_ a: Int128, _ b: Int128) -&gt; Int128 { return faberXChk(a ^ b) }
+
+func faberXNeg(_ a: Int128) -&gt; Int128 { return faberXChk(-a) }
+
+func faberXNot(_ a: Int128) -&gt; Int128 { return faberXChk(-a - 1) }
+
+func faberXDivF&lt;F: BinaryFloatingPoint&gt;(_ a: Int128, _ b: Int128, _ ty: F.Type) -&gt; F {
+    if b == 0 { faberFail(&quot;integer division failed&quot;, 70) }
+    return F(a) / F(b)
+}
+
+func faberXCmpF(_ a: Int128, _ f: Double) -&gt; Int? {
+    if f.isNaN { return nil }
+    if f &gt;= 18446744073709551616.0 { return -1 }
+    if f &lt; -9223372036854775808.0 { return 1 }
+    let w = f.rounded(.towardZero)
+    let wx = Int128(w)
+    if a &lt; wx { return -1 }
+    if a &gt; wx { return 1 }
+    let fr = f - w
+    if fr &gt; 0 { return -1 }
+    if fr &lt; 0 { return 1 }
+    return 0
+}
+
+func faberXLtF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &lt; 0 }; return false }
+
+func faberXLeF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &lt;= 0 }; return false }
+
+func faberXGtF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &gt; 0 }; return false }
+
+func faberXGeF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c &gt;= 0 }; return false }
+
+func faberXEqF(_ a: Int128, _ f: Double) -&gt; Bool { if let c = faberXCmpF(a, f) { return c == 0 }; return false }
+
+// `≈` on integers: 10^9 * |a - b| &lt;= max(|a|, |b|), exactly. |a - b| &lt; 2^66, so
+// the scaled distance fits Int128.
+func faberXApprox(_ a: Int128, _ b: Int128) -&gt; Bool {
+    let distance = a &gt; b ? a - b : b - a
+    let (am, bm) = (a &lt; 0 ? -a : a, b &lt; 0 ? -b : b)
+    return 1000000000 * distance &lt;= (am &gt; bm ? am : bm)
+}
+
+func faberXStore&lt;T: FixedWidthInteger&gt;(_ a: Int128, _ ty: T.Type, _ name: String, _ pos: String, _ extra: String) -&gt; T {
+    if let v = T(exactly: a) { return v }
+    var msg = &quot;\(a) does not fit in `\(name)` (\(pos))\(extra)&quot;
+    if a &lt; 0 &amp;&amp; !T.isSigned { msg += &quot; (a negative value cannot be stored in an unsigned slot)&quot; }
+    faberFail(msg, 70)
+}
+
+func faberInfNarrowed&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type) -&gt; T? {
+    if T.isSigned { return value.toInt64().flatMap { T(exactly: $0) } }
+    return value.toUInt64().flatMap { T(exactly: $0) }
+}
+
+func faberInfNarrow&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type, _ name: String) -&gt; T {
+    if let narrowed = faberInfNarrowed(value, ty) { return narrowed }
+    faberFail(&quot;integer conversion out of range&quot;, 65)
+}
+
+func faberInfStore&lt;T: FixedWidthInteger&gt;(_ value: Magnus, _ ty: T.Type, _ name: String, _ pos: String, _ extra: String) -&gt; T {
+    if let narrowed = faberInfNarrowed(value, ty) { return narrowed }
+    var msg = &quot;\(value) does not fit in `\(name)` (\(pos))\(extra)&quot;
+    if value.isNegative &amp;&amp; !T.isSigned { msg += &quot; (a negative value cannot be stored in an unsigned slot)&quot; }
+    faberFail(msg, 70)
+}
+
+#if canImport(Darwin)
+import func Darwin.fputs
+import var Darwin.stderr
+import func Darwin.exit
+#else
+import func Glibc.fputs
+import var Glibc.stderr
+import func Glibc.exit
+#endif
+
+func faberFail(_ message: String, _ status: Int32) -&gt; Never {
+    fputs(&quot;error: \(message)\n&quot;, stderr)
+    exit(status)
+}
+func faberFailOr&lt;T&gt;(_ message: String, _ status: Int32) -&gt; T {
+    faberFail(message, status)
+}
+private let faberAbortClassTable: [String: Int32] = [
+    &quot;ERR001&quot;: 66,
+    &quot;ERR002&quot;: 77,
+    &quot;ERR003&quot;: 74,
+    &quot;ERR004&quot;: 74,
+    &quot;ERR005&quot;: 70,
+    &quot;ERR006&quot;: 73,
+    &quot;ERR007&quot;: 75,
+    &quot;ERR008&quot;: 69,
+    &quot;ERR009&quot;: 74,
+    &quot;ERR010&quot;: 73,
+    &quot;ERR011&quot;: 74,
+    &quot;ERR012&quot;: 74,
+    &quot;ERR013&quot;: 70,
+    &quot;ERR014&quot;: 69,
+    &quot;ERR015&quot;: 75,
+]
+private let faberWhitespace: Set&lt;UInt32&gt; = [
+    0x9, 0xA, 0xB, 0xC, 0xD, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000
+]
+private func faberAbortClass(_ message: String) -&gt; Int32 {
+    var code = &quot;&quot;
+    for scalar in message.unicodeScalars {
+        if faberWhitespace.contains(scalar.value) {
+            return faberAbortClassTable[code] ?? 70
+        }
+        code.append(String(scalar))
+    }
+    return 70
+}
+func faberAbort(_ message: String) -&gt; Never {
+    fputs(&quot;abort: \(message)\n&quot;, stderr)
+    exit(faberAbortClass(message))
+}
+extension Optional {
+    var faberUnwrapped: Wrapped {
+        get {
+            guard let unwrapped = self else { faberAbort(&quot;unwrap of none&quot;) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberAbort(&quot;unwrap of none&quot;) }
+            yield &amp;self!
+        }
+    }
+    var faberMapValue: Wrapped {
+        get {
+            guard let unwrapped = self else { faberFail(&quot;map missing key&quot;, 70) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberFail(&quot;map missing key&quot;, 70) }
+            yield &amp;self!
+        }
+    }
+}
+extension Array {
+    subscript(faberChecked index: Int) -&gt; Element {
+        get {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            return self[index]
+        }
+        _modify {
+            guard index &gt;= 0 &amp;&amp; index &lt; count else { faberFail(&quot;array index out of bounds&quot;, 70) }
+            yield &amp;self[index]
+        }
+    }
+}
+
+import FaberRuntime
+
+func sum(numeri p_numeri: [Int32]) -&gt; Int32 {
+    var l_total: Int32 = Int32(0)
+    for l_n in p_numeri {
+        l_total = faberXStore(faberXAdd(Int128(l_total), Int128(l_n)), Int32.self, &quot;i32&quot;, &quot;assignment to `total`&quot;, &quot;&quot;)
+    }
+
+    return l_total
+}
+
+faberFail(&quot;no entry function in MIR program&quot;, 70)</code></pre><p>---</p><p><a href="/en-US/targets/">All targets</a> · <a href="/en-US/toolchain/target-matrix.html">Measured support per term</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reading">How to read it</a></li><li class="toc-2"><a href="#tensores">Typed tensors</a></li><li class="toc-2"><a href="#fallibilis">The error channel</a></li><li class="toc-2"><a href="#collectiones">Collections and iteration</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

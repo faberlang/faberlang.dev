@@ -1,0 +1,37 @@
+परीक्षणसमूह "modifiers" {
+    परीक्षण "stable" टैग "fast" {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "every run" पुनरावृत्ति 3 {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "not written yet" लंबित "waiting on parser" {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "deferred" छोड़ो "covered by integration suite" {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "known failure" अपेक्षित_विफलता {
+        पुष्टि असत्य मरोजाओ "expected fail"
+    }
+
+    परीक्षण "focused" केवल {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "bounded time" समय 5000 {
+        पुष्टि सत्य
+    }
+
+    परीक्षण "benchmark" मापो {
+        पुष्टि 1 + 1 ≡ 2
+    }
+
+    परीक्षण "ci only" केवलमें "ci" {
+        पुष्टि सत्य
+    }
+}

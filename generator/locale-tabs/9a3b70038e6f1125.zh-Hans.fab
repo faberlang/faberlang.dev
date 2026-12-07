@@ -1,0 +1,17 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 整数 n ← 2
+
+    选择 n {
+        情况 1, 2 {
+            console.print("small")
+        }
+        情况 3 {
+            console.print("three")
+        }
+        默认 {
+            console.print("many")
+        }
+    }
+}

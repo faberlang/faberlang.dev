@@ -1,0 +1,12 @@
+importa ex "norma:console"
+
+incipit {
+    sit u32 n ← 255
+    sit b32 raw ↤ n
+    sit signatus[24] s24 ← 100
+    sit bits[24] b24 ↤ s24
+    sit decimalis[2] price ← 12.34
+    sit b64 price_bits ↤ price
+    sit f16 half ↤ 0.1
+    console.print("§ § § §"(raw, b24, price_bits, half ↦ f64))
+}

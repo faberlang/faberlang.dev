@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+نمط Nomen = نص
+
+نمط Puncta = قائمة<عدد>
+
+صنف Persona {
+    ليكن Nomen nomen
+    ليكن عدد aetas
+}
+
+بداية {
+    ليكن Puncta p ← [1, 2, 3]
+    ليكن _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.طول()))
+}

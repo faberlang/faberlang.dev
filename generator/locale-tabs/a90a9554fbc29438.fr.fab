@@ -1,0 +1,26 @@
+importer de "norma:console"
+
+fonction serva_f<flottant F = f32>(F x) → F {
+    retourner x
+}
+
+fonction serva_i<signé I>(I x) → I {
+    retourner x
+}
+
+fonction serva_u<non_signé U>(U x) → U {
+    retourner x
+}
+
+fonction serva_b<bits B>(B x) → B {
+    retourner x
+}
+
+fonction serva_d<décimal D>(D x) → D {
+    retourner x
+}
+
+principal {
+    soit b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

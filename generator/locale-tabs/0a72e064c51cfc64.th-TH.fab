@@ -1,0 +1,8 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด โมดูลัส<u8> wrapped ← 250
+    กำหนด อิ่มตัว<u8, 0 ‥ 100> pct ← 95
+    กำหนด แม่นยำ<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

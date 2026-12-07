@@ -111,7 +111,7 @@ class IncompleteTests(unittest.TestCase):
             packs = read_packs(root)
             self.assertEqual(incomplete(packs), [])
             self.assertEqual(
-                missing_packs(packs), ("hi", "th-TH", "vi", "zh-Hans", "zh-Hant")
+                missing_packs(packs), ("de", "es", "fr", "hi", "pt-BR", "ru", "th-TH", "vi", "zh-Hans", "zh-Hant")
             )
 
     def test_unexpected_and_stale_catch_both_directions(self) -> None:
@@ -134,7 +134,7 @@ class RenderTests(unittest.TestCase):
             root = Path(tmp)
             write_packs(root, SYNTHETIC)
             text = render(read_packs(root))
-            self.assertIn("| English | Latin | ar | hi | th-TH | vi | zh-Hans | zh-Hant |", text)
+            self.assertIn("| English | Latin | ar | de | es | fr | hi | pt-BR | ru | th-TH | vi | zh-Hans | zh-Hant |", text)
 
     def test_latin_intrinsics_column_carries_the_canonical_name(self) -> None:
         with TemporaryDirectory() as tmp:

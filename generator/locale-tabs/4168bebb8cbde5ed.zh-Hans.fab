@@ -1,0 +1,31 @@
+导入 取自 "norma:console"
+
+契约 Nominabilis {
+    函数 titulus() → 文本
+}
+
+契约 Mensura {
+    函数 pondus() → 整数
+}
+
+类 Res 实现 Nominabilis, Mensura {
+    设 文本 nomen
+    设 整数 massa
+
+    函数 titulus() → 文本 {
+        返回 自身.nomen
+    }
+
+    函数 pondus() → 整数 {
+        返回 自身.massa
+    }
+}
+
+函数 describe<T 实现 Nominabilis ∩ Mensura>(T item) → 文本 {
+    返回 "§ (§)"(item.titulus(), item.pondus())
+}
+
+入口 {
+    设 _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

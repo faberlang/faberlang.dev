@@ -1,0 +1,17 @@
+importiere aus "norma:console"
+
+klasse Punctum {
+    konstante ganzzahl DIMENSIO = 2
+    sei ganzzahl x
+    änderbar ganzzahl y
+
+    funktion summa() → ganzzahl {
+        rückgabe selbst.x + selbst.y
+    }
+}
+
+start {
+    änderbar _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

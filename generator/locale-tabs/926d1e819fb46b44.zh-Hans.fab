@@ -1,0 +1,15 @@
+导入 取自 "norma:console"
+
+函数 absolute(整数 n) → 整数 {
+    如果 n ≺ 0 则 返回 0 - n
+
+    返回 n
+}
+
+函数 duplica(整数 n) → 整数 {
+    返回 n * 2
+}
+
+入口 {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

@@ -1,9 +1,14 @@
-函式 salve(文字 nomen) → 文字 {
-    常數 文字 msg ← "你好，§!"(nomen)
++++ toml
+locale = "zh-Hant"
+
++++ faber
+匯入 取自 "norma:console"
+
+函式 greet(文字 who) → 文字 {
+    設為 文字 msg ← "Salve, §!"(who)
     傳回 msg
 }
 
 入口 {
-    常數 文字 m ← salve("世界")
-    顯示 m
+    console.print(greet("munde"))
 }

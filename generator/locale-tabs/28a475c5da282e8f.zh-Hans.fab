@@ -1,0 +1,15 @@
+导入 取自 "norma:console"
+
+函数 identitas<T>(T datum) → T {
+    返回 datum
+}
+
+函数 primum<T>(列表<T> res) → T ∪ 无 {
+    如果 res.长度() ≡ 0 则 返回 缺失
+
+    返回 res[0]
+}
+
+入口 {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) 兜底 0))
+}

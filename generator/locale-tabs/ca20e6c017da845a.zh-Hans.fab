@@ -1,0 +1,13 @@
+导入 取自 "norma:console"
+
+类 Punctum {
+    设 整数 x
+    设 整数 y
+}
+
+入口 {
+    设 记录<y: 整数, x: 整数> r ← _ { y ← 2, x ← 1 }
+    设 Punctum p ↤ r
+    设 记录<x: 整数, y: 整数> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

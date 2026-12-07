@@ -1,0 +1,13 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt u32 from_hex ↤ "ff" thông_qua thập_lục_phân ⊥ 0
+    đặt u32 from_bin ↤ "1010" thông_qua nhị_phân ⊥ 0
+    đặt u32 from_oct ↤ "77" thông_qua bát_phân ⊥ 0
+    đặt ký_tự ch ← 'A'
+    đặt u32 cp ↤ ch thông_qua mã
+    đặt u32 n ← 256
+    đặt danh_sách<b8, [4]> raw ↤ n thông_qua le
+    đặt u32 back ↤ raw thông_qua le ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

@@ -1,0 +1,26 @@
+importe de "norma:console"
+
+função divide(inteiro a, inteiro b) → inteiro ⇥ texto {
+    se b ≡ 0 {
+        lance "division by zero"
+    }
+
+    retorne a / b
+}
+
+função format_err(texto context, texto err) → texto {
+    retorne "[§] §"(context, err)
+}
+
+principal {
+    mutável inteiro quotient ← 0
+
+    faça {
+        quotient ← divide(1, 0)
+    }
+    capture err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

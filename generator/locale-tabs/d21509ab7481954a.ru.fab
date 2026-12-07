@@ -1,0 +1,15 @@
+импорт из "norma:console"
+
+начало {
+    пусть список<текст> raw ← ["1", "two", "3"]
+    изменяемый список<целое> parsed ← пусто
+
+    для из raw пусть item {
+        пусть целое n ↤ item
+        parsed.допиши(n)
+    } поймай err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.длина()))
+}

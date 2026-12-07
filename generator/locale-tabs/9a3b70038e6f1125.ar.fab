@@ -1,0 +1,17 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن عدد n ← 2
+
+    اختر n {
+        حالة 1, 2 {
+            console.print("small")
+        }
+        حالة 3 {
+            console.print("three")
+        }
+        افتراضي {
+            console.print("many")
+        }
+    }
+}

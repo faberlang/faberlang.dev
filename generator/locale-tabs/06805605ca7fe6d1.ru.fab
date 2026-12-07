@@ -1,0 +1,9 @@
+импорт из "norma:console"
+
+начало {
+    пусть _ nomen ← "Marcus"
+    пусть _ numeri ← [1, 2, 3]
+    пусть целое ? ← 99
+    пусть tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.длина(), vec[2]))
+}

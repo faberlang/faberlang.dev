@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 i128 wide_i ← 100
+    設為 u128 wide_u ← 100
+    設為 b128 wide_b ↤ wide_u
+    設為 有號[24] s24 ← -5
+    設為 無號[12] u12 ← 4095
+    設為 位元[12] b12 ↤ u12
+    設為 小數[0, 8, 0] ocp ↤ 2.0
+    設為 十進制[2] price ← 19.95
+    設為 cf64 z ← 3.0 + 4.0 ⅈ
+    設為 f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

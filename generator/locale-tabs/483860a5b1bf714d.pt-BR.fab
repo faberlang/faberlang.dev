@@ -1,0 +1,14 @@
+importe de "norma:console"
+
+principal {
+    faça lote {
+        console.print("batched region")
+    }
+    capture err {
+        console.warn_line("§"(err))
+    }
+
+    faça elegível puro {
+        seja _ ? ← 1 + 2
+    }
+}

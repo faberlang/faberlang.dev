@@ -1,0 +1,22 @@
+फलन divide(संख्या a, संख्या b) → संख्या ⇥ पाठ {
+    आवश्यक b ≢ 0 इधरफेंको "division by zero"
+
+    लौटाओ a / b
+}
+
+फलन exige_positivum(संख्या value) → संख्या ⇥ पाठ {
+    अस्वीकार value ≺ 0 इधरफेंको "negative value"
+
+    लौटाओ value
+}
+
+फलन bounded_step(संख्या count) → संख्या ⇥ पाठ {
+    यदि count ≡ 0 {
+        इधरफेंको "zero step"
+    }
+    यदि count ≺ 0 {
+        मरोजाओ "count must never be negative"
+    }
+
+    लौटाओ count
+}

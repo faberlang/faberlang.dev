@@ -1,0 +1,19 @@
+importer de "norma:console"
+
+principal {
+    soit entier total ← réduire via somme de 1 … 4
+    soit entier sym_sum ← réduire via somme de 1 … 4
+    soit entier prod ← réduire via produit de 1 … 4
+    soit booléen all_pos ← ∀ de 1 … 4 soit x ∴ x ≻ 0
+    soit booléen has_even ← ∃ de 1 … 4 soit x ∴ x % 2 ≡ 0
+
+    soit liste<entier> xs ← [1, 2, 3, 4]
+    soit entier capped ← réduire de xs retenue 0 comme acc soit v {
+        si acc + v ≻ 6 {
+            arrêter
+        }
+
+        retourner acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

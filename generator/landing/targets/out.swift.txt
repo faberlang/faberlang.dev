@@ -59,6 +59,92 @@ func faberFractus32(_ value: Float) -> String {
     return faberFractusPlain(value.description)
 }
 
+#if canImport(Darwin)
+import func Darwin.fputs
+import var Darwin.stderr
+import func Darwin.exit
+#else
+import func Glibc.fputs
+import var Glibc.stderr
+import func Glibc.exit
+#endif
+
+func faberFail(_ message: String, _ status: Int32) -> Never {
+    fputs("error: \(message)\n", stderr)
+    exit(status)
+}
+func faberFailOr<T>(_ message: String, _ status: Int32) -> T {
+    faberFail(message, status)
+}
+private let faberAbortClassTable: [String: Int32] = [
+    "ERR001": 66,
+    "ERR002": 77,
+    "ERR003": 74,
+    "ERR004": 74,
+    "ERR005": 70,
+    "ERR006": 73,
+    "ERR007": 75,
+    "ERR008": 69,
+    "ERR009": 74,
+    "ERR010": 73,
+    "ERR011": 74,
+    "ERR012": 74,
+    "ERR013": 70,
+    "ERR014": 69,
+    "ERR015": 75,
+]
+private let faberWhitespace: Set<UInt32> = [
+    0x9, 0xA, 0xB, 0xC, 0xD, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000
+]
+private func faberAbortClass(_ message: String) -> Int32 {
+    var code = ""
+    for scalar in message.unicodeScalars {
+        if faberWhitespace.contains(scalar.value) {
+            return faberAbortClassTable[code] ?? 70
+        }
+        code.append(String(scalar))
+    }
+    return 70
+}
+func faberAbort(_ message: String) -> Never {
+    fputs("abort: \(message)\n", stderr)
+    exit(faberAbortClass(message))
+}
+extension Optional {
+    var faberUnwrapped: Wrapped {
+        get {
+            guard let unwrapped = self else { faberAbort("unwrap of none") }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberAbort("unwrap of none") }
+            yield &self!
+        }
+    }
+    var faberMapValue: Wrapped {
+        get {
+            guard let unwrapped = self else { faberFail("map missing key", 70) }
+            return unwrapped
+        }
+        _modify {
+            guard self != nil else { faberFail("map missing key", 70) }
+            yield &self!
+        }
+    }
+}
+extension Array {
+    subscript(faberChecked index: Int) -> Element {
+        get {
+            guard index >= 0 && index < count else { faberFail("array index out of bounds", 70) }
+            return self[index]
+        }
+        _modify {
+            guard index >= 0 && index < count else { faberFail("array index out of bounds", 70) }
+            yield &self[index]
+        }
+    }
+}
+
 class Span {
     var low: Double
     var high: Double
@@ -81,3 +167,8 @@ extension Span: CustomStringConvertible {
     var description: String { return "Span { low = \(faberFractus64(self.low)), high = \(faberFractus64(self.high)) }" }
 }
 
+extension Span: Equatable {
+    static func == (lhs: Span, rhs: Span) -> Bool { return lhs.low == rhs.low && lhs.high == rhs.high }
+}
+
+faberFail("no entry function in MIR program", 70)

@@ -100,9 +100,33 @@ LOCALES: dict[str, dict[str, str]] = {
         "script": "Arabic",
         "direction": "right-to-left",
         "note": "Right-to-left script written in logical order inside a "
-                "left-to-right code block. HTML diagnostics wrap Arabic "
-                "keywords in `<bdi>` so an error does not point at the wrong "
-                "character.",
+                "left-to-right code block. Terminal diagnostics isolate "
+                "source snippets with Unicode FSI/PDI controls so an error "
+                "span points at the right character.",
+    },
+    "de": {
+        "name": "German",
+        "native": "Deutsch",
+        "script": "Latin",
+        "direction": "left-to-right",
+        "note": "German reader pack with single-word keywords, umlauts, and "
+                "localized diagnostic templates.",
+    },
+    "es": {
+        "name": "Spanish",
+        "native": "Español",
+        "script": "Latin",
+        "direction": "left-to-right",
+        "note": "Spanish reader pack with accented keywords and localized "
+                "diagnostic templates.",
+    },
+    "fr": {
+        "name": "French",
+        "native": "Français",
+        "script": "Latin",
+        "direction": "left-to-right",
+        "note": "French reader pack with diacritic keywords and localized "
+                "diagnostic templates.",
     },
     "hi": {
         "name": "Hindi",
@@ -112,6 +136,22 @@ LOCALES: dict[str, dict[str, str]] = {
         "note": "Matra and virama consonant clusters, where one grapheme spans "
                 "several code points. Indic numeral glyphs (०–९) are rejected "
                 "inside numeric literals; digits stay ASCII.",
+    },
+    "pt-BR": {
+        "name": "Brazilian Portuguese",
+        "native": "Português (Brasil)",
+        "script": "Latin",
+        "direction": "left-to-right",
+        "note": "Brazilian Portuguese reader pack with accented single-word "
+                "keywords and localized diagnostics.",
+    },
+    "ru": {
+        "name": "Russian",
+        "native": "Русский",
+        "script": "Cyrillic",
+        "direction": "left-to-right",
+        "note": "Cyrillic reader pack over the same AST and glyphs, with "
+                "localized keyword, type, intrinsic, and diagnostic tables.",
     },
     "th-TH": {
         "name": "Thai",
@@ -145,8 +185,9 @@ LOCALES: dict[str, dict[str, str]] = {
         "native": "繁體中文",
         "script": "Han (Traditional)",
         "direction": "left-to-right",
-        "note": "A sibling pack, not a variant spelling: it carries different "
-                "vocabulary (定值 against 常量) over the same semantics.",
+        "note": "A standalone Traditional Chinese pack over the same "
+                "semantics, carrying its own vocabulary (such as 設為 and "
+                "常數) independently of zh-Hans.",
     },
 }
 
@@ -212,7 +253,7 @@ def frozen_table(header: tuple[str, ...], records: list[tuple[str, ...]]) -> lis
 
 def legend() -> list[str]:
     lines = [
-        "The eight installed packs:",
+        "The thirteen installed packs:",
         "",
         "| Code | Native name | Script | Direction |",
         "|---|---|---|---|",
@@ -241,10 +282,10 @@ def render_index(packs: dict) -> str:
         "reader writes. Every mapping page therefore leads with the English "
         "column, and English carries no separate page. The Latin column is the "
         "pack key — the compiler's internal identity, one locale among "
-        "eight rather than a privileged one: rendering to English and "
+        "thirteen rather than a privileged one: rendering to English and "
         "rendering to Thai are the same operation.",
         "",
-        "The full eight-pack join stays machine-facing at "
+        "The full thirteen-pack join stays machine-facing at "
         "[/agents/locales.md](/agents/locales.md); rows the packs do not all "
         "declare are listed there, not on the human pages.",
         "",
@@ -267,7 +308,7 @@ def render_index(packs: dict) -> str:
         "| [Diagnostics by locale](/language/locales/diagnostics.html) | — | "
         "one failure, every pack |",
         "| [Locale examples](/language/locales/examples.html) | — | "
-        "one program, eight surfaces |",
+        "one program, thirteen surfaces |",
         "",
         "The tables on those pages are generated from the packs themselves and "
         "cannot drift from the compiler by hand. A blank cell is a pack that "
@@ -381,7 +422,7 @@ def render_diagnostics(captures: Path) -> str | None:
         lines += ["```console locale=la", fixture.read_text(encoding="utf-8").rstrip(), "```", ""]
     lines += [
         "The failure is lexical, so it is identical in every locale: a string "
-        "literal with no closing quote, `LEX001`. Only the message text moves. "
+        "literal with no closing quote, `E0064`. Only the message text moves. "
         "Run `faber check --diagnostics-locale <locale>` to reproduce it.",
         "",
     ]
@@ -406,35 +447,39 @@ def render_diagnostics(captures: Path) -> str | None:
 
 
 def render_examples(tabs: Path, key: str) -> str | None:
-    panels = {
-        loc: tabs / f"{key}.{loc}.fab"
-        for loc in PACK_COLUMNS
-        if (tabs / f"{key}.{loc}.fab").is_file()
-    }
+    import fab_sections
+
+    exemplars_dir = REPO / "generator" / "portal" / "exemplars"
+    panels: dict[str, str] = {}
+    for loc in PACK_COLUMNS:
+        tab_path = tabs / f"{key}.{loc}.fab"
+        ex_path = exemplars_dir / f"salve-munde.{loc}.fab"
+        if tab_path.is_file():
+            panels[loc] = tab_path.read_text(encoding="utf-8").rstrip()
+        elif ex_path.is_file():
+            panels[loc] = fab_sections.read(ex_path).program.strip()
     if len(panels) < 2:
         return None
     lines = frontmatter(
-        "Locale examples", 3, ["generator/locale-tabs/"]
+        "Locale examples", 3, ["generator/portal/exemplars/"]
     )
     lines += [
-        "One program, eight reader surfaces. Faber source is written once and "
+        "One program, thirteen reader surfaces. Faber source is written once and "
         "printed in whichever locale the reader asks for: keywords and type "
         "names change, while identifiers, strings, and the glyphs carrying "
         "structure stay put.",
         "",
-        "The panels below are the committed `generator/locale-tabs/` cache — "
-        "`faber convert` output, not hand-written Thai or Arabic. The Latin "
-        "panel is the identity pack's rendering; the rest are that same program rendered "
-        "into each locale.",
+        "The panels below are captured `faber convert` output, not hand-written "
+        "Thai or Arabic. The Latin panel is the identity pack's rendering; the "
+        "rest are that same program rendered into each locale.",
         "",
     ]
     for loc in PACK_COLUMNS:
-        path = panels.get(loc)
-        if path is None:
+        body = panels.get(loc)
+        if body is None:
             continue
         meta = LOCALES[loc]
         lines += [f"## {meta['name']} (`{loc}`) {{#{loc.lower()}}}", ""]
-        body = path.read_text(encoding="utf-8").rstrip()
         if loc == "la":
             # An explicit locale keeps the canonical panel out of the en-US
             # fence localizer, which would otherwise print it as English.

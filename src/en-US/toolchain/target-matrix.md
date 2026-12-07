@@ -16,15 +16,14 @@ targets side by side in the tables below.
 
 Live CLI summary: `faber targets`.
 
-**About the term column.** The term column below is the English reader
-spelling — the same words you write in Faber source on this site. Each
-term's identity in the compiler's corpus directory keeps its
-Latin key: that key is what the measurement rows are indexed and joined
-under, so a row is the same row whichever language you read the site in.
+**About the term column.** Each row is indexed by the compiler's canonical
+corpus key (Latin spellings for keywords and types, plus operator glyphs and
+feature names) so every measurement row maps cleanly to the corpus directory
+across all thirteen reader locales.
 
-**Rendered**: unknown by `faber/scripta/render-matrices.py` from radix measurement JSON — **do not hand-edit**.
+**Rendered**: unknown from `radix` measurement JSON — **do not hand-edit**.
 **Measurement**: `emit_hir_target_matrix` + `emit_mir_target_matrix` (in-process, no external toolchains).
-**Join**: `corpus/index.toml` terms → exempla.
+**Join**: `corpus/reference/` terms → exempla.
 
 This is the **official generated** grammar×target support matrix. It reports
 **lowerability** — can target X lower grammar production Y — across every term in
@@ -44,7 +43,7 @@ contracts, and pipeline routing live in
 
 > A ✓ means the corpus exempla exercising this term lower to the target. It does
 > **not** guarantee identical runtime semantics. Some targets *erase* or *warn* on
-> certain constructs (e.g. Go erases borrow modes `de`/`in`/`ex`) — those still
+> certain constructs (e.g. Go erases borrow modes `ref`/`mut`/`own`) — those still
 > render ✓ here because they lower. See the policy doc for that nuance.
 
 ## Corpus-wide summary (all registered terms)
@@ -60,21 +59,22 @@ It is **not** a product completion score for Metal, CUDA, or GPU training.
 
 - **Application HIR** percentages (Rust / Go / TS / Faber) are fair "how much of
   the language emits" scores for host-language projections.
-- **General MIR** percentages (llvm-text, wasm, sexp, …) score ordinary systems
-  IR emission over the same full corpus.
-- **Device-kernel emitters are not scored here.** `metal-text` and `wgsl-text`
-  lower a device-safe kernel surface — `kernel` declarations and related
-  GPU views — and deliberately nothing else: no packages, async, CLI, full
-  control flow, or host libraries. Measuring them against all ~280
+- **General MIR** percentages (`wasm-text`, `wasm`, `sexp`, `interpreter`, …) score
+  ordinary systems IR emission over the same full corpus (Cranelift `clif` /
+  `clif-jit` is the default native build and run engine).
+- **Device-kernel emitters are not scored here.** `metal-text`, `ptx-text`, and
+  `wgsl-text` lower a device-safe kernel surface — `kernel` declarations and
+  related GPU views — and deliberately nothing else: no packages, async, CLI,
+  full control flow, or host libraries. Measuring them against all ~280
   general-language terms answers a question that does not apply to them, so
   this matrix does not ask it. Their real support is the
   [device kernel support](#device-kernel-support) summary below, and real
-  device execution runs through `faber run --device metal`.
-- **There is no `cuda` column.** CUDA is not a text emit target. CUDA device
-  programs are produced on the **NVVM → PTX** path (staged with **llvm-text** /
-  MIR device emission) and run with `faber run --device cuda`. Product GPU
-  backends are **Metal** and **CUDA**; matrix columns track **emit surfaces**,
-  not every host session.
+  device execution runs through `faber run --device cpu|metal|cuda|amd`.
+- **CUDA emits PTX directly from KIR.** `faber emit -t ptx-text` prints NVIDIA
+  PTX assembly directly without LLVM or `nvcc`, and `faber run --device cuda`
+  executes it in process through the NVIDIA driver. Product GPU backends are
+  **Metal**, **CUDA**, and **AMD (HIP)** alongside multicore **CPU** device
+  sessions.
 
 For product policy (build/run/package, erase/reject, device backends), use
 [Compiling and targets](/toolchain/compiling.html) and `faber targets` — not
@@ -114,23 +114,24 @@ selects where it runs.
 
 | Device | What it is |
 |---|---|
-| `reference` | Plain sequential code on the MIR runner; the oracle device results are checked against |
-| `cpu` | Processor cores as a device: the same session and launch pipeline as `metal` and `cuda`, run by a multicore worker queue (`--threads N`, `[device] threads`) |
-| `metal` | Apple Metal |
-| `cuda` | NVIDIA CUDA |
-| `auto` | Resolve against the machine's probes; fails closed when none, or more than one, is admitted |
+| `interpreter` | Plain sequential code on the MIR interpreter; the oracle device results are checked against (source builds with `--features interpreter`; official release binaries omit it) |
+| `cpu` | Processor cores as a device: the same session and launch pipeline as `metal`, `cuda`, and `amd`, run by a multicore Cranelift worker queue (`--threads N`, `[device] threads`) |
+| `metal` | Apple Metal (in-process via KIR → MSL) |
+| `cuda` | NVIDIA CUDA (in-process via KIR → PTX, no LLVM/nvcc) |
+| `amd` | AMD ROCm / HIP (in-process via KIR → AMDGCN) |
+| `auto` | Resolve against the machine's GPU probes; fails closed when none, or more than one, is admitted |
 
 An explicit device request never silently falls back. It fails closed before
-launch (`E_BACKEND_UNAVAILABLE`) when the device is not admitted on the machine,
-and a package with no device program fails closed. Precedence is the command
-line, then the manifest `[device] device`, then `auto`.
+launch when the device is not admitted on the machine, and a package with no
+device program fails closed. Precedence is the command line, then the manifest
+`[device] device`, then `auto`.
 
 ### Device targets
 
 | Target | What it is |
 |---|---|
-| `metal-text` | Metal Shading Language source for the device-safe kernel subset. Device execution is `faber run --device metal`; `-t metal-text` itself is emit-only |
-| `llvm-text` | LLVM text. Also the staging chain for CUDA device execution, `faber run --device cuda`; `-t llvm-text` itself is emit-only. There is no separate `cuda` target |
+| `metal-text` | Metal Shading Language source for the device-safe kernel subset (printed from KIR). Device execution is `faber run --device metal`; `-t metal-text` itself is emit-only |
+| `ptx-text` | NVIDIA PTX assembly printed directly from KIR (no LLVM or `nvcc`). Device execution is `faber run --device cuda`; `-t ptx-text` itself is emit-only |
 | `wgsl-text` | WGSL compute-shader source for the device-safe subset, validated by an external `naga`. It is not a GPU launch or a package runtime |
 
 Device execution is under active development. The corpus % tables on this page

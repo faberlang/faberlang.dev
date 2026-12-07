@@ -1,0 +1,33 @@
+استورد من "norma:console"
+
+بداية {
+    كرر نطاق 0 ‥ 3 ليكن i {
+        console.print("§"(i))
+    }
+
+    كرر نطاق 5 … 3 ليكن down {
+        console.print("§"(down))
+    }
+
+    كرر قبل 4 ليكن j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    كرر حتى 2 ليكن k {
+        console.print("§"(k))
+    }
+
+    كرر ∞ ليكن n {
+        إذا n ≽ 3 {
+            اكسر
+        }
+
+        console.print("§"(n))
+    }
+
+    ليكن فترة<عدد, 2> evens ← 0 … 10 كل 2
+
+    كرر نطاق evens ليكن even {
+        console.print("§"(even))
+    }
+}

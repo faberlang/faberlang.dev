@@ -1,0 +1,11 @@
+importe de "norma:console"
+
+principal {
+    seja lista<inteiro, [4]> buf ← [1, 2, 3]
+    seja lista<inteiro, [4]> dup ← cópia buf
+    ref lista<inteiro, [4]> view ← buf
+    console.print("§ §"(dup.comprimento(), view[0]))
+    mutável lista<inteiro, [4]> moved ← posse buf
+    moved.anexe(4)
+    console.print("§"(moved.comprimento()))
+}

@@ -1,0 +1,15 @@
+importer de "norma:console"
+
+principal {
+    soit liste<chaîne> raw ← ["1", "two", "3"]
+    mutable liste<entier> parsed ← vide
+
+    pour de raw soit item {
+        soit entier n ↤ item
+        parsed.annexer(n)
+    } attraper err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.longueur()))
+}

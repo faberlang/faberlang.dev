@@ -1,0 +1,14 @@
+importer de "norma:console"
+
+principal {
+    soit f64 x ← 2.5
+    soit f64 y ← 3.5
+    soit f64 z ← -2.5
+    soit entier a ↤ x via plancher
+    soit entier b ↤ x via plafond
+    soit entier c ↤ x via bancaire
+    soit entier d ↤ y via bancaire
+    soit entier e ↤ z via troncature
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

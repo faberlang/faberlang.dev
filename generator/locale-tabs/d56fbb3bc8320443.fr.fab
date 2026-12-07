@@ -1,0 +1,22 @@
+importer de "norma:console"
+
+fonction load(entier id) asynchrone → entier ⇥ chaîne {
+    exiger id ≻ 0 lever "invalid id"
+
+    retourner id * 10
+}
+
+principal asynchrone {
+    mutable entier loaded ← 0
+
+    faire {
+        soit promesse<entier ⇥ chaîne> job ← load(4)
+        soit entier value ↢ job
+        loaded ← value
+    }
+    attraper err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

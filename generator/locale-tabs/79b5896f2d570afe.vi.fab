@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+kiểu_tên Nomen = văn_bản
+
+kiểu_tên Puncta = danh_sách<số>
+
+kiểu Persona {
+    đặt Nomen nomen
+    đặt số aetas
+}
+
+bắt_đầu {
+    đặt Puncta p ← [1, 2, 3]
+    đặt _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.độ_dài()))
+}

@@ -1,0 +1,23 @@
+nhập từ "norma:console"
+
+hàm divide(số a, số b) → số ⇥ văn_bản {
+    nếu b ≡ 0 {
+        ném "division by zero"
+    }
+
+    trả a / b
+}
+
+hàm tutum(số a, số b) → văn_bản {
+    làm {
+        trả "§"(divide(a, b))
+    }
+    bắt err {
+        trả "failed: §"(err)
+    }
+}
+
+bắt_đầu {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

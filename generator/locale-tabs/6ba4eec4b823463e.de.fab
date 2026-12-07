@@ -1,0 +1,19 @@
+importiere aus "norma:console"
+
+start {
+    sei liste<ganzzahl> numeri ← [10, 20, 30]
+
+    für aus numeri sei n {
+        console.print("§"(n))
+    }
+
+    sei zuordnung<text, text> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    für verweis persona sei clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    für aus numeri {
+        console.print("tick")
+    }
+}

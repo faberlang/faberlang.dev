@@ -1,0 +1,10 @@
+principal {
+    seja i32 narrow ← 7 ∷ i32
+    seja u64 wide ← 255 ∷ u64
+    seja f32 single ← 1.5 ∷ f32
+    seja u128 big ← 1000000
+    seja _ ? ← narrow
+    seja _ ? ← wide
+    seja _ ? ← single
+    seja _ ? ← big
+}

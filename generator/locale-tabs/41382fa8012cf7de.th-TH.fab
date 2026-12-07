@@ -1,0 +1,26 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน divide(จํานวน a, จํานวน b) → จํานวน ⇥ ข้อความ {
+    ถ้า b ≡ 0 {
+        โยน "division by zero"
+    }
+
+    คืน a / b
+}
+
+ฟังก์ชัน format_err(ข้อความ context, ข้อความ err) → ข้อความ {
+    คืน "[§] §"(context, err)
+}
+
+เริ่ม {
+    แก้ไขได้ จํานวน quotient ← 0
+
+    ทำ {
+        quotient ← divide(1, 0)
+    }
+    จับ err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

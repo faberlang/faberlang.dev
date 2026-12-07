@@ -643,7 +643,7 @@ def smoke(dist: Path, release: str) -> list[str]:
     contains(matrix, "Application lane", "targets HIR summary")
     contains(matrix, "Systems lane", "targets MIR summary")
     contains(f"{en}/index.html", "/toolchain/target-matrix.html", "sidebar target matrix link")
-    contains(f"{en}/index.html", "/en-US/compiler/hir.html", "sidebar compiler internals link")
+    contains(f"{en}/index.html", "/en-US/compiler/", "sidebar compiler internals link")
     contains("robots.txt", "Sitemap:", "robots.txt")
     contains("robots.txt", "Allow: /", "robots allow all")
     if (dist / "robots.txt").is_file() and re.search(
@@ -656,12 +656,13 @@ def smoke(dist: Path, release: str) -> list[str]:
     for section in ("language", "toolchain", "libraries", "reference", "compiler"):
         contains(f"{en}/{section}/index.html", "<!DOCTYPE html>", f"{section} index")
     contains(f"{en}/language/index.html", "saturate", "language index shows code")
-    for lib in ("norma", "triga", "gradus", "tela", "inferentia"):
+    for lib in ("norma", "triga", "gradus", "tela", "proof", "demos"):
         contains(f"{en}/libraries/{lib}.html", "<!DOCTYPE html>", f"library page {lib}")
         contains(f"{en}/libraries/index.html", f"/libraries/{lib}.html", f"libraries index links {lib}")
-        contains(f"{en}/index.html", f"/en-US/libraries/{lib}.html", f"sidebar library link {lib}")
+        contains(f"{en}/index.html", f"/en-US/libraries/{lib}.html", f"home TOC library link {lib}")
     contains(f"{en}/libraries/tela.html", "html_view", "Tela page shows the serializer")
-    contains(f"{en}/libraries/inferentia.html", "/generate", "Inferentia page lists the API")
+    contains(f"{en}/libraries/proof.html", "simulations", "Proof page covers simulations")
+    contains(f"{en}/libraries/demos.html", "B300", "Demos page covers B300 hardware runs")
     # `functio` is the Latin spelling of `fn`: it in an en-US body means the
     # transcode step was skipped and English readers decode Latin keywords.
     contains(f"{en}/language/index.html", "fn saturate", "en-US renders English keywords")
@@ -686,8 +687,8 @@ def smoke(dist: Path, release: str) -> list[str]:
         ("fail-closed", "landing device fail-closed bound"),
         ('href="/en-US/language/locales/la.html"', "landing Latin mapping door"),
         ('href="/en-US/"', "landing English docs door"),
-        ("let Span bytes ← Span { low = 0.0, high = 255.0 }", "landing English reader panel"),
-        ("sit Span bytes ← Span { low = 0.0, high = 255.0 }", "landing Latin reader panel"),
+        ("let Span bytes ← Span { low ← 0.0, high ← 255.0 }", "landing English reader panel"),
+        ("sit Span bytes ← Span { low ← 0.0, high ← 255.0 }", "landing Latin reader panel"),
         ("ภาษาไทย", "landing Thai reader panel"),
         ("÷ 2.0", "landing demo shows true division"),
         ("pub struct Span", "landing Rust target panel"),
@@ -703,11 +704,11 @@ def smoke(dist: Path, release: str) -> list[str]:
         ('class="channel" href="/install.md"', "landing agent pass install link"),
     ]:
         contains(landing, needle, label)
-    for locale in ("ar", "hi", "th-TH", "vi", "zh-Hans", "zh-Hant"):
+    for locale in ("ar", "de", "es", "fr", "hi", "pt-BR", "ru", "th-TH", "vi", "zh-Hans", "zh-Hant"):
         door = f'href="/en-US/language/locales/{locale}.html"'
         contains(landing, door, f"landing mapping door {locale}")
         contains("porta/index.html", door, f"portal mapping door {locale}")
-    for lib in ("Norma", "Gradus", "Triga", "Tela", "Inferentia", "Cista"):
+    for lib in ("Norma", "Gradus", "Triga", "Tela", "Proof", "Demos"):
         contains(landing, f"<strong>{lib}</strong>", f"landing library {lib}")
     landing_text = (dist / landing).read_text(encoding="utf-8") if (dist / landing).is_file() else ""
     if re.search(r'fl-loc-t-en[^>]*>English', landing_text) and re.search(

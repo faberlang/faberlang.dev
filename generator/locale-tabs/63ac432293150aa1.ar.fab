@@ -1,0 +1,37 @@
+مختبر "modifiers" {
+    اختبر "stable" وسم "fast" {
+        أكد صواب
+    }
+
+    اختبر "every run" معاد 3 {
+        أكد صواب
+    }
+
+    اختبر "not written yet" مستقبلي "waiting on parser" {
+        أكد صواب
+    }
+
+    اختبر "deferred" أهمل "covered by integration suite" {
+        أكد صواب
+    }
+
+    اختبر "known failure" توقع_الفشل {
+        أكد خطأ انهر "expected fail"
+    }
+
+    اختبر "focused" فقط {
+        أكد صواب
+    }
+
+    اختبر "bounded time" زمني 5000 {
+        أكد صواب
+    }
+
+    اختبر "benchmark" قس {
+        أكد 1 + 1 ≡ 2
+    }
+
+    اختبر "ci only" حصري "ci" {
+        أكد صواب
+    }
+}

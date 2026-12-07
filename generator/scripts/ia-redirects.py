@@ -100,6 +100,9 @@ MAP: list[tuple[str, str]] = [
     ("/references/design-docs.html", "/reference/design.html"),
     ("/references/repositories.html", "/open-source.html"),
     ("/references/", "/reference/"),
+    # retired library / deleted target pages
+    ("/libraries/inferentia.html", "/libraries/"),
+    ("/targets/llvm-text.html", "/targets/"),
     # history/* → reference/*
     ("/history/releases.html", "/releases/"),
     ("/history/", "/reference/design.html"),

@@ -1,0 +1,18 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน gradus(จํานวน score) → ข้อความ {
+    คุ้มครอง {
+        ถ้า score ≺ 0 {
+            คืน "invalid"
+        }
+        ถ้า score ≻ 100 {
+            คืน "invalid"
+        }
+    }
+
+    คืน เมื่อ score ≽ 60 ดังนั้น "pass" มิฉะนั้น "fail"
+}
+
+เริ่ม {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

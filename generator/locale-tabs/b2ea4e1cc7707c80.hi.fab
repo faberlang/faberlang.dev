@@ -1,0 +1,20 @@
+आयात सेवन "norma:console"
+
+अनुबन्ध Mensurabilis {
+    स्थिर आकार N
+    फलन capax() → संख्या
+}
+
+वर्ग Capsa<T, आकार K> लागूकरता Mensurabilis {
+    स्थिर आकार N = K
+    बैठा T datum
+
+    फलन capax() → संख्या {
+        लौटाओ Capsa.N
+    }
+}
+
+आरंभ {
+    बैठा _ c ← Capsa<संख्या, आकार 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

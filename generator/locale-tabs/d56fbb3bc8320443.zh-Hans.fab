@@ -1,0 +1,22 @@
+导入 取自 "norma:console"
+
+函数 load(整数 id) 异步 → 整数 ⇥ 文本 {
+    需求 id ≻ 0 抛错 "invalid id"
+
+    返回 id * 10
+}
+
+入口 异步 {
+    可变 整数 loaded ← 0
+
+    执行 {
+        设 期约<整数 ⇥ 文本> job ← load(4)
+        设 整数 value ↢ job
+        loaded ← value
+    }
+    捕获 err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

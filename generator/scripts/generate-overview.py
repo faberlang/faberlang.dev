@@ -55,7 +55,7 @@ def read_targets(path: Path) -> list[dict[str, str]]:
 def target_table(rows: list[dict[str, str]]) -> str:
     body = ""
     for row in rows:
-        if row.get("available") != "yes":
+        if row.get("available") != "yes" or row.get("key") == "device-runtime":
             continue
         body += (
             f"| `{row['key']}` | {yn(row.get('build'))} | {yn(row.get('package'))} "
@@ -85,7 +85,7 @@ sources = []
 Faber is a statically typed language for coding agents and human authors. It
 has a small mechanical grammar, explicit static and generic types, and
 math-oriented operators — and the same program can be written and read in
-eight language surfaces. This page is the claim plus the shape of everything;
+thirteen language surfaces. This page is the claim plus the shape of everything;
 the pages below it go one level deeper.
 
 ## One program {{#program}}
@@ -107,32 +107,35 @@ $ faber run
 
 Reading it left to right, the shape repeats everywhere in the language:
 the type comes before the name (`f64 low`), generics are written out
-(`fn choose<T>`), `←` binds a value at run time while `=` fixes a field's
-shape at compile time, `÷` is true division and `/` floors (`-7 / 2` is
+(`fn choose<T>`), `←` stores values and initializes fields at run time while
+`=` states compile-time facts, `÷` is true division and `/` floors (`-7 / 2` is
 `-4`), and `main` is the entry point. None of that changes when the keywords
 are rendered in another language — the glyphs and the order stay put.
 
 ## What the language gives you {{#capabilities}}
 
 - **A mechanical grammar.** One construct has one spelling. Arrows mean
-  runtime effects (`←` assign, `→` return, `⇥` error channel); `=` and `:`
-  only state compile-time facts. [Why the glyphs work this way](/language/behavior/glyph-law.html).
+  runtime effects (`←` assign, `↤` convert-assign, `⇇` copy-into, `→` return,
+  `⇥` error channel); `=` and `:` only state compile-time facts.
+  [Why the glyphs work this way](/language/behavior/glyph-law.html).
 - **Type-first declarations.** A declaration is a type followed by a name —
   `f64 low`, never `low: f64` — for parameters, locals and fields alike.
   Nullability is `T ∪ none`, and crossing between integer and float is an
-  explicit `↦`. [Types and values](/language/types.html).
+  explicit `↦` or `↤`. [Types and values](/language/types.html).
 - **Math-oriented operators.** Integer `/` floors; true division is `÷`;
-  comparisons read as math (`≤`, `≥`, `≢`, `≈`). When math and hardware
+  comparisons read as math (`≼`, `≽`, `≢`, `≈`). When math and hardware
   convention disagree, Faber follows the math.
-- **Widths apply at the store.** Arithmetic runs unbounded; a width limit is
-  applied once, where a value is stored into or converted to a bounded cell.
-  [Math in the ether](/language/behavior/numeric-widths.html).
+- **Widths apply at the store.** Host integer arithmetic is exact across
+  arbitrary static widths (`signed[W]`, `unsigned[W]`, `bits[W]` up to 65535
+  bits) and host floats evaluate in `f64` and round once at the store; kernels
+  round at their declared width. [Math in the ether](/language/behavior/numeric-widths.html).
 - **Reader locales, sealed.** One reader locale per file, never mixed. The
-  same program renders in eight surfaces and converts losslessly back to
-  canonical Latin. [Reader locales](/language/reader-locales.html).
+  same program renders in thirteen surfaces and converts losslessly across
+  packs. [Reader locales](/language/reader-locales.html).
 - **Errors as values, tests as declarations.** A fallible function declares
-  its error channel with `⇥`; callers recover with `fac`/`cape`. Test suites
-  live beside the code with `probandum`, `proba` and `adfirma`.
+  its error channel with `⇥`; callers recover with `⊥`, `do`/`catch`, or
+  `trap`. Test suites live beside the code with `describe`, `test`, `assert`,
+  and `+++ faber test` sections, running on the Cranelift JIT (`clif-jit`).
   [Errors and testing](/language/behavior/errors-and-tests.html).
 
 ## Where it compiles {{#targets}}
@@ -140,7 +143,7 @@ are rendered in another language — the glyphs and the order stay put.
 Faber compiles through one analyzed program to many targets. Write a library,
 emit it in the language your project already uses, and add it alongside your
 existing code. This small class, with no generics and no `main`, is emitted
-below exactly as `radix emit --target rust` produces it:
+below exactly as `faber emit --target rust` produces it:
 
 ```rust
 {rust}
@@ -148,13 +151,14 @@ below exactly as `radix emit --target rust` produces it:
 
 The table is read from `faber targets`, so it cannot drift from the toolchain.
 `Emits` is source emission, `Package` is package assembly, `Runs` is running
-through faber.
+through `faber run --target`.
 
 {targets}
-Rust builds as a Cargo package today. Other targets give you source files to
-add to your existing project; assembling them into installable packages is
-not built yet. Support is stated target by target — generics and some
-operators do not lower to every target, and the matrix records where.
+`faber build` defaults to a native Cranelift executable (`clif`), while
+`faber run`, `faber test`, and `fsh` execute in memory on the Cranelift JIT
+(`clif-jit`). Rust, TypeScript, Go, C, and WebAssembly also assemble packages.
+Support is stated target by target — generics and some operators do not lower
+to every target, and the matrix records where.
 [Read the target matrix](/toolchain/target-matrix.html).
 
 ## Where to go next {{#next}}

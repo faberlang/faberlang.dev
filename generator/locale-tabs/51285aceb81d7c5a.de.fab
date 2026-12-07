@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+funktion medium(tf32[2, 3] m) → f32 {
+    rückgabe (reduziere über summe aus m bei [i, j]) ÷ 6.0
+}
+
+start {
+    sei liste<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    sei tf32[2, 3] m ↤ flat
+    sei vf32[4] v ↤ [1.0, 2.0, 3.0, 4.0]
+    sei tf32[2] a ↤ [1.0, 2.0]
+    sei tf32[2] b ↤ [3.0, 4.0]
+    sei boolesch all_below ← a ⊏ b
+    console.print("§ § §"(medium(m), v.norm(), all_below))
+}

@@ -22,16 +22,22 @@ with a specific question.
 The fastest of these is usually the CLI:
 
 ```bash
-faber explain redde
+faber explain return
 faber explain ⇥
+faber doc norma
+faber skill list
 faber targets
 ```
 
 ## From the terminal {#cli-reference}
 
-`faber explain` reads the same corpus that generates these pages, so it will
-not drift from the site. `faber targets` prints the live capability notes for
-every backend — the same data the target matrix is built from.
+`faber explain` prints live help for keywords, built-in types, glyphs, and flat
+`[EWI]nnnn` diagnostic codes from the installed compiler binary, matching your
+exact version even when the website updates on a different cadence. `faber doc norma`
+lists every embedded standard-library module and `faber doc norma:<module>`
+renders its exact signatures. `faber skill list` and `faber skill read <name>`
+serve the eight embedded agent guides, and `faber targets` prints the live
+capability notes for every backend compiled into your binary.
 
 ## Machine surfaces {#machine}
 
@@ -50,5 +56,5 @@ These are locale-less and live at the site root, not under `/reference/`:
 |---|---|
 | [Grammar](/reference/grammar.html) | the full EBNF, rendered from the compiler's own specification |
 | [Releases](/releases/) | generated release inventory with assets and checksums |
-| [Design notes](/reference/design.html) | the design laws, deferred features, and how the language got here |
+| [Design notes](/reference/design.html) | the design laws, standard-library architecture, and how the language got here |
 | [Repositories](/open-source.html) | the faberlang organization, repo by repo |

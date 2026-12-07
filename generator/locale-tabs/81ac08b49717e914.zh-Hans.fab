@@ -1,0 +1,9 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 cf32 from_real ↤ 3.0
+    设 cf64 z ← 1.0 + 2.0 ⅈ
+    设 cf32 narrow ↤ z
+    设 列表<b8> bytes ↤ narrow 经由 小端
+    console.print("§ § §"(from_real.re, narrow.im, bytes.长度()))
+}

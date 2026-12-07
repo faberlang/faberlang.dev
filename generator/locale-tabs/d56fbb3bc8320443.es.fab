@@ -1,0 +1,22 @@
+importar desde "norma:console"
+
+función load(entero id) asíncrono → entero ⇥ texto {
+    requerir id ≻ 0 lanzar "invalid id"
+
+    devolver id * 10
+}
+
+inicio asíncrono {
+    mutable entero loaded ← 0
+
+    hacer {
+        sea promesa<entero ⇥ texto> job ← load(4)
+        sea entero value ↢ job
+        loaded ← value
+    }
+    capturar err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="C target (C11 source): Open-source HIR projection. `faber build -t c` emits one unit per module and links a native binary with the host C compiler."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="C — Faber"><meta property="og:description" content="C target (C11 source): Open-source HIR projection. `faber build -t c` emits one unit per module and links a native binary with the host C compiler."><meta property="og:url" content="https://faberlang.dev/en-US/targets/c.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/targets/c.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>C — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/" class="active">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>C</h1><div class="content"><p>Open-source HIR projection. <code>faber build -t c</code> emits one unit per module and links a native binary with the host C compiler.</p><p>Part of the <a href="/en-US/targets/hir.html">HIR lane</a>. Every panel below is compiler output.</p><h2 id="reading">How to read it<a class="anchor" href="#reading">#</a></h2><p>Readable C11 backed by the header-only runtime in <code>runtime/c/faber.h</code>, with unsupported constructs refused by name rather than silently miscompiled.</p><h2 id="tensores">Typed tensors<a class="anchor" href="#tensores">#</a></h2><p>Builds two shaped matrices, multiplies them, and reduces the product to a scalar. Exercises shape-bearing types and a reduction.</p><p><strong>C does not lower this scenario.</strong> That is a measured gap, not an omission — the emitter rejects it rather than producing something that would not run.</p><h2 id="fallibilis">The error channel<a class="anchor" href="#fallibilis">#</a></h2><p>A function that may fail, and a caller that catches. Shows how the <code class="glyph">⇥</code> channel becomes each target's own error idiom.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn divide(i32 a, i32 b) <span class="tok-op">→</span> i32 <span class="tok-op">⇥</span> string {
+    if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> {
+        throw <span class="tok-st">"division by zero"</span>
+    }
+
+    return a <span class="tok-op">/</span> b
+}
+
+@ public
+fn safe_divide(i32 a, i32 b) <span class="tok-op">→</span> i32 {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        return <span class="tok-nu">0</span>
+    }
+}</code></pre><p><strong>C</strong> — 15 lines in, 41 out (2.7×)</p><pre class="faber-code"><code class="lang-c">/* Generated by radix; do not edit. Needs the Faber C runtime header:
+   compile with -I &lt;runtime&gt;/c (runtime/c in the Faber tree). */
+#include &quot;faber.h&quot;
+
+FABER_TEXT_LITERAL(faber_L0, &quot;division by zero&quot;, 16, 16);
+FABER_TEXT_LITERAL(faber_L1, &quot;return&quot;, 6, 6);
+typedef struct { const void *src; void *dst; } faber_sret_entry;
+static inline __attribute__((unused)) void *faber_sret_find(faber_sret_entry *entries, size_t count, const void *src) { for (size_t i = 0; i &lt; count; ++i) if (entries[i].src == src) return entries[i].dst; return NULL; }
+static inline __attribute__((unused)) int faber_sret_is_borrowed(const void *value, const void *const *borrowed, size_t count) { for (size_t i = 0; i &lt; count; ++i) if (value == borrowed[i]) return 1; return 0; }
+static inline __attribute__((unused)) void faber_borrow_free(const void ***items) { free((void *)*items); }
+static int32_t f_divide(int32_t, int32_t, faber_chan *);
+static __attribute__((unused)) int32_t f_safe_divide(int32_t, int32_t);
+
+static int32_t f_divide(int32_t p_a, int32_t p_b, faber_chan *faber_e) {
+    if (((int64_t)p_b) == INT64_C(0)) {
+        *faber_e = (faber_chan){true, (const void *)(faber_L0.s)};
+        goto faber_fail;
+    }
+    return ((int64_t)faber_store_i32(faber_div(((int64_t)p_a), ((int64_t)p_b)), faber_L1.s));
+faber_fail:
+    return 0;
+}
+
+static __attribute__((unused)) int32_t f_safe_divide(int32_t p_a, int32_t p_b) {
+    {
+        faber_chan faber_c0 = {false, NULL};
+        {
+            return ((int64_t)faber_fit_i32((__extension__ ({ faber_chan faber_t2 = {false, NULL}; int64_t faber_t3 = ((int64_t)f_divide(((int64_t)faber_store_i32(((int64_t)p_a), &quot;argument&quot;)), ((int64_t)faber_store_i32(((int64_t)p_b), &quot;argument&quot;)), &amp;faber_t2)); if (faber_t2.set) { faber_c0 = faber_t2; goto faber_c0_handler; } faber_t3; }))));
+        }
+        faber_c0_handler:;
+        if (faber_c0.set) {
+            const char *const l_err = (const char *)faber_c0.value;
+            return INT64_C(0);
+        }
+    }
+    faber_trap_class(&quot;function ended without a return&quot;, 70);
+}
+
+int main(void) {
+    faber_trap_class(&quot;no entry function in MIR program&quot;, 70);
+}</code></pre><h2 id="collectiones">Collections and iteration<a class="anchor" href="#collectiones">#</a></h2><p>A list folded to a total with <code>for from</code>. The plainest possible read on how loops lower.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+fn sum(list<span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> numeri) <span class="tok-op">→</span> i32 {
+    mut i32 total <span class="tok-op">←</span> <span class="tok-nu">0</span>
+
+    for from numeri let n {
+        total <span class="tok-op">←</span> total <span class="tok-op">+</span> n
+    }
+
+    return total
+}</code></pre><p><strong>C</strong> — 8 lines in, 27 out (3.4×)</p><pre class="faber-code"><code class="lang-c">/* Generated by radix; do not edit. Needs the Faber C runtime header:
+   compile with -I &lt;runtime&gt;/c (runtime/c in the Faber tree). */
+#include &quot;faber.h&quot;
+
+FABER_TEXT_LITERAL(faber_L0, &quot;assignment to `total`&quot;, 21, 21);
+typedef struct { const void *src; void *dst; } faber_sret_entry;
+static inline __attribute__((unused)) void *faber_sret_find(faber_sret_entry *entries, size_t count, const void *src) { for (size_t i = 0; i &lt; count; ++i) if (entries[i].src == src) return entries[i].dst; return NULL; }
+static inline __attribute__((unused)) int faber_sret_is_borrowed(const void *value, const void *const *borrowed, size_t count) { for (size_t i = 0; i &lt; count; ++i) if (value == borrowed[i]) return 1; return 0; }
+static inline __attribute__((unused)) void faber_borrow_free(const void ***items) { free((void *)*items); }
+static __attribute__((unused)) int32_t f_summa(faber_list_i32 *);
+
+static __attribute__((unused)) int32_t f_summa(faber_list_i32 *p_numeri) {
+    int32_t l_total = INT64_C(0);
+    {
+        faber_list_i32 *const faber_t0 = p_numeri;
+        int64_t faber_i0;
+        for (faber_i0 = 0; faber_i0 &lt; faber_t0-&gt;len; faber_i0++) {
+            const int32_t l_n = faber_t0-&gt;items[faber_i0];
+            l_total = ((int64_t)faber_store_i32(faber_add(((int64_t)l_total), ((int64_t)l_n)), faber_L0.s));
+        }
+    }
+    return ((int64_t)faber_fit_i32(((int64_t)l_total)));
+}
+
+int main(void) {
+    faber_trap_class(&quot;no entry function in MIR program&quot;, 70);
+}</code></pre><p>---</p><p><a href="/en-US/targets/">All targets</a> · <a href="/en-US/toolchain/target-matrix.html">Measured support per term</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reading">How to read it</a></li><li class="toc-2"><a href="#tensores">Typed tensors</a></li><li class="toc-2"><a href="#fallibilis">The error channel</a></li><li class="toc-2"><a href="#collectiones">Collections and iteration</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

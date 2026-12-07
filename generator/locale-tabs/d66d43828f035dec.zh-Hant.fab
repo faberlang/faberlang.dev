@@ -1,0 +1,14 @@
+匯入 取自 "norma:console"
+
+函式 primum(列表<整數> res) → 整數 ∪ 無 {
+    若 res.長度() ≡ 0 則 傳回 缺失
+
+    傳回 res[0]
+}
+
+入口 {
+    設為 文字 ∪ 整數 mixed ← 7
+    設為 列表<文字 ∪ 整數> both ← [1, "two", 3]
+    設為 整數 ∪ 無 head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.長度(), head 或取 0))
+}

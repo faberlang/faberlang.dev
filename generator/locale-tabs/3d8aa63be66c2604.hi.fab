@@ -1,0 +1,15 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा i128 wide_i ← 100
+    बैठा u128 wide_u ← 100
+    बैठा b128 wide_b ↤ wide_u
+    बैठा चिह्नित[24] s24 ← -5
+    बैठा अचिह्नित[12] u12 ← 4095
+    बैठा बिट[12] b12 ↤ u12
+    बैठा भिन्न[0, 8, 0] ocp ↤ 2.0
+    बैठा दशमलव[2] price ← 19.95
+    बैठा cf64 z ← 3.0 + 4.0 ⅈ
+    बैठा f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

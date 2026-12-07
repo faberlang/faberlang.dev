@@ -196,7 +196,7 @@ faber_diagnostic_target ::= IDENTIFIER ('-' IDENTIFIER)*
 # [093] radix_annotation
 radix_annotation ::= '@' 'radix' radix_directive NEWLINE
 # [094] radix_directive
-radix_directive ::= 'lane' STRING | 'backward' STRING | 'contract' STRING | 'type' IDENTIFIER 'mut' concrete_type+
+radix_directive ::= 'lane' STRING | 'backward' STRING | 'contract' STRING | 'type' IDENTIFIER 'in' concrete_type+
 # [095] ad_annotation
 ad_annotation ::= '@' 'answer' ASCII_STRING NEWLINE
 # [096] nondum_annotation
@@ -284,7 +284,7 @@ bounded_text_type ::= IDENTIFIER '[' figura ']'
 # [137] failable_promissum_type
 failable_promissum_type ::= IDENTIFIER '<' type_annotation alternate_exit_clause '>'
 # [138] ratio_type
-ratio_type ::= 'ratio' '<' ('*' | labeled_type_argument (',' labeled_type_argument)*) '>'
+ratio_type ::= 'record' '<' ('*' | labeled_type_argument (',' labeled_type_argument)*) '>'
 # [139] hole_type
 hole_type ::= '_'
 # [140] qualified_type

@@ -1,0 +1,11 @@
+استورد من "norma:console"
+
+ثابت عدد MAX_ITEMS = 64
+ثابت حجم WIDTH = 4
+
+بداية {
+    ليكن عدد runtime_n ← 3
+    ليكن حجم rows ← runtime_n
+    ليكن tf32[4] row ↤ [1.0, 2.0, 3.0, 4.0]
+    console.print("§ § §"(MAX_ITEMS, rows, row[0]))
+}

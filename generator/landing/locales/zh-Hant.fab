@@ -1,3 +1,5 @@
+匯入 取自 "norma:console"
+
 類型 Span {
     設為 f64 low
     設為 f64 high
@@ -11,13 +13,13 @@
     }
 }
 
-函式 choose<T>(布林 first, T a, T b) → T {
-    傳回 first ✓ a ✗ b
+函式 choose<T>(布林 first, T left, T right) → T {
+    傳回 每當 first 則 left 否則 right
 }
 
 入口 {
-    設為 Span bytes ← Span { low = 0.0, high = 255.0 }
-    註記 bytes.center()
-    註記 choose(bytes.contains(300.0), "inside", "outside")
-    註記 -7 / 2
+    設為 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

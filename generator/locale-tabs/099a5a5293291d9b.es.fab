@@ -1,0 +1,14 @@
+importar desde "norma:console"
+
+inicio {
+    sea f64 x ← 2.5
+    sea f64 y ← 3.5
+    sea f64 z ← -2.5
+    sea entero a ↤ x vía piso
+    sea entero b ↤ x vía techo
+    sea entero c ↤ x vía bancario
+    sea entero d ↤ y vía bancario
+    sea entero e ↤ z vía truncar
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

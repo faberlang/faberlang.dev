@@ -1,182 +1,139 @@
 +++
-title = "Faber"
-section = ""
+title = "Faber Documentation — Site Index"
+section = "home"
 order = 0
 sources = []
 +++
 
-**Faber** is a developer tool for writing typed compute programs that remain
-readable across human-language surfaces and portable across measured
-compilation and device paths.
+**Faber Romanus** (Faber `1.32.0`) is a statically typed, type-first programming language with explicit error channels, first-class tensors and GPU kernels, and **13 sealed reader locales** over one grammar. Programs run in memory on the **Cranelift JIT** (`clif-jit`, powering `faber run`, `faber test`, and `fsh`) and compile to native Cranelift executables, Rust, TypeScript, Go, C, Swift, Python, WebAssembly, Metal, and CUDA PTX.
 
-> One semantic program. Readable in your language. Built for application code
-> and real GPU work.
+> **Using an AI coding agent?** Point it at [`/install.md`](/install.md) or run `faber skill list` and `faber doc norma` once installed. Machine surfaces live at [`/llms.txt`](/llms.txt), [`/agents/index.md`](/agents/index.md), and [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json).
 
-The same analyzed program can feed application targets or a device program.
-Reader locales change keywords, primitive types, and diagnostics without
-changing meaning. Every codegen target is a **projection** of HIR meaning —
-support is stated **target by target** (see the
-[target matrix](/toolchain/target-matrix.html)). There is no privileged
-executable path; package workflows that use Rust today are one measured
-product surface among several, not the language’s semantic center.
+---
 
-The compiler front end, the reference runner, the standard library, the grammar
-and the locale packs are open source under `MIT OR Apache-2.0` in
-[faberlang/faber](https://github.com/faberlang/faber). The official `faber`
-release also carries code generators that are not in the public source. Faber
-is experimental through version 1. See [Open source](/open-source.html).
+## Table of Contents {#toc}
 
-Faber's public capability ladder is intentionally explicit:
+### Start & Releases {#start}
 
-- **Shipped:** reader-localized source, diagnostics, and formatting.
-- **In development:** device execution. A package can carry a device program and
-  run it with `faber run --device`; the route fails closed rather than falling
-  back to the CPU.
-- **Frontier:** multi-device execution, virtual GPUs, sharding, and distributed
-  training or serving are future direction, not current runtime claims.
+- [Start here](/start/) — Install `faber` (`install.sh`, Homebrew, npm, PyPI, Cargo), `fsh`, and run your first program
+- [Releases](/releases/) — Every Faber (`1.32.0` down to `1.0.0`) and Radix release, pinned downloads, and release notes
+- [Open source](/open-source.html) — MIT / Apache-2.0 licensing, public repositories, and what the official release adds
 
-The name derives from the Latin word for *maker* or *craftsman*. The
-compiler is named Radix, from the Latin *root*. Developed by Ian Zepp.
+### The Language {#language}
 
-**New here?** Go to [Start](/start/): give your model one link and it
-installs Faber for you. Then read the [Commands](/cheatsheet/commands.html).
-For the GPU path, read [device execution](/toolchain/cli.html#device-execution)
-and the [target matrix](/toolchain/target-matrix.html).
+- [Language guide](/language/) — Entry tour: type-first syntax, glyphs, and sealed locales
+- [Overview](/language/overview.html) — One program, what the language gives you, and where it compiles
+- **Behavior guides**
+  - [Types before names](/language/behavior/type-first.html) — `T name`, `_` type hole, `?` name hole, bindings
+  - [The glyph law](/language/behavior/glyph-law.html) — Runtime arrows (`←`, `↤`, `↢`, `⇇`, `→`, `⇥`) vs. compile-time `=` and `:`
+  - [Math in the ether](/language/behavior/numeric-widths.html) — Exact host arithmetic, parameterized widths, policies, and ranges
+  - [Sealed reader locales](/language/behavior/sealed-locales.html) — One locale per file across 13 packs
+  - [A program is a package](/language/behavior/packages.html) — Single files, `faber.toml` packages, and imports
+  - [Errors as values, tests as declarations](/language/behavior/errors-and-tests.html) — `⇥`, `⊥`, `do`/`catch`, `test`, and `+++ faber test`
+- **Deep dives**
+  - [Types & values](/language/types.html) — Primitives, `signed[W]`/`unsigned[W]`/`bits[W]`/`float[S,E,M]`/`decimal[W,S]`/`complex`, collections, bounded buffers, records, classes, unions
+  - [Functions & control flow](/language/functions.html) — Functions, closures (`capture`/`static`), loops (`while`/`until`/`with`/`∞`), `match`/`switch`, generics (`size`/`via`/numeric)
+  - [Errors & testing](/language/errors.html) — `⇥` channels, `⊥` recovery, `do`/`catch`/`trap`, `panic`, `describe`/`test`, `+++ faber test`
+  - [Glyphs & Latin](/language/glyphs.html) — Complete glyph table, canonical vs. sugar forms, formatting rules
+  - [Capabilities & effects](/language/capabilities.html) — Native leaves (`fs`, `stdio`, `db`, `http`, `machine`, …) and `@ answer` handlers
+  - [Tensor compute & kernels](/language/tensor-compute.html) — `kernel` declarations, `relaxed`/`unsafe` tiers, `reduce`/`carry`/`scan`, `thread lane`/`group`, CPU/Metal/CUDA/AMD execution
 
-| | |
-|---|---|
-| **Paradigm** | Package-oriented; semantic staging |
-| **Typing** | Static, type-first; nullable via `T ∪ none` |
-| **Glyphs** | `← → ∴ ≡ ∪ ⇥` |
-| **Designed by** | Ian Zepp |
-| **First appeared** | 2025 |
-| **Compiler** | Radix (Rust) |
-| **Lanes** | Application (HIR) · Systems (MIR) · GPU device path |
-| **Targets** | Projections of HIR/MIR — measured per target (Rust, Faber, TS, Go, …) |
-| **Reader locales** | 8 shipped (en, la, ar, hi, vi, th-TH, zh-Hans, zh-Hant) |
-| **Standard library** | Norma (`norma:*`) |
-| **License** | MIT OR Apache-2.0 |
+### Grammar & Reference {#reference}
 
-## Start here {#start-here}
+- [Reference hub](/reference/) — Grammar, CLI explain, corpus, and design notes
+- [Grammar overview](/reference/grammar.html) — All 344 EBNF productions organized by family
+  - [Programs, regions & imports](/reference/grammar/program.html)
+  - [Declarations & bindings](/reference/grammar/declarations.html)
+  - [Annotations & directives](/reference/grammar/annotations.html)
+  - [Types & contracts](/reference/grammar/types.html)
+  - [Statements & control flow](/reference/grammar/statements.html)
+  - [Expressions & operators](/reference/grammar/expressions.html)
+  - [Patterns & destructuring](/reference/grammar/patterns.html)
+  - [Error channel](/reference/grammar/errors.html)
+  - [Lexical structure & glyphs](/reference/grammar/lexical.html)
+- [Terms A–Z](/corpus/az.html) — Alphabetical index of every corpus keyword, type, and operator page
+- [Design notes](/reference/design.html) — Design commandments, numeric & memory principles, and history
 
-| Path | Who | What |
-|---|---|---|
-| [Start](/start/) | Human | One link to hand your model; it installs Faber for you |
-| [Commands](/cheatsheet/commands.html) | Human + agent | Daily CLI loop: check, build, run, test, explain |
-| [`/install.md`](/install.md) | Agent | Install route — start here if you are a model |
-| [Agent guide](/agents/index.md) | Agent | How to learn Faber and ship a package |
-| [Agent skills](/.well-known/agent-skills/index.json) | Agent | Focused skill guides (install, language, packages, corpus) |
+### Cheat Sheet {#cheatsheet}
 
-## Readable in your language {#locale-coverage}
+- [Cheat sheet index](/cheatsheet/) — Quick-reference worked examples across all 13 reader locales
+  - [Bindings](/cheatsheet/bindings.html) · [Types](/cheatsheet/types.html) · [Control flow](/cheatsheet/control-flow.html) · [Loops & reductions](/cheatsheet/loops.html)
+  - [Conversions](/cheatsheet/conversions.html) · [Errors](/cheatsheet/errors.html) · [Generics](/cheatsheet/generics.html) · [Imports](/cheatsheet/imports.html)
+  - [Entry points](/cheatsheet/entry-points.html) · [Testing](/cheatsheet/testing.html) · [Commands](/cheatsheet/commands.html)
 
-English is complete. The other seven locales ship reader-locale packs and
-generated corpus pages; their authored prose still falls back to English
-while translation lands. Every locale is listed on the
-[language portal](/porta/).
+### Reader Locales (13 Languages) {#locales}
 
-## One semantic program across surfaces {#overview}
+- [Reader locales](/language/reader-locales.html) — How packs work, frontmatter / manifest selection, and sealed surfaces
+- [Localization rationale](/localization.html) — Why each language pack was chosen and what Unicode axes it stresses
+- [Keyword reference](/language/locales/keywords.html) — Index of all 13 installed packs
+- [Locale examples](/language/locales/examples.html) — One program rendered across all 13 surfaces
+- [Diagnostics by locale](/language/locales/diagnostics.html) — `E0064` captured live across all 13 packs
+- **Per-locale mapping tables:**
+  [Latin (`la`)](/language/locales/la.html) ·
+  [Arabic (`ar`)](/language/locales/ar.html) ·
+  [German (`de`)](/language/locales/de.html) ·
+  [Spanish (`es`)](/language/locales/es.html) ·
+  [French (`fr`)](/language/locales/fr.html) ·
+  [Hindi (`hi`)](/language/locales/hi.html) ·
+  [Portuguese (`pt-BR`)](/language/locales/pt-BR.html) ·
+  [Russian (`ru`)](/language/locales/ru.html) ·
+  [Thai (`th-TH`)](/language/locales/th-TH.html) ·
+  [Vietnamese (`vi`)](/language/locales/vi.html) ·
+  [Simplified Chinese (`zh-Hans`)](/language/locales/zh-Hans.html) ·
+  [Traditional Chinese (`zh-Hant`)](/language/locales/zh-Hant.html)
 
-Faber is designed around a core insight: the intermediate representation is
-the truth, and no target or human-language surface is privileged. A Faber
-program written in one reader locale can be rendered into another locale, or
-lowered toward Rust, TypeScript, Go, LLVM, or a device program, because the HIR
-is the shared semantic authority.
+### Toolchain & Targets {#toolchain}
 
-These paths are not equal promises. HIR is the semantic authority; each target
-emits, validates, runs, or remains limited on its own terms. TypeScript and Go
-are HIR-direct file-emission (and e2e) surfaces with rising measured floors.
-GPU support is split between shader lowering and the narrower real-device route
-documented below. The [target matrix](/toolchain/target-matrix.html) records
-the current support boundary.
+- [Toolchain overview](/toolchain/) — The `faber` binary, `fsh` script runner, and compiler pipeline
+- [CLI reference](/toolchain/cli.html) — `init`, `check`, `build`, `run`, `shell`/`fsh`, `test`, `format`, `convert`, `emit`, `doc`, `explain`, `skill`, `cost`, `library`, `corpus`, `perf`, `targets`, `doctor`, `migrate`, `update`
+- [Compiling & execution](/toolchain/compiling.html) — Cranelift `clif`/`clif-jit`, HIR/AIR/MIR/KIR lanes, and `--device cpu|metal|cuda|amd`
+- [Packages and `faber.toml`](/toolchain/packages.html) — Editions (`balbus`, `hyginus`), manifest tables, and `--library-home`
+- [Radix compiler](/toolchain/radix.html) — Workspace crates, four-IR architecture, and runtime boundaries
+- [Target matrix](/toolchain/target-matrix.html) — Measured grammar × target compatibility across the corpus
+- [All target lanes](/targets/) — Source beside live captured compiler output
+  - **Application · HIR** ([overview](/targets/hir.html)): [Rust](/targets/rust.html) · [TypeScript](/targets/ts.html) · [Go](/targets/go.html) · [C](/targets/c.html) · [Swift](/targets/swift.html) · [Python](/targets/python.html) · [Faber](/targets/faber.html)
+  - **Systems · MIR** ([overview](/targets/mir.html)): [WebAssembly text](/targets/wasm-text.html) *(Cranelift `clif`/`clif-jit` compiles directly to machine code)*
+  - **Device · GPU / KIR** ([overview](/targets/gpu.html)): [Metal](/targets/metal-text.html) · [CUDA PTX](/targets/ptx-text.html) · [WGSL](/targets/wgsl-text.html)
 
-The language makes three deliberate signal choices that work together:
+### Libraries, Benchmarks & Demos {#libraries}
 
-- **Type-first declarations** — shape reads toward binding: `string name`,
-  not `name: string`.
-- **Behavioural words** — declarations, statements, and lifecycle:
-  `fn`, `class`, `let`, `return`, `if`.
-- **Structural glyphs** — value flow and type joints: `←` (bind), `→`
-  (return type), `∴` (closure joint), `≡` (equality), `∪` (union).
+- [Libraries & proofs hub](/libraries/) — Embedded stdlib, pure-Faber libraries, benchmarks, and hardware showcases
+- [Norma](/libraries/norma.html) — Embedded standard library (28 top-level modules, `norma:*`)
+- [Gradus](/libraries/gradus.html) — Pure-Faber autograd, ML primitives, LoRA SFT, and 39 quantization formats
+- [Triga](/libraries/triga.html) — 3D graphics, scene graph, materials, and geometry
+- [Tela](/libraries/tela.html) — Typed HTML/SVG view protocol and deterministic static serializer
+- [Proof](/libraries/proof.html) — Public benchmark suite: 10 physics simulations, SmolLM2 inference/training ladders, stencils, and technical papers
+- [Demos](/libraries/demos.html) — Reproducible GPU hardware showcases compiled straight from `.fab` to PTX on 1× and 8× NVIDIA B300
+- [The corpus](/libraries/corpus.html) — 8,300+ reference, behavior, and device programs backing compiler verification and `faber corpus`
 
-The result is source with stable grammatical shape that can be reviewed,
-transformed, and lowered without losing the reader's sense of intent.
+### Compiler Internals {#internals}
 
-## GPU device execution {#gpu-device-execution}
+- [Compiler overview](/compiler/) — Four-IR spine (HIR, AIR, MIR, KIR), Seam 2 locale wall, and public crate map
+- [HIR](/compiler/hir.html) — Typed high-level IR, presentation sidecar, and source emitters
+- [MIR](/compiler/mir.html) — Checked mid-level IR, Cranelift lowering, KIR handoff, and oracle interpreter
+- [Adding a target](/compiler/adding-a-target.html) — Wiring a built-in HIR/MIR backend, capability tables, and hygiene tests
+- [Documentation standard](/compiler/documentation-standard.html) — Module and crate header contract
 
-A package carries a device program when its source declares a compute kernel
-with `kernel` and its manifest declares a `[device]` section. `faber run`
-selects the device explicitly and fails closed with a stable code rather than
-silently falling back to the CPU:
+---
 
-```bash
-faber run --device reference <package>  # plain sequential code on the MIR runner
-faber run --device metal <package>      # Apple Metal
-faber run --device cuda  <package>      # NVIDIA CUDA
-faber run --device auto  <package>      # resolve: exactly one admitted device
-```
+## Quick Example {#example}
 
-`reference` is the oracle that device results are checked against. Device
-execution is under active development; end-to-end device inference is not
-shipped, and this page makes no claim about training on it. See [device execution](/toolchain/cli.html#device-execution),
-[Compiling and targets](/toolchain/compiling.html), and the
-[device kernel support summary](/toolchain/target-matrix.html#device-kernel-support).
+```faber locale=en
+import from "norma:console"
 
-Multi-device execution is a frontier direction. Virtual GPUs, tensor/model or
-pipeline sharding, collectives, and distributed serving require their own
-accepted topology and runtime contracts. They are not current Faber runtime
-capabilities.
+fn divide(int a, int b) → int ⇥ string {
+    if b ≡ 0 then throw "division by zero"
+    return a / b
+}
 
-## Documentation {#documentation}
-
-Five sections, in the order most people need them.
-
-| Section | What is in it |
-|---|---|
-| [Start](/start/) | One link to hand your model; it installs Faber for you |
-| [Language](/language/) | The whole language: types, functions, errors, glyphs, reader locales, capabilities |
-| [Toolchain](/toolchain/) | The `faber` CLI, compilation lanes and targets, Cista packages, Radix internals |
-| [Libraries](/libraries/) | Norma (bundled), Triga (graphics), and the language corpus |
-| [Reference](/reference/) | Grammar, generated target matrix, releases, design notes, repositories |
-
-If you only read one page, read [The Faber language](/language/) — it contains a
-complete program and the meaning of every token in it.
-
-## Quick example {#quick-example}
-
-A simple function demonstrating key Faber patterns — type-first
-parameters, glyph return type, nullable union, and control flow:
-
-```faber
-functio divide(numerus a, numerus b) → numerus ∪ nihil {
-    si b ≡ 0 ergo redde nulla
-    redde a / b
+main {
+    let int q ← divide(10, 2) ⊥ 0
+    console.print("quotient = §"(q))
 }
 ```
 
-## Live rendering {#live-rendering}
-
-The divide function above renders in your reader locale — the English
-reader spelling on this page. The compiler can render the same program in
-eight reader locales — English, Latin, Thai, Simplified Chinese,
-Traditional Chinese, Arabic, Hindi, and Vietnamese — each remapping
-keywords and types (Latin is the canonical compiler surface; the others
-render the same program in that language) while glyphs and identifiers
-remain unchanged. This is not a translation layer applied to the page; it is the
-same mechanism the compiler uses to produce localized source.
-
-See the [reader locale](/language/reader-locales.html) documentation for
-the full discussion.
-
-## Repositories {#repositories}
-
-| Repo | Role |
-|---|---|
-| [faberlang/faber](https://github.com/faberlang/faber) | The open-source core: compiler front end, runner, standard library, grammar |
-| [faberlang/releases](https://github.com/faberlang/releases) | Tagged CLI release assets |
-| [faberlang/triga](https://github.com/faberlang/triga) | Graphics / geometry library |
-| [faberlang/gradus](https://github.com/faberlang/gradus) | Autograd and ML library |
-| [faberlang/tela](https://github.com/faberlang/tela) | UI and view library |
-| [faberlang/tree-sitter-faber](https://github.com/faberlang/tree-sitter-faber) | Editor syntax highlighting |
-| [faberlang/faberlang.dev](https://github.com/faberlang/faberlang.dev) | This documentation site |
-
-The full list, and where to file issues, is on the [Open source](/open-source.html) page.
+```bash
+faber check main.fab
+faber run main.fab
+fsh -c 'import from "norma:console"; console.print("§"(-7 / 2))'
+```

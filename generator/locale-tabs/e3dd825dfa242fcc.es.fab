@@ -1,0 +1,60 @@
+importar desde "norma:console"
+
+enumeración Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+unión Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+función area(Forma f) → f64 {
+    emparejar f {
+        caso Circulus sea radius {
+            devolver π * radius * radius
+        }
+        caso Rectangulum sea latus, altum {
+            devolver latus * altum
+        }
+    }
+}
+
+función mixtura(Color a, Color b) → texto {
+    emparejar a con b {
+        caso Ruber con Ruber {
+            devolver "warm"
+        }
+        caso Viridis o Caeruleus con _ {
+            devolver "cool"
+        }
+        caso _ con _ {
+            devolver "mixed"
+        }
+    }
+}
+
+función lege(texto ∪ registro<x: entero> v) → texto {
+    emparejar v {
+        caso registro como r {
+            devolver "§"(r.x)
+        }
+        caso _ {
+            devolver "text"
+        }
+    }
+}
+
+inicio {
+    sea registro<x: entero> rec ← _ { x ← 7 }
+    console.print("§"(area(variante Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

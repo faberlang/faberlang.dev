@@ -1,0 +1,16 @@
+importiere aus "norma:console"
+
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    wenn b ≡ 0 {
+        wirf "division by zero"
+    }
+
+    rückgabe a / b
+}
+
+start {
+    sei ganzzahl safe ← divide(10, 0) ⊥ 0
+    sei ganzzahl ∪ nichts maybe ← null
+    sei ganzzahl present ← maybe sonstwert 42
+    console.print("§ §"(safe, present))
+}

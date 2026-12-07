@@ -1,0 +1,15 @@
+importe de "norma:console"
+
+principal {
+    seja i128 wide_i ← 100
+    seja u128 wide_u ← 100
+    seja b128 wide_b ↤ wide_u
+    seja sinalizado[24] s24 ← -5
+    seja sem_sinal[12] u12 ← 4095
+    seja bits[12] b12 ↤ u12
+    seja flutuante[0, 8, 0] ocp ↤ 2.0
+    seja decimal[2] price ← 19.95
+    seja cf64 z ← 3.0 + 4.0 ⅈ
+    seja f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

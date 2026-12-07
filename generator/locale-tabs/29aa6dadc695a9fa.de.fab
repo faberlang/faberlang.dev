@@ -1,0 +1,11 @@
+importiere aus "norma:console"
+
+start {
+    sei liste<f32> flat_a ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    sei liste<f32> flat_b ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
+    sei tf32[2, 3] a ← flat_a ↦ tensor<f32, [2, 3]>
+    sei tf32[3, 4] b ← flat_b ↦ tensor<f32, [3, 4]>
+    sei tf32[2, 4] product ← a.matmul(b)
+    sei f32 mean ← (reduziere über summe aus product bei [i, j]) ÷ 8.0
+    console.out.sink("§\n"(mean))
+}

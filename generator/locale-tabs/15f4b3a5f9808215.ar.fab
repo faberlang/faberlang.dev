@@ -1,0 +1,23 @@
+استورد من "norma:console"
+
+دالة divide(عدد a, عدد b) → عدد ⇥ نص {
+    إذا b ≡ 0 {
+        ارم "division by zero"
+    }
+
+    أعد a / b
+}
+
+دالة tutum(عدد a, عدد b) → نص {
+    افعل {
+        أعد "§"(divide(a, b))
+    }
+    التقط err {
+        أعد "failed: §"(err)
+    }
+}
+
+بداية {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

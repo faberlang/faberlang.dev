@@ -5,139 +5,146 @@ order = 38
 sources = []
 +++
 
-The common sugar form is:
+Imports bind a module namespace or selected items from another source. Imports
+are private to the current module by default; add `publica` (`public`) to
+re-export them. The retired bare-name import (`import from "norma:text" text`)
+emits `W0059` — always use `sit` (`let`) for aliases and selective lists, or
+omit the binding clause to use the module's default name.
 
-```text
-importa ex "<source>" <name>
-```
+## From the standard library (`norma:*`) {#stdlib}
 
-*Import this name from this source.* Imports do not re-export by default; use
-`publica` when the imported name should be visible to consumers of your module.
-The retired `privata` import marker is not valid.
-
-## From the standard library {#stdlib}
-
-Norma modules are named `norma:<module>`.
+Norma modules are always named with their English source names (`norma:console`,
+`norma:text`, `norma:fs`, `norma:json`, `norma:process`, `norma:time`, …) in
+every reader locale. Legacy Latin or `hal` module paths are refused (`E1739`).
+Run `faber doc norma` to list all embedded modules, and `faber doc norma:<name>`
+for a module's signatures.
 
 ```faber locale=en
-import from "norma:console" console
+import from "norma:console"
 
 main {
-    print "ready"
+    console.print("ready")
+}
+```
+
+## Renaming a module namespace (`let <alias>`) {#aliasing}
+
+Add `let <alias>` (`sit <alias>`) to bind the module under a shorter or
+non-colliding namespace name:
+
+```faber locale=en
+import from "norma:console"
+import from "norma:text" let t
+
+main {
+    console.print(t.reverse("faber"))
+}
+```
+
+## Importing specific items (`let { … }`) {#items}
+
+To import individual items directly into scope — rather than the module
+namespace — list them inside `let { … }` (`sit { … }`), optionally renaming with
+`as` (`ut`):
+
+```faber locale=en
+import from "norma:console"
+import from "norma:text" let { reverse, join as join_text }
+
+main {
+    console.print(reverse("faber"))
+    console.print(join_text(["a", "b", "c"], "-"))
 }
 ```
 
 ## From a local file {#local}
 
-A relative path imports a sibling module. No extension.
+A relative path imports a sibling module without the `.fab` extension:
 
 ```faber locale-tabs
-importa ex "./auxilium" saluta
+importa ex "norma:console"
+importa ex "./auxilium" sit { saluta ut greet }
 
 incipit {
-    nota "ready"
+    console.print("ready")
 }
 ```
 
-## Importing a specific item {#items}
+## Re-exporting (`public` / `publica`) {#publica}
 
-The name after the source is the item, not the module — so you import exactly
-what you use.
+`public` (`publica`) imports *and* re-exports so consumers of your module see
+the binding too. Imports without it remain private.
 
 ```faber locale=en
-import from "norma:text" text
+import from "norma:console"
+import from "norma:text" public let { reverse }
 
 main {
-    print "ready"
+    console.print(reverse("public"))
 }
 ```
 
-## Aliasing {#aliasing}
-
-`ut` renames on the way in.
-
-```faber locale-tabs
-importa ex "./auxilium" saluta ut greet
-
-incipit {
-    nota "ready"
-}
-```
-
-Useful when two modules export the same name, or when the original reads
-badly at the call site.
-
-## Re-exporting {#publica}
-
-`publica` imports *and* re-exports, so consumers of your module see the name
-too. Imports without it remain private to the current module.
-
-```faber locale=en
-import from "norma:text" public text
-
-main {
-    print "ready"
-}
-```
-
-Use `publica` only when you deliberately intend to widen your module's surface.
+Use `public` only when you deliberately intend to widen your module's surface.
 
 ## The braced record form {#braced}
 
-An import can also be written as a record. The field names are spelled by the
-file's reader pack, so an English file writes `from`, `visibility`, `name` and
-`as`, and a Latin file writes `ex`, `visibilitas`, `nomen` and `ut`.
+An import can also be written as a record. Field names are sealed to the file's
+reader locale: English uses `from`, `visibility`, `name`, `as`, and `all`; Latin
+uses `ex`, `visibilitas`, `nomen`, `ut`, and `omnia`. Use `all = <alias>`
+(`omnia = <alias>`) to bind the whole module namespace under `<alias>`.
 
 ```faber locale=en
-import { from = "norma:text", visibility = public, name = text, as = t }
+import from "norma:console"
+import { from = "norma:text", visibility = public, all = t }
+
+main {
+    console.print(t.reverse("record form"))
+}
 ```
 
-A field word from another locale is refused by name:
-`import { ex = "norma:text" }` in an English file is `PARSE050
-wrong_locale_import_field`.
+A field word from another locale is refused by name (`E0450`): for example,
+`import { ex = "norma:text" }` in an English file.
 
 ## From the target language {#target-bound}
 
 A target word before the specifier imports a module of the target language
-itself, by its own name and verbatim. The program then belongs to that
-target: `faber build -t python` emits `import math as m`, while every other
-target, `faber run` and a plain `faber check` refuse it with
-`SEM017 import_target_bound`.
+verbatim. The program then belongs to that target: building for another target,
+`faber run` without that target, or a target-less `faber check` refuses it with
+`E1438`.
 
 ```faber locale=en target=python
-import python "math" m
-
-main {
-    print m.pi
-}
-```
-
-A value from such a module flows into a scalar cell such as `f64` directly.
-Storing it into a list, map or other structural cell needs an explicit `↦`;
-without one it is `SEM010 import_conversion_required`.
-
-```faber locale=en target=python
-import python "math" m
-import python "re" re
+import python "math" let m
 
 main {
     let f64 root ← m.sqrt(2.0)
-    let list<string> words ← re.findall("[a-z]+", "a1b2") ↦ list<string>
-    print root
-    print words
+    let _ ? ← root
+}
+```
+
+A foreign value flows into a scalar cell directly; storing it into a structural
+type such as `list<string>` requires an explicit conversion (`↤` or `↦`), or it
+is rejected with `E0897`:
+
+```faber locale=en target=ts
+import from "norma:console"
+import ts "node:fs" let fs
+
+main {
+    let list<string> entries ↤ fs.readdirSync(".")
+    console.print("§"(entries.length()))
 }
 ```
 
 ## At a glance {#summary}
 
-| Form | Effect |
-|---|---|
-| `importa ex "norma:console" console` | Standard library module |
-| `importa ex "./auxilium" saluta` | Item from a sibling file |
-| `importa ex "./auxilium" saluta ut greet` | …bound under a different name |
-| `importa ex "norma:text" publica text` | Imported and re-exported |
-| `importa python "math" m` (en `import python "math" m`) | Target-language module; Python builds only |
+| English | Latin | Effect |
+|---|---|---|
+| `import from "norma:console"` | `importa ex "norma:console"` | Default module namespace (`console`) |
+| `import from "norma:text" let t` | `importa ex "norma:text" sit t` | Module namespace bound as `t` |
+| `import from "norma:text" let { reverse, join as join_text }` | `importa ex "norma:text" sit { retorta, nexa ut iunge_textum }` | Selected items with optional alias |
+| `import from "norma:text" public let { reverse }` | `importa ex "norma:text" publica sit { retorta }` | Imported and re-exported |
+| `import { from = "norma:text", all = t }` | `importa { ex = "norma:text", omnia = t }` | Braced record form with namespace alias |
+| `import ts "node:fs" let fs` | `importa ts "node:fs" sit fs` | Target-language module (`ts` builds only) |
 
-Related: [A program is a package](/language/behavior/packages.html) for how modules sit inside
-a package · [Packages with Cista](/toolchain/packages.html) for dependency
-resolution
+Related: [A program is a package](/language/behavior/packages.html) ·
+[Commands](/cheatsheet/commands.html)

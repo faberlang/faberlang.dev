@@ -1,0 +1,19 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن قائمة<عدد> numeri ← [10, 20, 30]
+
+    كرر من numeri ليكن n {
+        console.print("§"(n))
+    }
+
+    ليكن جدول<نص, نص> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    كرر عن persona ليكن clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    كرر من numeri {
+        console.print("tick")
+    }
+}

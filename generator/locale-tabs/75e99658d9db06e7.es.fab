@@ -1,0 +1,16 @@
+importar desde "norma:console"
+
+función elige_extrema<vía P ∈ [ascendente, descendente] = ascendente>(entero a, entero b) → entero {
+    emparejar P {
+        caso ascendens {
+            devolver a ⊓ b
+        }
+        caso descendens {
+            devolver a ⊔ b
+        }
+    }
+}
+
+inicio {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<vía descendente>(3, 9)))
+}

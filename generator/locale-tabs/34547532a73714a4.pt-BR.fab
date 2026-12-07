@@ -1,0 +1,13 @@
+importe de "norma:console"
+
+função saturate(inteiro x) → inteiro {
+    se x ≺ 0 então retorne 0
+    se x ≻ 255 então retorne 255
+
+    retorne x
+}
+
+principal {
+    seja inteiro v ← saturate(300)
+    console.print("§"(v))
+}

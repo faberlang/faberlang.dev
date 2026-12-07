@@ -1,0 +1,19 @@
+importa ex "norma:console"
+
+incipit {
+    sit lista<numerus> numeri ← [10, 20, 30]
+
+    itera ex numeri sit n {
+        console.print("§"(n))
+    }
+
+    sit tabula<textus, textus> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    itera de persona sit clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    itera ex numeri {
+        console.print("tick")
+    }
+}

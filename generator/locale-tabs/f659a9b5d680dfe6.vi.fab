@@ -1,0 +1,18 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt số limit ← 10
+    khả_biến số count ← 0
+    đặt văn_bản status
+
+    count ← count + 1
+
+    nếu count ≺ limit {
+        status ← "running"
+    }
+    khác {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

@@ -1,0 +1,16 @@
+importa ex "norma:console"
+
+functio divide(numerus a, numerus b) → numerus ⇥ textus {
+    si b ≡ 0 {
+        iace "division by zero"
+    }
+
+    redde a / b
+}
+
+incipit {
+    sit numerus safe ← divide(10, 0) ⊥ 0
+    sit numerus ∪ nihil maybe ← nulla
+    sit numerus present ← maybe vel 42
+    console.print("§ §"(safe, present))
+}

@@ -1,0 +1,22 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน load(จํานวน id) อะซิงก์ → จํานวน ⇥ ข้อความ {
+    ต้องการ id ≻ 0 โยน "invalid id"
+
+    คืน id * 10
+}
+
+เริ่ม อะซิงก์ {
+    แก้ไขได้ จํานวน loaded ← 0
+
+    ทำ {
+        กำหนด คำมั่น<จํานวน ⇥ ข้อความ> job ← load(4)
+        กำหนด จํานวน value ↢ job
+        loaded ← value
+    }
+    จับ err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

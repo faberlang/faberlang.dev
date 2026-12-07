@@ -1,0 +1,15 @@
+importa ex "norma:console"
+
+incipit {
+    sit i128 wide_i ← 100
+    sit u128 wide_u ← 100
+    sit b128 wide_b ↤ wide_u
+    sit signatus[24] s24 ← -5
+    sit insignatus[12] u12 ← 4095
+    sit bits[12] b12 ↤ u12
+    sit fractus[0, 8, 0] ocp ↤ 2.0
+    sit decimalis[2] price ← 19.95
+    sit cf64 z ← 3.0 + 4.0 ⅈ
+    sit f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

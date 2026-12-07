@@ -1,0 +1,15 @@
+import from "norma:console"
+
+main {
+    let i128 wide_i ← 100
+    let u128 wide_u ← 100
+    let b128 wide_b ↤ wide_u
+    let signed[24] s24 ← -5
+    let unsigned[12] u12 ← 4095
+    let bits[12] b12 ↤ u12
+    let float[0, 8, 0] ocp ↤ 2.0
+    let decimal[2] price ← 19.95
+    let cf64 z ← 3.0 + 4.0 ⅈ
+    let f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

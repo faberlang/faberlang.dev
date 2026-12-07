@@ -1,0 +1,31 @@
+استورد من "norma:console"
+
+عقد Nominabilis {
+    دالة titulus() → نص
+}
+
+عقد Mensura {
+    دالة pondus() → عدد
+}
+
+صنف Res حقق Nominabilis, Mensura {
+    ليكن نص nomen
+    ليكن عدد massa
+
+    دالة titulus() → نص {
+        أعد ذات.nomen
+    }
+
+    دالة pondus() → عدد {
+        أعد ذات.massa
+    }
+}
+
+دالة describe<T حقق Nominabilis ∩ Mensura>(T item) → نص {
+    أعد "§ (§)"(item.titulus(), item.pondus())
+}
+
+بداية {
+    ليكن _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

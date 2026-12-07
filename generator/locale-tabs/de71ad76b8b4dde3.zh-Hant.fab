@@ -1,0 +1,18 @@
+匯入 取自 "norma:console"
+
+函式 gradus(整數 score) → 文字 {
+    守衛 {
+        若 score ≺ 0 {
+            傳回 "invalid"
+        }
+        若 score ≻ 100 {
+            傳回 "invalid"
+        }
+    }
+
+    傳回 每當 score ≽ 60 則 "pass" 否則 "fail"
+}
+
+入口 {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

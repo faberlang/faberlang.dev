@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+دالة elige_extrema<عبر P ∈ [تصاعدي, تنازلي] = تصاعدي>(عدد a, عدد b) → عدد {
+    طابق P {
+        حالة ascendens {
+            أعد a ⊓ b
+        }
+        حالة descendens {
+            أعد a ⊔ b
+        }
+    }
+}
+
+بداية {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<عبر تنازلي>(3, 9)))
+}

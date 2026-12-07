@@ -1,0 +1,16 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน elige_extrema<ผ่านทาง P ∈ [น้อยไปมาก, มากไปน้อย] = น้อยไปมาก>(จํานวน a, จํานวน b) → จํานวน {
+    แยก P {
+        กรณี ascendens {
+            คืน a ⊓ b
+        }
+        กรณี descendens {
+            คืน a ⊔ b
+        }
+    }
+}
+
+เริ่ม {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<ผ่านทาง มากไปน้อย>(3, 9)))
+}

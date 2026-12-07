@@ -178,12 +178,12 @@ def emit_llms_txt(terms: list[Term], aliases: dict[str, list[str]], distinct_ter
         "- https://faberlang.dev/ — language portal (pick a site locale)",
         "- https://faberlang.dev/en-US/ — English overview (canonical full tree)",
         "- https://faberlang.dev/install.md — install route for agents; the human page is /en-US/start/",
-        "- https://faberlang.dev/en-US/localization.html — the eight reader locales, and why each",
+        "- https://faberlang.dev/en-US/localization.html — the thirteen reader locales, and why each",
         "- https://faberlang.dev/en-US/cheatsheet/ — short worked examples by topic",
         "- https://faberlang.dev/en-US/language/ — language reference",
         "- https://faberlang.dev/en-US/toolchain/ — compiler, CLI, targets, device execution",
         "- https://faberlang.dev/en-US/targets/ — source beside what each target lowers to",
-        "- https://faberlang.dev/en-US/libraries/ — Norma, Triga, the corpus",
+        "- https://faberlang.dev/en-US/libraries/ — Norma, Gradus, Triga, Tela, Proof, Demos, and the corpus",
         "- https://faberlang.dev/en-US/corpus/ — generated keyword / construct pages",
         "- https://faberlang.dev/en-US/releases/ — every version, pinned installs, release notes",
         "- https://faberlang.dev/en-US/open-source.html — licensing, repositories, issue routing",
@@ -194,11 +194,13 @@ def emit_llms_txt(terms: list[Term], aliases: dict[str, list[str]], distinct_ter
 
     write_section(lines, "Repositories")
     lines.extend([
-        "- https://github.com/faberlang/faber — the open-source core: compiler front end, runner, standard library, grammar",
+        "- https://github.com/faberlang/faber — the open-source core: compiler front end, Cranelift/C codegens, standard library, grammar",
         "- https://github.com/faberlang/releases — tagged CLI release assets",
         "- https://github.com/faberlang/triga — graphics / geometry",
         "- https://github.com/faberlang/gradus — autograd and ML",
         "- https://github.com/faberlang/tela — UI and views",
+        "- https://github.com/faberlang/proof — real-world benchmarks, simulations, inference/training workloads, papers",
+        "- https://github.com/faberlang/demos — reproducible GPU hardware showcases (1× and 8× NVIDIA B300)",
         "- https://github.com/faberlang/faberlang.dev — this site",
     ])
 

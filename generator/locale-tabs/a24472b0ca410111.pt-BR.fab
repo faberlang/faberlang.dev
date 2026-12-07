@@ -1,0 +1,8 @@
+importe de "norma:console"
+
+@ cli { nome = "salve" }
+@ opção { binding = nomen, curto = "n", longo = "nomen", tipo = texto, descrição = "who to greet" }
+@ opção { binding = quotiens, longo = "quotiens", tipo = inteiro, descrição = "how many times" }
+principal argumentos args {
+    console.print("§ §"(args.nomen, args.quotiens))
+}

@@ -1,0 +1,23 @@
+importiere aus "norma:console"
+
+start {
+    sei text[8] tag ← "hello"
+    sei ascii plain ↤ "abc"
+    sei ascii[8] code ↤ plain
+    sei liste<ganzzahl, [1 … 4]> bounded ← [10, 20]
+    sei lb8 raw ← [1, 2]
+
+    änderbar liste<ganzzahl> xs ← [3, 1, 2]
+    xs.einschieben(1, 9)
+    xs.tauschen(0, 1)
+    sei ganzzahl idx ← xs.halbiere(2)
+    sei ganzzahl ∪ nichts pos ← xs.position(funktion (ganzzahl v) erfassend → boolesch ∴ v ≡ 9)
+    sei liste<text> parts ← ["a", "b", "c"]
+    sei text joined ← parts.verbinde("-")
+
+    sei menge<ganzzahl> s1 ↤ [1, 2]
+    sei menge<ganzzahl> s2 ↤ [1, 2, 3]
+    sei boolesch is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.erstes(), raw.länge(), idx, pos sonstwert (-1), joined, is_sub))
+}

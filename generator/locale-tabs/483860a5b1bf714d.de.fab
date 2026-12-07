@@ -1,0 +1,14 @@
+importiere aus "norma:console"
+
+start {
+    tue stapelweise {
+        console.print("batched region")
+    }
+    fange err {
+        console.warn_line("§"(err))
+    }
+
+    tue geeignet rein {
+        sei _ ? ← 1 + 2
+    }
+}

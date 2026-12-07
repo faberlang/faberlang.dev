@@ -1,0 +1,9 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด cf32 from_real ↤ 3.0
+    กำหนด cf64 z ← 1.0 + 2.0 ⅈ
+    กำหนด cf32 narrow ↤ z
+    กำหนด รายการ<b8> bytes ↤ narrow ผ่านทาง le
+    console.print("§ § §"(from_real.re, narrow.im, bytes.ความยาว()))
+}

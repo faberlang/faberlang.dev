@@ -1,0 +1,16 @@
+импорт из "norma:console"
+
+начало {
+    пусть список<текст> nomina ← ["Alia", "Brunus"]
+    пусть список<целое> aetates ← [34, 27]
+
+    для из nomina с aetates при [i] пусть nomen с aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    для исключая 2 пусть row {
+        для исключая 2 пусть col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

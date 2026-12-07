@@ -1,0 +1,26 @@
+импорт из "norma:console"
+
+функция serva_f<вещественное F = f32>(F x) → F {
+    верни x
+}
+
+функция serva_i<знаковый I>(I x) → I {
+    верни x
+}
+
+функция serva_u<беззнаковый U>(U x) → U {
+    верни x
+}
+
+функция serva_b<биты B>(B x) → B {
+    верни x
+}
+
+функция serva_d<десятичное D>(D x) → D {
+    верни x
+}
+
+начало {
+    пусть b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

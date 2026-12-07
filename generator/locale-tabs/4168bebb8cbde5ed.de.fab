@@ -1,0 +1,31 @@
+importiere aus "norma:console"
+
+schnittstelle Nominabilis {
+    funktion titulus() → text
+}
+
+schnittstelle Mensura {
+    funktion pondus() → ganzzahl
+}
+
+klasse Res implementiert Nominabilis, Mensura {
+    sei text nomen
+    sei ganzzahl massa
+
+    funktion titulus() → text {
+        rückgabe selbst.nomen
+    }
+
+    funktion pondus() → ganzzahl {
+        rückgabe selbst.massa
+    }
+}
+
+funktion describe<T implementiert Nominabilis ∩ Mensura>(T item) → text {
+    rückgabe "§ (§)"(item.titulus(), item.pondus())
+}
+
+start {
+    sei _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

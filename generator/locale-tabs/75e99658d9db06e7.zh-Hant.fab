@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+函式 elige_extrema<經由 P ∈ [升序, 降序] = 升序>(整數 a, 整數 b) → 整數 {
+    比對 P {
+        分支 ascendens {
+            傳回 a ⊓ b
+        }
+        分支 descendens {
+            傳回 a ⊔ b
+        }
+    }
+}
+
+入口 {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<經由 降序>(3, 9)))
+}
