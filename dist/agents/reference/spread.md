@@ -2,7 +2,7 @@
 
 Spreads an array or collection literal into its surrounding expression.
 
-**Term** `spread` · **Section** KEYWORDS · **Also** `...`
+**Term** `spread` · **Section** KEYWORDS · **Also resolves** `...`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ spread <expression>
 ## Grammar
 
 ```
-spargeExpr :← 'sparge' expr
+spargeExpr :← 'spread' expr
 ```
 
 ## Expected output

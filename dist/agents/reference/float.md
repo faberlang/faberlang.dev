@@ -22,9 +22,9 @@ float
 ## Grammar
 
 ```
-valor.abs() | valor.sign()
-valor.minimum(other) | valor.maximum(other)
-Mirrors numerus-methodi.fab for floating-point; Wasm tier Runnable.
+value.abs() | value.sign()
+value.minimum(other) | value.maximum(other)
+Mirrors int-methodi.fab for floating-point; Wasm tier Runnable.
 ```
 
 ## Expected output

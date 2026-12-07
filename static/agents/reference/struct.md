@@ -1,7 +1,10 @@
 # struct
 
-`struct` is another spelling of the entry documented at
-[`class`](class.md).
+`faber explain struct` resolves to the `class` entry. `struct` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `class`.
+
+Read the full entry at [`class`](class.md).
 
 Source: `faber explain class`.
 

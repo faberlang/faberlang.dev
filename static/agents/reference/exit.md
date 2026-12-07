@@ -22,7 +22,7 @@ main args <name> exit <expr> <block>
 ## Grammar
 
 ```
-entryModifier :← 'exitus' integer
+entryModifier :← 'exit' integer
 ```
 
 ## Expected output

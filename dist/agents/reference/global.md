@@ -22,7 +22,7 @@ global
 ## Grammar
 
 ```
-annotationFlag :← 'ubique'
+annotationFlag :← 'global'
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ none — the runner executes the entry and prints nothing; empty golden.
 ## Backend
 
 ```
-declaration-only CLI metadata (whitelist: ubique/ubique.fab).
+declaration-only CLI metadata (whitelist: global/global.fab).
 ```
 
 ## Example

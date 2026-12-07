@@ -22,7 +22,7 @@ return <expression>
 ## Grammar
 
 ```
-returnStmt :← 'redde' expr?
+returnStmt :← 'return' expr?
 ```
 
 ## Expected output

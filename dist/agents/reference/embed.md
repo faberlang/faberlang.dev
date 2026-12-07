@@ -25,15 +25,15 @@ const <type> <name> = embed "<path>"
 ## Grammar
 
 ```
-fixum_decl  :← 'fixum' type_annotation IDENTIFIER '=' const_init
+fixum_decl  :← 'const' type_annotation IDENTIFIER '=' const_init
 const_init  :← insere_expr | expression
-insere_expr :← 'insere' STRING
+insere_expr :← 'embed' STRING
 ```
 
 ## Expected output
 
 ```
-insere.expected — the embedded text, its length, and the byte count.
+embed.expected — the embedded text, its length, and the byte count.
 ```
 
 ## Example

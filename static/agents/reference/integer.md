@@ -1,7 +1,10 @@
 # integer
 
-`integer` is another spelling of the entry documented at
-[`int`](int.md).
+`faber explain integer` resolves to the `int` entry. `integer` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `int`.
+
+Read the full entry at [`int`](int.md).
 
 Source: `faber explain int`.
 

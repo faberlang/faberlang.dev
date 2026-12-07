@@ -22,19 +22,19 @@ fn <name>(...) throws → <type> [⇥ <error-type>]
 ## Grammar
 
 ```
-funcModifier :← 'iacit'
+funcModifier :← 'throws'
 ```
 
 ## Expected output
 
 ```
-iacit surface declared
+throws surface declared
 ```
 
 ## Backend
 
 ```
-Prefer explicit ⇥ error types for callable contracts; see iace/functio-fallibilis.fab.
+Prefer explicit ⇥ error types for callable contracts; see iace/fn-fallibilis.fab.
 ```
 
 ## Example

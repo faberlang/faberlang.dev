@@ -2,7 +2,7 @@
 
 A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The clause binds tighter than the ⊥ default and chains.
 
-**Term** `via` · **Section** CONVERSIONS · **Also** `via clause`, `convert hint`
+**Term** `via` · **Section** CONVERSIONS · **Also resolves** `via clause`, `convert hint`
 
 ## Syntax
 

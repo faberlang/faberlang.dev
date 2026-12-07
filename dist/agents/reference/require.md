@@ -24,13 +24,13 @@ require <expression> throw <expression>
 ## Grammar
 
 ```
-requiritStmt :← 'requirit' expr 'iace' expr
+requiritStmt :← 'require' expr 'iace' expr
 ```
 
 ## Expected output
 
 ```
-empty — success-path main only (requirit.expected)
+empty — success-path main only (require.expected)
 ```
 
 ## Example

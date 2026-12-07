@@ -1,7 +1,10 @@
 # entry
 
-`entry` is another spelling of the entry documented at
-[`main`](main.md).
+`faber explain entry` resolves to the `main` entry. `entry` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `main`.
+
+Read the full entry at [`main`](main.md).
 
 Source: `faber explain main`.
 

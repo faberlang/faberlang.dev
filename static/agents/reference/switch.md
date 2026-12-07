@@ -2,7 +2,7 @@
 
 Starts a value-based branch statement.
 
-**Term** `switch` · **Section** KEYWORDS · **Also** `choose`
+**Term** `switch` · **Section** KEYWORDS · **Also resolves** `choose`
 
 ## Syntax
 
@@ -23,13 +23,13 @@ switch <expression> <block>
 ## Grammar
 
 ```
-eligeStmt :← 'elige' expr '{' casuClause* '}'
+eligeStmt :← 'switch' expr '{' casuClause* '}'
 ```
 
 ## Expected output
 
 ```
-elige.expected
+switch.expected
 ```
 
 ## Example

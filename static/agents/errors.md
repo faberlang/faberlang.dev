@@ -42,3 +42,17 @@ Detail pages:
 - https://faberlang.dev/agents/errors/guards.md — `require` throws when the condition fails; `reject` throws when it holds.
 
 Fetch list: https://faberlang.dev/agents/index.md
+
+## Reader diagnostics
+
+Keyword suggestions stay within one edit of the written spelling and exclude
+retired words. A null type spelling in value position suggests the localized
+null value (`nul` in an English package is `W0001`: use `null` if you meant
+that keyword). Conflicting mutable declaration introducers are identified as
+written (`let mut mut` is `E1858`). Annotation payloads and availability
+targets and reasons reject foreign boolean and null words; localized CLI
+modifiers and lane annotations are checked in their owning slots. The
+deprecated `output` keyword warns with a localized explicit console sink
+replacement. Unbraced selective imports receive localized guidance, and `||`
+in expression position is recovered as the localized logical disjunction
+without changing empty byte literals.

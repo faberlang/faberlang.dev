@@ -22,19 +22,19 @@ async_setup <block>
 ## Grammar
 
 ```
-hookDecl :← 'praeparabit' block
+hookDecl :← 'async_setup' block
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test hook (whitelist: praeparabit/praeparabit.fab).
+declaration-only test hook (whitelist: async_setup/async_setup.fab).
 ```
 
 ## Example

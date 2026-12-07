@@ -15,12 +15,12 @@ reduce via sum from <tf32[32]> at [i] thread lane let s { return <term> }
 - Declared distributed sum — `reduce via sum from … thread …` lowers to the DistributedSum plan entry: cyclic per-lane term-body fold with exactly one lane collective at group exit (Metal simd_sum, CUDA redux.sync, WGSL shared-memory tree) and a broadcast result.
 - Term body — per-lane scalar computation with exactly one valued `return`; local mutation of term-local bindings is allowed.
 - Bounds-checked lane-strided traversal handles a partial final group; K = 33 below exercises the guarded tail without adding padded lanes.
-- Sequential spelling — omit `thread` for the portable host-lane fold (see summa.fab for the identity-term oracle pair).
+- Sequential spelling — omit `thread` for the portable host-lane fold (see sum.fab for the identity-term oracle pair).
 
 ## Common mistakes
 
-- `thread` outside a `@ kernel` kernel — declines (see summa-decline.fab)
-- non-scalar terms — the term must be a numeric scalar (float/numerus family)
+- `thread` outside a `@ kernel` kernel — declines (see sum-decline.fab)
+- non-scalar terms — the term must be a numeric scalar (float/int family)
 
 ## Example
 

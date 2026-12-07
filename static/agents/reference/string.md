@@ -2,7 +2,7 @@
 
 Built-in string type: quoted literals, template application, and the text method surface.
 
-**Term** `string` · **Section** TYPES · **Also** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`
+**Term** `string` · **Section** TYPES · **Also resolves** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`, `trim`, `to_string`, `substring`, `splitn`
 
 ## Syntax
 
@@ -14,7 +14,7 @@ Built-in string type: quoted literals, template application, and the text method
 
 - double-quoted string literals `"..."` — the standard string syntax
 - template application with `§` placeholders — `"Salve, §!"(name)`
-- query methods — `s.length()`, `s.is_empty()`, `s.contains(x)`, `s.starts_with(p)`, `s.ends_with(p)`, `s.slice(from, to)`
+- query methods — `s.length()`, `s.is_empty()`, `s.contains(x)`, `s.starts_with(p)`, `s.ends_with(p)`, `s.slice(from, to)` (substring, or unchecked `s[from ‥ to]`)
 - transform methods — `s.uppercase()`, `s.lowercase()`, `s.trim()`, `s.replace(from, to)`; they return an unbounded string
 - split and join — `s.split(sep)` returns a list of strings; `xs.join(sep)` joins a `list<string>`
 - indexing and conversion — `s[i]` reads one scalar position and `↦ int` parses digits; `↦ string` converts a number or char

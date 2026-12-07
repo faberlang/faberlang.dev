@@ -1,7 +1,10 @@
 # dictionary
 
-`dictionary` is another spelling of the entry documented at
-[`map`](map.md).
+`faber explain dictionary` resolves to the `map` entry. `dictionary` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `map`.
+
+Read the full entry at [`map`](map.md).
 
 Source: `faber explain map`.
 

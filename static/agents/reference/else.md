@@ -2,7 +2,7 @@
 
 Runs the fallback branch when preceding conditional branches do not match.
 
-**Term** `else` · **Section** KEYWORDS · **Also** `otherwise`
+**Term** `else` · **Section** KEYWORDS · **Also resolves** `otherwise`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ else <block>
 ## Grammar
 
 ```
-elseClause :← 'secus' block
+elseClause :← 'else' block
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: si/secus.fab.
+Cross-ref: si/else.fab.
 ```
 
 ## Example

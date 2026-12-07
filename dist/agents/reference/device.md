@@ -2,7 +2,7 @@
 
 A checked device region: `do device { … } catch e { … }` holds kernel launches that stay on the device, with one fault report at the block exit.
 
-**Term** `device` · **Section** KEYWORDS · **Also** `fac machina`
+**Term** `device` · **Section** KEYWORDS · **Also resolves** `fac machina`
 
 ## Syntax
 

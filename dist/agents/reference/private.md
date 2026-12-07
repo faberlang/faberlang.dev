@@ -22,13 +22,13 @@ Marks a declaration as module-private (the default tier).
 ## Grammar
 
 ```
-annotatedDecl :← '@' 'privata' funcDecl
+annotatedDecl :← '@' 'private' funcDecl
 ```
 
 ## Expected output
 
 ```
-privata
+private
 ```
 
 ## Example

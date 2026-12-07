@@ -13,6 +13,7 @@ from pathlib import Path
 
 from agent_locales import read_packs
 from agent_reference import (
+    alias_mentions,
     assign_slugs,
     choose_example,
     parse_list,
@@ -147,10 +148,14 @@ def main() -> int:
             if safe_alias.casefold() in reserved_ci:
                 continue
             reserved_ci.add(safe_alias.casefold())
-            # The stub's only variable is the registry term, which the reader
+            # The stub's one fixed variable is the registry term, which the reader
             # needs verbatim: projecting it would print a lookup that reads
-            # differently from the one in the page it points at.
-            pages[safe_alias] = render_stub(slug=alias, target=slugs[term], source=f"`faber explain {term}`")
+            # differently from the one in the page it points at. The quoted
+            # lines are projected like that page, so the two read the same.
+            pages[safe_alias] = render_stub(
+                slug=alias, target=slugs[term], source=f"`faber explain {term}`",
+                mentions=[project(unit, safe_alias) for unit in alias_mentions(payload.get("body", ""), alias)],
+            )
 
     index = render_index(sections=sections, entries=listing, slugs=slugs)
 

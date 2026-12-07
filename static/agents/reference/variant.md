@@ -22,13 +22,13 @@ variant <variant> [{ <field> ← <expr>, ... }] [∷ <type>]
 ## Grammar
 
 ```
-variantExpr :← 'finge' variantName (fieldInitBlock)? '∷' typeName
+variantExpr :← 'variant' variantName (fieldInitBlock)? '∷' typeName
 ```
 
 ## Expected output
 
 ```
-finge expressiones paratae
+variant expressiones paratae
 --- Discretio types to construct ---
 ```
 

@@ -2,7 +2,7 @@
 
 Marks a named declaration slot (parameter or `class` field) as voluntary — the caller or provider may omit the value.
 
-**Term** `optional` · **Section** KEYWORDS · **Also** `voluntary`
+**Term** `optional` · **Section** KEYWORDS · **Also resolves** `voluntary`
 
 ## Syntax
 
@@ -22,19 +22,19 @@ Marks a named declaration slot (parameter or `class` field) as voluntary — the
 ## Grammar
 
 ```
-optionalMarker :← 'sponte'
+optionalMarker :← 'optional'
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only optional slots (whitelist: sponte/sponte.fab). Cross-ref: optionalis/optionalis.fab.
+declaration-only optional slots (whitelist: optional/optional.fab). Cross-ref: optionalis/optionalis.fab.
 ```
 
 ## Example

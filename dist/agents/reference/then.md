@@ -2,7 +2,7 @@
 
 Introduces a compact statement consequent.
 
-**Term** `then` · **Section** OPERATORS · **Also** `ergo`, `therefore`
+**Term** `then` · **Section** OPERATORS · **Also resolves** `ergo`, `therefore`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ Introduces a compact statement consequent.
 ## Grammar
 
 ```
-ifStmt :← 'si' expr 'ergo' stmt ('secus' 'ergo' stmt)?
+ifStmt :← 'si' expr 'ergo' stmt ('else' 'ergo' stmt)?
 ```
 
 ## Expected output

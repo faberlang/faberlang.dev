@@ -23,13 +23,13 @@ repeat <number>
 ## Grammar
 
 ```
-testModifier :← 'repete' integer
+testModifier :← 'repeat' integer
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: repete/repete.fab).
+declaration-only test modifier (whitelist: repeat/repeat.fab).
 ```
 
 ## EXPECTED RUNNER OUTCOME

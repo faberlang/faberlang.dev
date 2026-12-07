@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: functio/in-ex.fab.
+Cross-ref: fn/in-ex.fab.
 ```
 
 ## Example

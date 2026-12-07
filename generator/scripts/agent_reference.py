@@ -14,6 +14,13 @@ Two body shapes come back from the registry, and both must render the same way:
 
 The parser normalizes both into labeled blocks, so the page shape does not
 depend on which shape the registry happened to return.
+
+An entry's `aliases` are lookups the registry routes to that entry, and the
+registry does not say why: `array` is a retired spelling of `list`, while
+`remove_at` is a method `list` does not have, routed there because that entry
+says so. A stub therefore never calls an alias a spelling; it quotes the lines
+of the entry that name the alias as code, and when the entry refuses the alias
+outright (`no `remove_at(i)``) the stub says so first.
 """
 
 from __future__ import annotations
@@ -26,6 +33,12 @@ COMMENT_BANNER = re.compile(r"^\s*#\s*=+\s*$")
 LABEL = re.compile(r"^\s*(?:#\s*)?([A-Z][A-Za-z ]{2,40}):\s*$")
 BULLET = re.compile(r"^\s*(?:#\s*)?•\s?(.*)$")
 SEE_ALSO = re.compile(r"^\s*(?:#\s*)?See also:\s*(.*)$")
+# The registry refusing a name in so many words: `(no `remove_at(i)`: …)`.
+REFUSED = re.compile(r"\bno\s+`([^`\n]+)`")
+ROW_START = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\s*\(")
+CODE_SPAN = re.compile(r"`([^`\n]+)`")
+# At most this many lines of an entry are quoted on an alias stub.
+MENTION_LIMIT = 3
 
 # Registry labels that become a page section. Anything else keeps its own
 # label as a heading, so an unfamiliar block is shown rather than dropped.
@@ -277,7 +290,7 @@ def render_page(
     """
     meta = [f"**Term** `{term}`", f"**Section** {section}"]
     if aliases:
-        meta.append("**Also** " + ", ".join(f"`{name}`" for name in aliases))
+        meta.append("**Also resolves** " + ", ".join(f"`{name}`" for name in aliases))
     lines = [f"# {title}", "", project(summary), "", " · ".join(meta), ""]
 
     if syntax:
@@ -351,8 +364,8 @@ def render_index(
         "faber explain fn --json",
         "```",
         "",
-        "Each page names its registry term, its section, and any alternate spelling.",
-        "Latin spellings are accepted lookups; the documented spelling is English.",
+        "Each page names its registry term, its section, and the other lookups that",
+        "resolve to it. Latin spellings are accepted lookups; the documented spelling is English.",
         "",
     ]
     for section in sections:
@@ -375,18 +388,126 @@ def render_index(
     return "\n".join(lines)
 
 
-def render_stub(*, slug: str, target: str, source: str) -> str:
-    """A resolution page for an accepted spelling that is not the canonical slug."""
-    return "\n".join(
-        [
-            f"# {slug}",
-            "",
-            f"`{slug}` is another spelling of the entry documented at",
-            f"[`{target}`]({target}.md).",
-            "",
-            f"Source: {source}.",
-            "",
-            FOOTER,
-            "",
+def names_code(text: str, alias: str) -> bool:
+    """True when `text` writes `alias` as code: in backticks, or as a call or member.
+
+    Prose that merely uses the same word (`the text transform`, `the entry
+    point`) does not name the alias `text` or `entry`. Backticks are paired
+    first, so the prose between two code spans is not read as code.
+    """
+    name = re.escape(alias)
+    token = rf"(?<![A-Za-z0-9_]){name}(?![A-Za-z0-9_])"
+    in_span = any(re.search(token, span) for span in CODE_SPAN.findall(text))
+    return in_span or re.search(rf"\.{name}\s*\(|(?<![A-Za-z0-9_.]){name}\s*\(", text) is not None
+
+
+def _units(lines: list[str]) -> list[str]:
+    """A block body as quotable lines.
+
+    A bullet and its hard-wrapped continuation are one line, as the page shows
+    them. A bullet ending in a colon heads a table (a method surface): its rows
+    are quoted apart, so one row can stand on its own. A row begins with a
+    call; a line that does not is the row's own hard wrap.
+    """
+    units: list[str] = []
+    item: list[str] = []
+
+    def flush() -> None:
+        nonlocal item
+        if not item:
+            return
+        lead, *rest = [" ".join(line.split()) for line in item]
+        if lead.endswith(":") and rest:
+            units.append(lead)
+            rows: list[str] = []
+            for line in rest:
+                if not rows or ROW_START.match(line):
+                    rows.append(line)
+                else:
+                    rows[-1] = f"{rows[-1]} {line}"
+            units.extend(rows)
+        else:
+            units.append(" ".join([lead, *rest]))
+        item = []
+
+    for line in lines:
+        bullet = BULLET.match(line)
+        if bullet:
+            flush()
+            item.append(bullet.group(1))
+        elif not line.strip():
+            flush()
+        elif item:
+            item.append(line)
+        else:
+            units.append(" ".join(line.split()))
+    flush()
+    return units
+
+
+def alias_mentions(body: str, alias: str) -> list[str]:
+    """The lines of an entry body that name `alias` as code, at most `MENTION_LIMIT`.
+
+    This is the entry's own guidance on the name — for `remove_at`, the line
+    that says no such method exists and what to use instead — so the stub
+    cannot drift from the page it points at.
+    """
+    prose, _examples = split_body(body)
+    _preamble, blocks = parse_prose(prose)
+    units: list[str] = []
+    for _label, lines in blocks:
+        for unit in _units(lines):
+            if unit not in units and names_code(unit, alias):
+                units.append(unit)
+                if len(units) == MENTION_LIMIT:
+                    return units
+    return units
+
+
+def refused(mentions: list[str], alias: str) -> str:
+    """The registry's own refusal of `alias` (`no `remove_at(i)``), or an empty string."""
+    name = re.escape(alias)
+    token = rf"(?<![A-Za-z0-9_]){name}(?![A-Za-z0-9_])"
+    for unit in mentions:
+        for found in REFUSED.finditer(unit):
+            if re.search(token, found.group(1)):
+                return found.group(0)
+    return ""
+
+
+def render_stub(*, slug: str, target: str, source: str, mentions: list[str] | None = None) -> str:
+    """A resolution page for an alias the registry routes to another entry.
+
+    `mentions` are `alias_mentions` of that entry's body. When one refuses the
+    alias, the page says the name is not available and shows the entry's
+    alternatives; otherwise it says the alias is a lookup, not a spelling.
+    """
+    mentions = list(mentions or [])
+    lines = [f"# {slug}", ""]
+    refusal = refused(mentions, slug)
+    if refusal:
+        lines += [
+            f"`{slug}` is not available: the `{target}` entry documents {refusal}.",
+            f"`faber explain {slug}` resolves to that entry. What it says about `{slug}`:",
         ]
-    )
+    else:
+        lines += [
+            f"`faber explain {slug}` resolves to the `{target}` entry. `{slug}` is a lookup",
+            f"alias the registry routes there, not a separate term and not another",
+            f"spelling of `{target}`.",
+        ]
+        if mentions:
+            lines += ["", f"What that entry says about `{slug}`:"]
+    if mentions:
+        lines += [""]
+        lines += [f"> {unit}" for unit in mentions]
+    lines += [
+        "",
+        f"Read the full entry at [`{target}`]({target}.md).",
+        "",
+        f"Source: {source}.",
+        "",
+        FOOTER,
+        "",
+    ]
+    return "\n".join(lines)

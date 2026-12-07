@@ -2,7 +2,7 @@
 
 Refers to the current instance inside a method.
 
-**Term** `self` · **Section** KEYWORDS · **Also** `this`
+**Term** `self` · **Section** KEYWORDS · **Also resolves** `this`
 
 ## Syntax
 
@@ -22,13 +22,13 @@ self.<member>
 ## Grammar
 
 ```
-memberExpr inside genus method :← 'ego' '.' ident
+memberExpr inside class method :← 'ego' '.' ident
 ```
 
 ## Expected output
 
 ```
-capsa: prima
+capsa: first
 ```
 
 ## Example

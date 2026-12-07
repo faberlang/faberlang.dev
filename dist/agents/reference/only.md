@@ -22,19 +22,19 @@ only
 ## Grammar
 
 ```
-testModifier :← 'solum'
+testModifier :← 'only'
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: solum/solum.fab).
+declaration-only test modifier (whitelist: only/only.fab).
 ```
 
 ## Example

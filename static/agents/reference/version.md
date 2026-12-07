@@ -34,7 +34,7 @@ none — the runner executes the entry and prints nothing; empty golden.
 ## Backend
 
 ```
-declaration-only CLI metadata (whitelist: meta/versio.fab).
+declaration-only CLI metadata (whitelist: meta/version.fab).
 ```
 
 ## Example

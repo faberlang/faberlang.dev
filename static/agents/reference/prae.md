@@ -22,13 +22,13 @@ fn name<T>(...) | class Name<T, size N>
 ## Grammar
 
 ```
-genericParams :← '<' (ident | 'magnitudo' ident) (',' (ident | 'magnitudo' ident))* '>'
+genericParams :← '<' (ident | 'size' ident) (',' (ident | 'size' ident))* '>'
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend

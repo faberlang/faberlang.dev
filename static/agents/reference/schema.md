@@ -2,7 +2,7 @@
 
 Declares an application-owned relational heading (experimental).
 
-**Term** `schema` · **Section** KEYWORDS · **Also** `relational heading`
+**Term** `schema` · **Section** KEYWORDS · **Also resolves** `relational heading`
 
 ## Syntax
 

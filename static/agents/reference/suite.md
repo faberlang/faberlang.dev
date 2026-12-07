@@ -1,7 +1,10 @@
 # suite
 
-`suite` is another spelling of the entry documented at
-[`describe`](describe.md).
+`faber explain suite` resolves to the `describe` entry. `suite` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `describe`.
+
+Read the full entry at [`describe`](describe.md).
 
 Source: `faber explain describe`.
 

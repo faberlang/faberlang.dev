@@ -22,13 +22,13 @@ class <name> implements <interface-list> <block>
 ## Grammar
 
 ```
-genusDecl :← 'genus' ident 'implet' ident '{' methodDecl* '}'
+genusDecl :← 'class' ident 'implements' ident '{' methodDecl* '}'
 ```
 
 ## Expected output
 
 ```
-implet.expected — Aurelia from implendum plenum().
+implements.expected — Aurelia from interface plenum().
 ```
 
 ## Example

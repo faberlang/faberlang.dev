@@ -22,19 +22,19 @@ setup <block>
 ## Grammar
 
 ```
-hookDecl :← 'praepara' block
+hookDecl :← 'setup' block
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test hook (whitelist: praepara/praepara.fab).
+declaration-only test hook (whitelist: setup/setup.fab).
 ```
 
 ## Example

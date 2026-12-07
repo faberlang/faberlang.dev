@@ -2,7 +2,7 @@
 
 Declares a concrete type with fields and methods.
 
-**Term** `class` · **Section** KEYWORDS · **Also** `struct`
+**Term** `class` · **Section** KEYWORDS · **Also resolves** `struct`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ class <name> [<type-params>] <block>
 ## Grammar
 
 ```
-genusDecl :← 'genus' ident '{' fieldDecl* '}'
+genusDecl :← 'class' ident '{' fieldDecl* '}'
 instance  :← ident '{' fieldInit (',' fieldInit)* '}'
 ```
 

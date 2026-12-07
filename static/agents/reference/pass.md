@@ -2,7 +2,7 @@
 
 Marks an explicit no-op statement.
 
-**Term** `pass` · **Section** KEYWORDS · **Also** `silent noop`
+**Term** `pass` · **Section** KEYWORDS · **Also resolves** `silent noop`
 
 ## Syntax
 
@@ -22,13 +22,13 @@ pass
 ## Grammar
 
 ```
-noopStmt :← 'tacet'
+noopStmt :← 'pass'
 ```
 
 ## Expected output
 
 ```
-cond verum, finis (tacet.expected).
+cond true, finis (pass.expected).
 ```
 
 ## Example

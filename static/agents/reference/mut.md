@@ -2,7 +2,7 @@
 
 Declares a mutable binding.
 
-**Term** `mut` · **Section** KEYWORDS · **Also** `let`, `mutable`
+**Term** `mut` · **Section** KEYWORDS · **Also resolves** `let`, `mutable`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ mut <type|_> <pattern> [← <expression>]
 ## Grammar
 
 ```
-bindingStmt :← ('varia' | 'sit') type? ident '←' expr
+bindingStmt :← ('mut' | 'sit') type? ident '←' expr
 ```
 
 ## Expected output

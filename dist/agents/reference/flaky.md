@@ -22,13 +22,13 @@ flaky <number>
 ## Grammar
 
 ```
-testModifier :← 'fragilis' integer
+testModifier :← 'flaky' integer
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: fragilis/fragilis.fab).
+declaration-only test modifier (whitelist: flaky/flaky.fab).
 ```
 
 ## EXPECTED RUNNER OUTCOME

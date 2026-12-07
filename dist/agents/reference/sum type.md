@@ -1,7 +1,10 @@
 # sum type
 
-`sum type` is another spelling of the entry documented at
-[`union`](union.md).
+`faber explain sum type` resolves to the `union` entry. `sum type` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `union`.
+
+Read the full entry at [`union`](union.md).
 
 Source: `faber explain union`.
 

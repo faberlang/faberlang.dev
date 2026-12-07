@@ -13,7 +13,7 @@ x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607
 ## What this teaches
 
 - NaN detection can read the bit fields — exponent all-ones (0xFF) with a nonzero fraction. IEEE `x ≢ x` also detects NaN.
-- `x ↦ b32 ↦ u32` gives the IEEE binary32 payload for inspection, and the canonical quiet NaN 0x7FC00000 survives the round trip bit-identically through both lanes (see conversion/bits-conversio.fab).
+- `x ↦ b32 ↦ u32` gives the IEEE binary32 payload for inspection, and the canonical quiet NaN 0x7FC00000 survives the round trip bit-identically through both lanes (see conversion/bits-conversion.fab).
 - ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes both non-finite classes from finite(). Note: the f16 slot keeps a NaN's sign and payload (0xFE00 stays 0xFE00, no re-canonicalization); this exemplum still pins only the canonical quiet-NaN payload, which round-trips identically on both lanes.
 
 ## Common mistakes
@@ -23,12 +23,12 @@ x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607
 ## Expected output
 
 ```
-verum
-falsum
-falsum
-falsum
+true
+false
+false
+false
 2143289344
-verum
+true
 ```
 
 ## Backend

@@ -18,7 +18,7 @@ reduce via sum from <source> at [coords] let <binder> { return <term> }
 
 ## Common mistakes
 
-- non-scalar terms — the term must be a numeric scalar (float/numerus)
+- non-scalar terms — the term must be a numeric scalar (float/int)
 - the distributed `thread` spelling is admitted only inside `@ kernel` kernels (v1)
 
 ## Example

@@ -30,13 +30,13 @@ unionType :← type '∪' 'none'
 ## Expected output
 
 ```
-nihil, verum, 42
+none, true, 42
 ```
 
 ## Backend
 
 ```
-Cross-ref nihil/nihil.fab.
+Cross-ref none/none.fab.
 ```
 
 ## Example

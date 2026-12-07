@@ -2,7 +2,7 @@
 
 Declares the synchronous program entry point.
 
-**Term** `main` · **Section** KEYWORDS · **Also** `entry`
+**Term** `main` · **Section** KEYWORDS · **Also resolves** `entry`
 
 ## Syntax
 

@@ -90,7 +90,9 @@ TARGETS = {
         "note": "HIR projection. `faber build -t ts` writes a self-contained Node project; `faber run --target ts` builds and runs it.",
         "read": "The largest expansion among the host languages, because Faber's "
                 "typed numerics and tensors have no TypeScript counterpart and "
-                "arrive as generated runtime scaffolding.",
+                "arrive as generated runtime scaffolding. Field walks are emitted concretely and "
+                "evaluate the subject once; aligned range folds support record and list "
+                "state updates, and unsupported control flow is refused.",
     },
     "go": {
         "label": "Go",
@@ -101,7 +103,11 @@ TARGETS = {
         "read": "Go has no generics-free way to express some Faber types, so the "
                 "emitter materialises helpers the source never wrote. Borrow "
                 "modes (`ref` / `mut` / `own`) erase here — they lower, but they do "
-                "not survive as distinctions.",
+                "not survive as distinctions. Fused shaped comparisons, lifted tensor logic "
+                "and boolean-mask selection are supported, as are ranged floating-point "
+                "and integer stores (an integer store checks the intersection of the "
+                "declared range and the carrier width), tensor construction through the "
+                "compiler bridge, and explicit shapes in generic tensor conversions.",
     },
     "c": {
         "label": "C",
@@ -109,7 +115,7 @@ TARGETS = {
         "emits": "C11 source",
         "fence": "c",
         "note": "Open-source HIR projection. `faber build -t c` emits one unit per module and links a native binary with the host C compiler.",
-        "read": "Readable C11 backed by the header-only runtime in `runtime/c/faber.h`, with unsupported constructs refused by name rather than silently miscompiled.",
+        "read": "Readable C11 backed by the header-only runtime in `runtime/c/faber.h`, with unsupported constructs refused by name rather than silently miscompiled. Stable boolean sort keys, reductions over lists of class values, filtered scalar reductions over integer tensors and ranges, and source-order floating tensor and range reductions are supported; optional receiver calls evaluate their arguments only when the receiver is present, and scalar-reference conversions retain their payload types.",
     },
     "swift": {
         "label": "Swift",

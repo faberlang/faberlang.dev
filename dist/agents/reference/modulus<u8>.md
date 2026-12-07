@@ -21,7 +21,7 @@ wrapping_ty<u8>
 
 ## MODULAR WORD CONTRACT
 
-modulus<u8> is an unsigned 8-bit modular word. Addition, subtraction,
+wrapping_ty<u8> is an unsigned 8-bit modular word. Addition, subtraction,
 multiplication, negation, bitwise operations, and shifts use u8 wrapping.
 Division and remainder by zero fail.
 

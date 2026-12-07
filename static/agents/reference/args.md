@@ -2,7 +2,7 @@
 
 Binds command-line arguments for an entry point.
 
-**Term** `args` · **Section** KEYWORDS
+**Term** `args` · **Section** KEYWORDS · **Also resolves** `main args`
 
 ## Syntax
 
@@ -22,7 +22,7 @@ main args <name> <block> | fn <name>() args <name> <block>
 ## Grammar
 
 ```
-entryDecl :← 'incipit' 'argumenta' ident block
+entryDecl :← 'main' 'args' ident block
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ none — the runner executes the entry and prints nothing; empty golden.
 ## Backend
 
 ```
-declaration-only CLI entry (whitelist: argumenta/argumenta.fab).
+declaration-only CLI entry (whitelist: args/args.fab).
 ```
 
 ## Example

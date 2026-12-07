@@ -23,7 +23,7 @@ column <type> <name> (: <sourceName>)?
 ## Grammar
 
 ```
-schemaColumn :← 'columna' typeAnnotation IDENTIFIER (':' IDENTIFIER)?
+schemaColumn :← 'column' typeAnnotation IDENTIFIER (':' IDENTIFIER)?
 ```
 
 ## Expected output

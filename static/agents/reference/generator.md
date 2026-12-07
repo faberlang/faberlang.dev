@@ -22,7 +22,7 @@ fn name(…) generator → T
 ## Grammar
 
 ```
-callablePosture :← 'fiunt'
+callablePosture :← 'generator'
 yieldStmt :← 'cede' expr
 ```
 

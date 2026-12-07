@@ -538,6 +538,12 @@ class Tile implements Block {
 }
 ```
 
+Checked associated size supplies are preserved across imports and re-exports,
+including size-only contracts and unavailable supplies: a module that re-exports
+an implementing class keeps its `const size` supply visible to generic call
+checks in the importing module, so a class accepted where it is declared is
+still accepted where it is used.
+
 ### Size parameters and runtime witnesses {#size-parameters}
 
 `size N` declares a compile-time size parameter used in bracketed capacities

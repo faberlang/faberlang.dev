@@ -2,7 +2,7 @@
 
 Declares a compile-time constant.
 
-**Term** `const` · **Section** KEYWORDS · **Also** `immutable`
+**Term** `const` · **Section** KEYWORDS · **Also resolves** `immutable`
 
 ## Syntax
 

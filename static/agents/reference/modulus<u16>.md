@@ -21,7 +21,7 @@ wrapping_ty<u16>
 
 ## MODULAR WORD CONTRACT
 
-modulus<u16> is an unsigned 16-bit modular word. Addition, subtraction,
+wrapping_ty<u16> is an unsigned 16-bit modular word. Addition, subtraction,
 multiplication, negation, bitwise operations, and shifts use u16 wrapping.
 Division and remainder by zero fail.
 

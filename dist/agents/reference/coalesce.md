@@ -2,7 +2,7 @@
 
 Provides a default when the left side holds `null`.
 
-**Term** `coalesce` · **Section** OPERATORS · **Also** `nullish coalescing`
+**Term** `coalesce` · **Section** OPERATORS · **Also resolves** `nullish coalescing`, `unwrap_or`
 
 ## Syntax
 
@@ -15,6 +15,7 @@ Provides a default when the left side holds `null`.
 - Nullish coalescing — `coalesce` supplies a fallback when the left operand holds `null` (the `none` type's value)
 - Chaining — multiple `coalesce` expressions fall through until the first non-`null` value
 - Short-circuit — like `and`/`or`, the right operand runs only when the left holds `null`
+- Unwrap with fallback (`unwrap_or`) — `x coalesce default` unwraps an optional `T ∪ none` value; for a failable `⇥` call, use `call() ⊥ default` instead
 
 ## Common mistakes
 

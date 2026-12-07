@@ -22,13 +22,13 @@ type <name> = <type>
 ## Grammar
 
 ```
-typeAliasDecl :← 'typus' ident '=' typeExpr
+typeAliasDecl :← 'type' ident '=' typeExpr
 ```
 
 ## Expected output
 
 ```
-42, "Marcus", verum, ["Gaius", "Lucius", "Titus"], [100, 95, 87]
+42, "Marcus", true, ["Gaius", "Lucius", "Titus"], [100, 95, 87]
 --- Primitive type aliases ---
 ```
 

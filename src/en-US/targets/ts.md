@@ -12,7 +12,7 @@ Part of the [HIR lane](/targets/hir.html). Every panel below is compiler output.
 
 ## How to read it {#reading}
 
-The largest expansion among the host languages, because Faber's typed numerics and tensors have no TypeScript counterpart and arrive as generated runtime scaffolding.
+The largest expansion among the host languages, because Faber's typed numerics and tensors have no TypeScript counterpart and arrive as generated runtime scaffolding. Field walks are emitted concretely and evaluate the subject once; aligned range folds support record and list state updates, and unsupported control flow is refused.
 
 ## Measured support {#support}
 

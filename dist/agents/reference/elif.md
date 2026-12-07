@@ -2,7 +2,7 @@
 
 Adds an else-if branch after a previous if branch.
 
-**Term** `elif` · **Section** KEYWORDS · **Also** `else if`
+**Term** `elif` · **Section** KEYWORDS · **Also resolves** `else if`
 
 ## Syntax
 

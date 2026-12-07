@@ -22,7 +22,7 @@ Attaches a description string to CLI metadata.
 ## Grammar
 
 ```
-annotation :← '@' 'descriptio' stringLit
+annotation :← '@' 'description' stringLit
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ none — the runner executes the entry and prints nothing; empty golden.
 ## Backend
 
 ```
-declaration-only CLI metadata (whitelist: descriptio/descriptio.fab).
+declaration-only CLI metadata (whitelist: description/description.fab).
 ```
 
 ## Example

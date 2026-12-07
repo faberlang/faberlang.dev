@@ -1,7 +1,10 @@
 # array
 
-`array` is another spelling of the entry documented at
-[`list`](list.md).
+`faber explain array` resolves to the `list` entry. `array` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `list`.
+
+Read the full entry at [`list`](list.md).
 
 Source: `faber explain list`.
 

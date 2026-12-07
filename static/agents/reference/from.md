@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: destructura/objectum.fab, itera/ex.fab (itera ex mode).
+Cross-ref: destructura/object.fab, for/ex.fab (for ex mode).
 ```
 
 ## Example

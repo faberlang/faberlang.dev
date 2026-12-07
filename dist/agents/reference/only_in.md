@@ -22,19 +22,19 @@ only_in <string> <string>
 ## Grammar
 
 ```
-testModifier :← 'solum_in' stringLit
+testModifier :← 'only_in' stringLit
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: solum-in/solum-in.fab).
+declaration-only test modifier (whitelist: only-in/only-in.fab).
 ```
 
 ## Example

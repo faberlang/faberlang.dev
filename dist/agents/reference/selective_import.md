@@ -2,7 +2,7 @@
 
 Selective imports bind exported members by name with a braced object pattern.
 
-**Term** `selective_import` · **Section** KEYWORDS · **Also** `selective imports`, `importa sit`
+**Term** `selective_import` · **Section** KEYWORDS · **Also resolves** `selective imports`, `importa sit`
 
 ## Syntax
 

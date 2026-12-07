@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: elige/elige.fab, discerne/discerne.fab.
+Cross-ref: switch/switch.fab, match/match.fab.
 ```
 
 ## Example

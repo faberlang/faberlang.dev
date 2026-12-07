@@ -16,6 +16,8 @@ trapped<R, T>
 - Ruled shape (error model 2026-10-13, grammar/EBNF.md): the result is trapped<R, T>, variants returned { value: R } and thrown { error: T }, read with an ordinary match.
 - R and T are separate slots, so a string success with a string error is legal — the variants carry the discrimination, not the types.
 - trap catches only the ⇥ channel — panic stays fatal.
+- Standard-library faults (`fault`) — I/O and library error types (such as `IoFault`) live in `norma:fault` (`faber doc norma:fault`) and travel on the `⇥` error channel, handled with `do`/`catch`, `⊥`, or `trap { ... }`.
+- Result / error handling — instead of a `Result<R, T>` wrapper type, failable functions declare `→ R ⇥ T`, callers handle errors with `do`/`catch`, `call() ⊥ default`, or reify them into `trapped<R, T>` with `trap { ... }`.
 
 ## Common mistakes
 

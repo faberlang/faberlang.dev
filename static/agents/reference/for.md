@@ -2,7 +2,7 @@
 
 Starts a for-each iteration statement.
 
-**Term** `for` · **Section** KEYWORDS · **Also** `iterate`
+**Term** `for` · **Section** KEYWORDS · **Also resolves** `iterate`
 
 ## Syntax
 
@@ -22,20 +22,20 @@ for <mode> <expression> <binding> <block>
 ## Grammar
 
 ```
-forInStmt  :← 'itera' 'ex' callExpr 'sit' ident block
-cursorDecl :← funcDecl 'fiunt' | funcDecl 'fiet' 'fiunt'
+forInStmt  :← 'for' 'ex' callExpr 'sit' ident block
+cursorDecl :← funcDecl 'generator' | funcDecl 'fiet' 'generator'
 ```
 
 ## Expected output
 
 ```
-Sync cursor values and collected lista of doubled results.
+Sync iterator values and collected list of doubled results.
 ```
 
 ## Backend
 
 ```
-Rust lowers `async generator` through the async-cursor carrier. Go lowers both
+Rust lowers `async generator` through the async-iterator carrier. Go lowers both
 `generator` and `async generator` as lazy range-over-func iterators; awaits in an `async generator`
 producer are emitted synchronously.
 Multi-value sync stream function that yields values via cede

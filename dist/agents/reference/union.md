@@ -2,7 +2,7 @@
 
 Declares a tagged union with variant payloads.
 
-**Term** `union` · **Section** KEYWORDS · **Also** `sum type`
+**Term** `union` · **Section** KEYWORDS · **Also resolves** `sum type`
 
 ## Syntax
 
@@ -23,7 +23,7 @@ union <name> [<type-params>] <block>
 ## Grammar
 
 ```
-discretioDecl :← 'discretio' ident '{' variantDecl* '}'
+discretioDecl :← 'union' ident '{' variantDecl* '}'
 variant     :← ident ('{' fieldDecl (',' fieldDecl)* '}')?
 ```
 

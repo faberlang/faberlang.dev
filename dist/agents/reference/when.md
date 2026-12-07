@@ -2,7 +2,7 @@
 
 The value conditional: when c then a else b, one level only.
 
-**Term** `when` · **Section** OPERATORS · **Also** `✓`, `✗`
+**Term** `when` · **Section** OPERATORS · **Also resolves** `✓`, `✗`
 
 ## Syntax
 

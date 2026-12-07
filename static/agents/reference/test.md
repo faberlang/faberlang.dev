@@ -2,7 +2,7 @@
 
 Defines a single test case and its modifiers.
 
-**Term** `test` · **Section** KEYWORDS · **Also** `it`
+**Term** `test` · **Section** KEYWORDS · **Also resolves** `it`
 
 ## Syntax
 
@@ -23,19 +23,19 @@ test <name> [modifiers] <block>
 ## Grammar
 
 ```
-testDecl :← 'proba' stringLit block
+testDecl :← 'test' stringLit block
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test case (whitelist: proba/proba.fab). Cross-ref: probandum/probandum.fab.
+declaration-only test case (whitelist: test/test.fab). Cross-ref: describe/describe.fab.
 ```
 
 ## Example

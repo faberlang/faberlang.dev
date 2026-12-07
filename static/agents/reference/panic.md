@@ -28,7 +28,7 @@ abortStmt :← 'mori' expr
 ## Expected output
 
 ```
-Happy-path division and lista access; mori paths are commented out.
+Happy-path division and list access; mori paths are commented out.
 ```
 
 ## Example

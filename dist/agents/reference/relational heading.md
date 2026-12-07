@@ -1,7 +1,10 @@
 # relational heading
 
-`relational heading` is another spelling of the entry documented at
-[`schema`](schema.md).
+`faber explain relational heading` resolves to the `schema` entry. `relational heading` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `schema`.
+
+Read the full entry at [`schema`](schema.md).
 
 Source: `faber explain schema`.
 

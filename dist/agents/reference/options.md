@@ -22,19 +22,19 @@ fn <name>(...) options <ident> → <type>
 ## Grammar
 
 ```
-funcModifier :← ')' 'optiones' ident '→' type
+funcModifier :← ')' 'options' ident '→' type
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only CLI binding (whitelist: optiones/optiones.fab).
+declaration-only CLI binding (whitelist: options/options.fab).
 ```
 
 ## Example

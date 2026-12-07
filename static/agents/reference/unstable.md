@@ -28,7 +28,7 @@ interfaceMethod :← '@' 'unstable' target? stringLit
 ## Expected output
 
 ```
-nondum implendum declared
+unstable interface declared
 ```
 
 ## Backend

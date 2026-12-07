@@ -22,7 +22,7 @@ default <block>
 ## Grammar
 
 ```
-defaultClause :← 'ceterum' block
+defaultClause :← 'default' block
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: elige/ceterum.fab.
+Cross-ref: switch/default.fab.
 ```
 
 ## Example
