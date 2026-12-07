@@ -22,7 +22,7 @@ void
 ## Grammar
 
 ```
-returnType :← 'vacuum'
+returnType :← 'void'
 ```
 
 ## Expected output

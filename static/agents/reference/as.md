@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: destructura/, importa/, discerne/ (per-field ut).
+Cross-ref: destructura/, import/, match/ (per-field ut).
 ```
 
 ## Example

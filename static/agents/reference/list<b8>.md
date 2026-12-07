@@ -22,7 +22,7 @@ list<b8>
 ## Grammar
 
 ```
-typeAliasDecl :← 'typus' ident '=' typeExpr
+typeAliasDecl :← 'type' ident '=' typeExpr
 ```
 
 ## Expected output

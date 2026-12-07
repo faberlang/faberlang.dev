@@ -22,7 +22,7 @@ read [line]
 ## Grammar
 
 ```
-conversio :← stringLit '↦' 'regex'
+conversion :← stringLit '↦' 'regex'
 readExpr :← 'lege'
 ```
 

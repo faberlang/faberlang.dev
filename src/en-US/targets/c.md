@@ -12,7 +12,7 @@ Part of the [HIR lane](/targets/hir.html). Every panel below is compiler output.
 
 ## How to read it {#reading}
 
-Readable C11 backed by the header-only runtime in `runtime/c/faber.h`, with unsupported constructs refused by name rather than silently miscompiled.
+Readable C11 backed by the header-only runtime in `runtime/c/faber.h`, with unsupported constructs refused by name rather than silently miscompiled. Stable boolean sort keys, reductions over lists of class values, filtered scalar reductions over integer tensors and ranges, and source-order floating tensor and range reductions are supported; optional receiver calls evaluate their arguments only when the receiver is present, and scalar-reference conversions retain their payload types.
 
 ## Typed tensors {#tensores}
 

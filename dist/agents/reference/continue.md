@@ -22,7 +22,7 @@ continue
 ## Grammar
 
 ```
-continueStmt :← 'perge'
+continueStmt :← 'continue'
 ```
 
 ## Expected output

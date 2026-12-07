@@ -22,8 +22,8 @@ interface <name> [<type-params>] <block>
 ## Grammar
 
 ```
-implendumDecl :← 'implendum' ident '{' methodSig* '}'
-genusDecl     :← 'genus' ident 'implet' ident '{' ... '}'
+implendumDecl :← 'interface' ident '{' methodSig* '}'
+genusDecl     :← 'class' ident 'implements' ident '{' ... '}'
 ```
 
 ## Expected output

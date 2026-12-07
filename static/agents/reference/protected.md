@@ -22,7 +22,7 @@ Reserved visibility annotation rejected by semantic analysis.
 ## Grammar
 
 ```
-annotatedDecl :← '@' 'protecta' funcDecl
+annotatedDecl :← '@' 'protected' funcDecl
 ```
 
 ## Expected error

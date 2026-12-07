@@ -302,7 +302,11 @@ one of its own <code>size</code> parameters (missing an associated size is <code
     <span class="tok-kw">fn</span> lane_count() <span class="tok-op">→</span> <span class="tok-kw">int</span> {
         <span class="tok-kw">return</span> Tile.WIDTH
     }
-}</code></pre><h3 id="size-parameters">Size parameters and runtime witnesses<a class="anchor" href="#size-parameters">#</a></h3><p><code>size N</code> declares a compile-time size parameter used in bracketed capacities
+}</code></pre><p>Checked associated size supplies are preserved across imports and re-exports,
+including size-only contracts and unavailable supplies: a module that re-exports
+an implementing class keeps its <code>const size</code> supply visible to generic call
+checks in the importing module, so a class accepted where it is declared is
+still accepted where it is used.</p><h3 id="size-parameters">Size parameters and runtime witnesses<a class="anchor" href="#size-parameters">#</a></h3><p><code>size N</code> declares a compile-time size parameter used in bracketed capacities
 and tensor shapes (<code>list&lt;T, [N]&gt;</code>, <code>tensor&lt;f32, [N]&gt;</code>). Explicit call-site size
 arguments carry the <code>size</code> marker (<code>len&lt;int, size 4&gt;(xs)</code>); omitting the marker
 is <code>E1570</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> fixed_len<span class="tok-op">&lt;</span>T, <span class="tok-kw">size</span> N<span class="tok-op">&gt;</span>(<span class="tok-kw">list</span><span class="tok-op">&lt;</span>T, [N]<span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {

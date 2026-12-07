@@ -22,19 +22,19 @@ timeout <number>
 ## Grammar
 
 ```
-testModifier :← 'temporis' integer
+testModifier :← 'timeout' integer
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: temporis/temporis.fab).
+declaration-only test modifier (whitelist: timeout/timeout.fab).
 ```
 
 ## Example

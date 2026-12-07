@@ -22,7 +22,7 @@ mut <type|_> <pattern> [← <expression>]
 ## Grammar
 
 ```
-bindingStmt :← ('varia' | 'sit') type? ident '←' expr
+bindingStmt :← ('mut' | 'sit') type? ident '←' expr
 ```
 
 ## Expected output

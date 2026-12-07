@@ -28,7 +28,7 @@ futuraDecl :← funcDecl 'fiet'
 ## Expected output
 
 ```
-promissum typus notus (promissum.expected).
+promise type notus (promise.expected).
 ```
 
 ## Example

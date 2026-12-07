@@ -17,7 +17,7 @@ tag <string>
 
 ## Common mistakes
 
-- attaching duplicate tags or using tag on a non-probandum block
+- attaching duplicate tags or using tag on a non-describe block
 
 ## Grammar
 
@@ -28,7 +28,7 @@ testModifier :← 'tag' stringLit
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend

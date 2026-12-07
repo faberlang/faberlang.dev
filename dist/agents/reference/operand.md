@@ -23,19 +23,19 @@ Declares a CLI operand annotation.
 ## Grammar
 
 ```
-annotation :← '@' 'operandus' operandSpec
+annotation :← '@' 'operand' operandSpec
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only CLI metadata (whitelist: operandus/operandus.fab).
+declaration-only CLI metadata (whitelist: operand/operand.fab).
 ```
 
 ## Example

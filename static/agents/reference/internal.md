@@ -31,7 +31,7 @@ genus_member :← annotation* (field_decl | functio_method_decl)
 ## Expected output
 
 ```
-12, 2, gradus, 12, 2, copia
+12, 2, gradus, 12, 2, set
 ```
 
 ## Example

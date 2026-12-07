@@ -22,7 +22,7 @@ Introduces a compact statement consequent.
 ## Grammar
 
 ```
-ifStmt :← 'si' expr 'ergo' stmt ('secus' 'ergo' stmt)?
+ifStmt :← 'si' expr 'ergo' stmt ('else' 'ergo' stmt)?
 ```
 
 ## Expected output

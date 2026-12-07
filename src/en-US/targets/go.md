@@ -12,7 +12,7 @@ Part of the [HIR lane](/targets/hir.html). Every panel below is compiler output.
 
 ## How to read it {#reading}
 
-Go has no generics-free way to express some Faber types, so the emitter materialises helpers the source never wrote. Borrow modes (`ref` / `mut` / `own`) erase here — they lower, but they do not survive as distinctions.
+Go has no generics-free way to express some Faber types, so the emitter materialises helpers the source never wrote. Borrow modes (`ref` / `mut` / `own`) erase here — they lower, but they do not survive as distinctions. Fused shaped comparisons, lifted tensor logic and boolean-mask selection are supported, as are ranged floating-point and integer stores (an integer store checks the intersection of the declared range and the carrier width), tensor construction through the compiler bridge, and explicit shapes in generic tensor conversions.
 
 ## Measured support {#support}
 

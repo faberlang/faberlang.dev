@@ -17,14 +17,14 @@ string
 
 ## Common mistakes
 
-- Using `string` transform methods on non-text types — `.slice()`, `.uppercase()`, `.lowercase()`, `.trim()`, `.split()`, `.replace()` are textus-only compiler intrinsics.
+- Using `string` transform methods on non-text types — `.slice()`, `.uppercase()`, `.lowercase()`, `.trim()`, `.split()`, `.replace()` are string-only compiler intrinsics.
 
 ## Grammar
 
 ```
 s.slice(lo, hi) | s.uppercase() | s.lowercase() | s.trim()
 s.split(sep) | s.replace(old, new)
-divide returns lista<textus>; pairs with lista/ exempla for collection smoke.
+divide returns list<string>; pairs with list/ exempla for collection smoke.
 Derived locals use sit so the transform chain needs no type annotations.
 Wasm tier Runnable.
 ```

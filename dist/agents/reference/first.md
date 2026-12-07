@@ -23,15 +23,15 @@ bench
 
 ```
 listMethod :← expr '.' ('primus' | 'ultimus' | 'accipe' | 'longitudo'
-| 'vacua' | 'continet') '(' args? ')'
+| 'empty' | 'continet') '(' args? ')'
 ```
 
 ## Expected output
 
 ```
 No pinned stdout — smoke asserts exit 0 and typed lowering only.
-BACKEND: Go e2e whitelist — lista intrinsic methods not yet lowered for Go
-(whitelist: lista/methodi-accessus.fab).
+BACKEND: Go e2e whitelist — list intrinsic methods not yet lowered for Go
+(whitelist: list/methodi-accessus.fab).
 ```
 
 ## Example

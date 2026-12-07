@@ -25,9 +25,9 @@ import from <source> [public] [let <name> | let { <member> [as <alias>], … }]
 ## Grammar
 
 ```
-importa ex "<path>" sit <name>
-importa ex "<path>" publica sit <name> (re-export)
-Requires module layout: importa/importa.fab imports from importa/auxilium.fab.
+import ex "<path>" sit <name>
+import ex "<path>" public sit <name> (re-export)
+Requires module layout: import/import.fab imports from import/auxilium.fab.
 Harness compiles single files in isolation — sibling resolution needs package
 or module mode (faber check --package), not bare single-file emit.
 ```

@@ -22,19 +22,19 @@ test <name> todo <reason> <block>
 ## Grammar
 
 ```
-testModifier :← 'futurum' stringLit
+testModifier :← 'todo' stringLit
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test modifier (whitelist: futurum/futurum.fab).
+declaration-only test modifier (whitelist: todo/todo.fab).
 ```
 
 ## Example

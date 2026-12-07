@@ -22,7 +22,7 @@ break
 ## Grammar
 
 ```
-breakStmt :← 'rumpe'
+breakStmt :← 'break'
 ```
 
 ## Expected output

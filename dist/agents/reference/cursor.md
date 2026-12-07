@@ -22,7 +22,7 @@ fn name() generator → T
 ## Grammar
 
 ```
-callablePosture :← 'fiunt' | 'fiet' 'fiunt'
+callablePosture :← 'generator' | 'fiet' 'generator'
 ```
 
 ## Expected output
@@ -34,7 +34,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: futura/futura.fab, itera/cursor-iteratio.fab; Go whitelist: cursor/cursor.fab.
+Cross-ref: future/future.fab, for/iterator-iteratio.fab; Go whitelist: iterator/iterator.fab.
 ```
 
 ## Example

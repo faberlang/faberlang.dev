@@ -22,19 +22,19 @@ fn <name>(...) errors <ident> → <type>
 ## Grammar
 
 ```
-funcModifier :← 'errata' type
+funcModifier :← 'errors' type
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only error channel (whitelist: errata/errata.fab).
+declaration-only error channel (whitelist: errors/errors.fab).
 ```
 
 ## Example

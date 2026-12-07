@@ -22,19 +22,19 @@ bool | void | unknown
 ## Grammar
 
 ```
-typeExpr :← 'bivalens' | 'vacuum' | 'ignotum'
+typeExpr :← 'bool' | 'void' | 'unknown'
 ```
 
 ## Expected output
 
 ```
-ping, nihil est, verum est, aliud est
+ping, none est, true est, aliud est
 ```
 
 ## Backend
 
 ```
-Cross-ref vacuum/vacuum.fab for void returns; numerus/fractus/textus intrinseca files.
+Cross-ref void/void.fab for void returns; int/float/string intrinseca files.
 ```
 
 ## Example

@@ -23,7 +23,7 @@ union <name> [<type-params>] <block>
 ## Grammar
 
 ```
-discretioDecl :← 'discretio' ident '{' variantDecl* '}'
+discretioDecl :← 'union' ident '{' variantDecl* '}'
 variant     :← ident ('{' fieldDecl (',' fieldDecl)* '}')?
 ```
 

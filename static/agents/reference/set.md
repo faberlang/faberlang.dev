@@ -25,16 +25,16 @@ set<T> | s.add(x) | s.has(x) | s.union(t) | s.intersection(t) | s.length()
 ## Grammar
 
 ```
-copia.add(x) | copia.has(x) | copia.delete(x)
-copia.length() | copia.is_empty()
-copia<T> is a set-like collection; vacua with copia<T> creates an empty set.
+set.add(x) | set.has(x) | set.delete(x)
+set.length() | set.is_empty()
+set<T> is a set-like collection; empty with set<T> creates an empty set.
 ```
 
 ## Expected output
 
 ```
 Smoke asserts exit 0 only.
-BACKEND: Go e2e whitelist — copia method surface not yet lowered for Go.
+BACKEND: Go e2e whitelist — set method surface not yet lowered for Go.
 ```
 
 ## Example

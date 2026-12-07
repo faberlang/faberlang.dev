@@ -22,7 +22,7 @@ spread <expression>
 ## Grammar
 
 ```
-spargeExpr :← 'sparge' expr
+spargeExpr :← 'spread' expr
 ```
 
 ## Expected output

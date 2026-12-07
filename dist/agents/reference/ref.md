@@ -23,7 +23,7 @@ ref <expression>
 ## Grammar
 
 ```
-forDeStmt :← 'itera' 'de' expr 'sit' ident block
+forDeStmt :← 'for' 'de' expr 'sit' ident block
 ```
 
 ## Expected output
@@ -35,7 +35,7 @@ Scalar stdout smoke (see body).
 ## Backend
 
 ```
-Cross-ref: itera/de.fab.
+Cross-ref: for/de.fab.
 ```
 
 ## Example

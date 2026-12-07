@@ -22,7 +22,7 @@ class <name> [<type-params>] <block>
 ## Grammar
 
 ```
-genusDecl :← 'genus' ident '{' fieldDecl* '}'
+genusDecl :← 'class' ident '{' fieldDecl* '}'
 instance  :← ident '{' fieldInit (',' fieldInit)* '}'
 ```
 

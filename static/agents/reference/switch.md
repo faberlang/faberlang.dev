@@ -23,13 +23,13 @@ switch <expression> <block>
 ## Grammar
 
 ```
-eligeStmt :← 'elige' expr '{' casuClause* '}'
+eligeStmt :← 'switch' expr '{' casuClause* '}'
 ```
 
 ## Expected output
 
 ```
-elige.expected
+switch.expected
 ```
 
 ## Example

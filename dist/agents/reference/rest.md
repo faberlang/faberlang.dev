@@ -22,7 +22,7 @@ rest <type> <name>
 ## Grammar
 
 ```
-param :← 'ceteri' type ident
+param :← 'rest' type ident
 ```
 
 ## Expected output

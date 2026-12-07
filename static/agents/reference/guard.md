@@ -23,7 +23,7 @@ guard <block>
 ## Grammar
 
 ```
-custodiStmt :← 'custodi' '{' stmt* '}'
+custodiStmt :← 'guard' '{' stmt* '}'
 ```
 
 ## Expected output

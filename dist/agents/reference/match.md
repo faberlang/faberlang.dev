@@ -12,7 +12,7 @@ match <subject> <block>
 
 ## What this teaches
 
-- Exhaustive pattern matching — `match <value> { case ... }` matches against all variants of a union (tagged union).
+- Exhaustive pattern matching — `match <value> { case ... }` matches against all variants of an union (tagged union).
 - Variant destructuring — `case <Variant> let <field>, ...` destructures variant payload fields.
 - Unit variants — variant without payload fields match by name alone.
 
@@ -23,14 +23,14 @@ match <subject> <block>
 ## Grammar
 
 ```
-discerneStmt :← 'discerne' expr '{' casuClause* '}'
+discerneStmt :← 'match' expr '{' casuClause* '}'
 ```
 
 ## Expected output
 
 ```
-discerne exempla parata
-discretio — tagged union / enum declaration
+match exempla parata
+union — tagged union / enum declaration
 ```
 
 ## Example

@@ -21,7 +21,7 @@ wrapping_ty<u32>
 
 ## MODULAR WORD CONTRACT
 
-modulus<u32> is an unsigned 32-bit modular word. Addition, subtraction,
+wrapping_ty<u32> is an unsigned 32-bit modular word. Addition, subtraction,
 multiplication, negation, bitwise operations, and shifts use u32 wrapping.
 Division and remainder by zero fail.
 

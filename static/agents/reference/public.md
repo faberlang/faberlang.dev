@@ -23,13 +23,13 @@ import from <source> public <name>
 ## Grammar
 
 ```
-annotatedDecl :← '@' 'publica' funcDecl
+annotatedDecl :← '@' 'public' funcDecl
 ```
 
 ## Expected output
 
 ```
-publica
+public
 ```
 
 ## Example

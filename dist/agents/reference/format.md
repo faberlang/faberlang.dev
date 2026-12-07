@@ -28,7 +28,7 @@ templateExpr :← stringLit '(' exprList ')'
 ## Expected output
 
 ```
-Salve greeting, persona notice, and computed summa string.
+Salve greeting, persona notice, and computed sum string.
 ```
 
 ## Example

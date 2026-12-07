@@ -22,7 +22,7 @@ never
 ## Grammar
 
 ```
-returnType :← 'numquam'
+returnType :← 'never'
 ```
 
 ## Expected output

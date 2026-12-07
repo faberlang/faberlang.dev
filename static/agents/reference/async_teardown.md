@@ -22,19 +22,19 @@ async_teardown <block>
 ## Grammar
 
 ```
-hookDecl :← 'postparabit' block
+hookDecl :← 'async_teardown' block
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test hook (whitelist: postparabit/postparabit.fab).
+declaration-only test hook (whitelist: async_teardown/async_teardown.fab).
 ```
 
 ## Example

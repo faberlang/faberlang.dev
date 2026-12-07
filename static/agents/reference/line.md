@@ -21,7 +21,7 @@ read line
 ## Grammar
 
 ```
-readMode :← 'lege' 'lineam'
+readMode :← 'lege' 'line'
 ```
 
 ## Expected output

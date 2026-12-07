@@ -22,7 +22,7 @@ all
 ## Grammar
 
 ```
-matchStmt :← 'discerne' 'omnia' expr '{' casuClause* '}'
+matchStmt :← 'match' 'all' expr '{' casuClause* '}'
 ```
 
 ## Expected output

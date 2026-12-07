@@ -22,19 +22,19 @@ Declares a CLI option annotation.
 ## Grammar
 
 ```
-annotation :← '@' 'optio' optionSpec
+annotation :← '@' 'option' optionSpec
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only CLI metadata (whitelist: optio/optio.fab).
+declaration-only CLI metadata (whitelist: option/option.fab).
 ```
 
 ## Example

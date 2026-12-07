@@ -22,13 +22,13 @@ self.<member>
 ## Grammar
 
 ```
-memberExpr inside genus method :← 'ego' '.' ident
+memberExpr inside class method :← 'ego' '.' ident
 ```
 
 ## Expected output
 
 ```
-capsa: prima
+capsa: first
 ```
 
 ## Example

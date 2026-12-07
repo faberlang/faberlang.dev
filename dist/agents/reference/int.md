@@ -17,14 +17,14 @@ int
 
 ## Common mistakes
 
-- Using `int` comparison methods on non-numeric types — `.abs()`, `.sign()`, `.minimum()`, `.maximum()` are numerus-only intrinsics.
+- Using `int` comparison methods on non-numeric types — `.abs()`, `.sign()`, `.minimum()`, `.maximum()` are int-only intrinsics.
 
 ## Grammar
 
 ```
-valor.abs() | valor.sign()
-valor.minimum(other) | valor.maximum(other)
-Integer counterpart to fractus-comparatio.fab; Wasm tier Runnable.
+value.abs() | value.sign()
+value.minimum(other) | value.maximum(other)
+Integer counterpart to float-comparatio.fab; Wasm tier Runnable.
 ```
 
 ## Expected output

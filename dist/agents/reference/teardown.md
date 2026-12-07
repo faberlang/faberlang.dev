@@ -22,19 +22,19 @@ teardown <block>
 ## Grammar
 
 ```
-hookDecl :← 'postpara' block
+hookDecl :← 'teardown' block
 ```
 
 ## Expected output
 
 ```
-No incipit — declaration or test-runner surface only.
+No main — declaration or test-runner surface only.
 ```
 
 ## Backend
 
 ```
-declaration-only test hook (whitelist: postpara/postpara.fab).
+declaration-only test hook (whitelist: teardown/teardown.fab).
 ```
 
 ## Example

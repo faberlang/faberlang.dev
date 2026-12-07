@@ -2,7 +2,7 @@
 
 Built-in string type: quoted literals, template application, and the text method surface.
 
-**Term** `string` · **Section** TYPES · **Also** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`
+**Term** `string` · **Section** TYPES · **Also** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`, `trim`, `to_string`
 
 ## Syntax
 

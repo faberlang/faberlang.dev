@@ -25,15 +25,15 @@ const <type> <name> = comptime { … return <value> }
 ## Grammar
 
 ```
-fixum_decl     :← 'fixum' type_annotation IDENTIFIER '=' const_init
+fixum_decl     :← 'const' type_annotation IDENTIFIER '=' const_init
 const_init     :← expression
-praefixum_expr :← 'praefixum' block_stmt
+praefixum_expr :← 'comptime' block_stmt
 ```
 
 ## Expected output
 
 ```
-praefixum.expected — the values computed at build time.
+comptime.expected — the values computed at build time.
 ```
 
 ## Example

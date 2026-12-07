@@ -2,7 +2,7 @@
 
 Built-in key/value map type: literals, bracket access, and the map method surface.
 
-**Term** `map` · **Section** KEYWORDS · **Also** `dictionary`
+**Term** `map` · **Section** KEYWORDS · **Also** `dictionary`, `delete`
 
 ## Syntax
 
@@ -26,14 +26,14 @@ map<K, V> | m[k] | m.get(k) | m.put(k, v) | m.keys() | m.values() | m.length()
 ## Grammar
 
 ```
-mapDecl :← 'varia' 'tabula<' type ',' type '>' ident '←' expr
+mapDecl :← 'mut' 'map<' type ',' type '>' ident '←' expr
 mapAcc  :← expr '[' expr ']'
 ```
 
 ## Expected output
 
 ```
-longitudo() plus keyed lookups for alpha/beta/gamma (tabula.expected).
+longitudo() plus keyed lookups for alpha/beta/gamma (map.expected).
 ```
 
 ## Example

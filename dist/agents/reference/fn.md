@@ -13,7 +13,7 @@ fn <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>
 ## What this teaches
 
 - Declares a named function or method.
-- Related keywords: →, ⇥, return, optional, rest, prae, future, cursor
+- Related keywords: →, ⇥, return, optional, rest, prae, future, iterator
 
 ## Common mistakes
 
@@ -22,13 +22,13 @@ fn <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>
 ## Grammar
 
 ```
-funcDecl :← 'functio' ident '(' paramList ')' ('→' type)? block
+funcDecl :← 'fn' ident '(' paramList ')' ('→' type)? block
 ```
 
 ## Expected output
 
 ```
-functio.expected — four diagnostics (greetings, name, integer).
+fn.expected — four diagnostics (greetings, name, integer).
 Function with no parameters, no return
 ```
 

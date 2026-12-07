@@ -24,13 +24,13 @@ reject <expression> throw <expression>
 ## Grammar
 
 ```
-reiceStmt :← 'reice' expr 'iace' expr
+reiceStmt :← 'reject' expr 'iace' expr
 ```
 
 ## Expected output
 
 ```
-empty — success-path main only (reice.expected)
+empty — success-path main only (reject.expected)
 ```
 
 ## Example

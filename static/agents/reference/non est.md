@@ -28,7 +28,7 @@ binaryExpr :← expr ('∨' | 'non' 'est') expr
 ## Expected output
 
 ```
-14, verum, falsum
+14, true, false
 ```
 
 ## Backend

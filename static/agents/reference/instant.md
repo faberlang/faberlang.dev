@@ -22,9 +22,9 @@ instant | instant<ms> | instant<us> | instant<ns>
 ## Grammar
 
 ```
-instans | instans<ms> | instans<us> | instans<ns>
-tempus.now() → instans<ns>; downconvert at use site
-valor ↦ instans<N> | instans ↦ textus
+instant | instant<ms> | instant<us> | instant<ns>
+tempus.now() → instant<ns>; downconvert at use site
+value ↦ instant<N> | instant ↦ string
 ```
 
 ## Expected output

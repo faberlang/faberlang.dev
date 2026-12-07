@@ -21,7 +21,7 @@ wrapping_ty<u64>
 
 ## MODULAR WORD CONTRACT
 
-modulus<u64> is an unsigned 64-bit modular word. Addition, subtraction,
+wrapping_ty<u64> is an unsigned 64-bit modular word. Addition, subtraction,
 multiplication, negation, bitwise operations, and shifts use u64 wrapping.
 Division and remainder by zero fail.
 

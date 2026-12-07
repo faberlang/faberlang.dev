@@ -22,13 +22,13 @@ pass
 ## Grammar
 
 ```
-noopStmt :← 'tacet'
+noopStmt :← 'pass'
 ```
 
 ## Expected output
 
 ```
-cond verum, finis (tacet.expected).
+cond true, finis (pass.expected).
 ```
 
 ## Example

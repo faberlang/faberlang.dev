@@ -264,6 +264,26 @@ main {
 }
 ```
 
+### Reader diagnostics {#reader-diagnostics}
+
+Diagnostics follow the reader locale. Keyword suggestions stay within one edit
+of the written spelling and never offer a retired word, so a misspelled
+keyword is not "corrected" into a form the language no longer accepts. A null
+type spelling in value position suggests the localized null value (`nul` in an
+English package draws `W0001`: use `null` if you meant that keyword; the
+spelling stays a valid name as written). Conflicting mutable declaration
+introducers are identified as written (`let mut mut` is `E1858`: write `mut T x`
+for a writable declaration). Annotation payloads and availability targets and
+reasons reject foreign boolean and null words, localized CLI modifiers and
+lane annotations are checked in their owning slots, and generic type names stay
+scoped through bounds, defaults, and locale checks.
+
+The deprecated `output` keyword warns with an explicit console sink
+replacement in the reader locale (`print` with a `nota`, `vide`, or `mone`
+severity from `norma:console`). Unbraced selective imports receive localized
+guidance, and `||` in expression position is recovered as the localized logical
+disjunction (`or` in English) without changing empty byte literals.
+
 ### Target support {#current-status}
 
 `→`, `return`, `⇥`, `throw`, `require`/`reject`, `⊥`, `trap { … }`, and

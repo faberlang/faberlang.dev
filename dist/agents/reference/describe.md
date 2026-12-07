@@ -22,16 +22,16 @@ describe <name> [modifiers] <block>
 ## Grammar
 
 ```
-probandumDecl :← 'probandum' stringLit block
-probaDecl     :← 'proba' stringLit block
+probandumDecl :← 'describe' stringLit block
+probaDecl     :← 'test' stringLit block
 ```
 
 ## Expected output
 
 ```
-No stdout — adfirma cases produce no nota output when run as tests.
-BACKEND: No incipit block — test-runner surface; exempla e2e whitelists as
-declaration-only (whitelist: probandum/probandum.fab).
+No stdout — assert cases produce no nota output when run as tests.
+BACKEND: No main block — test-runner surface; exempla e2e whitelists as
+declaration-only (whitelist: describe/describe.fab).
 ```
 
 ## Example

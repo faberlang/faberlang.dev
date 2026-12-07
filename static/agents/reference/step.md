@@ -22,7 +22,7 @@ Sets the step for a range.
 ## Grammar
 
 ```
-iterStmt :← 'itera' 'ab' expr '‥' expr 'per' expr binding block
+iterStmt :← 'for' 'ab' expr '‥' expr 'per' expr binding block
 ```
 
 ## Expected output
