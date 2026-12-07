@@ -50,7 +50,10 @@ main {
 Wrap a width with `trapping`, `saturating`, or `wrapping` (integers only;
 `wrapping` on a float is `E0666`) and two bounds (`‥` half-open, `…` inclusive,
 `∞` / `-∞` unbounded on one side). Host arithmetic is exact; the policy checks
-or clamps at the store:
+or clamps at the store. Supported native wide integer expressions and locals
+retain exact intermediates; checked stores validate destination bounds before
+narrowing. Unsupported inferred-wide expression trees are refused rather than
+silently lowered to heap integers. Target width limits still apply:
 
 ```faber locale=en
 import from "norma:console"

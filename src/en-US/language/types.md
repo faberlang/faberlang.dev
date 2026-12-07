@@ -55,6 +55,11 @@ also [Numeric widths](/language/behavior/numeric-widths.html)):
 | Complex numbers | `complex<T>`, shorthands `cf32` (`complex<f32>`), `cf64` (`complex<f64>`), imaginary unit `ⅈ` |
 | Overflow / ranged policies | `trapping<W[, lo ‥ hi]>`, `saturating<W[, lo ‥ hi]>`, `wrapping<W[, lo ‥ hi]>` |
 
+Supported native wide integer expressions and locals retain exact intermediates;
+checked stores validate destination bounds before narrowing. Unsupported
+inferred-wide expression trees are refused rather than silently lowered to heap
+integers. Individual targets still impose width limits.
+
 ```faber locale-tabs
 incipit {
     sit i32 narrow ← 7 ∷ i32
@@ -208,6 +213,9 @@ Access markers (`ref`, `mut`, `own`, `copy`) follow three distinct type kinds:
 Bounded reference results retain their storage through Rust and Swift callable
 values. Contextual closure returns are checked against borrow origins; copying a
 bounded list view traps through the runtime when its bounds cannot be met.
+Swift bounded strings use immutable shared storage, and bounded byte views keep
+construction and append capacity checks. Rust can lend fixed lists to read-only
+private generics; BASIC bounded-list aliases index the original array.
 
 At call sites, `mut` and `own` must be repeated (`E1550` if omitted):
 
