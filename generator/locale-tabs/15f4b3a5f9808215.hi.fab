@@ -1,0 +1,23 @@
+आयात सेवन "norma:console"
+
+फलन divide(संख्या a, संख्या b) → संख्या ⇥ पाठ {
+    यदि b ≡ 0 {
+        इधरफेंको "division by zero"
+    }
+
+    लौटाओ a / b
+}
+
+फलन tutum(संख्या a, संख्या b) → पाठ {
+    करो {
+        लौटाओ "§"(divide(a, b))
+    }
+    पकड़ो err {
+        लौटाओ "failed: §"(err)
+    }
+}
+
+आरंभ {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

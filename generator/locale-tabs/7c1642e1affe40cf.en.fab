@@ -1,0 +1,11 @@
+import from "norma:console"
+
+const int MAX_ITEMS = 64
+const size WIDTH = 4
+
+main {
+    let int runtime_n ← 3
+    let size rows ← runtime_n
+    let tf32[4] row ↤ [1.0, 2.0, 3.0, 4.0]
+    console.print("§ § §"(MAX_ITEMS, rows, row[0]))
+}

@@ -1,0 +1,60 @@
+匯入 取自 "norma:console"
+
+列舉 Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+分支聯集 Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+函式 area(Forma f) → f64 {
+    比對 f {
+        分支 Circulus 設為 radius {
+            傳回 π * radius * radius
+        }
+        分支 Rectangulum 設為 latus, altum {
+            傳回 latus * altum
+        }
+    }
+}
+
+函式 mixtura(Color a, Color b) → 文字 {
+    比對 a 與 b {
+        分支 Ruber 與 Ruber {
+            傳回 "warm"
+        }
+        分支 Viridis 或 Caeruleus 與 _ {
+            傳回 "cool"
+        }
+        分支 _ 與 _ {
+            傳回 "mixed"
+        }
+    }
+}
+
+函式 lege(文字 ∪ 記錄<x: 整數> v) → 文字 {
+    比對 v {
+        分支 記錄 作為 r {
+            傳回 "§"(r.x)
+        }
+        分支 _ {
+            傳回 "text"
+        }
+    }
+}
+
+入口 {
+    設為 記錄<x: 整數> rec ← _ { x ← 7 }
+    console.print("§"(area(虛構 Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

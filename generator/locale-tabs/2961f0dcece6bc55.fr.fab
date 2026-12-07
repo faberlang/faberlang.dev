@@ -1,0 +1,16 @@
+fonction divide(entier a, entier b) → entier ⇥ chaîne {
+    si b ≡ 0 {
+        lever "division by zero"
+    }
+
+    retourner a / b
+}
+
+principal {
+    faire {
+        afficher divide(10, 2)
+    }
+    attraper err {
+        avertir err
+    }
+}

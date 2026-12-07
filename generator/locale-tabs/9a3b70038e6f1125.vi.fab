@@ -1,0 +1,17 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt số n ← 2
+
+    chọn n {
+        trường_hợp 1, 2 {
+            console.print("small")
+        }
+        trường_hợp 3 {
+            console.print("three")
+        }
+        mặc_định {
+            console.print("many")
+        }
+    }
+}

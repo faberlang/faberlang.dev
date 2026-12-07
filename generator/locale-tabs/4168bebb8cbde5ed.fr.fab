@@ -1,0 +1,31 @@
+importer de "norma:console"
+
+interface Nominabilis {
+    fonction titulus() → chaîne
+}
+
+interface Mensura {
+    fonction pondus() → entier
+}
+
+classe Res implémente Nominabilis, Mensura {
+    soit chaîne nomen
+    soit entier massa
+
+    fonction titulus() → chaîne {
+        retourner soi.nomen
+    }
+
+    fonction pondus() → entier {
+        retourner soi.massa
+    }
+}
+
+fonction describe<T implémente Nominabilis ∩ Mensura>(T item) → chaîne {
+    retourner "§ (§)"(item.titulus(), item.pondus())
+}
+
+principal {
+    soit _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

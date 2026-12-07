@@ -1,0 +1,19 @@
+importe de "norma:console"
+
+principal {
+    seja lista<inteiro> numeri ← [10, 20, 30]
+
+    para de numeri seja n {
+        console.print("§"(n))
+    }
+
+    seja mapa<texto, texto> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    para ref persona seja clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    para de numeri {
+        console.print("tick")
+    }
+}

@@ -1,0 +1,19 @@
+importe de "norma:console"
+
+principal {
+    seja inteiro total ← reduza via soma de 1 … 4
+    seja inteiro sym_sum ← reduza via soma de 1 … 4
+    seja inteiro prod ← reduza via produto de 1 … 4
+    seja booleano all_pos ← ∀ de 1 … 4 seja x ∴ x ≻ 0
+    seja booleano has_even ← ∃ de 1 … 4 seja x ∴ x % 2 ≡ 0
+
+    seja lista<inteiro> xs ← [1, 2, 3, 4]
+    seja inteiro capped ← reduza de xs carregue 0 como acc seja v {
+        se acc + v ≻ 6 {
+            pare
+        }
+
+        retorne acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

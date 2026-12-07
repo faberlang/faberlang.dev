@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 列表<文字> nomina ← ["Alia", "Brunus"]
+    設為 列表<整數> aetates ← [34, 27]
+
+    遍歷 取自 nomina 與 aetates 在 [i] 設為 nomen 與 aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    遍歷 之前 2 設為 row {
+        遍歷 之前 2 設為 col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

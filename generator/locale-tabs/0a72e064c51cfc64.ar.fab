@@ -1,0 +1,8 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن حلقة<u8> wrapped ← 250
+    ليكن مشبع<u8, 0 ‥ 100> pct ← 95
+    ليكن دقيق<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

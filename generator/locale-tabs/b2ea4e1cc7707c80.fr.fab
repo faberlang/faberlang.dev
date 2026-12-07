@@ -1,0 +1,20 @@
+importer de "norma:console"
+
+interface Mensurabilis {
+    constante taille N
+    fonction capax() → entier
+}
+
+classe Capsa<T, taille K> implémente Mensurabilis {
+    constante taille N = K
+    soit T datum
+
+    fonction capax() → entier {
+        retourner Capsa.N
+    }
+}
+
+principal {
+    soit _ c ← Capsa<entier, taille 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

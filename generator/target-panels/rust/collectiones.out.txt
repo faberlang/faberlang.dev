@@ -6,18 +6,11 @@
 // casts and parameter passing, library-shaped artifact items.
 #![allow(non_camel_case_types, non_snake_case, dead_code, clippy::unreadable_literal, clippy::cast_lossless, clippy::cast_possible_truncation, clippy::cast_possible_wrap, clippy::cast_sign_loss, clippy::cast_precision_loss, clippy::needless_pass_by_value)]
 
-fn summa(p_numeri: &[i64]) -> i64 {
-    let mut l_total: i64 = 0;
-    for i0 in p_numeri {
+fn summa(p_numeri: Vec<i32>) -> i32 {
+    let mut l_total: i32 = 0;
+    for i0 in &(p_numeri) {
         let l_n = i0.clone();
-        l_total = faber::exact::store::<i64>(faber::exact::add(l_total as i128, l_n as i128), "assignment to `total`");
+        l_total = { let a0: i32 = (l_total) as i32; let b1: i32 = (l_n) as i32; match a0.checked_add(b1) { Some(__value) => __value, None => faber::exact::store::<i32>(faber::exact::add(a0 as i128, b1 as i128), "assignment to `total`") } };
     }
     l_total
-}
-
-fn main() {
-    faber::trap::exit_on_trap();
-    let _stdout_flush_guard = faber::stdout::FlushOnDrop;
-    let l_valores: Vec<i64> = vec![1, 2, 3, 4, 5];
-    faber::stdout::println(format_args!("{}", summa(&l_valores)));
 }

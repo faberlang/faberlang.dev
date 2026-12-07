@@ -1,0 +1,26 @@
+импорт из "norma:console"
+
+функция parse(текст raw) → целое ⇥ текст {
+    если raw ≡ "" {
+        брось "empty input"
+    }
+
+    верни raw ↦ целое ⊥ 0
+}
+
+функция duplum(текст raw) → целое ⇥ текст {
+    верни parse(raw) * 2
+}
+
+начало {
+    изменяемый целое result ← 0
+
+    делай {
+        result ← duplum("21")
+    }
+    поймай err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

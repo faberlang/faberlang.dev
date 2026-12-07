@@ -1,0 +1,19 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl total ← reduziere über summe aus 1 … 4
+    sei ganzzahl sym_sum ← reduziere über summe aus 1 … 4
+    sei ganzzahl prod ← reduziere über produkt aus 1 … 4
+    sei boolesch all_pos ← ∀ aus 1 … 4 sei x ∴ x ≻ 0
+    sei boolesch has_even ← ∃ aus 1 … 4 sei x ∴ x % 2 ≡ 0
+
+    sei liste<ganzzahl> xs ← [1, 2, 3, 4]
+    sei ganzzahl capped ← reduziere aus xs übertrag 0 als acc sei v {
+        wenn acc + v ≻ 6 {
+            stopp
+        }
+
+        rückgabe acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

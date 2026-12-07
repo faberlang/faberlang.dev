@@ -1,0 +1,16 @@
+importe de "norma:console"
+
+função elige_extrema<via P ∈ [crescente, decrescente] = crescente>(inteiro a, inteiro b) → inteiro {
+    combine P {
+        caso ascendens {
+            retorne a ⊓ b
+        }
+        caso descendens {
+            retorne a ⊔ b
+        }
+    }
+}
+
+principal {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<via decrescente>(3, 9)))
+}

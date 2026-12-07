@@ -1,0 +1,7 @@
+função divide(inteiro a, inteiro b) → inteiro ⇥ texto {
+    se b ≡ 0 {
+        lance "division by zero"
+    }
+
+    retorne a / b
+}

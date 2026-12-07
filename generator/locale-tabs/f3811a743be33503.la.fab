@@ -1,0 +1,22 @@
+functio divide(numerus a, numerus b) → numerus ⇥ textus {
+    requirit b ≢ 0 iace "division by zero"
+
+    redde a / b
+}
+
+functio exige_positivum(numerus value) → numerus ⇥ textus {
+    reice value ≺ 0 iace "negative value"
+
+    redde value
+}
+
+functio bounded_step(numerus count) → numerus ⇥ textus {
+    si count ≡ 0 {
+        iace "zero step"
+    }
+    si count ≺ 0 {
+        mori "count must never be negative"
+    }
+
+    redde count
+}

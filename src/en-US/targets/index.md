@@ -20,35 +20,42 @@ HIR is the semantic core. Every target in this lane is a projection of the meani
 | [Rust](/targets/rust.html) | Rust source | 3 of 3 |
 | [TypeScript](/targets/ts.html) | TypeScript source | 3 of 3 |
 | [Go](/targets/go.html) | Go source | 3 of 3 |
+| [C](/targets/c.html) | C11 source | 2 of 3 |
+| [Swift](/targets/swift.html) | Swift source | 2 of 3 |
+| [Python](/targets/python.html) | Python source | 3 of 3 |
 | [Faber](/targets/faber.html) | Canonical Faber | 3 of 3 |
 
 ## MIR — the systems lane {#mir}
 
-MIR is where meaning takes execution-shaped form: lower-level targets, validation surfaces, and package runtimes.
+MIR is where meaning takes execution-shaped form: Cranelift native (`clif`) and in-memory JIT (`clif-jit`, the default for `faber build`, `faber run`, `faber test`, and `fsh`), plus WebAssembly text (`wasm-text`) and Racket `sexp` validation.
 
 [MIR lane overview](/targets/mir.html)
 
 | Target | Emits | Scenarios shown |
 |---|---|---|
-| [LLVM IR](/targets/llvm-text.html) | LLVM IR text | 3 of 3 |
 | [WebAssembly text](/targets/wasm-text.html) | WebAssembly text | 3 of 3 |
 
-## GPU — the device lane {#gpu}
+## GPU — the device lane (KIR) {#gpu}
 
-A `kernel` declaration is a compute kernel. The device lane links the compiler to real Metal and CUDA execution.
+A `kernel` declaration lowers through KIR (Kernel IR) to in-process CPU, Metal, CUDA (direct PTX), and AMD (HIP) device sessions, plus WGSL compute shader text.
 
 [GPU lane overview](/targets/gpu.html)
 
 | Target | Emits | Scenarios shown |
 |---|---|---|
+| [Metal](/targets/metal-text.html) | Metal MSL | 1 of 1 |
+| [CUDA PTX](/targets/ptx-text.html) | NVIDIA PTX | 1 of 1 |
 | [WGSL](/targets/wgsl-text.html) | WGSL compute shader | 0 of 1 |
-| [Metal](/targets/metal-text.html) | Metal MSL | 0 of 1 |
 
-## Other lanes {#other-lanes}
+## Other lanes & execution routes {#other-lanes}
 
-Three more compiler lanes carry no source-text target of their own and so have no page here: **Locale** renders reader spellings (see [reader locales](/localization.html)), **AIR** is the autograd surface between typed HIR and MIR, and **Packaging** produces the FHIR and FMIR artifacts a package ships.
+Several compiler lanes compile directly to native code, binary IR, or in-process device sessions rather than text panels:
 
-This is the honest target list: a page exists only for a lane the compiler exposes as a text target. There is no CUDA page — CUDA device programs are produced on the NVVM → PTX path and run with `faber run --device cuda`, not emitted as source text. The [target matrix](/toolchain/target-matrix.html) measures a few more emit surfaces than the site gives pages to.
+- **Cranelift (`clif` / `clif-jit`)** — the default native object compiler for `faber build` and default in-memory JIT for `faber run`, `faber test`, and `fsh` (`faber shell`).
+- **AIR (`stablehlo`)** — the autograd and fusion IR between typed HIR and MIR, emitting StableHLO MLIR via `faber emit -t stablehlo`.
+- **Device sessions (`--device cpu|metal|cuda|amd`)** — KIR-backed kernel execution on CPU workers, Apple Metal, NVIDIA CUDA (direct PTX), and AMD HIP.
+- **Packaging (`fhir`)** — portable analyzed-HIR package envelopes via `faber build -t fhir`, plus inspectable IR dumps (`-t hir`, `-t mir`, `-t kir`).
+- **Reader locales** — renders the same program across thirteen reader surfaces (see [reader locales](/language/reader-locales.html)).
 
 ## The scenarios {#scenarios}
 

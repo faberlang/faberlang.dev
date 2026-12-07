@@ -1,0 +1,7 @@
+importer de "norma:console"
+
+principal {
+    soit entier n ← -4
+    soit chaîne signum ← quand n ≺ 0 alors "negative" sinon "non-negative"
+    console.print(signum)
+}

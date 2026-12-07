@@ -1,0 +1,33 @@
+importe de "norma:console"
+
+principal {
+    para faixa 0 ‥ 3 seja i {
+        console.print("§"(i))
+    }
+
+    para faixa 5 … 3 seja down {
+        console.print("§"(down))
+    }
+
+    para exclusivo 4 seja j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    para inclusivo 2 seja k {
+        console.print("§"(k))
+    }
+
+    para ∞ seja n {
+        se n ≽ 3 {
+            interrompa
+        }
+
+        console.print("§"(n))
+    }
+
+    seja intervalo<inteiro, 2> evens ← 0 … 10 passo 2
+
+    para faixa evens seja even {
+        console.print("§"(even))
+    }
+}

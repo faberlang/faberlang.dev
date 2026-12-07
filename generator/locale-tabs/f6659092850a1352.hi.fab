@@ -1,0 +1,7 @@
+आयात सेवन "norma:console"
+
+आयात सेवन "norma:process"
+
+आरंभ तर्क args {
+    console.print("§ §"(args.लंबाई(), process.argv().लंबाई()))
+}

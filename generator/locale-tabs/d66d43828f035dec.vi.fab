@@ -1,0 +1,14 @@
+nhập từ "norma:console"
+
+hàm primum(danh_sách<số> res) → số ∪ hư_không {
+    nếu res.độ_dài() ≡ 0 do_đó trả vắng
+
+    trả res[0]
+}
+
+bắt_đầu {
+    đặt văn_bản ∪ số mixed ← 7
+    đặt danh_sách<văn_bản ∪ số> both ← [1, "two", 3]
+    đặt số ∪ hư_không head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.độ_dài(), head hoặc_nếu_rỗng 0))
+}

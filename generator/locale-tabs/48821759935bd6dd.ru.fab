@@ -1,0 +1,13 @@
+импорт из "norma:console"
+
+начало {
+    # a declaration
+    пусть целое count ← 0
+    # another
+    пусть текст name ← "Marcus"
+    # a generic
+    пусть список<целое> scores ← [1, 2, 3]
+    # a nullable
+    пусть целое ∪ ничто maybe ← нуль
+    console.out ⇇ "§ § § §\n"(count, name, scores, maybe)
+}

@@ -1,9 +1,14 @@
-函数 salve(文本 nomen) → 文本 {
-    设 文本 msg ← "你好，§!"(nomen)
++++ toml
+locale = "zh-Hans"
+
++++ faber
+导入 取自 "norma:console"
+
+函数 greet(文本 who) → 文本 {
+    设 文本 msg ← "Salve, §!"(who)
     返回 msg
 }
 
 入口 {
-    设 文本 m ← salve("世界")
-    显示 m
+    console.print(greet("munde"))
 }

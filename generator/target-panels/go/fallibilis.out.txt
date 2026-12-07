@@ -5,27 +5,26 @@ package main
 import (
     "errors"
     "faber/rt"
-    "fmt"
-    "os"
 )
 
-func divide(p_a int, p_b int) (int, error) {
-    if (p_b == 0) {
+func divide(p_a int32, p_b int32) (int32, error) {
+    if (int64(p_b) == int64(0)) {
         return 0, errors.New("division by zero")
     }
-    return int(rt.ExactStore[int64](rt.ExactDiv(rt.ExactI(int64(p_a)), rt.ExactI(int64(p_b))), "return")), nil
+    return rt.ExactStore[int32](rt.ExactDiv(rt.ExactI(int64(p_a)), rt.ExactI(int64(p_b))), "return"), nil
 }
 
-func main() {
-    defer rt.TrapHandle()
-    if l_err := func() error {
-        v0, r0 := divide(10, 2)
-        if r0 != nil {
-            return r0
+func safe_divide(p_a int32, p_b int32) int32 {
+    if v0, l_err := func() (int32, error) {
+        v1, err := divide(int32(p_a), int32(p_b))
+        if err != nil {
+            return 0, err
         }
-        fmt.Println(v0)
-        return nil
+        return v1, nil
     }(); l_err != nil {
-        fmt.Fprintln(os.Stderr, l_err.Error())
+        return int32(0)
+    } else {
+        return v0
     }
 }
+

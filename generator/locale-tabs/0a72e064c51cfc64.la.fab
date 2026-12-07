@@ -1,0 +1,8 @@
+importa ex "norma:console"
+
+incipit {
+    sit modulus<u8> wrapped ← 250
+    sit saturatus<u8, 0 ‥ 100> pct ← 95
+    sit exactus<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

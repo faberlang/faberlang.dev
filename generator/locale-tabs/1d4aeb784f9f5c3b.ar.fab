@@ -1,0 +1,17 @@
+استورد من "norma:console"
+
+صنف Punctum {
+    ثابت عدد DIMENSIO = 2
+    ليكن عدد x
+    قابل_للتغيير عدد y
+
+    دالة summa() → عدد {
+        أعد ذات.x + ذات.y
+    }
+}
+
+بداية {
+    قابل_للتغيير _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

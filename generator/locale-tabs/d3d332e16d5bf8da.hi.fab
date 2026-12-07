@@ -1,0 +1,15 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा संख्या n ← 2
+
+    यदि n ≡ 1 {
+        console.print("one")
+    }
+    अन्यथायदि n ≡ 2 {
+        console.print("two")
+    }
+    अन्यथा {
+        console.print("many")
+    }
+}

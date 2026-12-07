@@ -1,0 +1,15 @@
+importe de "norma:console"
+
+principal {
+    seja lista<texto> raw ← ["1", "two", "3"]
+    mutável lista<inteiro> parsed ← vazio
+
+    para de raw seja item {
+        seja inteiro n ↤ item
+        parsed.anexe(n)
+    } capture err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.comprimento()))
+}

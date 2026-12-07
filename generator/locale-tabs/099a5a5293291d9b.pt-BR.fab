@@ -1,0 +1,14 @@
+importe de "norma:console"
+
+principal {
+    seja f64 x ← 2.5
+    seja f64 y ← 3.5
+    seja f64 z ← -2.5
+    seja inteiro a ↤ x via piso
+    seja inteiro b ↤ x via teto
+    seja inteiro c ↤ x via bancário
+    seja inteiro d ↤ y via bancário
+    seja inteiro e ↤ z via truncado
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

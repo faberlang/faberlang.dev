@@ -1,0 +1,26 @@
+импорт из "norma:console"
+
+функция divide(целое a, целое b) → целое ⇥ текст {
+    если b ≡ 0 {
+        брось "division by zero"
+    }
+
+    верни a / b
+}
+
+функция format_err(текст context, текст err) → текст {
+    верни "[§] §"(context, err)
+}
+
+начало {
+    изменяемый целое quotient ← 0
+
+    делай {
+        quotient ← divide(1, 0)
+    }
+    поймай err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

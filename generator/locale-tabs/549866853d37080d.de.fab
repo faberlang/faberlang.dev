@@ -1,0 +1,7 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl n ← -4
+    sei text signum ← falls n ≺ 0 dann "negative" sonst "non-negative"
+    console.print(signum)
+}

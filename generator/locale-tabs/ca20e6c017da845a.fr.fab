@@ -1,0 +1,13 @@
+importer de "norma:console"
+
+classe Punctum {
+    soit entier x
+    soit entier y
+}
+
+principal {
+    soit enregistrement<y: entier, x: entier> r ← _ { y ← 2, x ← 1 }
+    soit Punctum p ↤ r
+    soit enregistrement<x: entier, y: entier> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

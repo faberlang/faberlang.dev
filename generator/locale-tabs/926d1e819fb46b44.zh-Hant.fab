@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+函式 absolute(整數 n) → 整數 {
+    若 n ≺ 0 則 傳回 0 - n
+
+    傳回 n
+}
+
+函式 duplica(整數 n) → 整數 {
+    傳回 n * 2
+}
+
+入口 {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

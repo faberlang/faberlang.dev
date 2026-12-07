@@ -1,255 +1,238 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Faber has a static, type-first type system. Every declaration places the type before the name — the string comes first, then the identifier it names, not the..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Types and values — Faber"><meta property="og:description" content="Faber has a static, type-first type system. Every declaration places the type before the name — the string comes first, then the identifier it names, not the..."><meta property="og:url" content="https://faberlang.dev/en-US/language/types.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/types.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Types and values — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><h1>Types and values</h1><div class="content"><h2 id="data-types">Data types<a class="anchor" href="#data-types">#</a></h2><p>Faber has a static, type-first type system. Every declaration places the type
-before the name — the <code>string</code> comes first, then the identifier it names, not
-the other way round. The type system covers
-scalar primitives, generic collections, sized numerics, tensors, and GPU-facing
-register types.</p><h3 id="primitive-types">Primitive types<a class="anchor" href="#primitive-types">#</a></h3><div class="table-scroll"><table><thead><tr><th>Type</th><th>Role</th><th>Example literal</th></tr></thead><tbody><tr><td><code>string</code></td><td>Unicode string</td><td><code>&quot;Salve, munde&quot;</code></td></tr><tr><td><code>ascii</code></td><td>Fixed machine token</td><td><code>'solum:lege'</code></td></tr><tr><td><code>i32</code></td><td>Signed integer</td><td><code>42</code></td></tr><tr><td><code>f64</code></td><td>Floating-point</td><td><code>3.14</code></td></tr><tr><td><code>bool</code></td><td>Boolean</td><td><code>true</code>, <code>false</code></td></tr><tr><td><code>void</code></td><td>Unit / no value</td><td>—</td></tr><tr><td><code>none</code></td><td>Null / absent (the null value is <code>null</code>)</td><td><code>null</code></td></tr><tr><td><code>instant</code></td><td>Duration / time instant</td><td>—</td></tr><tr><td><code class="typ">json</code></td><td>Compile-time JSON value</td><td><code>{ &quot;key&quot;: &quot;value&quot; }</code></td></tr><tr><td><code>list&lt;b8&gt;</code> (en <code>list&lt;b8&gt;</code>)</td><td>Byte string: a run of raw bytes. There is no separate byte word (the old <code class="typ">octeti</code> / <code>bytes</code> is retired)</td><td>\|00ff\|</td></tr></tbody></table></div><h3 id="sized-numeric-types">Sized numeric types<a class="anchor" href="#sized-numeric-types">#</a></h3><p>Write the width in type position. These are the numeric types — the same
-list as <a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a>:</p><div class="table-scroll"><table><thead><tr><th>Family</th><th>Widths</th></tr></thead><tbody><tr><td>Signed</td><td><code>i8</code> <code>i16</code> <code>i32</code> <code>i64</code></td></tr><tr><td>Unsigned</td><td><code>u8</code> <code>u16</code> <code>u32</code> <code>u64</code></td></tr><tr><td>Decimal</td><td><code>d64</code></td></tr><tr><td>Unbounded integer</td><td><code>inf</code></td></tr><tr><td>Floating</td><td><code>f16</code> <code>bf16</code> <code>f32</code> <code>f64</code></td></tr></tbody></table></div><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-en" data-panel="lt-c64e950af03ee82c-0-p-en" data-name="English" aria-controls="lt-c64e950af03ee82c-0-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-la" data-panel="lt-c64e950af03ee82c-0-p-la" data-name="Latin" aria-controls="lt-c64e950af03ee82c-0-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-th-TH" data-panel="lt-c64e950af03ee82c-0-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-c64e950af03ee82c-0-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-zh-Hans" data-panel="lt-c64e950af03ee82c-0-p-zh-Hans" data-name="简体中文" aria-controls="lt-c64e950af03ee82c-0-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-zh-Hant" data-panel="lt-c64e950af03ee82c-0-p-zh-Hant" data-name="繁體中文" aria-controls="lt-c64e950af03ee82c-0-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-vi" data-panel="lt-c64e950af03ee82c-0-p-vi" data-name="Tiếng Việt" aria-controls="lt-c64e950af03ee82c-0-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-ar" data-panel="lt-c64e950af03ee82c-0-p-ar" data-name="العربية" aria-controls="lt-c64e950af03ee82c-0-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-c64e950af03ee82c-0-t-hi" data-panel="lt-c64e950af03ee82c-0-p-hi" data-name="हिन्दी" aria-controls="lt-c64e950af03ee82c-0-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button></div><div class="fdt-panel active" id="lt-c64e950af03ee82c-0-p-en" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">let</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">let</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-la" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">sit</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">sit</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-th-TH" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">เริ่ม</span> {
-    <span class="tok-kw">กำหนด</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">กำหนด</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">กำหนด</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-zh-Hans" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">设</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">设</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-zh-Hant" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">入口</span> {
-    <span class="tok-kw">設為</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">設為</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">設為</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-vi" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">bắt_đầu</span> {
-    <span class="tok-kw">đặt</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">đặt</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">đặt</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-ar" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">ليكن</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">ليكن</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div><div class="fdt-panel" id="lt-c64e950af03ee82c-0-p-hi" role="tabpanel" aria-labelledby="lt-c64e950af03ee82c-0-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आरंभ</span> {
-    <span class="tok-kw">बैठा</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    <span class="tok-kw">बैठा</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> ∷ u64
-    <span class="tok-kw">बैठा</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> ∷ f32
-}</code></pre></div></div><p>The bare width marker is the type.</p><h3 id="raw-bits">Raw bits<a class="anchor" href="#raw-bits">#</a></h3><p>The markers <code>b8</code>, <code>b16</code>, <code>b32</code> and <code>b64</code> are raw bits, not numbers, so they
-are not in the table above. A <code>b8</code> is exactly eight bits, and a <code>b8</code> is also
-the element of a byte string: <code>|00ff|</code> is a <code>list&lt;b8&gt;</code> (en <code>list&lt;b8&gt;</code>). There is no byte
-type: eight raw bits are <code>b8</code>, an eight-bit number is <code>u8</code>, and a run of bytes
-is <code>list&lt;b8&gt;</code>.</p><p>Raw bits take the bit operators <code>∧ ∨ ⊻ ¬ ⇐ ⇒</code> and nothing else. Each operation
-acts at the type's own width: a left shift drops bits off the top, and a shift
-by the full width or more gives all zeros. There is no arithmetic
-(<code>SEM011 bits_arithmetic_refused</code>) and no mixing with numbers or with another
-width. To read the bits as a number, convert to the same-width numeric type
-with <code class="glyph">↦</code>.</p><pre class="faber-code"><code class="lang-faber">main {
-    let b8 flags <span class="tok-op">←</span> <span class="tok-nu">240</span> ∷ b8
-    let b8 low <span class="tok-op">←</span> flags ⇒ <span class="tok-nu">4</span>
-    let b8 both <span class="tok-op">←</span> flags ∨ low
-    let u8 count <span class="tok-op">←</span> both ↦ u8
-    print both, count
-}</code></pre><p>The conversion runs both ways between a bits type and a number of the same
-width: <code>n ↦ b32</code> for a <code>u32</code> or <code>i32</code>, and back with <code>↦ u32</code>. A width that
-does not match is <code>SEM016 bits_conversion_width_mismatch</code>, and a literal
-negative shift count is <code>SEM010 shift_count_negative</code>. Converting into <code>f16</code>
-or <code>bf16</code> rounds to that format at the store.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">7</span>
-    <span class="tok-kw">let</span> b32 <span class="tok-kw">bits</span> <span class="tok-op">←</span> n ↦ b32
-    <span class="tok-kw">let</span> u32 back <span class="tok-op">←</span> <span class="tok-kw">bits</span> ↦ u32
-    <span class="tok-kw">print</span> <span class="tok-kw">bits</span>, back
-
-    <span class="tok-kw">let</span> f16 h <span class="tok-op">←</span> <span class="tok-nu">0.1</span> ↦ f16
-    <span class="tok-kw">print</span> h ↦ f64
-
-    <span class="tok-kw">let</span> b8 flags <span class="tok-op">←</span> <span class="tok-nu">0</span>xf0
-    <span class="tok-kw">print</span> flags ⇒ <span class="tok-nu">4</span>
-}</code></pre><p>This prints <code>0x00000007 7</code>, then <code>0.0999755859375</code> (the nearest <code>f16</code> to
-0.1), then <code>0x0f</code>.</p><h3 id="nullable-types">Nullable types<a class="anchor" href="#nullable-types">#</a></h3><p>Nullable values use the union syntax <code>T ∪ none</code>:</p><pre class="faber-code"><code class="lang-faber">fn find(string key) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
-    return null
-}
-
-fn maybe() <span class="tok-op">→</span> string <span class="tok-op">∪</span> none {
-    return null
-}</code></pre><p>There is no <code>T?</code> or <code>Option&lt;T&gt;</code> syntax in Faber. The union is explicit.</p><h3 id="type-aliases">Type aliases<a class="anchor" href="#type-aliases">#</a></h3><pre class="faber-code"><code class="lang-faber">type UserId <span class="tok-op">=</span> int</code></pre><h3 id="generics">Generics<a class="anchor" href="#generics">#</a></h3><p>Functions, type aliases, <code>class</code>, and <code>interface</code> accept type parameters with
-<code>&lt;T&gt;</code> syntax:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T <span class="tok-kw">value</span>) <span class="tok-op">→</span> T {
-    <span class="tok-kw">return</span> <span class="tok-kw">value</span>
-}
-
-<span class="tok-kw">fn</span> primum<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(<span class="tok-kw">list</span><span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> res) <span class="tok-op">→</span> T <span class="tok-op">∪</span> <span class="tok-kw">none</span> {
-    <span class="tok-kw">return</span> res.<span class="tok-kw">first</span>()
-}</code></pre><p>Explicit call-site type arguments are supported:</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-en" data-panel="lt-23d0eddf7694aa41-1-p-en" data-name="English" aria-controls="lt-23d0eddf7694aa41-1-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-la" data-panel="lt-23d0eddf7694aa41-1-p-la" data-name="Latin" aria-controls="lt-23d0eddf7694aa41-1-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-th-TH" data-panel="lt-23d0eddf7694aa41-1-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-23d0eddf7694aa41-1-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-zh-Hans" data-panel="lt-23d0eddf7694aa41-1-p-zh-Hans" data-name="简体中文" aria-controls="lt-23d0eddf7694aa41-1-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-zh-Hant" data-panel="lt-23d0eddf7694aa41-1-p-zh-Hant" data-name="繁體中文" aria-controls="lt-23d0eddf7694aa41-1-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-vi" data-panel="lt-23d0eddf7694aa41-1-p-vi" data-name="Tiếng Việt" aria-controls="lt-23d0eddf7694aa41-1-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-ar" data-panel="lt-23d0eddf7694aa41-1-p-ar" data-name="العربية" aria-controls="lt-23d0eddf7694aa41-1-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-23d0eddf7694aa41-1-t-hi" data-panel="lt-23d0eddf7694aa41-1-p-hi" data-name="हिन्दी" aria-controls="lt-23d0eddf7694aa41-1-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button></div><div class="fdt-panel active" id="lt-23d0eddf7694aa41-1-p-en" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">fn</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">return</span> datum
-}
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Faber has a static, type-first type system. Every declaration puts the type before the name — string name, never name: string. The type system covers primiti..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Types and values — Faber"><meta property="og:description" content="Faber has a static, type-first type system. Every declaration puts the type before the name — string name, never name: string. The type system covers primiti..."><meta property="og:url" content="https://faberlang.dev/en-US/language/types.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/types.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Types and values — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/" class="active">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Types and values</h1><div class="content"><h2 id="data-types">Data types<a class="anchor" href="#data-types">#</a></h2><p>Faber has a static, type-first type system. Every declaration puts the type
+before the name — <code>string name</code>, never <code>name: string</code>. The type system covers
+primitives, arbitrary-width integers and raw bits, parameterized floats and
+decimals, complex numbers, bounded and unbounded collections, tensors, records,
+and GPU-facing register types.</p><h3 id="primitive-types">Primitive types<a class="anchor" href="#primitive-types">#</a></h3><div class="table-scroll"><table><thead><tr><th>Type</th><th>Role</th><th>Example literal</th></tr></thead><tbody><tr><td><code>string</code></td><td>Unicode string</td><td><code>&quot;Hello, world&quot;</code></td></tr><tr><td><code>char</code></td><td>Single Unicode scalar value (with <code>.digit()</code>, <code>.letter()</code>, <code>.space()</code>, <code>.upper()</code>, <code>.lower()</code>, <code>.control()</code>, <code>.ascii()</code>)</td><td><code>'a'</code> (via conversion / text indexing)</td></tr><tr><td><code>ascii</code></td><td>Fixed ASCII machine token (<code>ascii[N]</code> for bounded)</td><td><code>'solum:lege'</code></td></tr><tr><td><code>int</code></td><td>Default signed host integer (<code>i64</code>)</td><td><code>42</code></td></tr><tr><td><code>f64</code></td><td>Default IEEE binary64 float</td><td><code>3.14</code>, <code class="glyph">∞</code>, <code>NaN</code></td></tr><tr><td><code>bool</code></td><td>Boolean</td><td><code>true</code>, <code>false</code></td></tr><tr><td><code>void</code></td><td>Unit / no value</td><td>—</td></tr><tr><td><code>none</code></td><td>Absence type (the absent value is <code>null</code>)</td><td><code>null</code></td></tr><tr><td><code>instant</code></td><td>Timestamp / duration</td><td>—</td></tr><tr><td><code class="typ">json</code></td><td>Compile-time JSON document</td><td><code>{ &quot;key&quot;: &quot;value&quot; }</code></td></tr><tr><td><code>list&lt;b8&gt;</code> (<code>lb8</code>)</td><td>Raw byte buffer (no separate <code>bytes</code>/<code>byte</code> type)</td><td><code>\|00ff\|</code></td></tr></tbody></table></div><h3 id="sized-numeric-types">Sized and parameterized numeric types<a class="anchor" href="#sized-numeric-types">#</a></h3><p>Write the width marker or parameterized family directly in type position (see
+also <a href="/en-US/language/behavior/numeric-widths.html">Numeric widths</a>):</p><div class="table-scroll"><table><thead><tr><th>Family</th><th>Types and ranges</th></tr></thead><tbody><tr><td>Signed integers</td><td><code>signed[W]</code> (<code>W ∈ 2..=65535</code>), shorthands <code>i8</code> <code>i16</code> <code>i32</code> <code>i64</code> <code>i128</code> <code>i256</code> <code>i512</code>, bare <code>int</code>/<code>signed</code> (<code>i64</code>)</td></tr><tr><td>Unsigned integers</td><td><code>unsigned[W]</code> (<code>W ∈ 1..=65535</code>), shorthands <code>u8</code> <code>u16</code> <code>u32</code> <code>u64</code> <code>u128</code> <code>u256</code> <code>u512</code>, bare <code>unsigned</code> (<code>u64</code>)</td></tr><tr><td>Unbounded integer</td><td><code>inf</code> (opt-in arbitrary precision; never inferred from a literal)</td></tr><tr><td>Binary floats</td><td><code>float[S, E, M]</code> / <code>float[E, M]</code> (<code>S ∈ {0,1}</code>, <code>E ∈ 1..=11</code>, <code>M ∈ 0..=52</code>, <code>S+E+M ≤ 64</code>), shorthands <code>f16</code> <code>bf16</code> <code>f32</code> <code>f64</code>, OCP exponent-only <code>float[0, 8, 0]</code> (<code>UE8M0</code>)</td></tr><tr><td>Fixed-point decimals</td><td><code>decimal[W, S]</code> / <code>decimal[S]</code> (<code>W ∈ 2..=64</code>, <code>10^S ≤ 2^(W-1)-1</code>), shorthand <code>d64</code> (<code>decimal[64, 8]</code>)</td></tr><tr><td>Complex numbers</td><td><code>complex&lt;T&gt;</code>, shorthands <code>cf32</code> (<code>complex&lt;f32&gt;</code>), <code>cf64</code> (<code>complex&lt;f64&gt;</code>), imaginary unit <code class="glyph">ⅈ</code></td></tr><tr><td>Overflow / ranged policies</td><td><code>trapping&lt;W[, lo ‥ hi]&gt;</code>, <code>saturating&lt;W[, lo ‥ hi]&gt;</code>, <code>wrapping&lt;W[, lo ‥ hi]&gt;</code></td></tr></tbody></table></div><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-en" data-panel="lt-c026f39f69c09950-0-p-en" data-name="English" aria-controls="lt-c026f39f69c09950-0-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-la" data-panel="lt-c026f39f69c09950-0-p-la" data-name="Latin" aria-controls="lt-c026f39f69c09950-0-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-ar" data-panel="lt-c026f39f69c09950-0-p-ar" data-name="العربية" aria-controls="lt-c026f39f69c09950-0-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-de" data-panel="lt-c026f39f69c09950-0-p-de" data-name="Deutsch" aria-controls="lt-c026f39f69c09950-0-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-es" data-panel="lt-c026f39f69c09950-0-p-es" data-name="Español" aria-controls="lt-c026f39f69c09950-0-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-fr" data-panel="lt-c026f39f69c09950-0-p-fr" data-name="Français" aria-controls="lt-c026f39f69c09950-0-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-hi" data-panel="lt-c026f39f69c09950-0-p-hi" data-name="हिन्दी" aria-controls="lt-c026f39f69c09950-0-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-pt-BR" data-panel="lt-c026f39f69c09950-0-p-pt-BR" data-name="Português" aria-controls="lt-c026f39f69c09950-0-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-ru" data-panel="lt-c026f39f69c09950-0-p-ru" data-name="Русский" aria-controls="lt-c026f39f69c09950-0-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-th-TH" data-panel="lt-c026f39f69c09950-0-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-c026f39f69c09950-0-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-vi" data-panel="lt-c026f39f69c09950-0-p-vi" data-name="Tiếng Việt" aria-controls="lt-c026f39f69c09950-0-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-zh-Hans" data-panel="lt-c026f39f69c09950-0-p-zh-Hans" data-name="简体中文" aria-controls="lt-c026f39f69c09950-0-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-c026f39f69c09950-0-t-zh-Hant" data-panel="lt-c026f39f69c09950-0-p-zh-Hant" data-name="繁體中文" aria-controls="lt-c026f39f69c09950-0-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-c026f39f69c09950-0-p-en" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">let</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">let</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">let</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-la" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">sit</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">sit</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">sit</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">sit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">sit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">sit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">sit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-ar" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">ليكن</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">ليكن</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">ليكن</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">ليكن</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">ليكن</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">ليكن</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">ليكن</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-de" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">sei</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">sei</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">sei</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">sei</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">sei</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">sei</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">sei</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-es" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">sea</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">sea</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">sea</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">sea</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">sea</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">sea</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">sea</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-fr" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">soit</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">soit</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">soit</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">soit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">soit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">soit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">soit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-hi" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">बैठा</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">बैठा</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">बैठा</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">बैठा</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">बैठा</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">बैठा</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">बैठा</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-pt-BR" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">seja</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">seja</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">seja</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">seja</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">seja</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">seja</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">seja</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-ru" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">пусть</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">пусть</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">пусть</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">пусть</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">пусть</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">пусть</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">пусть</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-th-TH" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">กำหนด</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">กำหนด</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">กำหนด</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">กำหนด</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">กำหนด</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">กำหนด</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">กำหนด</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-vi" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">đặt</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">đặt</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">đặt</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">đặt</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">đặt</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">đặt</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">đặt</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-zh-Hans" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">设</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">设</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">设</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">设</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">设</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">设</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">设</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div><div class="fdt-panel" id="lt-c026f39f69c09950-0-p-zh-Hant" role="tabpanel" aria-labelledby="lt-c026f39f69c09950-0-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">設為</span> u64 wide <span class="tok-op">←</span> <span class="tok-nu">255</span> <span class="tok-op">∷</span> u64
+    <span class="tok-kw">設為</span> f32 single <span class="tok-op">←</span> <span class="tok-nu">1.5</span> <span class="tok-op">∷</span> f32
+    <span class="tok-kw">設為</span> u128 big <span class="tok-op">←</span> <span class="tok-nu">1000000</span>
+    <span class="tok-kw">設為</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> narrow
+    <span class="tok-kw">設為</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> wide
+    <span class="tok-kw">設為</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> single
+    <span class="tok-kw">設為</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> big
+}</code></pre></div></div><h4 id="float-methods">Float classification and activations<a class="anchor" href="#float-methods">#</a></h4><p>Every float scalar (<code>f16</code>, <code>bf16</code>, <code>f32</code>, <code>f64</code>, <code>float[S, E, M]</code>, policy/ranged
+floats) exposes zero-argument classification methods <code>.finite()</code>, <code>.infinite()</code>,
+and <code>.nan()</code> (working on host and inside kernels; <code>is finite</code> is retired), plus
+activations <code>.gelu()</code>, <code>.silu()</code>, and <code>.sigmoid()</code> alongside <code>.fma(b, c)</code>,
+<code>.lerp(b, t)</code>, <code>.ldexp(k)</code>, and <code>.rsqrt()</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">int</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-la" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">functio</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">redde</span> datum
-}
+    <span class="tok-kw">let</span> f64 x <span class="tok-op">←</span> <span class="tok-nu">1.5</span>
+    <span class="tok-kw">let</span> f64 n <span class="tok-op">←</span> <span class="tok-kw">NaN</span>
+    <span class="tok-kw">let</span> cf64 z <span class="tok-op">←</span> <span class="tok-nu">3.0</span> <span class="tok-op">+</span> <span class="tok-nu">4.0</span> <span class="tok-op">ⅈ</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(x.finite(), n.nan(), x.silu(), z.abs())
+}</code></pre><h3 id="raw-bits">Raw bits<a class="anchor" href="#raw-bits">#</a></h3><p><code>bits[W]</code> (<code>W ∈ 1..=65535</code>, with power-of-two shorthands <code>b8</code>, <code>b16</code>, <code>b32</code>,
+<code>b64</code>, <code>b128</code>, <code>b256</code>, <code>b512</code>) represents raw bits, not numbers. Every bitwise
+operation (<code>∧ ∨ ⊻ ¬ ⇐ ⇒</code>) operates strictly at width <code>W</code>: shifting by <code>W</code> or
+more produces zero, a negative shift count is <code>E1057</code>, and arithmetic on raw
+bits is refused (<code>E1107</code>). Exact-width scalar bitcasts (<code class="glyph">↦</code>) pair <code>bits[W]</code>
+with <code>signed[W]</code>, <code>unsigned[W]</code>, <code>float[S, E, M]</code>, and <code>decimal[W, S]</code>; a
+mismatched width is <code>E1347</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-<span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">numerus</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-th-TH" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">ฟังก์ชัน</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">คืน</span> datum
-}
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> u32 n <span class="tok-op">←</span> <span class="tok-nu">7</span>
+    <span class="tok-kw">let</span> b32 raw <span class="tok-op">↤</span> n
+    <span class="tok-kw">let</span> u32 back <span class="tok-op">↤</span> raw
 
-<span class="tok-kw">เริ่ม</span> {
-    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">จํานวน</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-zh-Hans" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">函数</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">返回</span> datum
-}
+    <span class="tok-kw">let</span> b8 flags <span class="tok-op">←</span> <span class="tok-nu">0</span>xf0
+    <span class="tok-kw">let</span> b8 low <span class="tok-op">←</span> flags ⇒ <span class="tok-nu">4</span>
+    <span class="tok-kw">let</span> u8 <span class="tok-kw">value</span> <span class="tok-op">↤</span> (flags ∨ low)
 
-<span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">整数</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-zh-Hant" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">函式</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">傳回</span> datum
-}
+    <span class="tok-kw">let</span> f16 h <span class="tok-op">↤</span> <span class="tok-nu">0.1</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(raw, back, <span class="tok-kw">value</span>, h <span class="tok-op">↦</span> f64)
+}</code></pre><h3 id="nullable-types">Nullable types and type aliases<a class="anchor" href="#nullable-types">#</a></h3><p>Nullable values use the explicit union <code>T ∪ none</code> (no <code>T?</code>, <code>E0428</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">type</span> UserId <span class="tok-op">=</span> <span class="tok-kw">int</span>
 
-<span class="tok-kw">入口</span> {
-    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">整數</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-vi" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">hàm</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">trả</span> datum
-}
+<span class="tok-kw">fn</span> find(<span class="tok-kw">string</span> <span class="tok-op">?</span>) <span class="tok-op">→</span> UserId <span class="tok-op">∪</span> <span class="tok-kw">none</span> {
+    <span class="tok-kw">return</span> <span class="tok-kw">null</span>
+}</code></pre><h3 id="interfaces">Generics and interfaces<a class="anchor" href="#interfaces">#</a></h3><p>Functions, <code>class</code>, <code>interface</code>, and <code>type</code> accept <code>&lt;T&gt;</code> parameters (plus
+<code>size N</code>, <code>via P</code>, and numeric constraints <code>&lt;float F&gt;</code>, <code>&lt;signed I&gt;</code>,
+<code>&lt;unsigned U&gt;</code>, <code>&lt;bits B&gt;</code>, <code>&lt;decimal D&gt;</code>). An <code>interface</code> may declare both
+methods and associated <code>const size N</code> constants. A <code>class</code> declaring
+<code>implements</code> must satisfy every method (<code>E0895</code> missing, <code>E0893</code> signature
+mismatch) and every associated size (<code>E0894</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-<span class="tok-kw">bắt_đầu</span> {
-    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">số</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-ar" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">دالة</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">أعد</span> datum
-}
-
-<span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">عدد</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-23d0eddf7694aa41-1-p-hi" role="tabpanel" aria-labelledby="lt-23d0eddf7694aa41-1-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">फलन</span> identitas<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span>(T datum) <span class="tok-op">→</span> T {
-    <span class="tok-kw">लौटाओ</span> datum
-}
-
-<span class="tok-kw">आरंभ</span> {
-    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> seven <span class="tok-op">←</span> identitas<span class="tok-op">&lt;</span><span class="tok-kw">संख्या</span><span class="tok-op">&gt;</span>(<span class="tok-nu">7</span>)
-}</code></pre></div></div><h3 id="interfaces">Interfaces<a class="anchor" href="#interfaces">#</a></h3><p>An <code>interface</code> (la <code>interface</code>) is a contract of methods, and a <code>class</code> that
-says <code>implements</code> (la <code>implements</code>) must keep it. The compiler checks the
-contract: a missing method is <code>SEM010 implet_missing_method</code>, and a method
-whose signature differs from the contract's is
-<code>SEM010 implet_method_signature_mismatch</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">interface</span> Shape {
+<span class="tok-kw">interface</span> Shape {
+    <span class="tok-kw">const</span> <span class="tok-kw">size</span> DIM
     <span class="tok-kw">fn</span> area() <span class="tok-op">→</span> f64
 }
 
 <span class="tok-kw">class</span> Square <span class="tok-kw">implements</span> Shape {
+    <span class="tok-kw">const</span> <span class="tok-kw">size</span> DIM <span class="tok-op">=</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">const</span> f64 UNIT <span class="tok-op">=</span> <span class="tok-nu">1.0</span>
     <span class="tok-kw">let</span> f64 side
 
     <span class="tok-kw">fn</span> area() <span class="tok-op">→</span> f64 {
-        <span class="tok-kw">return</span> <span class="tok-kw">self</span>.side <span class="tok-op">*</span> <span class="tok-kw">self</span>.side
+        <span class="tok-kw">return</span> <span class="tok-kw">self</span>.side <span class="tok-op">*</span> <span class="tok-kw">self</span>.side <span class="tok-op">*</span> Square.UNIT
     }
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> Square sq <span class="tok-op">←</span> Square { side <span class="tok-op">=</span> <span class="tok-nu">3.0</span> }
-    <span class="tok-kw">print</span> sq.area()
-}</code></pre><h3 id="collections">Collections<a class="anchor" href="#collections">#</a></h3><div class="table-scroll"><table><thead><tr><th>Type</th><th>Role</th><th>Sugar</th></tr></thead><tbody><tr><td><code>list&lt;T&gt;</code></td><td>Ordered dynamic collection</td><td><code>lf32</code>, <code>lu32</code></td></tr><tr><td><code>map&lt;K, V&gt;</code></td><td>Key-value map</td><td>—</td></tr><tr><td><code>tensor&lt;T, Figura&gt;</code></td><td>Dense fixed-shape buffer</td><td><code>tf32[4]</code>, <code>ti64[2,3]</code></td></tr><tr><td><code>sparse&lt;T, Figura&gt;</code></td><td>Sparse fixed-shape buffer</td><td><code>sf32[4]</code>, <code>si64[2,3]</code></td></tr><tr><td><code>range</code></td><td>Range type</td><td>—</td></tr><tr><td><code>record&lt;label: T, …&gt;</code></td><td>Labeled record value (en <code>record</code>)</td><td><code>{ label = value }</code></td></tr><tr><td><code>set&lt;T&gt;</code></td><td>Unordered set</td><td>—</td></tr><tr><td><code>iterator&lt;T&gt;</code></td><td>Lazy stream</td><td>—</td></tr><tr><td><code>promise&lt;T&gt;</code></td><td>Async finite result from <code>async</code> functions; <code>promise&lt;T ⇥ E&gt;</code> carries a delayed alternate channel</td><td>—</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">main {
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> nums <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> { <span class="tok-st">"alice"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"bob"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> }
-}</code></pre><h3 id="tensor-types">Tensor types<a class="anchor" href="#tensor-types">#</a></h3><p><code>tensor&lt;T, Figura&gt;</code> is the dense fixed-shape container:</p><div class="table-scroll"><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody><tr><td><code>tensor&lt;T, Figura&gt;</code></td><td>Canonical spelling</td></tr><tr><td><code>tensor&lt;T, []&gt;</code></td><td>Rank-0 (scalar container)</td></tr><tr><td><code>tensor&lt;T, _&gt;</code></td><td>Shape inference hole</td></tr><tr><td><code>tensor&lt;T, [N]&gt;</code></td><td>Rank-1 vector</td></tr><tr><td><code>tensor&lt;T, [N, M]&gt;</code></td><td>Rank-2 matrix</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">main {
-    let tensor<span class="tok-op">&lt;</span>f32, []<span class="tok-op">&gt;</span> scalar <span class="tok-op">←</span> empty
-    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> row <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
-    let int <span class="tok-op">∪</span> none first <span class="tok-op">←</span> row[<span class="tok-nu">0</span>]
-}</code></pre><h3 id="gpu-core-types">GPU core types<a class="anchor" href="#gpu-core-types">#</a></h3><p>These are recognised by the systems lane for GPU and register work.
-Package targets that lack hardware support reject them:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> <span class="tok-kw">half</span>(f16 x) <span class="tok-op">→</span> f16 { <span class="tok-kw">return</span> x }
+    <span class="tok-kw">let</span> Square sq <span class="tok-op">←</span> Square { side <span class="tok-op">←</span> <span class="tok-nu">3.0</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(Square.DIM, sq.area())
+}</code></pre><h3 id="collections">Collections overview<a class="anchor" href="#collections">#</a></h3><div class="table-scroll"><table><thead><tr><th>Type</th><th>Role</th><th>Sugar / Bounded form</th></tr></thead><tbody><tr><td><code>list&lt;T&gt;</code></td><td>Dynamic sequence</td><td><code>lf32</code>, <code>lu32</code>, <code>lb8</code>; bounded <code>list&lt;T, [N]&gt;</code>, <code>list&lt;T, [lo … hi]&gt;</code></td></tr><tr><td><code>map&lt;K, V&gt;</code></td><td>Hash map (<code>ledger</code> for ordered)</td><td>—</td></tr><tr><td><code>set&lt;T&gt;</code></td><td>Unordered set</td><td><code class="glyph">⊂ ⊆ ⊃ ⊇</code> inclusion glyphs</td></tr><tr><td><code>queue&lt;T&gt;</code> / <code>stack&lt;T&gt;</code></td><td>FIFO queue / LIFO stack</td><td><code>queue&lt;T, [N]&gt;</code>, <code>stack&lt;T, [N]&gt;</code></td></tr><tr><td><code>tensor&lt;T, Shape&gt;</code></td><td>Dense shaped buffer</td><td><code>tf32[4]</code>, <code>ti64[2, 3]</code></td></tr><tr><td><code>sparse&lt;T, Shape&gt;</code></td><td>Sparse shaped buffer</td><td><code>sf32[4]</code>, <code>si64[2, 3]</code></td></tr><tr><td><code>vector&lt;T, [N]&gt;</code> / <code>matrix&lt;T, [R, C]&gt;</code></td><td>Register-class value vector / matrix</td><td><code>vf32[4]</code>, <code>mf32[4, 4]</code></td></tr><tr><td><code>words[N]</code> / <code>pages[N]</code></td><td>Fixed word / page storage buffers</td><td>—</td></tr><tr><td><code>range&lt;T[, step]&gt;</code></td><td>First-class range value</td><td><code>0 ‥ 5</code>, <code>0 … 5</code>, <code>0 … 10 step 2</code></td></tr><tr><td><code>record&lt;label: T, …&gt;</code></td><td>Structural labeled value</td><td><code>{ label ← value }</code></td></tr><tr><td><code>iterator&lt;T&gt;</code></td><td>Lazy stream</td><td>produced by <code>generator</code> / <code>async generator</code></td></tr><tr><td><code>promise&lt;T[ ⇥ E]&gt;</code></td><td>Async finite result</td><td>produced by <code>async</code> functions</td></tr></tbody></table></div><h3 id="gpu-core-types">GPU and register core types<a class="anchor" href="#gpu-core-types">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> <span class="tok-kw">half</span>(f16 x) <span class="tok-op">→</span> f16 { <span class="tok-kw">return</span> x }
 
-<span class="tok-kw">fn</span> add(<span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> a, <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> b) <span class="tok-op">→</span> <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> {
+<span class="tok-kw">fn</span> add_mat(<span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> a, <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> b) <span class="tok-op">→</span> <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> {
     <span class="tok-kw">return</span> a.added(b)
 }
 
 <span class="tok-kw">fn</span> swap(<span class="tok-kw">mut</span> <span class="tok-kw">atomic</span><span class="tok-op">&lt;</span>i32<span class="tok-op">&gt;</span> cell, i32 <span class="tok-kw">value</span>) <span class="tok-op">→</span> i32 {
     <span class="tok-kw">return</span> cell.exchange(<span class="tok-kw">value</span>)
-}</code></pre><h3 id="borrow-markers">Borrow markers on types<a class="anchor" href="#borrow-markers">#</a></h3><p>Access markers (<code>ref</code>, <code>mut</code>, <code>own</code>, <code>copy</code>; Latin <code class="kw">de</code>, <code class="kw">varia</code>, <code>penes</code>,
-<code>exemplum</code>) can appear on types in parameter positions to indicate how a value
-is passed. A parameter with no marker is <code>ref</code>:</p><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># shared borrow — caller retains ownership</span>
-fn imprime(ref string label) <span class="tok-op">→</span> void {
+}</code></pre><h3 id="borrow-markers">Three-kind ownership and borrow markers<a class="anchor" href="#borrow-markers">#</a></h3><p>Access markers (<code>ref</code>, <code>mut</code>, <code>own</code>, <code>copy</code>) follow three distinct type kinds:</p><ol><li><strong>Scalars and register-class `vector` / `matrix`</strong> copy on every bind and
+store, and refuse <code>ref</code>, <code>copy</code>, and <code>own</code> with <code>E0739</code>.</li><li><strong>Bounded buffers</strong> (<code>list&lt;T, [N]&gt;</code>, upper-bounded <code>list&lt;T, [lo … hi]&gt;</code>,
+<code>string[N]</code>, <code>ascii[N]</code>, <code>queue&lt;T, [N]&gt;</code>, <code>stack&lt;T, [N]&gt;</code>) never silently
+alias. Reading one from a named place without <code>copy</code>, <code>own</code>, or <code>ref</code> is
+<code>E1666</code> (<code>ref</code> freezes the source until last use, <code>E1535</code>/<code>E1537</code>).</li><li><strong>Aliasing containers</strong> (unbounded <code>list</code>, <code>map</code>, <code>set</code>, <code>tensor</code>, <code>sparse</code>,
+<code>queue</code>, <code>stack</code>, <code>pages[N]</code>) <strong>and `class` instances</strong> alias on unmarked
+binds, enforce deep read-only (<code>E1662</code> when sharing a <code>let</code>/<code>ref</code> value into
+<code>mut</code>), and accept <code>ref</code>, <code>copy</code>, or <code>own</code>.</li></ol><p>At call sites, <code>mut</code> and <code>own</code> must be repeated (<code>E1550</code> if omitted):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> peek_len(<span class="tok-kw">ref</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> xs.length()
 }
 
-<span class="tok-co"># mutable borrow — caller lends mutable access</span>
-fn duplica(mut int value) <span class="tok-op">→</span> void {
-    value <span class="tok-op">←</span> value <span class="tok-op">+</span> <span class="tok-nu">1</span>
+<span class="tok-kw">fn</span> inc(<span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">value</span>) <span class="tok-op">→</span> <span class="tok-kw">void</span> {
+    <span class="tok-kw">value</span> <span class="tok-op">↑</span>
 }
 
-<span class="tok-co"># move — caller gives up ownership</span>
-fn consume(own string buffer) <span class="tok-op">→</span> string {
-    return buffer
+<span class="tok-kw">fn</span> take_buf(<span class="tok-kw">own</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> buf) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> buf.length()
 }
 
-main {
-    mut int n <span class="tok-op">←</span> <span class="tok-nu">1</span>
-    let string s <span class="tok-op">←</span> <span class="tok-st">"salve"</span>
-
-    imprime(s)
-    duplica(mut n)
-    let _ t <span class="tok-op">←</span> consume(own s)
-}</code></pre><p>The call site repeats the <code>mut</code> and <code>own</code> markers (Latin <code class="kw">varia</code> and
-<code>penes</code>): <code>duplica(mut n)</code>, <code>consume(own s)</code>. Leaving one off is
-<code>SEM057 call_marker_missing</code>. A parameter with no marker is <code>ref</code>: the function
-may read it and may not write it.</p><h3 id="copy-resources">What <code>copy</code> will not duplicate<a class="anchor" href="#copy-resources">#</a></h3><p><code>copy</code> makes an independent value, and some values have an identity that cannot
-be duplicated: a channel, which is how a file or other host resource reaches
-Faber, and a class that <code>implements Closable</code>. Since 1.18 a <code>copy</code> of a value that
-reaches one is a compile error, through a field, a collection element, a union
-or a tuple member, and the diagnostic names the member path.
-<code>SEM066 copy_nonduplicable_member</code> here reports <code>Envelope.payload</code>:</p><pre class="faber-code"><code class="lang-faber locale=en outcome=rejects"><span class="tok-kw">class</span> Envelope {
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-nu">1</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> a <span class="tok-op">←</span> peek_len(xs)
+    inc(<span class="tok-kw">mut</span> n)
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> b <span class="tok-op">←</span> take_buf(<span class="tok-kw">own</span> xs)
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § §\n"</span>(a, n, b)
+}</code></pre><h4 id="copy-resources">What <code>copy</code> will not duplicate<a class="anchor" href="#copy-resources">#</a></h4><p>Values with unique resource identity — <code>channel</code> handles and classes
+implementing <code>Closable</code> — cannot be duplicated with <code>copy</code> (<code>E1663</code>), even when
+nested inside a class field or collection:</p><pre class="faber-code"><code class="lang-faber locale=en outcome=rejects"><span class="tok-kw">class</span> Envelope {
     <span class="tok-kw">mut</span> <span class="tok-kw">channel</span> payload
 }
 
 <span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> <span class="tok-kw">channel</span> source <span class="tok-op">←</span> <span class="tok-kw">call</span> <span class="tok-st">'runtime:echo'</span> (<span class="tok-st">"hello"</span>)
-    <span class="tok-kw">let</span> Envelope packet <span class="tok-op">←</span> Envelope { payload <span class="tok-op">=</span> source }
+    <span class="tok-kw">let</span> Envelope packet <span class="tok-op">←</span> Envelope { payload <span class="tok-op">←</span> source }
     <span class="tok-kw">mut</span> Envelope duplicate <span class="tok-op">←</span> <span class="tok-kw">copy</span> packet
-    <span class="tok-kw">print</span> duplicate.payload
-}</code></pre><p>Share the value without <code>copy</code>, or hand the resource over with <code>own</code> where the
-consumer may own it. Deep copies of ordinary classes, lists and maps are
-unchanged.</p><h3 id="comparison-policy">Comparison policy<a class="anchor" href="#comparison-policy">#</a></h3><div class="table-scroll"><table><thead><tr><th>Operator</th><th>Family</th><th>Behaviour</th></tr></thead><tbody><tr><td><code class="glyph">≡</code>, <code class="glyph">≢</code></td><td>Exact equality</td><td>Identical types required; <code>null</code> bypass</td></tr><tr><td><code class="glyph">≅</code>, <code class="glyph">≇</code></td><td>Promoted exact equality</td><td>Numeric widths join, then exact compare</td></tr><tr><td><code class="glyph">≈</code>, <code class="glyph">≉</code></td><td>Fuzzy equality</td><td>Tolerance match — <code>isclose</code> defaults (rel_tol 1e-09); numeric operands only</td></tr><tr><td><code class="glyph">≺</code>, <code class="glyph">≤</code>, <code class="glyph">≻</code>, <code class="glyph">≥</code></td><td>Ordering</td><td>Numeric, instant, scalar text; ASCII <code class="glyph">&lt;</code> and <code class="glyph">&gt;</code> are generic delimiters, not comparisons</td></tr><tr><td><code>within</code></td><td>Range containment</td><td>Numeric in range</td></tr><tr><td><code>between</code></td><td>Collection membership</td><td>Element in collection</td></tr></tbody></table></div><h2 id="variables-and-binding">Variables and binding<a class="anchor" href="#variables-and-binding">#</a></h2><p>Four binding words say how a name is bound, and a dedicated glyph attaches a
-value. The key distinctions are between a fixed name and a writable one, and
-between <code class="glyph">←</code> (runtime flow) and <code class="glyph">=</code> (structural field shape).</p><div class="table-scroll"><table><thead><tr><th>English</th><th>Latin</th><th>Meaning</th></tr></thead><tbody><tr><td><code>let T x ← e</code></td><td><code>let</code></td><td>a fixed name</td></tr><tr><td><code>mut T x ← e</code></td><td><code>mut</code></td><td>re-pointable and writable</td></tr><tr><td><code>ref T x ← e</code></td><td><code>ref</code></td><td>re-pointable and read-only</td></tr><tr><td><code>const T X = e</code></td><td><code>const</code></td><td>a compile-time fact, set with <code class="glyph">=</code></td></tr></tbody></table></div><p>Every binding word writes its type slot. There is no short form: <code>let x ← 3</code>
-is <code>PARSE010 binding_type_slot_required</code>. Write the type, <code>let int x ← 3</code>, or
-write <code class="glyph">_</code> to have it inferred, <code>let _ x ← 3</code>.</p><h3 id="let-fixed-name">let (let) — a fixed name<a class="anchor" href="#let-fixed-name">#</a></h3><p>A <code>let</code> binding cannot be assigned again once it is set. It may be declared
-with or without an initializer; if declared without, it must be assigned
-exactly once before reading. A second assignment is
-<code>SEM020 immutable_second_assignment</code>.</p><pre class="faber-code"><code class="lang-faber">main {
-    let int count <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    let string name <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span>
-    let _ inferred <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-}</code></pre><p>Deferred initialisation:</p><pre class="faber-code"><code class="lang-faber">main {
-    let int factor
+    <span class="tok-kw">let</span> <span class="tok-kw">channel</span> <span class="tok-op">?</span> <span class="tok-op">←</span> duplicate.payload
+}</code></pre><h3 id="comparison-policy">Comparison and inclusion policy<a class="anchor" href="#comparison-policy">#</a></h3><div class="table-scroll"><table><thead><tr><th>Operator</th><th>Family</th><th>Behaviour</th></tr></thead><tbody><tr><td><code class="glyph">≡</code>, <code class="glyph">≢</code></td><td>Exact equality</td><td>Identical types required (structural on comparable classes/unions)</td></tr><tr><td><code class="glyph">≅</code>, <code class="glyph">≇</code></td><td>Promoted exact equality</td><td>Widens compatible numeric widths, then exact compare</td></tr><tr><td><code class="glyph">≈</code>, <code class="glyph">≉</code></td><td>Fuzzy equality</td><td>Tolerance match on floats and shaped <code>tensor</code>/<code>vector</code>/<code>matrix</code> (refused on <code>list</code>, <code>E1263</code>)</td></tr><tr><td><code class="glyph">≺</code>, <code class="glyph">≼</code>, <code class="glyph">≻</code>, <code class="glyph">≽</code></td><td>Ordering</td><td>Numeric, instant, text/char; ASCII <code class="glyph">&lt;</code> <code class="glyph">&gt;</code> are generic delimiters only</td></tr><tr><td><code class="glyph">∈</code>, <code class="glyph">∉</code></td><td>Containment / membership</td><td>Value in range or collection</td></tr><tr><td><code class="glyph">⊂</code>, <code class="glyph">⊆</code>, <code class="glyph">⊃</code>, <code class="glyph">⊇</code></td><td>Inclusion</td><td>Set and unit-step range subset/superset (<code>.subset</code>/<code>.subseteq</code>/<code>.supset</code>/<code>.supseteq</code>)</td></tr><tr><td><code class="glyph">⊏</code>, <code class="glyph">⊑</code>, <code class="glyph">⊐</code>, <code class="glyph">⊒</code></td><td>Shaped all-element compare</td><td>Fused scalar <code>bool</code> across <code>tensor</code>/<code>vector</code>/<code>matrix</code> (<code>.below</code>/<code>.beloweq</code>/<code>.above</code>/<code>.aboveeq</code>)</td></tr></tbody></table></div><h2 id="variables-and-binding">Variables and binding<a class="anchor" href="#variables-and-binding">#</a></h2><div class="table-scroll"><table><thead><tr><th>English</th><th>Latin</th><th>Meaning</th></tr></thead><tbody><tr><td><code>let T x ← e</code></td><td><code>let</code></td><td>Fixed write-once runtime binding (may be deferred and assigned once; second write is <code>E1502</code>)</td></tr><tr><td><code>mut T x ← e</code></td><td><code>mut</code></td><td>Writable runtime binding (<code>var</code> is retired, <code>E0324</code>)</td></tr><tr><td><code>ref T x ← place</code></td><td><code>ref</code></td><td>Read-only reference (aliasing types) or borrowed view (bounded buffers); refused on scalars (<code>E0739</code>)</td></tr><tr><td><code>const T X = e</code></td><td><code>const</code></td><td>Compile-time fact with <code class="glyph">=</code> (module constants and <code>class</code> type-level constants; runtime <code>const T x ← e</code> is <code>E0310</code>)</td></tr></tbody></table></div><p>Every binding writes its type slot (missing it is <code>E0288</code>): write an explicit
+type or <code class="glyph">_</code> to infer it. To discard a positional value without binding a name,
+write the <strong>name hole `?`</strong> (<code>let int ? ← compute()</code>; <code class="glyph">_</code> in a name slot is
+<code>E0323</code>). Shadowing a value literal (<code>true</code>, <code>false</code>, <code>null</code>) warns <code>W0038</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    if true {
-        factor <span class="tok-op">←</span> <span class="tok-nu">10</span>
-    }
-    else {
-        factor <span class="tok-op">←</span> <span class="tok-nu">100</span>
-    }
-
-    print factor
-}</code></pre><h3 id="mut-writable-name">mut (mut) — a writable name<a class="anchor" href="#mut-writable-name">#</a></h3><p>A <code>mut</code> binding can be assigned again, and its value can be written through the
-name. The retired word for this was <code>var</code> (<code>PARSE010 var_retired</code>):</p><pre class="faber-code"><code class="lang-faber">main {
-    mut int count <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    count <span class="tok-op">←</span> count <span class="tok-op">+</span> <span class="tok-nu">1</span>
-    count <span class="tok-op">←</span> count <span class="tok-op">*</span> <span class="tok-nu">2</span>
-}</code></pre><h3 id="inferred-types">Inferred types with <code class="glyph">_</code><a class="anchor" href="#inferred-types">#</a></h3><p><code class="glyph">_</code> in the type slot asks the compiler to infer the type. It works with every
-binding word, and with the deferred form, which is still written with the slot:</p><pre class="faber-code"><code class="lang-faber">main {
-    let _ salve <span class="tok-op">←</span> <span class="tok-st">"Salve"</span>
-    let _ name <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span>
-    let _ x <span class="tok-op">←</span> <span class="tok-nu">42</span>
-
-<span class="tok-co">    # Deferred form</span>
-    let _ label
-    label <span class="tok-op">←</span> <span class="tok-st">"deferred"</span>
-}</code></pre><p>A local may take the name of a value word such as <code>true</code>, <code>false</code> or <code>null</code>.
-The binding shadows the value for the rest of its scope, and the compiler
-warns <code>WARN021 value_literal_shadowing</code> instead of refusing it:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">string</span> <span class="tok-kw">true</span> <span class="tok-op">←</span> <span class="tok-st">"t"</span>
-    <span class="tok-kw">print</span> <span class="tok-kw">true</span>
-}</code></pre><p>This prints <code>t</code>.</p><h3 id="ref-and-const">ref (ref) and const (const)<a class="anchor" href="#ref-and-const">#</a></h3><p><code>ref</code> names a value that can be re-pointed but not written. It is the mode of a
-bare parameter. <code>const</code> is no longer a run-time binding: it declares a
-compile-time fact with <code class="glyph">=</code>, never <code class="glyph">←</code>. A run-time <code>const T x ← e</code> (Latin
-<code>const</code>) is <code>PARSE010 runtime_const_retired</code>; write <code>let</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">const</span> <span class="tok-kw">int</span> LIMIT <span class="tok-op">=</span> <span class="tok-nu">3</span>
+<span class="tok-kw">const</span> <span class="tok-kw">int</span> LIMIT <span class="tok-op">=</span> <span class="tok-nu">3</span>
 
 <span class="tok-kw">fn</span> <span class="tok-kw">first</span>(<span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
     <span class="tok-kw">ref</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> view <span class="tok-op">←</span> xs
@@ -260,411 +243,247 @@ compile-time fact with <code class="glyph">=</code>, never <code class="glyph">�
     <span class="tok-kw">let</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-nu">4</span>
     <span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-nu">0</span>
     <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-kw">total</span> <span class="tok-op">+</span> n
-    <span class="tok-kw">print</span> <span class="tok-kw">first</span>([<span class="tok-nu">5</span>, <span class="tok-nu">6</span>]), LIMIT, <span class="tok-kw">total</span>
-}</code></pre><h3 id="runtime-binding-vs-structural-definition">Runtime binding vs structural definition<a class="anchor" href="#runtime-binding-vs-structural-definition">#</a></h3><p>Faber splits what most languages collapse into <code class="glyph">=</code>:</p><div class="table-scroll"><table><thead><tr><th>Glyph</th><th>Role</th><th>Use for</th></tr></thead><tbody><tr><td><code class="glyph">←</code></td><td>Runtime flow</td><td>Initial binding, reassignment, mutation</td></tr><tr><td><code class="glyph">=</code></td><td>Structural shape</td><td>Field names inside literals and metadata</td></tr></tbody></table></div><pre class="faber-code"><code class="lang-faber">class Point {
-    let int x
-    let int y
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-op">?</span> <span class="tok-op">←</span> <span class="tok-kw">first</span>([<span class="tok-nu">1</span>, <span class="tok-nu">2</span>])
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § §\n"</span>(<span class="tok-kw">first</span>([<span class="tok-nu">5</span>, <span class="tok-nu">6</span>]), LIMIT, <span class="tok-kw">total</span>)
+}</code></pre><h3 id="runtime-binding-vs-structural-definition">Runtime construction (<code class="glyph">←</code> / <code class="glyph">↤</code>) vs compile-time facts (<code class="glyph">=</code>)<a class="anchor" href="#runtime-binding-vs-structural-definition">#</a></h3><p>Runtime bindings, stores, and construction literals use <code class="glyph">←</code> (or <code class="glyph">↤</code> when
+converting into the field's declared type); <code class="glyph">=</code> states compile-time facts such
+as constants, type aliases, enum members, and field defaults:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">class</span> Point {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> x <span class="tok-op">=</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> y <span class="tok-op">=</span> <span class="tok-nu">0</span>
 }
 
-main {
-<span class="tok-co">    # Runtime: ← attaches a value to a name at execution time</span>
-    mut int count <span class="tok-op">←</span> <span class="tok-nu">0</span>
-    mut string label <span class="tok-op">←</span> <span class="tok-st">"ready"</span>
-    count <span class="tok-op">←</span> count <span class="tok-op">+</span> <span class="tok-nu">1</span>
+<span class="tok-kw">fn</span> make_point() <span class="tok-op">→</span> Point {
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">count</span> <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">count</span> <span class="tok-op">↑</span>
+    <span class="tok-kw">return</span> Point { x <span class="tok-op">←</span> <span class="tok-nu">10</span> <span class="tok-op">+</span> <span class="tok-kw">count</span>, y <span class="tok-op">←</span> <span class="tok-nu">20</span> }
+}</code></pre><h3 id="ex-field-extraction">Field extraction (<code>from</code>)<a class="anchor" href="#ex-field-extraction">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-<span class="tok-co">    # Structural: = defines field values inside a type literal</span>
-    let _ p <span class="tok-op">←</span> Point { x <span class="tok-op">=</span> <span class="tok-nu">10</span>, y <span class="tok-op">=</span> <span class="tok-nu">20</span> }
-}</code></pre><h3 id="ex-field-extraction">Field extraction (<code>from</code>)<a class="anchor" href="#ex-field-extraction">#</a></h3><p><code>from</code> extracts fields from a value into local bindings:</p><pre class="faber-code"><code class="lang-faber">class Persona {
-    let string nomen
-    let int aetas
-}
-
-main {
-    let _ p <span class="tok-op">←</span> Persona { nomen <span class="tok-op">=</span> <span class="tok-st">"Marcus"</span>, aetas <span class="tok-op">=</span> <span class="tok-nu">30</span> }
-    let string nomen <span class="tok-op">←</span> p.nomen
-    let int aetas <span class="tok-op">←</span> p.aetas
-<span class="tok-co">    # prints "Marcus"</span>
-    print nomen
-}</code></pre><h3 id="postfix-increment-and-decrement">Mutable numeric updates<a class="anchor" href="#postfix-increment-and-decrement">#</a></h3><p>Use binary <code class="glyph">+</code> and <code class="glyph">-</code> with runtime assignment <code class="glyph">←</code> to update mutable
-<code>int</code> places. Both operators take two operands; they are not postfix
-statements:</p><pre class="faber-code"><code class="lang-faber">main {
-    mut int i <span class="tok-op">←</span> <span class="tok-nu">0</span>
-<span class="tok-co">    # i becomes 1</span>
-    i <span class="tok-op">←</span> i <span class="tok-op">+</span> <span class="tok-nu">1</span>
-<span class="tok-co">    # i becomes 0</span>
-    i <span class="tok-op">←</span> i <span class="tok-op">-</span> <span class="tok-nu">1</span>
-}</code></pre><h2 id="collections-2">Collections<a class="anchor" href="#collections-2">#</a></h2><p>Faber has several compiler-owned collection types. Their canonical methods
-live in the compiler, not in the standard library.</p><h3 id="lista">Lista — ordered dynamic collection<a class="anchor" href="#lista">#</a></h3><pre class="faber-code"><code class="lang-faber">main {
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> empty <span class="tok-op">←</span> empty
-    let _ numbers <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>, <span class="tok-nu">5</span>]
-    let _ names <span class="tok-op">←</span> [<span class="tok-st">"Marcus"</span>, <span class="tok-st">"Julia"</span>, <span class="tok-st">"Gaius"</span>]
-    let _ nested <span class="tok-op">←</span> [[<span class="tok-nu">1</span>, <span class="tok-nu">2</span>], [<span class="tok-nu">3</span>, <span class="tok-nu">4</span>]]
-}</code></pre><p>Spread with <code>spread</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> a <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> b <span class="tok-op">←</span> [<span class="tok-nu">4</span>, <span class="tok-nu">5</span>, <span class="tok-nu">6</span>]
-    let _ combined <span class="tok-op">←</span> [spread a, spread b]
-    let _ headed <span class="tok-op">←</span> [<span class="tok-nu">0</span>, spread a, <span class="tok-nu">99</span>]
-}</code></pre><p>Key methods: <code>length</code>, <code>get</code>, <code>append</code>, <code>extend</code>, <code>find</code>, <code>sum</code>, <code>first</code>,
-<code>last</code>, <code>take</code>, <code>slice</code>.</p><p><code>xs.extend(ys)</code> appends every element of another list of the same element type,
-in order and in place; the argument is read once first, so a list can extend
-itself. <code>xs.find(T x ∴ predicate)</code> (la <code>reperta</code>) returns the first element
-where the predicate holds as <code>T ∪ none</code>, calling the predicate left to right and
-stopping at the first match. Since 1.17.</p><p><code>take(n)</code> and <code>slice(a, b)</code> are checked windows. A window that runs past the
-end of the list is reported, not clamped, so both are failable: outside
-<code>main</code> the call needs a handler (a <code class="glyph">⊥</code> recovery value, a <code>do { } catch</code>, or a
-failable enclosing function), or it is <code>SEM011 failable_call_requires_handler</code>.
-Inside <code>main</code> an unhandled failure ends the program with <code>take_out_of_range</code>
-or <code>slice_out_of_range</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> head(<span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs, <span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> {
-    <span class="tok-kw">return</span> xs.take(n) ⊥ xs
+<span class="tok-kw">class</span> Person {
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> <span class="tok-kw">name</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> age
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>, <span class="tok-nu">5</span>]
-    <span class="tok-kw">print</span> head(xs, <span class="tok-nu">2</span>)
-    <span class="tok-kw">print</span> head(xs, <span class="tok-nu">9</span>)
-    <span class="tok-kw">print</span> xs.slice(<span class="tok-nu">1</span>, <span class="tok-nu">3</span>) ⊥ []
-}</code></pre><p>This prints <code>[1, 2]</code>, <code>[1, 2, 3, 4, 5]</code> and <code>[2, 3]</code>. Before 1.15 the second
-call clamped silently; it now falls back to <code>xs</code> because the window failed.
-The runner, Rust, TypeScript and Python all check windows this way (generated
-TypeScript and Python clamped until 1.16).</p><h3 id="bounded-lists">Bounded lists — <code>size</code><a class="anchor" href="#bounded-lists">#</a></h3><p>A list can carry a length limit in its type. The limit is written after <code>size</code>
-(la <code>size</code>): <code>list&lt;int, size 4&gt;</code> holds at most four elements. A bare
-<code>list&lt;int, 4&gt;</code> is retired by name (<code>SEM008 list_count_needs_size</code>), and so is a
-bare <code>lo‥hi</code> range, which bounds a value rather than a count. The same rule
-covers every bounded container: <code>vector&lt;f32, size 4&gt;</code> (the <code>vf32[4]</code> sugar is
-unchanged), <code>queue&lt;int, size 4&gt;</code>, <code>stack&lt;int, size 4&gt;</code>, <code>string&lt;size 8&gt;</code> and
-<code>ascii&lt;size 8&gt;</code> (<code>SEM008 vector_width_needs_size</code>, <code>SEM008 capacity_needs_size</code>).</p><p>A range after <code>size</code> bounds the length. <code class="glyph">‥</code> leaves the upper bound out and <code class="glyph">…</code>
-includes it, so <code>list&lt;int, size 2 ‥ 5&gt;</code> holds two to four elements and
-<code>list&lt;int, size 1…∞&gt;</code> is never empty: <code>first</code> and <code>last</code> return plain values.
-Growing past the maximum or removing below the minimum reports on the error
-channel. <code>list&lt;int, size 3&gt;</code> and <code>list&lt;int, size 0…3&gt;</code> are the same type.</p><p>A short list literal takes the capacity of the cell it is stored into, whether
-the cell is a variable, a field or a call argument: <code>[1, 2]</code> stored into
-<code>list&lt;int, size 0…3&gt;</code> is a list with room for three. A literal longer than the
-maximum is refused by name.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-<span class="tok-co">    # Never empty: first and last are plain ints.</span>
-    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, <span class="tok-kw">size</span> <span class="tok-nu">1</span><span class="tok-op">…</span><span class="tok-op">∞</span><span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
-    <span class="tok-kw">print</span> xs.<span class="tok-kw">first</span>()
-    <span class="tok-kw">print</span> xs.last()
-    <span class="tok-kw">print</span> xs.length()
-    xs.append(<span class="tok-nu">4</span>)
-    <span class="tok-kw">print</span> xs
+    <span class="tok-kw">let</span> Person p <span class="tok-op">←</span> Person { <span class="tok-kw">name</span> <span class="tok-op">←</span> <span class="tok-st">"Marcus"</span>, age <span class="tok-op">←</span> <span class="tok-nu">30</span> }
+    <span class="tok-kw">from</span> p <span class="tok-kw">let</span> <span class="tok-kw">name</span>, age
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ (§)\n"</span>(<span class="tok-kw">name</span>, age)
+}</code></pre><h3 id="postfix-increment-and-decrement">Postfix increment and decrement (<code class="glyph">↑</code> / <code class="glyph">↓</code>)<a class="anchor" href="#postfix-increment-and-decrement">#</a></h3><p>Mutable numeric bindings support the postfix statements <code>i ↑</code> (increment by 1)
+and <code>i ↓</code> (decrement by 1) alongside explicit <code>i ← i + 1</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-<span class="tok-co">    # Lengths 2 to 4: the fifth push does not fit.</span>
-    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, <span class="tok-kw">size</span> <span class="tok-nu">2</span> ‥ <span class="tok-nu">5</span><span class="tok-op">&gt;</span> ys <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">int</span> i <span class="tok-op">←</span> <span class="tok-nu">0</span>
+    i <span class="tok-op">↑</span>
+    i <span class="tok-op">↑</span>
+    i <span class="tok-op">↓</span>
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(i))
+}</code></pre><h2 id="collections-2">Collections<a class="anchor" href="#collections-2">#</a></h2><h3 id="lista"><code>list&lt;T&gt;</code> — ordered sequence<a class="anchor" href="#lista">#</a></h3><p>Create empty lists with <code>empty</code> and an explicit type (<code>E1339</code> on <code>let _ xs ← empty</code>),
+or spread existing lists with <code>spread</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> head(<span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs, <span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> {
+    <span class="tok-kw">return</span> xs.take(n) <span class="tok-op">⊥</span> xs
+}
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> a <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> b <span class="tok-op">←</span> [<span class="tok-nu">4</span>, <span class="tok-nu">5</span>]
+    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> combined <span class="tok-op">←</span> [<span class="tok-kw">spread</span> a, <span class="tok-kw">spread</span> b]
+    combined.insert(<span class="tok-nu">0</span>, <span class="tok-nu">0</span>)
+    combined.swap(<span class="tok-nu">0</span>, <span class="tok-nu">1</span>)
+
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> idx <span class="tok-op">←</span> combined.bisect(<span class="tok-nu">3</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-op">∪</span> <span class="tok-kw">none</span> pos <span class="tok-op">←</span> combined.position((<span class="tok-kw">int</span> x) <span class="tok-op">→</span> <span class="tok-kw">bool</span> <span class="tok-op">∴</span> x <span class="tok-op">≡</span> <span class="tok-nu">4</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> <span class="tok-kw">order</span> <span class="tok-op">←</span> combined.argsort<span class="tok-op">&lt;</span><span class="tok-kw">via</span> <span class="tok-kw">desc</span><span class="tok-op">&gt;</span>()
+    <span class="tok-kw">let</span> _ top <span class="tok-op">←</span> combined.topk(<span class="tok-nu">2</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span><span class="tok-op">&gt;</span> <span class="tok-kw">words</span> <span class="tok-op">←</span> [<span class="tok-st">"alpha"</span>, <span class="tok-st">"beta"</span>, <span class="tok-st">"gamma"</span>]
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> joined <span class="tok-op">←</span> <span class="tok-kw">words</span>.join(<span class="tok-st">", "</span>)
+
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § § § §\n"</span>(head(combined, <span class="tok-nu">2</span>), idx, pos, <span class="tok-kw">order</span>, top, joined)
+}</code></pre><p>Key <code>list&lt;T&gt;</code> operations:</p><ul><li><strong>Three reads:</strong> <code>xs[i]</code> traps fatally out of range, <code>xs.get(i)</code> returns
+<code>T ∪ none</code>, <code>xs.at(i)</code> reports on <code class="glyph">⇥</code> (discharged automatically when proven
+in bounds by guards or loop bounds).</li><li><strong>Checked windows:</strong> <code>xs.take(n)</code>, <code>xs.take_last(n)</code>, <code>xs.drop(n)</code>, and
+<code>xs.slice(a, b)</code> report out-of-range bounds on <code class="glyph">⇥</code> (<code>E1137</code> if unhandled
+outside <code>main</code>); <code>xs[a ‥ b]</code> is the unchecked fatal window.</li><li><strong>Search &amp; selection:</strong> <code>xs.find(pred)</code>, <code>xs.position(pred)</code>, <code>xs.bisect(v)</code>
+/ <code>xs.bisect&lt;via upper&gt;(v)</code>, <code>xs.argsort()</code> / <code>xs.argsort&lt;via desc&gt;()</code>, and
+<code>xs.topk(k)</code> / <code>xs.topk&lt;via asc&gt;(k)</code>.</li><li><strong>Mutation &amp; joining:</strong> <code>xs.append(v)</code>, <code>xs.extend(ys)</code>, <code>xs.insert(i, v)</code>,
+<code>xs.swap(i, j)</code>, <code>xs.sort()</code> / <code>xs.sorted()</code>, and <code>list&lt;string&gt;.join(sep)</code>
+(linear <code>O(total_len)</code> string join).</li></ul><h3 id="bounded-lists">Bounded lists and containers — <code>[N]</code><a class="anchor" href="#bounded-lists">#</a></h3><p>All bounded containers write their capacity in <strong>brackets</strong> (<code>list&lt;T, [N]&gt;</code>,
+<code>list&lt;T, [lo … hi]&gt;</code>, <code>string[N]</code>, <code>ascii[N]</code>, <code>queue&lt;T, [N]&gt;</code>, <code>stack&lt;T, [N]&gt;</code>,
+<code>vector&lt;T, [N]&gt;</code>, <code>words[N]</code>, <code>pages[N]</code>; bare angle counts are <code>E0594</code> /
+<code>E0657</code> / <code>E0783</code>). Capacity inference uses <code class="glyph">[_]</code>.</p><ul><li><code>list&lt;int, [4]&gt;</code> holds <code>0 … 4</code> elements.</li><li><code>list&lt;int, [2 ‥ 5]&gt;</code> holds 2 to 4 elements; <code>list&lt;int, [1 … ∞]&gt;</code> is never
+empty, so <code>.first()</code> and <code>.last()</code> return plain <code>int</code>.</li><li>Growing past the maximum or removing below the minimum reports on <code class="glyph">⇥</code>.</li></ul><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> test_bounds() <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, [<span class="tok-nu">2</span> <span class="tok-op">‥</span> <span class="tok-nu">5</span>]<span class="tok-op">&gt;</span> ys <span class="tok-op">←</span> [<span class="tok-nu">10</span>, <span class="tok-nu">20</span>]
     <span class="tok-kw">do</span> {
         ys.append(<span class="tok-nu">30</span>)
         ys.append(<span class="tok-nu">40</span>)
         ys.append(<span class="tok-nu">50</span>)
-        <span class="tok-kw">print</span> <span class="tok-st">"unreachable"</span>
+        <span class="tok-kw">return</span> <span class="tok-st">"unreachable"</span>
     }
     <span class="tok-kw">catch</span> err {
-        <span class="tok-kw">print</span> <span class="tok-st">"full: §"</span>(err)
+        <span class="tok-kw">return</span> <span class="tok-st">"full: §"</span>(err)
     }
-    <span class="tok-kw">print</span> ys
+}
 
-<span class="tok-co">    # A short literal takes the cell's capacity.</span>
-    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, <span class="tok-kw">size</span> <span class="tok-nu">0</span><span class="tok-op">…</span><span class="tok-nu">3</span><span class="tok-op">&gt;</span> pair <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
-    <span class="tok-kw">print</span> pair
-}</code></pre><p>This prints <code>1</code>, <code>3</code>, <code>3</code>, <code>[1, 2, 3, 4]</code>, then `full: list length range: push
-past the maximum<code class="glyph">, </code>[10, 20, 30, 40]<code> and </code>[1, 2]`.</p><h3 id="tabula">Tabula — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber">main {
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> { <span class="tok-st">"alice"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"bob"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> }
-}</code></pre><p>The <code class="glyph">:</code> there is not map syntax. A bare <code class="glyph">{ … }</code> with quoted keys and <code class="glyph">:</code> is
-<a href="#inline-json">inline JSON</a> — a compile-time <code class="typ">json</code> document. Declaring the
-binding as a <code>map</code> ascribes that document to a map type, which lowers it to
-a real constant map.</p><p>Faber's own key-value shape uses <code class="glyph">=</code>: on a named type, <code>Point { x = 10 }</code>, or
-with no type name as a <a href="#record">record</a>, <code>{ x = 10 }</code>. A record is a value
-with labeled, read-only fields, not a map: it has no keys to look up at run
-time.</p><p>For a map you build up rather than declare whole, start from <code>empty</code> and
-assign by key:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> <span class="tok-kw">map</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span>, <span class="tok-kw">int</span><span class="tok-op">&gt;</span> puncta <span class="tok-op">←</span> <span class="tok-kw">empty</span>
-    puncta[<span class="tok-st">"alpha"</span>] <span class="tok-op">←</span> <span class="tok-nu">1</span>
-    puncta[<span class="tok-st">"beta"</span>] <span class="tok-op">←</span> <span class="tok-nu">2</span>
-    <span class="tok-kw">print</span> puncta.length()
-}</code></pre><h3 id="record">Records — labeled values<a class="anchor" href="#record">#</a></h3><p>A record is a value made of labeled fields. The English type word is
-<code>record</code> (Latin <code>ratio</code>). Fields are read by label, never by position, and a
-record is not a class: two record types are the same when they have the same
-labels with exactly the same field types, in any order.</p><p>A bare <code>{ label = value }</code> in a cell with no declared type is a record whose
-fields take their default types; <code>record&lt;*&gt;</code> names that type. A record prints
-like a class value without the type name, in the order the fields were
-written. A destructuring <code>rest</code> binding of a typed record is a record of the
-fields that were not named.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">record</span><span class="tok-op">&lt;</span>x<span class="tok-op">:</span> f64, y<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">&gt;</span> typed <span class="tok-op">←</span> <span class="tok-kw">record</span><span class="tok-op">&lt;</span>x<span class="tok-op">:</span> f64, y<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">&gt;</span> { x <span class="tok-op">=</span> <span class="tok-nu">1.5</span>, y <span class="tok-op">=</span> <span class="tok-nu">2</span> }
-    <span class="tok-kw">let</span> _ point <span class="tok-op">←</span> { x <span class="tok-op">=</span> <span class="tok-nu">1.5</span>, y <span class="tok-op">=</span> <span class="tok-nu">2</span> }
-    <span class="tok-kw">print</span> typed.x
-    <span class="tok-kw">print</span> point
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, [<span class="tok-nu">1</span> <span class="tok-op">…</span> <span class="tok-op">∞</span>]<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+    xs.append(<span class="tok-nu">4</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, [<span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> pair <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(xs.<span class="tok-kw">first</span>(), xs.last(), test_bounds(), pair)
+}</code></pre><h3 id="tabula"><code>map&lt;K, V&gt;</code> — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    <span class="tok-kw">let</span> {x, <span class="tok-kw">rest</span> others} <span class="tok-op">←</span> typed
-    <span class="tok-kw">print</span> x
-    <span class="tok-kw">print</span> others
-}</code></pre><p>This prints <code>1.5</code>, <code>{ x = 1.5, y = 2 }</code>, <code>1.5</code> and <code>{ y = 2 }</code>.</p><p>Records are values, so their fields are read-only. Writing through a field is
-<code>SEM020 assignment_to_fixum_field</code>, even when the binding is <code>mut</code>; build a
-new record, or use a class with a <code>mut</code> field.</p><pre class="faber-code"><code class="lang-faber locale=en outcome=rejects"><span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> _ point <span class="tok-op">←</span> { x <span class="tok-op">=</span> <span class="tok-nu">1.5</span>, y <span class="tok-op">=</span> <span class="tok-nu">2</span> }
-    point.x <span class="tok-op">←</span> <span class="tok-nu">3.0</span>
-}</code></pre><h3 id="tensor">Tensor — dense fixed-shape buffer<a class="anchor" href="#tensor">#</a></h3><pre class="faber-code"><code class="lang-faber">main {
-    let tensor<span class="tok-op">&lt;</span>f32, []<span class="tok-op">&gt;</span> scalar <span class="tok-op">←</span> empty
-    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> row <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
-    let int <span class="tok-op">∪</span> none first <span class="tok-op">←</span> row[<span class="tok-nu">0</span>]
-}</code></pre><p>Tensor sugar (numeric-heavy code):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> tf32[<span class="tok-nu">4</span>] lanes <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>] ↦ tf32[<span class="tok-nu">4</span>]
-}</code></pre><p>A rank-1 tensor takes a range in brackets and gives that window as a new
-tensor. A literal range that falls outside a literal shape is
-<code>SEM011 index_provably_out_of_bounds</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> tf32[<span class="tok-nu">6</span>] v <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>] ↦ tf32[<span class="tok-nu">6</span>]
-    <span class="tok-kw">let</span> tf32[<span class="tok-nu">3</span>] mid <span class="tok-op">←</span> v[<span class="tok-nu">1</span>‥<span class="tok-nu">4</span>]
-    <span class="tok-kw">print</span> mid
-}</code></pre><p>This prints <code>[2.0, 3.0, 4.0]</code>.</p><p>A matrix reads and writes one element by row and column with a double
-bracket, <code>m[[row, col]]</code>, and the coordinates may be computed. The method
-forms follow the three list reads: <code>m.get([r, c])</code> gives <code>none</code> for a
-coordinate outside the shape, <code>m.at([r, c])</code> reports it on the error channel,
-and <code>m.set([r, c], v)</code> stores. A literal coordinate that is provably outside
-the shape is refused at compile time.</p><p>A vector and a matrix are values, so <code class="glyph">←</code> copies them. Since 1.18 every target
-agrees: a write through the copy never reaches the original. There is no storage
-for a marker to name, so <code>ref</code> over a vector is refused
-(<code>SEM008 scalar_access_marker</code>).</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> vf32[<span class="tok-nu">3</span>] a <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>] ↦ vf32[<span class="tok-nu">3</span>]
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">map</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span>, <span class="tok-kw">int</span><span class="tok-op">&gt;</span> fixed <span class="tok-op">←</span> { <span class="tok-st">"alice"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"bob"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> }
+    <span class="tok-kw">mut</span> <span class="tok-kw">map</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span>, <span class="tok-kw">int</span><span class="tok-op">&gt;</span> built <span class="tok-op">←</span> <span class="tok-kw">empty</span>
+    built[<span class="tok-st">"alpha"</span>] <span class="tok-op">←</span> <span class="tok-nu">1</span>
+    built[<span class="tok-st">"beta"</span>] <span class="tok-op">←</span> <span class="tok-nu">2</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(fixed.length(), built.length())
+}</code></pre><h3 id="record">Records — labeled values &amp; <code>record ↔ class</code> conversion<a class="anchor" href="#record">#</a></h3><p>A <code>record&lt;x: f64, y: int&gt;</code> (Latin <code>ratio</code>) is an immutable structural value
+compared by label and value regardless of field order (writing a record field is
+<code>E1500</code>). A bare <code>{ x ← 1.5, y ← 2 }</code> without an expected type infers a record.</p><p>A <code>record</code> and a <code>class</code> with the <strong>exact same field labels and types</strong> convert
+bidirectionally field by field with <code class="glyph">↦</code> or <code class="glyph">↤</code> (regardless of label order;
+mismatched field sets report <code>E1404</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">class</span> Coord {
+    <span class="tok-kw">let</span> f64 x
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> y
+}
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">record</span><span class="tok-op">&lt;</span>x<span class="tok-op">:</span> f64, y<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">&gt;</span> rec <span class="tok-op">←</span> { x <span class="tok-op">←</span> <span class="tok-nu">1.5</span>, y <span class="tok-op">←</span> <span class="tok-nu">2</span> }
+    <span class="tok-kw">let</span> Coord c <span class="tok-op">↤</span> rec
+    <span class="tok-kw">let</span> <span class="tok-kw">record</span><span class="tok-op">&lt;</span>y<span class="tok-op">:</span> <span class="tok-kw">int</span>, x<span class="tok-op">:</span> f64<span class="tok-op">&gt;</span> back <span class="tok-op">↤</span> c
+    <span class="tok-kw">let</span> {x, <span class="tok-kw">rest</span> others} <span class="tok-op">←</span> rec
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(c.x, back, x, others)
+}</code></pre><h3 id="tensor"><code>tensor</code>, <code>vector</code>, and <code>matrix</code><a class="anchor" href="#tensor">#</a></h3><p>Tensors (<code>tensor&lt;T, […]&gt;</code>, sugar <code>tf32[4]</code>) are dense fixed-shape buffers;
+<code>vector&lt;T, [N]&gt;</code> (<code>vf32[4]</code>) and <code>matrix&lt;T, [R, C]&gt;</code> (<code>mf32[2, 2]</code>) are
+register-class value types that copy on <code class="glyph">←</code> and refuse <code>ref</code>/<code>copy</code>/<code>own</code>
+(<code>E0739</code>). Provably out-of-bounds literal indices report <code>E1167</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> tf32[<span class="tok-nu">6</span>] v <span class="tok-op">↤</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>, <span class="tok-nu">5.0</span>, <span class="tok-nu">6.0</span>]
+    <span class="tok-kw">let</span> tf32[<span class="tok-nu">3</span>] mid <span class="tok-op">←</span> v[<span class="tok-nu">1</span> <span class="tok-op">‥</span> <span class="tok-nu">4</span>]
+
+    <span class="tok-kw">let</span> vf32[<span class="tok-nu">3</span>] a <span class="tok-op">↤</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>]
     <span class="tok-kw">mut</span> vf32[<span class="tok-nu">3</span>] b <span class="tok-op">←</span> a
     b[<span class="tok-nu">0</span>] <span class="tok-op">←</span> <span class="tok-nu">9.0</span>
-    <span class="tok-kw">print</span> a[<span class="tok-nu">0</span>]
-    <span class="tok-kw">print</span> b[<span class="tok-nu">0</span>]
-}</code></pre><p>This prints <code>1.0</code> and <code>9.0</code>.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> m <span class="tok-op">←</span> [[<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>], [<span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>]] ↦ <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
+
+    <span class="tok-kw">mut</span> <span class="tok-kw">matrix</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> m <span class="tok-op">↤</span> [[<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>], [<span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>]]
     <span class="tok-kw">let</span> <span class="tok-kw">int</span> row <span class="tok-op">←</span> <span class="tok-nu">1</span>
-    <span class="tok-kw">print</span> m[[<span class="tok-nu">0</span>, <span class="tok-nu">1</span>]]
     m[[row, <span class="tok-nu">0</span>]] <span class="tok-op">←</span> <span class="tok-nu">7.5</span>
-    <span class="tok-kw">print</span> m.get([row, <span class="tok-nu">1</span>]) <span class="tok-kw">coalesce</span> <span class="tok-nu">0.0</span>
-    <span class="tok-kw">print</span> m.<span class="tok-kw">at</span>([row, <span class="tok-nu">1</span>]) ⊥ <span class="tok-nu">0.0</span>
-    <span class="tok-kw">print</span> m
-}</code></pre><p>This prints <code>2.0</code>, <code>0.0</code>, <code>4.0</code> and <code>[[1.0, 2.0], [7.5, 4.0]]</code>. A bracket
-range on a vector or a matrix slices to a vector or a matrix, and <code class="glyph">↦</code>
-converts between tensors, vectors and matrices of the same shape.</p><p>Known issue in 1.18: element access runs on <code>faber run</code>, but generated Rust
-does not compile it yet, and the Swift and LLVM targets refuse it by name rather
-than approximate it.</p><p>Reductions (<code>reduce via</code>), ordered scans (<code>scan via</code>) and edge policies
-(<code>.edge&lt;clamp&gt;()</code>) are covered in <a href="/en-US/language/tensor-compute.html">Tensor computation</a>.</p><p>Key methods: <code>reshape</code>, <code>get</code>, <code>set</code>, <code>create</code>, <code>tensor.structa</code> (Latin
-namespace lookup, not a receiver method), plus elementwise
-<code>added</code>/<code>subtract</code>/<code>multiply</code>/<code>divide</code>/<code>negate</code>, matrix multiplication
-(<code>matmul</code>), and reductions (<code>sum</code>, <code>mean</code>).</p><h3 id="sparsa">Sparsa — sparse fixed-shape buffer<a class="anchor" href="#sparsa">#</a></h3><p>The English spelling is <code>sparse</code> (since 1.15; an English file that writes
-the Latin <code>sparsa</code> is <code>PARSE040 wrong_locale_type</code>).</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> <span class="tok-kw">sparse</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> <span class="tok-kw">sparse</span> <span class="tok-op">←</span> <span class="tok-kw">empty</span>
-    <span class="tok-kw">sparse</span>.<span class="tok-kw">set</span>([<span class="tok-nu">0</span>, <span class="tok-nu">1</span>], <span class="tok-nu">4.0</span>)
-    <span class="tok-kw">sparse</span>.<span class="tok-kw">set</span>([<span class="tok-nu">1</span>, <span class="tok-nu">2</span>], <span class="tok-nu">9.0</span>)
+    <span class="tok-kw">let</span> f32 cell <span class="tok-op">←</span> m.get([row, <span class="tok-nu">1</span>]) <span class="tok-kw">coalesce</span> <span class="tok-nu">0.0</span>
+    <span class="tok-kw">let</span> f32 checked <span class="tok-op">←</span> m.<span class="tok-kw">at</span>([row, <span class="tok-nu">1</span>]) <span class="tok-op">⊥</span> <span class="tok-nu">0.0</span>
 
-<span class="tok-co">    # get returns the stored value, here 4.0</span>
-    <span class="tok-kw">print</span> <span class="tok-kw">sparse</span>.get([<span class="tok-nu">0</span>, <span class="tok-nu">1</span>])
-<span class="tok-co">    # count of stored entries</span>
-    <span class="tok-kw">print</span> <span class="tok-kw">sparse</span>.count_nonzero()
-}</code></pre><p>Conversion between dense and sparse:</p><pre class="faber-code"><code class="lang-faber">main {
-    let tf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] dense <span class="tok-op">←</span> [[<span class="tok-nu">1.0</span>, <span class="tok-nu">0.0</span>], [<span class="tok-nu">0.0</span>, <span class="tok-nu">2.0</span>]] ↦ tensor<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
-    let sf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] sparse <span class="tok-op">←</span> dense ↦ sparse<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
-    let tf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] roundtrip <span class="tok-op">←</span> sparse ↦ tensor<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
-}</code></pre><h3 id="cursors">Cursors — lazy streams<a class="anchor" href="#cursors">#</a></h3><p><code>iterator&lt;T&gt;</code> is a lazy stream type. Created from collection iterators,
-receive views, or generator functions. Consumed via <code>for from</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    let _ items <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>]
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § § § §\n"</span>(mid, a[<span class="tok-nu">0</span>], b[<span class="tok-nu">0</span>], cell, checked, m)
+}</code></pre><p>This prints <code>[2.0, 3.0, 4.0] 1.0 9.0 4.0 4.0 [[1.0, 2.0], [7.5, 4.0]]</code>.</p><h3 id="sparsa"><code>sparse&lt;T, Shape&gt;</code> — sparse fixed-shape buffer<a class="anchor" href="#sparsa">#</a></h3><p>The English type word is <code>sparse</code> (writing <code>sparse</code> in an English file is
+<code>E0438</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    for from items let item {
-        print item
-    }
-}</code></pre><p>Generator <em>functions</em> declare their stream posture in the signature slot:
-<code>generator</code> is a synchronous stream and <code>fient</code> an asynchronous stream; the body
-yields values with <code>yield</code> (see <a href="/en-US/language/functions.html#async-and-streams">Functions — async and streams</a>).</p><h3 id="sinks">Sinks — ⇜<a class="anchor" href="#sinks">#</a></h3><p><code>Sink&lt;T&gt;</code> is the contract for &quot;take one item&quot;. A class opts in with
-<code>implements Sink&lt;T&gt;</code> and supplies <code>sink(T)</code> and <code>flush()</code>, both failable.
-<code>s ⇜ x</code> is the operator form of <code>s.sink(x)</code>: the method reports a failed write
-on the error channel, and the operator stops the program. The item must be
-exactly the sink's <code>T</code>; there is no implicit conversion. The sink must be
-writable, so a <code>let</code> sink is refused.</p><p>The contract is declared in the source file today (an import of <code>norma:sink</code>
-checks but does not run yet):</p><pre class="faber-code"><code class="lang-faber locale=en">@ <span class="tok-kw">radix</span> contract <span class="tok-st">"sinking"</span>
-<span class="tok-kw">interface</span> Sink<span class="tok-op">&lt;</span>T<span class="tok-op">&gt;</span> {
-    <span class="tok-kw">fn</span> sink(T item) <span class="tok-op">→</span> <span class="tok-kw">void</span> ⇥ <span class="tok-kw">string</span>
-    <span class="tok-kw">fn</span> flush() <span class="tok-op">→</span> <span class="tok-kw">void</span> ⇥ <span class="tok-kw">string</span>
-}
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">mut</span> <span class="tok-kw">sparse</span><span class="tok-op">&lt;</span>f32, [<span class="tok-nu">2</span>, <span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> sp <span class="tok-op">←</span> <span class="tok-kw">empty</span>
+    sp.<span class="tok-kw">set</span>([<span class="tok-nu">0</span>, <span class="tok-nu">1</span>], <span class="tok-nu">4.0</span>)
+    sp.<span class="tok-kw">set</span>([<span class="tok-nu">1</span>, <span class="tok-nu">2</span>], <span class="tok-nu">9.0</span>)
+    <span class="tok-kw">let</span> tf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] dense <span class="tok-op">↤</span> [[<span class="tok-nu">1.0</span>, <span class="tok-nu">0.0</span>], [<span class="tok-nu">0.0</span>, <span class="tok-nu">2.0</span>]]
+    <span class="tok-kw">let</span> sf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] as_sparse <span class="tok-op">↤</span> dense
+    <span class="tok-kw">let</span> tf32[<span class="tok-nu">2</span>, <span class="tok-nu">2</span>] roundtrip <span class="tok-op">↤</span> as_sparse
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § §\n"</span>(sp.get([<span class="tok-nu">0</span>, <span class="tok-nu">1</span>]), sp.count_nonzero(), roundtrip)
+}</code></pre><h3 id="cursors">Cursors — lazy streams<a class="anchor" href="#cursors">#</a></h3><p><code>iterator&lt;T&gt;</code> is a lazy stream yielded by <code>generator</code> (synchronous) and
+<code>async generator</code> (asynchronous) functions and consumed with <code>for from</code>. See
+<a href="/en-US/language/functions.html#async-and-streams">Functions — async and streams</a>.</p><h3 id="sinks">Sinks — <code class="glyph">⇇</code><a class="anchor" href="#sinks">#</a></h3><p><code>Sink&lt;T&gt;</code> (imported from <code>&quot;norma:sink&quot;</code>) is the contract for accepting one
+strictly typed item. <code>s ⇇ x</code> is the statement form of <code>s.sink(x)</code>. Built-in
+console streams (<code>console.out</code>, <code>console.err</code>), mutable lists, and mutable sets
+support <code class="glyph">⇇</code> directly across all targets:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:fault"</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:sink"</span> <span class="tok-kw">let</span> { Sink }
 
 <span class="tok-kw">class</span> Tally <span class="tok-kw">implements</span> Sink<span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> {
     <span class="tok-kw">mut</span> <span class="tok-kw">int</span> <span class="tok-kw">total</span> <span class="tok-op">=</span> <span class="tok-nu">0</span>
 
-    <span class="tok-kw">fn</span> sink(<span class="tok-kw">int</span> item) <span class="tok-op">→</span> <span class="tok-kw">void</span> ⇥ <span class="tok-kw">string</span> {
+    <span class="tok-kw">fn</span> sink(<span class="tok-kw">int</span> item) <span class="tok-op">→</span> <span class="tok-kw">void</span> <span class="tok-op">⇥</span> fault.IoFault {
         <span class="tok-kw">self</span>.<span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-kw">self</span>.<span class="tok-kw">total</span> <span class="tok-op">+</span> item
     }
 
-    <span class="tok-kw">fn</span> flush() <span class="tok-op">→</span> <span class="tok-kw">void</span> ⇥ <span class="tok-kw">string</span> {
+    <span class="tok-kw">fn</span> flush() <span class="tok-op">→</span> <span class="tok-kw">void</span> <span class="tok-op">⇥</span> fault.IoFault {
     }
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> Tally tally <span class="tok-op">←</span> Tally { <span class="tok-kw">total</span> <span class="tok-op">=</span> <span class="tok-nu">0</span> }
+    <span class="tok-kw">mut</span> Tally tally <span class="tok-op">←</span> Tally { <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-nu">0</span> }
     tally.sink(<span class="tok-nu">3</span>)
-    tally ⇇ <span class="tok-nu">4</span>
-    <span class="tok-kw">print</span> tally.<span class="tok-kw">total</span>
-}</code></pre><p>This prints <code>7</code>. Lists and sets are sinks too: <code class="glyph">⇜</code> appends to a list
-(duplicates kept) and adds a missing item to a set. On a bounded
-<code>list&lt;T, size N&gt;</code> that is already full, <code>.sink(v)</code> reports.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span><span class="tok-op">&gt;</span> log <span class="tok-op">←</span> []
-    log.append(<span class="tok-st">"begin"</span>)
-    log ⇇ <span class="tok-st">"step"</span>
-    log ⇇ <span class="tok-st">"step"</span>
-    <span class="tok-kw">print</span> log
-}</code></pre><p>This prints <code>[&quot;begin&quot;, &quot;step&quot;, &quot;step&quot;]</code>; <code>log.append(v)</code> and <code>log ⇜ v</code> do the same thing here.</p><p>Known issue in 1.18: the Go, TypeScript, Swift and Python targets refuse <code class="glyph">⇜</code> by
-name (<code>CODEGEN001</code>).</p><h3 id="intervallum">Intervallum — ranges<a class="anchor" href="#intervallum">#</a></h3><pre class="faber-code"><code class="lang-faber"><span class="tok-co"># exclusive range: 0, 1, 2, 3, 4</span>
-for range <span class="tok-nu">0</span> ‥ <span class="tok-nu">5</span> let i {
-    print i
-}
+    tally <span class="tok-op">⇇</span> <span class="tok-nu">4</span>
 
-<span class="tok-co"># inclusive range: 0, 1, 2, 3, 4, 5</span>
-for range <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">5</span> let i {
-    print i
-}</code></pre><p><code class="glyph">‥</code> is exclusive range endpoint; <code class="glyph">…</code> is inclusive.</p><p>A range is also a value. The English type word is <code>range</code> (since 1.15; an
-English file that writes the Latin <code>intervallum</code> is
-<code>PARSE040 wrong_locale_type</code>). A range stored in a cell can be walked, and
-printing it shows its construction:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">range</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> r <span class="tok-op">←</span> <span class="tok-nu">2</span>‥<span class="tok-nu">5</span>
-    <span class="tok-kw">print</span> r
-    <span class="tok-kw">for</span> <span class="tok-kw">range</span> r <span class="tok-kw">let</span> i {
-        <span class="tok-kw">print</span> i
-    }
-}</code></pre><p>This prints <code>2‥5</code>, then <code>2</code>, <code>3</code> and <code>4</code>.</p><p>A stored range can carry a step (since 1.16). The step is part of the type:
-<code>range&lt;int&gt;</code> has step 1, and <code>range&lt;int, 2&gt;</code> steps by 2. <code>length()</code> counts
-only the members on the step, and <code>contains(v)</code> is true only for a value on
-the step.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">range</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, <span class="tok-nu">2</span><span class="tok-op">&gt;</span> evens <span class="tok-op">←</span> <span class="tok-nu">0</span><span class="tok-op">…</span><span class="tok-nu">10</span> <span class="tok-kw">step</span> <span class="tok-nu">2</span>
-    <span class="tok-kw">print</span> evens.length()
-    <span class="tok-kw">print</span> evens.contains(<span class="tok-nu">4</span>)
-    <span class="tok-kw">print</span> evens.contains(<span class="tok-nu">3</span>)
-}</code></pre><p>This prints <code>6</code>, <code>true</code> and <code>false</code>. A stored step must be a positive integer
-literal and the bounds must be integers; a step known only at run time stays
-inline in <code>for range</code> and in bracket windows
-(<code>SEM010 intervallum_value_step_unsupported</code> elsewhere). Operations that
-cannot keep a step (<code>clamp</code>, <code>coercere</code>, <code>between</code>, <code>union</code>) refuse a stepped
-range by name rather than dropping the step.</p><h2 id="string-and-template-literals">String and template literals<a class="anchor" href="#string-and-template-literals">#</a></h2><p>Faber uses delimiter semantics — each quote form means a different source
-shape. They are not interchangeable synonyms.</p><h3 id="literal-forms">Literal forms<a class="anchor" href="#literal-forms">#</a></h3><div class="table-scroll"><table><thead><tr><th>Form</th><th>Type</th><th>Role</th></tr></thead><tbody><tr><td><code class="glyph">'…'</code></td><td><code>ascii</code></td><td>Fixed machine tokens; no <code class="glyph">§</code>; no <code class="glyph">(…)</code></td></tr><tr><td><code class="glyph">&quot;…&quot;</code></td><td><code>string</code></td><td>Short Unicode line strings; <code class="glyph">(…)</code> renders</td></tr><tr><td><code class="glyph">«…»</code></td><td><code>string</code></td><td>Block/multiline Unicode; <code class="glyph">(…)</code> renders</td></tr><tr><td><code></code> <code class="glyph">…</code> <code></code></td><td><code>forma</code></td><td>Captured templates; <code class="glyph">(…)</code> captures</td></tr><tr><td><code class="glyph">{ … }</code></td><td><code class="typ">json</code></td><td>Compile-time JSON document</td></tr><tr><td><code>\|…\|</code></td><td><code>list&lt;b8&gt;</code> (en <code>list&lt;b8&gt;</code>)</td><td>Compile-time hex bytes</td></tr><tr><td><code>regex /…/</code></td><td><code class="typ">regex</code></td><td>Inline pattern literal; raw body, <code class="glyph">\/</code> writes a slash (inside a class too: <code class="glyph">[\/]</code>)</td></tr><tr><td><code class="glyph">_ /…/</code></td><td><code class="typ">regex</code></td><td>The same literal where the cell gives the type</td></tr><tr><td><code class="glyph">[ … ]</code></td><td><code>list&lt;T&gt;</code></td><td>Faber list literal</td></tr></tbody></table></div><p>A bounded text cell such as <code>ascii&lt;size N&gt;</code> keeps text behaviour: <code class="glyph">+</code> joins and
-the ordering operators compare as text.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-kw">ascii</span><span class="tok-op">&lt;</span><span class="tok-kw">size</span> <span class="tok-nu">8</span><span class="tok-op">&gt;</span> a <span class="tok-op">←</span> <span class="tok-st">'ab'</span>
-    <span class="tok-kw">let</span> <span class="tok-kw">ascii</span><span class="tok-op">&lt;</span><span class="tok-kw">size</span> <span class="tok-nu">8</span><span class="tok-op">&gt;</span> b <span class="tok-op">←</span> <span class="tok-st">'cd'</span>
-    <span class="tok-kw">print</span> a <span class="tok-op">+</span> b
-    <span class="tok-kw">print</span> a ≺ b
-    <span class="tok-kw">print</span> <span class="tok-st">'ab'</span> ≽ <span class="tok-st">'cd'</span>
-}</code></pre><p>This prints <code>abcd</code>, <code>true</code> and <code>false</code>.</p><h3 id="text-slice">Text windows — <code>slice</code><a class="anchor" href="#text-slice">#</a></h3><p><code>s.slice(a, b)</code> is the half-open window of characters <code>a</code> up to <code>b</code>. Like the
-list window, it is checked and reports on the error channel when the window does
-not lie inside the text: an end past the length, a negative bound, or a start
-past the end. The text is never clamped to what exists. An empty window at a
-legal position is fine: <code>s.slice(2, 2)</code> is <code class="glyph">&quot;&quot;</code>. Outside <code>main</code> the call needs
-a handler (a <code class="glyph">⊥</code> recovery value, a <code>do { } catch</code>, or a failable enclosing
-function), or it is <code>SEM011 failable_call_requires_handler</code>. A window the
-checker can prove is in range, from an integer guard or a loop bound, needs
-no handler.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> window(<span class="tok-kw">string</span> s, <span class="tok-kw">int</span> lo, <span class="tok-kw">int</span> hi) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
-    <span class="tok-kw">return</span> s.slice(lo, hi) ⊥ <span class="tok-st">"reported"</span>
+    <span class="tok-kw">mut</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span><span class="tok-op">&gt;</span> log <span class="tok-op">←</span> <span class="tok-kw">empty</span>
+    log.append(<span class="tok-st">"begin"</span>)
+    log <span class="tok-op">⇇</span> <span class="tok-st">"step"</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(tally.<span class="tok-kw">total</span>, log)
+}</code></pre><p>This prints <code>7 [&quot;begin&quot;, &quot;step&quot;]</code>.</p><h3 id="intervallum"><code>range&lt;T&gt;</code> — ranges<a class="anchor" href="#intervallum">#</a></h3><p><code class="glyph">‥</code> is half-open (exclusive) and <code class="glyph">…</code> is closed (inclusive); two-bound ranges
+are bidirectional (<code>5 ‥ 0</code> counts down). Stored ranges carry an optional
+compile-time step (<code>range&lt;int, 2&gt;</code>), and unit-step ranges support <code class="glyph">⊂ ⊆ ⊃ ⊇</code>
+inclusion (<code>E0907</code> on stepped ranges):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">range</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> r <span class="tok-op">←</span> <span class="tok-nu">2</span> <span class="tok-op">‥</span> <span class="tok-nu">5</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">range</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, <span class="tok-nu">2</span><span class="tok-op">&gt;</span> evens <span class="tok-op">←</span> <span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">10</span> <span class="tok-kw">step</span> <span class="tok-nu">2</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(r, evens.length(), evens.contains(<span class="tok-nu">4</span>), (<span class="tok-nu">2</span> <span class="tok-op">‥</span> <span class="tok-nu">4</span>) <span class="tok-op">⊂</span> r)
+}</code></pre><h2 id="string-char-and-template-literals">String, char, and template literals<a class="anchor" href="#string-char-and-template-literals">#</a></h2><div class="table-scroll"><table><thead><tr><th>Form</th><th>Type</th><th>Role</th></tr></thead><tbody><tr><td><code class="glyph">'…'</code></td><td><code>ascii</code></td><td>Fixed ASCII machine tokens (<code>ascii[N]</code> when bounded)</td></tr><tr><td><code class="glyph">&quot;…&quot;</code></td><td><code>string</code></td><td>Unicode line strings (<code>string[N]</code> when bounded); <code class="glyph">§</code> template holes</td></tr><tr><td><code class="glyph">«…»</code></td><td><code>string</code></td><td>Multiline / quote-free Unicode strings (no escaping <code class="glyph">&quot;</code> or <code class="glyph">'</code>; <code>W0055</code> nudges <code class="glyph">\&quot;</code> to <code class="glyph">«…»</code>)</td></tr><tr><td><code></code> <code class="glyph">…</code> <code></code></td><td><code>forma</code></td><td>Captured parameterized template (SQL / URL safe)</td></tr><tr><td><code>{ &quot;k&quot;: v }</code></td><td><code class="typ">json</code></td><td>Compile-time JSON document</td></tr><tr><td><code>\|00ff\|</code></td><td><code>list&lt;b8&gt;</code></td><td>Compile-time hex byte buffer</td></tr><tr><td><code>regex /…/</code></td><td><code class="typ">regex</code></td><td>Inline regex literal (<code class="glyph">_ /…/</code> where expected type is known)</td></tr></tbody></table></div><h3 id="text-slice">Text indexing, <code>char</code>, and checked windows<a class="anchor" href="#text-slice">#</a></h3><p>Across <code>string</code>, <code>string[N]</code>, <code>ascii</code>, and <code>ascii[N]</code>, scalar indexing yields
+<code>char</code> (<code>s[i]</code> → <code>char</code>, <code>s.get(i)</code> → <code>char ∪ none</code>, <code>s.at(i)</code> → <code>char ⇥ E</code>).
+<code>s.slice(a, b)</code> is checked on <code class="glyph">⇥</code> (<code>E1137</code> unhandled outside <code>main</code>) and
+automatically discharged when <code>0 ≼ a ≼ b ≼ s.length()</code> is proven.</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> window(<span class="tok-kw">string</span> s, <span class="tok-kw">int</span> lo, <span class="tok-kw">int</span> hi) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">return</span> s.slice(lo, hi) <span class="tok-op">⊥</span> <span class="tok-st">"reported"</span>
 }
 
 <span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span>[<span class="tok-nu">8</span>] bounded <span class="tok-op">←</span> <span class="tok-st">"hello"</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">ascii</span>[<span class="tok-nu">8</span>] a <span class="tok-op">←</span> <span class="tok-st">'ab'</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">ascii</span>[<span class="tok-nu">8</span>] b <span class="tok-op">←</span> <span class="tok-st">'cd'</span>
     <span class="tok-kw">let</span> <span class="tok-kw">string</span> s <span class="tok-op">←</span> <span class="tok-st">"héllo"</span>
-    <span class="tok-kw">print</span> s.slice(<span class="tok-nu">1</span>, <span class="tok-nu">3</span>)
-    <span class="tok-kw">print</span> window(s, <span class="tok-nu">2</span>, <span class="tok-nu">99</span>)
-    <span class="tok-kw">print</span> window(s, <span class="tok-nu">4</span>, <span class="tok-nu">2</span>)
-    <span class="tok-kw">do</span> {
-        <span class="tok-kw">print</span> s.slice(<span class="tok-nu">6</span>, <span class="tok-nu">7</span>)
-    }
-    <span class="tok-kw">catch</span> err {
-        <span class="tok-kw">print</span> <span class="tok-st">"start past the end reported"</span>
-    }
-}</code></pre><p>This prints <code>él</code>, <code>reported</code>, <code>reported</code> and <code>start past the end reported</code>.
-Positions count characters, so <code>s.slice(1, 3)</code> of <code>héllo</code> is <code>él</code>.</p><h3 id="string-template-application">String-template application<a class="anchor" href="#string-template-application">#</a></h3><p>Faber formats text with string-template application: a <code class="glyph">&quot;…&quot;</code> or <code class="glyph">«…»</code>
-literal with <code class="glyph">§</code> holes, then parenthesised arguments:</p><pre class="faber-code"><code class="lang-faber">fn greet(string name) <span class="tok-op">→</span> string {
-    return <span class="tok-st">"Salve, §!"</span>(name)
+    <span class="tok-kw">let</span> <span class="tok-kw">char</span> <span class="tok-kw">first</span> <span class="tok-op">←</span> bounded[<span class="tok-nu">0</span>]
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § § §\n"</span>(a <span class="tok-op">+</span> b, a <span class="tok-op">≺</span> b, <span class="tok-kw">first</span>.letter(), s.slice(<span class="tok-nu">1</span>, <span class="tok-nu">3</span>), window(s, <span class="tok-nu">2</span>, <span class="tok-nu">99</span>))
+}</code></pre><h3 id="string-template-application">String-template application and escapes<a class="anchor" href="#string-template-application">#</a></h3><p>Format strings with <code class="glyph">§</code> (positional) or <code>§0</code>, <code>§1</code>, … (numbered; gaps are
+<code>E0757</code>, mixing plain and numbered warns <code>W0056</code>). String literals escape only
+their own delimiter, <code class="glyph">\</code>, <code>n</code>, <code>t</code>, <code>r</code>, and <code>u{…}</code> (any other escape is
+<code>E0078</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-kw">page</span> <span class="tok-op">←</span> <span class="tok-nu">3</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-kw">total</span> <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> msg <span class="tok-op">←</span> <span class="tok-st">"Page § of §"</span>(<span class="tok-kw">page</span>, <span class="tok-kw">total</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> numbered <span class="tok-op">←</span> <span class="tok-st">"§1 of §0, §1"</span>(<span class="tok-kw">page</span>, <span class="tok-kw">total</span>)
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> quoted <span class="tok-op">←</span> <span class="tok-st">«She said "hi"»</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ | § | §\n"</span>(msg, numbered, quoted)
+}</code></pre><h2 id="nullability-and-optionality">Nullability and optionality<a class="anchor" href="#nullability-and-optionality">#</a></h2><ul><li><strong>Nullable values (`T ∪ none`):</strong> check with <code>if x ≢ null</code>, coalesce with
+<code>x coalesce fallback</code>, chain with <code class="glyph">?.</code> / <code class="glyph">?[</code> / <code class="glyph">?(</code>, or assert non-null with
+<code class="glyph">!.</code> / <code class="glyph">![</code> / <code class="glyph">!(</code>.</li><li><strong>Optional slots (`optional` / `coalesce`):</strong> mark omittable parameters or
+fields (<code>int port optional</code>, <code>int retries coalesce 3</code>).</li><li><strong>`unknown`:</strong> top-level escape type (<code>W0022</code>/<code>W0023</code> when written
+explicitly), distinct from nullability.</li></ul><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">class</span> Box {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-op">∪</span> <span class="tok-kw">none</span> val
 }
 
-main {
-    let int page <span class="tok-op">←</span> <span class="tok-nu">3</span>
-    let int totum <span class="tok-op">←</span> <span class="tok-nu">10</span>
-    let string code <span class="tok-op">←</span> <span class="tok-st">"200"</span>
-    let string label <span class="tok-op">←</span> <span class="tok-st">"OK"</span>
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> Box <span class="tok-op">∪</span> <span class="tok-kw">none</span> maybe_box <span class="tok-op">←</span> Box { val <span class="tok-op">←</span> <span class="tok-nu">7</span> }
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> <span class="tok-op">∪</span> <span class="tok-kw">none</span> inner <span class="tok-op">←</span> maybe_box<span class="tok-op">!.</span>val
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> <span class="tok-op">∪</span> <span class="tok-kw">none</span> provided <span class="tok-op">←</span> <span class="tok-kw">null</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> label <span class="tok-op">←</span> provided <span class="tok-kw">coalesce</span> <span class="tok-st">"default"</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(inner, label)
+}</code></pre><h2 id="conversions-via-and-static-ascription">Conversions (<code class="glyph">↦</code>, <code class="glyph">↤</code>, <code>via</code>) and static ascription (<code class="glyph">∷</code>)<a class="anchor" href="#conversions-via-and-static-ascription">#</a></h2><ul><li><strong>`↦` (runtime conversion)</strong> converts across types in expression position;
+<strong>`↤` (conversion-directed assignment)</strong> converts directly into a typed
+destination without repeating the target type (<code>let int n ↤ raw ⊥ 0</code>).</li><li><strong>`via` conversion hints</strong> make lossy or representation-dependent conversions
+explicit:</li><li>Float/decimal → integer rounding: <code>via floor</code>, <code>via ceil</code>, <code>via half_even</code>,
+<code>via trunc</code> (omitting rounding is <code>E1367</code>).</li><li>Integer radix formatting/parsing: <code>via hex</code>, <code>via bin</code>, <code>via oct</code>.</li><li>Byte-order serialization (<code>list&lt;b8&gt;</code> ↔ numbers/tensors/complex): <code>via le</code>,
+<code>via be</code> (<code>E1349</code> / <code>E1352</code> / <code>E1379</code> when omitted).</li><li>Unicode scalar code points: <code>char ↦ u32 via code</code> and <code>int ↦ char via code</code>.</li><li><strong>`∷` (static ascription)</strong> states a compile-time type fact for literals and
+provable types (<code>7 ∷ i32</code>); narrowing or cross-family <code class="glyph">∷</code> is refused with
+<code>E1392</code>.</li><li>Text → <code>bool</code> accepts only the active locale's exact boolean words (<code>&quot;true&quot;</code> /
+<code>&quot;false&quot;</code> in <code>en</code>), and <code>string ↦ list&lt;…&gt;</code> is refused (<code>E1429</code>).</li></ul><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    let _ msg <span class="tok-op">←</span> <span class="tok-st">"Page § of §"</span>(page, totum)
-    let _ block <span class="tok-op">←</span> <span class="tok-st">"status: § (§)"</span>(code, label)
-    let _ again <span class="tok-op">←</span> <span class="tok-st">"§1 of §0, §1"</span>(page, totum)
-}</code></pre><p>Key rules:</p><ul><li><code class="glyph">§</code> (U+00A7) is the template hole</li><li>Numbered holes: <code>§N</code> selects argument N, counting from 0, and may repeat.
-<code>&quot;§1 of §0, §1&quot;(a, b)</code> reads <code>b</code>, then <code>a</code>, then <code>b</code> again</li><li>A numbered template needs max(N)+1 values, and every index below the highest
-must be read by some hole; a gap is <code>SEM008 template_hole_index_gap</code></li><li>Trailing <code class="glyph">!</code> selects display formatting: <code>&quot;Salve, §!&quot;(name)</code></li><li>The <code>(args)</code> suffix is template application, not a function call</li></ul><h3 id="escapes">Escapes<a class="anchor" href="#escapes">#</a></h3><p>A string literal may escape only its own delimiter, the backslash, <code>n</code>, <code>t</code>, <code>r</code>
-and <code>u{…}</code>. Any other escape is <code>LEX003 unknown_escape</code>; the old pass-through is
-gone. Text that contains quotes can use guillemets, <code>«say &quot;hi&quot;»</code>, with no
-escapes, and the lint <code>WARN034</code> suggests that rewrite.</p><h3 id="block-strings">Block strings<a class="anchor" href="#block-strings">#</a></h3><p>Multiline blocks use guillemets <code class="glyph">«…»</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    let _ sql <span class="tok-op">←</span> «
-        select id, email
-        from accounts
-    »
-}</code></pre><p>Guillemets are the only block-string spelling since Radix v0.79.0 — the
-retired <code class="glyph">&quot;&quot;&quot;</code> and <code class="glyph">❝…❞</code> spellings fail as ordinary lex errors.</p><h3 id="captured-templates">Captured templates (forma)<a class="anchor" href="#captured-templates">#</a></h3><p>Backtick templates capture text and parameters without rendering.
-Safe for bound SQL/URL payloads:</p><pre class="faber-code"><code class="lang-faber">main {
-    let int user_id <span class="tok-op">←</span> <span class="tok-nu">42</span>
-    let _ query <span class="tok-op">←</span> <span class="tok-st">`select * from users where id = §`</span>(user_id)
-}</code></pre><h3 id="inline-json">Inline JSON<a class="anchor" href="#inline-json">#</a></h3><p>A bare <code class="glyph">{ … }</code> with quoted keys and <code class="glyph">:</code> is inline JSON: a compile-time <code class="typ">json</code>
-document. (With <code>label = value</code> fields it is a <a href="#record">record</a> instead.)
-Values are
-JSON constants only — no variable references, no Faber expressions. Ascribing
-one to a <a href="#tabula"><code>map</code></a> lowers it to a real constant map; <code>↦ value</code>
-widens it to the dynamic carrier instead:</p><pre class="faber-code"><code class="lang-faber">main {
-    let json blank <span class="tok-op">←</span> {}
-    let _ user <span class="tok-op">←</span> { <span class="tok-st">"name"</span><span class="tok-op">:</span> <span class="tok-st">"Marcus"</span>, <span class="tok-st">"age"</span><span class="tok-op">:</span> <span class="tok-nu">30</span>, <span class="tok-st">"active"</span><span class="tok-op">:</span> true }
-    let _ nested <span class="tok-op">←</span> { <span class="tok-st">"meta"</span><span class="tok-op">:</span> { <span class="tok-st">"version"</span><span class="tok-op">:</span> <span class="tok-nu">1</span> }, <span class="tok-st">"tags"</span><span class="tok-op">:</span> [<span class="tok-st">"alpha"</span>, <span class="tok-st">"beta"</span>] }
-}</code></pre><p>For typed class construction, use the type name and <code class="glyph">=</code> field shape:</p><pre class="faber-code"><code class="lang-faber">class Point {
-    let int x
-    let int y
-}
-
-main {
-    let _ p <span class="tok-op">←</span> Point { x <span class="tok-op">=</span> <span class="tok-nu">10</span>, y <span class="tok-op">=</span> <span class="tok-nu">20</span> }
-}</code></pre><h2 id="nullability-and-optionality">Nullability and optionality<a class="anchor" href="#nullability-and-optionality">#</a></h2><p>Faber distinguishes absence in a value from optional provision at a
-declaration site.</p><h3 id="nullable-values">Nullable values — T ∪ none<a class="anchor" href="#nullable-values">#</a></h3><p>Use <code>T ∪ none</code> when the value can be absent:</p><pre class="faber-code"><code class="lang-faber">fn find(string key) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
-    return null
-}
-
-fn divide(int a, int b) <span class="tok-op">→</span> int <span class="tok-op">∪</span> none {
-    if b <span class="tok-op">≡</span> <span class="tok-nu">0</span> then return null
-
-    return a <span class="tok-op">/</span> b
-}</code></pre><h3 id="optional-declaration-slots">Optional declaration slots — optional<a class="anchor" href="#optional-declaration-slots">#</a></h3><p>Use <code>optional</code> after the name when a parameter or field may be omitted
-by the caller or constructor:</p><pre class="faber-code"><code class="lang-faber">fn connect(string host, int port optional) <span class="tok-op">→</span> void {
-}
-
-class User {
-    let string email optional
-}</code></pre><p>Borrow markers can combine with optional parameters:</p><pre class="faber-code"><code class="lang-faber">fn process(ref int depth optional) <span class="tok-op">→</span> void {
-}</code></pre><h3 id="non-null-assertion">Non-null assertion — !<a class="anchor" href="#non-null-assertion">#</a></h3><p>Use <code class="glyph">!.</code>, <code class="glyph">![</code>, <code class="glyph">!(</code> to assert a nullable value is not <code>null</code>:</p><pre class="faber-code"><code class="lang-faber">class Box {
-    let int <span class="tok-op">∪</span> none val
-}
-
-main {
-    let Box <span class="tok-op">∪</span> none maybe_name <span class="tok-op">←</span> Box { val <span class="tok-op">=</span> <span class="tok-nu">7</span> }
-    let _ name <span class="tok-op">←</span> maybe_name<span class="tok-op">!.</span>val
-}</code></pre><p>A non-null assertion on <code>null</code> aborts at runtime.</p><h3 id="nullish-coalescing">Nullish coalescing — vel<a class="anchor" href="#nullish-coalescing">#</a></h3><pre class="faber-code"><code class="lang-faber">main {
-    let string <span class="tok-op">∪</span> none provided <span class="tok-op">←</span> null
-    let _ name <span class="tok-op">←</span> provided coalesce <span class="tok-st">"default"</span>
-}</code></pre><h3 id="ignotum">unknown<a class="anchor" href="#ignotum">#</a></h3><p><code>unknown</code> is the top-level unknown type for escape hatches and incomplete
-knowledge. It is not a nullability mechanism.</p><h2 id="conversion-and-construction">Conversion and construction<a class="anchor" href="#conversion-and-construction">#</a></h2><p>Two important conversion operators, one for runtime and one for compile-time:</p><pre class="faber-code"><code class="lang-faber">main {
-<span class="tok-co">    # runtime conversion</span>
-    let _ parsed <span class="tok-op">←</span> <span class="tok-st">"42"</span> ↦ int ⊥ <span class="tok-nu">0</span>
-<span class="tok-co">    # static ascription</span>
-    let int count <span class="tok-op">←</span> <span class="tok-nu">7</span>
-    let _ text <span class="tok-op">←</span> count ∷ string
-}</code></pre><h3 id="runtime-conversion">Runtime conversion — ↦<a class="anchor" href="#runtime-conversion">#</a></h3><p>Use <code class="glyph">↦</code> for runtime conversion, especially parsing or coercion that may
-fail. Supply an inline default with <code class="glyph">⊥</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    let string input <span class="tok-op">←</span> <span class="tok-st">"9"</span>
-    let _ n <span class="tok-op">←</span> <span class="tok-st">"42"</span> ↦ int ⊥ <span class="tok-nu">0</span>
-    let _ safe <span class="tok-op">←</span> input ↦ int ⊥ <span class="tok-nu">0</span>
-}</code></pre><p>Type-directed materialization:</p><pre class="faber-code"><code class="lang-faber">main {
-    let string path <span class="tok-op">←</span> <span class="tok-st">"/etc/hosts"</span>
-    let _ lanes <span class="tok-op">←</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>] ↦ vector<span class="tok-op">&lt;</span>f32, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
-    let _ body <span class="tok-op">←</span> call <span class="tok-st">'solum:lege'</span> (path) ↦ string
-}</code></pre><p>Text converts to a boolean only when it is the code locale's word: in an
-English file <code>&quot;true&quot; ↦ bool</code> and <code>&quot;false&quot; ↦ bool</code> succeed, and any other text
-fails and takes the <code class="glyph">⊥</code> value. Without a <code class="glyph">⊥</code> the failure stops the program.
-Every target agrees (since 1.16; Go, TypeScript, Swift, LLVM and Racket used to
-test truthiness or emptiness instead).</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">main</span> {
-    <span class="tok-kw">print</span> <span class="tok-st">"true"</span> ↦ <span class="tok-kw">bool</span> ⊥ <span class="tok-kw">false</span>
-    <span class="tok-kw">print</span> <span class="tok-st">"yes"</span> ↦ <span class="tok-kw">bool</span> ⊥ <span class="tok-kw">false</span>
-}</code></pre><p>This prints <code>true</code> and <code>false</code>.</p><p>Not every pair converts. Text does not convert to a list of characters with
-<code class="glyph">↦</code>; that is refused by name (<code>SEM016 textus_to_lista_unsupported</code>).</p><h3 id="static-ascription">Static ascription — ∷<a class="anchor" href="#static-ascription">#</a></h3><p>Use <code class="glyph">∷</code> for explicit static type ascription. It is postfix and
-target-type driven:</p><pre class="faber-code"><code class="lang-faber">main {
-    let int count <span class="tok-op">←</span> <span class="tok-nu">7</span>
-    let _ x <span class="tok-op">←</span> <span class="tok-nu">7</span> ∷ i32
-    let _ text <span class="tok-op">←</span> count ∷ string
-}</code></pre><h3 id="nullish-coalescing">Nullish coalescing — vel<a class="anchor" href="#nullish-coalescing">#</a></h3><p>Use <code>coalesce</code> for nullish coalescing when a value is <code>null</code>:</p><pre class="faber-code"><code class="lang-faber">main {
-    let string <span class="tok-op">∪</span> none provided_name <span class="tok-op">←</span> null
-    let _ name <span class="tok-op">←</span> provided_name coalesce <span class="tok-st">"default"</span>
-}</code></pre></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#data-types">Data types</a></li><li class="toc-3"><a href="#primitive-types">Primitive types</a></li><li class="toc-3"><a href="#sized-numeric-types">Sized numeric types</a></li><li class="toc-3"><a href="#raw-bits">Raw bits</a></li><li class="toc-3"><a href="#nullable-types">Nullable types</a></li><li class="toc-3"><a href="#type-aliases">Type aliases</a></li><li class="toc-3"><a href="#generics">Generics</a></li><li class="toc-3"><a href="#interfaces">Interfaces</a></li><li class="toc-3"><a href="#collections">Collections</a></li><li class="toc-3"><a href="#tensor-types">Tensor types</a></li><li class="toc-3"><a href="#gpu-core-types">GPU core types</a></li><li class="toc-3"><a href="#borrow-markers">Borrow markers on types</a></li><li class="toc-3"><a href="#copy-resources">What copy will not duplicate</a></li><li class="toc-3"><a href="#comparison-policy">Comparison policy</a></li><li class="toc-2"><a href="#variables-and-binding">Variables and binding</a></li><li class="toc-3"><a href="#let-fixed-name">let (let) — a fixed name</a></li><li class="toc-3"><a href="#mut-writable-name">mut (mut) — a writable name</a></li><li class="toc-3"><a href="#inferred-types">Inferred types with _</a></li><li class="toc-3"><a href="#ref-and-const">ref (ref) and const (const)</a></li><li class="toc-3"><a href="#runtime-binding-vs-structural-definition">Runtime binding vs structural definition</a></li><li class="toc-3"><a href="#ex-field-extraction">Field extraction (from)</a></li><li class="toc-3"><a href="#postfix-increment-and-decrement">Mutable numeric updates</a></li><li class="toc-2"><a href="#collections-2">Collections</a></li><li class="toc-3"><a href="#lista">Lista — ordered dynamic collection</a></li><li class="toc-3"><a href="#bounded-lists">Bounded lists — size</a></li><li class="toc-3"><a href="#tabula">Tabula — key-value map</a></li><li class="toc-3"><a href="#record">Records — labeled values</a></li><li class="toc-3"><a href="#tensor">Tensor — dense fixed-shape buffer</a></li><li class="toc-3"><a href="#sparsa">Sparsa — sparse fixed-shape buffer</a></li><li class="toc-3"><a href="#cursors">Cursors — lazy streams</a></li><li class="toc-3"><a href="#sinks">Sinks — ⇜</a></li><li class="toc-3"><a href="#intervallum">Intervallum — ranges</a></li><li class="toc-2"><a href="#string-and-template-literals">String and template literals</a></li><li class="toc-3"><a href="#literal-forms">Literal forms</a></li><li class="toc-3"><a href="#text-slice">Text windows — slice</a></li><li class="toc-3"><a href="#string-template-application">String-template application</a></li><li class="toc-3"><a href="#escapes">Escapes</a></li><li class="toc-3"><a href="#block-strings">Block strings</a></li><li class="toc-3"><a href="#captured-templates">Captured templates (forma)</a></li><li class="toc-3"><a href="#inline-json">Inline JSON</a></li><li class="toc-2"><a href="#nullability-and-optionality">Nullability and optionality</a></li><li class="toc-3"><a href="#nullable-values">Nullable values — T ∪ none</a></li><li class="toc-3"><a href="#optional-declaration-slots">Optional declaration slots — optional</a></li><li class="toc-3"><a href="#non-null-assertion">Non-null assertion — !</a></li><li class="toc-3"><a href="#nullish-coalescing">Nullish coalescing — vel</a></li><li class="toc-3"><a href="#ignotum">unknown</a></li><li class="toc-2"><a href="#conversion-and-construction">Conversion and construction</a></li><li class="toc-3"><a href="#runtime-conversion">Runtime conversion — ↦</a></li><li class="toc-3"><a href="#static-ascription">Static ascription — ∷</a></li><li class="toc-3"><a href="#nullish-coalescing">Nullish coalescing — vel</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> parsed <span class="tok-op">↤</span> <span class="tok-st">"42"</span> <span class="tok-op">⊥</span> <span class="tok-nu">0</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> rounded <span class="tok-op">↤</span> <span class="tok-nu">3.7</span> <span class="tok-kw">via</span> <span class="tok-kw">floor</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">bool</span> ok <span class="tok-op">↤</span> <span class="tok-st">"true"</span> <span class="tok-op">⊥</span> <span class="tok-kw">false</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">bool</span> nope <span class="tok-op">↤</span> <span class="tok-st">"yes"</span> <span class="tok-op">⊥</span> <span class="tok-kw">false</span>
+    <span class="tok-kw">let</span> i32 narrow <span class="tok-op">←</span> <span class="tok-nu">7</span> <span class="tok-op">∷</span> i32
+    <span class="tok-kw">let</span> u32 codepoint <span class="tok-op">↤</span> <span class="tok-st">"A"</span>[<span class="tok-nu">0</span>] <span class="tok-kw">via</span> <span class="tok-kw">code</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § § § §\n"</span>(parsed, rounded, ok, nope, narrow, codepoint)
+}</code></pre></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#data-types">Data types</a></li><li class="toc-3"><a href="#primitive-types">Primitive types</a></li><li class="toc-3"><a href="#sized-numeric-types">Sized and parameterized numeric types</a></li><li class="toc-3"><a href="#raw-bits">Raw bits</a></li><li class="toc-3"><a href="#nullable-types">Nullable types and type aliases</a></li><li class="toc-3"><a href="#interfaces">Generics and interfaces</a></li><li class="toc-3"><a href="#collections">Collections overview</a></li><li class="toc-3"><a href="#gpu-core-types">GPU and register core types</a></li><li class="toc-3"><a href="#borrow-markers">Three-kind ownership and borrow markers</a></li><li class="toc-3"><a href="#comparison-policy">Comparison and inclusion policy</a></li><li class="toc-2"><a href="#variables-and-binding">Variables and binding</a></li><li class="toc-3"><a href="#runtime-binding-vs-structural-definition">Runtime construction (← / ↤) vs compile-time facts (=)</a></li><li class="toc-3"><a href="#ex-field-extraction">Field extraction (from)</a></li><li class="toc-3"><a href="#postfix-increment-and-decrement">Postfix increment and decrement (↑ / ↓)</a></li><li class="toc-2"><a href="#collections-2">Collections</a></li><li class="toc-3"><a href="#lista">list&lt;T&gt; — ordered sequence</a></li><li class="toc-3"><a href="#bounded-lists">Bounded lists and containers — [N]</a></li><li class="toc-3"><a href="#tabula">map&lt;K, V&gt; — key-value map</a></li><li class="toc-3"><a href="#record">Records — labeled values &amp; record ↔ class conversion</a></li><li class="toc-3"><a href="#tensor">tensor, vector, and matrix</a></li><li class="toc-3"><a href="#sparsa">sparse&lt;T, Shape&gt; — sparse fixed-shape buffer</a></li><li class="toc-3"><a href="#cursors">Cursors — lazy streams</a></li><li class="toc-3"><a href="#sinks">Sinks — ⇇</a></li><li class="toc-3"><a href="#intervallum">range&lt;T&gt; — ranges</a></li><li class="toc-2"><a href="#string-char-and-template-literals">String, char, and template literals</a></li><li class="toc-3"><a href="#text-slice">Text indexing, char, and checked windows</a></li><li class="toc-3"><a href="#string-template-application">String-template application and escapes</a></li><li class="toc-2"><a href="#nullability-and-optionality">Nullability and optionality</a></li><li class="toc-2"><a href="#conversions-via-and-static-ascription">Conversions (↦, ↤, via) and static ascription (∷)</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

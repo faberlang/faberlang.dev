@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="JSON-shaped dynamic value literal for open object-shaped data."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="value — Faber"><meta property="og:description" content="JSON-shaped dynamic value literal for open object-shaped data."><meta property="og:url" content="https://faberlang.dev/en-US/corpus/value.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/corpus/value.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>value — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html" class="active">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en-US/corpus/">Corpus</a> &rsaquo; <a href="/en-US/corpus/bucket/conversions.html">Conversions &amp; formatting</a> &rsaquo; value</nav><h1>value</h1><p><strong>Translation status:</strong> English reader-locale proof. Term names and code fences follow the <code>en</code> pack; supporting prose may still be English.</p><div class="content"><p>JSON-shaped dynamic value literal for open object-shaped data.</p><p><strong>Syntax:</strong> <code>value</code></p><h2 id="category">Category<a class="anchor" href="#category">#</a></h2><p><code>conversion</code></p><h2 id="related">Related<a class="anchor" href="#related">#</a></h2><ul><li><a href="/en-US/corpus/↦.html">↦</a></li><li><a href="/en-US/corpus/value.html">valor</a></li><li><a href="/en-US/corpus/list%3Cb8%3E.html">list&lt;b8&gt;</a></li><li><a href="/en-US/corpus/list.html">list</a></li><li><a href="/en-US/corpus/map.html">map</a></li><li><a href="/en-US/corpus/class.html">class</a></li><li><a href="/en-US/corpus/tensor.html">tensor</a></li></ul><h2 id="examples">Examples<a class="anchor" href="#examples">#</a></h2><h3 id="radixcorpusreferenceconversiovalorvalor-boxingfab-canonical-conversio">radix/corpus/reference/conversio/valor/valor-boxing.fab (canonical · conversio)<a class="anchor" href="#radixcorpusreferenceconversiovalorvalor-boxingfab-canonical-conversio">#</a></h3><p>T ↦ value boxing for scalar, byte, collection, class, and tensor carriers.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="JSON-shaped dynamic value literal for open object-shaped data."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="value — Faber"><meta property="og:description" content="JSON-shaped dynamic value literal for open object-shaped data."><meta property="og:url" content="https://faberlang.dev/en-US/corpus/value.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/corpus/value.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>value — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html" class="active">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en-US/corpus/">Corpus</a> &rsaquo; <a href="/en-US/corpus/bucket/conversions.html">Conversions &amp; formatting</a> &rsaquo; value</nav><h1>value</h1><p><strong>Translation status:</strong> English reader-locale proof. Term names and code fences follow the <code>en</code> pack; supporting prose may still be English.</p><div class="content"><p>JSON-shaped dynamic value literal for open object-shaped data.</p><p><strong>Syntax:</strong> <code>value</code></p><h2 id="category">Category<a class="anchor" href="#category">#</a></h2><p><code>conversion</code></p><h2 id="related">Related<a class="anchor" href="#related">#</a></h2><ul><li><a href="/en-US/corpus/↦.html">↦</a></li><li><a href="/en-US/corpus/value.html">valor</a></li><li><a href="/en-US/corpus/list%3Cb8%3E.html">list&lt;b8&gt;</a></li><li><a href="/en-US/corpus/list.html">list</a></li><li><a href="/en-US/corpus/map.html">map</a></li><li><a href="/en-US/corpus/class.html">class</a></li><li><a href="/en-US/corpus/tensor.html">tensor</a></li></ul><h2 id="examples">Examples<a class="anchor" href="#examples">#</a></h2><h3 id="radixcorpusreferenceconversiovalorvalor-boxingfab-canonical-conversio">radix/corpus/reference/conversio/valor/valor-boxing.fab (canonical · conversio)<a class="anchor" href="#radixcorpusreferenceconversiovalorvalor-boxingfab-canonical-conversio">#</a></h3><p>T ↦ value boxing for scalar, byte, collection, class, and tensor carriers.</p><pre class="faber-code"><code class="lang-faber outcome=compiles"><span class="tok-co"># =============================================================================</span>
 <span class="tok-co"># value — T ↦ value boxing for scalar, byte, collection, class, and tensor carriers.</span>
 <span class="tok-co"># =============================================================================</span>
 <span class="tok-co">#</span>
@@ -29,24 +29,24 @@ class Punctum {
 
 main {
     let int n <span class="tok-op">←</span> <span class="tok-nu">42</span>
-    let value scalar <span class="tok-op">←</span> n ↦ value
+    let value scalar <span class="tok-op">←</span> n <span class="tok-op">↦</span> value
     print scalar
     let list<span class="tok-op">&lt;</span>b8<span class="tok-op">&gt;</span> bytes <span class="tok-op">←</span> <span class="tok-op">|</span>ref call<span class="tok-op">|</span>
-    let value boxedBytes <span class="tok-op">←</span> bytes ↦ value
+    let value boxedBytes <span class="tok-op">←</span> bytes <span class="tok-op">↦</span> value
     print boxedBytes
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
-    let value boxedList <span class="tok-op">←</span> numeri ↦ value
+    let value boxedList <span class="tok-op">←</span> numeri <span class="tok-op">↦</span> value
     print boxedList
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span> }
-    let value boxedMap <span class="tok-op">←</span> scores ↦ value
+    let value boxedMap <span class="tok-op">←</span> scores <span class="tok-op">↦</span> value
     print boxedMap
     let Punctum punctum <span class="tok-op">←</span> Punctum { x <span class="tok-op">=</span> <span class="tok-nu">3</span>, y <span class="tok-op">=</span> <span class="tok-nu">4</span> }
-    let value boxedGenus <span class="tok-op">←</span> punctum ↦ value
-    let Punctum unboxed <span class="tok-op">←</span> boxedGenus ↦ Punctum
+    let value boxedGenus <span class="tok-op">←</span> punctum <span class="tok-op">↦</span> value
+    let Punctum unboxed <span class="tok-op">←</span> boxedGenus <span class="tok-op">↦</span> Punctum
     print unboxed.x
     print unboxed.y
-    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> [<span class="tok-nu">5</span>, <span class="tok-nu">6</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
-    let value boxedTensor <span class="tok-op">←</span> grid ↦ value
+    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> [<span class="tok-nu">5</span>, <span class="tok-nu">6</span>] <span class="tok-op">↦</span> tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
+    let value boxedTensor <span class="tok-op">←</span> grid <span class="tok-op">↦</span> value
     print boxedTensor
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>42
 [222, 173]
@@ -89,49 +89,49 @@ class Punctum {
 main {
 <span class="tok-co">    # 1. A class: the object prints in field order and comes back with its fields.</span>
     let Punctum punctum <span class="tok-op">←</span> Punctum { x <span class="tok-op">=</span> <span class="tok-nu">3</span>, y <span class="tok-op">=</span> <span class="tok-nu">4</span> }
-    let value boxedGenus <span class="tok-op">←</span> punctum ↦ value
+    let value boxedGenus <span class="tok-op">←</span> punctum <span class="tok-op">↦</span> value
     print boxedGenus
-    let Punctum unboxed <span class="tok-op">←</span> boxedGenus ↦ Punctum
+    let Punctum unboxed <span class="tok-op">←</span> boxedGenus <span class="tok-op">↦</span> Punctum
     print unboxed.x
     print unboxed.y
 
 <span class="tok-co">    # 2. A list: elements keep their type, so text is unquoted behind the value and quoted again after.</span>
     let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> numeri <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
-    let value boxedNumeri <span class="tok-op">←</span> numeri ↦ value
+    let value boxedNumeri <span class="tok-op">←</span> numeri <span class="tok-op">↦</span> value
     print boxedNumeri
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> backNumeri <span class="tok-op">←</span> boxedNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> backNumeri <span class="tok-op">←</span> boxedNumeri <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
     print backNumeri
     let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> words <span class="tok-op">←</span> [<span class="tok-st">"a"</span>, <span class="tok-st">"b"</span>]
-    let value boxedVerba <span class="tok-op">←</span> words ↦ value
+    let value boxedVerba <span class="tok-op">←</span> words <span class="tok-op">↦</span> value
     print boxedVerba
-    let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> backVerba <span class="tok-op">←</span> boxedVerba ↦ list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span>
+    let list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span> backVerba <span class="tok-op">←</span> boxedVerba <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>string<span class="tok-op">&gt;</span>
     print backVerba
 
 <span class="tok-co">    # Dynamic container members use the same strict FromValor extraction as</span>
 <span class="tok-co">    # scalar values: an incompatible item fails the whole conversion.</span>
     let list<span class="tok-op">&lt;</span>value<span class="tok-op">&gt;</span> dynamicNumeri <span class="tok-op">←</span> [<span class="tok-nu">3</span>, <span class="tok-nu">4</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> extractedNumeri <span class="tok-op">←</span> dynamicNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> extractedNumeri <span class="tok-op">←</span> dynamicNumeri <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
     print extractedNumeri
     let list<span class="tok-op">&lt;</span>value<span class="tok-op">&gt;</span> mixedNumeri <span class="tok-op">←</span> [<span class="tok-nu">3</span>, <span class="tok-nu">4.5</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> strictNumeri <span class="tok-op">←</span> mixedNumeri ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> ⊥ [<span class="tok-nu">99</span>]
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> strictNumeri <span class="tok-op">←</span> mixedNumeri <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> <span class="tok-op">⊥</span> [<span class="tok-nu">99</span>]
     print strictNumeri
 
 <span class="tok-co">    # 3. A map: keys print quoted, and the map comes back key for key.</span>
     let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span> }
-    let value boxedScores <span class="tok-op">←</span> scores ↦ value
+    let value boxedScores <span class="tok-op">←</span> scores <span class="tok-op">↦</span> value
     print boxedScores
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> backScores <span class="tok-op">←</span> boxedScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> backScores <span class="tok-op">←</span> boxedScores <span class="tok-op">↦</span> map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
     print backScores.get(<span class="tok-st">"alpha"</span>) coalesce <span class="tok-nu">0</span>
     let map<span class="tok-op">&lt;</span>string, value<span class="tok-op">&gt;</span> dynamicScores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span> }
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> extractedScores <span class="tok-op">←</span> dynamicScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> extractedScores <span class="tok-op">←</span> dynamicScores <span class="tok-op">↦</span> map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
     print extractedScores.get(<span class="tok-st">"alpha"</span>) coalesce <span class="tok-nu">0</span>
     let map<span class="tok-op">&lt;</span>string, value<span class="tok-op">&gt;</span> mixedScores <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10.5</span> }
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> strictScores <span class="tok-op">←</span> mixedScores ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> ⊥ { <span class="tok-st">"fallback"</span><span class="tok-op">:</span> <span class="tok-nu">99</span> }
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> strictScores <span class="tok-op">←</span> mixedScores <span class="tok-op">↦</span> map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> <span class="tok-op">⊥</span> { <span class="tok-st">"fallback"</span><span class="tok-op">:</span> <span class="tok-nu">99</span> }
     print strictScores.get(<span class="tok-st">"fallback"</span>) coalesce <span class="tok-nu">0</span>
 
 <span class="tok-co">    # 4. A tensor: it prints flat.</span>
-    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> [<span class="tok-nu">5</span>, <span class="tok-nu">6</span>] ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
-    let value boxedGrid <span class="tok-op">←</span> grid ↦ value
+    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> [<span class="tok-nu">5</span>, <span class="tok-nu">6</span>] <span class="tok-op">↦</span> tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">2</span>]<span class="tok-op">&gt;</span>
+    let value boxedGrid <span class="tok-op">←</span> grid <span class="tok-op">↦</span> value
     print boxedGrid
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>{&quot;y&quot;: 4, &quot;x&quot;: 3}
 3
@@ -199,39 +199,39 @@ class NullableByte {
 }
 
 main {
-    let value payload <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Marcus"</span>, <span class="tok-st">"born"</span><span class="tok-op">:</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span>, <span class="tok-st">"extra"</span><span class="tok-op">:</span> <span class="tok-st">"ignored"</span> } ↦ value
-    let Persona good <span class="tok-op">←</span> payload ↦ Persona
+    let value payload <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Marcus"</span>, <span class="tok-st">"born"</span><span class="tok-op">:</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span>, <span class="tok-st">"extra"</span><span class="tok-op">:</span> <span class="tok-st">"ignored"</span> } <span class="tok-op">↦</span> value
+    let Persona good <span class="tok-op">←</span> payload <span class="tok-op">↦</span> Persona
     assert good.nomen <span class="tok-op">≡</span> <span class="tok-st">"Marcus"</span>
     assert good.aetas <span class="tok-op">≡</span> null
     assert good.regio <span class="tok-op">≡</span> <span class="tok-st">"Roma"</span>
 <span class="tok-co">    # None of these keys is present; aliases keep their underlying natural zero.</span>
-    let AliasDefaults defaults <span class="tok-op">←</span> payload ↦ AliasDefaults
+    let AliasDefaults defaults <span class="tok-op">←</span> payload <span class="tok-op">↦</span> AliasDefaults
     assert defaults.count <span class="tok-op">≡</span> <span class="tok-nu">0</span>
     assert defaults.label <span class="tok-op">≡</span> <span class="tok-st">""</span>
     assert defaults.active <span class="tok-op">≡</span> false
-    let value stale <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Livia"</span> } ↦ value
-    let Persona recovered <span class="tok-op">←</span> stale ↦ Persona ⊥ good
+    let value stale <span class="tok-op">←</span> { <span class="tok-st">"nomen"</span><span class="tok-op">:</span> <span class="tok-st">"Livia"</span> } <span class="tok-op">↦</span> value
+    let Persona recovered <span class="tok-op">←</span> stale <span class="tok-op">↦</span> Persona <span class="tok-op">⊥</span> good
     assert recovered.nomen <span class="tok-op">≡</span> <span class="tok-st">"Marcus"</span>
-    let value boxed <span class="tok-op">←</span> recovered ↦ value
-    let Persona roundtrip <span class="tok-op">←</span> boxed ↦ Persona
+    let value boxed <span class="tok-op">←</span> recovered <span class="tok-op">↦</span> value
+    let Persona roundtrip <span class="tok-op">←</span> boxed <span class="tok-op">↦</span> Persona
     assert roundtrip.nomen <span class="tok-op">≡</span> <span class="tok-st">"Marcus"</span>
     assert roundtrip.regio <span class="tok-op">≡</span> <span class="tok-st">"Roma"</span>
     print roundtrip.nomen
     print roundtrip.regio
-    print roundtrip.born ↦ string
+    print roundtrip.born <span class="tok-op">↦</span> string
 
 <span class="tok-co">    # Nullable fields still convert their inner cell: an out-of-range u8</span>
 <span class="tok-co">    # fails the enclosing record conversion and selects its whole-record recovery.</span>
-    let json valid_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">255</span> } ↦ json
-    let NullableByte valid_byte <span class="tok-op">←</span> valid_doc ↦ NullableByte
+    let json valid_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">255</span> } <span class="tok-op">↦</span> json
+    let NullableByte valid_byte <span class="tok-op">←</span> valid_doc <span class="tok-op">↦</span> NullableByte
     print valid_byte.n
-    let json fallback_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">17</span> } ↦ json
-    let NullableByte fallback_byte <span class="tok-op">←</span> fallback_doc ↦ NullableByte
-    let json oversized_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">300</span> } ↦ json
-    let NullableByte recovered_byte <span class="tok-op">←</span> oversized_doc ↦ NullableByte ⊥ fallback_byte
+    let json fallback_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">17</span> } <span class="tok-op">↦</span> json
+    let NullableByte fallback_byte <span class="tok-op">←</span> fallback_doc <span class="tok-op">↦</span> NullableByte
+    let json oversized_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> <span class="tok-nu">300</span> } <span class="tok-op">↦</span> json
+    let NullableByte recovered_byte <span class="tok-op">←</span> oversized_doc <span class="tok-op">↦</span> NullableByte <span class="tok-op">⊥</span> fallback_byte
     print recovered_byte.n
-    let json null_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> null } ↦ json
-    let NullableByte absent_byte <span class="tok-op">←</span> null_doc ↦ NullableByte
+    let json null_doc <span class="tok-op">←</span> { <span class="tok-st">"n"</span><span class="tok-op">:</span> null } <span class="tok-op">↦</span> json
+    let NullableByte absent_byte <span class="tok-op">←</span> null_doc <span class="tok-op">↦</span> NullableByte
     print absent_byte.n
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>Marcus
 Roma
@@ -265,28 +265,28 @@ none
 
 main {
     let value asInt <span class="tok-op">←</span> <span class="tok-nu">42</span>
-    let int count <span class="tok-op">←</span> asInt ↦ int
+    let int count <span class="tok-op">←</span> asInt <span class="tok-op">↦</span> int
     assert count <span class="tok-op">≡</span> <span class="tok-nu">42</span>
     let value asFloat <span class="tok-op">←</span> <span class="tok-nu">3.5</span>
-    let float record <span class="tok-op">←</span> asFloat ↦ float
+    let float record <span class="tok-op">←</span> asFloat <span class="tok-op">↦</span> float
     assert record <span class="tok-op">≡</span> <span class="tok-nu">3.5</span>
     let value intForFloat <span class="tok-op">←</span> <span class="tok-nu">7</span>
-    let float widened <span class="tok-op">←</span> intForFloat ↦ float
+    let float widened <span class="tok-op">←</span> intForFloat <span class="tok-op">↦</span> float
     assert widened <span class="tok-op">≡</span> <span class="tok-nu">7.0</span>
     let value asBool <span class="tok-op">←</span> true
-    let bool flag <span class="tok-op">←</span> asBool ↦ bool
+    let bool flag <span class="tok-op">←</span> asBool <span class="tok-op">↦</span> bool
     assert flag <span class="tok-op">≡</span> true
     let value asText <span class="tok-op">←</span> <span class="tok-st">"salve"</span>
-    let string greeting <span class="tok-op">←</span> asText ↦ string
+    let string greeting <span class="tok-op">←</span> asText <span class="tok-op">↦</span> string
     assert greeting <span class="tok-op">≡</span> <span class="tok-st">"salve"</span>
     let value asWire <span class="tok-op">←</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span>
-    let string wire <span class="tok-op">←</span> asWire ↦ string
+    let string wire <span class="tok-op">←</span> asWire <span class="tok-op">↦</span> string
     assert wire <span class="tok-op">≡</span> <span class="tok-st">"1979-05-27T07:32:00Z"</span>
     let value asAscii <span class="tok-op">←</span> <span class="tok-st">'yes'</span>
-    let ascii token <span class="tok-op">←</span> asAscii ↦ ascii
+    let ascii token <span class="tok-op">←</span> asAscii <span class="tok-op">↦</span> ascii
     assert token <span class="tok-op">≡</span> <span class="tok-st">'yes'</span>
     let value bad <span class="tok-op">←</span> <span class="tok-st">"not-a-number"</span>
-    let int recovered <span class="tok-op">←</span> bad ↦ int ⊥ <span class="tok-nu">0</span>
+    let int recovered <span class="tok-op">←</span> bad <span class="tok-op">↦</span> int <span class="tok-op">⊥</span> <span class="tok-nu">0</span>
     assert recovered <span class="tok-op">≡</span> <span class="tok-nu">0</span>
     print count
     print record
@@ -326,15 +326,15 @@ yes
 
 main {
     let value arr <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>, <span class="tok-nu">3</span>, <span class="tok-nu">4</span>]
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> arr ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> xs <span class="tok-op">←</span> arr <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
     assert xs.length() <span class="tok-op">≡</span> <span class="tok-nu">4</span>
-    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> xs ↦ tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
-    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> flat <span class="tok-op">←</span> grid ↦ list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
+    let tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span> grid <span class="tok-op">←</span> xs <span class="tok-op">↦</span> tensor<span class="tok-op">&lt;</span>int, [<span class="tok-nu">4</span>]<span class="tok-op">&gt;</span>
+    let list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span> flat <span class="tok-op">←</span> grid <span class="tok-op">↦</span> list<span class="tok-op">&lt;</span>int<span class="tok-op">&gt;</span>
     assert flat.length() <span class="tok-op">≡</span> <span class="tok-nu">4</span>
-    let value roundtrip <span class="tok-op">←</span> flat ↦ value
+    let value roundtrip <span class="tok-op">←</span> flat <span class="tok-op">↦</span> value
     print roundtrip
-    let value obj <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"beta"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> } ↦ value
-    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> obj ↦ map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
+    let value obj <span class="tok-op">←</span> { <span class="tok-st">"alpha"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"beta"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> } <span class="tok-op">↦</span> value
+    let map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span> scores <span class="tok-op">←</span> obj <span class="tok-op">↦</span> map<span class="tok-op">&lt;</span>string, int<span class="tok-op">&gt;</span>
     print scores.get(<span class="tok-st">"alpha"</span>) coalesce <span class="tok-nu">0</span>
 }</code></pre><p><strong>Expected output:</strong></p><pre class="faber-code"><code>[1, 2, 3, 4]
 10

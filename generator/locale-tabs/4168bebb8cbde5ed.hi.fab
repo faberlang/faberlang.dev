@@ -1,0 +1,31 @@
+आयात सेवन "norma:console"
+
+अनुबन्ध Nominabilis {
+    फलन titulus() → पाठ
+}
+
+अनुबन्ध Mensura {
+    फलन pondus() → संख्या
+}
+
+वर्ग Res लागूकरता Nominabilis, Mensura {
+    बैठा पाठ nomen
+    बैठा संख्या massa
+
+    फलन titulus() → पाठ {
+        लौटाओ मैं.nomen
+    }
+
+    फलन pondus() → संख्या {
+        लौटाओ मैं.massa
+    }
+}
+
+फलन describe<T लागूकरता Nominabilis ∩ Mensura>(T item) → पाठ {
+    लौटाओ "§ (§)"(item.titulus(), item.pondus())
+}
+
+आरंभ {
+    बैठा _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

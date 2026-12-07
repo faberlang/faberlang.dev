@@ -1,0 +1,14 @@
+importar desde "norma:console"
+
+función primum(lista<entero> res) → entero ∪ nada {
+    si res.longitud() ≡ 0 entonces devolver nulo
+
+    devolver res[0]
+}
+
+inicio {
+    sea texto ∪ entero mixed ← 7
+    sea lista<texto ∪ entero> both ← [1, "two", 3]
+    sea entero ∪ nada head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.longitud(), head suplir 0))
+}

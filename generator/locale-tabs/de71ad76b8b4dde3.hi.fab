@@ -1,0 +1,18 @@
+आयात सेवन "norma:console"
+
+फलन gradus(संख्या score) → पाठ {
+    रक्षक {
+        यदि score ≺ 0 {
+            लौटाओ "invalid"
+        }
+        यदि score ≻ 100 {
+            लौटाओ "invalid"
+        }
+    }
+
+    लौटाओ जब score ≽ 60 अतः "pass" अन्यथा "fail"
+}
+
+आरंभ {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

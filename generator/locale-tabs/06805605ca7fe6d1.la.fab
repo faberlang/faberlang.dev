@@ -1,0 +1,9 @@
+importa ex "norma:console"
+
+incipit {
+    sit _ nomen ← "Marcus"
+    sit _ numeri ← [1, 2, 3]
+    sit numerus ? ← 99
+    sit tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.longitudo(), vec[2]))
+}

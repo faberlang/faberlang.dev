@@ -1,0 +1,9 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 _ nomen ← "Marcus"
+    设 _ numeri ← [1, 2, 3]
+    设 整数 ? ← 99
+    设 tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.长度(), vec[2]))
+}

@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+函式 nihil_agit() → 空值 {
+    設為 _ ? ← 0
+}
+
+入口 {
+    設為 文字 nomen ← "Marcus"
+    設為 字元 initialis ← 'M'
+    設為 i32 aetas ← 30
+    設為 布林 ready ← 真
+    設為 列表<整數> vacua_lista ← 空集
+    設為 整數 ∪ 無 missing ← 缺失
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.長度(), missing 或取 0))
+}

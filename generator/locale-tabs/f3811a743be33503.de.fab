@@ -1,0 +1,22 @@
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    erfordert b ≢ 0 wirf "division by zero"
+
+    rückgabe a / b
+}
+
+funktion exige_positivum(ganzzahl value) → ganzzahl ⇥ text {
+    ablehnen value ≺ 0 wirf "negative value"
+
+    rückgabe value
+}
+
+funktion bounded_step(ganzzahl count) → ganzzahl ⇥ text {
+    wenn count ≡ 0 {
+        wirf "zero step"
+    }
+    wenn count ≺ 0 {
+        panik "count must never be negative"
+    }
+
+    rückgabe count
+}

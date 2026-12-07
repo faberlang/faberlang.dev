@@ -19,10 +19,13 @@ value.
 
 `throw if` is the guarded form. `require` and `reject` (listed with
 [statements](statements.html)) compile to the same idea: throw when a
-condition fails, or when it holds. A call to a `⇥` function sits inside
-an active `do` / `catch` (or another statement that carries `catch`).
+condition fails, or when it holds. A call to a `⇥` function handles failure
+with `⊥ default`, a local `do` / `catch`, `trap { … }`, or an enclosing
+`⇥` function.
 
 ```faber locale=en
+import from "norma:console"
+
 fn divide(i32 a, i32 b) → i32 ⇥ string {
     if b ≡ 0 {
         throw "division by zero"
@@ -32,10 +35,11 @@ fn divide(i32 a, i32 b) → i32 ⇥ string {
 
 main {
     do {
-        print divide(7, 2)
+        let i32 q ← divide(7, 2)
+        console.out ⇇ "§\n"(q)
     }
     catch err {
-        print err
+        console.out ⇇ "§\n"(err)
     }
 }
 ```

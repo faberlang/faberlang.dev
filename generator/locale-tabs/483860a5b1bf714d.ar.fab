@@ -1,0 +1,14 @@
+استورد من "norma:console"
+
+بداية {
+    افعل دفعة {
+        console.print("batched region")
+    }
+    التقط err {
+        console.warn_line("§"(err))
+    }
+
+    افعل مؤهل نقي {
+        ليكن _ ? ← 1 + 2
+    }
+}

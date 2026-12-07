@@ -1,0 +1,22 @@
+دالة divide(عدد a, عدد b) → عدد ⇥ نص {
+    يتطلب b ≢ 0 ارم "division by zero"
+
+    أعد a / b
+}
+
+دالة exige_positivum(عدد value) → عدد ⇥ نص {
+    ارفض value ≺ 0 ارم "negative value"
+
+    أعد value
+}
+
+دالة bounded_step(عدد count) → عدد ⇥ نص {
+    إذا count ≡ 0 {
+        ارم "zero step"
+    }
+    إذا count ≺ 0 {
+        انهر "count must never be negative"
+    }
+
+    أعد count
+}

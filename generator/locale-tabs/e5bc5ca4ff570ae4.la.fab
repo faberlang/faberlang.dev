@@ -1,0 +1,11 @@
+importa ex "norma:console"
+
+incipit {
+    sit lista<numerus, [4]> buf ← [1, 2, 3]
+    sit lista<numerus, [4]> dup ← exemplum buf
+    de lista<numerus, [4]> view ← buf
+    console.print("§ §"(dup.longitudo(), view[0]))
+    varia lista<numerus, [4]> moved ← penes buf
+    moved.appende(4)
+    console.print("§"(moved.longitudo()))
+}

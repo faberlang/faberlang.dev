@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+funktion computa() asynchron → ganzzahl {
+    rückgabe 21 * 2
+}
+
+start asynchron {
+    sei ganzzahl parsed ↤ "42" ⊥ 0
+    sei tensor<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    änderbar tensor<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    sei ganzzahl answer ↢ computa()
+    sei ganzzahl ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

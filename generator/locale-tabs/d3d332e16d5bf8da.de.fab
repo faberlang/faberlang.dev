@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl n ← 2
+
+    wenn n ≡ 1 {
+        console.print("one")
+    }
+    sonstwenn n ≡ 2 {
+        console.print("two")
+    }
+    sonst {
+        console.print("many")
+    }
+}

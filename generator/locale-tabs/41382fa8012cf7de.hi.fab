@@ -1,0 +1,26 @@
+आयात सेवन "norma:console"
+
+फलन divide(संख्या a, संख्या b) → संख्या ⇥ पाठ {
+    यदि b ≡ 0 {
+        इधरफेंको "division by zero"
+    }
+
+    लौटाओ a / b
+}
+
+फलन format_err(पाठ context, पाठ err) → पाठ {
+    लौटाओ "[§] §"(context, err)
+}
+
+आरंभ {
+    परिवर्तनीय संख्या quotient ← 0
+
+    करो {
+        quotient ← divide(1, 0)
+    }
+    पकड़ो err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

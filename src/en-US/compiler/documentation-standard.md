@@ -3,16 +3,16 @@ title = "Documentation standard"
 section = "compiler-documentation-standard"
 order = 1
 sources = [
-  "faberlang/faber v1.18.1: docs/internals/documentation-standard.md",
+  "faberlang/faber 1.32.0",
 ]
 +++
 
-This standard is for compiler, emitter, runtime, and tooling documentation. It
-specifies what maintainers should explain; it does not add Faber syntax or
-semantics and does not claim that every existing comment already complies.
-Start with the [overview](/compiler/); representation contracts are in
-[HIR](/compiler/hir.html) and [MIR](/compiler/mir.html), and backend wiring is in
-[adding a target](/compiler/adding-a-target.html).
+This standard is for compiler, emitter, runtime, and tooling documentation in
+Faber 1.32.0. It specifies what maintainers should explain; it does not add
+Faber syntax or semantics and does not claim that every existing comment
+already complies. Start with the [overview](/compiler/); representation
+contracts are in [HIR](/compiler/hir.html) and [MIR](/compiler/mir.html), and
+backend wiring is in [adding a target](/compiler/adding-a-target.html).
 
 ## Evidence and scope
 
@@ -31,10 +31,10 @@ Separate three kinds of statement:
   “not verified” when evidence is missing; say where to investigate. Do not
   turn a plausible inference into a guarantee.
 
-A target enum variant, a capability row, a compiled-in backend, and an executable
-product route are different things. Do not infer one from another. Similarly,
-“HIR” alone does not imply that typechecking has completed. These distinctions
-belong in API documentation, not just in this manual.
+A target enum variant, a capability row, a compiled-in backend, and an
+executable product route are different things. Do not infer one from another.
+Similarly, “HIR” alone does not imply that typechecking has completed. These
+distinctions belong in API documentation, not just in this manual.
 
 ## File headers
 
@@ -46,11 +46,11 @@ header should answer:
    elsewhere? Name the representation or phase, not a vague “helpers” bucket.
 2. **Boundary:** what inputs arrive, what outputs leave, and which arenas or
    side tables must accompany them?
-3. **Invariants:** what facts must hold on entry and what is established on exit?
-   Identify ID scopes, ordering constraints, and optional-field meanings.
-4. **Failures and effects:** does invalid input return diagnostics, stop a phase,
-   recover, or fail closed? Does this file read files, launch tools, mutate
-   shared state, or merely construct data?
+3. **Invariants:** what facts must hold on entry and what is established on
+   exit? Identify ID scopes, ordering constraints, and optional-field meanings.
+4. **Failures and effects:** does invalid input return diagnostics, stop a
+   phase, recover, or fail closed? Does this file read files, launch tools,
+   mutate shared state, or merely construct data?
 5. **Navigation:** where does the next phase live? Put detailed algorithms near
    their implementation rather than duplicating them throughout the tree.
 
@@ -60,18 +60,23 @@ boilerplate where no such concern exists.
 
 ### Header examples from the tree
 
-- [HIR nodes](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir/src/nodes.rs) separates definition identity
-  (`DefId`) from annotatable-node identity (`HirId`), explains source spans,
-  and explicitly says that HIR is not necessarily fully typed.
-- [MIR lowering](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir-lower/src/lower.rs) identifies analyzed
-  HIR as input, validated MIR as output, and missing type information as an
-  error rather than a backend fallback.
-- [Codegen input](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-module/src/codegen/input.rs) explains why
-  `CodegenAnalysis` exposes coherent semantic facts without depending on the
-  driver's carrier type. This records a dependency direction, not just a list
-  of declarations.
+- [HIR nodes](https://github.com/faberlang/faber/blob/main/crates/radix-hir/src/nodes.rs)
+  separates definition identity (`DefId`) from annotatable-node identity
+  (`HirId`), explains source spans, and explicitly says that HIR is not
+  necessarily fully typed.
+- [HIR presentation](https://github.com/faberlang/faber/blob/main/crates/radix-hir/src/presentation.rs)
+  documents the separate `HirSourceAnchorId` namespace, positional FHIR wire
+  serialization constraints, and `prune_removed_nodes` invariants.
+- [MIR lowering](https://github.com/faberlang/faber/blob/main/crates/radix-mir-lower/src/lower.rs)
+  identifies analyzed HIR as input, validated MIR as output, and missing type
+  information as an error rather than a backend fallback.
+- [Codegen input](https://github.com/faberlang/faber/blob/main/crates/radix-module/src/codegen/input.rs)
+  explains why `CodegenAnalysis` exposes coherent semantic facts without
+  depending on the driver's carrier type. This records a dependency direction,
+  not just a list of declarations.
 
-For example, the following is an **adapted header**, not a new API or a quotation:
+For example, the following is an **adapted header**, not a new API or a
+quotation:
 
 ```rust
 //! HIR-to-MIR lowering for one analyzed module.
@@ -84,18 +89,20 @@ For example, the following is an **adapted header**, not a new API or a quotatio
 //! MirError values. This phase does not execute the program.
 ```
 
-An old header is evidence of intent, not proof of current behavior. For example,
-[C's crate header](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir-c/src/lib.rs) describes inline runtime
-helpers, but [its helper implementation](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir-c/src/helpers.rs)
-selects the header-only [C runtime](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/runtime/c/faber.h). Prefer the latter
-when explaining the current output dependency.
+An old comment is evidence of historical intent, not proof of current behavior.
+Always verify claims against the live manifest or implementation — for example,
+check `[features]` in
+[faber/Cargo.toml](https://github.com/faberlang/faber/blob/main/crates/faber/Cargo.toml)
+(where `hir-c` is part of `full-targets` and outside `default`) and live
+`faber targets` output rather than trusting an older `# Novelty C target`
+comment left in an inner manifest.
 
 ## Public items
 
 Document public types, traits, functions, constants, variants, and non-obvious
-fields with `///`. A re-export should make its owner findable rather than invent
-another contract. Begin with a useful one-sentence summary, then supply the
-parts applicable to that item:
+fields with `///`. A re-export should make its owner findable rather than
+invent another contract. Begin with a useful one-sentence summary, then supply
+the parts applicable to that item:
 
 | Concern | What the documentation must establish |
 | --- | --- |
@@ -109,27 +116,30 @@ parts applicable to that item:
 | Example | A minimal real use when it clarifies the contract; state whether an example is executable, illustrative, or an excerpt. |
 
 Do not imply that `None` always means “not yet computed.” It can also mean “not
-applicable,” “no entry,” or “failed analysis,” depending on the field. Explain it
-at the field or link to the precise owner. Do not label arena-local IDs as
+applicable,” “no entry,” or “failed analysis,” depending on the field. Explain
+it at the field or link to the precise owner. Do not label arena-local IDs as
 persistent source identities.
 
 ### Item examples from the tree
 
 - `SemanticResult::success` in
-  [semantic analysis](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-semantic/src/lib.rs) explains that
-  warnings are non-fatal. The implementation also requires HIR and access facts;
-  a reader should not equate a nonempty result with successful analysis.
+  [semantic analysis](https://github.com/faberlang/faber/blob/main/crates/radix-semantic/src/lib.rs)
+  explains that warnings are non-fatal. The implementation also requires HIR
+  and access facts; a reader should not equate a nonempty result with
+  successful analysis.
 - `MirType` and `MirProgram::allocate_function_id` in
-  [MIR nodes](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/nodes.rs) explain semantic versus layout
-  identity and the allocator's checked overflow behavior. The allocator also
-  records its current scan cost and the condition for reconsidering it.
+  [MIR nodes](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/nodes.rs)
+  explain semantic versus layout identity and the allocator's checked overflow
+  behavior. The allocator also records its current scan cost and the condition
+  for reconsidering it.
 - `ValidatedMir::patch_program` in
-  [the validator](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/validator.rs) consumes the
-  proof token and only returns a replacement after validation. That ownership
-  transition is part of the API, not an implementation detail to omit.
+  [the validator](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/validator.rs)
+  consumes the proof token and only returns a replacement after validation.
+  That ownership transition is part of the API, not an implementation detail to
+  omit.
 
 Here is a small **usage example** of the existing `CodeWriter` API in
-[radix-codegen-shared](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-codegen-shared/src/lib.rs):
+[radix-codegen-shared](https://github.com/faberlang/faber/blob/main/crates/radix-codegen-shared/src/lib.rs):
 
 ```rust
 use radix_codegen_shared::CodeWriter;
@@ -159,19 +169,23 @@ contract: describe the current behavior first, especially if it rejects input.
 
 Two concrete examples:
 
-- `CCodegen::generate` in [the C leaf](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir-c/src/lib.rs)
+- `CCodegen::generate` in
+  [the C leaf](https://github.com/faberlang/faber/blob/main/crates/radix-hir-c/src/lib.rs)
   explains the second emission pass: allocation is discovered during emission,
-  and only allocating programs need the hidden arena parameter.
+  and only allocating programs need the hidden arena parameter (with
+  per-function arena elision for settled-static functions).
 - `a_switch_with_a_break_keeps_the_if_chain` in
-  [C control tests](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir-c/src/control_test.rs) explains that a
-  C `switch` would capture a break intended for the surrounding loop. The
-  comment states the semantic hazard and the test pins the chosen shape.
+  [C control tests](https://github.com/faberlang/faber/blob/main/crates/radix-hir-c/src/control_test.rs)
+  explains that a C `switch` would capture a break intended for the surrounding
+  loop. The comment states the semantic hazard and the test pins the chosen
+  shape.
 
 For unsafe code, “safe because checked above” is insufficient. The `Send`
 implementation for `DetachedMir` in
-[the validator](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-mir/src/validate/validator.rs) gives a useful
-model: it explains the uniquely owned type table, the absence of accessors and
-cloning, and how the remaining fields are checked for thread transfer.
+[the validator](https://github.com/faberlang/faber/blob/main/crates/radix-mir/src/validate/validator.rs)
+gives a useful model: it explains the uniquely owned type table, the absence of
+accessors and cloning, and how the remaining fields are checked for thread
+transfer.
 
 ## Keeping documentation reviewable
 
@@ -180,11 +194,12 @@ cloning, and how the remaining fields are checked for thread transfer.
 - Link to public source and companion pages. Name symbols as search anchors;
   line numbers age badly.
 - State what a test proves. A pinned output test proves emitted shape, not that
-  a host compiler accepts it or that executing it matches the interpreter.
-  Diagnostic tests should assert code, issue, and named arguments, not localized
-  prose; see [C test support](https://github.com/faberlang/faber/blob/1efd0d0c822ef1620fa688e7e912b96e7c1d2dac/crates/radix-hir-c/src/test_support.rs).
-- Review examples against source and focused fixtures. If examples were not run,
-  report that fact rather than presenting them as tested output.
+  a host compiler accepts it or that executing it matches the Cranelift JIT or
+  opt-in interpreter. Diagnostic tests should assert flat `[EWI]####` code,
+  issue, and named arguments, not localized prose; see
+  [C test support](https://github.com/faberlang/faber/blob/main/crates/radix-hir-c/src/test_support.rs).
+- Review examples against source and focused fixtures. If examples were not
+  run, report that fact rather than presenting them as tested output.
 - Choose narrow proofs for the changed boundary. A prose-only correction needs
   link, name, and contract review; a runtime or compiler change additionally
   needs the relevant executable proof on a machine allowed to build it.

@@ -1,0 +1,37 @@
+測試規格 "modifiers" {
+    測試 "stable" 標籤 "fast" {
+        斷言 真
+    }
+
+    測試 "every run" 重複 3 {
+        斷言 真
+    }
+
+    測試 "not written yet" 預期 "waiting on parser" {
+        斷言 真
+    }
+
+    測試 "deferred" 略過 "covered by integration suite" {
+        斷言 真
+    }
+
+    測試 "known failure" 預期失敗 {
+        斷言 假 崩潰 "expected fail"
+    }
+
+    測試 "focused" 僅限 {
+        斷言 真
+    }
+
+    測試 "bounded time" 時限 5000 {
+        斷言 真
+    }
+
+    測試 "benchmark" 測量 {
+        斷言 1 + 1 ≡ 2
+    }
+
+    測試 "ci only" 僅限於 "ci" {
+        斷言 真
+    }
+}

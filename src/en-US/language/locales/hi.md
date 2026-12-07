@@ -1,7 +1,7 @@
 +++
 title = "Hindi reader locale"
 section = "locales"
-order = 13
+order = 16
 sources = [
   "radix/locale/<locale>/pack.toml",
 ]

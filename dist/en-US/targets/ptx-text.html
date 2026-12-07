@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CUDA PTX target (NVIDIA PTX): NVIDIA PTX assembly printed directly from KIR (no LLVM/clang/nvcc); executed in process via `faber run --device cuda`."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="CUDA PTX — Faber"><meta property="og:description" content="CUDA PTX target (NVIDIA PTX): NVIDIA PTX assembly printed directly from KIR (no LLVM/clang/nvcc); executed in process via `faber run --device cuda`."><meta property="og:url" content="https://faberlang.dev/en-US/targets/ptx-text.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/targets/ptx-text.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>CUDA PTX — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/" class="active">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>CUDA PTX</h1><div class="content"><p>NVIDIA PTX assembly printed directly from KIR (no LLVM/clang/nvcc); executed in process via <code>faber run --device cuda</code>.</p><p>Part of the <a href="/en-US/targets/gpu.html">GPU lane</a>. Every panel below is compiler output.</p><h2 id="reading">How to read it<a class="anchor" href="#reading">#</a></h2><p>Direct PTX emission targeting <code>sm_80+</code> that the NVIDIA driver JIT-compiles straight to GPU SASS, with zero CUDA toolkit dependency.</p><h2 id="support">Measured support<a class="anchor" href="#support">#</a></h2><p><code>ptx-text</code> is a <strong>device-kernel emitter</strong>, not a general-language target. It lowers <code>kernel</code> declarations and related GPU views, and deliberately nothing else, so it is not scored against the general corpus — a percentage there would read as a completion score it is not. Its measured support is the <a href="/en-US/toolchain/target-matrix.html#device-kernel-support">device kernel support summary</a>.</p><h2 id="nucleum">A compute kernel<a class="anchor" href="#nucleum">#</a></h2><p>A <code>kernel</code> declaration. Device lanes only — this is a different kind of source, not a variant of the programs above.</p><p><strong>Faber source</strong></p><pre class="faber-code"><code class="lang-faber locale-tabs">@ public
+kernel saxpy(tf32[<span class="tok-nu">4</span>] a, tf32[<span class="tok-nu">4</span>] b, mut tf32[<span class="tok-nu">4</span>] out, f32 alpha) <span class="tok-op">→</span> void {
+    for from a at [i] thread lane let x {
+        out[i] <span class="tok-op">←</span> alpha <span class="tok-op">*</span> x <span class="tok-op">+</span> b[i]
+    }
+}
+
+main {
+    let tf32[<span class="tok-nu">4</span>] a <span class="tok-op">↤</span> [<span class="tok-nu">1.0</span>, <span class="tok-nu">2.0</span>, <span class="tok-nu">3.0</span>, <span class="tok-nu">4.0</span>]
+    let tf32[<span class="tok-nu">4</span>] b <span class="tok-op">↤</span> [<span class="tok-nu">10.0</span>, <span class="tok-nu">20.0</span>, <span class="tok-nu">30.0</span>, <span class="tok-nu">40.0</span>]
+    mut tf32[<span class="tok-nu">4</span>] out <span class="tok-op">↤</span> [<span class="tok-nu">0.0</span>, <span class="tok-nu">0.0</span>, <span class="tok-nu">0.0</span>, <span class="tok-nu">0.0</span>]
+    saxpy(a, b, mut out, <span class="tok-nu">3.0</span>)
+}</code></pre><p><strong>CUDA PTX</strong> — 13 lines in, 68 out (5.2×)</p><pre class="faber-code"><code class="lang-text">// Generated from KIR by the PTX printer. Do not edit.
+.version 7.8
+.target sm_80
+.address_size 64
+
+.visible .entry kir_k0(
+    .param .u64 kir_k0_p0,
+    .param .u64 kir_k0_p1,
+    .param .u64 kir_k0_p2,
+    .param .u64 kir_k0_p3__radix_constants
+)
+.maxntid 64, 1, 1
+{
+    .reg .pred %p&lt;2&gt;;
+    .reg .b32 %r&lt;9&gt;;
+    .reg .f32 %f&lt;7&gt;;
+    .reg .b64 %rd&lt;28&gt;;
+    ld.param.u64 %rd1, [kir_k0_p0];
+    cvta.to.global.u64 %rd2, %rd1;
+    ld.param.u64 %rd3, [kir_k0_p1];
+    cvta.to.global.u64 %rd4, %rd3;
+    ld.param.u64 %rd5, [kir_k0_p2];
+    cvta.to.global.u64 %rd6, %rd5;
+    ld.param.u64 %rd7, [kir_k0_p3__radix_constants];
+    cvta.to.global.u64 %rd8, %rd7;
+    ld.global.f32 %f1, [%rd8+0];
+    mov.u32 %r1, %ctaid.x;
+    mov.u32 %r2, %ntid.x;
+    mov.u32 %r4, %tid.x;
+    cvt.u64.u32 %rd10, %r1;
+    cvt.u64.u32 %rd11, %r2;
+    mul.lo.u64 %rd12, %rd10, %rd11;
+    cvt.u32.u64 %r3, %rd12;
+    add.u32 %r5, %r3, %r4;
+    cvt.u64.u32 %rd13, %r1;
+    cvt.u64.u32 %rd14, %r2;
+    mul.lo.u64 %rd15, %rd13, %rd14;
+    cvt.u64.u32 %rd16, %r4;
+    add.u64 %rd17, %rd15, %rd16;
+    mov.u64 %rd18, 4;
+    setp.ge.u64 %p1, %rd17, %rd18;
+    @!%p1 bra $L__BB2;
+    ret;
+    bra $L__BB1;
+$L__BB2:
+    cvt.u64.u32 %rd19, %r1;
+    cvt.u64.u32 %rd20, %r2;
+    mul.lo.u64 %rd21, %rd19, %rd20;
+    cvt.u64.u32 %rd22, %r4;
+    add.u64 %rd23, %rd21, %rd22;
+    mov.s64 %rd9, %rd23;
+    cvt.u64.u32 %rd24, %r5;
+    cvt.u32.u64 %r6, %rd24;
+    mad.wide.u32 %rd25, %r6, 4, %rd2;
+    ld.global.f32 %f3, [%rd25];
+    mov.f32 %f2, %f3;
+    mul.f32 %f4, %f1, %f2;
+    cvt.u32.u64 %r7, %rd9;
+    mad.wide.u32 %rd26, %r7, 4, %rd4;
+    ld.global.f32 %f5, [%rd26];
+    add.f32 %f6, %f4, %f5;
+    cvt.u32.u64 %r8, %rd9;
+    mad.wide.u32 %rd27, %r8, 4, %rd6;
+    st.global.f32 [%rd27], %f6;
+    ret;
+$L__BB1:
+    ret;
+}</code></pre><p>---</p><p><a href="/en-US/targets/">All targets</a> · <a href="/en-US/toolchain/target-matrix.html">Measured support per term</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reading">How to read it</a></li><li class="toc-2"><a href="#support">Measured support</a></li><li class="toc-2"><a href="#nucleum">A compute kernel</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

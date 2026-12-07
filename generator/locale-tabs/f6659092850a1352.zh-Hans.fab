@@ -1,0 +1,7 @@
+导入 取自 "norma:console"
+
+导入 取自 "norma:process"
+
+入口 参数 args {
+    console.print("§ §"(args.长度(), process.argv().长度()))
+}

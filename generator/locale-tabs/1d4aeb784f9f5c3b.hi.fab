@@ -1,0 +1,17 @@
+आयात सेवन "norma:console"
+
+वर्ग Punctum {
+    स्थिर संख्या DIMENSIO = 2
+    बैठा संख्या x
+    परिवर्तनीय संख्या y
+
+    फलन summa() → संख्या {
+        लौटाओ मैं.x + मैं.y
+    }
+}
+
+आरंभ {
+    परिवर्तनीय _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

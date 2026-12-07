@@ -1,0 +1,20 @@
+import from "norma:console"
+
+interface Mensurabilis {
+    const size N
+    fn capax() → int
+}
+
+class Capsa<T, size K> implements Mensurabilis {
+    const size N = K
+    let T datum
+
+    fn capax() → int {
+        return Capsa.N
+    }
+}
+
+main {
+    let _ c ← Capsa<int, size 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

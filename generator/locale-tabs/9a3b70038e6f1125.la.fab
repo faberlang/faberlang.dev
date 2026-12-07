@@ -1,0 +1,17 @@
+importa ex "norma:console"
+
+incipit {
+    sit numerus n ← 2
+
+    elige n {
+        casu 1, 2 {
+            console.print("small")
+        }
+        casu 3 {
+            console.print("three")
+        }
+        ceterum {
+            console.print("many")
+        }
+    }
+}

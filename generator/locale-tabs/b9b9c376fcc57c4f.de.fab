@@ -1,0 +1,26 @@
+importiere aus "norma:console"
+
+start {
+    änderbar ganzzahl i ← 0
+
+    solange i ≺ 3 {
+        i ← i + 1
+    }
+
+    änderbar ganzzahl j ← 0
+
+    tue {
+        j ← j + 1
+    } solange j ≺ 2
+
+    für aus [1, 2, 3, 4, 5] sei n {
+        wenn n ≡ 2 {
+            weiter
+        }
+        wenn n ≻ 3 {
+            abbruch
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

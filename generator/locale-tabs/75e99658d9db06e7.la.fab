@@ -1,0 +1,16 @@
+importa ex "norma:console"
+
+functio elige_extrema<via P ∈ [ascendens, descendens] = ascendens>(numerus a, numerus b) → numerus {
+    discerne P {
+        casu ascendens {
+            redde a ⊓ b
+        }
+        casu descendens {
+            redde a ⊔ b
+        }
+    }
+}
+
+incipit {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<via descendens>(3, 9)))
+}

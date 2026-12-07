@@ -1,0 +1,18 @@
+импорт из "norma:console"
+
+функция gradus(целое score) → текст {
+    огради {
+        если score ≺ 0 {
+            верни "invalid"
+        }
+        если score ≻ 100 {
+            верни "invalid"
+        }
+    }
+
+    верни когда score ≽ 60 тогда "pass" иначе "fail"
+}
+
+начало {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

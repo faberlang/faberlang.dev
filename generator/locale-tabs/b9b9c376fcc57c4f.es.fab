@@ -1,0 +1,26 @@
+importar desde "norma:console"
+
+inicio {
+    mutable entero i ← 0
+
+    mientras i ≺ 3 {
+        i ← i + 1
+    }
+
+    mutable entero j ← 0
+
+    hacer {
+        j ← j + 1
+    } mientras j ≺ 2
+
+    iterar desde [1, 2, 3, 4, 5] sea n {
+        si n ≡ 2 {
+            continuar
+        }
+        si n ≻ 3 {
+            romper
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

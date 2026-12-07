@@ -1,0 +1,33 @@
+importa ex "norma:console"
+
+incipit {
+    itera ab 0 ‥ 3 sit i {
+        console.print("§"(i))
+    }
+
+    itera ab 5 … 3 sit down {
+        console.print("§"(down))
+    }
+
+    itera ante 4 sit j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    itera usque 2 sit k {
+        console.print("§"(k))
+    }
+
+    itera ∞ sit n {
+        si n ≽ 3 {
+            rumpe
+        }
+
+        console.print("§"(n))
+    }
+
+    sit intervallum<numerus, 2> evens ← 0 … 10 per 2
+
+    itera ab evens sit even {
+        console.print("§"(even))
+    }
+}

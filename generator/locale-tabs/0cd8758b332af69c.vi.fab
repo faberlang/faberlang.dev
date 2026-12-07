@@ -1,0 +1,14 @@
+nhập từ "norma:console"
+
+kiểu Punctum {
+    đặt số x
+    đặt số y
+}
+
+bắt_đầu {
+    đặt _ p ← Punctum { x ← 1, y ← 2 }
+    đặt {x, y} ← p
+    đặt [primus, ?] ← [10, 20]
+    đặt số px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

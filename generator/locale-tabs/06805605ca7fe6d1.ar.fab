@@ -1,0 +1,9 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن _ nomen ← "Marcus"
+    ليكن _ numeri ← [1, 2, 3]
+    ليكن عدد ? ← 99
+    ليكن tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.طول(), vec[2]))
+}

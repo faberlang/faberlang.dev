@@ -1,0 +1,13 @@
+importa ex "norma:console"
+
+genus Punctum {
+    sit numerus x
+    sit numerus y
+}
+
+incipit {
+    sit ratio<y: numerus, x: numerus> r ← _ { y ← 2, x ← 1 }
+    sit Punctum p ↤ r
+    sit ratio<x: numerus, y: numerus> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

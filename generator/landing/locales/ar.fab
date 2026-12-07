@@ -1,3 +1,5 @@
+استورد من "norma:console"
+
 صنف Span {
     ليكن f64 low
     ليكن f64 high
@@ -11,13 +13,13 @@
     }
 }
 
-دالة choose<T>(منطقي first, T a, T b) → T {
-    أعد first ✓ a ✗ b
+دالة choose<T>(منطقي first, T left, T right) → T {
+    أعد عندما first إذن left وإلا right
 }
 
 بداية {
-    ليكن Span bytes ← Span { low = 0.0, high = 255.0 }
-    اعرض bytes.center()
-    اعرض choose(bytes.contains(300.0), "inside", "outside")
-    اعرض -7 / 2
+    ليكن Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

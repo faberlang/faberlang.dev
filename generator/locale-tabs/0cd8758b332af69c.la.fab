@@ -1,0 +1,14 @@
+importa ex "norma:console"
+
+genus Punctum {
+    sit numerus x
+    sit numerus y
+}
+
+incipit {
+    sit _ p ← Punctum { x ← 1, y ← 2 }
+    sit {x, y} ← p
+    sit [primus, ?] ← [10, 20]
+    sit numerus px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

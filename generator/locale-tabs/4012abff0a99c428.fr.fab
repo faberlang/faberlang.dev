@@ -1,0 +1,4 @@
+test "additio" {
+    affirmer 1 + 1 ≡ 2
+    affirmer 3 ≻ 2 paniquer "three must exceed two"
+}

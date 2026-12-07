@@ -1,0 +1,17 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा संख्या n ← 2
+
+    चुनो n {
+        स्थिति 1, 2 {
+            console.print("small")
+        }
+        स्थिति 3 {
+            console.print("three")
+        }
+        अन्यतम {
+            console.print("many")
+        }
+    }
+}

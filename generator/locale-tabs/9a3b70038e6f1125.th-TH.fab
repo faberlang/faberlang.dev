@@ -1,0 +1,17 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด จํานวน n ← 2
+
+    เลือก n {
+        กรณี 1, 2 {
+            console.print("small")
+        }
+        กรณี 3 {
+            console.print("three")
+        }
+        อื่น {
+            console.print("many")
+        }
+    }
+}

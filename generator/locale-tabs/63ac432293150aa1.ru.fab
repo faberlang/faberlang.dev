@@ -1,0 +1,37 @@
+опиши "modifiers" {
+    тест "stable" метка "fast" {
+        утверди истина
+    }
+
+    тест "every run" повтори 3 {
+        утверди истина
+    }
+
+    тест "not written yet" предстоит "waiting on parser" {
+        утверди истина
+    }
+
+    тест "deferred" пропусти "covered by integration suite" {
+        утверди истина
+    }
+
+    тест "known failure" откажет {
+        утверди ложь паника "expected fail"
+    }
+
+    тест "focused" только {
+        утверди истина
+    }
+
+    тест "bounded time" таймаут 5000 {
+        утверди истина
+    }
+
+    тест "benchmark" замер {
+        утверди 1 + 1 ≡ 2
+    }
+
+    тест "ci only" исключительно "ci" {
+        утверди истина
+    }
+}

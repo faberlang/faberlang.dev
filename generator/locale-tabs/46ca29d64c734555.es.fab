@@ -1,0 +1,9 @@
+importar desde "norma:console"
+
+inicio {
+    sea entero n ↤ "42"
+    sea texto s ↤ 42
+    sea f64 f ↤ "3.14159"
+    sea texto roundtrip ← ("42" ↦ entero) ↦ texto
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

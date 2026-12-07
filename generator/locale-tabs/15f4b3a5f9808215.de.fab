@@ -1,0 +1,23 @@
+importiere aus "norma:console"
+
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    wenn b ≡ 0 {
+        wirf "division by zero"
+    }
+
+    rückgabe a / b
+}
+
+funktion tutum(ganzzahl a, ganzzahl b) → text {
+    tue {
+        rückgabe "§"(divide(a, b))
+    }
+    fange err {
+        rückgabe "failed: §"(err)
+    }
+}
+
+start {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

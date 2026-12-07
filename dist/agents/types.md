@@ -3,13 +3,13 @@
 The type comes before the name.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
-    let string name ← "Marcus"
+    let string name ← "Alice"
     let i32 age ← 30
     let bool flag ← true
-    print name
-    print age
-    print flag
+    console.print("§ (§): §"(name, age, flag))
 }
 ```
 
@@ -17,10 +17,10 @@ Do not write `name: string`.
 
 Detail pages:
 
-- https://faberlang.dev/agents/types/widths.md — a width is a bare marker, `i32` or `f32`; `b8` to `b64` are raw bits.
-- https://faberlang.dev/agents/types/null.md — a missing `i32` is `i32 ∪ none`, and the missing value is `null`.
-- https://faberlang.dev/agents/types/collections.md — a list is `list<i32>`.
-- https://faberlang.dev/agents/types/conversions.md — `↦` converts; a float to an integer names its rounding with `via`.
-- https://faberlang.dev/agents/types/text.md — `s.slice(a, b)` is a checked window; out of range is reported, not clamped.
+- https://faberlang.dev/agents/types/widths.md — `signed[W]`/`unsigned[W]`/`bits[W]` up to 65535, `float[S, E, M]`, `decimal[W, S]`, `complex<T>`, `NaN`, and ranged policy cells.
+- https://faberlang.dev/agents/types/null.md — `T ∪ none`, `null`, `coalesce`, `?.`, and `!.`.
+- https://faberlang.dev/agents/types/collections.md — `list<T>`, bracket capacities `[N]`/`[lo … hi]`, `E1666` acquisition markers, search/selection methods, `⇇`, records, sets, and ranges.
+- https://faberlang.dev/agents/types/conversions.md — `↦` conversions, `↤` convert-assign, `via` rounding, and `⊥` fallbacks.
+- https://faberlang.dev/agents/types/text.md — `s.slice(a, b)`, `«…»` guillemets, `char` classification, `find`, and `join`.
 
 Fetch list: https://faberlang.dev/agents/index.md

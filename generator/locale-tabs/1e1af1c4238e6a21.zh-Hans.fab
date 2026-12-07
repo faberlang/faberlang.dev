@@ -1,0 +1,19 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 整数 total ← 归约 经由 求和 取自 1 … 4
+    设 整数 sym_sum ← 归约 经由 求和 取自 1 … 4
+    设 整数 prod ← 归约 经由 求积 取自 1 … 4
+    设 布尔 all_pos ← ∀ 取自 1 … 4 设 x ∴ x ≻ 0
+    设 布尔 has_even ← ∃ 取自 1 … 4 设 x ∴ x % 2 ≡ 0
+
+    设 列表<整数> xs ← [1, 2, 3, 4]
+    设 整数 capped ← 归约 取自 xs 携带 0 作为 acc 设 v {
+        如果 acc + v ≻ 6 {
+            停止
+        }
+
+        返回 acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

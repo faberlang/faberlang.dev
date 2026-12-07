@@ -1,0 +1,37 @@
+describir "modifiers" {
+    prueba "stable" etiqueta "fast" {
+        afirmar verdadero
+    }
+
+    prueba "every run" repetir 3 {
+        afirmar verdadero
+    }
+
+    prueba "not written yet" pendiente "waiting on parser" {
+        afirmar verdadero
+    }
+
+    prueba "deferred" omitir "covered by integration suite" {
+        afirmar verdadero
+    }
+
+    prueba "known failure" fallará {
+        afirmar falso pánico "expected fail"
+    }
+
+    prueba "focused" solo {
+        afirmar verdadero
+    }
+
+    prueba "bounded time" plazo 5000 {
+        afirmar verdadero
+    }
+
+    prueba "benchmark" medir {
+        afirmar 1 + 1 ≡ 2
+    }
+
+    prueba "ci only" únicamente "ci" {
+        afirmar verdadero
+    }
+}

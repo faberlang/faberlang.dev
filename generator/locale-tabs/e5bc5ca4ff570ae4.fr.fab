@@ -1,0 +1,11 @@
+importer de "norma:console"
+
+principal {
+    soit liste<entier, [4]> buf ← [1, 2, 3]
+    soit liste<entier, [4]> dup ← copier buf
+    réf liste<entier, [4]> view ← buf
+    console.print("§ §"(dup.longueur(), view[0]))
+    mutable liste<entier, [4]> moved ← acquérir buf
+    moved.annexer(4)
+    console.print("§"(moved.longueur()))
+}

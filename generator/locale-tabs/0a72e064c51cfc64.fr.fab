@@ -1,0 +1,8 @@
+importer de "norma:console"
+
+principal {
+    soit modulaire<u8> wrapped ← 250
+    soit saturant<u8, 0 ‥ 100> pct ← 95
+    soit strict<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

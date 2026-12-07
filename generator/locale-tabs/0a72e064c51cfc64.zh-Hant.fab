@@ -1,0 +1,8 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 模數<u8> wrapped ← 250
+    設為 飽和<u8, 0 ‥ 100> pct ← 95
+    設為 精確<f32, 0.0 … 1.0> prob ← 0.5
+    console.print("§ § §"(wrapped, pct, prob))
+}

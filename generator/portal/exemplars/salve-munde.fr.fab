@@ -1,0 +1,14 @@
++++ toml
+locale = "fr"
+
++++ faber
+importer de "norma:console"
+
+fonction greet(chaîne who) → chaîne {
+    soit chaîne msg ← "Salve, §!"(who)
+    retourner msg
+}
+
+principal {
+    console.print(greet("munde"))
+}

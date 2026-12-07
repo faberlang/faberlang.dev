@@ -1,0 +1,22 @@
+función divide(entero a, entero b) → entero ⇥ texto {
+    requerir b ≢ 0 lanzar "division by zero"
+
+    devolver a / b
+}
+
+función exige_positivum(entero value) → entero ⇥ texto {
+    rechazar value ≺ 0 lanzar "negative value"
+
+    devolver value
+}
+
+función bounded_step(entero count) → entero ⇥ texto {
+    si count ≡ 0 {
+        lanzar "zero step"
+    }
+    si count ≺ 0 {
+        pánico "count must never be negative"
+    }
+
+    devolver count
+}

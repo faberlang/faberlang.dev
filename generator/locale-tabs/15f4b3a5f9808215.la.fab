@@ -1,0 +1,23 @@
+importa ex "norma:console"
+
+functio divide(numerus a, numerus b) → numerus ⇥ textus {
+    si b ≡ 0 {
+        iace "division by zero"
+    }
+
+    redde a / b
+}
+
+functio tutum(numerus a, numerus b) → textus {
+    fac {
+        redde "§"(divide(a, b))
+    }
+    cape err {
+        redde "failed: §"(err)
+    }
+}
+
+incipit {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

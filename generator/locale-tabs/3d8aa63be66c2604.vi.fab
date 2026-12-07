@@ -1,0 +1,15 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt i128 wide_i ← 100
+    đặt u128 wide_u ← 100
+    đặt b128 wide_b ↤ wide_u
+    đặt có_dấu[24] s24 ← -5
+    đặt không_dấu[12] u12 ← 4095
+    đặt bit[12] b12 ↤ u12
+    đặt thập_phân[0, 8, 0] ocp ↤ 2.0
+    đặt số_thập_phân[2] price ← 19.95
+    đặt cf64 z ← 3.0 + 4.0 ⅈ
+    đặt f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

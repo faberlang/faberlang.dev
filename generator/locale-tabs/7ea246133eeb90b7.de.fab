@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+start {
+    änderbar ganzzahl i ← 0
+
+    solange i ≺ 3 {
+        i ← i + 1
+
+        wenn i ≡ 2 {
+            wirf "halfway"
+        }
+    } fange err {
+        console.warn_line(err)
+    }
+}

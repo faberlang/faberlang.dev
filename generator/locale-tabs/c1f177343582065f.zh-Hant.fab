@@ -1,8 +1,0 @@
-匯入 取自 "norma:console"
-
-入口 {
-    設為 列表<f32> valores ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
-    設為 張量<f32, [2, 3]> matrix ← valores ↦ 張量<f32, [2, 3]>
-    設為 f32 medium ← 歸約 經由 求和 取自 matrix 在 [i, j] ÷ 6.0
-    console.out.sink("§\n"(medium))
-}

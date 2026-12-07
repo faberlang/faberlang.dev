@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+hàm divide(số a, số b) → số ⇥ văn_bản {
+    nếu b ≡ 0 {
+        ném "division by zero"
+    }
+
+    trả a / b
+}
+
+bắt_đầu {
+    đặt số safe ← divide(10, 0) ⊥ 0
+    đặt số ∪ hư_không maybe ← vắng
+    đặt số present ← maybe hoặc_nếu_rỗng 42
+    console.print("§ §"(safe, present))
+}

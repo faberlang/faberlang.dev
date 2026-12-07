@@ -1,0 +1,19 @@
+importer de "norma:console"
+
+fonction base() asynchrone → entier {
+    retourner 21
+}
+
+fonction forwarded() asynchrone → entier {
+    retourner attendre base()
+}
+
+fonction stream_one() asynchrone générateur → entier {
+    produire attendre base()
+}
+
+principal asynchrone {
+    soit entier v ↢ forwarded()
+    soit _ ? ← stream_one()
+    console.print("§"(v))
+}

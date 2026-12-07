@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+hàm nihil_agit() → trống {
+    đặt _ ? ← 0
+}
+
+bắt_đầu {
+    đặt văn_bản nomen ← "Marcus"
+    đặt ký_tự initialis ← 'M'
+    đặt i32 aetas ← 30
+    đặt logic ready ← đúng
+    đặt danh_sách<số> vacua_lista ← tập_rỗng
+    đặt số ∪ hư_không missing ← vắng
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.độ_dài(), missing hoặc_nếu_rỗng 0))
+}

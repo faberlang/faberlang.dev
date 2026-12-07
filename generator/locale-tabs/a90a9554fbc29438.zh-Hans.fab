@@ -1,0 +1,26 @@
+导入 取自 "norma:console"
+
+函数 serva_f<小数 F = f32>(F x) → F {
+    返回 x
+}
+
+函数 serva_i<有符号 I>(I x) → I {
+    返回 x
+}
+
+函数 serva_u<无符号 U>(U x) → U {
+    返回 x
+}
+
+函数 serva_b<位 B>(B x) → B {
+    返回 x
+}
+
+函数 serva_d<十进制 D>(D x) → D {
+    返回 x
+}
+
+入口 {
+    设 b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

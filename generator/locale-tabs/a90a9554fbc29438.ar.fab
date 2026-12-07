@@ -1,0 +1,26 @@
+استورد من "norma:console"
+
+دالة serva_f<كسر F = f32>(F x) → F {
+    أعد x
+}
+
+دالة serva_i<بإشارة I>(I x) → I {
+    أعد x
+}
+
+دالة serva_u<بلا_إشارة U>(U x) → U {
+    أعد x
+}
+
+دالة serva_b<بتات B>(B x) → B {
+    أعد x
+}
+
+دالة serva_d<عشري D>(D x) → D {
+    أعد x
+}
+
+بداية {
+    ليكن b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

@@ -1,0 +1,13 @@
+importer de "norma:console"
+
+principal {
+    soit u32 from_hex ↤ "ff" via hex ⊥ 0
+    soit u32 from_bin ↤ "1010" via bin ⊥ 0
+    soit u32 from_oct ↤ "77" via oct ⊥ 0
+    soit caractère ch ← 'A'
+    soit u32 cp ↤ ch via code
+    soit u32 n ← 256
+    soit liste<b8, [4]> raw ↤ n via le
+    soit u32 back ↤ raw via le ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

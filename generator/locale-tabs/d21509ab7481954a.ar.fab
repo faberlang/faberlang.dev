@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن قائمة<نص> raw ← ["1", "two", "3"]
+    قابل_للتغيير قائمة<عدد> parsed ← فارغ
+
+    كرر من raw ليكن item {
+        ليكن عدد n ↤ item
+        parsed.ألحق(n)
+    } التقط err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.طول()))
+}

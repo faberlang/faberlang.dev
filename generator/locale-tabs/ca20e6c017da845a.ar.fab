@@ -1,0 +1,13 @@
+استورد من "norma:console"
+
+صنف Punctum {
+    ليكن عدد x
+    ليكن عدد y
+}
+
+بداية {
+    ليكن سجل<y: عدد, x: عدد> r ← _ { y ← 2, x ← 1 }
+    ليكن Punctum p ↤ r
+    ليكن سجل<x: عدد, y: عدد> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

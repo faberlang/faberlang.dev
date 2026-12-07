@@ -1,0 +1,5 @@
+@ publica
+functio mean_matmul(tf32[2, 3] a, tf32[3, 4] b) → f32 {
+    sit tf32[2, 4] product ← a.matmul(b)
+    redde (reducta via summa ex product apud [i, j]) ÷ 8.0
+}

@@ -1,0 +1,18 @@
+importer de "norma:console"
+
+fonction gradus(entier score) → chaîne {
+    garde {
+        si score ≺ 0 {
+            retourner "invalid"
+        }
+        si score ≻ 100 {
+            retourner "invalid"
+        }
+    }
+
+    retourner quand score ≽ 60 alors "pass" sinon "fail"
+}
+
+principal {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

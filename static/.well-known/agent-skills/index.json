@@ -12,28 +12,28 @@
       "name": "install",
       "type": "skill-md",
       "files": ["SKILL.md"],
-      "description": "Download and verify the current Faber CLI release for macOS arm64 or Linux x64.",
+      "description": "Install and verify the current Faber CLI release (faber and fsh) for macOS arm64 or Linux x64.",
       "url": "/.well-known/agent-skills/install/SKILL.md"
     },
     {
       "name": "language",
       "type": "skill-md",
       "files": ["SKILL.md"],
-      "description": "Write Faber in the English reader spelling. Start at the agent canon and follow its links.",
+      "description": "Write Faber in the English reader spelling using the embedded CLI skills and agent canon.",
       "url": "/.well-known/agent-skills/language/SKILL.md"
     },
     {
       "name": "packages",
       "type": "skill-md",
       "files": ["SKILL.md"],
-      "description": "Scaffold and drive Faber packages with the faber init manifest and faber check, build, run, test, and format.",
+      "description": "Scaffold and drive Faber packages with faber init (edition balbus) and faber check, build, run, test, and format.",
       "url": "/.well-known/agent-skills/packages/SKILL.md"
     },
     {
       "name": "corpus",
       "type": "skill-md",
       "files": ["SKILL.md"],
-      "description": "Look up a keyword in the generated catalog after the writing guide.",
+      "description": "Search embedded corpus examples with faber corpus search and look up terms in the generated catalog.",
       "url": "/.well-known/agent-skills/corpus/SKILL.md"
     }
   ]

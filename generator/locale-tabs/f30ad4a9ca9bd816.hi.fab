@@ -1,0 +1,7 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा i32 narrow ← 7
+    बैठा संख्या widened ← narrow ∷ संख्या
+    console.print("§"(widened))
+}

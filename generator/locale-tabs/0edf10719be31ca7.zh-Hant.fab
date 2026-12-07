@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+函式 computa() 異步 → 整數 {
+    傳回 21 * 2
+}
+
+入口 異步 {
+    設為 整數 parsed ↤ "42" ⊥ 0
+    設為 張量<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    可變 張量<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    設為 整數 answer ↢ computa()
+    設為 整數 ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

@@ -1,119 +1,1381 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="if / elif / else — if, else-if, else."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Control flow — Faber"><meta property="og:description" content="if / elif / else — if, else-if, else."><meta property="og:url" content="https://faberlang.dev/en-US/cheatsheet/control-flow.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/cheatsheet/control-flow.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Control flow — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/" class="active">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><h1>Control flow</h1><div class="content"><h2 id="branching">Branching<a class="anchor" href="#branching">#</a></h2><p><code>if</code> / <code>elif</code> / <code>else</code> — if, else-if, else.</p><pre class="faber-code"><code class="lang-faber locale-tabs">main {
-    let int n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="if / elif / else (if / elif / else). Conditions take no parentheses."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Control flow — Faber"><meta property="og:description" content="if / elif / else (if / elif / else). Conditions take no parentheses."><meta property="og:url" content="https://faberlang.dev/en-US/cheatsheet/control-flow.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/cheatsheet/control-flow.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Control flow — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/" class="active">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Control flow</h1><div class="content"><h2 id="branching">Branching<a class="anchor" href="#branching">#</a></h2><p><code>if</code> / <code>elif</code> / <code>else</code> (<code>if</code> / <code>elif</code> / <code>else</code>). Conditions take no parentheses.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-en" data-panel="lt-d3d332e16d5bf8da-0-p-en" data-name="English" aria-controls="lt-d3d332e16d5bf8da-0-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-la" data-panel="lt-d3d332e16d5bf8da-0-p-la" data-name="Latin" aria-controls="lt-d3d332e16d5bf8da-0-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-ar" data-panel="lt-d3d332e16d5bf8da-0-p-ar" data-name="العربية" aria-controls="lt-d3d332e16d5bf8da-0-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-de" data-panel="lt-d3d332e16d5bf8da-0-p-de" data-name="Deutsch" aria-controls="lt-d3d332e16d5bf8da-0-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-es" data-panel="lt-d3d332e16d5bf8da-0-p-es" data-name="Español" aria-controls="lt-d3d332e16d5bf8da-0-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-fr" data-panel="lt-d3d332e16d5bf8da-0-p-fr" data-name="Français" aria-controls="lt-d3d332e16d5bf8da-0-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-hi" data-panel="lt-d3d332e16d5bf8da-0-p-hi" data-name="हिन्दी" aria-controls="lt-d3d332e16d5bf8da-0-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-pt-BR" data-panel="lt-d3d332e16d5bf8da-0-p-pt-BR" data-name="Português" aria-controls="lt-d3d332e16d5bf8da-0-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-ru" data-panel="lt-d3d332e16d5bf8da-0-p-ru" data-name="Русский" aria-controls="lt-d3d332e16d5bf8da-0-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-th-TH" data-panel="lt-d3d332e16d5bf8da-0-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-d3d332e16d5bf8da-0-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-vi" data-panel="lt-d3d332e16d5bf8da-0-p-vi" data-name="Tiếng Việt" aria-controls="lt-d3d332e16d5bf8da-0-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-zh-Hans" data-panel="lt-d3d332e16d5bf8da-0-p-zh-Hans" data-name="简体中文" aria-controls="lt-d3d332e16d5bf8da-0-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-d3d332e16d5bf8da-0-t-zh-Hant" data-panel="lt-d3d332e16d5bf8da-0-p-zh-Hant" data-name="繁體中文" aria-controls="lt-d3d332e16d5bf8da-0-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-d3d332e16d5bf8da-0-p-en" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
-    if n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
-        print <span class="tok-st">"one"</span>
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">if</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.<span class="tok-kw">print</span>(<span class="tok-st">"one"</span>)
     }
-    elif n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
-        print <span class="tok-st">"two"</span>
+    <span class="tok-kw">elif</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.<span class="tok-kw">print</span>(<span class="tok-st">"two"</span>)
     }
-    else {
-        print <span class="tok-st">"many"</span>
+    <span class="tok-kw">else</span> {
+        console.<span class="tok-kw">print</span>(<span class="tok-st">"many"</span>)
     }
-}</code></pre><h2 id="ergo">One-line branch<a class="anchor" href="#ergo">#</a></h2><p><code>then</code> takes a single statement instead of a block. Useful for guards.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-en" data-panel="lt-0ae80e5610c5afc2-0-p-en" data-name="English" aria-controls="lt-0ae80e5610c5afc2-0-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-la" data-panel="lt-0ae80e5610c5afc2-0-p-la" data-name="Latin" aria-controls="lt-0ae80e5610c5afc2-0-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-th-TH" data-panel="lt-0ae80e5610c5afc2-0-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-0ae80e5610c5afc2-0-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-zh-Hans" data-panel="lt-0ae80e5610c5afc2-0-p-zh-Hans" data-name="简体中文" aria-controls="lt-0ae80e5610c5afc2-0-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-zh-Hant" data-panel="lt-0ae80e5610c5afc2-0-p-zh-Hant" data-name="繁體中文" aria-controls="lt-0ae80e5610c5afc2-0-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-vi" data-panel="lt-0ae80e5610c5afc2-0-p-vi" data-name="Tiếng Việt" aria-controls="lt-0ae80e5610c5afc2-0-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-ar" data-panel="lt-0ae80e5610c5afc2-0-p-ar" data-name="العربية" aria-controls="lt-0ae80e5610c5afc2-0-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-0ae80e5610c5afc2-0-t-hi" data-panel="lt-0ae80e5610c5afc2-0-p-hi" data-name="हिन्दी" aria-controls="lt-0ae80e5610c5afc2-0-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button></div><div class="fdt-panel active" id="lt-0ae80e5610c5afc2-0-p-en" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">fn</span> absolute(<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
-    <span class="tok-kw">if</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-la" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">si</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">sin</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">secus</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-ar" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">إذا</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">وإلاإذا</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">وإلا</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-de" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">ganzzahl</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">wenn</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">sonstwenn</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">sonst</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-es" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">entero</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">si</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">sino_si</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">sino</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-fr" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">entier</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">si</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">sinon_si</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">sinon</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-hi" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">यदि</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">अन्यथायदि</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">अन्यथा</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-pt-BR" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">inteiro</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">se</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">senão_se</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">senão</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-ru" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">целое</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">если</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">иначе_если</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">иначе</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-th-TH" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">ถ้า</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">ถ้าไม่ก็</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">มิฉะนั้น</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-vi" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">nếu</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">nếukhôngthì</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">khác</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-zh-Hans" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">如果</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">否则如果</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">否则</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-d3d332e16d5bf8da-0-p-zh-Hant" role="tabpanel" aria-labelledby="lt-d3d332e16d5bf8da-0-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">若</span> n <span class="tok-op">≡</span> <span class="tok-nu">1</span> {
+        console.print(<span class="tok-st">"one"</span>)
+    }
+    <span class="tok-kw">否則若</span> n <span class="tok-op">≡</span> <span class="tok-nu">2</span> {
+        console.print(<span class="tok-st">"two"</span>)
+    }
+    <span class="tok-kw">否則</span> {
+        console.print(<span class="tok-st">"many"</span>)
+    }
+}</code></pre></div></div><h2 id="ergo">Single-statement <code>then</code> and valued-return <code class="glyph">∴</code><a class="anchor" href="#ergo">#</a></h2><p><code>then</code> (<code>then</code>) takes a single statement instead of a block. <code class="glyph">∴</code> is the
+valued-return joint: <code>if c ∴ expr</code> means <em>if `c`, return `expr`</em>, and a named
+function or closure can end directly in <code>∴ expr</code>.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-en" data-panel="lt-926d1e819fb46b44-1-p-en" data-name="English" aria-controls="lt-926d1e819fb46b44-1-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-la" data-panel="lt-926d1e819fb46b44-1-p-la" data-name="Latin" aria-controls="lt-926d1e819fb46b44-1-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-ar" data-panel="lt-926d1e819fb46b44-1-p-ar" data-name="العربية" aria-controls="lt-926d1e819fb46b44-1-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-de" data-panel="lt-926d1e819fb46b44-1-p-de" data-name="Deutsch" aria-controls="lt-926d1e819fb46b44-1-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-es" data-panel="lt-926d1e819fb46b44-1-p-es" data-name="Español" aria-controls="lt-926d1e819fb46b44-1-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-fr" data-panel="lt-926d1e819fb46b44-1-p-fr" data-name="Français" aria-controls="lt-926d1e819fb46b44-1-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-hi" data-panel="lt-926d1e819fb46b44-1-p-hi" data-name="हिन्दी" aria-controls="lt-926d1e819fb46b44-1-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-pt-BR" data-panel="lt-926d1e819fb46b44-1-p-pt-BR" data-name="Português" aria-controls="lt-926d1e819fb46b44-1-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-ru" data-panel="lt-926d1e819fb46b44-1-p-ru" data-name="Русский" aria-controls="lt-926d1e819fb46b44-1-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-th-TH" data-panel="lt-926d1e819fb46b44-1-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-926d1e819fb46b44-1-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-vi" data-panel="lt-926d1e819fb46b44-1-p-vi" data-name="Tiếng Việt" aria-controls="lt-926d1e819fb46b44-1-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-zh-Hans" data-panel="lt-926d1e819fb46b44-1-p-zh-Hans" data-name="简体中文" aria-controls="lt-926d1e819fb46b44-1-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-926d1e819fb46b44-1-t-zh-Hant" data-panel="lt-926d1e819fb46b44-1-p-zh-Hant" data-name="繁體中文" aria-controls="lt-926d1e819fb46b44-1-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-926d1e819fb46b44-1-p-en" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> absolute(<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">if</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
 
     <span class="tok-kw">return</span> n
 }
 
+<span class="tok-kw">fn</span> duplica(<span class="tok-kw">int</span> n) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">print</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-la" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">functio</span> absolute(<span class="tok-kw">numerus</span> n) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
-    <span class="tok-kw">si</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">ergo</span> <span class="tok-kw">redde</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-la" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">functio</span> absolute(<span class="tok-kw">numerus</span> n) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">si</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">ergo</span> <span class="tok-kw">redde</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
 
     <span class="tok-kw">redde</span> n
 }
 
+<span class="tok-kw">functio</span> duplica(<span class="tok-kw">numerus</span> n) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">redde</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
 <span class="tok-kw">incipit</span> {
-    <span class="tok-kw">nota</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-th-TH" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">ฟังก์ชัน</span> absolute(<span class="tok-kw">จํานวน</span> n) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
-    <span class="tok-kw">ถ้า</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">คืน</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-ar" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
 
-    <span class="tok-kw">คืน</span> n
-}
-
-<span class="tok-kw">เริ่ม</span> {
-    <span class="tok-kw">บันทึก</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-zh-Hans" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">函数</span> absolute(<span class="tok-kw">整数</span> n) <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
-    <span class="tok-kw">如果</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">则</span> <span class="tok-kw">返回</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
-
-    <span class="tok-kw">返回</span> n
-}
-
-<span class="tok-kw">入口</span> {
-    <span class="tok-kw">显示</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-zh-Hant" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">函式</span> absolute(<span class="tok-kw">整數</span> n) <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
-    <span class="tok-kw">若</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">則</span> <span class="tok-kw">傳回</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
-
-    <span class="tok-kw">傳回</span> n
-}
-
-<span class="tok-kw">入口</span> {
-    <span class="tok-kw">註記</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-vi" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">hàm</span> absolute(<span class="tok-kw">số</span> n) <span class="tok-op">→</span> <span class="tok-kw">số</span> {
-    <span class="tok-kw">nếu</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">trả</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
-
-    <span class="tok-kw">trả</span> n
-}
-
-<span class="tok-kw">bắt_đầu</span> {
-    <span class="tok-kw">ghi_chú</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-ar" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">دالة</span> absolute(<span class="tok-kw">عدد</span> n) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
-    <span class="tok-kw">إذا</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">أعد</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+<span class="tok-kw">دالة</span> absolute(<span class="tok-kw">عدد</span> n) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">إذا</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">أعد</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
 
     <span class="tok-kw">أعد</span> n
 }
 
+<span class="tok-kw">دالة</span> duplica(<span class="tok-kw">عدد</span> n) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">أعد</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">اعرض</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div><div class="fdt-panel" id="lt-0ae80e5610c5afc2-0-p-hi" role="tabpanel" aria-labelledby="lt-0ae80e5610c5afc2-0-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">फलन</span> absolute(<span class="tok-kw">संख्या</span> n) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
-    <span class="tok-kw">यदि</span> n ≺ <span class="tok-nu">0</span> <span class="tok-kw">अतः</span> <span class="tok-kw">लौटाओ</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-de" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">funktion</span> absolute(<span class="tok-kw">ganzzahl</span> n) <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">wenn</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">dann</span> <span class="tok-kw">rückgabe</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">rückgabe</span> n
+}
+
+<span class="tok-kw">funktion</span> duplica(<span class="tok-kw">ganzzahl</span> n) <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">rückgabe</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">start</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-es" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">función</span> absolute(<span class="tok-kw">entero</span> n) <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">si</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">entonces</span> <span class="tok-kw">devolver</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">devolver</span> n
+}
+
+<span class="tok-kw">función</span> duplica(<span class="tok-kw">entero</span> n) <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">devolver</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">inicio</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-fr" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fonction</span> absolute(<span class="tok-kw">entier</span> n) <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">si</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">alors</span> <span class="tok-kw">retourner</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">retourner</span> n
+}
+
+<span class="tok-kw">fonction</span> duplica(<span class="tok-kw">entier</span> n) <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">retourner</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">principal</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-hi" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">फलन</span> absolute(<span class="tok-kw">संख्या</span> n) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">यदि</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">अतः</span> <span class="tok-kw">लौटाओ</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
 
     <span class="tok-kw">लौटाओ</span> n
 }
 
-<span class="tok-kw">आरंभ</span> {
-    <span class="tok-kw">दिखाओ</span> absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>)
-}</code></pre></div></div><h2 id="elige">Selecting over a value<a class="anchor" href="#elige">#</a></h2><p><code>switch</code> picks an arm by value. <code>default</code> is the fallback.</p><pre class="faber-code"><code class="lang-faber locale-tabs">main {
-    let int n <span class="tok-op">←</span> <span class="tok-nu">2</span>
-
-    switch n {
-        case <span class="tok-nu">1</span> {
-            print <span class="tok-st">"one"</span>
-        }
-        case <span class="tok-nu">2</span> {
-            print <span class="tok-st">"two"</span>
-        }
-        default {
-            print <span class="tok-st">"many"</span>
-        }
-    }
-}</code></pre><h2 id="discerne">Matching a union<a class="anchor" href="#discerne">#</a></h2><p><code>match</code> matches over a union-typed value. This is how a
-<a href="/en-US/cheatsheet/bindings.html#union-holes">union hole</a> gets read back out.</p><pre class="faber-code"><code class="lang-faber locale-tabs">main {
-    let string <span class="tok-op">∪</span> int signum <span class="tok-op">←</span> <span class="tok-nu">7</span>
-
-    match signum {
-        case int let n {
-            print <span class="tok-st">"a number"</span>
-        }
-        case string let s {
-            print <span class="tok-st">"a text"</span>
-        }
-    }
-}</code></pre><p>The difference from <code>switch</code> is intent: <code>switch</code> chooses among values of one
-type, <code>match</code> discriminates among the members of a union.</p><h2 id="redde">Returning<a class="anchor" href="#redde">#</a></h2><p><code>return</code> returns a value. A function with no <code class="glyph">→</code> returns nothing and needs no
-<code>return</code>.</p><pre class="faber-code"><code class="lang-faber locale-tabs">fn duplica(int n) <span class="tok-op">→</span> int {
-    return n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+<span class="tok-kw">फलन</span> duplica(<span class="tok-kw">संख्या</span> n) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">लौटाओ</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
 }
 
-fn saluta(string name) <span class="tok-op">→</span> void {
-    print name
+<span class="tok-kw">आरंभ</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-pt-BR" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">função</span> absolute(<span class="tok-kw">inteiro</span> n) <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">se</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">então</span> <span class="tok-kw">retorne</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">retorne</span> n
+}
+
+<span class="tok-kw">função</span> duplica(<span class="tok-kw">inteiro</span> n) <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">retorne</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">principal</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-ru" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">функция</span> absolute(<span class="tok-kw">целое</span> n) <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">если</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">тогда</span> <span class="tok-kw">верни</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">верни</span> n
+}
+
+<span class="tok-kw">функция</span> duplica(<span class="tok-kw">целое</span> n) <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">верни</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">начало</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-th-TH" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ฟังก์ชัน</span> absolute(<span class="tok-kw">จํานวน</span> n) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">ถ้า</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">คืน</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">คืน</span> n
+}
+
+<span class="tok-kw">ฟังก์ชัน</span> duplica(<span class="tok-kw">จํานวน</span> n) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">คืน</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">เริ่ม</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-vi" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">hàm</span> absolute(<span class="tok-kw">số</span> n) <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">nếu</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">trả</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">trả</span> n
+}
+
+<span class="tok-kw">hàm</span> duplica(<span class="tok-kw">số</span> n) <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">trả</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">bắt_đầu</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-zh-Hans" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函数</span> absolute(<span class="tok-kw">整数</span> n) <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">如果</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">则</span> <span class="tok-kw">返回</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">返回</span> n
+}
+
+<span class="tok-kw">函数</span> duplica(<span class="tok-kw">整数</span> n) <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">返回</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">入口</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-926d1e819fb46b44-1-p-zh-Hant" role="tabpanel" aria-labelledby="lt-926d1e819fb46b44-1-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函式</span> absolute(<span class="tok-kw">整數</span> n) <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">若</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">則</span> <span class="tok-kw">傳回</span> <span class="tok-nu">0</span> <span class="tok-op">-</span> n
+
+    <span class="tok-kw">傳回</span> n
+}
+
+<span class="tok-kw">函式</span> duplica(<span class="tok-kw">整數</span> n) <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">傳回</span> n <span class="tok-op">*</span> <span class="tok-nu">2</span>
+}
+
+<span class="tok-kw">入口</span> {
+    console.print(<span class="tok-st">"§ §"</span>(absolute(<span class="tok-op">-</span><span class="tok-nu">5</span>), duplica(<span class="tok-nu">21</span>)))
+}</code></pre></div></div><h2 id="conditional">Value conditional <code class="glyph">✓ ✗</code><a class="anchor" href="#conditional">#</a></h2><p><code>cond ✓ when_true ✗ when_false</code> is the inline value conditional (ASCII <code class="glyph">?:</code> is
+not valid).</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-en" data-panel="lt-549866853d37080d-2-p-en" data-name="English" aria-controls="lt-549866853d37080d-2-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-la" data-panel="lt-549866853d37080d-2-p-la" data-name="Latin" aria-controls="lt-549866853d37080d-2-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-ar" data-panel="lt-549866853d37080d-2-p-ar" data-name="العربية" aria-controls="lt-549866853d37080d-2-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-de" data-panel="lt-549866853d37080d-2-p-de" data-name="Deutsch" aria-controls="lt-549866853d37080d-2-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-es" data-panel="lt-549866853d37080d-2-p-es" data-name="Español" aria-controls="lt-549866853d37080d-2-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-fr" data-panel="lt-549866853d37080d-2-p-fr" data-name="Français" aria-controls="lt-549866853d37080d-2-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-hi" data-panel="lt-549866853d37080d-2-p-hi" data-name="हिन्दी" aria-controls="lt-549866853d37080d-2-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-pt-BR" data-panel="lt-549866853d37080d-2-p-pt-BR" data-name="Português" aria-controls="lt-549866853d37080d-2-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-ru" data-panel="lt-549866853d37080d-2-p-ru" data-name="Русский" aria-controls="lt-549866853d37080d-2-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-th-TH" data-panel="lt-549866853d37080d-2-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-549866853d37080d-2-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-vi" data-panel="lt-549866853d37080d-2-p-vi" data-name="Tiếng Việt" aria-controls="lt-549866853d37080d-2-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-zh-Hans" data-panel="lt-549866853d37080d-2-p-zh-Hans" data-name="简体中文" aria-controls="lt-549866853d37080d-2-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-549866853d37080d-2-t-zh-Hant" data-panel="lt-549866853d37080d-2-p-zh-Hant" data-name="繁體中文" aria-controls="lt-549866853d37080d-2-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-549866853d37080d-2-p-en" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> signum <span class="tok-op">←</span> when n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">then</span> <span class="tok-st">"negative"</span> <span class="tok-kw">else</span> <span class="tok-st">"non-negative"</span>
+    console.<span class="tok-kw">print</span>(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-la" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">sit</span> <span class="tok-kw">textus</span> signum <span class="tok-op">←</span> ubi n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">ergo</span> <span class="tok-st">"negative"</span> <span class="tok-kw">secus</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-ar" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">نص</span> signum <span class="tok-op">←</span> <span class="tok-kw">عند</span>ما n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">إذن</span> <span class="tok-st">"negative"</span> <span class="tok-kw">وإلا</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-de" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">ganzzahl</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">sei</span> <span class="tok-kw">text</span> signum <span class="tok-op">←</span> falls n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">dann</span> <span class="tok-st">"negative"</span> <span class="tok-kw">sonst</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-es" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">entero</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">sea</span> <span class="tok-kw">texto</span> signum <span class="tok-op">←</span> cuando n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">entonces</span> <span class="tok-st">"negative"</span> <span class="tok-kw">sino</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-fr" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">entier</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">soit</span> <span class="tok-kw">chaîne</span> signum <span class="tok-op">←</span> quand n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">alors</span> <span class="tok-st">"negative"</span> <span class="tok-kw">sinon</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-hi" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">पाठ</span> signum <span class="tok-op">←</span> जब n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">अतः</span> <span class="tok-st">"negative"</span> <span class="tok-kw">अन्यथा</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-pt-BR" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">inteiro</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">seja</span> <span class="tok-kw">texto</span> signum <span class="tok-op">←</span> quando n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">então</span> <span class="tok-st">"negative"</span> <span class="tok-kw">senão</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-ru" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">целое</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">пусть</span> <span class="tok-kw">текст</span> signum <span class="tok-op">←</span> когда n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">тогда</span> <span class="tok-st">"negative"</span> <span class="tok-kw">иначе</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-th-TH" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">ข้อความ</span> signum <span class="tok-op">←</span> เมื่อ n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-st">"negative"</span> <span class="tok-kw">มิฉะนั้น</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-vi" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">đặt</span> <span class="tok-kw">văn_bản</span> signum <span class="tok-op">←</span> khi n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">do_đó</span> <span class="tok-st">"negative"</span> <span class="tok-kw">khác</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-zh-Hans" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">设</span> <span class="tok-kw">文本</span> signum <span class="tok-op">←</span> 每<span class="tok-kw">当</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">则</span> <span class="tok-st">"negative"</span> <span class="tok-kw">否则</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div><div class="fdt-panel" id="lt-549866853d37080d-2-p-zh-Hant" role="tabpanel" aria-labelledby="lt-549866853d37080d-2-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> n <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-nu">4</span>
+    <span class="tok-kw">設為</span> <span class="tok-kw">文字</span> signum <span class="tok-op">←</span> <span class="tok-kw">每</span><span class="tok-kw">當</span> n <span class="tok-op">≺</span> <span class="tok-nu">0</span> <span class="tok-kw">則</span> <span class="tok-st">"negative"</span> <span class="tok-kw">否則</span> <span class="tok-st">"non-negative"</span>
+    console.print(signum)
+}</code></pre></div></div><h2 id="custodi">Guard blocks<a class="anchor" href="#custodi">#</a></h2><p><code>guard</code> (<code>guard</code>) groups early-exit precondition checks before a function's
+main body.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-en" data-panel="lt-de71ad76b8b4dde3-3-p-en" data-name="English" aria-controls="lt-de71ad76b8b4dde3-3-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-la" data-panel="lt-de71ad76b8b4dde3-3-p-la" data-name="Latin" aria-controls="lt-de71ad76b8b4dde3-3-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-ar" data-panel="lt-de71ad76b8b4dde3-3-p-ar" data-name="العربية" aria-controls="lt-de71ad76b8b4dde3-3-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-de" data-panel="lt-de71ad76b8b4dde3-3-p-de" data-name="Deutsch" aria-controls="lt-de71ad76b8b4dde3-3-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-es" data-panel="lt-de71ad76b8b4dde3-3-p-es" data-name="Español" aria-controls="lt-de71ad76b8b4dde3-3-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-fr" data-panel="lt-de71ad76b8b4dde3-3-p-fr" data-name="Français" aria-controls="lt-de71ad76b8b4dde3-3-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-hi" data-panel="lt-de71ad76b8b4dde3-3-p-hi" data-name="हिन्दी" aria-controls="lt-de71ad76b8b4dde3-3-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-pt-BR" data-panel="lt-de71ad76b8b4dde3-3-p-pt-BR" data-name="Português" aria-controls="lt-de71ad76b8b4dde3-3-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-ru" data-panel="lt-de71ad76b8b4dde3-3-p-ru" data-name="Русский" aria-controls="lt-de71ad76b8b4dde3-3-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-th-TH" data-panel="lt-de71ad76b8b4dde3-3-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-de71ad76b8b4dde3-3-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-vi" data-panel="lt-de71ad76b8b4dde3-3-p-vi" data-name="Tiếng Việt" aria-controls="lt-de71ad76b8b4dde3-3-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-zh-Hans" data-panel="lt-de71ad76b8b4dde3-3-p-zh-Hans" data-name="简体中文" aria-controls="lt-de71ad76b8b4dde3-3-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-de71ad76b8b4dde3-3-t-zh-Hant" data-panel="lt-de71ad76b8b4dde3-3-p-zh-Hant" data-name="繁體中文" aria-controls="lt-de71ad76b8b4dde3-3-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-de71ad76b8b4dde3-3-p-en" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> gradus(<span class="tok-kw">int</span> score) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">guard</span> {
+        <span class="tok-kw">if</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">return</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">if</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">return</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">return</span> when score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">then</span> <span class="tok-st">"pass"</span> <span class="tok-kw">else</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">main</span> {
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-la" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">functio</span> gradus(<span class="tok-kw">numerus</span> score) <span class="tok-op">→</span> <span class="tok-kw">textus</span> {
+    <span class="tok-kw">custodi</span> {
+        <span class="tok-kw">si</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">redde</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">si</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">redde</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">redde</span> ubi score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">ergo</span> <span class="tok-st">"pass"</span> <span class="tok-kw">secus</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">incipit</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-ar" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">دالة</span> gradus(<span class="tok-kw">عدد</span> score) <span class="tok-op">→</span> <span class="tok-kw">نص</span> {
+    <span class="tok-kw">احرس</span> {
+        <span class="tok-kw">إذا</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">أعد</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">إذا</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">أعد</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">أعد</span> <span class="tok-kw">عند</span>ما score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">إذن</span> <span class="tok-st">"pass"</span> <span class="tok-kw">وإلا</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">بداية</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-de" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">funktion</span> gradus(<span class="tok-kw">ganzzahl</span> score) <span class="tok-op">→</span> <span class="tok-kw">text</span> {
+    <span class="tok-kw">wächter</span> {
+        <span class="tok-kw">wenn</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">rückgabe</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">wenn</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">rückgabe</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">rückgabe</span> falls score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">dann</span> <span class="tok-st">"pass"</span> <span class="tok-kw">sonst</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">start</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-es" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">función</span> gradus(<span class="tok-kw">entero</span> score) <span class="tok-op">→</span> <span class="tok-kw">texto</span> {
+    <span class="tok-kw">custodiar</span> {
+        <span class="tok-kw">si</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">devolver</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">si</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">devolver</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">devolver</span> cuando score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">entonces</span> <span class="tok-st">"pass"</span> <span class="tok-kw">sino</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">inicio</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-fr" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fonction</span> gradus(<span class="tok-kw">entier</span> score) <span class="tok-op">→</span> <span class="tok-kw">chaîne</span> {
+    <span class="tok-kw">garde</span> {
+        <span class="tok-kw">si</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">retourner</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">si</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">retourner</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">retourner</span> quand score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">alors</span> <span class="tok-st">"pass"</span> <span class="tok-kw">sinon</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">principal</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-hi" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">फलन</span> gradus(<span class="tok-kw">संख्या</span> score) <span class="tok-op">→</span> <span class="tok-kw">पाठ</span> {
+    <span class="tok-kw">रक्षक</span> {
+        <span class="tok-kw">यदि</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">लौटाओ</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">यदि</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">लौटाओ</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">लौटाओ</span> जब score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">अतः</span> <span class="tok-st">"pass"</span> <span class="tok-kw">अन्यथा</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">आरंभ</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-pt-BR" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">função</span> gradus(<span class="tok-kw">inteiro</span> score) <span class="tok-op">→</span> <span class="tok-kw">texto</span> {
+    <span class="tok-kw">guarda</span> {
+        <span class="tok-kw">se</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">retorne</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">se</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">retorne</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">retorne</span> quando score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">então</span> <span class="tok-st">"pass"</span> <span class="tok-kw">senão</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">principal</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-ru" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">функция</span> gradus(<span class="tok-kw">целое</span> score) <span class="tok-op">→</span> <span class="tok-kw">текст</span> {
+    <span class="tok-kw">огради</span> {
+        <span class="tok-kw">если</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">верни</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">если</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">верни</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">верни</span> когда score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">тогда</span> <span class="tok-st">"pass"</span> <span class="tok-kw">иначе</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">начало</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-th-TH" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ฟังก์ชัน</span> gradus(<span class="tok-kw">จํานวน</span> score) <span class="tok-op">→</span> <span class="tok-kw">ข้อความ</span> {
+    <span class="tok-kw">คุ้มครอง</span> {
+        <span class="tok-kw">ถ้า</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">คืน</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">ถ้า</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">คืน</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">คืน</span> เมื่อ score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-st">"pass"</span> <span class="tok-kw">มิฉะนั้น</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">เริ่ม</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-vi" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">hàm</span> gradus(<span class="tok-kw">số</span> score) <span class="tok-op">→</span> <span class="tok-kw">văn_bản</span> {
+    <span class="tok-kw">canh_gác</span> {
+        <span class="tok-kw">nếu</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">trả</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">nếu</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">trả</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">trả</span> khi score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">do_đó</span> <span class="tok-st">"pass"</span> <span class="tok-kw">khác</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">bắt_đầu</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-zh-Hans" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函数</span> gradus(<span class="tok-kw">整数</span> score) <span class="tok-op">→</span> <span class="tok-kw">文本</span> {
+    <span class="tok-kw">守护</span> {
+        <span class="tok-kw">如果</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">返回</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">如果</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">返回</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">返回</span> 每<span class="tok-kw">当</span> score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">则</span> <span class="tok-st">"pass"</span> <span class="tok-kw">否则</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">入口</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-de71ad76b8b4dde3-3-p-zh-Hant" role="tabpanel" aria-labelledby="lt-de71ad76b8b4dde3-3-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函式</span> gradus(<span class="tok-kw">整數</span> score) <span class="tok-op">→</span> <span class="tok-kw">文字</span> {
+    <span class="tok-kw">守衛</span> {
+        <span class="tok-kw">若</span> score <span class="tok-op">≺</span> <span class="tok-nu">0</span> {
+            <span class="tok-kw">傳回</span> <span class="tok-st">"invalid"</span>
+        }
+        <span class="tok-kw">若</span> score <span class="tok-op">≻</span> <span class="tok-nu">100</span> {
+            <span class="tok-kw">傳回</span> <span class="tok-st">"invalid"</span>
+        }
+    }
+
+    <span class="tok-kw">傳回</span> <span class="tok-kw">每</span><span class="tok-kw">當</span> score <span class="tok-op">≽</span> <span class="tok-nu">60</span> <span class="tok-kw">則</span> <span class="tok-st">"pass"</span> <span class="tok-kw">否則</span> <span class="tok-st">"fail"</span>
+}
+
+<span class="tok-kw">入口</span> {
+    console.print(<span class="tok-st">"§ §"</span>(gradus(<span class="tok-op">-</span><span class="tok-nu">1</span>), gradus(<span class="tok-nu">85</span>)))
+}</code></pre></div></div><h2 id="elige">Selecting over open values<a class="anchor" href="#elige">#</a></h2><p><code>switch</code> (<code>switch</code>) picks an arm by value for open types such as integers or
+strings. A single <code>case</code> arm can match several comma-separated values; <code>default</code>
+(<code>default</code>) is the fallback.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-en" data-panel="lt-9a3b70038e6f1125-4-p-en" data-name="English" aria-controls="lt-9a3b70038e6f1125-4-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-la" data-panel="lt-9a3b70038e6f1125-4-p-la" data-name="Latin" aria-controls="lt-9a3b70038e6f1125-4-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-ar" data-panel="lt-9a3b70038e6f1125-4-p-ar" data-name="العربية" aria-controls="lt-9a3b70038e6f1125-4-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-de" data-panel="lt-9a3b70038e6f1125-4-p-de" data-name="Deutsch" aria-controls="lt-9a3b70038e6f1125-4-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-es" data-panel="lt-9a3b70038e6f1125-4-p-es" data-name="Español" aria-controls="lt-9a3b70038e6f1125-4-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-fr" data-panel="lt-9a3b70038e6f1125-4-p-fr" data-name="Français" aria-controls="lt-9a3b70038e6f1125-4-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-hi" data-panel="lt-9a3b70038e6f1125-4-p-hi" data-name="हिन्दी" aria-controls="lt-9a3b70038e6f1125-4-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-pt-BR" data-panel="lt-9a3b70038e6f1125-4-p-pt-BR" data-name="Português" aria-controls="lt-9a3b70038e6f1125-4-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-ru" data-panel="lt-9a3b70038e6f1125-4-p-ru" data-name="Русский" aria-controls="lt-9a3b70038e6f1125-4-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-th-TH" data-panel="lt-9a3b70038e6f1125-4-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-9a3b70038e6f1125-4-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-vi" data-panel="lt-9a3b70038e6f1125-4-p-vi" data-name="Tiếng Việt" aria-controls="lt-9a3b70038e6f1125-4-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-zh-Hans" data-panel="lt-9a3b70038e6f1125-4-p-zh-Hans" data-name="简体中文" aria-controls="lt-9a3b70038e6f1125-4-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-9a3b70038e6f1125-4-t-zh-Hant" data-panel="lt-9a3b70038e6f1125-4-p-zh-Hant" data-name="繁體中文" aria-controls="lt-9a3b70038e6f1125-4-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-9a3b70038e6f1125-4-p-en" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">switch</span> n {
+        <span class="tok-kw">case</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.<span class="tok-kw">print</span>(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">case</span> <span class="tok-nu">3</span> {
+            console.<span class="tok-kw">print</span>(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">default</span> {
+            console.<span class="tok-kw">print</span>(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-la" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">elige</span> n {
+        <span class="tok-kw">casu</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">casu</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">ceterum</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-ar" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">اختر</span> n {
+        <span class="tok-kw">حالة</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">حالة</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">افتراضي</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-de" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">ganzzahl</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">wähle</span> n {
+        <span class="tok-kw">fall</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">fall</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">standard</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-es" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">entero</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">elegir</span> n {
+        <span class="tok-kw">caso</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">caso</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">defecto</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-fr" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">entier</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">choisir</span> n {
+        <span class="tok-kw">cas</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">cas</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">défaut</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-hi" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">चुनो</span> n {
+        <span class="tok-kw">स्थिति</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">स्थिति</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">अन्यतम</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-pt-BR" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">inteiro</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">escolha</span> n {
+        <span class="tok-kw">caso</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">caso</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">padrão</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-ru" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">целое</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">выбери</span> n {
+        <span class="tok-kw">случай</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">случай</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">прочее</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-th-TH" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">เลือก</span> n {
+        <span class="tok-kw">กรณี</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">กรณี</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">อื่น</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-vi" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">chọn</span> n {
+        <span class="tok-kw">trường_hợp</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">trường_hợp</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">mặc_định</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-zh-Hans" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">选择</span> n {
+        <span class="tok-kw">情况</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">情况</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">默认</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div><div class="fdt-panel" id="lt-9a3b70038e6f1125-4-p-zh-Hant" role="tabpanel" aria-labelledby="lt-9a3b70038e6f1125-4-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> n <span class="tok-op">←</span> <span class="tok-nu">2</span>
+
+    <span class="tok-kw">選擇</span> n {
+        <span class="tok-kw">分支</span> <span class="tok-nu">1</span>, <span class="tok-nu">2</span> {
+            console.print(<span class="tok-st">"small"</span>)
+        }
+        <span class="tok-kw">分支</span> <span class="tok-nu">3</span> {
+            console.print(<span class="tok-st">"three"</span>)
+        }
+        <span class="tok-kw">預設</span> {
+            console.print(<span class="tok-st">"many"</span>)
+        }
+    }
+}</code></pre></div></div><h2 id="discerne">Exhaustive matching<a class="anchor" href="#discerne">#</a></h2><p><code>match</code> (<code>match</code>) matches closed sets only: inline unions, <code>enum</code> (<code>enum</code>)
+types, tagged <code>union</code> (<code>union</code>) payloads, and compile-time <code>via</code> policy
+parameters. It supports OR arms (<code>or</code> / <code>or</code>), multi-subject matching with
+<code>with</code> (<code>with</code>), <code>case _</code> (<code>case _</code>), <code>case record as r</code> (<code>case record as r</code>) for
+record union members, and <code>default</code> (<code>default</code>).</p><pre class="faber-code"><code class="lang-faber locale-tabs">import from <span class="tok-st">"norma:console"</span>
+
+enum Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+union Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+fn area(Forma f) <span class="tok-op">→</span> f64 {
+    match f {
+        case Circulus let radius {
+            return π <span class="tok-op">*</span> radius <span class="tok-op">*</span> radius
+        }
+        case Rectangulum let latus, altum {
+            return latus <span class="tok-op">*</span> altum
+        }
+    }
+}
+
+fn mixtura(Color a, Color b) <span class="tok-op">→</span> string {
+    match a with b {
+        case Ruber with Ruber {
+            return <span class="tok-st">"warm"</span>
+        }
+        case Viridis or Caeruleus with _ {
+            return <span class="tok-st">"cool"</span>
+        }
+        case _ with _ {
+            return <span class="tok-st">"mixed"</span>
+        }
+    }
+}
+
+fn read(string <span class="tok-op">∪</span> record<span class="tok-op">&lt;</span>x<span class="tok-op">:</span> int<span class="tok-op">&gt;</span> v) <span class="tok-op">→</span> string {
+    match v {
+        case record as r {
+            return <span class="tok-st">"§"</span>(r.x)
+        }
+        case _ {
+            return <span class="tok-st">"text"</span>
+        }
+    }
 }
 
 main {
-    print duplica(<span class="tok-nu">21</span>)
-    saluta(<span class="tok-st">"Marcus"</span>)
-}</code></pre><p>To exit by the <em>error</em> channel instead, see
+    let record<span class="tok-op">&lt;</span>x<span class="tok-op">:</span> int<span class="tok-op">&gt;</span> rec <span class="tok-op">←</span> _ { x <span class="tok-op">←</span> <span class="tok-nu">7</span> }
+    console.print(<span class="tok-st">"§"</span>(area(variant Circulus { radius <span class="tok-op">←</span> <span class="tok-nu">2.0</span> })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(read(rec))
+}</code></pre><p>The difference from <code>switch</code> is intent: <code>switch</code> chooses among values of an open
+type; <code>match</code> checks every member of a closed set exhaustively.</p><h2 id="closures">Closures: capture-free by default, <code>capture</code>, and <code>static</code><a class="anchor" href="#closures">#</a></h2><p>Closures and function types are <strong>capture-free by default</strong>: a plain
+<code>(int) → int</code> cannot capture outer bindings. Mark a capturing closure or
+function type with <code>capture</code> (<code>capture</code>), and mark an allocation-free function
+or closure with <code>static</code> (<code>static</code>).</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-en" data-panel="lt-8b2d8a55e55698ba-5-p-en" data-name="English" aria-controls="lt-8b2d8a55e55698ba-5-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-la" data-panel="lt-8b2d8a55e55698ba-5-p-la" data-name="Latin" aria-controls="lt-8b2d8a55e55698ba-5-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-ar" data-panel="lt-8b2d8a55e55698ba-5-p-ar" data-name="العربية" aria-controls="lt-8b2d8a55e55698ba-5-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-de" data-panel="lt-8b2d8a55e55698ba-5-p-de" data-name="Deutsch" aria-controls="lt-8b2d8a55e55698ba-5-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-es" data-panel="lt-8b2d8a55e55698ba-5-p-es" data-name="Español" aria-controls="lt-8b2d8a55e55698ba-5-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-fr" data-panel="lt-8b2d8a55e55698ba-5-p-fr" data-name="Français" aria-controls="lt-8b2d8a55e55698ba-5-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-hi" data-panel="lt-8b2d8a55e55698ba-5-p-hi" data-name="हिन्दी" aria-controls="lt-8b2d8a55e55698ba-5-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-pt-BR" data-panel="lt-8b2d8a55e55698ba-5-p-pt-BR" data-name="Português" aria-controls="lt-8b2d8a55e55698ba-5-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-ru" data-panel="lt-8b2d8a55e55698ba-5-p-ru" data-name="Русский" aria-controls="lt-8b2d8a55e55698ba-5-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-th-TH" data-panel="lt-8b2d8a55e55698ba-5-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-8b2d8a55e55698ba-5-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-vi" data-panel="lt-8b2d8a55e55698ba-5-p-vi" data-name="Tiếng Việt" aria-controls="lt-8b2d8a55e55698ba-5-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-zh-Hans" data-panel="lt-8b2d8a55e55698ba-5-p-zh-Hans" data-name="简体中文" aria-controls="lt-8b2d8a55e55698ba-5-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-8b2d8a55e55698ba-5-t-zh-Hant" data-panel="lt-8b2d8a55e55698ba-5-p-zh-Hant" data-name="繁體中文" aria-controls="lt-8b2d8a55e55698ba-5-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-8b2d8a55e55698ba-5-p-en" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> applica((<span class="tok-kw">int</span>) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> f, <span class="tok-kw">int</span> v) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> f(v)
+}
+
+<span class="tok-kw">fn</span> inc(<span class="tok-kw">int</span> x) <span class="tok-kw">static</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">let</span> (<span class="tok-kw">int</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">fn</span> (<span class="tok-kw">int</span> x) <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">let</span> (<span class="tok-kw">int</span>) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">fn</span> (<span class="tok-kw">int</span> x) <span class="tok-kw">capture</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-la" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">functio</span> applica((<span class="tok-kw">numerus</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> f, <span class="tok-kw">numerus</span> v) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">redde</span> f(v)
+}
+
+<span class="tok-kw">functio</span> inc(<span class="tok-kw">numerus</span> x) <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">redde</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">sit</span> (<span class="tok-kw">numerus</span>) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">functio</span> (<span class="tok-kw">numerus</span> x) <span class="tok-op">→</span> <span class="tok-kw">numerus</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">sit</span> (<span class="tok-kw">numerus</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">functio</span> (<span class="tok-kw">numerus</span> x) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-ar" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">دالة</span> applica((<span class="tok-kw">عدد</span>) <span class="tok-kw">التقاط</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> f, <span class="tok-kw">عدد</span> v) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">أعد</span> f(v)
+}
+
+<span class="tok-kw">دالة</span> inc(<span class="tok-kw">عدد</span> x) <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">أعد</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">ليكن</span> (<span class="tok-kw">عدد</span>) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">دالة</span> (<span class="tok-kw">عدد</span> x) <span class="tok-op">→</span> <span class="tok-kw">عدد</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">ليكن</span> (<span class="tok-kw">عدد</span>) <span class="tok-kw">التقاط</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">دالة</span> (<span class="tok-kw">عدد</span> x) <span class="tok-kw">التقاط</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-de" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">funktion</span> applica((<span class="tok-kw">ganzzahl</span>) <span class="tok-kw">erfassend</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> f, <span class="tok-kw">ganzzahl</span> v) <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">rückgabe</span> f(v)
+}
+
+<span class="tok-kw">funktion</span> inc(<span class="tok-kw">ganzzahl</span> x) <span class="tok-kw">statisch</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">rückgabe</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">ganzzahl</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">sei</span> (<span class="tok-kw">ganzzahl</span>) <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">funktion</span> (<span class="tok-kw">ganzzahl</span> x) <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">sei</span> (<span class="tok-kw">ganzzahl</span>) <span class="tok-kw">erfassend</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">funktion</span> (<span class="tok-kw">ganzzahl</span> x) <span class="tok-kw">erfassend</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-es" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">función</span> applica((<span class="tok-kw">entero</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> f, <span class="tok-kw">entero</span> v) <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">devolver</span> f(v)
+}
+
+<span class="tok-kw">función</span> inc(<span class="tok-kw">entero</span> x) <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">devolver</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">entero</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">sea</span> (<span class="tok-kw">entero</span>) <span class="tok-op">→</span> <span class="tok-kw">entero</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">función</span> (<span class="tok-kw">entero</span> x) <span class="tok-op">→</span> <span class="tok-kw">entero</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">sea</span> (<span class="tok-kw">entero</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">función</span> (<span class="tok-kw">entero</span> x) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-fr" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fonction</span> applica((<span class="tok-kw">entier</span>) <span class="tok-kw">capturant</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> f, <span class="tok-kw">entier</span> v) <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">retourner</span> f(v)
+}
+
+<span class="tok-kw">fonction</span> inc(<span class="tok-kw">entier</span> x) <span class="tok-kw">statique</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">retourner</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">entier</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">soit</span> (<span class="tok-kw">entier</span>) <span class="tok-op">→</span> <span class="tok-kw">entier</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">fonction</span> (<span class="tok-kw">entier</span> x) <span class="tok-op">→</span> <span class="tok-kw">entier</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">soit</span> (<span class="tok-kw">entier</span>) <span class="tok-kw">capturant</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">fonction</span> (<span class="tok-kw">entier</span> x) <span class="tok-kw">capturant</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-hi" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">फलन</span> applica((<span class="tok-kw">संख्या</span>) <span class="tok-kw">ग्रहण</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> f, <span class="tok-kw">संख्या</span> v) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">लौटाओ</span> f(v)
+}
+
+<span class="tok-kw">फलन</span> inc(<span class="tok-kw">संख्या</span> x) <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">लौटाओ</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">बैठा</span> (<span class="tok-kw">संख्या</span>) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">फलन</span> (<span class="tok-kw">संख्या</span> x) <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">बैठा</span> (<span class="tok-kw">संख्या</span>) <span class="tok-kw">ग्रहण</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">फलन</span> (<span class="tok-kw">संख्या</span> x) <span class="tok-kw">ग्रहण</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-pt-BR" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">função</span> applica((<span class="tok-kw">inteiro</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> f, <span class="tok-kw">inteiro</span> v) <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">retorne</span> f(v)
+}
+
+<span class="tok-kw">função</span> inc(<span class="tok-kw">inteiro</span> x) <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">retorne</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">inteiro</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">seja</span> (<span class="tok-kw">inteiro</span>) <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">função</span> (<span class="tok-kw">inteiro</span> x) <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">seja</span> (<span class="tok-kw">inteiro</span>) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">função</span> (<span class="tok-kw">inteiro</span> x) <span class="tok-kw">captura</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-ru" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">функция</span> applica((<span class="tok-kw">целое</span>) <span class="tok-kw">захват</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> f, <span class="tok-kw">целое</span> v) <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">верни</span> f(v)
+}
+
+<span class="tok-kw">функция</span> inc(<span class="tok-kw">целое</span> x) <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">верни</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">целое</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">пусть</span> (<span class="tok-kw">целое</span>) <span class="tok-op">→</span> <span class="tok-kw">целое</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">функция</span> (<span class="tok-kw">целое</span> x) <span class="tok-op">→</span> <span class="tok-kw">целое</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">пусть</span> (<span class="tok-kw">целое</span>) <span class="tok-kw">захват</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">функция</span> (<span class="tok-kw">целое</span> x) <span class="tok-kw">захват</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-th-TH" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ฟังก์ชัน</span> applica((<span class="tok-kw">จํานวน</span>) <span class="tok-kw">จับค่า</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> f, <span class="tok-kw">จํานวน</span> v) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">คืน</span> f(v)
+}
+
+<span class="tok-kw">ฟังก์ชัน</span> inc(<span class="tok-kw">จํานวน</span> x) <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">คืน</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">กำหนด</span> (<span class="tok-kw">จํานวน</span>) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">ฟังก์ชัน</span> (<span class="tok-kw">จํานวน</span> x) <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">กำหนด</span> (<span class="tok-kw">จํานวน</span>) <span class="tok-kw">จับค่า</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">ฟังก์ชัน</span> (<span class="tok-kw">จํานวน</span> x) <span class="tok-kw">จับค่า</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-vi" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">hàm</span> applica((<span class="tok-kw">số</span>) <span class="tok-kw">thu_giữ</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> f, <span class="tok-kw">số</span> v) <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">trả</span> f(v)
+}
+
+<span class="tok-kw">hàm</span> inc(<span class="tok-kw">số</span> x) <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">trả</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">đặt</span> (<span class="tok-kw">số</span>) <span class="tok-op">→</span> <span class="tok-kw">số</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">hàm</span> (<span class="tok-kw">số</span> x) <span class="tok-op">→</span> <span class="tok-kw">số</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">đặt</span> (<span class="tok-kw">số</span>) <span class="tok-kw">thu_giữ</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">hàm</span> (<span class="tok-kw">số</span> x) <span class="tok-kw">thu_giữ</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-zh-Hans" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函数</span> applica((<span class="tok-kw">整数</span>) <span class="tok-kw">截获</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> f, <span class="tok-kw">整数</span> v) <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">返回</span> f(v)
+}
+
+<span class="tok-kw">函数</span> inc(<span class="tok-kw">整数</span> x) <span class="tok-kw">静态</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">返回</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">设</span> (<span class="tok-kw">整数</span>) <span class="tok-op">→</span> <span class="tok-kw">整数</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">函数</span> (<span class="tok-kw">整数</span> x) <span class="tok-op">→</span> <span class="tok-kw">整数</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">设</span> (<span class="tok-kw">整数</span>) <span class="tok-kw">截获</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">函数</span> (<span class="tok-kw">整数</span> x) <span class="tok-kw">截获</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div><div class="fdt-panel" id="lt-8b2d8a55e55698ba-5-p-zh-Hant" role="tabpanel" aria-labelledby="lt-8b2d8a55e55698ba-5-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函式</span> applica((<span class="tok-kw">整數</span>) <span class="tok-kw">截獲</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> f, <span class="tok-kw">整數</span> v) <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">傳回</span> f(v)
+}
+
+<span class="tok-kw">函式</span> inc(<span class="tok-kw">整數</span> x) <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">傳回</span> x <span class="tok-op">+</span> <span class="tok-nu">1</span>
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> offset <span class="tok-op">←</span> <span class="tok-nu">10</span>
+    <span class="tok-kw">設為</span> (<span class="tok-kw">整數</span>) <span class="tok-op">→</span> <span class="tok-kw">整數</span> pure_add <span class="tok-op">←</span> <span class="tok-kw">函式</span> (<span class="tok-kw">整數</span> x) <span class="tok-op">→</span> <span class="tok-kw">整數</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> <span class="tok-nu">2</span>
+    <span class="tok-kw">設為</span> (<span class="tok-kw">整數</span>) <span class="tok-kw">截獲</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> add_offset <span class="tok-op">←</span> <span class="tok-kw">函式</span> (<span class="tok-kw">整數</span> x) <span class="tok-kw">截獲</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> <span class="tok-op">∴</span> x <span class="tok-op">+</span> offset
+    console.print(<span class="tok-st">"§ § §"</span>(inc(<span class="tok-nu">1</span>), pure_add(<span class="tok-nu">3</span>), applica(add_offset, <span class="tok-nu">5</span>)))
+}</code></pre></div></div><h2 id="redde">Returning and awaiting<a class="anchor" href="#redde">#</a></h2><p><code>return</code> (<code>return</code>) exits a function with a value; a function with no <code class="glyph">→</code> (or
+<code>→ void</code> / <code>→ void</code>) needs no <code>return</code>. Inside <code>async</code> (<code>async</code>) functions and
+<code>async generator</code> (<code>async generator</code>) bodies, <code>return await</code> (<code>return await</code>)
+awaits a promise and returns its resolved value, and <code>yield await</code> (`yield
+await`) awaits and yields it.</p><div class="faber-demo-tabs" data-fdt><div class="fdt-bar"><span class="fdt-mark" aria-hidden="true">f</span><span class="fdt-file">reader locale</span><button class="fdt-copy" type="button">Copy</button></div><div class="fdt-tabs" role="tablist" aria-label="Reader locale"><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-en" data-panel="lt-a82c8b717210fba2-6-p-en" data-name="English" aria-controls="lt-a82c8b717210fba2-6-p-en" title="en" aria-selected="true" tabindex="0">English</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-la" data-panel="lt-a82c8b717210fba2-6-p-la" data-name="Latin" aria-controls="lt-a82c8b717210fba2-6-p-la" title="la" aria-selected="false" tabindex="-1">Latin</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-ar" data-panel="lt-a82c8b717210fba2-6-p-ar" data-name="العربية" aria-controls="lt-a82c8b717210fba2-6-p-ar" title="ar" aria-selected="false" tabindex="-1"><span class="ar">العربية</span></button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-de" data-panel="lt-a82c8b717210fba2-6-p-de" data-name="Deutsch" aria-controls="lt-a82c8b717210fba2-6-p-de" title="de" aria-selected="false" tabindex="-1">Deutsch</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-es" data-panel="lt-a82c8b717210fba2-6-p-es" data-name="Español" aria-controls="lt-a82c8b717210fba2-6-p-es" title="es" aria-selected="false" tabindex="-1">Español</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-fr" data-panel="lt-a82c8b717210fba2-6-p-fr" data-name="Français" aria-controls="lt-a82c8b717210fba2-6-p-fr" title="fr" aria-selected="false" tabindex="-1">Français</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-hi" data-panel="lt-a82c8b717210fba2-6-p-hi" data-name="हिन्दी" aria-controls="lt-a82c8b717210fba2-6-p-hi" title="hi" aria-selected="false" tabindex="-1"><span class="hi">हिन्दी</span></button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-pt-BR" data-panel="lt-a82c8b717210fba2-6-p-pt-BR" data-name="Português" aria-controls="lt-a82c8b717210fba2-6-p-pt-BR" title="pt-BR" aria-selected="false" tabindex="-1">Português</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-ru" data-panel="lt-a82c8b717210fba2-6-p-ru" data-name="Русский" aria-controls="lt-a82c8b717210fba2-6-p-ru" title="ru" aria-selected="false" tabindex="-1">Русский</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-th-TH" data-panel="lt-a82c8b717210fba2-6-p-th-TH" data-name="ภาษาไทย" aria-controls="lt-a82c8b717210fba2-6-p-th-TH" title="th-TH" aria-selected="false" tabindex="-1"><span class="th">ภาษาไทย</span></button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-vi" data-panel="lt-a82c8b717210fba2-6-p-vi" data-name="Tiếng Việt" aria-controls="lt-a82c8b717210fba2-6-p-vi" title="vi" aria-selected="false" tabindex="-1">Tiếng Việt</button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-zh-Hans" data-panel="lt-a82c8b717210fba2-6-p-zh-Hans" data-name="简体中文" aria-controls="lt-a82c8b717210fba2-6-p-zh-Hans" title="zh-Hans" aria-selected="false" tabindex="-1"><span class="zh">简体中文</span></button><button class="fdt-tab" role="tab" id="lt-a82c8b717210fba2-6-t-zh-Hant" data-panel="lt-a82c8b717210fba2-6-p-zh-Hant" data-name="繁體中文" aria-controls="lt-a82c8b717210fba2-6-p-zh-Hant" title="zh-Hant" aria-selected="false" tabindex="-1"><span class="zh">繁體中文</span></button></div><div class="fdt-panel active" id="lt-a82c8b717210fba2-6-p-en" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-en"><div class="fdt-panel-label"><code>faber convert --to en</code> <span class="fdt-note">— English reader surface</span></div><pre><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> base() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">fn</span> forwarded() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">return</span> <span class="tok-kw">await</span> base()
+}
+
+<span class="tok-kw">fn</span> stream_one() <span class="tok-kw">async</span> <span class="tok-kw">generator</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> {
+    <span class="tok-kw">yield</span> <span class="tok-kw">await</span> base()
+}
+
+<span class="tok-kw">main</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">int</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">let</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.<span class="tok-kw">print</span>(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-la" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-la"><div class="fdt-panel-label"><code>faber convert --to la</code> <span class="fdt-note">— canonical Faber</span></div><pre><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">functio</span> base() <span class="tok-kw">fiet</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">redde</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">functio</span> forwarded() <span class="tok-kw">fiet</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">redde</span> <span class="tok-kw">exspecta</span> base()
+}
+
+<span class="tok-kw">functio</span> stream_one() <span class="tok-kw">fiet</span> <span class="tok-kw">fiunt</span> <span class="tok-op">→</span> <span class="tok-kw">numerus</span> {
+    <span class="tok-kw">cede</span> <span class="tok-kw">exspecta</span> base()
+}
+
+<span class="tok-kw">incipit</span> <span class="tok-kw">fiet</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">numerus</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">sit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-ar" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-ar"><div class="fdt-panel-label"><code>faber convert --to ar</code> <span class="fdt-note">— Arabic</span></div><pre class="ar" dir="rtl"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">دالة</span> base() <span class="tok-kw">غيرمتزامن</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">أعد</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">دالة</span> forwarded() <span class="tok-kw">غيرمتزامن</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">أعد</span> <span class="tok-kw">انتظر</span> base()
+}
+
+<span class="tok-kw">دالة</span> stream_one() <span class="tok-kw">غيرمتزامن</span> <span class="tok-kw">مولد</span> <span class="tok-op">→</span> <span class="tok-kw">عدد</span> {
+    <span class="tok-kw">سلم</span> <span class="tok-kw">انتظر</span> base()
+}
+
+<span class="tok-kw">بداية</span> <span class="tok-kw">غيرمتزامن</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">عدد</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">ليكن</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-de" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-de"><div class="fdt-panel-label"><code>faber convert --to de</code> <span class="fdt-note">— German</span></div><pre><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">funktion</span> base() <span class="tok-kw">asynchron</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">rückgabe</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">funktion</span> forwarded() <span class="tok-kw">asynchron</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">rückgabe</span> <span class="tok-kw">warte</span> base()
+}
+
+<span class="tok-kw">funktion</span> stream_one() <span class="tok-kw">asynchron</span> <span class="tok-kw">generator</span> <span class="tok-op">→</span> <span class="tok-kw">ganzzahl</span> {
+    <span class="tok-kw">liefere</span> <span class="tok-kw">warte</span> base()
+}
+
+<span class="tok-kw">start</span> <span class="tok-kw">asynchron</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">ganzzahl</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">sei</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-es" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-es"><div class="fdt-panel-label"><code>faber convert --to es</code> <span class="fdt-note">— Spanish</span></div><pre><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">función</span> base() <span class="tok-kw">asíncrono</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">devolver</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">función</span> forwarded() <span class="tok-kw">asíncrono</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">devolver</span> <span class="tok-kw">esperar</span> base()
+}
+
+<span class="tok-kw">función</span> stream_one() <span class="tok-kw">asíncrono</span> <span class="tok-kw">generador</span> <span class="tok-op">→</span> <span class="tok-kw">entero</span> {
+    <span class="tok-kw">ceder</span> <span class="tok-kw">esperar</span> base()
+}
+
+<span class="tok-kw">inicio</span> <span class="tok-kw">asíncrono</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">entero</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">sea</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-fr" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-fr"><div class="fdt-panel-label"><code>faber convert --to fr</code> <span class="fdt-note">— French</span></div><pre><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fonction</span> base() <span class="tok-kw">asynchrone</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">retourner</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">fonction</span> forwarded() <span class="tok-kw">asynchrone</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">retourner</span> <span class="tok-kw">attendre</span> base()
+}
+
+<span class="tok-kw">fonction</span> stream_one() <span class="tok-kw">asynchrone</span> <span class="tok-kw">générateur</span> <span class="tok-op">→</span> <span class="tok-kw">entier</span> {
+    <span class="tok-kw">produire</span> <span class="tok-kw">attendre</span> base()
+}
+
+<span class="tok-kw">principal</span> <span class="tok-kw">asynchrone</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">entier</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">soit</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-hi" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-hi"><div class="fdt-panel-label"><code>faber convert --to hi</code> <span class="fdt-note">— Hindi</span></div><pre class="hi"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">फलन</span> base() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">लौटाओ</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">फलन</span> forwarded() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">लौटाओ</span> <span class="tok-kw">रुको</span> base()
+}
+
+<span class="tok-kw">फलन</span> stream_one() <span class="tok-kw">async</span> <span class="tok-kw">जनक</span> <span class="tok-op">→</span> <span class="tok-kw">संख्या</span> {
+    <span class="tok-kw">आगेबढ़ो</span> <span class="tok-kw">रुको</span> base()
+}
+
+<span class="tok-kw">आरंभ</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">संख्या</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">बैठा</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-pt-BR" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-pt-BR"><div class="fdt-panel-label"><code>faber convert --to pt-BR</code> <span class="fdt-note">— Brazilian Portuguese</span></div><pre><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">função</span> base() <span class="tok-kw">assíncrono</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">retorne</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">função</span> forwarded() <span class="tok-kw">assíncrono</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">retorne</span> <span class="tok-kw">aguarde</span> base()
+}
+
+<span class="tok-kw">função</span> stream_one() <span class="tok-kw">assíncrono</span> <span class="tok-kw">gerador</span> <span class="tok-op">→</span> <span class="tok-kw">inteiro</span> {
+    <span class="tok-kw">ceda</span> <span class="tok-kw">aguarde</span> base()
+}
+
+<span class="tok-kw">principal</span> <span class="tok-kw">assíncrono</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">inteiro</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">seja</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-ru" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-ru"><div class="fdt-panel-label"><code>faber convert --to ru</code> <span class="fdt-note">— Russian</span></div><pre><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">функция</span> base() <span class="tok-kw">асинхронный</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">верни</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">функция</span> forwarded() <span class="tok-kw">асинхронный</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">верни</span> <span class="tok-kw">жди</span> base()
+}
+
+<span class="tok-kw">функция</span> stream_one() <span class="tok-kw">асинхронный</span> <span class="tok-kw">генератор</span> <span class="tok-op">→</span> <span class="tok-kw">целое</span> {
+    <span class="tok-kw">уступи</span> <span class="tok-kw">жди</span> base()
+}
+
+<span class="tok-kw">начало</span> <span class="tok-kw">асинхронный</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">целое</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">пусть</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-th-TH" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-th-TH"><div class="fdt-panel-label"><code>faber convert --to th-TH</code> <span class="fdt-note">— Thai</span></div><pre class="th"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ฟังก์ชัน</span> base() <span class="tok-kw">อะซิงก์</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">คืน</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">ฟังก์ชัน</span> forwarded() <span class="tok-kw">อะซิงก์</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">คืน</span> <span class="tok-kw">รอทิ้ง</span> base()
+}
+
+<span class="tok-kw">ฟังก์ชัน</span> stream_one() <span class="tok-kw">อะซิงก์</span> <span class="tok-kw">สตรีม</span> <span class="tok-op">→</span> <span class="tok-kw">จํานวน</span> {
+    <span class="tok-kw">ให้</span> <span class="tok-kw">รอทิ้ง</span> base()
+}
+
+<span class="tok-kw">เริ่ม</span> <span class="tok-kw">อะซิงก์</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">จํานวน</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">กำหนด</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-vi" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-vi"><div class="fdt-panel-label"><code>faber convert --to vi</code> <span class="fdt-note">— Vietnamese</span></div><pre><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">hàm</span> base() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">trả</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">hàm</span> forwarded() <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">trả</span> <span class="tok-kw">đợi_bỏ</span> base()
+}
+
+<span class="tok-kw">hàm</span> stream_one() <span class="tok-kw">async</span> <span class="tok-kw">sinh</span> <span class="tok-op">→</span> <span class="tok-kw">số</span> {
+    <span class="tok-kw">nhường</span> <span class="tok-kw">đợi_bỏ</span> base()
+}
+
+<span class="tok-kw">bắt_đầu</span> <span class="tok-kw">async</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">số</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">đặt</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-zh-Hans" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-zh-Hans"><div class="fdt-panel-label"><code>faber convert --to zh-Hans</code> <span class="fdt-note">— Simplified Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函数</span> base() <span class="tok-kw">异步</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">返回</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">函数</span> forwarded() <span class="tok-kw">异步</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">返回</span> <span class="tok-kw">等弃</span> base()
+}
+
+<span class="tok-kw">函数</span> stream_one() <span class="tok-kw">异步</span> <span class="tok-kw">流</span> <span class="tok-op">→</span> <span class="tok-kw">整数</span> {
+    <span class="tok-kw">让出</span> <span class="tok-kw">等弃</span> base()
+}
+
+<span class="tok-kw">入口</span> <span class="tok-kw">异步</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">整数</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">设</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div><div class="fdt-panel" id="lt-a82c8b717210fba2-6-p-zh-Hant" role="tabpanel" aria-labelledby="lt-a82c8b717210fba2-6-t-zh-Hant"><div class="fdt-panel-label"><code>faber convert --to zh-Hant</code> <span class="fdt-note">— Traditional Chinese</span></div><pre class="zh"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函式</span> base() <span class="tok-kw">異步</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">傳回</span> <span class="tok-nu">21</span>
+}
+
+<span class="tok-kw">函式</span> forwarded() <span class="tok-kw">異步</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">傳回</span> <span class="tok-kw">等棄</span> base()
+}
+
+<span class="tok-kw">函式</span> stream_one() <span class="tok-kw">異步</span> <span class="tok-kw">流</span> <span class="tok-op">→</span> <span class="tok-kw">整數</span> {
+    <span class="tok-kw">讓出</span> <span class="tok-kw">等棄</span> base()
+}
+
+<span class="tok-kw">入口</span> <span class="tok-kw">異步</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">整數</span> v <span class="tok-op">↢</span> forwarded()
+    <span class="tok-kw">設為</span> _ <span class="tok-op">?</span> <span class="tok-op">←</span> stream_one()
+    console.print(<span class="tok-st">"§"</span>(v))
+}</code></pre></div></div><p>To exit by the <em>error</em> channel instead, see
 <a href="/en-US/cheatsheet/errors.html">Errors and catching</a>.</p><p>Related: <a href="/en-US/cheatsheet/loops.html">Loops</a> ·
-<a href="/en-US/language/functions.html">Functions and flow</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#branching">Branching</a></li><li class="toc-2"><a href="#ergo">One-line branch</a></li><li class="toc-2"><a href="#elige">Selecting over a value</a></li><li class="toc-2"><a href="#discerne">Matching a union</a></li><li class="toc-2"><a href="#redde">Returning</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+<a href="/en-US/language/functions.html">Functions and flow</a></p></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#branching">Branching</a></li><li class="toc-2"><a href="#ergo">Single-statement then and valued-return ∴</a></li><li class="toc-2"><a href="#conditional">Value conditional ✓ ✗</a></li><li class="toc-2"><a href="#custodi">Guard blocks</a></li><li class="toc-2"><a href="#elige">Selecting over open values</a></li><li class="toc-2"><a href="#discerne">Exhaustive matching</a></li><li class="toc-2"><a href="#closures">Closures: capture-free by default, capture, and static</a></li><li class="toc-2"><a href="#redde">Returning and awaiting</a></li></ul></div></nav><footer><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

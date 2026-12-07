@@ -1,0 +1,13 @@
+importe de "norma:console"
+
+classe Punctum {
+    seja inteiro x
+    seja inteiro y
+}
+
+principal {
+    seja registro<y: inteiro, x: inteiro> r ← _ { y ← 2, x ← 1 }
+    seja Punctum p ↤ r
+    seja registro<x: inteiro, y: inteiro> back ↤ p
+    console.print("§ §"(p.x, back.y))
+}

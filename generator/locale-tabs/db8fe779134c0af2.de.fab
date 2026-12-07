@@ -1,0 +1,13 @@
+importiere aus "norma:console"
+
+start {
+    sei liste<ganzzahl> xs ← [1, 2, 3, 4, 5, 6]
+
+    für aus xs sei n solange n ≺ 5 wenn n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    für aus xs sei n bis n ≡ 4 {
+        console.print("§"(n))
+    }
+}

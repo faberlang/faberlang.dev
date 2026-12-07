@@ -1,0 +1,60 @@
+आयात सेवन "norma:console"
+
+क्रम Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+विभेद Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+फलन area(Forma f) → f64 {
+    मिलाओ f {
+        स्थिति Circulus बैठा radius {
+            लौटाओ π * radius * radius
+        }
+        स्थिति Rectangulum बैठा latus, altum {
+            लौटाओ latus * altum
+        }
+    }
+}
+
+फलन mixtura(Color a, Color b) → पाठ {
+    मिलाओ a साथ b {
+        स्थिति Ruber साथ Ruber {
+            लौटाओ "warm"
+        }
+        स्थिति Viridis या Caeruleus साथ _ {
+            लौटाओ "cool"
+        }
+        स्थिति _ साथ _ {
+            लौटाओ "mixed"
+        }
+    }
+}
+
+फलन lege(पाठ ∪ अभिलेख<x: संख्या> v) → पाठ {
+    मिलाओ v {
+        स्थिति अभिलेख रूपमें r {
+            लौटाओ "§"(r.x)
+        }
+        स्थिति _ {
+            लौटाओ "text"
+        }
+    }
+}
+
+आरंभ {
+    बैठा अभिलेख<x: संख्या> rec ← _ { x ← 7 }
+    console.print("§"(area(गढ़ो Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

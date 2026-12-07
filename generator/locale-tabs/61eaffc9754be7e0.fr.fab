@@ -1,0 +1,23 @@
+importer de "norma:console"
+
+principal {
+    soit chaîne[8] tag ← "hello"
+    soit ascii plain ↤ "abc"
+    soit ascii[8] code ↤ plain
+    soit liste<entier, [1 … 4]> bounded ← [10, 20]
+    soit lb8 raw ← [1, 2]
+
+    mutable liste<entier> xs ← [3, 1, 2]
+    xs.insérer(1, 9)
+    xs.permuter(0, 1)
+    soit entier idx ← xs.bissecter(2)
+    soit entier ∪ rien pos ← xs.position(fonction (entier v) capturant → booléen ∴ v ≡ 9)
+    soit liste<chaîne> parts ← ["a", "b", "c"]
+    soit chaîne joined ← parts.joins("-")
+
+    soit ensemble<entier> s1 ↤ [1, 2]
+    soit ensemble<entier> s2 ↤ [1, 2, 3]
+    soit booléen is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.premier(), raw.longueur(), idx, pos coalescer (-1), joined, is_sub))
+}

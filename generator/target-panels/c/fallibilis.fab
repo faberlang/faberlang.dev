@@ -1,0 +1,15 @@
+@ publica
+functio divide(i32 a, i32 b) → i32 ⇥ textus {
+    si b ≡ 0 ergo iace "division by zero"
+    redde a / b
+}
+
+@ publica
+functio safe_divide(i32 a, i32 b) → i32 {
+    fac {
+        redde divide(a, b)
+    }
+    cape err {
+        redde 0
+    }
+}

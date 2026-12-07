@@ -1,8 +1,8 @@
-error[LEX001:newline_in_string_literal] lex generator/locale-captures/error.fab
+error[E0064] lex generator/locale-captures/error.fab
 phase: lex
 file: generator/locale-captures/error.fab
-span: 173..187
-source: ⁨fixum textus nuntius ← "Salve, munde!⁩
-message: ลิเทอรัลสตริงไม่ปิดท้าย (มีบรรทัดใหม่ในสตริง)
-help: ปิดลิเทอรัลสตริงก่อนจบบรรทัดหรือไฟล์
-explain: faber explain LEX001.newline_in_string_literal
+span: 170..184
+source: fixum textus nuntius = "Salve, munde!
+message: ลิเทอรัลสตริงไม่ปิดท้าย (มีขึ้นบรรทัดใหม่ในสตริง)
+help: สตริงข้อความในเครื่องหมายคำพูดคู่เป็นแบบบรรทัดเดียว; เขียน `\n` สำหรับการขึ้นบรรทัดใหม่ หรือใช้ `«...»` สำหรับข้อความหลายบรรทัด
+explain: faber explain E0064

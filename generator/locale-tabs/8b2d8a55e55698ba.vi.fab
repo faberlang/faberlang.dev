@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+hàm applica((số) thu_giữ → số f, số v) → số {
+    trả f(v)
+}
+
+hàm inc(số x) tĩnh → số {
+    trả x + 1
+}
+
+bắt_đầu {
+    đặt số offset ← 10
+    đặt (số) → số pure_add ← hàm (số x) → số ∴ x + 2
+    đặt (số) thu_giữ → số add_offset ← hàm (số x) thu_giữ → số ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

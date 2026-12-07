@@ -1,0 +1,15 @@
+importa ex "norma:console"
+
+incipit {
+    sit lista<textus> raw ← ["1", "two", "3"]
+    varia lista<numerus> parsed ← vacua
+
+    itera ex raw sit item {
+        sit numerus n ↤ item
+        parsed.appende(n)
+    } cape err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.longitudo()))
+}

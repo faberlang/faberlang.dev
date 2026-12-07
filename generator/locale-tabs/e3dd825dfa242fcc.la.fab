@@ -1,0 +1,60 @@
+importa ex "norma:console"
+
+ordo Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+discretio Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+functio area(Forma f) → f64 {
+    discerne f {
+        casu Circulus sit radius {
+            redde π * radius * radius
+        }
+        casu Rectangulum sit latus, altum {
+            redde latus * altum
+        }
+    }
+}
+
+functio mixtura(Color a, Color b) → textus {
+    discerne a cum b {
+        casu Ruber cum Ruber {
+            redde "warm"
+        }
+        casu Viridis aut Caeruleus cum _ {
+            redde "cool"
+        }
+        casu _ cum _ {
+            redde "mixed"
+        }
+    }
+}
+
+functio lege(textus ∪ ratio<x: numerus> v) → textus {
+    discerne v {
+        casu ratio ut r {
+            redde "§"(r.x)
+        }
+        casu _ {
+            redde "text"
+        }
+    }
+}
+
+incipit {
+    sit ratio<x: numerus> rec ← _ { x ← 7 }
+    console.print("§"(area(finge Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

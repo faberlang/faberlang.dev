@@ -1,0 +1,13 @@
+importar desde "norma:console"
+
+inicio {
+    sea lista<entero> xs ← [1, 2, 3, 4, 5, 6]
+
+    iterar desde xs sea n mientras n ≺ 5 si n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    iterar desde xs sea n hasta n ≡ 4 {
+        console.print("§"(n))
+    }
+}

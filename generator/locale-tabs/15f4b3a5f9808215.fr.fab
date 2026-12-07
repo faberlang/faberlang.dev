@@ -1,0 +1,23 @@
+importer de "norma:console"
+
+fonction divide(entier a, entier b) → entier ⇥ chaîne {
+    si b ≡ 0 {
+        lever "division by zero"
+    }
+
+    retourner a / b
+}
+
+fonction tutum(entier a, entier b) → chaîne {
+    faire {
+        retourner "§"(divide(a, b))
+    }
+    attraper err {
+        retourner "failed: §"(err)
+    }
+}
+
+principal {
+    console.print(tutum(10, 2))
+    console.print(tutum(10, 0))
+}

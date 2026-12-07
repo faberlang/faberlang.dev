@@ -1,0 +1,26 @@
+importiere aus "norma:console"
+
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    wenn b ≡ 0 {
+        wirf "division by zero"
+    }
+
+    rückgabe a / b
+}
+
+funktion format_err(text context, text err) → text {
+    rückgabe "[§] §"(context, err)
+}
+
+start {
+    änderbar ganzzahl quotient ← 0
+
+    tue {
+        quotient ← divide(1, 0)
+    }
+    fange err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

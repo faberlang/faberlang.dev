@@ -1,0 +1,31 @@
+นำเข้า ออก "norma:console"
+
+สัญญา Nominabilis {
+    ฟังก์ชัน titulus() → ข้อความ
+}
+
+สัญญา Mensura {
+    ฟังก์ชัน pondus() → จํานวน
+}
+
+ชนิด Res เติมเต็ม Nominabilis, Mensura {
+    กำหนด ข้อความ nomen
+    กำหนด จํานวน massa
+
+    ฟังก์ชัน titulus() → ข้อความ {
+        คืน ตัวฉัน.nomen
+    }
+
+    ฟังก์ชัน pondus() → จํานวน {
+        คืน ตัวฉัน.massa
+    }
+}
+
+ฟังก์ชัน describe<T เติมเต็ม Nominabilis ∩ Mensura>(T item) → ข้อความ {
+    คืน "§ (§)"(item.titulus(), item.pondus())
+}
+
+เริ่ม {
+    กำหนด _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

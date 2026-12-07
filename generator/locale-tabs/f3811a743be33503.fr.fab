@@ -1,0 +1,22 @@
+fonction divide(entier a, entier b) → entier ⇥ chaîne {
+    exiger b ≢ 0 lever "division by zero"
+
+    retourner a / b
+}
+
+fonction exige_positivum(entier value) → entier ⇥ chaîne {
+    rejeter value ≺ 0 lever "negative value"
+
+    retourner value
+}
+
+fonction bounded_step(entier count) → entier ⇥ chaîne {
+    si count ≡ 0 {
+        lever "zero step"
+    }
+    si count ≺ 0 {
+        paniquer "count must never be negative"
+    }
+
+    retourner count
+}

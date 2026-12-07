@@ -1,0 +1,11 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 列表<整數, [4]> buf ← [1, 2, 3]
+    設為 列表<整數, [4]> dup ← 拷貝 buf
+    從 列表<整數, [4]> view ← buf
+    console.print("§ §"(dup.長度(), view[0]))
+    可變 列表<整數, [4]> moved ← 擁有 buf
+    moved.附加(4)
+    console.print("§"(moved.長度()))
+}

@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 列表<文字> raw ← ["1", "two", "3"]
+    可變 列表<整數> parsed ← 空集
+
+    遍歷 取自 raw 設為 item {
+        設為 整數 n ↤ item
+        parsed.附加(n)
+    } 捕捉 err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.長度()))
+}

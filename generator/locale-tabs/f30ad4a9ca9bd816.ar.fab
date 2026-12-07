@@ -1,0 +1,7 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن i32 narrow ← 7
+    ليكن عدد widened ← narrow ∷ عدد
+    console.print("§"(widened))
+}

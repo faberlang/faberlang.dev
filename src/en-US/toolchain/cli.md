@@ -3,110 +3,165 @@ title = "The faber CLI"
 section = "toolchain"
 order = 1
 sources = [
-  "faber/README.md",
-  "faber/AGENTS.md",
-  "faber/src/cli/mod.rs",
-  "faber/docs/release/v1.6.0.md",
-  "radix/docs/design/faber-scripting.md",
+  "radix/crates/faber/src/cli/mod.rs",
+  "radix/crates/faber/src/exit_status.rs",
+  "radix/crates/faber/src/commands/shell.rs",
+  "faber 1.32.0 --help output",
 ]
 +++
 
 ## Faber build tool
 
-The `faber` CLI is the primary entry point for building, checking, running,
-formatting, and testing Faber source. It wraps the Radix compiler into an
-ergonomic developer tool.
+The `faber` CLI (v1.32.0) is the primary entry point for creating, checking,
+building, running, scripting, testing, formatting, and migrating Faber code.
+Every package command (`init`, `check`, `build`, `run`, `test`, `format`,
+`convert`, `doc`, `cost`, `migrate`, `library verify`) defaults `[PATH]` to `.`
+when omitted. Commands that accept `stdin` (`check`, `emit`, `format`,
+`convert`, `shell`, `debug <phase>`) require explicit `-`.
 
 ### Core commands {#core-commands}
 
 | Command | Purpose |
 |---|---|
-| `faber build <path>` | Compile a package to a target backend (default: Rust) |
-| `faber check <path>` | Type-check without emitting code |
-| `faber run <path>` | Run a source file, package, or archive: compiled in memory with Cranelift (`clif-jit`); `--device reference` runs it on the MIR runner, `--target` builds for a target and runs the result |
-| `faber test <path>` | Run test cases on the MIR runner: `+++ faber test` sections, test-only `.fab` files and `.proba` files |
-| `faber format <path>` | Report files whose layout differs from canonical formatting; `--write` applies it |
-| `faber convert <path> --to <locale>` | Convert source between reader-locale surfaces (report-only unless `--write`) |
-| `faber explain <term>` | Explain a glyph, keyword, grammar term, or diagnostic code |
-| `faber emit <path>` | Compile to a target surface for stdout |
-| `faber targets` | Show supported targets and capability notes |
-| `faber update` | Check for (`--check`) or install a newer release; `--version <V>` switches to an exact version, rolling back included |
-| `faber versions` | List the installed versions and the active one |
-| `faber init` | Create a new Faber package |
-| `faber repl` | Interactive MIR runner REPL |
-| `faber verify <file>` | Run aspect verification on a single file |
-| `faber verify-library <input>` | Verify a library package's target binding manifest |
-| `faber model inspect <path>` | Inspect model-file metadata (safetensors) |
-| `faber perf <dir>` | Compare the variants of a performance scenario described by its `perf.toml` |
-| `faber fac-batch-codemod <path>` | Rewrite legacy `do all` as `do batch` (report-only unless `--write`) |
-| `faber debug lex` / `parse` / `hir` / `mir` / `cli-ir` / `abi` | Hidden developer group: phase dumps and the host ABI contract. The top-level `faber lex` … `faber cli-ir` names stay as hidden aliases for 1.19 |
-| `faber host manifest` | Script host introspection (kernel manifest) |
+| `faber init [path]` | Create a new package (`faber.toml`, `src/main.fab`, `src/main.proba`) |
+| `faber check [path]` | Semantic analysis without writing output (`--target`, `--device`, `--partitions`, `--lower`, `--air`, `--verify-hir`) |
+| `faber build [path]` | Compile a file or package to disk (default target: `clif`, native executable via Cranelift) |
+| `faber run [path]` | Compile in memory on Cranelift JIT (`clif-jit`) and run in-process; `--target` picks another engine, `--device` picks kernel execution |
+| `faber shell` (`fsh`) | Run Faber scripts, inline snippets (`-c`, `-e`), piped stdin, or interactive paste-first TTY sandbox on `clif-jit` |
+| `faber test [path]` | Run `+++ faber test` sections, test-only `.fab` files, and `*.proba` suites on `clif-jit` (one process per case) |
+| `faber repl` | Interactive MIR interpreter REPL (source builds with `--features interpreter` only) |
+| `faber format [path]` | Report (or `--write`) canonical formatting at the source's own locale (`--width N` wraps) |
+| `faber convert [path] --to <locale>` | Convert source between reader-locale surfaces (report-only unless `--write`) |
+| `faber emit <path>` | Compile a file or package to a target surface on stdout (or `-o`) |
+| `faber doc [path]` | Render exported declarations and doc comments (`faber doc norma`, `faber doc norma:<module>`, `--json`) |
+| `faber explain <term>` | Explain a glyph, keyword, type, grammar term, or diagnostic code (`--list`, `--codes`, `--search`, `--json`) |
+| `faber skill <subcmd>` | List, read, or install embedded Faber skills (`list`, `read`, `install`) |
+| `faber cost [path]` | Report static runtime-cost classes (`C0`–`C3`, `F`, `U`) over lowered MIR (`--min-class`, `--json`) |
+| `faber library <subcmd>` | Check a library from `--library-home` (`check <name>`) or verify target binding manifests (`verify [path]`) |
+| `faber corpus [subcmd\|path]` | Browse (`list`, `search`, `show`, `emit`) or verify (`run`) embedded or on-disk corpus cases |
+| `faber perf [path]` | Benchmark scenarios, corpus suites, or `.fab` files across targets and thread counts |
+| `faber targets` | Show supported targets and live capability flags |
+| `faber doctor` | Show resolved library home, probing provenance, and per-library availability |
+| `faber host manifest` | Script host introspection (registered kernel modules and verbs) |
+| `faber model inspect <path>` | Inspect safetensors model file header metadata |
+| `faber worker --config <file>` | Execute prepared device entries as a cluster worker |
+| `faber migrate [path]` | Migrate source across deprecations and editions (`--list`, `--id`, `--to-edition`, `--write`) |
+| `faber update` | Check for (`--check`) or install the latest release, `--edge` rolling build, or `--version <V>` |
+| `faber versions` | List installed `faber` versions and mark the active one |
+| `faber uninstall` | Remove installed managed `faber` versions (`--version`, `--edge`, `--all`) |
+| `faber debug <phase>` | Hidden developer group (`lex`, `parse`, `hir`, `mir`, `cli-ir`, `abi`, `device-kernels`) |
 
 ### Building a package {#building}
 
-```text
-faber build my-package/ -t rust
+```bash
+faber build my-package/              # native executable via Cranelift (default: clif)
+faber build my-package/ --release    # release profile
+faber build my-package/ -t rust      # Cargo/Rust project (requires cargo)
+faber build my-package/ -o dist/     # place build output in dist/
 ```
 
-The `-t` flag selects the codegen target. `faber build --help` lists the
-accepted values and `faber targets` shows each target's current capability
-notes. Without `-t`, `faber build` uses the manifest's `[build] target` when the
-package declares one, and `rust` otherwise. Diagnostics can be promoted to
-errors with `--deny-warnings` (all warnings) or `--deny <CODE>` (a specific
-catalog code, repeatable).
+The `-t` / `--target` flag selects the codegen target. `faber targets` lists
+the live targets and capability flags compiled into your binary. Without `-t`,
+`faber build` uses `[build] target` from `faber.toml` when declared, and
+defaults to **`clif`** otherwise — producing a native host executable linked
+against `runtime/clif` with no Rust toolchain required. A package `clif` build
+without `-o` writes under `target/faber/clif`.
 
-`--threads N` bakes a worker count into the program emitted for `python`, `c`,
-`swift`, `go` and `ts`. Without it the program uses `[device] threads` when the
-manifest sets it, and otherwise half the host's cores, at least one.
+Diagnostic enforcement flags work across `check`, `build`, `run`, `test`,
+`format`, `convert`, `emit`, `doc`, and `cost`:
 
-### Device execution (Metal / CUDA) {#device-execution}
+- `--deny-warnings` promotes all warnings to errors (leaving info advisories as info)
+- `--deny-deprecated` promotes all deprecation diagnostics (`deprecated` group, including info advisories) to errors
+- `--allow <CODE|GROUP>`, `--warn <CODE|GROUP>`, and `--deny <CODE|GROUP>` override individual flat catalog codes (`W0064`, `I0010`, …) or named groups (repeatable)
 
-`faber run` can execute a package's device program on a real GPU. A package
-carries a device program when its source declares a `kernel` and its manifest
-declares a `[device]` section (`device`, and
-`inputs` for the kernel's input buffers):
+`--threads N` bakes a worker count into emitted host targets (`python`, `c`,
+`swift`, `go`, `ts`). Without it, `[device] threads` is used when configured;
+otherwise the generated program uses half the host's cores at runtime (minimum
+one). `--format` and `--linter` optionally run the target language's formatter
+and linter before writing emitted files.
+
+### Scripting and interactive shell (`faber shell` / `fsh`) {#shell}
+
+`faber shell` — and its multi-call symlink `fsh` — runs scripts, one-liners,
+piped stdin, and an interactive paste sandbox directly on the Cranelift JIT
+(`clif-jit`), with clean stderr (no engine or device-receipt banners):
 
 ```bash
-faber run --device metal <package>   # Apple Metal (e.g. Apple M5 Max)
-faber run --device cuda  <package>   # NVIDIA CUDA (e.g. RTX 5070)
-faber run --device auto  <package>   # resolve: exactly one admitted device
-faber run --device reference <package>  # plain sequential code on the MIR runner
-faber run --device cpu   <package>   # processor cores as a device
+fsh script.fab arg1 arg2               # run a script; trailing args go straight to process.argv()
+fsh -c 'let int n ← 1 + 2'             # wrap statements in the locale entry block (`main`)
+fsh -e 'import from "norma:console"
+main { console.print("hi") }'          # execute a complete program verbatim
+fsh -                                  # execute a complete program from stdin
+fsh                                    # interactive paste-first TTY sandbox
 ```
 
-`reference` is the oracle that device results are checked against: the kernels
-run as ordinary functions, single-threaded, on the MIR runner. Since 1.17 `cpu`
-is a separate device. It goes through the same session and launch pipeline as
-`metal` and `cuda`, and a multicore worker queue runs the kernels. `--threads N`
-(or `[device] threads`) sets the worker count, and `--partitions N` selects
-partitions. A program without kernels opens no device: `--device reference`
-runs it on the MIR runner, and `cpu`, `metal` or `cuda` run it on the default
-host engine. Device
-selection precedence:
-CLI `--device` > manifest `[device] device` > `auto`. The packaged FMIR image's `device` section carries the canonical device
-program plus Metal MSL and CUDA PTX artifacts (each with a provenance hash);
-`faber run` drives a real Metal/CUDA session (load → allocate → copy-in →
-launch → sync → readback → release) and reports the selected device, the
-artifact/module hash, and the observed outputs. An explicit GPU request never
-silently falls back: unavailable backends, bad descriptors, and
-entry/dtype/shape mismatches fail closed with a stable code
-(`E_BACKEND_UNAVAILABLE`, `E_DEVICE_*`, `E_NO_DEVICE_PROGRAM`).
+Pre-source options (`-l`/`--locale`, `--library-home`, `--device auto|cpu|metal|cuda|amd`)
+stop at the first source selector (`<SCRIPT>`, `-c`, `-e`, `-`, or `--`); every
+token after that passes verbatim to `norma:process.argv()` without needing `--`.
 
-Kernel integers. Since 1.17 a kernel may use `int` (64-bit), `i64`, `u64`,
-`wrapping<u64>`, `saturating<u64>` and `d64` as values: parameters, tensor
-elements, lane binders, locals and stores. `faber check` stays clean, and the
-old `SEM008 nucleum_wide_integer` and `nucleum_d64` refusals are gone. Whether
-a device can carry them is a per-target fact in the requirement report: Metal
-does; the other device targets refuse the kernel by name rather than
-approximate it. An integer intermediate beyond the 64-bit range (a `d64`
-intermediate beyond its 128-bit carrier) is `SEM008 nucleum_wide_intermediate`.
+When invoked bare on a TTY (`fsh` or `faber shell`), it starts a paste-first
+sandbox designed for pasting multi-line or LLM-generated Faber snippets:
+bracketed paste mode is enabled automatically, fenced markdown blocks are
+stripped cleanly, snippet shape is classified automatically (complete program,
+wrapped statements, or test-only), and each paste executes in an isolated child
+process on `clif-jit`. Plain-ASCII meta-commands control the session:
+`:rerun [args]`, `:save <path>`, `:test`, `:locale [id]`, `:paste`, `:help`,
+and `:quit`.
 
-Since 1.19 `f64` is legal in a kernel too, including the `f64` result of
-integer `÷`. The CPU device and CUDA carry it natively; Metal and WGSL refuse
-the kernel by name, naming the `f64` value and its line, and AMD refuses it
-until a native path is verified. No device narrows `f64` silently or emulates
-it, and `--device auto` does not move such a kernel to the CPU: pass `--device
-cpu`. Write `i32` and `f32` to keep a kernel portable to every device:
+### Device execution (CPU / Metal / CUDA / AMD) {#device-execution}
+
+`faber run` executes a package's `@ kernel` / `kernel` declarations on a real
+device. A package carries a device program when its source declares a `kernel`
+(and optionally configures `[device]` in `faber.toml`):
+
+```bash
+faber run --device metal <package>              # Apple Metal (Apple Silicon)
+faber run --device cuda  <package>              # NVIDIA CUDA (direct PTX via driver)
+faber run --device amd   <package>              # AMD ROCm/HIP (libamdhip64, gfx942)
+faber run --device auto  <package>              # resolve: exactly one admitted GPU
+faber run --device cpu   <package>              # processor cores via device session
+faber run --device cpu --threads 6 --partitions 3 <package>
+faber run --device interpreter <package>        # sequential MIR oracle (source builds only)
+```
+
+Device selection precedence is CLI `--device` > manifest `[device] device` >
+`auto`. Explicit GPU requests never silently fall back to CPU: unavailable
+runtimes, bad descriptors, and entry/dtype/shape mismatches fail closed with
+stable diagnostics (`E0471`–`E0483`, `E0495`–`E0496`) and codes
+(`E_DEVICE_UNAVAILABLE`, `E_DEVICE_NONE_ADMITTED`, `E_NO_DEVICE_PROGRAM`).
+Kernel-free programs open no device.
+
+- **`cpu`** runs kernels through the same device session and KIR launch
+  pipeline as GPUs, backed by Cranelift native lane code across `--threads N`
+  workers (or `[device] threads`, default half the host cores) and
+  `--partitions N` logical partitions sharing one worker pool.
+- **`metal`** runs compiled Metal Shading Language (MSL) in-process on Apple
+  GPUs. Multiple `--partitions` share one command queue and buffer store.
+- **`cuda`** runs direct KIR-emitted PTX through the NVIDIA driver API. With
+  `--partitions N`, each partition claims a physical GPU (respecting
+  `CUDA_VISIBLE_DEVICES`).
+- **`amd`** runs in-process through the HIP runtime (`libamdhip64`), building a
+  gfx942 code object at run time (using `[device] amd_device_libs`, else
+  `ROCM_PATH`, else `/opt/rocm` for math device libraries). `amd` currently runs
+  one partition (`--partitions` above 1 is refused).
+- **`interpreter`** runs kernels as plain sequential functions on the MIR
+  interpreter (the reference oracle). Official release binaries omit this
+  runner; it requires a source build with `--features interpreter` (otherwise
+  exit `69`, `E0051`).
+- **`--cluster <TOPOLOGY>`** (paired with `faber worker --config <FILE>`)
+  places logical device work across explicit worker processes.
+- **`--providers auto|none`** overrides `[device] providers` to allow native
+  routine providers or force KIR implementations only.
+- **`--stream-chunk-bytes <BYTES>`** overrides `[device] stream_chunk_bytes`
+  for host/device streaming transfers.
+
+**Kernel numeric types.** Kernels require explicit integer widths (`i32`,
+`u32`, `i64`, `u64`, `wrapping<u64>`, `saturating<u64>`, `d64`); bare `int` is
+refused in a kernel (`E0680`). Whether a device carries 64-bit integers or
+`f64` is a per-target fact: `cpu` and `cuda` carry `f64` natively, while Metal
+and WGSL refuse `f64` by name (`E0676` / `E0496`) rather than silently
+narrowing it. Write `i32` and `f32` to keep a kernel portable across every
+device:
 
 ```faber locale=en
 @ public
@@ -115,16 +170,16 @@ kernel scale(tf32[4] a, i32 k) → tf32[4] {
 }
 ```
 
-### Kernel safety tiers {#kernel-tiers}
+### Kernel safety tiers and determinism {#kernel-tiers}
 
 A kernel runs at one of three ordered safety tiers. The tier word follows the
-parameter list of the `kernel` head (la `laxus`, `intutus`):
+parameter list of the `kernel` head:
 
 | Tier | Written | Float math | Index checks |
 |---|---|---|---|
-| default | `kernel name(…)` | IEEE-correct; FMA contraction, reordered reductions and library transcendentals within their published bounds | every check the compiler cannot prove stays |
-| relaxed | `kernel name(…) relaxed` | adds approximate `/` and `sqrt`, fast transcendentals, flushing denormals to zero and reassociating float expressions | as default |
-| unsafe | `kernel name(…) unsafe` | includes `relaxed` | also drops the checks the compiler cannot prove; an out-of-range access is undefined behaviour |
+| default | `kernel name(…)` | IEEE-correct; FMA contraction, reordered reductions, and library transcendentals within published bounds | every check the compiler cannot prove stays |
+| relaxed | `kernel name(…) relaxed` | adds approximate `/` and `sqrt`, fast transcendentals, flushing denormals to zero, and reassociating float expressions | as default |
+| unsafe | `kernel name(…) unsafe` | includes `relaxed` | also drops index checks the compiler cannot prove; out-of-range access is undefined behavior |
 
 ```faber locale=en
 @ public
@@ -143,260 +198,348 @@ kernel scale_unsafe(f32 x) unsafe → f32 {
 }
 ```
 
-The tiers are one ordered choice, not independent flags: a head takes one mode
-word, and the annotation form `@ kernel relaxed unsafe` is refused (`PARSE018
-duplicate_nucleum_tier`), as is a tier on a `fragment`, on anything that is not
-a kernel function, or a word that is not a tier. Integer results stay exact at
-every tier, and a check the author wrote (a `trapping` store, an `is_finite`
-test, a bounds test) always runs. On Metal the default tier emits IEEE division,
-precise `sqrt` and precise transcendentals, and the relaxed and unsafe tiers
-emit the fast forms. Since 1.18 CUDA selects `f32` division and `sqrt` by tier
-too: correctly rounded at the default tier, approximate only at relaxed and
-unsafe. A backend that cannot honour a tier runs the default one, never a
-looser one.
+The tiers are one ordered choice, not combinable flags: specifying multiple
+tiers is `E0345`, a tier on a non-kernel function is `E0352`, and an unknown
+tier word is `E0354`. Integer results remain exact at every tier, and explicit
+checks written by the author (`trapping` stores, `x.finite()`, explicit bounds
+guards) always run. A backend that cannot honor a looser tier runs the default
+tier instead.
 
-`faber run --safe` and `faber build --safe` run every kernel at the default
-tier for that command, and `safe = true` under `[device]` in `faber.toml` does
-the same for the package. The switch can only lower a tier, and no environment
-variable sets it. Use it to check whether a relaxed or unsafe kernel changes
-an answer.
+Two command/manifest policy flags tighten kernel execution globally:
+
+- **`--safe`** (or `[device] safe = true` in `faber.toml`) forces every kernel
+  to the default tier regardless of `relaxed` or `unsafe` annotations. It can
+  only lower a tier, and no environment variable sets it.
+- **`--deterministic`** (or `[device] deterministic = true` in `faber.toml`)
+  requests bit-reproducible floating-point evaluation on a single target
+  (including across partitions): it forbids FMA contraction, enforces defined
+  float reduction fold orders, and refuses atomic float accumulation.
 
 ### Device admission {#device-mode}
 
-`--device-mode explicit|eligible` on `faber check`, `build` and `run` sets the
-device admission policy at compile time. `explicit`, the default, admits only
-declared kernels. `eligible` also lets analysis admit proved ordinary functions
-as device variants inside a `do eligible { … }` block. The policy does not choose
-where code runs, and 1.19 does not yet place eligible code on a device.
+`--device-mode explicit|eligible` on `faber check`, `build`, `run`, `emit`, and
+`test` sets the compile-time device admission policy. `explicit` (default)
+admits declared kernels and their verified local helpers; `eligible` records
+eligible admission policy on compiled device bodies.
 
 ### Device output and exit status {#device-output}
 
-Since 1.18 the `device: selected backend` line goes to standard error, so
-standard output carries only what the program prints. A kernel fault exits with
-the same status on every device as on `reference`: 70. The host no longer waits
-on each launch, so a fault can reach the program at the first read of that
-kernel's output, before later program output.
-
-`faber run --stats` and `--stats-file` report the device buffer counters under
-`device.runtime`: allocations, releases, pool hits, and the buffers and bytes
-parked in the pool. A steady kernel loop, the same kernels at the same shapes,
-makes no device buffer allocations or releases once it has warmed up. The first
-iterations of a shape can allocate; a new shape can allocate once, then settles
-again.
-
-### Updating faber {#updating}
-
-`faber update --check` reports whether a newer public release exists.
-`faber update` installs it under a versioned name (`faber-<version>`) beside
-the running binary and moves the `faber` link to it; `--version <V>` installs
-an exact version instead, which is also how you switch back to an older one.
-`faber versions` lists what is installed and which one is active.
-
-```bash
-faber update --check
-faber update
-faber update --version 1.15.1
-faber versions
-```
+Device selection diagnostics go to standard error so standard output carries
+only program output. A kernel fault exits with status `70` consistently across
+devices. `faber run --stats` and `--stats-file <PATH>` report runtime and
+device-buffer statistics (`device.runtime`: allocations, releases, pool hits,
+and pooled bytes). `--debug` prints developer device-driver counters to stderr
+without changing program output.
 
 ### Checking without emitting {#checking}
 
-```text
+```bash
 faber check my-package/
-faber check --lower my-package/
-```
-
-Runs the front end (lex → parse → semantic analysis) without producing output
-artifacts. Use this in CI and editor integrations.
-
-`--target T` checks against compilation target `T` with the refusal logic
-`faber build --target T` uses, writing nothing: what passes `check --target T`
-is not refused later by a build for the same target. Without the flag, a
-package whose manifest declares `[build] target` is checked against that
-target; with neither, `check` runs semantic analysis only.
-
-```text
 faber check --target go my-package/
+faber check --lower my-package/
+faber check --device cuda --partitions 2 my-package/
+faber check --air --json my-package/
+faber check --verify-hir dual.fab
 ```
 
-Since 1.18 borrow-region inference is total. A construct it cannot yet reason
-about is refused by name (`SEM008 region_facts_not_built`) instead of being
-approximated.
+Runs the full frontend without writing output artifacts:
 
-`--lower` also lowers the program to Faber's reference form, without running
-it, and reports the errors that semantic analysis alone cannot see: a program
-that checks but cannot run. It needs a file or package path (not stdin). Since
-1.16 it covers programs with command-line (`cli`) surfaces too.
+- **`--target <T>`** validates against target `T` using the same refusal logic
+  as `faber build --target T`. Without it, `[build] target` from `faber.toml`
+  is checked if declared.
+- **`--lower`** additionally lowers to validated MIR without running, surfacing
+  lowering refusals that frontend typechecking alone cannot see.
+- **`--device <cpu|metal|cuda|amd>`** (optionally with **`--partitions <N>`**)
+  builds the device image without executing and emits `info` advisories
+  (`I0001`–`I0007`) reporting callable device eligibility, single-lane or
+  serialized kernels, unplaced kernels, runtime-dependent partition splits, and
+  (for CUDA with `--partitions > 1`) avoidable cross-partition syncs.
+- **`--air`** prints an advisory AIR-lane compatibility census
+  (`ADMISSIBLE-KERNEL`, `ADMISSIBLE-ONE-AWAY`, `WOULD-REJECT`, `NOT-A-TARGET`),
+  optionally formatted as JSON Lines with `--json`.
+- **`--verify-hir`** independently verifies a dual `.fab` file's cached
+  `+++ sexp hir` section against fresh source analysis.
+- **`--edition <balbus|hyginus>`** overrides the language edition for that
+  check without editing `faber.toml`.
+- **`--complexity-budget <N>`** and **`--kernel-complexity-budget <N>`**
+  override cyclomatic complexity warning budgets.
+
+Borrow-region inference is total and fail-closed: constructs it cannot yet
+prove are refused explicitly (`E0735`) rather than approximated.
 
 ### Running tests {#testing-command}
 
-```text
+```bash
 faber test my-package/
-faber test . --filter smoke       # substring filter on case path or title
-faber test . --include math       # load only *.proba sources matching a path pattern
-faber test . --exclude 'nested/*' # skip *.proba sources matching a path pattern
-faber test . --name my_case       # select by proba name
-faber test . --suite suite/path   # select by probandum suite path
-faber test . --tag slow           # select by tag modifier
-faber test . --forbid-only        # refuse every `only` test instead of focusing on it
+faber test . --filter smoke         # substring filter on case path or title
+faber test . --skip slow            # exclude matching cases
+faber test . --include math         # load only matching *.proba files
+faber test . --exclude 'nested/*'   # skip matching *.proba files
+faber test . --name my_case         # select by test name
+faber test . --suite suite/path     # select by suite path
+faber test . --tag fast             # select by tag modifier
+faber test . --forbid-only          # reject any `only` test instead of focusing
+faber test . --device cpu --threads 4 --partitions 2
+faber test . --json --fail-fast --test-timeout 30
 ```
 
-`faber test` runs test cases on the MIR runner, whatever engine `faber run`
-would pick — no Cargo or rustc is invoked for the package, so no Rust toolchain
-is needed. Since 1.19 a source file can carry its own tests in a `+++ faber
-test` section after its program; the section sees the program's `@ public`
-items, as a sibling file would. A file whose only Faber section is the tests is
-a test-only file: `faber test` runs it, and `check`, `run` and `build` refuse it
-(`PKG001 test_only_source`). Inline `probandum` and `proba` suites still live
-alongside source code, and colocated `*.proba` files are discovered as
-test-only sources (never imported, excluded from Cista snapshots). See [Inline
-testing](/language/errors.html).
+`faber test` runs every test case on the **Cranelift JIT (`clif-jit`)** in its
+own isolated process — no Cargo or `rustc` is invoked for the package.
 
-`faber corpus <case>` runs a case and compares its output with the file's own
-`+++ text stdout` (or `json`, `jsonl`, `base64`) and stderr sections, feeding
-any `+++ … stdin` section to the program. Since 1.19 there is no `--expected`
-flag and no `.expected` sidecar.
+- **`--device cpu`** (with `--threads` and `--partitions`) dispatches kernel
+  tests through a CPU device session.
+- **`--device auto`** (default) opens no device and refuses any test case that
+  invokes a kernel.
+- **`--device interpreter`** and GPU devices (`metal`, `cuda`, `amd`) are
+  refused before any test runs. (`--list` executes nothing and requires no
+  device.)
 
-### Formatting {#formatting}
+A source file can carry inline tests in a `+++ faber test` section after its
+program (seeing `@ public` items as a sibling file would). A file whose only
+Faber section is tests — or a colocated `*.proba` file — is a test-only source:
+`faber test` runs it, while `check`, `run`, and `build` refuse it as a program
+entry and package builds exclude it. See [Inline testing](/language/errors.html).
 
-```text
-faber format my-package/
+### Formatting and locale conversion {#formatting}
+
+```bash
+faber format my-package/              # check drift, exit 1 if any file would change
+faber format my-package/ --write      # rewrite in place
+faber format my-package/ --width 100  # opt-in line wrap at 100 display columns
+faber format file.fab --stdout        # print formatted result to stdout
+faber convert file.fab --to la --stdout
 ```
 
-Runs the canonical Faber formatter, a HIR re-emit at the source file's own
-reader locale. By default it only reports each file that would change and
-exits 1 if any would. `--write` applies the change, `--check` is the explicit
-spelling of the default, and `--stdout` writes the result to stdout instead.
-Formatting never translates between reader locales; use
-`faber convert --to <locale>` for that.
+`faber format` re-emits canonical Faber through the HIR at each file's own
+reader locale (frontmatter → manifest `[locale]` → default `en`). Output is not
+line-wrapped by default; **`--width N`** (or `[format] width = N` in
+`faber.toml`, with CLI winning) opts in to wrapping lines wider than `N` display
+columns at legal token boundaries without breaking tokens, strings, comments, or
+newline-sensitive forms.
 
-Since 1.19 `faber format` and `faber convert` keep whichever kernel head a file
-uses. `--normalize-kernel-heads` rewrites every `@ kernel fn name(..)` as
-`kernel name(..) [mode]`. Formatting also writes a file's sections in canonical
-order (the `+++ toml` header, the program, `+++ faber test`, then stdin, stdout
-and stderr) without touching their payload bytes, keeps an end-of-line `#`
-comment on its line, and spaces range glyphs in types (`0 ‥ 8`).
+Formatting preserves whichever kernel declaration head a file uses; normalizing
+legacy `@ kernel fn` heads to `kernel` is handled by
+`faber migrate --id normalize-kernel-heads`. Formatting also writes file
+sections in canonical order (`+++ toml`, program, `+++ faber test`, then stdin,
+stdout, and stderr) and spaces range glyphs in types (`0 ‥ 8`).
 
-### Explaining diagnostics {#explaining}
+`faber convert --to <locale>` translates complete source units between reader
+locales (`en`, `la`, `zh-Hans`, `th-TH`, …) and updates frontmatter `locale`.
 
-```text
-faber explain functio     # keyword reference
-faber explain SEM001      # diagnostic explanation
-faber explain ≡           # glyph reference
-faber explain --search query
+### Migrations (`faber migrate`) {#migrations}
+
+```bash
+faber migrate --list
+faber migrate --id normalize-kernel-heads --write
+faber migrate --to-edition hyginus --check
+faber migrate --to-edition hyginus --write
 ```
 
-`faber explain` explains a Faber glyph, keyword, or grammar term, with
-diagnostic codes as a subset. It reads from the language corpus
-(`radix/corpus/`).
+`faber migrate` replaces ad-hoc codemods with a registry of verified rewrites
+(report-only by default; `--write` applies verified changes, `--stdout` prints
+a single migrated file):
 
-`--locale <locale>` chooses the reader locale whose spellings terms are listed
-and looked up by; without it `faber explain` uses the current package's
-`faber.toml` `[locale]`, else English. `--diagnostics-locale` is separate: it
-sets only the message language of a diagnostic explanation.
+| Migration ID | Tier | Target edition | Purpose |
+|---|---|---|---|
+| `diagnostic-fixes` | `text-edit` | — | Apply all machine-applicable diagnostic fixes |
+| `deprecated-spellings` | `text-edit` | — | Rewrite deprecated locale keyword, type, intrinsic, and member spellings |
+| `radix-to-faber` | `text-edit` | `hyginus` | Rewrite deprecated `@ radix` annotation heads to `@ faber` |
+| `retired-glyphs` | `text-edit` | `hyginus` | Rewrite deprecated/retired operator glyphs to canonical Unicode glyphs |
+| `normalize-kernel-heads` | `hir-normalize` | `hyginus` | Rewrite legacy `@ kernel fn` heads to `kernel` declaration heads |
 
-The same split holds on every command. Since 1.18 `--diagnostics-locale` never
-changes how source is read, and `faber build --locale` applies to a single file
-and wins over its frontmatter. A frontmatter locale that is invalid or cannot be
-loaded is an error, not silent English: `LOCALE003` on `faber run`, `PKG001` on
-`faber check` and `faber build`.
+### Documentation, skills, explain, and cost {#reference-commands}
+
+```bash
+faber skill list                    # list embedded language skills
+faber skill read faber              # read core syntax skill (also faber-types, faber-kernels, …)
+faber skill install --all <dir>     # install embedded skills to a directory
+
+faber doc                           # document exported API of current package
+faber doc norma                     # list all norma:* stdlib modules
+faber doc norma:console             # render norma:console signatures and doc comments
+faber doc norma:fs --json           # versioned machine-readable JSON doc surface
+
+faber explain return                # keyword reference (English default)
+faber explain E0051                 # flat diagnostic code reference
+faber explain ≡                     # glyph reference
+faber explain --codes               # list all diagnostic codes in selected locale
+faber explain --search slice        # ranked search across explain entries
+
+faber cost my-package/              # static MIR runtime-cost classes (C0..C3, F, U)
+faber cost my-package/ --min-class C1 --json
+```
+
+`--locale <locale>` chooses the **code reader locale** for terms and source;
+`--diagnostics-locale <locale>` is independent and sets only the message
+language for diagnostics. An invalid or unloadable frontmatter locale is always
+an error (`E0087` / `E0088`), never silent English.
+
+### Libraries, corpus, benchmarks, and environment {#library-corpus-perf}
+
+```bash
+faber doctor                        # show resolved library home and provider availability
+faber library check gradus          # check a named library checkout from --library-home
+faber library verify -t wgsl-text   # verify a library's target binding manifest
+
+faber corpus list                   # list embedded corpus cases
+faber corpus search tensor          # search embedded corpus by text/metadata
+faber corpus show <id>              # display a corpus case in a reader locale
+faber corpus emit -t rust <id>      # emit live target code for a corpus case
+faber corpus run --domain gpu --device metal
+
+faber perf my-scenario/ --size medium --json results.jsonl
+faber perf suite/ --targets clif-jit,rust,c --threads 1,4
+faber perf --compare base.json cand.json
+faber perf --report run1.jsonl run2.jsonl -o gap.md
+```
+
+`faber corpus` verifies cases against the `+++ text stdout` (or `json`, `jsonl`,
+`base64`), `stderr`, and `stdin` sections embedded inside each `.fab` file
+(default target `clif-jit` on `--device cpu`). `faber perf` runs repeatable
+benchmarks on scenario directories, corpus suites, or single `.fab` files,
+including host preflight checks (`--require-host`, `--max-load`), receipt
+comparisons (`--compare`), and Markdown gap reports (`--report`).
+
+### Host, model, and worker utilities {#runtime-utilities}
+
+- **`faber host manifest`** lists registered script-host kernel modules and
+  verbs in registry order.
+- **`faber model inspect <path>`** inspects safetensors header metadata (tensor
+  names, shapes, dtypes, and byte offsets).
+- **`faber worker --config <FILE>`** starts a device worker process configured
+  with explicit cluster membership, device budgets, and mutual TLS identity,
+  serving prepared device entries from `faber run --cluster <TOPOLOGY>`.
+
+### Updating, versions, and uninstalling {#updating}
+
+```bash
+faber update --check                # check for newer stable release (exit 0 current, 1 available, 2 error)
+faber update                        # install latest stable release and switch active symlink
+faber update --edge                 # install latest rolling `faber-edge` build from main
+faber update --edge --check         # compare embedded commit against latest edge build
+faber update --version 1.32.0       # install or switch to an exact version (including rollback)
+faber versions                      # list installed versions (`*` marks active)
+faber uninstall --version 1.31.0    # remove a specific version
+faber uninstall --edge              # remove the rolling edge slot
+faber uninstall --all               # remove all managed binaries and the `faber` symlink
+```
+
+`faber update` installs versioned binaries (`faber-<version>` or `faber-edge`)
+under `<PREFIX>/bin` (defaulting to the running binary's prefix when managed by
+a `faber` symlink) and atomically updates the `faber` link.
 
 ## In-process execution
 
-Alongside the compiled `faber build` path, `faber run` executes Faber source
-in this process, with no external toolchain.
+Alongside `faber build`, `faber run` executes Faber source directly in-process
+without writing object files or invoking a linker.
 
 ### Usage {#usage}
 
 ```bash
 faber run script.fab
+faber run my-app/ -- --flag value
 ```
 
-This compiles the program to native code in memory with Cranelift, the
-`clif-jit` engine, and runs it. There is no object file, no linker and no
-`rustc`. Since 1.19 there is no silent fallback: when the Cranelift lowering
-declines the program, `faber run` stops with `ENGINE001` and exit status 69
-before anything runs. `faber run --device reference` runs a program on the MIR
-runner by request, and never draws that refusal. A program that traps or exits
-nonzero is never run a second time.
+By default, `faber run` compiles the program to native machine code in memory
+with **Cranelift (`clif-jit`)** and executes it in-process. There is no silent
+fallback to an interpreter: if Cranelift lowering declines a construct, `faber
+run` stops before anything runs with **`E0051`** and exit status `69`. A
+program that traps or exits nonzero is never re-executed on another engine.
 
-A program that declares kernels runs its host half on `clif-jit` too, against
-the device the run selects. On `--device cpu`, a kernel the Cranelift lane
-compiler accepts runs as native code; one it declines runs on the interpreted
-lane engine and prints one `ENGINE002` note.
+A program declaring kernels runs its host half on `clif-jit` against the
+selected device. On `--device cpu`, kernels compile to native Cranelift lane
+code through `radix-kir-clif`; a kernel declined for lane execution fails
+closed (`E0052`).
 
-A zip archive, `--shuffle-seed`, and `--stats` outside a device route still run
-on the MIR runner, and say so once with an `ENGINE001` note.
-`--strict-engine`, or `[run] strict-engine = true` in `faber.toml`, turns those
-notes into refusals with exit status 69. `--debug` reports the engine on
-standard error.
-
-```bash
-faber run --device reference script.fab   # the MIR runner, by request
-faber run --strict-engine my-app/         # refuse every slow route
-```
+In source builds compiled with `--features interpreter`, `faber run --device
+interpreter` executes sequentially on the MIR interpreter (also required for
+`.zip` source archives, `--shuffle-seed`, `faber -c`, and `faber repl`).
+Official release binaries omit the MIR interpreter and exit `69` (`E0051`) if
+`--device interpreter` is requested.
 
 ### Choosing the engine {#run-target}
 
-`faber run --target <target>` picks the engine and takes no fallback: a program
-the engine refuses stops with that diagnostic. `clif-jit` runs in this process.
-The others build the package for that target, then run the built program. Every engine takes the program's arguments after `--`, and the
-program's standard streams and exit code pass straight through.
+`faber run --target <target>` selects the execution engine explicitly with no
+fallback. `clif-jit` runs in-process; the other engines build the package for
+that target and execute the result, forwarding arguments after `--` and passing
+standard streams and exit status straight through:
 
 | `--target` | What it runs | Needs on `PATH` |
 |---|---|---|
-| `clif-jit` | native code compiled in memory with Cranelift | nothing else |
-| `ts` | a Node project, run with `node` | `tsc` and `node` |
-| `go` | a Go module (vendored runtime, builds offline), run as built | `go` |
-| `llvm-host` | a native program through LLVM | `llvm-as`, `opt`, `clang` |
-| `python` | a Python program | the target's own toolchain |
-| `c` | a C program | the target's own toolchain |
-| `swift` | a Swift program | the target's own toolchain |
+| `clif-jit` | native machine code compiled in memory with Cranelift (default) | nothing else |
+| `ts` | self-contained Node project, run with `node` | `tsc` and `node` |
+| `go` | self-contained Go module, built and run | `go` |
+| `c` | C11 translation units compiled to a native binary | `cc`, `gcc`, or `clang` |
+| `python` | self-contained Python program | `python3` |
+| `swift` | Swift program | `swift` / `swiftc` |
 
 ```bash
 faber run --target ts my-app/ -- --flag value
-faber run --target python my-app/
+faber run --target c my-app/
 ```
 
-Since 1.19 `--target runner` is retired: it stops with a message that names
-`--device reference`. A missing tool is refused by name. `faber build` and
-`faber emit` refuse `--target clif-jit` by name: that engine exists to run.
-Device packages keep their own route (`--device`, above).
+A missing external tool is refused by name. `faber build` and `faber emit`
+refuse `--target clif-jit` (use `-t clif` for ahead-of-time native object
+linking).
 
-### How the runner works {#how-it-works}
+### How execution works {#how-it-works}
 
-The compiler produces analysed HIR, validated MIR, and a resolved
-runtime-intrinsic table. The MIR runner dispatches MIR blocks straight
-to a host, skipping the wasm emit/instantiate round-trip:
-
-```
-Source → Lex → Parse → Collect → Resolve → Lower → Typecheck
-                                                      ↓
-                                                 MIR lowering
-                                                      ↓
-                                              MIR runner + Host
+```text
+Source → Lex → Parse → Collect → Resolve → HIR Lower → Typecheck → Analysis
+                                                                      ↓
+                                                                 MIR lowering
+                                                                      ↓
+                                           ┌──────────────────────────┴──────────────────────────┐
+                                           ↓                                                     ↓
+                              Cranelift JIT (`clif-jit`) + runtime/clif             KIR → Device runtime
+                                        (host execution)                          (cpu / metal / cuda / amd)
 ```
 
 ### Latency {#latency}
 
-The runner path runs the same linear frontend as the compiled path,
-plus runner time proportional to what the script actually executes:
+The default `clif-jit` path runs the same linear frontend as `faber build`,
+followed by fast in-memory Cranelift compilation:
 
 | Phase | Cost |
-|-------|------|
+|---|---|
 | Frontend (100-line script) | ~0.6 ms |
-| MIR stepping | Proportional to executed statements |
+| Cranelift JIT compile | Single-digit ms, in-memory, no linker |
+| Execution | Native machine code |
 
-The runner never invokes `rustc` or spawns a process, so startup is
-fast enough to feel like a shell script.
+Because `clif-jit` never invokes `rustc` or an external linker, startup is fast
+enough for interactive CLI tools, `fsh` scripts, and per-process test suites.
+
+### Exit codes {#exit-codes}
+
+`faber` maps tool and compiler failures to `sysexits.h`-style exit classes:
+
+| Status | Name | Meaning |
+|---|---|---|
+| `0` | success | Command succeeded (warnings alone are success) |
+| `1` | `FAILURE` | Unclassified tool failure |
+| `64` | `USAGE` | Invalid command-line arguments |
+| `65` | `DATA_ERROR` | Source has error diagnostics |
+| `66` | `NO_INPUT` | Missing or unreadable input file/path or stdin |
+| `69` | `UNAVAILABLE` | Feature, runner, or target not compiled into this binary (e.g. `--device interpreter` on a release build) |
+| `70` | `SOFTWARE` | Internal serialization, render, consistency, or device kernel fault |
+| `73` | `CANT_CREATE` | Output file or directory cannot be created or written |
+| `78` | `CONFIG` | Invalid `faber.toml` manifest key or unloadable locale pack |
+
+Command-specific outcome statuses keep their documented meanings: `faber test`
+exits `1` on a failed test, `faber format --check` (and default `format` /
+`convert` / `migrate`) exits `1` on drift, and `faber update --check` exits `1`
+when an update is available and `2` on lookup failure. When a Faber program
+executes and exits or traps, the program's own exit status passes through
+unchanged.
 
 ### Limitations {#limitations}
 
-- `clif-jit` has the language limits of the `clif` target; a program it
-  declines needs `--device reference` to run on the MIR runner
-- The MIR runner does not support all host I/O routes that the compiled
-  path does — some `norma:*` wrappers remain compiled-only
-- The runner is a MIR-native diagnostic/reference executor, not a
-  production runtime for deployed applications
-- Package compilation through Cargo remains the widest package product path
-  today (Rust projection); other targets are measured separately
+- `clif-jit` shares the MIR/Cranelift capability subset of `clif`; unsupported
+  constructs fail closed with `E0051` (exit `69`).
+- Official release binaries omit the MIR interpreter (`--device interpreter`,
+  `faber -c`, `faber repl`, `.zip` archives, `--shuffle-seed`); use `fsh` for
+  snippets or build from source with `--features interpreter` when the
+  sequential oracle is needed.
+- For shipping Rust/Cargo ecosystems or targets with specific host integrations,
+  `faber build -t rust` (or `-t ts`, `-t go`, `-t c`) remains available
+  alongside the default `clif` native build.

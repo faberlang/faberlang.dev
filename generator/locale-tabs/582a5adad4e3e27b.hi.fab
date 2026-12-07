@@ -1,0 +1,16 @@
+आयात सेवन "norma:console"
+
+फलन nihil_agit() → रिक्त {
+    बैठा _ ? ← 0
+}
+
+आरंभ {
+    बैठा पाठ nomen ← "Marcus"
+    बैठा अक्षर initialis ← 'M'
+    बैठा i32 aetas ← 30
+    बैठा तार्किक ready ← सत्य
+    बैठा सूची<संख्या> vacua_lista ← खाली
+    बैठा संख्या ∪ कुछनहीं missing ← अभाव
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.लंबाई(), missing डिफ़ॉल्ट 0))
+}

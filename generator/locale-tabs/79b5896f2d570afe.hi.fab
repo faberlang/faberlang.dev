@@ -1,0 +1,16 @@
+आयात सेवन "norma:console"
+
+प्रकार Nomen = पाठ
+
+प्रकार Puncta = सूची<संख्या>
+
+वर्ग Persona {
+    बैठा Nomen nomen
+    बैठा संख्या aetas
+}
+
+आरंभ {
+    बैठा Puncta p ← [1, 2, 3]
+    बैठा _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.लंबाई()))
+}

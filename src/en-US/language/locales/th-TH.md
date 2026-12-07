@@ -1,7 +1,7 @@
 +++
 title = "Thai reader locale"
 section = "locales"
-order = 14
+order = 19
 sources = [
   "radix/locale/<locale>/pack.toml",
 ]

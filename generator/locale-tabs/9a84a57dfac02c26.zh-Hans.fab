@@ -1,0 +1,33 @@
+导入 取自 "norma:console"
+
+入口 {
+    遍历 范围 0 ‥ 3 设 i {
+        console.print("§"(i))
+    }
+
+    遍历 范围 5 … 3 设 down {
+        console.print("§"(down))
+    }
+
+    遍历 迄 4 设 j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    遍历 到 2 设 k {
+        console.print("§"(k))
+    }
+
+    遍历 ∞ 设 n {
+        如果 n ≽ 3 {
+            中断
+        }
+
+        console.print("§"(n))
+    }
+
+    设 区间<整数, 2> evens ← 0 … 10 步 2
+
+    遍历 范围 evens 设 even {
+        console.print("§"(even))
+    }
+}

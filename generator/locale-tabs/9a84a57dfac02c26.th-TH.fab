@@ -1,0 +1,33 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    วน ช่วง 0 ‥ 3 กำหนด i {
+        console.print("§"(i))
+    }
+
+    วน ช่วง 5 … 3 กำหนด down {
+        console.print("§"(down))
+    }
+
+    วน ก่อน 4 กำหนด j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    วน จนถึง 2 กำหนด k {
+        console.print("§"(k))
+    }
+
+    วน ∞ กำหนด n {
+        ถ้า n ≽ 3 {
+            หยุด
+        }
+
+        console.print("§"(n))
+    }
+
+    กำหนด อันตรภาค<จํานวน, 2> evens ← 0 … 10 ต่อ 2
+
+    วน ช่วง evens กำหนด even {
+        console.print("§"(even))
+    }
+}

@@ -1,9 +1,14 @@
-ฟังก์ชัน salve(ข้อความ nomen) → ข้อความ {
-    คงที่ ข้อความ msg ← "สวัสดี, §!"(nomen)
++++ toml
+locale = "th-TH"
+
++++ faber
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน greet(ข้อความ who) → ข้อความ {
+    กำหนด ข้อความ msg ← "Salve, §!"(who)
     คืน msg
 }
 
 เริ่ม {
-    คงที่ ข้อความ m ← salve("โลก")
-    แสดง m
+    console.print(greet("munde"))
 }

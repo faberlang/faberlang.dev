@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+hàm elige_extrema<thông_qua P ∈ [tăng_dần, giảm_dần] = tăng_dần>(số a, số b) → số {
+    phân_tích P {
+        trường_hợp ascendens {
+            trả a ⊓ b
+        }
+        trường_hợp descendens {
+            trả a ⊔ b
+        }
+    }
+}
+
+bắt_đầu {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<thông_qua giảm_dần>(3, 9)))
+}

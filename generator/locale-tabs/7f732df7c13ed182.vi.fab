@@ -1,0 +1,16 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt danh_sách<văn_bản> nomina ← ["Alia", "Brunus"]
+    đặt danh_sách<số> aetates ← [34, 27]
+
+    lặp từ nomina cùng aetates tại [i] đặt nomen cùng aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    lặp trước 2 đặt row {
+        lặp trước 2 đặt col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

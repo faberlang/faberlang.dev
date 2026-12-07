@@ -1,0 +1,7 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 整數 good ↤ "42" ⊥ 0
+    設為 整數 bad ↤ "not a number" ⊥ 0
+    console.print("§ §"(good, bad))
+}

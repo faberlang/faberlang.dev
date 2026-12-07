@@ -21,13 +21,15 @@ object to construct.
 
 The words on this page are the ones that give the file its shape. Imports
 bring a name in from another file or a library (`import from`). `main` is
-the ordinary entry; `async_main` is the one that may await. Tests are
+the ordinary entry; `main async` is the entry that may await. Tests are
 ordinary declarations in the same file — `describe` names a suite, `test`
 names a case — not a second language and not a second compilation target.
 
 A file that does one thing:
 
 ```faber locale=en
+import from "norma:console"
+
 fn salve(string nomen) → string {
     let string msg ← "Salve, §!"(nomen)
     return msg
@@ -35,11 +37,11 @@ fn salve(string nomen) → string {
 
 main {
     let string m ← salve("munde")
-    print m
+    console.print(m)
 }
 ```
 
-`faber check` accepts that file. `faber run` prints `Salve, munde!`.
+`faber check` accepts that file. `faber run` compiles and runs it via Cranelift JIT, printing `Salve, munde!`.
 
 Tests sit beside the code they exercise:
 
@@ -69,12 +71,15 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
+| `module` | `regio_decl` |
 | [`fn`](/en-US/corpus/fn.html) | `nondum_functio_decl` |
 | [`import`](/en-US/corpus/import.html) | `importa_record` |
 | [`from`](/en-US/corpus/from.html) | `ex_field` |
+| `visibility` | `visibilitas_field` |
+| `name` | `nomen_field` |
 | [`as`](/en-US/corpus/as.html) | `ut_field` |
 | [`all`](/en-US/corpus/all.html) | `omnia_field` |
-| [`from`](/en-US/corpus/from.html), [`import`](/en-US/corpus/import.html), [`import`](/en-US/corpus/import.html) | `importa_sugar` |
+| [`from`](/en-US/corpus/from.html), [`import`](/en-US/corpus/import.html) | `importa_sugar` |
 | [`public`](/en-US/corpus/public.html) | `publica` |
 | [`let`](/en-US/corpus/let.html), [`as`](/en-US/corpus/as.html) | `named_import` |
 | [`as`](/en-US/corpus/as.html) | `wildcard_import` |

@@ -1,0 +1,13 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt danh_sách<số> xs ← [1, 2, 3, 4, 5, 6]
+
+    lặp từ xs đặt n trong_khi n ≺ 5 nếu n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    lặp từ xs đặt n đến_khi n ≡ 4 {
+        console.print("§"(n))
+    }
+}

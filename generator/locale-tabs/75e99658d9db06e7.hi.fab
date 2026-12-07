@@ -1,0 +1,16 @@
+आयात सेवन "norma:console"
+
+फलन elige_extrema<द्वारा P ∈ [आरोही, अवरोही] = आरोही>(संख्या a, संख्या b) → संख्या {
+    मिलाओ P {
+        स्थिति ascendens {
+            लौटाओ a ⊓ b
+        }
+        स्थिति descendens {
+            लौटाओ a ⊔ b
+        }
+    }
+}
+
+आरंभ {
+    console.print("§ §"(elige_extrema(3, 9), elige_extrema<द्वारा अवरोही>(3, 9)))
+}

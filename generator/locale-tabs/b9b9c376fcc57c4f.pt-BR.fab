@@ -1,0 +1,26 @@
+importe de "norma:console"
+
+principal {
+    mutável inteiro i ← 0
+
+    enquanto i ≺ 3 {
+        i ← i + 1
+    }
+
+    mutável inteiro j ← 0
+
+    faça {
+        j ← j + 1
+    } enquanto j ≺ 2
+
+    para de [1, 2, 3, 4, 5] seja n {
+        se n ≡ 2 {
+            continue
+        }
+        se n ≻ 3 {
+            interrompa
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

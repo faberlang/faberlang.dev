@@ -1,0 +1,17 @@
+importer de "norma:console"
+
+principal {
+    soit entier n ← 2
+
+    choisir n {
+        cas 1, 2 {
+            console.print("small")
+        }
+        cas 3 {
+            console.print("three")
+        }
+        défaut {
+            console.print("many")
+        }
+    }
+}

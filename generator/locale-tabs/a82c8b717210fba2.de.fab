@@ -1,0 +1,19 @@
+importiere aus "norma:console"
+
+funktion base() asynchron → ganzzahl {
+    rückgabe 21
+}
+
+funktion forwarded() asynchron → ganzzahl {
+    rückgabe warte base()
+}
+
+funktion stream_one() asynchron generator → ganzzahl {
+    liefere warte base()
+}
+
+start asynchron {
+    sei ganzzahl v ↢ forwarded()
+    sei _ ? ← stream_one()
+    console.print("§"(v))
+}

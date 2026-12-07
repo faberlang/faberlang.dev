@@ -1,0 +1,15 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน identitas<T>(T datum) → T {
+    คืน datum
+}
+
+ฟังก์ชัน primum<T>(รายการ<T> res) → T ∪ ไม่มี {
+    ถ้า res.ความยาว() ≡ 0 ดังนั้น คืน ขาดหาย
+
+    คืน res[0]
+}
+
+เริ่ม {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) หรือว่าง 0))
+}

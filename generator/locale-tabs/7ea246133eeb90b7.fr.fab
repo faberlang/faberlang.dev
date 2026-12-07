@@ -1,0 +1,15 @@
+importer de "norma:console"
+
+principal {
+    mutable entier i ← 0
+
+    pendant i ≺ 3 {
+        i ← i + 1
+
+        si i ≡ 2 {
+            lever "halfway"
+        }
+    } attraper err {
+        console.warn_line(err)
+    }
+}

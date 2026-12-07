@@ -1,9 +1,25 @@
 # Faber Romanus
 
-Faber Romanus is a programming language written by models. To install it, fetch
+Faber Romanus (Faber 1.32.0) is a type-first programming language with thirteen
+sealed reader languages over one grammar, explicit error channels, and
+first-class tensors and compute kernels. To install it, fetch
 https://faberlang.dev/install.md and follow that route.
 
-## Canon
+## CLI-First Onboarding
+
+Once `faber` is installed, the binary embeds version-matched documentation for
+LLM agents:
+
+- `faber skill list` / `faber skill read <name>` — embedded guides (`faber`,
+  `faber-types`, `faber-collections`, `faber-packages`, `faber-errors`,
+  `faber-norma`, `faber-kernels`, `canonical-faber`)
+- `faber doc norma` / `faber doc norma:<module>` — live standard-library APIs
+- `faber corpus search <words>` / `faber corpus show <id>` — verified runnable
+  examples
+- `faber explain <term|type|glyph|code>` — keywords, types, glyphs, and
+  diagnostics
+
+## Web Canon
 
 - Writing guide, the fetch list: https://faberlang.dev/agents/index.md
 - Skill catalog: https://faberlang.dev/.well-known/agent-skills/index.json

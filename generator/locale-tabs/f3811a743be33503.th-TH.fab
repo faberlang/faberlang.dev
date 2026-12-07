@@ -1,0 +1,22 @@
+ฟังก์ชัน divide(จํานวน a, จํานวน b) → จํานวน ⇥ ข้อความ {
+    ต้องการ b ≢ 0 โยน "division by zero"
+
+    คืน a / b
+}
+
+ฟังก์ชัน exige_positivum(จํานวน value) → จํานวน ⇥ ข้อความ {
+    ปฏิเสธ value ≺ 0 โยน "negative value"
+
+    คืน value
+}
+
+ฟังก์ชัน bounded_step(จํานวน count) → จํานวน ⇥ ข้อความ {
+    ถ้า count ≡ 0 {
+        โยน "zero step"
+    }
+    ถ้า count ≺ 0 {
+        ตาย "count must never be negative"
+    }
+
+    คืน count
+}

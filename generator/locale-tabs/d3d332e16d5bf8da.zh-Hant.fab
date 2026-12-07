@@ -1,0 +1,15 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 整數 n ← 2
+
+    若 n ≡ 1 {
+        console.print("one")
+    }
+    否則若 n ≡ 2 {
+        console.print("two")
+    }
+    否則 {
+        console.print("many")
+    }
+}

@@ -1,0 +1,19 @@
+आयात सेवन "norma:console"
+
+फलन base() async → संख्या {
+    लौटाओ 21
+}
+
+फलन forwarded() async → संख्या {
+    लौटाओ रुको base()
+}
+
+फलन stream_one() async जनक → संख्या {
+    आगेबढ़ो रुको base()
+}
+
+आरंभ async {
+    बैठा संख्या v ↢ forwarded()
+    बैठा _ ? ← stream_one()
+    console.print("§"(v))
+}

@@ -1,0 +1,19 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 列表<整數> numeri ← [10, 20, 30]
+
+    遍歷 取自 numeri 設為 n {
+        console.print("§"(n))
+    }
+
+    設為 表格<文字, 文字> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    遍歷 從 persona 設為 clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    遍歷 取自 numeri {
+        console.print("tick")
+    }
+}

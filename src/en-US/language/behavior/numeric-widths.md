@@ -3,94 +3,130 @@ title = "Math in the ether"
 section = "language"
 order = 12
 sources = [
-  "radix/docs/design/numeric-model.md",
+  "radix/corpus/numerus/",
 ]
 +++
 
-Faber treats a number's width the way measurement treats a value: it has no
-width until it is observed. A value is observed when it is stored into a cell
-or converted into one. Until then, no boundary applies to it.
+Faber treats a number's width the way measurement treats a value: an expression
+evaluates cleanly in the arithmetic domain, and overflow or rounding boundaries
+apply where a value is stored into or converted into a cell.
 
-So arithmetic runs unbounded — or as bare IEEE for floats — and a width limit
-is applied **once**, at the store or the conversion. Nothing clamps, traps,
-saturates or wraps per operation. In `(100 + 200) / 2` the sum, 300, does not
-fit a `u8`, but nothing is checked there: the expression evaluates to 150, and
-only the store into a `u8` cell is checked, where 150 fits.
+## Exact host integer arithmetic {#integers}
 
-The policy belongs to the cell, not to the arithmetic. An integer cell is one
-of three:
+Host integer arithmetic is **exact across arbitrary static widths** — it does
+not wrap, clamp, or trap at 64 bits. Nothing overflows mid-expression: in
+`(u64_max + u64_max) / 2`, the sum widens automatically to hold the exact
+intermediate, divides cleanly, and stores `u64_max` back into a `u64` cell
+without trapping. Inferred intermediate widths widen by power-of-two containers
+to hold the exact static interval (`u64 + u64 → u128`, `u64 - u64 → i128`,
+`u64 + i8 → i128`, `u128 + u128 → u256`, up to `signed[65535]` /
+`unsigned[65535]`).
+
+The overflow policy belongs to the destination cell, applied **once** at the
+store or explicit conversion:
 
 | Cell | On store or conversion |
 |---|---|
-| `saturating<u8>` | clamps to the cell's range |
-| `wrapping<u8>` | reduces modulo the cell's width |
-| `trapping<u8>` | errors when the value does not fit |
+| `trapping<W>` (default for bare integer widths) | traps or reports on `⇥` when the exact value does not fit |
+| `saturating<W>` | clamps to the cell's minimum or maximum |
+| `wrapping<W>` | reduces modulo the cell's width (or range span) |
 
-`inf` is the integer that stays unbounded after it is stored. A value that
-does not fit a fixed-width cell does not become `inf` by itself: the cell
-still applies its policy, and a bounded intermediate that leaves the 64-bit
-range traps. Write `inf` on a slot, or put an `inf` operand in the
-expression, and the unbounded width takes over — any integer width widens
-into it, and a store into an `inf` cell is never a size check.
+Cross-policy integer stores need no explicit `↦`: storing an integer value into
+a `saturating`, `wrapping`, or `trapping` cell applies the destination's policy
+directly to the exact value.
 
-Float cells follow the same rule: a bare `f64` and a `saturating<f64>` both
-give ±infinity on overflow, because there is no maximum finite value to clamp
-to; only a `trapping<f64>` cell errors, and only when a non-finite value is
-stored or converted into it.
+`inf` is the opt-in **unbounded** integer type: any integer width widens into
+it and a store into `inf` never overflows. A literal beyond `u64` is legal in a
+wide fixed integer slot (`i128`..`signed[65535]`, `u128`..`unsigned[65535]`,
+`bits[65..=65535]`) that contains it, or in an `inf` slot; an untyped literal
+past `u64` never silently becomes `inf` (`E0972`). Device kernels remain capped
+at 64-bit integers and require explicit conversion when operands cannot widen
+one-sidedly.
+
+## Host floats vs kernel floats {#floats}
+
+Float evaluation follows an explicit split between host code and device kernels:
+
+- **Host code:** float expressions widen to `f64` and round **once** at the
+  destination store (`f64` is the ceiling, so `f64` expressions round at `f64`
+  per operation, and literal-only expressions fold exactly).
+- **Device kernels** (on every device, including `--device cpu`): floats round
+  at their declared width after each operation, with FMA contraction and
+  reduction reordering permitted at the default tier (`--deterministic` pins
+  both). Check kernel results against a tolerance policy rather than byte for
+  byte against host values.
+
+Float overflow policies apply at the store or conversion:
+
+- Bare float widths (`f16`, `bf16`, `f32`, `f64`, `float[S, E, M]`) follow IEEE
+  754 (producing `±∞` on overflow and `NaN` on invalid operations).
+- `saturating<f64>` (and `saturating<f32>`, `saturating<f16>`, etc.) is
+  equivalent to `saturating<W, W.min_finite … W.max_finite>`: overflow and `±∞`
+  **clamp to the finite endpoints** (`f64.min_finite` / `f64.max_finite`), and
+  **`NaN` traps** (or takes `⊥`).
+- `trapping<W>` traps on any non-finite value (`±∞` or `NaN`) at the store or
+  conversion. `wrapping` over any float width is refused (`E0666`).
 
 ## What it looks like {#shape}
 
-The same unbounded sum is stored into cells with different policies:
+The same exact sum stored into cells with different policies:
 
-```faber
-incipit {
-    sit numerus a ← 200
-    sit numerus b ← 100
-    sit numerus exact ← (a + b) / 2
-    nota exact
-    sit saturatus<u8> sat ← (a + b) ↦ saturatus<u8>
-    nota sat
-    sit modulus<u8> wrap ← (a + b) ↦ modulus<u8>
-    nota wrap
+```faber locale=en
+import from "norma:console"
+
+main {
+    let int a ← 200
+    let int b ← 100
+    let int exact ← (a + b) / 2
+    let saturating<u8> sat ← a + b
+    let wrapping<u8> wrap ← a + b
+    console.out ⇇ "§ § §\n"(exact, sat, wrap)
 }
 ```
 
 ```text
 $ faber run
-150
-255
-44
+150 255 44
 ```
 
-`(a + b)` is 300 in the ether, and `(a + b) / 2` is exactly 150 — the
-unbounded `int` keeps it. The limits appear only where the value becomes a
-`u8`: the sum saturates to 255 in a `saturating` cell, and reduces to 44 in a
-`wrapping` cell.
+`(a + b)` is `300`, `(a + b) / 2` is `150`, `sat` clamps once to `255`, and
+`wrap` reduces modulo `256` to `44`. A `trapping<u8>` cell turns the same
+overflow into an error at the store:
 
-A `trapping` cell turns the same overflow into an error at the store:
+```faber locale=en
+import from "norma:console"
 
-```faber
-incipit {
-    sit numerus big ← 300
-    sit exactus<u8> cell ← big ↦ exactus<u8>
-    nota cell
+main {
+    let int big ← 300
+    let trapping<u8> cell ↤ big ⊥ 255
+    console.print("§"(cell))
 }
 ```
 
-The run stops at the store with an out-of-range error and a non-zero exit
-status.
+Without `⊥` (or a `do`/`catch`), storing `300` into `trapping<u8>` stops the
+run with an out-of-range error and a non-zero exit status.
 
-## Ranged cells {#ranged}
+## Ranged integer and float cells {#ranged}
 
-A policy word can take a range as its second argument, so a cell holds exactly
-the values it names: `saturating<W, lo ‥ hi>`, `trapping<W, lo ‥ hi>` and
-`wrapping<W, lo ‥ hi>`. `‥` leaves the upper bound out, `…` includes it, and `∞`
-is no bound. The rule is the same as everywhere else: arithmetic stays exact,
-and only the store applies the range. A `trapping` cell errors on a value
-outside it, a `saturating` cell clamps, and a `wrapping` cell wraps into the
-range.
+A policy word can take a range as its second argument so a cell holds only the
+values it names: `saturating<W, lo ‥ hi>`, `trapping<W, lo ‥ hi>`, and
+`wrapping<W, lo ‥ hi>` (integers only). `‥` excludes `hi`, `…` includes `hi`,
+and `±∞` leaves a side unbounded.
+
+- **Ranged integers** support literal bounds, static `const size` bounds, and
+  run-time `let size` witness bounds. Kernels admit ranged integer cells and
+  enforce the policy in device lowering.
+- **Ranged floats** refine any binary float width (`f16`, `bf16`, `f32`, `f64`,
+  `float[S, E, M]`) under `trapping` or `saturating` (`trapping<f32, 0.0 … 1.0>`,
+  `saturating<f32, 0.0 ‥ 1.0>`). At the store, `trapping` traps outside the
+  range and on `NaN`; `saturating` clamps into the range (for `‥ hi`, to the
+  next representable float below `hi`, preserving `-0.0` when in range) and
+  traps on `NaN`. Ranged float cells run on `clif-jit` and Rust, and are
+  refused inside kernels (`E0684`).
 
 ```faber locale=en
+import from "norma:console"
+
 fn offset(trapping<i32, -2 ‥ 3> dy) → int {
     return dy
 }
@@ -102,87 +138,51 @@ fn grow(trapping<u8, 0 ‥ 10> small) → trapping<u8, 0 ‥ 20> {
 main {
     let i32 d ← 2
     let trapping<i32, -2 ‥ 3> dy ← d
-    let i32 e ← -2
-    let trapping<i32, -2 ‥ 3> dz ← e
-    print dy
-    print dz
-    # Exact arithmetic: 4 is outside -2‥3 and prints as 4; nothing is stored.
-    print dy + dy
-    # A ranged cell reads as its width.
-    let i32 back ← dy
-    print back
-    print offset(-2)
-    # The inclusive glyph holds its high end.
-    let trapping<u8, 1…5> top ← 5
-    print top
-    # Widening a range needs no check.
+    let trapping<u8, 1 … 5> top ← 5
     let trapping<u8, 0 ‥ 20> larger ← grow(7)
-    print larger
-    # A ranged cell indexes a list: it can only name a slot inside its range.
     let list<int> xs ← [10, 20, 30, 40]
     let trapping<u8, 0 ‥ 4> ix ← 2
-    print xs[ix]
-    # The whole-width range is the bare type.
-    let trapping<u8, 0…255> same ← 200
-    let u8 plain ← same
-    print plain
+    let trapping<f32, 0.0 … 1.0> unit ← 0.5
+    let saturating<f32, 0.0 ‥ 1.0> clamped ← 2.5
+    console.out ⇇ "§ § § § § § §\n"(dy + dy, offset(-2), top, larger, xs[ix], unit, clamped)
 }
 ```
 
-This prints `2`, `-2`, `4`, `2`, `-2`, `5`, `7`, `30` and `200`.
+Whole-width spellings are equivalent to full ranges: `saturating<u8>` is
+`saturating<u8, 0 … 255>`, bare `u8` is `trapping<u8, 0 … 255>`, and `inf` is
+`trapping<inf, -∞ … ∞>`. Invalid ranges fail at check time with flat codes:
 
-The spellings from the table above are whole-width ranges: `saturating<u8>` is
-`saturating<u8, 0…255>`, a bare `u8` is `trapping<u8, 0…255>`, and `inf` is
-`trapping<inf, -∞…∞>`. Three mistakes are refused by name: a range outside the
-width (`trapping<u8, 0 ‥ 300>`, `SEM008 ranged_policy_range_outside_width`), an
-unsigned range that starts below zero (`SEM008
-ranged_policy_unsigned_negative_bound`), and a range with no policy word
-(`u8<0 ‥ 8>`, `SEM008 ranged_policy_word_required`). `faber run`, the Rust target
-and the Faber emitter apply ranged cells; every other target stops at emission
-(most with `ranged store policy` in the message). A list length range is the same idea for a count: see
+- `E0727` — range endpoint outside the type's width (`trapping<u8, 0 ‥ 300>`)
+- `E0728` — negative low bound on an unsigned width (`trapping<u8, -1 ‥ 5>`)
+- `E0730` — bare width with a range and no policy word (`u8<0 ‥ 8>`)
+- `E0666` — `wrapping` applied to a float width
+- `E0725` — float bound on an integer width
+- `E0729` — unsupported ranged policy target (`tf32`, decimals, `inf`)
+- `E0684` — ranged float cell inside a kernel
+- `E0986` — ranged policy on an unsupported compilation target
+
+Ranged integer cells execute on `clif-jit`, Rust, and the optional MIR
+interpreter; ranged float cells execute on `clif-jit` and Rust. List length
+ranges follow the same bracketed idea: see
 [bounded lists](/language/types.html#bounded-lists).
 
-## Why it works this way {#why}
+## Complete width and domain inventory {#why}
 
-The rule buys predictability. A reader can look at an expression and reason
-about it as arithmetic, without carrying the widths of every operand in their
-head or wondering where an implicit reduction happens. The one place a boundary
-can bite is the one place the source names it: the store, or the `↦`.
+| Type family | Widths & shorthands | Policies | Notes |
+|---|---|---|---|
+| Signed integers | `signed[W]` (`W ∈ 2..=65535`), `i8` `i16` `i32` `i64` `i128` `i256` `i512`, bare `int` / `signed` (`i64`) | `trapping`, `wrapping`, `saturating` (default `trapping`) | Exact host widening; kernels cap at 64 bits |
+| Unsigned integers | `unsigned[W]` (`W ∈ 1..=65535`), `u8` `u16` `u32` `u64` `u128` `u256` `u512`, bare `unsigned` (`u64`) | `trapping`, `wrapping`, `saturating` (default `trapping`) | Exact host widening; kernels cap at 64 bits |
+| Unbounded integer | `inf` | unbounded | Opt-in arbitrary-precision integer |
+| Binary floats | `float[S, E, M]` / `float[E, M]` (`S ∈ {0,1}`, `E ∈ 1..=11`, `M ∈ 0..=52`, `S+E+M ≤ 64`), `f16` `bf16` `f32` `f64`, OCP exponent-only `float[0, 8, 0]` (`UE8M0`) | `trapping`, `saturating` (bare follows IEEE 754) | `saturating` clamps `±∞` to finite max/min and traps `NaN` |
+| Fixed-point decimals | `decimal[W, S]` / `decimal[S]` (`W ∈ 2..=64`, `10^S ≤ 2^(W-1)-1`), `d64` (`decimal[64, 8]`) | `trapping` | Exact decimal arithmetic; `√` / `.sqrt()` on `d64` |
+| Complex numbers | `complex<T>`, `cf32`, `cf64` (imaginary unit `ⅈ`) | none (pairs bare signed IEEE floats) | Supports `+ - * / ÷`, `.conj()`, `.abs()`, `.exp()`, `.ln()`, `.sqrt()`, `.sin()`, `.cos()` |
+| Raw bits | `bits[W]` (`W ∈ 1..=65535`), `b8` `b16` `b32` `b64` `b128` `b256` `b512` | none — not numbers | Fixed-width bit ops (`∧ ∨ ⊻ ¬ ⇐ ⇒`); arithmetic refused (`E1107`) |
 
-It also composes with the rest of the language. Because numeric families do not
-mix silently, an operation that crosses families (an integer and a float, say)
-is an explicit conversion — which is exactly the point where a policy would be
-applied. A
-`saturating` or `wrapping` cell cannot fail on conversion, so the conversion
-needs no default and no error channel; a `trapping` cell is where an
-out-of-range store is reported. See [Types and values](/language/types.html)
-for the cell types themselves.
+Raw bits are a separate domain from numbers: a `bits[W]` value acts strictly at
+width `W` on every shift and bitwise operation (`b ⇐ 4` on a `b8` drops high
+bits; `¬ b` flips exactly 8 bits; `b + b` is refused with `E1107`). Bits and
+numbers cross only through exact-width `↦` bitcasts (`bits[W]` ↔ `signed[W]` /
+`unsigned[W]` / `float[S, E, M]` / `decimal[W, S]`).
 
-Every width, the overflow policies it accepts, and the policy a bare marker
-uses:
-
-| Width | Policies | Bare default |
-|---|---|---|
-| `i8` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `i16` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `i32` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `i64` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `u8` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `u16` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `u32` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `u64` | `trapping`, `wrapping`, `saturating` | `trapping` |
-| `d64` | `trapping` | `trapping` |
-| `inf` | `trapping`, `wrapping`, `saturating` — one type | unbounded |
-| `f16` | `trapping`, `saturating` | `saturating` |
-| `bf16` | `trapping`, `saturating` | `saturating` |
-| `f32` | `trapping`, `saturating` | `saturating` |
-| `f64` | `trapping`, `saturating` | `saturating` |
-| `b8` `b16` `b32` `b64` | none — raw bits, not numbers | none |
-
-The last row is the other domain. A `b8`, `b16`, `b32` or `b64` is exactly that
-many bits and no wider value exists in the middle of an expression. It takes
-bit operators (`∧` `∨` `⊻` `¬` `⇐` `⇒`), each acting at the type's own width
-every time, and has no arithmetic: `x + x` on a `b8` is
-`SEM011 bits_arithmetic_refused`. Bits and numbers meet only at an explicit
-`↦` to the same-width type. This is not an exception to the store rule: an
-operation does what its own domain expects.
+See [Types and values](/language/types.html) for literals, conversions, and
+container types.

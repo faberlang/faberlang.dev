@@ -1,0 +1,16 @@
+импорт из "norma:console"
+
+функция divide(целое a, целое b) → целое ⇥ текст {
+    если b ≡ 0 {
+        брось "division by zero"
+    }
+
+    верни a / b
+}
+
+начало {
+    пусть целое safe ← divide(10, 0) ⊥ 0
+    пусть целое ∪ ничто maybe ← нуль
+    пусть целое present ← maybe либо 42
+    console.print("§ §"(safe, present))
+}

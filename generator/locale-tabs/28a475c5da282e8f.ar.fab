@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+دالة identitas<T>(T datum) → T {
+    أعد datum
+}
+
+دالة primum<T>(قائمة<T> res) → T ∪ لاشيء {
+    إذا res.طول() ≡ 0 إذن أعد غائب
+
+    أعد res[0]
+}
+
+بداية {
+    console.print("§ § §"(identitas("Marcus"), identitas(42), primum([1, 2, 3]) عوض 0))
+}

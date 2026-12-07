@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+fonction divide(entier a, entier b) → entier ⇥ chaîne {
+    si b ≡ 0 {
+        lever "division by zero"
+    }
+
+    retourner a / b
+}
+
+principal {
+    soit entier safe ← divide(10, 0) ⊥ 0
+    soit entier ∪ rien maybe ← nul
+    soit entier present ← maybe coalescer 42
+    console.print("§ §"(safe, present))
+}

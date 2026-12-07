@@ -1,0 +1,19 @@
+importar desde "norma:console"
+
+inicio {
+    sea entero total ← reducir vía suma desde 1 … 4
+    sea entero sym_sum ← reducir vía suma desde 1 … 4
+    sea entero prod ← reducir vía producto desde 1 … 4
+    sea booleano all_pos ← ∀ desde 1 … 4 sea x ∴ x ≻ 0
+    sea booleano has_even ← ∃ desde 1 … 4 sea x ∴ x % 2 ≡ 0
+
+    sea lista<entero> xs ← [1, 2, 3, 4]
+    sea entero capped ← reducir desde xs llevar 0 como acc sea v {
+        si acc + v ≻ 6 {
+            detener
+        }
+
+        devolver acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

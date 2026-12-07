@@ -19,7 +19,7 @@ translate_spans = false
 | **Script** | Arabic |
 | **Direction** | right-to-left |
 
-Right-to-left script written in logical order inside a left-to-right code block. HTML diagnostics wrap Arabic keywords in `<bdi>` so an error does not point at the wrong character.
+Right-to-left script written in logical order inside a left-to-right code block. Terminal diagnostics isolate source snippets with Unicode FSI/PDI controls so an error span points at the right character.
 
 ## English ↔ Arabic {#mapping}
 

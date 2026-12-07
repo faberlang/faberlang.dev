@@ -1,0 +1,13 @@
+导入 取自 "norma:console"
+
+入口 {
+    设 u32 from_hex ↤ "ff" 经由 十六进制 ⊥ 0
+    设 u32 from_bin ↤ "1010" 经由 二进制 ⊥ 0
+    设 u32 from_oct ↤ "77" 经由 八进制 ⊥ 0
+    设 字符 ch ← 'A'
+    设 u32 cp ↤ ch 经由 码点
+    设 u32 n ← 256
+    设 列表<b8, [4]> raw ↤ n 经由 小端
+    设 u32 back ↤ raw 经由 小端 ⊥ 0
+    console.print("§ § § § §"(from_hex, from_bin, from_oct, cp, back))
+}

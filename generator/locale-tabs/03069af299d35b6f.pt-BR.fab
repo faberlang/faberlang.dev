@@ -1,0 +1,26 @@
+importe de "norma:console"
+
+função parse(texto raw) → inteiro ⇥ texto {
+    se raw ≡ "" {
+        lance "empty input"
+    }
+
+    retorne raw ↦ inteiro ⊥ 0
+}
+
+função duplum(texto raw) → inteiro ⇥ texto {
+    retorne parse(raw) * 2
+}
+
+principal {
+    mutável inteiro result ← 0
+
+    faça {
+        result ← duplum("21")
+    }
+    capture err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

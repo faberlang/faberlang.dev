@@ -131,6 +131,53 @@ LOCALES: list[dict[str, str]] = [
                   "(०-९) stay rejected inside numeric literals — a digit that "
                   "looks like a number but is not one.",
     },
+    {
+        "id": "de",
+        "title": "Deutsch — German",
+        "role": "Compound-word discipline",
+        "why": "Extends the Latin-script pack set with single-word German "
+               "keywords, umlauts, and full diagnostic translations.",
+        "stress": "**Umlauts and single-word keywords.** Keeps every keyword a "
+                  "single identifier token while preserving case-sensitive "
+                  "type/value distinctions.",
+    },
+    {
+        "id": "es",
+        "title": "Español — Spanish",
+        "role": "Global Romance reach",
+        "why": "Brings native-language reading and localized compiler "
+               "diagnostics to one of the largest developer populations.",
+        "stress": "**Accented keywords and edit-distance hints.** Diacritics on "
+                  "common keywords exercise locale-aware suggestion matching.",
+    },
+    {
+        "id": "fr",
+        "title": "Français — French",
+        "role": "Diacritic-rich Romance pack",
+        "why": "Provides native French keywords, types, intrinsics, and "
+               "diagnostics over the same HIR.",
+        "stress": "**Accented keywords and short-word collisions.** Ensures "
+                  "keyword-like identifier warnings stay accurate under French "
+                  "spellings.",
+    },
+    {
+        "id": "pt-BR",
+        "title": "Português (Brasil) — Brazilian Portuguese",
+        "role": "Regional BCP-47 pack",
+        "why": "Proves regional BCP-47 locale tagging alongside full keyword, "
+               "type, and diagnostic localization for Brazil.",
+        "stress": "**Regional locale resolution (`pt-BR`).** Exercises exact "
+                  "BCP-47 pack lookup across CLI, frontmatter, and manifests.",
+    },
+    {
+        "id": "ru",
+        "title": "Русский — Russian",
+        "role": "The Cyrillic pack",
+        "why": "Adds Cyrillic script coverage over the same grammar, glyphs, "
+               "and diagnostic catalog.",
+        "stress": "**Cyrillic script and confusables.** Separates visually "
+                  "similar Cyrillic/Latin tokens cleanly under sealed packs.",
+    },
 ]
 
 HEAD = '''+++
@@ -138,11 +185,11 @@ title = "Localization"
 section = "localization"
 order = 2
 sources = [
-  "radix/docs/design/reader-locale.md",
+  "radix/locale/registry.toml",
 ]
 +++
 
-Faber source can be read in eight human languages. Not translated — *rendered*.
+Faber source can be read in thirteen human languages. Not translated — *rendered*.
 The compiler holds one analyzed program and prints it in whichever reader
 locale you ask for, so keywords and type names change while identifiers, string
 literals, and the glyphs carrying structure stay exactly where they were.
@@ -152,8 +199,7 @@ package open in different languages and be editing one program.
 
 ## Why these languages {#why}
 
-The set is not the eight largest languages, and it is not a wish list. Each
-pack was selected against three axes:
+Each pack was selected against three axes:
 
 | Axis | Question |
 |---|---|
@@ -180,7 +226,6 @@ add them:
 |---|---|
 | **Japanese** | The natural next addition. Its concerns — Kanji/Kana mixing, paired constructs — overlap heavily with Chinese, so it adds reach more than new architecture. If the set grows, this is next. |
 | **Korean** | Hangul handles cleanly under XID identifier rules, so it needs no new substrate work. |
-| **Spanish · French · Russian · Portuguese** | Little unique architectural stress, and weaker access wedges — these populations broadly reach English already. Adding them is vocabulary work, not compiler work. |
 | **Bengali · Tamil · Telugu · Gujarati** | Subsumed by Hindi as the Indic representative. Their packs inherit the substrate Hindi proved; they are additions, not new problems. |
 | **Swahili · Hausa** | A genuine access wedge, but current LLM coverage is thin and developer populations small, so the authoring loop does not close yet. Worth revisiting as coverage improves. |
 
@@ -213,7 +258,7 @@ its surface spelling moves.
 
 Related: [Reader locales](/language/reader-locales.html) for the full
 mechanism · [Glyphs and Latin](/language/glyphs.html) for why the glyphs hold
-still · [Cheat sheet](/cheatsheet/) where every example carries all eight
+still · [Cheat sheet](/cheatsheet/) where every example carries all thirteen
 surfaces
 '''
 

@@ -13,42 +13,47 @@ sources = [
 A statement is a step the program takes. This family is how control
 moves: `if` / `elif` / `else` choose a branch, `while` repeats while a
 condition holds, `for` walks a collection or a range, `switch` selects an
-arm by value, and `match` exhausts the variants of a union.
+arm by value, and `match` exhausts a closed set (unions, enums, variants).
 
-`then` lets a branch be a single statement instead of a block — a common
-way to write an early `return`. `guard` groups those checks at the top of
+`then` lets a branch be a single statement instead of a block, and `∴ expr`
+is shorthand for `then return expr`. `guard` groups checks at the top of
 a function. `return` leaves a function; `break` and `continue` leave or
-skip a loop; `pass` is the explicit empty body. `assert` and `panic` are
-diagnostics. `require` and `reject` are the one-line throws; they need an
-error channel, which lives on the [error channel](errors.html) page.
+skip a loop; `stop` exits a carried reduction; `pass` is the explicit empty
+body. `assert` and `panic` are diagnostics. `require` and `reject` are
+one-line throws; they need an error channel, which lives on the
+[error channel](errors.html) page.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 score ← 85
     if score ≽ 90 {
-        print "A"
+        console.print("A")
     }
     elif score ≽ 80 {
-        print "B"
+        console.print("B")
     }
     else {
-        print "C"
+        console.print("C")
     }
     let list<i32> nums ← [1, 2, 3]
     for from nums let item {
-        print item
+        console.print("§"(item))
     }
     mut i32 n ← 0
     while n ≺ 2 {
         n ← n + 1
     }
-    print n
+    console.print("§"(n))
 }
 ```
 
 `switch` picks the first matching value. `default` is the fallback:
 
 ```faber locale=en
+import from "norma:console"
+
 fn describe(i32 value) → string {
     switch value {
         case 1 { return "one" }
@@ -58,7 +63,7 @@ fn describe(i32 value) → string {
 }
 
 main {
-    print describe(2)
+    console.print(describe(2))
 }
 ```
 
@@ -76,30 +81,33 @@ page. The second column names the grammar rule the word belongs to.
 | [`else`](/en-US/corpus/else.html) | `secus_clause` |
 | [`while`](/en-US/corpus/while.html) | `dum_stmt` |
 | [`ref`](/en-US/corpus/ref.html), [`until`](/en-US/corpus/until.html), [`while`](/en-US/corpus/while.html), [`for`](/en-US/corpus/for.html), [`if`](/en-US/corpus/if.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `itera_stmt` |
-| [`range`](/en-US/corpus/range.html), [`from`](/en-US/corpus/from.html) | `itera_clause` |
+| [`range`](/en-US/corpus/range.html), `with`, [`from`](/en-US/corpus/from.html) | `itera_clause` |
+| `with` | `itera_binding` |
 | [`at`](/en-US/corpus/at.html) | `apud_clause` |
 | [`switch`](/en-US/corpus/switch.html) | `elige_stmt` |
 | [`case`](/en-US/corpus/case.html) | `casu_elige_clause` |
 | [`default`](/en-US/corpus/default.html) | `ceterum_clause` |
 | [`match`](/en-US/corpus/match.html), [`all`](/en-US/corpus/all.html) | `discerne_stmt` |
+| `with` | `discriminants` |
 | [`case`](/en-US/corpus/case.html) | `casu_variant_clause` |
 | [`guard`](/en-US/corpus/guard.html) | `custodi_stmt` |
 | [`if`](/en-US/corpus/if.html) | `si_guard_clause` |
 | [`from`](/en-US/corpus/from.html), [`let`](/en-US/corpus/let.html), [`mut`](/en-US/corpus/mut.html) | `ex_stmt` |
 | [`as`](/en-US/corpus/as.html) | `extract_field` |
 | [`rest`](/en-US/corpus/rest.html) | `ceteri_field` |
-| [`await`](/en-US/corpus/await.html), [`return`](/en-US/corpus/return.html) | `redde_stmt` |
+| [`await`](/en-US/corpus/await.html), `thread`, [`return`](/en-US/corpus/return.html) | `redde_stmt` |
 | [`await`](/en-US/corpus/await.html) | `exspecta_stmt` |
 | [`yield`](/en-US/corpus/yield.html), [`await`](/en-US/corpus/await.html) | `cede_stmt` |
 | [`break`](/en-US/corpus/break.html) | `rumpe_stmt` |
 | [`continue`](/en-US/corpus/continue.html) | `perge_stmt` |
 | [`pass`](/en-US/corpus/pass.html) | `tacet_stmt` |
+| `stop` | `siste_stmt` |
 | [`assert`](/en-US/corpus/assert.html), [`panic`](/en-US/corpus/panic.html) | `adfirma_stmt` |
 | [`throw`](/en-US/corpus/throw.html), [`require`](/en-US/corpus/require.html) | `requirit_stmt` |
 | [`throw`](/en-US/corpus/throw.html), [`reject`](/en-US/corpus/reject.html) | `reice_stmt` |
 | [`warn`](/en-US/corpus/warn.html), [`print`](/en-US/corpus/print.html), [`write`](/en-US/corpus/write.html), [`debug`](/en-US/corpus/debug.html) | `nota_stmt` |
 | [`while`](/en-US/corpus/while.html), [`do`](/en-US/corpus/do.html) | `fac_stmt` |
-| [`static`](/en-US/corpus/static.html), [`eligible`](/en-US/corpus/eligible.html), [`readonly`](/en-US/corpus/readonly.html), [`device`](/en-US/corpus/device.html), [`all`](/en-US/corpus/all.html), [`pure`](/en-US/corpus/pure.html) | `fac_modifier` |
+| [`static`](/en-US/corpus/static.html), `batch`, [`eligible`](/en-US/corpus/eligible.html), [`readonly`](/en-US/corpus/readonly.html), [`device`](/en-US/corpus/device.html), [`all`](/en-US/corpus/all.html), [`pure`](/en-US/corpus/pure.html) | `fac_modifier` |
 ## Formal grammar {#formal-grammar}
 
 The rules for this part of the language are the parser's own definition of it.

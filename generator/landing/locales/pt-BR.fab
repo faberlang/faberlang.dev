@@ -1,0 +1,25 @@
+importe de "norma:console"
+
+classe Span {
+    seja f64 low
+    seja f64 high
+
+    função contains(f64 x) → booleano {
+        retorne próprio.low ≼ x e x ≼ próprio.high
+    }
+
+    função center() → f64 {
+        retorne (próprio.low + próprio.high) ÷ 2.0
+    }
+}
+
+função choose<T>(booleano first, T left, T right) → T {
+    retorne quando first então left senão right
+}
+
+principal {
+    seja Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}

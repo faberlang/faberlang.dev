@@ -67,14 +67,19 @@ LOCALES: list[dict[str, str]] = [
      "note": "English reader surface"},
     {"id": "la", "name": "Latin", "script": "",
      "note": "canonical Faber"},
+    {"id": "ar", "name": "العربية", "script": "ar", "note": "Arabic", "rtl": "1"},
+    {"id": "de", "name": "Deutsch", "script": "", "note": "German"},
+    {"id": "es", "name": "Español", "script": "", "note": "Spanish"},
+    {"id": "fr", "name": "Français", "script": "", "note": "French"},
+    {"id": "hi", "name": "हिन्दी", "script": "hi", "note": "Hindi"},
+    {"id": "pt-BR", "name": "Português", "script": "", "note": "Brazilian Portuguese"},
+    {"id": "ru", "name": "Русский", "script": "", "note": "Russian"},
     {"id": "th-TH", "name": "ภาษาไทย", "script": "th", "note": "Thai"},
+    {"id": "vi", "name": "Tiếng Việt", "script": "", "note": "Vietnamese"},
     {"id": "zh-Hans", "name": "简体中文", "script": "zh",
      "note": "Simplified Chinese"},
     {"id": "zh-Hant", "name": "繁體中文", "script": "zh",
      "note": "Traditional Chinese"},
-    {"id": "vi", "name": "Tiếng Việt", "script": "", "note": "Vietnamese"},
-    {"id": "ar", "name": "العربية", "script": "ar", "note": "Arabic", "rtl": "1"},
-    {"id": "hi", "name": "हिन्दी", "script": "hi", "note": "Hindi"},
 ]
 
 # The Markdown source is Latin, and `la` is rendered through the formatter like

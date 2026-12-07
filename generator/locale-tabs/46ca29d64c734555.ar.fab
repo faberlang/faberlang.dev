@@ -1,0 +1,9 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن عدد n ↤ "42"
+    ليكن نص s ↤ 42
+    ليكن f64 f ↤ "3.14159"
+    ليكن نص roundtrip ← ("42" ↦ عدد) ↦ نص
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

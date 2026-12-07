@@ -1,0 +1,7 @@
+импорт из "norma:console"
+
+начало {
+    пусть i32 narrow ← 7
+    пусть целое widened ← narrow ∷ целое
+    console.print("§"(widened))
+}

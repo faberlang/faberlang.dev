@@ -1,0 +1,13 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 列表<整數> xs ← [1, 2, 3, 4, 5, 6]
+
+    遍歷 取自 xs 設為 n 當 n ≺ 5 若 n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    遍歷 取自 xs 設為 n 直至 n ≡ 4 {
+        console.print("§"(n))
+    }
+}

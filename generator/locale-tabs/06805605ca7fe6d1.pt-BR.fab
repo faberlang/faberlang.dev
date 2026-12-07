@@ -1,0 +1,9 @@
+importe de "norma:console"
+
+principal {
+    seja _ nomen ← "Marcus"
+    seja _ numeri ← [1, 2, 3]
+    seja inteiro ? ← 99
+    seja tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.comprimento(), vec[2]))
+}

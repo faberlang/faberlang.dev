@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+دالة computa() غيرمتزامن → عدد {
+    أعد 21 * 2
+}
+
+بداية غيرمتزامن {
+    ليكن عدد parsed ↤ "42" ⊥ 0
+    ليكن موتر<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    قابل_للتغيير موتر<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    ليكن عدد answer ↢ computa()
+    ليكن عدد ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

@@ -1,0 +1,14 @@
+импорт из "norma:console"
+
+начало {
+    делай пакетно {
+        console.print("batched region")
+    }
+    поймай err {
+        console.warn_line("§"(err))
+    }
+
+    делай пригодный чистый {
+        пусть _ ? ← 1 + 2
+    }
+}

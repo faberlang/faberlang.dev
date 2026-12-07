@@ -1,0 +1,16 @@
+importer de "norma:console"
+
+type Nomen = chaîne
+
+type Puncta = liste<entier>
+
+classe Persona {
+    soit Nomen nomen
+    soit entier aetas
+}
+
+principal {
+    soit Puncta p ← [1, 2, 3]
+    soit _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.longueur()))
+}

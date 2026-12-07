@@ -1,0 +1,19 @@
+nhập từ "norma:console"
+
+hàm base() async → số {
+    trả 21
+}
+
+hàm forwarded() async → số {
+    trả đợi_bỏ base()
+}
+
+hàm stream_one() async sinh → số {
+    nhường đợi_bỏ base()
+}
+
+bắt_đầu async {
+    đặt số v ↢ forwarded()
+    đặt _ ? ← stream_one()
+    console.print("§"(v))
+}

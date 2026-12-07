@@ -1,0 +1,37 @@
+probandum "modifiers" {
+    proba "stable" tag "fast" {
+        adfirma verum
+    }
+
+    proba "every run" repete 3 {
+        adfirma verum
+    }
+
+    proba "not written yet" futurum "waiting on parser" {
+        adfirma verum
+    }
+
+    proba "deferred" omitte "covered by integration suite" {
+        adfirma verum
+    }
+
+    proba "known failure" erratur {
+        adfirma falsum mori "expected fail"
+    }
+
+    proba "focused" solum {
+        adfirma verum
+    }
+
+    proba "bounded time" temporis 5000 {
+        adfirma verum
+    }
+
+    proba "benchmark" metior {
+        adfirma 1 + 1 ≡ 2
+    }
+
+    proba "ci only" solum_in "ci" {
+        adfirma verum
+    }
+}

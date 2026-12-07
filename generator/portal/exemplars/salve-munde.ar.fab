@@ -1,9 +1,14 @@
-دالة salve(نص nomen) → نص {
-    ليكن نص msg ← "مرحبا، §!"(nomen)
++++ toml
+locale = "ar"
+
++++ faber
+استورد من "norma:console"
+
+دالة greet(نص who) → نص {
+    ليكن نص msg ← "Salve, §!"(who)
     أعد msg
 }
 
 بداية {
-    ليكن نص m ← salve("عالم")
-    اعرض m
+    console.print(greet("munde"))
 }

@@ -1,0 +1,31 @@
+импорт из "norma:console"
+
+интерфейс Nominabilis {
+    функция titulus() → текст
+}
+
+интерфейс Mensura {
+    функция pondus() → целое
+}
+
+класс Res реализует Nominabilis, Mensura {
+    пусть текст nomen
+    пусть целое massa
+
+    функция titulus() → текст {
+        верни сам.nomen
+    }
+
+    функция pondus() → целое {
+        верни сам.massa
+    }
+}
+
+функция describe<T реализует Nominabilis ∩ Mensura>(T item) → текст {
+    верни "§ (§)"(item.titulus(), item.pondus())
+}
+
+начало {
+    пусть _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

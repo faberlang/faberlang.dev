@@ -1,0 +1,15 @@
+importe de "norma:console"
+
+função absolute(inteiro n) → inteiro {
+    se n ≺ 0 então retorne 0 - n
+
+    retorne n
+}
+
+função duplica(inteiro n) → inteiro {
+    retorne n * 2
+}
+
+principal {
+    console.print("§ §"(absolute(-5), duplica(21)))
+}

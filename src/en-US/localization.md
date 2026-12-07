@@ -3,11 +3,11 @@ title = "Localization"
 section = "localization"
 order = 2
 sources = [
-  "radix/docs/design/reader-locale.md",
+  "radix/locale/registry.toml",
 ]
 +++
 
-Faber source can be read in eight human languages. Not translated — *rendered*.
+Faber source can be read in thirteen human languages. Not translated — *rendered*.
 The compiler holds one analyzed program and prints it in whichever reader
 locale you ask for, so keywords and type names change while identifiers, string
 literals, and the glyphs carrying structure stay exactly where they were.
@@ -17,8 +17,7 @@ package open in different languages and be editing one program.
 
 ## Why these languages {#why}
 
-The set is not the eight largest languages, and it is not a wish list. Each
-pack was selected against three axes:
+Each pack was selected against three axes:
 
 | Axis | Question |
 |---|---|
@@ -41,6 +40,8 @@ stressed by at least one language here, on purpose.
 *Architectural stress:* None unique. It is the baseline the others are measured against.
 
 ```faber locale=en
+import from "norma:console"
+
 class Span {
     let f64 low
     let f64 high
@@ -54,15 +55,15 @@ class Span {
     }
 }
 
-fn choose<T>(bool first, T a, T b) → T {
-    return first ✓ a ✗ b
+fn choose<T>(bool first, T left, T right) → T {
+    return first ✓ left ✗ right
 }
 
 main {
-    let Span bytes ← Span { low = 0.0, high = 255.0 }
-    print bytes.center()
-    print choose(bytes.contains(300.0), "inside", "outside")
-    print -7 / 2
+    let Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -73,6 +74,8 @@ main {
 *Architectural stress:* None unique — by design. It is the complete template every translated pack is built from.
 
 ```faber locale=la
+importa ex "norma:console"
+
 genus Span {
     sit f64 low
     sit f64 high
@@ -86,15 +89,15 @@ genus Span {
     }
 }
 
-functio choose<T>(bivalens first, T a, T b) → T {
-    redde first ✓ a ✗ b
+functio choose<T>(bivalens first, T left, T right) → T {
+    redde ubi first ergo left secus right
 }
 
 incipit {
-    sit Span bytes ← Span { low = 0.0, high = 255.0 }
-    nota bytes.center()
-    nota choose(bytes.contains(300.0), "inside", "outside")
-    nota -7 / 2
+    sit Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -105,6 +108,8 @@ incipit {
 *Architectural stress:* **Spaceless script.** Thai has no inter-word boundaries, so a tokenizer that quietly assumed whitespace separates words breaks immediately. Combining vowel and tone marks stack on base characters, so a keyword is not a run of independent code points.
 
 ```faber locale=th-TH
+นำเข้า ออก "norma:console"
+
 ชนิด Span {
     กำหนด f64 low
     กำหนด f64 high
@@ -118,15 +123,15 @@ incipit {
     }
 }
 
-ฟังก์ชัน choose<T>(ตรรกะ first, T a, T b) → T {
-    คืน first ✓ a ✗ b
+ฟังก์ชัน choose<T>(ตรรกะ first, T left, T right) → T {
+    คืน เมื่อ first ดังนั้น left มิฉะนั้น right
 }
 
 เริ่ม {
-    กำหนด Span bytes ← Span { low = 0.0, high = 255.0 }
-    บันทึก bytes.center()
-    บันทึก choose(bytes.contains(300.0), "inside", "outside")
-    บันทึก -7 / 2
+    กำหนด Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -137,6 +142,8 @@ incipit {
 *Architectural stress:* **Full-width and half-width punctuation** collapse under NFKC normalization, so the compiler cannot treat visually distinct characters as distinct tokens. **Paired keywords** (如果 / 否则) are single tokens rather than multi-token phrases, which is what forced reader packs to support keyword groups at all.
 
 ```faber locale=zh-Hans
+导入 取自 "norma:console"
+
 类 Span {
     设 f64 low
     设 f64 high
@@ -150,15 +157,15 @@ incipit {
     }
 }
 
-函数 choose<T>(布尔 first, T a, T b) → T {
-    返回 first ✓ a ✗ b
+函数 choose<T>(布尔 first, T left, T right) → T {
+    返回 每当 first 则 left 否则 right
 }
 
 入口 {
-    设 Span bytes ← Span { low = 0.0, high = 255.0 }
-    显示 bytes.center()
-    显示 choose(bytes.contains(300.0), "inside", "outside")
-    显示 -7 / 2
+    设 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -169,6 +176,8 @@ incipit {
 *Architectural stress:* **Sibling packs.** Two packs for one language proved the substrate could carry divergent vocabulary over identical semantics, and forced the vocabulary-governance rules that keep them from drifting apart.
 
 ```faber locale=zh-Hant
+匯入 取自 "norma:console"
+
 類型 Span {
     設為 f64 low
     設為 f64 high
@@ -182,15 +191,15 @@ incipit {
     }
 }
 
-函式 choose<T>(布林 first, T a, T b) → T {
-    傳回 first ✓ a ✗ b
+函式 choose<T>(布林 first, T left, T right) → T {
+    傳回 每當 first 則 left 否則 right
 }
 
 入口 {
-    設為 Span bytes ← Span { low = 0.0, high = 255.0 }
-    註記 bytes.center()
-    註記 choose(bytes.contains(300.0), "inside", "outside")
-    註記 -7 / 2
+    設為 Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -201,6 +210,8 @@ incipit {
 *Architectural stress:* **Heavy diacritics on Latin script.** NFKC edge cases and accent-sensitive suggestion matching, where two spellings look nearly identical and must not be confused. Multi-word keywords join with underscores: `bắt_đầu`.
 
 ```faber locale=vi
+nhập từ "norma:console"
+
 kiểu Span {
     đặt f64 low
     đặt f64 high
@@ -214,15 +225,15 @@ kiểu Span {
     }
 }
 
-hàm choose<T>(logic first, T a, T b) → T {
-    trả first ✓ a ✗ b
+hàm choose<T>(logic first, T left, T right) → T {
+    trả khi first do_đó left khác right
 }
 
 bắt_đầu {
-    đặt Span bytes ← Span { low = 0.0, high = 255.0 }
-    ghi_chú bytes.center()
-    ghi_chú choose(bytes.contains(300.0), "inside", "outside")
-    ghi_chú -7 / 2
+    đặt Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -233,6 +244,8 @@ bắt_đầu {
 *Architectural stress:* **Bidirectional text.** Contextual glyph shaping, ligatures, and the split between logical and visual order. Diagnostics have to bidi-isolate the source they quote, or an error message points at the wrong character.
 
 ```faber locale=ar
+استورد من "norma:console"
+
 صنف Span {
     ليكن f64 low
     ليكن f64 high
@@ -246,15 +259,15 @@ bắt_đầu {
     }
 }
 
-دالة choose<T>(منطقي first, T a, T b) → T {
-    أعد first ✓ a ✗ b
+دالة choose<T>(منطقي first, T left, T right) → T {
+    أعد عندما first إذن left وإلا right
 }
 
 بداية {
-    ليكن Span bytes ← Span { low = 0.0, high = 255.0 }
-    اعرض bytes.center()
-    اعرض choose(bytes.contains(300.0), "inside", "outside")
-    اعرض -7 / 2
+    ليكن Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -265,6 +278,8 @@ bắt_đầu {
 *Architectural stress:* **Matra and virama consonant clusters**, where a grapheme spans several code points and NFKC equivalence has to hold. It is also the pack that confirmed **Indic numerals** (०-९) stay rejected inside numeric literals — a digit that looks like a number but is not one.
 
 ```faber locale=hi
+आयात सेवन "norma:console"
+
 वर्ग Span {
     बैठा f64 low
     बैठा f64 high
@@ -278,15 +293,185 @@ bắt_đầu {
     }
 }
 
-फलन choose<T>(तार्किक first, T a, T b) → T {
-    लौटाओ first ✓ a ✗ b
+फलन choose<T>(तार्किक first, T left, T right) → T {
+    लौटाओ जब first अतः left अन्यथा right
 }
 
 आरंभ {
-    बैठा Span bytes ← Span { low = 0.0, high = 255.0 }
-    दिखाओ bytes.center()
-    दिखाओ choose(bytes.contains(300.0), "inside", "outside")
-    दिखाओ -7 / 2
+    बैठा Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}
+```
+
+## Deutsch — German {#de}
+
+**Compound-word discipline.** Extends the Latin-script pack set with single-word German keywords, umlauts, and full diagnostic translations.
+
+*Architectural stress:* **Umlauts and single-word keywords.** Keeps every keyword a single identifier token while preserving case-sensitive type/value distinctions.
+
+```faber locale=de
+importiere aus "norma:console"
+
+klasse Span {
+    sei f64 low
+    sei f64 high
+
+    funktion contains(f64 x) → boolesch {
+        rückgabe selbst.low ≼ x und x ≼ selbst.high
+    }
+
+    funktion center() → f64 {
+        rückgabe (selbst.low + selbst.high) ÷ 2.0
+    }
+}
+
+funktion choose<T>(boolesch first, T left, T right) → T {
+    rückgabe falls first dann left sonst right
+}
+
+start {
+    sei Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}
+```
+
+## Español — Spanish {#es}
+
+**Global Romance reach.** Brings native-language reading and localized compiler diagnostics to one of the largest developer populations.
+
+*Architectural stress:* **Accented keywords and edit-distance hints.** Diacritics on common keywords exercise locale-aware suggestion matching.
+
+```faber locale=es
+importar desde "norma:console"
+
+clase Span {
+    sea f64 low
+    sea f64 high
+
+    función contains(f64 x) → booleano {
+        devolver propio.low ≼ x y x ≼ propio.high
+    }
+
+    función center() → f64 {
+        devolver (propio.low + propio.high) ÷ 2.0
+    }
+}
+
+función choose<T>(booleano first, T left, T right) → T {
+    devolver cuando first entonces left sino right
+}
+
+inicio {
+    sea Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}
+```
+
+## Français — French {#fr}
+
+**Diacritic-rich Romance pack.** Provides native French keywords, types, intrinsics, and diagnostics over the same HIR.
+
+*Architectural stress:* **Accented keywords and short-word collisions.** Ensures keyword-like identifier warnings stay accurate under French spellings.
+
+```faber locale=fr
+importer de "norma:console"
+
+classe Span {
+    soit f64 low
+    soit f64 high
+
+    fonction contains(f64 x) → booléen {
+        retourner soi.low ≼ x et x ≼ soi.high
+    }
+
+    fonction center() → f64 {
+        retourner (soi.low + soi.high) ÷ 2.0
+    }
+}
+
+fonction choose<T>(booléen first, T left, T right) → T {
+    retourner quand first alors left sinon right
+}
+
+principal {
+    soit Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}
+```
+
+## Português (Brasil) — Brazilian Portuguese {#pt-br}
+
+**Regional BCP-47 pack.** Proves regional BCP-47 locale tagging alongside full keyword, type, and diagnostic localization for Brazil.
+
+*Architectural stress:* **Regional locale resolution (`pt-BR`).** Exercises exact BCP-47 pack lookup across CLI, frontmatter, and manifests.
+
+```faber locale=pt-BR
+importe de "norma:console"
+
+classe Span {
+    seja f64 low
+    seja f64 high
+
+    função contains(f64 x) → booleano {
+        retorne próprio.low ≼ x e x ≼ próprio.high
+    }
+
+    função center() → f64 {
+        retorne (próprio.low + próprio.high) ÷ 2.0
+    }
+}
+
+função choose<T>(booleano first, T left, T right) → T {
+    retorne quando first então left senão right
+}
+
+principal {
+    seja Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
+}
+```
+
+## Русский — Russian {#ru}
+
+**The Cyrillic pack.** Adds Cyrillic script coverage over the same grammar, glyphs, and diagnostic catalog.
+
+*Architectural stress:* **Cyrillic script and confusables.** Separates visually similar Cyrillic/Latin tokens cleanly under sealed packs.
+
+```faber locale=ru
+импорт из "norma:console"
+
+класс Span {
+    пусть f64 low
+    пусть f64 high
+
+    функция contains(f64 x) → булево {
+        верни сам.low ≼ x и x ≼ сам.high
+    }
+
+    функция center() → f64 {
+        верни (сам.low + сам.high) ÷ 2.0
+    }
+}
+
+функция choose<T>(булево first, T left, T right) → T {
+    верни когда first тогда left иначе right
+}
+
+начало {
+    пусть Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }
 ```
 
@@ -299,7 +484,6 @@ add them:
 |---|---|
 | **Japanese** | The natural next addition. Its concerns — Kanji/Kana mixing, paired constructs — overlap heavily with Chinese, so it adds reach more than new architecture. If the set grows, this is next. |
 | **Korean** | Hangul handles cleanly under XID identifier rules, so it needs no new substrate work. |
-| **Spanish · French · Russian · Portuguese** | Little unique architectural stress, and weaker access wedges — these populations broadly reach English already. Adding them is vocabulary work, not compiler work. |
 | **Bengali · Tamil · Telugu · Gujarati** | Subsumed by Hindi as the Indic representative. Their packs inherit the substrate Hindi proved; they are additions, not new problems. |
 | **Swahili · Hausa** | A genuine access wedge, but current LLM coverage is thin and developer populations small, so the authoring loop does not close yet. Worth revisiting as coverage improves. |
 
@@ -332,5 +516,5 @@ its surface spelling moves.
 
 Related: [Reader locales](/language/reader-locales.html) for the full
 mechanism · [Glyphs and Latin](/language/glyphs.html) for why the glyphs hold
-still · [Cheat sheet](/cheatsheet/) where every example carries all eight
+still · [Cheat sheet](/cheatsheet/) where every example carries all thirteen
 surfaces

@@ -165,7 +165,8 @@ class Localizer:
             body_text = "\n".join(body)
             tokens = info.split()
             pinned = "mode=pinned" in tokens
-            eligible_text = tokens and tokens[0] == "text" and (
+            has_locale = any(t.startswith("locale=") for t in tokens[1:])
+            eligible_text = tokens and tokens[0] == "text" and not has_locale and (
                 "←" in body_text
                 or any(
                     re.match(rf"^\s*{re.escape(key)}(?:\b|(?=[<{{(]))", body_text, re.M)

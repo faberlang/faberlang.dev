@@ -3,542 +3,552 @@ title = "Functions and control flow"
 section = "language"
 order = 3
 sources = [
-  "radix/README.md (Language Orientation, Borrowing and Mutability, How Faber Feels)",
   "radix/corpus/functio/",
-  "radix/corpus/de/",
-  "radix/corpus/in/",
-  "radix/corpus/ex/",
   "radix/corpus/fiet/",
   "radix/corpus/fiunt/",
-  "radix/corpus/fient/",
   "radix/corpus/cede/",
   "radix/corpus/promissum/",
-  "radix/docs/design/semantic-ownership.md",
-  "radix/README.md (Control Flow Shape, Canonical Surface)",
   "radix/corpus/si/",
   "radix/corpus/itera/",
   "radix/corpus/dum/",
   "radix/corpus/custodi/",
   "radix/corpus/discerne/",
   "radix/corpus/elige/",
-  "radix/README.md (Type and Size Generics)",
   "radix/corpus/generic/",
-  "radix/corpus/functio/generic-call-type-args.fab",
 ]
 +++
 
 ## Functions
 
-Functions in Faber are declared with `functio`, using type-first parameter
-syntax and a glyph return type.
+Functions in Faber are declared with `fn` (Latin `functio`), using type-first
+parameter syntax and `→` for the return type.
 
 ### Basic syntax {#basic-syntax}
 
-```faber
-functio twice(numerus n) → numerus {
-    redde n
+```faber locale=en
+fn double(int n) → int {
+    return n * 2
+}
+
+fn add(int a, int b) → int {
+    return a + b
+}
+
+fn parse_positive(string raw) → int ⇥ string {
+    let int n ↤ raw
+    require n ≻ 0 throw "must be positive"
+    return n
 }
 ```
 
-With an error channel:
+Single-expression return bodies can use `∴` instead of braces:
 
-```faber
-functio parse(textus input) → numerus ⇥ textus {
-    redde 0
-}
-```
-
-### Examples {#examples}
-
-```faber
-# No parameters, no return
-functio saluta() {
-    nota "Salve, Mundus!"
-}
-
-# Parameter, no explicit return
-functio dic(textus verbum) {
-    nota verbum
-}
-
-# Parameter and return type
-functio duplica(numerus n) → numerus {
-    redde n * 2
-}
-
-# Multiple parameters
-functio adde(numerus a, numerus b) → numerus {
-    redde a + b
-}
+```faber locale=en
+fn square(int n) → int ∴ n * n
 ```
 
 ### Return values {#return-values}
 
-Use `redde` for normal returns:
+Use `return` for normal returns; a compact branch writes `then return expr` (or
+`then return` for `void`):
 
-```faber
-functio porta(numerus x) → numerus {
-    si x ≺ 0 ergo redde 0
-    redde x * 2
+```faber locale=en
+fn clamp_positive(int x) → int {
+    if x ≺ 0 then return 0
+    return x * 2
+}
+
+fn noop() → void {
+    return
 }
 ```
 
-Bare `redde` for `vacuum` return type:
+### Closures {#closures}
 
-```faber
-functio tace() → vacuum {
-    redde
+Closures are **capture-free by default**: a closure reads only its own
+parameters and module constants unless it explicitly opts in with postfix
+`capture` (`(int x) capture → int ∴ x + k`; reading an outer local without
+`capture` is `E0887`). Use `static` for a closure guaranteed to capture nothing:
+
+```faber locale=en
+import from "norma:console"
+
+fn apply_pure(int x, (int) → int f) → int {
+    return f(x)
+}
+
+fn apply_cap(int x, (int) capture → int f) → int {
+    return f(x)
+}
+
+main {
+    let int factor ← 3
+    let (int) → int doubled ← (int n) → int ∴ n * 2
+    let (int) capture → int scaled ← (int n) capture → int ∴ n * factor
+    console.out ⇇ "§ §\n"(apply_pure(5, doubled), apply_cap(5, scaled))
 }
 ```
+
+A closure cannot capture a bounded buffer from an outer named place (`E1664`);
+pass it as a parameter instead.
 
 ### Async and streams {#async-and-streams}
 
-Callable posture is a signature slot after modifiers and before `→` / `⇥`
-or the body. A bare function is synchronous finite; the posture words
-declare the execution mode:
+Callable posture is a signature slot after parameters and before `→` / `⇥`:
 
-| Posture | Meaning | Typical return |
-|---------|---------|----------------|
+| Posture (English / Latin) | Meaning | Return type |
+|---|---|---|
 | *(none)* | Synchronous finite | `T` |
-| `fiet` | Asynchronous finite | `promissum<T>` or `promissum<T ⇥ E>` |
-| `fiunt` | Synchronous stream (yields via `cede`) | cursor values, optionally `⇥ E` |
-| `fiet fiunt` | Asynchronous stream (yields via `cede`) | async cursor values, optionally `⇥ E` |
+| `async` (`fiet`) | Asynchronous finite | `promise<T>` or `promise<T ⇥ E>` |
+| `generator` (`fiunt`) | Synchronous stream (yields via `yield`) | `cursor<T>`, optionally `⇥ E` |
+| `async generator` (`fiet fiunt`) | Asynchronous stream (yields via `yield`) | async `cursor<T>`, optionally `⇥ E` |
 
-```faber
-# Async finite — returns a promise
-functio responde() fiet → numerus {
-    redde 42
+The old `@ future` / `@ async` and `@ cursor` / `@ generator` annotations are
+retired (`E0297` and `E0293`); always write the postfix posture words.
+
+```faber locale=en
+fn answer() async → int {
+    return 42
 }
 
-# Synchronous stream — yields values
-functio stream() fiunt → numerus {
-    cede 1
-    cede 2
+fn count_two() generator → int {
+    yield 1
+    yield 2
 }
 ```
 
-Await forms bind or consume the eventual value:
+Await forms consume `promise<T>` (or `promise<T ⇥ E>`) inside `main async`,
+`async` functions, and `async generator` bodies (`await` is not a nested
+expression operator — bind or lift it instead of nesting inside arguments or
+operators, `E1850`):
 
 | Form | Role |
-|------|------|
-| `sit T x ↢ future` | Await-bind immutable |
-| `varia T x ↢ future` | Await-bind mutable |
-| `redde exspecta future` | Await-return (`fiet` functions only) |
-| `exspecta future` | Await and discard |
-| `cede value` | Yield a value (`fiunt` / `fiet fiunt` only) |
+|---|---|
+| `let T x ↢ future` / `mut T x ↢ future` | Await-directed declaration initializer |
+| `let T ? ↢ future` | Await, type-check, and discard |
+| `let T x ← await future` / `let [a, b] ← await future` | Declaration or destructuring await |
+| `return await future` | Await and return (`async` bodies) |
+| `yield await future` | Await and yield (`async generator` bodies) |
+| `await future` | Await and discard (infallible promises; discarding a failable promise is `E1820`) |
 
-```faber
-functio responde() fiet → numerus {
-    redde 42
+```faber locale=en
+import from "norma:console"
+
+fn answer() async → int {
+    return 42
 }
 
-incipit fiet {
-    sit numerus responsum ↢ responde()
-    exspecta responde()
-    nota "done"
+fn forwarded() async → int {
+    return await answer()
+}
+
+main async {
+    let int a ↢ answer()
+    let int b ← await forwarded()
+    let int ? ↢ answer()
+    console.out ⇇ "§ §\n"(a, b)
 }
 ```
-
-`promissum<T>` is infallible shorthand for `promissum<T ⇥ numquam>`;
-`promissum<T ⇥ E>` preserves an alternate error channel. Infallible widens
-to failable; failable does not narrow.
-
-The `@ futura` and `@ cursor` annotations remain accepted compatibility
-spellings, but the posture words above are the canonical surface — prefer
-`fiet` over `@ futura`, and `fiunt` / `fiet fiunt` over `@ cursor`.
 
 #### Two-channel promises {#two-channel-promises}
 
-A `fiet` function returns a `promissum` — but the promise carries **both**
-channels, not just the eventual value. `promissum<T>` is the infallible
-form: shorthand for `promissum<T ⇥ numquam>`. `promissum<T ⇥ E>` keeps the
-**delayed alternate channel** alongside the success value, so a failable
-async call fails exactly like a failable sync call — the error is delivered
-with the result, not through a separate callback, channel, or thrown
-exception. Awaiting a failable promise is itself a failable operation, so it
-happens inside a `fac` / `cape` boundary:
+`promise<T>` is infallible shorthand for `promise<T ⇥ never>`, while
+`promise<T ⇥ E>` preserves the error channel alongside the eventual value
+(using `→` instead of `⇥` in `promise<…>` is `E0432`). Awaiting a failable
+promise is a failable operation handled with `do`/`catch`, `⊥`, or an enclosing
+`⇥ E`:
 
-```faber
-functio computa(numerus densitas) fiet → numerus ⇥ textus {
-    si densitas ≺ 0 ergo iace "invalid input"
-    redde 7
+```faber locale=en
+import from "norma:console"
+
+fn compute(int density) async → int ⇥ string {
+    require density ≽ 0 throw "invalid input"
+    return density * 7
 }
 
-incipit fiet {
-    fac {
-        sit numerus valor ↢ computa(3)
-        nota valor
+fn run_compute(int d) async → string {
+    do {
+        let int val ↢ compute(d)
+        return "§"(val)
     }
-    cape err {
-        nota err
+    catch err {
+        return err
     }
+}
+
+main async {
+    let string msg ↢ run_compute(3)
+    console.print(msg)
 }
 ```
-
-The await forms bind or consume both channels: `sit` / `varia` with `↢`
-await-bind the success value, `redde exspecta` re-emits the promise from an async
-function, and `exspecta` awaits and discards either outcome.
 
 #### Promises in streams {#promises-in-streams}
 
-The two-channel shape composes with generators. An asynchronous stream may
-declare `fiet fiunt → T ⇥ E`: every pull is itself a promise that either yields
-`T`, ends, or fails with `E`, and the first failure ends the stream.
-Iteration with `itera ex` handles the channel:
+An asynchronous stream declares `async generator → T ⇥ E` and can `yield await`
+promises; a synchronous stream may also declare `generator → T ⇥ E`:
 
-```faber
-functio poll() fiet fiunt → numerus ⇥ textus {
-    cede 1
-    iace "link lost"
+```faber locale=en
+import from "norma:console"
+
+fn fetch_one() async → int {
+    return 10
 }
 
-incipit fiet {
-    itera ex poll() sit lectio {
-        nota lectio
-    }
-}
-```
-
-A synchronous stream may also carry an alternate channel (`fiunt → T ⇥ E`);
-the stream call is then failable, so the consuming code handles it with
-`fac` / `cape`:
-
-```faber
-functio stream() fiunt → numerus ⇥ textus {
-    cede 1
+fn poll() async generator → int ⇥ string {
+    yield await fetch_one()
+    throw "link lost"
 }
 
-incipit {
-    fac {
-        itera ex stream() sit item {
-            nota item
+fn drain_poll() async → list<int> {
+    mut list<int> seen ← empty
+    do {
+        for from poll() let reading {
+            seen.append(reading)
         }
     }
-    cape err {
-        nota err
+    catch err {
+        let _ ? ← err
     }
+    return seen
+}
+
+main async {
+    let list<int> items ↢ drain_poll()
+    console.print("§"(items))
 }
 ```
 
-### Borrowing and mutability (ref, mut, from) {#borrowing-and-mutability}
+### Borrowing, ownership, and parameter modes {#borrowing-and-mutability}
 
-Faber marks how a value is passed with short prepositions on parameters:
+Faber marks parameter passing with explicit prepositions, governed by the
+three-kind type model:
 
-| Marker | Intent | Typical Rust lowering |
-|--------|--------|----------------------|
-| *(none)* | Read-only value (a bare parameter is `ref`) | `T` by value |
-| `de` (en `ref`) | Shared borrow (read-only) | `&T` |
-| `varia` (en `mut`) | Mutable borrow | `&mut T` |
-| `own` | Consume (move into callee) | `T` by move |
+| Parameter marker | Intent | Call-site marker |
+|---|---|---|
+| *(none)* | Read-only (scalars/vectors/matrices copy; containers & classes borrow read-only) | none |
+| `ref` (`de`) | Shared read-only reference/view (containers, bounded buffers, classes; refused on scalars with `E0739`) | none |
+| `mut` (`varia`) | Mutable borrow — callee may modify caller's binding/storage | `mut arg` (`E1550` if omitted) |
+| `own` (`penes`) | Consume — moves ownership into callee | `own arg` (`E1550` if omitted) |
+| `copy` (`exemplum`) | Deep independent copy (refused on scalars `E0739` and non-duplicable resources `E1663`) | `copy arg` when acquiring bounded buffers (`E1666`) |
 
-```faber
-# Shared borrow
-functio imprime(de textus label) → vacuum {
-    nota label
+```faber locale=en
+import from "norma:console"
+
+fn show_first(ref list<int> xs) → int {
+    return xs[0]
 }
 
-# Mutable borrow
-functio duplica(varia numerus value) → vacuum {
+fn double_in_place(mut int value) → void {
     value ← value * 2
 }
 
-# Consume
-functio consume(own textus buffer) → textus {
-    redde buffer
+fn take_list(own list<int> buf) → int {
+    return buf.length()
 }
 
-# Unmarked: read-only
-functio salve(textus nomen) → textus {
-    redde "Salve, §!"(nomen)
-}
-
-incipit {
-    varia numerus n ← 4
-    sit textus t ← "abc"
-    imprime(t)
-    duplica(varia n)
-    nota consume(own t)
-    nota salve("Marcus")
+main {
+    mut int n ← 4
+    let list<int> xs ← [10, 20]
+    let int head ← show_first(xs)
+    double_in_place(mut n)
+    let int len ← take_list(own xs)
+    console.out ⇇ "§ § §\n"(head, n, len)
 }
 ```
 
-An unmarked parameter is read-only all the way down: it cannot be assigned to,
-and sharing a list parameter into a writable binding (`mut list<int> ys ← xs`)
-is `SEM065 const_shared_into_var`. A writable copy is written
-`mut list<int> ys ← copy xs`. Since 1.18 `copy` is refused for a value that
-reaches something with identity, such as a channel or a `Closable` class: see [what `copy` will not duplicate](/language/types.html#copy-resources).
-`varia` (en `mut`) and `own` are repeated at the call site, as in `duplica(varia n)` and `consume(own t)`; leaving the marker off
-is `SEM057 call_marker_missing`. A `de` argument takes no call-site marker.
+An unmarked parameter is deeply read-only: storing a read-only container
+parameter into a writable `mut` cell without `copy` or `own` is `E1662`.
+Passing a `mut` or `own` argument without repeating the call-site marker is
+`E1550`.
 
-The same words (`de`, `ex`) are reused in other constructs — do not read
-every `ex` as "consume":
+### Optional parameters — `optional` and `coalesce` {#passing-mode-sponte}
 
-| Surface | Role |
-|---------|------|
-| `de textus name` on parameter | Shared borrow |
-| `varia numerus count` on parameter | Mutable borrow |
-| `own textus buffer` on parameter | Move into callee |
-| `itera ex items sit item` | Iterate values |
-| `itera de tabula sit key` | Iterate keys |
-| `ex source sit x, ceteri rest` | Destructure fields |
-| `importa ex "path"` | Import from module |
+`optional` (Latin `sponte`) marks a parameter that callers may omit (making it
+`T ∪ none` inside the body); `coalesce <expr>` gives a default value directly:
 
-### Entry point {#entry-point}
-
-The program entry point is `incipit`:
-
-```faber
-incipit {
-    nota "ingressus"
+```faber locale=en
+fn connect(string host, int port optional, int retries coalesce 3) → string {
+    let int p ← port coalesce 443
+    return "§:§ (retries=§)"(host, p, retries)
 }
 ```
 
-`incipit fiet` is the async entry point — the body may await (`↢`,
-`redde exspecta`, `exspecta`) and call `fiet` / `fiet fiunt` functions.
+### Entry points {#entry-point}
 
-### CLI entry point {#cli-entry-point}
+- `main { … }` — synchronous entry point
+- `main async { … }` — asynchronous entry point (permits `↢` and `await`)
+- `main args args { … }` — entry point receiving raw command-line arguments, or
+  parsed CLI arguments when annotated with `@ cli` / `@ option` / `@ operand`
 
-For CLI programs, `incipit argumenta` receives parsed command arguments:
+```faber locale=en
+import from "norma:console"
 
-```faber
 @ cli "echo"
-@ descriptio "Prints text"
-@ operandus ceteri textus words
-incipit argumenta args {
-    itera ex args.words sit word {
-        nota word
+@ description "Prints text"
+@ operand rest string words
+main args args {
+    for from args.words let word {
+        console.print(word)
     }
-}
-```
-
-### Passing mode — `sponte` {#passing-mode-sponte}
-
-`sponte` marks a parameter that may be omitted by the caller:
-
-```faber
-functio connect(textus host, numerus port sponte) → vacuum {
-    nota host
 }
 ```
 
 ## Control flow
 
-### Conditional branching {#conditional-branching}
+### Conditional branching — `if` / `elif` / `else` {#conditional-branching}
 
-#### si / sin / secus {#si-sin-secus}
+No parentheses around conditions. Single-statement arms use `then`; valued
+returns use `∴` or `then return`:
 
-```faber
-incipit {
-    sit _ condition ← verum
-    si condition {
-        # truthy branch
-        nota "matched"
+```faber locale=en
+fn grade(int score) → string {
+    if score ≽ 90 {
+        return "A"
+    }
+    elif score ≽ 80 {
+        return "B"
+    }
+    else {
+        return "C"
     }
 }
+
+fn classify(int b, bool ready, int value) → int ∪ none {
+    if b ≡ 0 then return null
+    if ready then return value
+    return null
+}
 ```
 
-With else-if and else:
+### Iteration — `for` {#iteration}
 
-```faber
-incipit {
-    sit _ score ← 85
-    si score ≽ 90 {
-        nota "A"
-    } sin score ≽ 80 {
-        nota "B"
-    } secus {
-        nota "C"
+Every written `for` binder opens with `let` or `mut` (never `ref`, `E0304`);
+omit binders altogether (`for from xs { … }`) or write `let ?` to discard an
+unused slot:
+
+| Form | Meaning |
+|---|---|
+| `for from xs let x { … }` | Iterate collection or cursor values |
+| `for ref table let k { … }` | Iterate map keys |
+| `for range 0 ‥ 10 let i { … }` | Iterate an explicit two-bound range (bidirectional: `5 ‥ 0` counts down) |
+| `for exclusive 5 let i { … }` | Zero-start ascending `0, 1, 2, 3, 4` (negative or 0 runs zero times) |
+| `for inclusive 5 let i { … }` | Zero-start ascending `0, 1, 2, 3, 4, 5` (inclusive 0 yields `0`) |
+| `for ∞ [step k] let i { … }` | Unbounded host loop (`for range start ‥ ±∞` also supported; banned in kernels `E0695`) |
+| `… with b let x with y` | Lockstep iteration over multiple sources |
+| `… at [i, j]` | Bind coordinates (outer-first) |
+| `… let j ↦ f32` | Per-iteration conversion tail on a loop binder |
+| `… while cond` / `… until cond` | Termination guard (checked every iteration before `if` and body) |
+| `… if cond` | Filter guard (skips non-matching elements like `continue`) |
+
+```faber locale=en
+import from "norma:console"
+
+main {
+    let list<int> xs ← [10, 20, 30, 40]
+    let list<int> ys ← [1, 2, 3, 4]
+    mut f32 total ← 0.0
+
+    for from xs with ys let x with y ↦ f32 while x ≺ 35 if x ≻ 10 {
+        total ← total + (x ↦ f32) + y
     }
-}
-```
 
-#### Compact branch with ergo {#compact-branch-with-ergo}
-
-A single-statement branch body uses `ergo`:
-
-```faber
-functio classify(numerus b, bivalens ready, numerus value) → numerus ∪ nihil {
-    si b ≡ 0 ergo redde nulla
-    si ready ergo redde value
-    redde nulla
-}
-```
-
-### Iteration {#iteration}
-
-#### Values — itera ex {#values-itera-ex}
-
-```faber
-functio inveni(lista<numerus> items, numerus target) → numerus ∪ nihil {
-    itera ex items sit item {
-        si item ≡ target ergo redde item
+    mut int sum ← 0
+    for exclusive 5 let i {
+        sum ← sum + i
     }
-    redde nulla
+
+    console.out ⇇ "§ §\n"(total, sum)
 }
 ```
 
-#### Keys — itera de {#keys-itera-de}
+### `while` and `do … while` loops {#while-loops}
 
-```faber
-incipit {
-    sit tabula<textus, numerus> tabula ← { "unus": 1, "duo": 2 }
-    itera de tabula sit key {
-        nota key
+```faber locale=en
+fn count_down(int start) → int {
+    mut int n ← start
+    mut int steps ← 0
+    while n ≻ 0 {
+        n ↓
+        steps ↑
     }
+
+    mut int passes ← 0
+    do {
+        passes ↑
+    } while passes ≺ 2
+
+    return steps + passes
 }
 ```
 
-#### Range — itera ab {#range-itera-ab}
+### Guard sections — `guard` {#guard-sections-custodi}
 
-```faber
-itera ab 0‥10 sit i {
-    nota i
-}
-```
+`guard` (Latin `custodi`) groups early-exit checks before a function's main
+body:
 
-### While loops {#while-loops}
-
-```faber
-incipit {
-    sit _ condition ← verum
-    dum condition {
-        # body
-        tacet
-    }
-}
-```
-
-### Guard sections — custodi {#guard-sections-custodi}
-
-`custodi` groups early-exit checks before a function's main body.
-Each `si` clause is a sequential guard:
-
-```faber
-functio divide(numerus a, numerus b) → numerus {
-    custodi {
-        si b ≡ 0 {
-            redde 0
+```faber locale=en
+fn safe_ratio(int a, int b) → int {
+    guard {
+        if b ≡ 0 {
+            return 0
         }
     }
-    redde a / b
+    return a / b
 }
 ```
 
-`custodi` is not breakable in v1 — it is a guard rail, not a loop.
+### Open branching — `switch` {#pattern-matching-elige}
 
-### Pattern matching — elige {#pattern-matching-elige}
+`switch` (Latin `elige`) tests open scrutinees such as numbers or strings:
 
-`elige` selects the first matching arm:
-
-```faber
-functio describe(numerus value) → textus {
-    elige value {
-        casu 1 { redde "one" }
-        casu 2 { redde "two" }
-        ceterum { redde "many" }
+```faber locale=en
+fn describe(int value) → string {
+    switch value {
+        case 1 { return "one" }
+        case 2 { return "two" }
+        default { return "many" }
     }
 }
 ```
 
-### Tagged union matching — discerne {#tagged-union-matching-discerne}
+### Exhaustive closed-set matching — `match` {#tagged-union-matching-discerne}
 
-`discerne` exhaustively matches `discretio` variants:
+`match` (Latin `discerne`) matches **closed sets only** (unions, enums, `bool`;
+open scrutinees are `E0870`). It supports variant payloads, `?` name holes, OR
+patterns (`case A or B`), family patterns (`case record as r`, `case tensor as t`),
+wildcard `case _`, and multi-subject matching:
 
-```faber
-discretio Exitus {
-    Bonum { textus nuntius },
-    Malum { textus causa }
+```faber locale=en
+union Outcome {
+    Ok { string message },
+    Fail { string reason },
+    Skipped
 }
 
-functio refer(Exitus eventus) → textus {
-    discerne eventus {
-        casu Bonum sit nuntius { redde nuntius }
-        casu Malum sit causa { redde "Error: §"(causa) }
+fn report(Outcome ev) → string {
+    match ev {
+        case Ok let message { return message }
+        case Fail let reason { return "Error: §"(reason) }
+        case Skipped { return "skipped" }
+    }
+}
+
+fn describe_pair(bool a, bool b) → string {
+    match a with b {
+        case true with true { return "both" }
+        case _ with _ { return "not both" }
+    }
+}
+
+fn classify_union(int ∪ record<x: int> ∪ string v) → string {
+    match v {
+        case record as r { return "record x=§"(r.x) }
+        case int or string { return "scalar" }
     }
 }
 ```
 
-### Try blocks — fac / cape {#try-blocks-fac-cape}
+### Try blocks — `do` / `catch` {#try-blocks-fac-cape}
 
-`fac` opens a block that may throw, and `cape` recovers:
+`do` opens a block for failable calls and `catch` handles errors from the `⇥`
+channel:
 
-```faber
-functio divide(numerus a, numerus b) → numerus {
-    redde a / b
+```faber locale=en
+fn divide(int a, int b) → int ⇥ string {
+    require b ≢ 0 throw "division by zero"
+    return a / b
 }
 
-functio tutus(numerus a, numerus b) → numerus {
-    fac {
-        redde divide(a, b)
-    } cape err {
-        mone err
-        redde 0
+fn safe_divide(int a, int b) → int {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        let string ? ← err
+        return 0
     }
 }
 ```
 
 ## Generics
 
-Functions, type aliases, `genus`, and `implendum` accept type parameters
-with `<T>` syntax.
+Functions, classes, interfaces, and type aliases accept generic parameter lists
+in `<>`, ordered as **type parameters**, then **`size` parameters**, then
+**`via` policy parameters**:
 
-### Generic functions {#generic-functions}
-
-```faber
-functio identitas<T>(T valor) → T {
-    redde valor
-}
-
-functio primum<T>(lista<T> res) → T ∪ nihil {
-    redde res.primus()
-}
+```text
+fn name<T, float F, signed I, unsigned U, bits B, decimal D, size N, via P ∈ Domain = default>(…)
 ```
 
-### Explicit call-site type arguments {#explicit-callsite-type-arguments}
+### Type and constrained numeric parameters {#generic-functions}
 
-```faber
-functio identitas<T>(T valor) → T { redde valor }
-
-functio primum<T>(lista<T> res) → T ∪ nihil {
-    redde nulla
-}
-
-incipit {
-    sit _ seven ← identitas<numerus>(7)
-    sit _ maybe ← primum<numerus>([seven])
-}
-```
-
-### Generic genus {#generic-genus}
-
-```faber
-genus Par<T> {
-    sit T primus
-    sit T secundus
-}
-```
-
-### Size parameters {#size-parameters}
-
-`magnitudo` declares a size parameter in generic parameter lists, bound by the bounded collection it appears in. The collection spells its capacity with the same marker, `lista<T, magnitudo N>`; a bare `lista<T, N>` is retired:
-
-```faber
-functio longitudo<T, magnitudo N>(lista<T, magnitudo N> xs) → numerus {
-    redde xs.longitudo()
-}
-```
-
-A call that names a size argument writes the marker too, as the signature declares the parameter (`f<int, size 4>(x)` in English); a bare natural there is `SEM057 size_marker_required`.
-
-A size can also come from a run-time value. `let size N ← n` (Latin `sit
-magnitudo N ← n`) lifts an `int` into a size at the declaration: the lift
-checks that `n` is not negative and snapshots it, and `N` may then name an
-extent in a type. A size reads as a plain `int` wherever a number is wanted.
-The witness needs its initializer; a deferred `let size N`, `mut size` and
-`ref size` are not witnesses. `const size N = 64` is the static form, and since
-1.19 the old run-time `const size N ← n` is `PARSE010 runtime_const_retired`.
+- Unconstrained `<T>` (optionally bounded with `implements Contract`)
+- Constrained numeric family parameters: `<float F = f32>`, `<signed I>`,
+  `<unsigned U>`, `<bits B>`, `<decimal D>`, `<word W>`, `<page P>`
 
 ```faber locale=en
+fn identity<T>(T value) → T {
+    return value
+}
+
+fn keep_float<float F>(F value) → F {
+    return value
+}
+
+fn widen_twice<signed I>(I x) → I {
+    return x + x
+}
+
+class Pair<T> {
+    let T first
+    let T second
+}
+```
+
+Call sites infer type and size parameters from arguments whenever unambiguous,
+or pass explicit arguments (`identity<int>(7)`).
+
+### `implements` and associated `const size` {#associated-sizes}
+
+An interface may declare associated `const size N` requirements alongside its
+methods. An implementing class supplies each associated size with a literal or
+one of its own `size` parameters (missing an associated size is `E0894`):
+
+```faber locale=en
+interface Block {
+    const size WIDTH
+    fn lane_count() → int
+}
+
+class Tile implements Block {
+    const size WIDTH = 8
+
+    fn lane_count() → int {
+        return Tile.WIDTH
+    }
+}
+```
+
+### Size parameters and runtime witnesses {#size-parameters}
+
+`size N` declares a compile-time size parameter used in bracketed capacities
+and tensor shapes (`list<T, [N]>`, `tensor<f32, [N]>`). Explicit call-site size
+arguments carry the `size` marker (`len<int, size 4>(xs)`); omitting the marker
+is `E1570`:
+
+```faber locale=en
+fn fixed_len<T, size N>(list<T, [N]> xs) → int {
+    return xs.length()
+}
+```
+
+A runtime integer becomes a type-usable size through the write-once witness
+`let size N ← n` (non-negative checked and snapshotted once; `const size N = 64`
+is the static form, while runtime `const size N ← n` is `E0310`):
+
+```faber locale=en
+import from "norma:console"
+
 fn runtime_extent(int value) → int {
     return value
 }
@@ -547,10 +557,34 @@ main {
     mut int n ← runtime_extent(3)
     let size N ← n
     n ← n + 10
-    print N
-    print n
-    print N + 1
+    console.out ⇇ "§ § §\n"(N, n, N + 1)
 }
 ```
 
-This prints `3`, `13` and `4`: the later store to `n` leaves `N` alone.
+This prints `3 13 4`: updating `n` later leaves the snapshotted witness `N`
+unchanged.
+
+### Policy parameters — `<via P ∈ …>` and `via _` {#policy-parameters}
+
+A `via` generic parameter threads a compile-time mode or operator through
+generic functions and kernels, optionally scoped to an enum or inline domain
+with a default (`<via P ∈ [asc, desc] = asc>`):
+
+```faber locale=en
+fn order_list<via Dir ∈ [asc, desc] = asc>(list<int> xs) → list<int> {
+    return sort via Dir from xs
+}
+
+fn dispatch_mode<via M ∈ [fast, exact]>(int x) → int {
+    match M {
+        case fast { return x }
+        case exact { return x * 2 }
+    }
+}
+```
+
+Inside a generic body, `match P` and `P ≡ member` fold at specialization time
+with zero runtime branch overhead. Policy parameters also forward directly into
+`reduce via V`, `scan via V`, `sort via Dir`, and conversion `via V` clauses.
+At call sites or type positions where a policy can be inferred, write the
+policy hole `via _` (bare `_` there is `E0705`).

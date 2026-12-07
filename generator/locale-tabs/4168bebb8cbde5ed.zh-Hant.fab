@@ -1,0 +1,31 @@
+匯入 取自 "norma:console"
+
+待實作介面 Nominabilis {
+    函式 titulus() → 文字
+}
+
+待實作介面 Mensura {
+    函式 pondus() → 整數
+}
+
+類型 Res 實作 Nominabilis, Mensura {
+    設為 文字 nomen
+    設為 整數 massa
+
+    函式 titulus() → 文字 {
+        傳回 自身.nomen
+    }
+
+    函式 pondus() → 整數 {
+        傳回 自身.massa
+    }
+}
+
+函式 describe<T 實作 Nominabilis ∩ Mensura>(T item) → 文字 {
+    傳回 "§ (§)"(item.titulus(), item.pondus())
+}
+
+入口 {
+    設為 _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

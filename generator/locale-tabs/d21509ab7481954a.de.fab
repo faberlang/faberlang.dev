@@ -1,0 +1,15 @@
+importiere aus "norma:console"
+
+start {
+    sei liste<text> raw ← ["1", "two", "3"]
+    änderbar liste<ganzzahl> parsed ← leer
+
+    für aus raw sei item {
+        sei ganzzahl n ↤ item
+        parsed.anhängen(n)
+    } fange err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.länge()))
+}

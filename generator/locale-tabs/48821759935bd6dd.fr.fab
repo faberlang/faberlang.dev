@@ -1,0 +1,13 @@
+importer de "norma:console"
+
+principal {
+    # a declaration
+    soit entier count ← 0
+    # another
+    soit chaîne name ← "Marcus"
+    # a generic
+    soit liste<entier> scores ← [1, 2, 3]
+    # a nullable
+    soit entier ∪ rien maybe ← nul
+    console.out ⇇ "§ § § §\n"(count, name, scores, maybe)
+}

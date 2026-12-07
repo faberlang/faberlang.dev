@@ -1,0 +1,7 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 i32 narrow ← 7
+    設為 整數 widened ← narrow ∷ 整數
+    console.print("§"(widened))
+}

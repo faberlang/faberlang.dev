@@ -1,0 +1,26 @@
+importa ex "norma:console"
+
+incipit {
+    varia numerus i ← 0
+
+    dum i ≺ 3 {
+        i ← i + 1
+    }
+
+    varia numerus j ← 0
+
+    fac {
+        j ← j + 1
+    } dum j ≺ 2
+
+    itera ex [1, 2, 3, 4, 5] sit n {
+        si n ≡ 2 {
+            perge
+        }
+        si n ≻ 3 {
+            rumpe
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

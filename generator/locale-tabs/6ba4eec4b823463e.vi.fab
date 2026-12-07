@@ -1,0 +1,19 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt danh_sách<số> numeri ← [10, 20, 30]
+
+    lặp từ numeri đặt n {
+        console.print("§"(n))
+    }
+
+    đặt bảng<văn_bản, văn_bản> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    lặp ra persona đặt clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    lặp từ numeri {
+        console.print("tick")
+    }
+}

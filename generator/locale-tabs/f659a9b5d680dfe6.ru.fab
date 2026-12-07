@@ -1,0 +1,18 @@
+импорт из "norma:console"
+
+начало {
+    пусть целое limit ← 10
+    изменяемый целое count ← 0
+    пусть текст status
+
+    count ← count + 1
+
+    если count ≺ limit {
+        status ← "running"
+    }
+    иначе {
+        status ← "done"
+    }
+
+    console.print("§ § §"(limit, count, status))
+}

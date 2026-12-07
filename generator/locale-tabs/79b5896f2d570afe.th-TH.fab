@@ -1,0 +1,16 @@
+นำเข้า ออก "norma:console"
+
+ชนิดนามแฝง Nomen = ข้อความ
+
+ชนิดนามแฝง Puncta = รายการ<จํานวน>
+
+ชนิด Persona {
+    กำหนด Nomen nomen
+    กำหนด จํานวน aetas
+}
+
+เริ่ม {
+    กำหนด Puncta p ← [1, 2, 3]
+    กำหนด _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.ความยาว()))
+}

@@ -1,3 +1,5 @@
+import from "norma:console"
+
 class Span {
     let f64 low
     let f64 high
@@ -11,13 +13,13 @@ class Span {
     }
 }
 
-fn choose<T>(bool first, T a, T b) → T {
-    return first ✓ a ✗ b
+fn choose<T>(bool first, T left, T right) → T {
+    return first ✓ left ✗ right
 }
 
 main {
-    let Span bytes ← Span { low = 0.0, high = 255.0 }
-    print bytes.center()
-    print choose(bytes.contains(300.0), "inside", "outside")
-    print -7 / 2
+    let Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

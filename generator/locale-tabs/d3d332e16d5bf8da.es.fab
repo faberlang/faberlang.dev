@@ -1,0 +1,15 @@
+importar desde "norma:console"
+
+inicio {
+    sea entero n ← 2
+
+    si n ≡ 1 {
+        console.print("one")
+    }
+    sino_si n ≡ 2 {
+        console.print("two")
+    }
+    sino {
+        console.print("many")
+    }
+}

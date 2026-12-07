@@ -3,478 +3,253 @@ title = "Glyphs and Latin"
 section = "language"
 order = 5
 sources = [
-  "radix/README.md (Glyphs and Words)",
   "radix/corpus/operatores/",
   "radix/corpus/assignatio/",
-  "faber/docs/EBNF.md",
 ]
 +++
 
 ## Glyphs and operators
 
-Faber uses glyphs where the symbol is structural. Below is the full inventory
-of source glyphs recognised by the lexer.
+Faber uses universal mathematical and structural glyphs wherever a symbol
+carries grammar or operator meaning. Glyphs never localise — they stay
+identical across all thirteen reader locales so every Faber program keeps the
+same visual skeleton.
 
-### Value flow {#value-flow}
-
-| Glyph | Meaning |
-|-------|---------|
-| `←` | Runtime binding, reassignment, and mutation |
-| `=` | Compile-time assignment — values known while compiling |
-| `→` | Function return type |
-| `⇥` | Alternate exit — error-channel type |
-| `⊥` | Default — inline value used when a conversion fails (`↦ int ⊥ 0`) |
-| `∴` | Lambda joint — connects closure body to signature (`(a, b) → T ∴ a + b`) |
-
-### Type shape {#type-shape}
+### Flow, binding, and transfer {#value-flow}
 
 | Glyph | Meaning |
-|-------|---------|
-| `∷` | Static type ascription (compile-time cast) |
-| `↦` | Runtime conversion (can-fail parse/coerce) |
-| `∪` | Inline union type (`T ∪ none`) |
+|---|---|
+| `←` | Runtime bind, store, reassignment, and struct-field construction (`Point { x ← 10 }`) |
+| `↤` | Conversion-directed assignment into a typed destination (`let f64 f ↤ n`, `count ↤ s ⊥ 0`) |
+| `↢` | Await-directed declaration initializer (`let T x ↢ future`, `let T ? ↢ future`) |
+| `⇇` | Copy-into writable tensor storage or push one typed item into a `Sink<T>` (`console.out ⇇ "…\n"`) |
+| `↑` `↓` | Postfix increment and decrement statements (`count ↑`, `count ↓`) |
+| `=` | Compile-time fact — constants, type aliases, enum values, field defaults, annotations |
+| `→` | Function return type and function type arrow |
+| `⇥` | Alternate exit — typed error channel (`→ T ⇥ E`) |
+| `⊥` | Fallback — inline default on a failable call or conversion (`divide(a, b) ⊥ 0`, `raw ↦ int ⊥ 0`) |
+| `∴` | Valued single-expression return body or closure joint (`(int n) → int ∴ n * 2`) |
+| `✓` `✗` | Value conditional (`cond ✓ when_true ✗ when_false`) |
+| `?` | Name hole in binding/parameter/loop slots (`let int ? ← expr`); optional chaining in expressions (`?.`, `?[`, `?(`) |
+| `!` | Non-null assertion (`!.`, `![`, `!(`) |
+| `¶` | Display-format operator (`value ¶ "spec"`) |
 
-### Comparison {#comparison}
+### Type shape and conversion {#type-shape}
 
 | Glyph | Meaning |
-|-------|---------|
-| `≡` `≢` | Exact equality and inequality |
-| `≅` `≇` | Promoted exact equality — same value, compatible numeric types |
-| `≺` `≻` `≤` `≥` | Ordering — ASCII `<` `>` are generic delimiters only |
-| `≈` `≉` | Fuzzy equality — tolerance match with `isclose` defaults |
+|---|---|
+| `∷` | Static type ascription (compile-time fact; refuses narrowing/cross-family `E1392`) |
+| `↦` | Explicit runtime conversion (`x ↦ f64`, `x ↦ int via floor`) |
+| `∪` | Union type (`T ∪ none`, `int ∪ string`) |
+| `∩` | Intersection type |
+
+### Comparison, inclusion, and lattice {#comparison}
+
+| Glyph | Meaning |
+|---|---|
+| `≡` `≢` | Exact equality and inequality (same types required) |
+| `≅` `≇` | Promoted exact equality (widens compatible numeric widths) |
+| `≈` `≉` | Fuzzy equality — tolerance match (`isclose` defaults) on floats and shaped numeric containers |
+| `≺` `≼` `≻` `≽` | Ordering comparisons (`<` and `>` are generic delimiters only) |
+| `∈` `∉` | Membership / range containment and generic policy domains (`<via P ∈ [a, b]>`) |
+| `⊂` `⊆` `⊃` `⊇` | Strict/non-strict inclusion on `set<T>` and unit-step `range<T>` (methods `.subset`/`.subseteq`/`.supset`/`.supseteq`) |
+| `⊏` `⊑` `⊐` `⊒` | Shaped all-element scalar-`bool` comparisons on `tensor`/`vector`/`matrix` (methods `.below`/`.beloweq`/`.above`/`.aboveeq`) |
+
+### Arithmetic, roots, rounding, and constants {#roots}
+
+| Glyph | Meaning |
+|---|---|
+| `+` `-` `*` `/` `%` | Arithmetic (`/` floors integers: `-7 / 2 ≡ -4`; `%` takes divisor's sign) |
+| `÷` | True floating division (`7 ÷ 2` is `3.5`) |
+| `⊓` `⊔` | Binary minimum and maximum |
+| `⌊x⌋` `⌈x⌉` `⌊x⌉` | Floor, ceiling, and round-to-nearest |
+| `√` `∛` `∜` | Square root (floats, float tensors, and `d64`), real cube root (`∛ -8.0 ≡ -2.0`), fourth root |
+| `∞` | Floating infinity (and unbounded host loops `for ∞`) |
+| `π` | Exact real pi, rounded once into the destination width (`f64`, `f32`, `d64`) |
+| `ⅈ` | Imaginary unit for complex numbers (`3.0 + 4.0 ⅈ`) |
+
+The radicals (`√`, `∛`, `∜`) and **seventeen untranslated math prefix words**
+(`sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `asinh`,
+`acosh`, `atanh`, `exp`, `ln`, `abs`, `sigmoid`, `rsqrt`) bind at prefix
+precedence: `sin x`, `cos x * y` is `(cos x) * y`, `√ x + 1` is `(√ x) + 1`.
+On `d64`, `√ x` returns the half-even square root at the operand's scale and
+faults on negative inputs.
+
+```faber locale=en
+import from "norma:console"
+
+main {
+    let f64 x ← 16.0
+    let f64 r ← sin(π ÷ 2.0)
+    let d64 d ← 9.00
+    console.out ⇇ "§ § § § §\n"(√ x, ∛ -8.0, ∜ x, r, √ d)
+}
+```
+
+This prints `4.0 -2.0 2.0 1.0 3.00000000`.
+
+### Tensor algebra and reduction glyphs {#tensor-glyphs}
+
+| Glyph | Meaning |
+|---|---|
+| `⋅` | Rank-dispatched inner product / matrix multiplication (`vector ⋅ vector`, `matrix ⋅ matrix`, `tensor ⋅ tensor`) |
+| `⊗` | Outer product |
+| `⊙` `⊘` | Elementwise Hadamard product and division |
+| `×` | 3D cross product |
+| `⊺` | Postfix rank-2 transpose (`m ⊺`) |
+| `∑` `∏` `∀` `∃` | Mathematical reduction glyphs (`sum`, `product`, `all`, `any`) |
 
 ### Logical and bitwise {#logical-and-bitwise}
 
 | Glyph | Meaning |
-|-------|---------|
-| `∧` `∨` `⊻` `¬` | And, or, xor, not |
-| `⇐` `⇒` | Left and right bit shift |
+|---|---|
+| `∧` `∨` `⊻` `¬` | Bitwise and, or, xor, not (fixed-width on `bits[W]`; two's-complement on integers) |
+| `⇐` `⇒` | Left and right bit shift (unmasked on numbers; width-clamped on `bits[W]`) |
 
-### Roots {#roots}
+Boolean logic uses words: `and`, `or`, `not` (Latin `et`, `aut`, `non`).
 
-| Glyph | Meaning |
-|-------|---------|
-| `√` | Square root |
-| `∛` | Real cube root (`∛ -8.0` is `-2.0`) |
-| `∜` | Fourth root |
+### Ranges, delimiters, and punctuation {#ranges}
 
-The radicals are prefix operators. They bind like unary minus, so `√ x + 1`
-is `(√ x) + 1`, and they apply where the matching method applies: floats and
-float tensors.
+| Glyph | Type / Role |
+|---|---|
+| `‥` `…` | Exclusive (`0 ‥ 5`) and inclusive (`0 … 5`) range endpoints |
+| `'` | `ascii` literal (`'solum:lege'`) |
+| `"` | Line `string` literal; `§` is the template hole (`"n=§"(3)`) |
+| `«` `»` | Guillemet `string` literal (multiline, no quote escapes needed; `W0055` nudges `\"` to `«…»`) |
+| `` ` `` | Captured `forma` template |
+| `\|` | Hex `list<b8>` literal (`\|00ff\|`) |
+| `/…/` | Inline `regex` literal (`regex /a+b/`, `_ /a+b/`) |
+| `#` | Line comment |
+| `@` | Annotation marker (`@ public`, `@ conversion`, `@ option`, `@ answer`) |
+| `( )` `[ ]` `{ }` | Grouping/call, list/capacity/index, block/construction/JSON |
+
+## The binding convention matters {#the-binding-convention-matters}
+
+| Glyph | Role | Use for |
+|---|---|---|
+| `←` / `↤` | **Runtime flow** | Bindings, reassignments, mutations, and runtime struct construction (`Point { x ← 10 }`) |
+| `=` | **Compile-time fact** | Module/class constants (`const int N = 10`), field defaults, `type` aliases, enum members, annotations |
 
 ```faber locale=en
+import from "norma:console"
+
+const int STEP = 1
+
+class Point {
+    let int x = 0
+    let int y = 0
+}
+
 main {
-    let f64 x ← 16.0
-    print √ x, ∛ -8.0, ∜ x
+    mut int count ← 0
+    count ← count + STEP
+    count ↑
+
+    let Point p ← Point { x ← 10, y ← 20 }
+    console.out ⇇ "§ §\n"(p.x, count)
 }
 ```
-
-This prints `4.0 -2.0 2.0`.
-
-### Assignment updates {#assignment-updates}
-
-| Glyph | Meaning |
-|-------|---------|
-| `←` | Runtime assignment — the only assignment operator in expressions |
-| `=` | Compile-time assignment — a value fixed and known while compiling |
-
-Both are assignment. They differ in **when** the value is decided.
-
-`←` stores a value at execution time: bindings, reassignment, mutation. `=`
-attaches a value the compiler already knows — field shape inside a literal,
-declaration metadata, annotation fields. Most languages spell both with `=`
-and leave the reader to infer which is meant; Faber splits them, so the glyph
-itself tells you whether anything happens at runtime.
-
-```faber
-genus Punctum {
-    sit numerus x
-    sit numerus y
-}
-
-incipit {
-    sit _ p ← Punctum { x = 10, y = 20 }
-    varia numerus count ← 0
-    count ← count + 1
-    nota p.x, count
-}
-```
-
-`p ← …` runs. `x = 10` does not — it is the shape of the value being built,
-settled before the program starts.
-
-Worked through in full under
-[The binding convention matters](#the-binding-convention-matters).
-
-### Optional chaining and non-null assertion {#optional-chaining-and-non-null-assertion}
-
-| Glyph | Meaning |
-|-------|---------|
-| `?` `?.` `?[` `?(` | Optional chaining |
-| `!` `!.` `![` `!(` | Non-null assertion |
-
-When the callee of `?(` or the receiver of `?[` is absent, the arguments or the
-index are not evaluated, so their side effects do not run (since 1.17).
-
-### Ranges {#ranges}
-
-| Glyph | Meaning |
-|-------|---------|
-| `‥` | Exclusive range endpoint |
-| `…` | Inclusive range endpoint |
-
-A range is a value of type `range<T>` (la `intervallum<T>`): it can be stored,
-walked with `for range r let i`, printed, and used to slice a rank-1 tensor,
-`v[1‥4]`. See [Intervallum — ranges](/language/types.html#intervallum).
-
-### Literal delimiters {#literal-delimiters}
-
-| Glyph | Type | Role |
-|-------|------|------|
-| `'` | `ascii` | Fixed machine tokens |
-| `"` | `string` | Line string |
-| `«` `»` | `string` | Block string (guillemets) |
-| `` ` `` | `forma` | Captured template |
-| `\|` | `list<b8>` | Hex byte literal, `\|00ff\|` |
-| `/…/` | `regex` | Inline pattern after `regex` or `_`: `regex /a+b/`; `\/` writes a slash |
-| `§` | template hole | Placeholder inside `"…"`, `«…»`, `` `…` `` |
-
-### Punctuation {#punctuation}
-
-| Glyph | Role |
-|-------|------|
-| `(` `)` | Grouping and call |
-| `{` `}` | Block, class literal, or JSON document |
-| `[` `]` | List literal and indexing |
-| `.` | Member access |
-| `,` | Separator |
-| `;` | Statement separator |
-| `:` | JSON field separator |
-| `=` | Structural field shape (not runtime assignment) |
-| `@` | Annotation marker |
-| `#` | Line comment |
 
 ## Vocabulary and structural glyphs
 
-*Three signal choices that make Faber source recognisable at a glance.*
+Faber pairs **type-first declarations** (`string name`), **locale-bound
+behavioural words** (`fn`, `class`, `let`, `mut`, `if`, `return`), and
+**universal glyphs** (`← ↤ → ⇥ ≡ ∪`). Pack files are keyed by canonical Latin
+identities; every surface renders the same AST and HIR.
 
-Faber makes three deliberate signal choices that work together to produce source
-with stable grammatical shape. A reader can see the semantic role of every
-construct before knowing which target backend the code will be compiled to.
+### Core keywords {#latin}
 
-### The three signals {#three}
+| Category | Keywords (English) | Role |
+|---|---|---|
+| Declarations | `fn`, `kernel`, `class`, `interface`, `implements`, `type`, `union`, `enum` | Named code and type definitions |
+| Bindings & transfer | `let`, `mut`, `ref`, `const`, `return`, `throw`, `yield`, `panic` | Bindings, channel returns, fatal runtime abort (`panic` aborts at runtime — never a TODO stub; use `@ unstable "reason"` for unimplemented stubs) |
+| Control flow | `if`, `elif`, `else`, `while`, `for`, `do`, `catch`, `guard`, `switch`, `match`, `trap` | Branching, iteration, closed-set matching, error recovery |
 
-| Signal | Examples | Role |
-|--------|----------|------|
-| Type-first declarations | `string name`, `int age` | Shape reads toward binding — type, then name. |
-| Behavioural words | `fn`, `class`, `if`, `return`, `let` | Declarations, statements, lifecycle, and behavioural intent. |
-| Structural glyphs | `← → ∴ ≡ ∪ ⇥` | Value flow, type flow, and structural joints — universal, never localise. |
-
-These three are designed to be mutually reinforcing. A reader who knows Faber in
-one locale can read it in any locale because the glyphs and structure never change.
-A reader who knows the Rust backend can still recognise the Faber source because
-the keyword vocabulary and type-first order produce a distinct visual register.
-
-### Type-first declarations {#type-first}
-
-Faber puts the type before the name in every declaration. This is the opposite of
-mainstream C-family syntax, and it is deliberate:
-
-| Construct | C-family habit | Faber |
-|-----------|----------------|-------|
-| Variable | `int count = 0` | `int count ← 0` |
-| Function | `fn greet(name: String) → String` | `fn salve(string nomen) → string` |
-| Parameter | `(String name)` | `(string nomen)` |
-
-Type-first declarations mean the shape of data is the first thing the reader sees.
-This aligns naturally with languages that read left-to-right for semantic breadth
-— Chinese, Hindi, and Arabic declarations follow the same order.
-
-```faber
-functio divide(numerus a, numerus b) → numerus ∪ nihil {
-    si b ≡ 0 ergo redde nulla
-    redde a / b
-}
-```
-
-### The behavioural vocabulary {#latin}
-
-Faber gives every construct that has behavioural or grammatical shape a word.
-The English reader surface is what the tables below show; the pack files are
-keyed by the same vocabulary under Latin spellings, which
-`faber convert --to la` prints — a small, regular set drawn from a single
-classical source rather than the mixed etymologies of most programming
-languages.
-
-#### Declarations {#declarations}
-
-| Keyword | Role | Approximate equivalent |
-|---------|------|------------------------|
-| `fn` | Declares a named function or method | `def`, `function` |
-| `class` | Declares a concrete type with fields | `class`, `struct` |
-| `interface` | Declares a behavioural contract | `interface`, `trait` |
-| `type` | Declares a type alias | `typedef`, `type` |
-| `union` | Declares a tagged union | `enum`, `sum type` |
-
-#### Bindings and transfer {#bindings-and-transfer}
-
-| Keyword | Role | Approximate equivalent |
-|---------|------|------------------------|
-| `let` | A fixed name | `const`, `final`, `val` |
-| `mut` | A writable name | `let mut`, `var` |
-| `ref` | A read-only name; a bare parameter is `ref` | `&T`, `const &` |
-| `const` | A compile-time fact, set with `=` | `constexpr`, `static final` |
-| `return` | Return a value from a function | `return` |
-| `throw` | Throw on the error channel | `throw`, `raise` |
-| `panic` | Deferred — behaviour not yet expressible | `unimplemented!`, `todo` |
-
-#### Control flow {#control-flow}
-
-| Keyword | Role | Approximate equivalent |
-|---------|------|------------------------|
-| `if` | Conditional branch | `if` |
-| `elif` | Else-if branch | `else if` |
-| `else` | Else branch | `else` |
-| `while` | While loop | `while` |
-| `for` | Iteration (values, keys, or range) | `for` |
-| `switch` | Pattern-match (first arm wins) | `match`, `switch` |
-| `do` | Try block with error recovery | `try`, `do` |
-| `catch` | Error handler for do | `catch` |
-
-> The vocabulary is **bindable** — it ships with the identity pack and is remapped through reader locale. A Thai programmer sees `ถ้า` for `if`; a Chinese programmer sees `函数` for `fn`. The vocabulary is not privileged; only the grammar is.
-
-Keywords are **contextual**: since Radix v0.79.0 there is no global reserved
-keyword table. The lexer emits identifiers for all words and the parser
-recognizes a keyword by spelling in its grammar position. A word is only a
-keyword in the slot where it is expected; everywhere else it is an ordinary
-identifier — you can name a variable `if`, a function `fn`, or a
-parameter `coalesce`. A small residual set (`catch`, `guard`, `for`, `yields`,
-`throw`, `panic`, `assert`, `yield`, `main`, `async_main`, `import`, `from`)
-is still globally reserved.
-
-### Structural glyphs {#glyphs}
-
-Where behavioural vocabulary uses your reader locale's words, structural meaning uses universal
-glyphs. These never localise and never change their meaning across renderings.
-They are the visual anchor that makes Faber source recognisable regardless of
-which human language the keywords are rendered in.
-
-#### Value flow {#value-flow}
-
-| Glyph | Meaning |
-|-------|---------|
-| `←` | Runtime binding, reassignment, and mutation — the only assignment operator |
-| `→` | Function return type declaration |
-| `⇥` | Alternate exit: error-channel type |
-| `⊥` | Default: inline value used when a conversion fails |
-| `∴` | Lambda joint — connects a closure body to its signature |
-
-#### Type shape {#type-shape}
-
-| Glyph | Meaning |
-|-------|---------|
-| `∷` | Static type ascription — compile-time assertion about a value's type |
-| `↦` | Runtime conversion — parsing or coercion that may fail |
-| `∪` | Inline union type — connects two types (as in `T ∪ none`) |
-
-#### Comparison and logic {#comparison-and-logic}
-
-| Glyph | Meaning |
-|-------|---------|
-| `≡` `≢` | Exact equality and inequality — strict type match required |
-| `≅` `≇` | Promoted exact equality — numeric widths join, then exact compare |
-| `≈` `≉` | Fuzzy equality — tolerance match with `isclose` defaults |
-| `≺` `≻` `≤` `≥` | Ordering comparisons — ASCII `<` `>` are generic delimiters only |
-| `∧` `∨` `⊻` `¬` | Logical and bitwise: and, or, xor, not |
-
-#### The binding convention matters {#the-binding-convention-matters}
-
-One glyph choice deserves special attention because it is the most common
-point of confusion for new readers:
-
-| Glyph | Role | Use for |
-|-------|------|---------|
-| `←` | **Runtime flow** | Initial binding, reassignment, and mutation at execution time |
-| `=` | **Structural shape** | Field names inside literals and declaration metadata — not runtime stores |
-
-Most languages overload `=` for both "define this field in a type"
-and "put a runtime value in this variable." Faber splits those jobs. Every
-`←` is live data flow; every `=` inside `Type { … }`
-is class field layout.
-
-```faber
-# Runtime binding: ← attaches a value to a name
-genus Point {
-    sit numerus x
-    sit numerus y
-}
-
-incipit {
-    varia numerus count ← 0
-    varia textus label ← "ready"
-    count ← count + 1
-
-    # Structural shape: = defines field values inside a literal
-    sit _ p ← Point {
-        x = 10,
-        y = 20
-    }
-}
-```
+Most keywords are contextual and parsed by grammar position.
 
 ### Compared to mainstream languages {#compare}
 
-The table below shows how common programming language patterns map to Faber's
-three-signal system. The Faber column uses a different glyph or keyword for
-each distinct semantic job — no overloading.
-
-| Semantic job | Common in other languages | Faber |
-|--------------|---------------------------|-------|
-| Parameter type declaration | `name: String` | `string name` |
-| Return type | `→ String`, `: String` | `→` `string` |
-| Runtime assignment | `x = value` | `←` |
-| Equality test | `==` | `≡` |
+| Semantic job | Mainstream habit | Faber |
+|---|---|---|
+| Local declaration | `int count = 0;` | `let int count ← 0` |
+| Parameter declaration | `name: String` | `string name` |
+| Return type | `-> String`, `: String` | `→ string` |
+| Runtime assignment | `x = value` | `x ← value` (or `x ↤ value` with conversion) |
+| Equality & ordering | `==`, `!=`, `<=`, `>=` | `≡`, `≢`, `≼`, `≽` |
 | Nullability | `T?`, `Option<T>` | `T ∪ none` |
-| Branch + one statement | `if (cond) return x` | `if cond then return x` |
-| Type cast | `(T)value`, `value as T` | `value ∷ T` |
-| Conversion (may fail) | `try_into()` | `value ↦ T` |
-
-### References {#references}
-
-1. EBNF grammar — full glyph and keyword inventory
-2. radix/corpus/ — the language corpus, exemplars across all keywords
-3. radix/corpus/operatores/ — operator and glyph exemplars
-4. Commandments — the design laws that preserve these signals
+| Value conditional | `c ? a : b` | `c ✓ a ✗ b` |
+| Branch + single return | `if (cond) return x` | `if cond then return x` |
+| Static ascription vs conversion | `(T)v`, `v.try_into()` | `v ∷ T` (static), `v ↦ T` (runtime) |
 
 ## Canonical vs sugar surfaces
 
-*Multiple parseable surfaces, one semantic shape.*
+Multiple surfaces parse to the exact same AST/HIR node, and `faber format`
+preserves whichever surface the author wrote.
 
-A recurring pattern in Faber's design: the language defines **one canonical spelling** for each construct, but accepts multiple **sugar spellings**
-that are semantically identical. The compiler does not prefer one over the
-other — both parse to the same AST node. The formatter keeps the spelling the
-author wrote.
-
-> **The rule:** Sugar spellings are semantically identical to long form.
-> Multiple surfaces parse to the same `HirAnnotation` or type node.
-> `faber format` preserves the spelling the author wrote.
-
-### Numeric type sugar {#numeric-type-sugar}
-
-Sized numeric types have one canonical spelling: the bare width marker
-(`i8` … `u64`, `d64`, `inf`, `f16`, `bf16`, `f32`, `f64`). The compact sugar
-families below build on the markers. The choice between a container's long
-form and its sugar is
-per-module, not per-repository — a CLI package may use long form everywhere,
-while a tensor kernel module uses sugar:
+### Numeric and container type sugar {#numeric-type-sugar}
 
 | Sugar | Canonical form | Domain |
-|-------|----------------|--------|
-| `tf32`, `tf32[4]`, `ti64[2, 3]` | `tensor<f32, _>`, `tensor<f32, [4]>` | Dense tensor — `t` + width + optional shape |
-| `sf32`, `sf32[2, 3]`, `si64[N]` | `sparse<f32, _>`, `sparse<f32, [2, 3]>` | Sparse tensor — `s` + width + optional shape |
-| `mf32[4, 4]`, `mu32[3, 3]` | `matrix<f32, [4, 4]>` | Register-class matrix — `m` + width + shape |
-| `lf32`, `lu32`, `li64` | `list<f32>`, `list<u32>` | List — `l` + width |
+|---|---|---|
+| `i8`..`i512`, `u8`..`u512`, `b8`..`b512` | `signed[W]`, `unsigned[W]`, `bits[W]` (`W ∈ 1..=65535`) | Power-of-two integer and raw-bit shorthands |
+| `f16`, `bf16`, `f32`, `f64` | `float[5, 10]`, `float[8, 7]`, `float[8, 23]`, `float[11, 52]` | Standard IEEE / bfloat binary floats (`float[S, E, M]` for custom/OCP) |
+| `d64` | `decimal[64, 8]` | Fixed-point decimal (`decimal[W, S]` / `decimal[S]`) |
+| `cf32`, `cf64` | `complex<f32>`, `complex<f64>` | Complex numbers |
+| `tf32[4]`, `ti64[2, 3]` | `tensor<f32, [4]>`, `tensor<i64, [2, 3]>` | Dense tensor |
+| `sf32[2, 3]`, `si64[N]` | `sparse<f32, [2, 3]>`, `sparse<i64, [N]>` | Sparse tensor |
+| `vf32[4]`, `mf32[4, 4]` | `vector<f32, [4]>`, `matrix<f32, [4, 4]>` | Register vector and matrix |
+| `lf32`, `lu32`, `lb8` | `list<f32>`, `list<u32>`, `list<b8>` | Typed list / byte buffer |
 
-**General Faber (prefer long form):**
-
-```faber
-incipit {
-    sit lista<f32> values ← vacua
-    sit tensor<f32, [2, 3]> grid ← vacua
-    sit i32 narrow ← 7
+```faber locale=en
+# Canonical long form
+fn canonical_demo() → int {
+    let list<f32> values ← empty
+    let tensor<f32, [2, 3]> grid ← empty
+    let list<b8> bytes ← |00ff|
+    return values.length() + grid.length() + bytes.length()
 }
-```
 
-**Numeric modules (prefer sugar):**
-
-```faber
-incipit {
-    sit lf32 values ← vacua
-    sit tf32[2, 3] grid ← vacua
-    sit i32 narrow ← 7
+# Numeric sugar form (identical AST/HIR)
+fn sugar_demo() → int {
+    let lf32 values ← empty
+    let tf32[2, 3] grid ← empty
+    let lb8 bytes ← |00ff|
+    return values.length() + grid.length() + bytes.length()
 }
-```
-
-Sugar is **type-position only**. Value identifiers named `f32`,
-`tf32`, or `mf32` are unchanged — the compiler only
-interprets these as sugar when they appear in type positions. A file that
-consistently uses sugar should say so once at the top:
-
-```faber
-# STYLE: numeric sugar (tf32, mf32, sf32, lf32, lu32)
 ```
 
 ### Annotation sugar {#annotation-sugar}
 
-Faber annotations follow the same dual-surface model as numeric types.
-Annotations are compiler-owned metadata attached to declarations — like
-`@ option` for CLI option definitions or `@ future` for async functions
-(legacy — prefer the `async` posture word in the signature slot).
+Annotations accept either a canonical braced record or concise positional sugar;
+both produce the same annotation node:
 
-**Canonical form:** a braced record with explicit field names:
-
-```faber
-@ optio {
+```faber locale=en
+@ option {
     binding = verbose,
-    brevis = "v",
-    longum = "verbose",
-    typus = bivalens,
-    ubique = verum,
-    descriptio = "Enable verbose output"
+    short = "v",
+    long = "verbose",
+    type = bool,
+    global = true,
+    description = "Enable verbose output"
 }
-incipit {}
+main {}
 ```
 
-**Sugar form:** positional arguments and named aliases:
-
-```faber
-@ optio verbose brevis "v" longum "verbose" typus bivalens ubique descriptio "Enable verbose output"
-incipit {}
+```faber locale=en
+@ option verbose short "v" long "verbose" type bool global description "Enable verbose output"
+main {}
 ```
 
-Both forms produce the same `HirAnnotation` record. The canonical
-form is explicit and self-documenting; the sugar form is concise for
-frequently-used annotations where the field order is well-known.
-`faber format` preserves the author's chosen form.
+### Formatting — `faber format` {#author-vs-canonical-formatting}
 
-### Formatting {#author-vs-canonical-formatting}
+`faber format` re-emits checked source at the file's own reader locale, keeping
+comments and the author's chosen sugar. By default it is report-only (exiting
+`1` on drift); pass `--write` to apply or `--stdout` to print one file, and
+`--width N` (or `[format] width = N` in `faber.toml`) for opt-in line wrapping.
 
-`faber format` re-emits each file from analysed HIR, at the file's own reader
-locale. It keeps `#` comments and the sugar spellings the author wrote. It does
-not translate between reader locales: `faber convert --to <locale>` does that,
-and keeps comments and sugar the same way. Both run the compiler's front half,
-so invalid source produces diagnostics and is never silently formatted.
+Key layout rules:
 
-By default `faber format` reports each file that would change and exits 1 when
-any would; `--write` writes it back, and `--stdout` prints one file.
-
-Key rules:
-
-- Four-space indentation
-- Stroustrup braces: opening `{` on the same line as the controlling header
-- The presence of blank lines is preserved, and a run of more than one collapses to one
-- No blank lines are inserted that the source did not contain
-
-### Design principle {#design-principle}
-
-The canonical-vs-sugar pattern appears in multiple places because it is a
-deliberate design principle, not a collection of one-off conveniences:
-
-| Domain | Canonical | Sugar |
-|--------|-----------|-------|
-| Tensor types | `tensor<f32, [4]>` | `tf32[4]` |
-| Annotations | `@ option { binding = verbose }` | `@ option verbose ...` |
-
-The pattern serves two goals. First, it lowers the barrier to entry — new
-users can write `tf32[4]` without typing
-`tensor<f32, [4]>`. Second, it keeps the
-canonical language unambiguous — when precision matters, the long form says
-exactly what it means. The formatter keeps whichever spelling the
-author wrote.
-
-### References {#references}
-
-1. `radix/docs/design/numeric-type-sugar.md` — full sugar families, spelling preferences
-2. `radix/docs/design/annotation-sugar.md` — dual-surface annotation model
-3. `radix/docs/design/faber-canonical-surface.md` — the formatter and the re-emitter
-4. `radix/grammar/EBNF.md` — grammar tables for sugar forms
+- Four-space indentation and Stroustrup braces (`{` on the header line).
+- Adds one empty line before and after block statements and nested function
+  declarations, while keeping `else`/`elif`, `catch`, and do-`while` attached.
+- Collapses runs of multiple empty lines to one and removes blank lines right
+  after `{` or directly before `}`.

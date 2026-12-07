@@ -1,0 +1,17 @@
+импорт из "norma:console"
+
+класс Punctum {
+    константа целое DIMENSIO = 2
+    пусть целое x
+    изменяемый целое y
+
+    функция summa() → целое {
+        верни сам.x + сам.y
+    }
+}
+
+начало {
+    изменяемый _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

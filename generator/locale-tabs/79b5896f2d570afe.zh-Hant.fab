@@ -1,0 +1,16 @@
+匯入 取自 "norma:console"
+
+型別 Nomen = 文字
+
+型別 Puncta = 列表<整數>
+
+類型 Persona {
+    設為 Nomen nomen
+    設為 整數 aetas
+}
+
+入口 {
+    設為 Puncta p ← [1, 2, 3]
+    設為 _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.長度()))
+}

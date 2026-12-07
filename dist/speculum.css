@@ -1869,6 +1869,10 @@ a.channel:focus-visible { outline-color: #d93a12; }
         .porta-ring[data-n="8"] { --n: 8; }
         .porta-ring[data-n="9"] { --n: 9; }
         .porta-ring[data-n="10"] { --n: 10; }
+        .porta-ring[data-n="11"] { --n: 11; }
+        .porta-ring[data-n="12"] { --n: 12; }
+        .porta-ring[data-n="13"] { --n: 13; }
+        .porta-ring[data-n="14"] { --n: 14; }
         /* The dial: a hairline ring with a tick scale and a crosshair. */
         .porta-ring::before,
         .porta-ring::after {
@@ -1916,6 +1920,10 @@ a.channel:focus-visible { outline-color: #d93a12; }
         .porta-node.i7 { --i: 7; }
         .porta-node.i8 { --i: 8; }
         .porta-node.i9 { --i: 9; }
+        .porta-node.i10 { --i: 10; }
+        .porta-node.i11 { --i: 11; }
+        .porta-node.i12 { --i: 12; }
+        .porta-node.i13 { --i: 13; }
     }
 }
 

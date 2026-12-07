@@ -1,0 +1,16 @@
+funktion divide(ganzzahl a, ganzzahl b) → ganzzahl ⇥ text {
+    wenn b ≡ 0 {
+        wirf "division by zero"
+    }
+
+    rückgabe a / b
+}
+
+start {
+    tue {
+        drucke divide(10, 2)
+    }
+    fange err {
+        warne err
+    }
+}

@@ -1,0 +1,26 @@
+importa ex "norma:console"
+
+functio divide(numerus a, numerus b) → numerus ⇥ textus {
+    si b ≡ 0 {
+        iace "division by zero"
+    }
+
+    redde a / b
+}
+
+functio format_err(textus context, textus err) → textus {
+    redde "[§] §"(context, err)
+}
+
+incipit {
+    varia numerus quotient ← 0
+
+    fac {
+        quotient ← divide(1, 0)
+    }
+    cape err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

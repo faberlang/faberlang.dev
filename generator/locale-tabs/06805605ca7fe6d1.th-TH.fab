@@ -1,0 +1,9 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด _ nomen ← "Marcus"
+    กำหนด _ numeri ← [1, 2, 3]
+    กำหนด จํานวน ? ← 99
+    กำหนด tf32[3] vec ↤ [1.0, 2.0, 3.0]
+    console.print("§ § §"(nomen, numeri.ความยาว(), vec[2]))
+}

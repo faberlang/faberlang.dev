@@ -28,15 +28,16 @@ tells them *which* thing. This aligns with languages whose
 grammatical order reads from category to instance — Chinese, Hindi, Arabic
 — and produces declarations that scan uniformly.
 
-```faber
+```faber locale=en
 # Type before name in every declaration
-incipit {
-    sit textus nomen ← "Aelia"
-    sit numerus aetas ← 30
+fn format_profile(string name, int age) → string {
+    return "§ (§)"(name, age)
 }
 
-functio salve(textus name) → textus {
-    redde name
+main {
+    let string name ← "Aelia"
+    let int age ← 30
+    let string ? ← format_profile(name, age)
 }
 ```
 
@@ -47,23 +48,23 @@ distant context to know what a symbol does, the syntax is suspect. Faber
 prefers explicit, local reasoning — the declaration site carries enough
 information to understand what will happen at the use site.
 
-```faber
+```faber locale=en
 # The meaning of a call is determined by the function's signature,
 # not by invisible trait resolution or implicit conversions.
-functio duplica(numerus n) → numerus {
-    redde n * 2
+fn double(int n) → int {
+    return n * 2
 }
 ```
 
 ### III. Glyphs carry structure {#iii-glyphs-carry-structure}
 
 Structural and operator meaning uses glyphs, not words: `←`
-for binding, `→` for return type, `⇥`
-for error exit, `then` for compact statement body,
-`≡` for equality, `∪` for union
-types. Glyphs are universal — they never localise and never change meaning
-across renderings. A Thai reader and a French reader see the same glyphs,
-even if the keywords around them differ.
+for binding and runtime construction, `↤` for conversion-directed assignment,
+`→` for return type, `⇥` for error exit, `∴` for valued single-expression
+return bodies, `≡` for equality, `∪` for union types. Glyphs are universal —
+they never localise and never change meaning across renderings. A Thai reader
+and a French reader see the same glyphs, even if the keywords around them
+differ.
 
 ### IV. Words carry behaviour {#iv-latin-carries-behaviour}
 
@@ -71,58 +72,60 @@ Words are for declarations, statements, lifecycle, and behavioural intent:
 `fn`, `class`, `let`,
 `mut`, `return`, `catch`.
 These are bindable through reader-locale packs — they are the vocabulary,
-not the grammar. Underneath the reader surfaces, the pack files are keyed by one classical
-spelling per word. That choice is not about Latin superiority; it is about
-picking *one* consistent source key so that all keywords
-belong to the same register and no keyword is privileged by being the
+not the grammar. Underneath the thirteen reader surfaces, the pack files are
+keyed by one classical Latin spelling per word. That choice is not about Latin
+superiority; it is about picking *one* consistent source key so that all
+keywords belong to the same register and no keyword is privileged by being the
 language the implementation was written in.
 
 ### V. Conjugation carries time and flow {#v-conjugation-carries-time-and-flow}
 
 When the same root logic can run synchronously, asynchronously, or as a
-generator, the conjugated form of the verb should carry that execution mode.
-Ownership pairs — mutate vs copy-out — use related forms of the same stem.
-This is the morphologia principle. The standard library (Norma) follows this
-convention for all method names: `read_file` (sync read) vs
-`read_file_async` (async read), `add` (mutate in place) vs
-`added` (return new copy). The compiler does not enforce or
-derive conjugations — it is a naming policy, not a language feature.
+generator, the verb form carries that execution mode. Ownership pairs — mutate
+in place vs return a copy — use related forms of the same stem (`sort` vs
+`sorted`, `add` vs `added`, `read_line` vs `read_line_async`). The standard
+library (Norma) follows this naming convention across every module. The
+compiler does not enforce or derive verb forms — it is a naming policy, not a
+language feature.
 
 ### VI. One sign, one job {#vi-one-sign-one-job}
 
 A glyph or keyword may have exact aliases, but it should not carry unrelated
 meanings. Aliases must point back to one canonical concept. This is the
-principle that drives Faber's split between `←`
-(runtime binding) and `=` (structural field shape) — most
-languages collapse both into `=`, but that overloading hides
-whether a line is a data-flow operation or a type-level definition.
+principle that drives Faber's split between `←` / `↤` (runtime assignment and
+runtime field construction) and `=` (compile-time facts: constants, type
+aliases, enum values, field defaults, annotations). Most languages collapse
+both into `=`, hiding whether a line executes at runtime or states a static
+definition.
 
-```faber
-genus Point {
-    sit numerus x
-    sit numerus y
+```faber locale=en
+const int ORIGIN = 0
+
+class Point {
+    let int x = ORIGIN
+    let int y = ORIGIN
 }
 
-incipit {
-    # ← is always runtime flow
-    varia numerus count ← 0
+fn step() → int {
+    # ← is always runtime flow (bindings, stores, and construction literals)
+    mut int count ← 0
     count ← count + 1
 
-    # = is always structural shape inside Type { }
-    sit _ p ← Point {
-        x = 10,
-        y = 20
+    let Point p ← Point {
+        x ← 10,
+        y ← 20
     }
+    return p.x + p.y + count
 }
 ```
 
 ### VII. Runtime flow is explicit {#vii-runtime-flow-is-explicit}
 
-Runtime binding, reassignment, and mutation use `←`;
-structural definition uses `=`. A reader scanning source can see
-every data-flow operation immediately: every `←` is a
-runtime event. There is no syntactic ambiguity about whether a particular
-`=` means "store into this variable" or "define this field."
+Runtime binding, reassignment, mutation, and runtime struct construction use
+`←` (or `↤` when converting into a typed destination); compile-time facts use
+`=`. A reader scanning source can see every runtime data-flow operation
+immediately: every arrow is a runtime event. There is no syntactic ambiguity
+about whether `=` means "store into this variable" or "define this constant."
 
 ### VIII. Absence is typed {#viii-absence-is-typed}
 
@@ -132,13 +135,13 @@ distinct concepts — *a value that may be absent* vs *a slot the
 caller may omit* — and Faber keeps them syntactically separate rather
 than collapsing both into `T?` or `Option<T>`.
 
-```faber
-functio find(textus key) → numerus ∪ nihil {
-    redde nulla
+```faber locale=en
+fn find(string ?) → int ∪ none {
+    return null
 }
 
-functio connect(textus host, numerus port sponte) → vacuum {
-    redde
+fn connect(string ?, int port optional) → int {
+    return port coalesce 443
 }
 ```
 
@@ -164,46 +167,61 @@ syntax proposals. A proposal that weakens "types before names" by adding a
 name-first alternative, or blurs "one sign one job" by overloading a glyph,
 must justify why Faber should bend its character for that feature.
 
-## Design documents
+## Core design pillars {#design-pillars}
 
-The Radix repository contains authoritative design documents for how Faber
-works as a language and compiler. They live under `radix/docs/design/`.
+Beyond the nine commandments, several architectural laws govern the compiler,
+type system, and standard library:
 
-### Index {#index}
+- **Exact numeric semantics with store-site policy:** Integer arithmetic is
+  exact across arbitrary static widths (`signed[W]` / `unsigned[W]` up to
+  65535 bits) and checks overflow only when writing into a destination cell
+  (`trapping`, `wrapping`, or `saturating`). Host floats widen to `f64` and
+  round once at the store; device kernels round at each operation's declared
+  width.
+- **Sealed reader locales:** One grammar and AST back thirteen locale surfaces.
+  Each file commits to one locale pack (default `en`); foreign keywords, types,
+  and translated members are refused rather than silently mixed.
+- **Explicit error channels (`⇥`) and defaults (`⊥`):** Recoverable errors live
+  on the typed `⇥` channel and must be handled, converted, or defaulted with
+  `⊥`. Fatal bugs (`trap`, `panic`, out-of-bounds `[i]`) abort cleanly instead
+  of masquerading as recoverable errors.
+- **Three-kind value and ownership model:** Scalars and register-class vectors
+  or matrices copy by value; bounded buffers require explicit `copy`, `own`, or
+  borrowed `ref` acquisition from named places; aliasing containers and classes
+  alias on bind with deep read-only enforcement.
+- **Device-neutral shaped compute:** `kernel` declarations and shaped tensors
+  lower through a shared kernel IR (`radix-kir`) to CPU workers, Metal, CUDA,
+  AMD (HIP), and WGSL without silent CPU fallbacks.
 
-| Area | Files |
-|------|-------|
-| Targets and lowering | `target-capability-matrix.md`, `lowering-routes.md`, `semantic-ownership.md` |
-| Types and sugar | `numeric-type-sugar.md`, `comparison-operators.md`, `annotation-sugar.md` |
-| Collection intrinsics | `lista-intrinsics.md`, `tabula-intrinsics.md`, `tensor-intrinsics.md`, `numerus-intrinsics.md`, `fractus-intrinsics.md`, `textus-intrinsics.md`, `intervallum-intrinsics.md`, `instans-intrinsics.md`, `copia-intrinsics.md` |
-| Conversion | `conversio-valor.md`, `failable-conversio.md` |
-| Frames and effects | `frame-stream-types.md`, `host-provider-gateway.md` |
-| Reader and format | `reader-locale.md`, `faber-canonical-surface.md` |
-| Systems / AIR | `air-dialect.md`, `aiml-foundation.md`, `systems-shaped-values.md` |
-| Tooling surface | `faber-scripting.md` |
-| Naming debt | `mixed-case-naming-debt.md` |
+## Standard library (`norma:*`) {#stdlib-design-docs}
 
-### Stdlib design docs {#stdlib-design-docs}
+Norma ships embedded inside the `faber` binary under English module names
+across every reader locale. Run `faber doc norma` to list all modules or
+`faber doc norma:<module>` to inspect exact signatures.
 
-The `radix/docs/stdlib/` directory contains:
-
-| Doc | Role |
-|-----|------|
-| `morphologia.md` | Conjugation policy for all stdlib method names |
-| `tensor-methods.md` | Tensor receiver method reference |
-| `chorda-methods.md` | Chorda (text) method reference |
-| `mathesis-methods.md` | Math method reference |
-| `tempus-methods.md` | Time method reference |
-| `stdlib-mechanical-verbs.md` | pange/solve/tempta trio policy |
+| Module | Role |
+|---|---|
+| `norma:console` | Standard streams (`console.print`, `console.out`, `console.err`, `read_line`, TTY control) |
+| `norma:fs`, `norma:fs/path` | File-system I/O and pure pathname operations |
+| `norma:text` | Unicode text helpers and cursor utilities |
+| `norma:math` | Mathematical constants and host helpers |
+| `norma:time` | Wall-clock and monotonic timestamps, durations |
+| `norma:process` | `argv`, environment variables, exit, subprocesses |
+| `norma:json`, `norma:toml`, `norma:csv`, `norma:sexp` | Structured wire formats (parsers, cursors, serializers) |
+| `norma:http`, `norma:net`, `norma:websocket` | TCP sockets, HTTP client/server/SSE, WebSockets |
+| `norma:db` | Owned SQLite database resources |
+| `norma:crypto`, `norma:encoding`, `norma:random` | Hashing/cryptography, base64/hex codecs, entropy |
+| `norma:fault`, `norma:sink`, `norma:order`, `norma:value` | Shared I/O fault union, `Sink<T>`, ordering contracts, dynamic values |
+| `norma:tensor`, `norma:vector`, `norma:kernel`, `norma:machine` | Tensor recipes, vector intrinsics, kernel and host introspection |
 
 ## History
 
 ### Origins {#origins}
 
-The first commit to the Radix compiler was made on **December 20, 2025**
-as a Bun + TypeScript project with a single `docs/decisions.md` file. The
-second commit codified five Architecture Decision Records that still shape
-the language today.
+The first commit to the compiler was made on **December 20, 2025** as a
+TypeScript prototype with a single `docs/decisions.md` file. The second commit
+codified five Architecture Decision Records that still shape the language
+today.
 
 **ADR-003**, titled "Case endings carry semantic meaning," established at
 the very beginning that Latin morphology would be more than a
@@ -219,21 +237,22 @@ Ablative    (instrument)     →  dependencies, context, "using X"
 ```
 
 The same document noted: *"Verb conjugation is a natural follow-on
-question (future tense → async?)."* This seed grew into the modern
-**morphologia** naming convention, where the standard library uses
-conjugated Latin verb forms to signal sync vs async and mutate vs
-copy-out — without requiring the compiler itself to understand Latin
-grammar.
+question (future tense → async?)."* This seed grew into the **morphologia**
+naming convention, where standard-library methods distinguish sync vs async
+and mutate-in-place vs copy-out by verb form without requiring the compiler
+to parse human morphology.
 
-The project began in TypeScript, was later rewritten in Rust, and the
-grammar was frozen for the 1.x line with edition 2026. The original five
-ADRs (file extension `.fab`, error hints, case endings, recursive descent
-parser, custom AST) are still visible in the git history.
+The project began in TypeScript, was rewritten in Rust, and remains
+experimental throughout the 1.x line (edition `balbus`, with breaking changes
+allowed across minor releases ahead of edition `hyginus` in 2.0). The original
+five ADRs (`.fab` source extension, rich error hints, morphological naming,
+recursive-descent parser, custom AST) still trace directly to the live
+compiler.
 
 ### Releases {#releases}
 
 Prebuilt CLI archives — current Faber release at the top, then every published
 tag and binary from [faberlang/releases](https://github.com/faberlang/releases):
 
-- **[Releases](/releases/)** — download links and historical inventory
-- **[Start](/start/)** — hand your model one link to install Faber
+- [Releases](/releases/) — download links and historical inventory
+- [Start](/start/) — hand your model one link to install Faber

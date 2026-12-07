@@ -1,0 +1,15 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن i128 wide_i ← 100
+    ليكن u128 wide_u ← 100
+    ليكن b128 wide_b ↤ wide_u
+    ليكن بإشارة[24] s24 ← -5
+    ليكن بلا_إشارة[12] u12 ← 4095
+    ليكن بتات[12] b12 ↤ u12
+    ليكن كسر[0, 8, 0] ocp ↤ 2.0
+    ليكن عشري[2] price ← 19.95
+    ليكن cf64 z ← 3.0 + 4.0 ⅈ
+    ليكن f64 nan_val ← NaN
+    console.print("§ § § § § § § §"(wide_i, wide_b, s24, b12, ocp, price, z.abs(), nan_val.nan()))
+}

@@ -1,0 +1,22 @@
+आयात सेवन "norma:console"
+
+फलन load(संख्या id) async → संख्या ⇥ पाठ {
+    आवश्यक id ≻ 0 इधरफेंको "invalid id"
+
+    लौटाओ id * 10
+}
+
+आरंभ async {
+    परिवर्तनीय संख्या loaded ← 0
+
+    करो {
+        बैठा वादा<संख्या ⇥ पाठ> job ← load(4)
+        बैठा संख्या value ↢ job
+        loaded ← value
+    }
+    पकड़ो err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(loaded))
+}

@@ -1,0 +1,14 @@
+importa ex "norma:console"
+
+incipit {
+    sit f64 x ← 2.5
+    sit f64 y ← 3.5
+    sit f64 z ← -2.5
+    sit numerus a ↤ x via floor
+    sit numerus b ↤ x via ceil
+    sit numerus c ↤ x via half_even
+    sit numerus d ↤ y via half_even
+    sit numerus e ↤ z via trunc
+    console.print("§ § § § §"(a, b, c, d, e))
+    console.print("§ § §"(⌊z⌋, ⌈x⌉, ⌊y⌉))
+}

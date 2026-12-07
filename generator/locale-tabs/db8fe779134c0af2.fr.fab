@@ -1,0 +1,13 @@
+importer de "norma:console"
+
+principal {
+    soit liste<entier> xs ← [1, 2, 3, 4, 5, 6]
+
+    pour de xs soit n pendant n ≺ 5 si n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    pour de xs soit n jusque n ≡ 4 {
+        console.print("§"(n))
+    }
+}

@@ -1,0 +1,16 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน divide(จํานวน a, จํานวน b) → จํานวน ⇥ ข้อความ {
+    ถ้า b ≡ 0 {
+        โยน "division by zero"
+    }
+
+    คืน a / b
+}
+
+เริ่ม {
+    กำหนด จํานวน safe ← divide(10, 0) ⊥ 0
+    กำหนด จํานวน ∪ ไม่มี maybe ← ขาดหาย
+    กำหนด จํานวน present ← maybe หรือว่าง 42
+    console.print("§ §"(safe, present))
+}

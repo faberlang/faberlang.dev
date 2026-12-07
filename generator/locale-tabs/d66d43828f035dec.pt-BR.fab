@@ -1,0 +1,14 @@
+importe de "norma:console"
+
+função primum(lista<inteiro> res) → inteiro ∪ nenhum {
+    se res.comprimento() ≡ 0 então retorne nulo
+
+    retorne res[0]
+}
+
+principal {
+    seja texto ∪ inteiro mixed ← 7
+    seja lista<texto ∪ inteiro> both ← [1, "two", 3]
+    seja inteiro ∪ nenhum head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.comprimento(), head coalesça 0))
+}

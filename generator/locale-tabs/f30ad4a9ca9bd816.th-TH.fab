@@ -1,0 +1,7 @@
+นำเข้า ออก "norma:console"
+
+เริ่ม {
+    กำหนด i32 narrow ← 7
+    กำหนด จํานวน widened ← narrow ∷ จํานวน
+    console.print("§"(widened))
+}

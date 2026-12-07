@@ -1,0 +1,26 @@
+nhập từ "norma:console"
+
+hàm divide(số a, số b) → số ⇥ văn_bản {
+    nếu b ≡ 0 {
+        ném "division by zero"
+    }
+
+    trả a / b
+}
+
+hàm format_err(văn_bản context, văn_bản err) → văn_bản {
+    trả "[§] §"(context, err)
+}
+
+bắt_đầu {
+    khả_biến số quotient ← 0
+
+    làm {
+        quotient ← divide(1, 0)
+    }
+    bắt err {
+        console.warn_line(format_err("divide", err))
+    }
+
+    console.print("§"(quotient))
+}

@@ -1,0 +1,16 @@
+импорт из "norma:console"
+
+функция nihil_agit() → пустота {
+    пусть _ ? ← 0
+}
+
+начало {
+    пусть текст nomen ← "Marcus"
+    пусть символ initialis ← 'M'
+    пусть i32 aetas ← 30
+    пусть булево ready ← истина
+    пусть список<целое> vacua_lista ← пусто
+    пусть целое ∪ ничто missing ← нуль
+    nihil_agit()
+    console.print("§ § § § § §"(nomen, initialis, aetas, ready, vacua_lista.длина(), missing либо 0))
+}

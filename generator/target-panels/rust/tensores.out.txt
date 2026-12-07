@@ -6,14 +6,7 @@
 // casts and parameter passing, library-shaped artifact items.
 #![allow(non_camel_case_types, non_snake_case, dead_code, clippy::unreadable_literal, clippy::cast_lossless, clippy::cast_possible_truncation, clippy::cast_possible_wrap, clippy::cast_sign_loss, clippy::cast_precision_loss, clippy::needless_pass_by_value)]
 
-fn main() {
-    faber::trap::exit_on_trap();
-    let _stdout_flush_guard = faber::stdout::FlushOnDrop;
-    let l_flat_a: Vec<f32> = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0];
-    let l_flat_b: Vec<f32> = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0];
-    let l_a: faber::Tensor<f32> /* tensor<f32, [2, 3]> */ = { let t0 = l_flat_a.clone(); ({ let f0 = t0; let f0_n = f0.len(); match faber::Tensor::<f32>::structa(f0, &[2, 3]) { Ok(value) => value, Err(_) => faber::tensor::conversion_count_mismatch(&[2, 3], f0_n) } }) };
-    let l_b: faber::Tensor<f32> /* tensor<f32, [3, 4]> */ = { let t1 = l_flat_b.clone(); ({ let f0 = t1; let f0_n = f0.len(); match faber::Tensor::<f32>::structa(f0, &[3, 4]) { Ok(value) => value, Err(_) => faber::tensor::conversion_count_mismatch(&[3, 4], f0_n) } }) };
-    let l_product: faber::Tensor<f32> /* tensor<f32, [2, 4]> */ = faber::trap::ok_static({ let t2 = &l_a; t2.matmul_parallel_float(&(l_b)) });
-    let l_mean: f32 = { let t3 = &l_product; let c0_flat = faber::trap::ok_static(t3.planata()); let c0: f32 = c0_flat.iter().map(|x| *x as f32).sum(); c0 / t3.element_count() as f32 };
-    faber::stdout::println(format_args!("{}", faber::display::fractus(l_mean)));
+fn mean_matmul(p_a: faber::Tensor<f32> /* tensor<f32, [2, 3]> */, p_b: faber::Tensor<f32> /* tensor<f32, [3, 4]> */) -> f32 {
+    let l_product: faber::Tensor<f32> /* tensor<f32, [2, 4]> */ = faber::trap::ok_static({ let t0 = &p_a; t0.matmul_parallel_float(&(p_b)) });
+    ({ let x0 = &l_product; let mut x1: f32 = 0.0; let x5 = x0.magnitudines(); for (x3, x4) in faber::trap::ok_static(x0.planata()).into_iter().enumerate() { let mut x6 = x3 as i64; let l_j: i64 = x6 % x5[1]; x6 /= x5[1]; let l_i: i64 = x6 % x5[0]; let x7 = x4; x1 += x7; } x1 }) / 8.0
 }

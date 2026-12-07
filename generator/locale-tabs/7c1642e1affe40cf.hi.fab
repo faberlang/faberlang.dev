@@ -1,0 +1,11 @@
+आयात सेवन "norma:console"
+
+स्थिर संख्या MAX_ITEMS = 64
+स्थिर आकार WIDTH = 4
+
+आरंभ {
+    बैठा संख्या runtime_n ← 3
+    बैठा आकार rows ← runtime_n
+    बैठा tf32[4] row ↤ [1.0, 2.0, 3.0, 4.0]
+    console.print("§ § §"(MAX_ITEMS, rows, row[0]))
+}

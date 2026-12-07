@@ -1,0 +1,18 @@
+导入 取自 "norma:console"
+
+函数 gradus(整数 score) → 文本 {
+    守护 {
+        如果 score ≺ 0 {
+            返回 "invalid"
+        }
+        如果 score ≻ 100 {
+            返回 "invalid"
+        }
+    }
+
+    返回 每当 score ≽ 60 则 "pass" 否则 "fail"
+}
+
+入口 {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

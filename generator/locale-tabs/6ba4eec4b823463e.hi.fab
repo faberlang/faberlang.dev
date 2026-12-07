@@ -1,0 +1,19 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा सूची<संख्या> numeri ← [10, 20, 30]
+
+    दोहराओ सेवन numeri बैठा n {
+        console.print("§"(n))
+    }
+
+    बैठा तालिका<पाठ, पाठ> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    दोहराओ से persona बैठा clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    दोहराओ सेवन numeri {
+        console.print("tick")
+    }
+}

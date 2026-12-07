@@ -1,0 +1,15 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    बैठा सूची<पाठ> raw ← ["1", "two", "3"]
+    परिवर्तनीय सूची<संख्या> parsed ← खाली
+
+    दोहराओ सेवन raw बैठा item {
+        बैठा संख्या n ↤ item
+        parsed.पीछे_जोड़ो(n)
+    } पकड़ो err {
+        console.warn_line("§"(err))
+    }
+
+    console.print("§"(parsed.लंबाई()))
+}

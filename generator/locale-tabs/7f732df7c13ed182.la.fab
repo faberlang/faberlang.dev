@@ -1,0 +1,16 @@
+importa ex "norma:console"
+
+incipit {
+    sit lista<textus> nomina ← ["Alia", "Brunus"]
+    sit lista<numerus> aetates ← [34, 27]
+
+    itera ex nomina cum aetates apud [i] sit nomen cum aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    itera ante 2 sit row {
+        itera ante 2 sit col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

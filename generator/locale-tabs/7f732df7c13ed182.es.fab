@@ -1,0 +1,16 @@
+importar desde "norma:console"
+
+inicio {
+    sea lista<texto> nomina ← ["Alia", "Brunus"]
+    sea lista<entero> aetates ← [34, 27]
+
+    iterar desde nomina con aetates en [i] sea nomen con aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    iterar excluyente 2 sea row {
+        iterar excluyente 2 sea col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

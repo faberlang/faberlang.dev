@@ -1,0 +1,10 @@
+inicio {
+    sea i32 narrow ← 7 ∷ i32
+    sea u64 wide ← 255 ∷ u64
+    sea f32 single ← 1.5 ∷ f32
+    sea u128 big ← 1000000
+    sea _ ? ← narrow
+    sea _ ? ← wide
+    sea _ ? ← single
+    sea _ ? ← big
+}

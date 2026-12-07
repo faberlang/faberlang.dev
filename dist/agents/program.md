@@ -1,15 +1,16 @@
 # Program
 
-The smallest package that checks. Two files. `faber init` writes this
-manifest; the name here is `salve-munde`.
+The smallest package that checks. `faber init hello` writes `faber.toml`,
+`src/main.fab` (using `norma:console`), and a starter `src/main.proba` test
+file.
 
 `faber.toml`:
 
 ```toml
 [package]
-name = "salve-munde"
+name = "hello"
 version = "0.1.0"
-edition = "2026"
+edition = "balbus"
 
 [paths]
 source = "src"
@@ -22,41 +23,50 @@ kind = "bin"
 `src/main.fab`:
 
 ```faber locale=en
-fn salve(string nomen) → string {
-    let string msg ← "Salve, §!"(nomen)
+import from "norma:console"
+
+fn greet(string name) → string {
+    let string msg ← "Hello, §!"(name)
     return msg
 }
 
 main {
-    let string m ← salve("munde")
-    print m
+    let string m ← greet("world")
+    console.print(m)
 }
 ```
 
 ```bash
 faber check .
+faber run .
 ```
 
-`faber check .` exits 0. It is lexing, parsing, and type checking. It does
-not build a native binary. `faber run .` prints `Salve, munde!`.
+`faber check .` exits 0. It runs lexing, parsing, and type checking without
+building a native binary. `faber run .` compiles and runs the package on the
+Cranelift JIT (`clif-jit`) and prints `Hello, world!`.
+
+Use `norma:console` (`console.print(...)` or `console.out ⇇ "§\n"(...)`) for
+program output; the legacy `print` statement is deprecated (`W0064`).
 
 A source file may also carry its own tests and expected output after the
 program, each part under a whole-line marker. `check`, `run` and `build` read
-only the program section; `faber test .` runs the `+++ faber test` section,
-which sees the program's `@ public` items.
+only the program section; `faber test .` runs `src/*.proba` files and
+`+++ faber test` sections, which see the program's `@ public` items.
 
 ```text
 +++ toml
 locale = "en"
 
 +++ faber
+import from "norma:console"
+
 @ public
 fn double(int x) → int {
     return x * 2
 }
 
 main {
-    print double(21)
+    console.print("§"(double(21)))
 }
 
 +++ faber test

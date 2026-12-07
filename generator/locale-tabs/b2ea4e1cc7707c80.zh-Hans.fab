@@ -1,0 +1,20 @@
+导入 取自 "norma:console"
+
+契约 Mensurabilis {
+    常量 维度 N
+    函数 capax() → 整数
+}
+
+类 Capsa<T, 维度 K> 实现 Mensurabilis {
+    常量 维度 N = K
+    设 T datum
+
+    函数 capax() → 整数 {
+        返回 Capsa.N
+    }
+}
+
+入口 {
+    设 _ c ← Capsa<整数, 维度 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

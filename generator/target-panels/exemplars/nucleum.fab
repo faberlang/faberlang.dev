@@ -1,4 +1,13 @@
-@ nucleum
-functio multiplico(tf32[16, 8] a, tf32[8, 16] b, tf32[16, 16] out, u32 id) → vacuum {
-    sit tf32[16, 16] c ← a.matmul(b)
+@ publica
+nucleum saxpy(tf32[4] a, tf32[4] b, varia tf32[4] out, f32 alpha) → vacuum {
+    itera ex a apud [i] filum lane sit x {
+        out[i] ← alpha * x + b[i]
+    }
+}
+
+incipit {
+    sit tf32[4] a ↤ [1.0, 2.0, 3.0, 4.0]
+    sit tf32[4] b ↤ [10.0, 20.0, 30.0, 40.0]
+    varia tf32[4] out ↤ [0.0, 0.0, 0.0, 0.0]
+    saxpy(a, b, varia out, 3.0)
 }

@@ -1,0 +1,11 @@
+匯入 取自 "norma:console"
+
+定值 整數 MAX_ITEMS = 64
+定值 尺寸 WIDTH = 4
+
+入口 {
+    設為 整數 runtime_n ← 3
+    設為 尺寸 rows ← runtime_n
+    設為 tf32[4] row ↤ [1.0, 2.0, 3.0, 4.0]
+    console.print("§ § §"(MAX_ITEMS, rows, row[0]))
+}

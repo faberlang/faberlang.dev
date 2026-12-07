@@ -1,0 +1,17 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 整數 n ← 2
+
+    選擇 n {
+        分支 1, 2 {
+            console.print("small")
+        }
+        分支 3 {
+            console.print("three")
+        }
+        預設 {
+            console.print("many")
+        }
+    }
+}

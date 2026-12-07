@@ -1,0 +1,8 @@
+error[E0064] lex generator/locale-captures/error.fab
+phase: lex
+file: generator/locale-captures/error.fab
+span: 170..184
+source: fixum textus nuntius = "Salve, munde!
+message: незавершённый строковый литерал (перевод строки внутри строки)
+help: текстовые строки в двойных кавычках однострочные; используйте `\n` для перевода строки или `«...»` для многострочного текста
+explain: faber explain E0064

@@ -1,0 +1,14 @@
+استورد من "norma:console"
+
+صنف Punctum {
+    ليكن عدد x
+    ليكن عدد y
+}
+
+بداية {
+    ليكن _ p ← Punctum { x ← 1, y ← 2 }
+    ليكن {x, y} ← p
+    ليكن [primus, ?] ← [10, 20]
+    ليكن عدد px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

@@ -1,0 +1,31 @@
+importe de "norma:console"
+
+interface Nominabilis {
+    função titulus() → texto
+}
+
+interface Mensura {
+    função pondus() → inteiro
+}
+
+classe Res implementa Nominabilis, Mensura {
+    seja texto nomen
+    seja inteiro massa
+
+    função titulus() → texto {
+        retorne próprio.nomen
+    }
+
+    função pondus() → inteiro {
+        retorne próprio.massa
+    }
+}
+
+função describe<T implementa Nominabilis ∩ Mensura>(T item) → texto {
+    retorne "§ (§)"(item.titulus(), item.pondus())
+}
+
+principal {
+    seja _ r ← Res { nomen ← "lapis", massa ← 5 }
+    console.print(describe(r))
+}

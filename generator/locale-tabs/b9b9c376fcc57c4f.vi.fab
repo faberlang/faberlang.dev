@@ -1,0 +1,26 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    khả_biến số i ← 0
+
+    trong_khi i ≺ 3 {
+        i ← i + 1
+    }
+
+    khả_biến số j ← 0
+
+    làm {
+        j ← j + 1
+    } trong_khi j ≺ 2
+
+    lặp từ [1, 2, 3, 4, 5] đặt n {
+        nếu n ≡ 2 {
+            tiếp
+        }
+        nếu n ≻ 3 {
+            dừng
+        }
+
+        console.print("§"(n + i + j))
+    }
+}

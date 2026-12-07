@@ -1,0 +1,19 @@
+importar desde "norma:console"
+
+inicio {
+    sea lista<entero> numeri ← [10, 20, 30]
+
+    iterar desde numeri sea n {
+        console.print("§"(n))
+    }
+
+    sea mapa<texto, texto> persona ← { "nomen": "Marcus", "urbs": "Roma" }
+
+    iterar ref persona sea clavis {
+        console.print("§: §"(clavis, persona[clavis]))
+    }
+
+    iterar desde numeri {
+        console.print("tick")
+    }
+}

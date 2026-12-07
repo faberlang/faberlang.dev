@@ -1,0 +1,16 @@
+استورد من "norma:console"
+
+بداية {
+    ليكن قائمة<نص> nomina ← ["Alia", "Brunus"]
+    ليكن قائمة<عدد> aetates ← [34, 27]
+
+    كرر من nomina مع aetates عند [i] ليكن nomen مع aetas {
+        console.print("§: § (§)"(i, nomen, aetas))
+    }
+
+    كرر قبل 2 ليكن row {
+        كرر قبل 2 ليكن col {
+            console.print("§,§"(row, col))
+        }
+    }
+}

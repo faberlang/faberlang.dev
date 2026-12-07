@@ -1,0 +1,19 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt số total ← rút_gọn thông_qua tổng từ 1 … 4
+    đặt số sym_sum ← rút_gọn thông_qua tổng từ 1 … 4
+    đặt số prod ← rút_gọn thông_qua tích từ 1 … 4
+    đặt logic all_pos ← ∀ từ 1 … 4 đặt x ∴ x ≻ 0
+    đặt logic has_even ← ∃ từ 1 … 4 đặt x ∴ x % 2 ≡ 0
+
+    đặt danh_sách<số> xs ← [1, 2, 3, 4]
+    đặt số capped ← rút_gọn từ xs mang 0 như acc đặt v {
+        nếu acc + v ≻ 6 {
+            ngừng
+        }
+
+        trả acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

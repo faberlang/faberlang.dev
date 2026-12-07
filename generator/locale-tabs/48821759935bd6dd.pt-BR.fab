@@ -1,0 +1,13 @@
+importe de "norma:console"
+
+principal {
+    # a declaration
+    seja inteiro count ← 0
+    # another
+    seja texto name ← "Marcus"
+    # a generic
+    seja lista<inteiro> scores ← [1, 2, 3]
+    # a nullable
+    seja inteiro ∪ nenhum maybe ← nulo
+    console.out ⇇ "§ § § §\n"(count, name, scores, maybe)
+}

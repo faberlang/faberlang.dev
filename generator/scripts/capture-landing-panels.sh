@@ -86,7 +86,7 @@ cat > "${WORK}/demo/faber.toml" <<'TOML'
 [package]
 name = "demo"
 version = "0.1.0"
-edition = "2026"
+edition = "balbus"
 
 [paths]
 source = "src"
@@ -112,7 +112,7 @@ sed 's/^/  /' "${OUT}/program.out.txt"
 # own locale, so a panel that no longer parses fails the capture instead of
 # shipping.
 echo "reader locales:"
-for loc in en la th-TH zh-Hans zh-Hant vi ar hi; do
+for loc in en la ar de es fr hi pt-BR ru th-TH vi zh-Hans zh-Hant; do
     if [ "$loc" = "en" ]; then
         cp "${OUT}/program.fab" "${OUT}/locales/en.fab"
     else
@@ -169,7 +169,8 @@ for t in rust ts go swift; do
     fi
 done
 # The capability table on the page is parsed from `faber targets`, so it
-# cannot drift from the toolchain.
-"$FABER" targets > "${OUT}/targets/faber-targets.txt"
+# cannot drift from the toolchain. Strip any locally installed external plugin
+# rows (`plugin=...`) so host-specific paths never enter committed captures.
+"$FABER" targets | grep -v 'plugin=' > "${OUT}/targets/faber-targets.txt"
 echo "  faber targets: $(wc -l < "${OUT}/targets/faber-targets.txt" | tr -d ' ') rows"
 echo "captured to ${OUT}"

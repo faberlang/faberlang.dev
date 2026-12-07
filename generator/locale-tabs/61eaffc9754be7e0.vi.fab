@@ -1,0 +1,23 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt văn_bản[8] tag ← "hello"
+    đặt ascii plain ↤ "abc"
+    đặt ascii[8] code ↤ plain
+    đặt danh_sách<số, [1 … 4]> bounded ← [10, 20]
+    đặt lb8 raw ← [1, 2]
+
+    khả_biến danh_sách<số> xs ← [3, 1, 2]
+    xs.chèn(1, 9)
+    xs.hoánđổi(0, 1)
+    đặt số idx ← xs.chia_đôi(2)
+    đặt số ∪ hư_không pos ← xs.vị_trí(hàm (số v) thu_giữ → logic ∴ v ≡ 9)
+    đặt danh_sách<văn_bản> parts ← ["a", "b", "c"]
+    đặt văn_bản joined ← parts.nối("-")
+
+    đặt tập_hợp<số> s1 ↤ [1, 2]
+    đặt tập_hợp<số> s2 ↤ [1, 2, 3]
+    đặt logic is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.đầu_tiên(), raw.độ_dài(), idx, pos hoặc_nếu_rỗng (-1), joined, is_sub))
+}

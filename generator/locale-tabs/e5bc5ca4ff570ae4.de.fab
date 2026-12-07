@@ -1,0 +1,11 @@
+importiere aus "norma:console"
+
+start {
+    sei liste<ganzzahl, [4]> buf ← [1, 2, 3]
+    sei liste<ganzzahl, [4]> dup ← kopie buf
+    verweis liste<ganzzahl, [4]> view ← buf
+    console.print("§ §"(dup.länge(), view[0]))
+    änderbar liste<ganzzahl, [4]> moved ← eigen buf
+    moved.anhängen(4)
+    console.print("§"(moved.länge()))
+}

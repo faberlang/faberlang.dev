@@ -1,0 +1,60 @@
+импорт из "norma:console"
+
+перечисление Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+объединение Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+функция area(Forma f) → f64 {
+    сопоставь f {
+        случай Circulus пусть radius {
+            верни π * radius * radius
+        }
+        случай Rectangulum пусть latus, altum {
+            верни latus * altum
+        }
+    }
+}
+
+функция mixtura(Color a, Color b) → текст {
+    сопоставь a с b {
+        случай Ruber с Ruber {
+            верни "warm"
+        }
+        случай Viridis или Caeruleus с _ {
+            верни "cool"
+        }
+        случай _ с _ {
+            верни "mixed"
+        }
+    }
+}
+
+функция lege(текст ∪ запись<x: целое> v) → текст {
+    сопоставь v {
+        случай запись как r {
+            верни "§"(r.x)
+        }
+        случай _ {
+            верни "text"
+        }
+    }
+}
+
+начало {
+    пусть запись<x: целое> rec ← _ { x ← 7 }
+    console.print("§"(area(вариант Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

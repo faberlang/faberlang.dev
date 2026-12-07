@@ -15,18 +15,21 @@ itself — that lives with [statements](statements.html) — it is the shape
 on the left of each `case`: a literal, a type, a binding, or a
 destructured object or array.
 
-`and` joins patterns that must all hold; `or` offers alternatives.
-`let` / `mut` / `as` bind a name to what matched. `rest` keeps the
-leftover fields or elements. The same atoms appear when a union-typed
-value is read back out by member type.
+`with` joins patterns across multi-subject `match a with b`; `or` offers
+alternatives within a pattern. `let` / `mut` / `as` bind a name to what
+matched, and `?` discards a payload slot. `rest` keeps leftover fields or
+elements. The same atoms appear when a union-typed value is read back out
+by member type.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 ∪ string signum ← 7
 
     match signum {
-        case i32 let n { print "a number" }
-        case string let s { print "a text" }
+        case i32 let n { console.print("a number: §"(n)) }
+        case string let s { console.print("a text: §"(s)) }
     }
 }
 ```
@@ -40,6 +43,7 @@ page. The second column names the grammar rule the word belongs to.
 
 | Term | Grammar rule |
 |---|---|
+| `with` | `patterns` |
 | [`or`](/en-US/corpus/or.html) | `pattern` |
 | [`let`](/en-US/corpus/let.html), [`as`](/en-US/corpus/as.html), [`mut`](/en-US/corpus/mut.html) | `ut_pattern` |
 | [`as`](/en-US/corpus/as.html) | `pattern_binding` |

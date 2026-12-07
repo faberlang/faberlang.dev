@@ -1,0 +1,16 @@
+importar desde "norma:console"
+
+función applica((entero) captura → entero f, entero v) → entero {
+    devolver f(v)
+}
+
+función inc(entero x) estático → entero {
+    devolver x + 1
+}
+
+inicio {
+    sea entero offset ← 10
+    sea (entero) → entero pure_add ← función (entero x) → entero ∴ x + 2
+    sea (entero) captura → entero add_offset ← función (entero x) captura → entero ∴ x + offset
+    console.print("§ § §"(inc(1), pure_add(3), applica(add_offset, 5)))
+}

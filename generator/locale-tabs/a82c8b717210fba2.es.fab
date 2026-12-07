@@ -1,0 +1,19 @@
+importar desde "norma:console"
+
+función base() asíncrono → entero {
+    devolver 21
+}
+
+función forwarded() asíncrono → entero {
+    devolver esperar base()
+}
+
+función stream_one() asíncrono generador → entero {
+    ceder esperar base()
+}
+
+inicio asíncrono {
+    sea entero v ↢ forwarded()
+    sea _ ? ← stream_one()
+    console.print("§"(v))
+}

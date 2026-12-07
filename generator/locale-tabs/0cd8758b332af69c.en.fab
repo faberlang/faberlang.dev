@@ -1,0 +1,14 @@
+import from "norma:console"
+
+class Punctum {
+    let int x
+    let int y
+}
+
+main {
+    let _ p ← Punctum { x ← 1, y ← 2 }
+    let {x, y} ← p
+    let [primus, ?] ← [10, 20]
+    let int px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

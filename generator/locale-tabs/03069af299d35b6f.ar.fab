@@ -1,0 +1,26 @@
+استورد من "norma:console"
+
+دالة parse(نص raw) → عدد ⇥ نص {
+    إذا raw ≡ "" {
+        ارم "empty input"
+    }
+
+    أعد raw ↦ عدد ⊥ 0
+}
+
+دالة duplum(نص raw) → عدد ⇥ نص {
+    أعد parse(raw) * 2
+}
+
+بداية {
+    قابل_للتغيير عدد result ← 0
+
+    افعل {
+        result ← duplum("21")
+    }
+    التقط err {
+        console.warn_line(err)
+    }
+
+    console.print("§"(result))
+}

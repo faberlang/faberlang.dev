@@ -1,0 +1,14 @@
+आयात सेवन "norma:console"
+
+वर्ग Punctum {
+    बैठा संख्या x
+    बैठा संख्या y
+}
+
+आरंभ {
+    बैठा _ p ← Punctum { x ← 1, y ← 2 }
+    बैठा {x, y} ← p
+    बैठा [primus, ?] ← [10, 20]
+    बैठा संख्या px ← p.x
+    console.print("§ § § §"(x, y, primus, px))
+}

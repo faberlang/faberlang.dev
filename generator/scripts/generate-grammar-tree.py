@@ -89,7 +89,7 @@ FAMILIES: list[dict] = [
             import_field ex_field visibilitas_field nomen_field ut_field
             omnia_field importa_sugar import_target publica named_import wildcard_import
             selective_import import_value_binding entry_header incipit_stmt
-            incipiet_stmt probandum_decl probandum_body proba_stmt proba_modifier
+            probandum_decl probandum_body proba_stmt proba_modifier
             praepara_block
         """.split(),
     },
@@ -102,7 +102,7 @@ FAMILIES: list[dict] = [
         ),
         "ids": """
             binding_decl expr_stmt block_stmt const_init insere_expr fixum_decl
-            varia_decl figendum_decl sit_decl name_slot ref_decl array_destruct object_destruct functio_decl
+            varia_decl sit_decl name_slot ref_decl array_destruct object_destruct functio_decl
             kernel_decl kernel_mode
             param_list generic_params type_param_list size_param_list
             generic_param size_param generic_bound contract_ref
@@ -121,14 +121,14 @@ FAMILIES: list[dict] = [
         "slug": "annotations",
         "title": "Annotations & directives",
         "blurb": (
-            "The `@` annotation family: the generic shape, the accepted "
-            "legacy kernel annotation (`@ kernel`), compiler-lane (`@ radix`), and capability "
-            "(`@ call`) directives."
+            "The `@` annotation family: the generic shape, compiler directives "
+            "(`@ faber` and legacy `@ radix`), the accepted legacy kernel "
+            "annotation (`@ kernel`), and capability (`@ answer`) handlers."
         ),
         "ids": """
             annotation annotation_name braced_annotation annotation_field_list
             annotation_field annotation_sugar nucleum_annotation nucleum_sugar
-            nucleum_braced nucleum_modifier nucleum_tier nucleum_field_list nucleum_field
+            nucleum_braced nucleum_modifier nucleum_tier
             radix_annotation radix_directive ad_annotation nondum_annotation
             faber_annotation faber_directive faber_deprecated_directive
             faber_diagnostic_directive faber_diagnostic_target
@@ -167,8 +167,8 @@ FAMILIES: list[dict] = [
             itera_clause itera_binding apud_clause elige_stmt casu_elige_clause
             ceterum_clause discerne_stmt discriminants subject_path
             casu_variant_clause custodi_stmt si_guard_clause ex_stmt
-            extract_fields extract_field ceteri_field redde_stmt reddet_stmt
-            tacebit_stmt exspecta_stmt cede_stmt rumpe_stmt perge_stmt siste_stmt tacet_stmt adfirma_stmt
+            extract_fields extract_field ceteri_field redde_stmt
+            exspecta_stmt cede_stmt rumpe_stmt perge_stmt siste_stmt tacet_stmt adfirma_stmt
             requirit_stmt reice_stmt inc_dec_stmt nota_stmt fac_stmt fac_modifier
         """.split(),
     },
@@ -181,12 +181,12 @@ FAMILIES: list[dict] = [
             "collection and JSON forms."
         ),
         "ids": """
-            expression transfer sink_into value_marker assignment await_rhs place ternary aut_expr et_expr
+            expression transfer value_marker assignment await_rhs place ternary aut_expr et_expr
             equality equality_tail comparison format_expr bitwise_or_expr
             bitwise_xor_expr bitwise_and_expr shift_expr range_expr range_tail
             additive_expr multiplicative_expr vel_expr vel_rhs vel_range_tail
             unary_expr rounding_expr gradient_expr gradient_selection gradient_place cast_expr
-            conversio_expr conversio_tail interval_target via_clause inline_default call_expr
+            conversio_expr conversio_tail via_clause inline_default call_expr
             call_suffix member_suffix transpose_suffix optional_suffix
             non_null_suffix argument_list argument call_marker template_argument literal imaginary_suffix
             primary ad_expr ad_opener array_literal array_element_list
@@ -195,7 +195,7 @@ FAMILIES: list[dict] = [
             json_number finge_expr qualified_ident praefixum_expr scriptum_expr
             lege_expr reducta_expr carried_reducta_expr reducta_head reducta_source reducta_op reducta_group
             implied_range implied_range_tight unbounded_range
-            reducta_body reducta_identity sort_expr sort_direction sort_body
+            reducta_body sort_expr sort_direction sort_body
             filum_clause capta_expr group_key scan_expr scan_op scan_group
             scan_order_clause
         """.split(),
@@ -254,13 +254,15 @@ object to construct.
 
 The words on this page are the ones that give the file its shape. Imports
 bring a name in from another file or a library (`import from`). `main` is
-the ordinary entry; `async_main` is the one that may await. Tests are
+the ordinary entry; `main async` is the entry that may await. Tests are
 ordinary declarations in the same file — `describe` names a suite, `test`
 names a case — not a second language and not a second compilation target.
 
 A file that does one thing:
 
 ```faber locale=en
+import from "norma:console"
+
 fn salve(string nomen) → string {
     let string msg ← "Salve, §!"(nomen)
     return msg
@@ -268,11 +270,11 @@ fn salve(string nomen) → string {
 
 main {
     let string m ← salve("munde")
-    print m
+    console.print(m)
 }
 ```
 
-`faber check` accepts that file. `faber run` prints `Salve, munde!`.
+`faber check` accepts that file. `faber run` compiles and runs it via Cranelift JIT, printing `Salve, munde!`.
 
 Tests sit beside the code they exercise:
 
@@ -296,21 +298,24 @@ describe "saturate" {
     "declarations": """\
 A declaration introduces a name the rest of the file can use. Four binding
 words say how a name is bound: `let` is a fixed name, `mut` is re-pointable
-and writable, `ref` is re-pointable and read-only, and `const T X = e` is a
-compile-time fact. Every one writes its type slot, and `_` asks for
-inference. Functions, closures, and
-classes are declarations too — they name a callable or a type, and the
-fields and methods it holds.
+and writable, `ref` is a read-only reference/view on containers or classes,
+and `const T X = e` is a compile-time fact. Every declaration writes its
+type slot (`_` infers the type; `?` discards the name). Functions, `kernel`
+entries, closures, and classes are declarations too — they name a callable
+or a type, and the fields and methods it holds.
 
 The type always comes before the name: `i32 count`, never `count: i32`.
-`←` stores a value at run time. `=` is for a field's shape inside a
-literal, not for binding a local. Generic parameters (`<T>`), `implements`
-bounds, and the modifiers on a function (`async`, `throws`, `args`) belong
-here because they are part of how the name is declared.
+`←` stores a value at run time (and `↤` converts into a typed slot). `=`
+states compile-time facts (constants, type aliases, enum values, annotations).
+Generic parameters (`<T, size N, via P>`), `implements` bounds, and callable
+modifiers (`async`, `generator`, `pure`, `static`, `capture`) belong here
+because they are part of how the name is declared.
 
 A function and two bindings:
 
 ```faber locale=en
+import from "norma:console"
+
 fn divide(i32 a, i32 b) → i32 ∪ none {
     if b ≡ 0 then return null
     return a / b
@@ -320,7 +325,7 @@ main {
     let i32 seven ← 7
     mut i32 n ← 3
     n ← n + 1
-    print divide(seven, n)
+    console.print("§"(divide(seven, n)))
 }
 ```
 
@@ -328,6 +333,8 @@ A class names its fields the same way. Methods are functions on the class;
 `self` is the instance:
 
 ```faber locale=en
+import from "norma:console"
+
 class Span {
     let f64 low
     let f64 high
@@ -338,8 +345,8 @@ class Span {
 }
 
 main {
-    let Span bytes ← Span { low = 0.0, high = 255.0 }
-    print bytes.contains(128.0)
+    let Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.contains(128.0)))
 }
 ```
 """,
@@ -351,9 +358,11 @@ lane, or capability applies.
 
 The generic shape is `@` plus a name, optionally with fields in braces.
 `@ public` marks a function an importer can see. `@ cli` names the binary
-a package produces. The same family covers `@ radix`, `@ call`, and the
-accepted legacy kernel annotation `@ kernel` — specialized directives most
-source meets later. The table below lists the words those directives use.
+a package produces. The same family covers `@ faber` (compiler directives
+such as `lane`, `backward`, `deprecated`, and `allow`/`deny`; `@ radix` is
+the deprecated compatibility spelling), `@ answer` (capability route
+handlers), and the accepted legacy kernel annotation `@ kernel`. The table
+below lists the words those directives use.
 
 ```faber locale=en
 @ public
@@ -365,12 +374,14 @@ fn saluta(string nomen) → string {
 A command-line entry uses the same `@` shape above `main args`:
 
 ```faber locale=en
+import from "norma:console"
+
 @ cli { name = "echo" }
 @ description "Prints text"
 @ operand { rest = true, type = string, binding = words }
 main args argv {
     for from argv.words let word {
-        print word
+        console.print(word)
     }
 }
 ```
@@ -385,22 +396,22 @@ set of named constants, `union` is a tagged choice with variants, and
 
 Absence is a union, not a question mark. A missing integer is
 `i32 ∪ none`; the missing value is `null`. There is no `i32?`. Widths are
-bare markers — `i32`, `f32` — written in type position.
+bare markers (`i32`, `f32`, `b8`, `d64`, `cf32`) or parameterized forms
+(`signed[W]`, `unsigned[W]`, `bits[W]`, `float[E, M]`, `decimal[W, S]`),
+and bounded capacities use brackets (`string[N]`, `list<T, [N]>`).
 
 Everyday types, type first:
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let string name ← "Marcus"
     let i32 age ← 30
     let bool flag ← true
     let list<i32> nums ← [1, 2, 3]
     let i32 ∪ none missing ← null
-    print name
-    print age
-    print flag
-    print nums
-    print missing
+    console.print("§ (§) flag=§ nums=§ missing=§"(name, age, flag, nums, missing))
 }
 ```
 
@@ -408,14 +419,15 @@ A `type` alias is a transparent name. It does not create a new kind of
 value:
 
 ```faber locale=en
+import from "norma:console"
+
 type Signum = i32
 type Nomina = list<string>
 
 main {
     let Signum signum ← 42
     let Nomina sodales ← ["Gaius", "Lucius"]
-    print signum
-    print sodales
+    console.print("§ §"(signum, sodales))
 }
 ```
 """,
@@ -423,42 +435,47 @@ main {
 A statement is a step the program takes. This family is how control
 moves: `if` / `elif` / `else` choose a branch, `while` repeats while a
 condition holds, `for` walks a collection or a range, `switch` selects an
-arm by value, and `match` exhausts the variants of a union.
+arm by value, and `match` exhausts a closed set (unions, enums, variants).
 
-`then` lets a branch be a single statement instead of a block — a common
-way to write an early `return`. `guard` groups those checks at the top of
+`then` lets a branch be a single statement instead of a block, and `∴ expr`
+is shorthand for `then return expr`. `guard` groups checks at the top of
 a function. `return` leaves a function; `break` and `continue` leave or
-skip a loop; `pass` is the explicit empty body. `assert` and `panic` are
-diagnostics. `require` and `reject` are the one-line throws; they need an
-error channel, which lives on the [error channel](errors.html) page.
+skip a loop; `stop` exits a carried reduction; `pass` is the explicit empty
+body. `assert` and `panic` are diagnostics. `require` and `reject` are
+one-line throws; they need an error channel, which lives on the
+[error channel](errors.html) page.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 score ← 85
     if score ≽ 90 {
-        print "A"
+        console.print("A")
     }
     elif score ≽ 80 {
-        print "B"
+        console.print("B")
     }
     else {
-        print "C"
+        console.print("C")
     }
     let list<i32> nums ← [1, 2, 3]
     for from nums let item {
-        print item
+        console.print("§"(item))
     }
     mut i32 n ← 0
     while n ≺ 2 {
         n ← n + 1
     }
-    print n
+    console.print("§"(n))
 }
 ```
 
 `switch` picks the first matching value. `default` is the fallback:
 
 ```faber locale=en
+import from "norma:console"
+
 fn describe(i32 value) → string {
     switch value {
         case 1 { return "one" }
@@ -468,7 +485,7 @@ fn describe(i32 value) → string {
 }
 
 main {
-    print describe(2)
+    console.print(describe(2))
 }
 ```
 """,
@@ -478,13 +495,16 @@ assignment at the root, then `or` and `and`, then comparison and
 arithmetic, then calls, members, and the literals — numbers, strings,
 `true` / `false` / `null`, lists, tuples, and inline JSON.
 
-`←` stores a value at run time. `and` / `or` / `not` are the boolean
-words. `coalesce` is the nullish default: if the left side is `null`, the
-value is the right side. A `"…"` literal with `§` holes is a template;
-the parentheses after it supply the arguments, which is not a function
-call.
+`←` stores a value at run time, `↤` converts into a typed destination, and
+`⇇` writes in place into tensor storage or a `Sink<T>`. `and` / `or` / `not`
+are the boolean words, and `c ✓ a ✗ b` is the value conditional. `coalesce`
+is the nullish default: if the left side is `null`, the value is the right
+side. A `"…"` (or `«…»`) literal with `§` holes is a template; the
+parentheses after it supply the arguments, which is not a function call.
 
 ```faber locale=en
+import from "norma:console"
+
 fn greet(string nomen) → string {
     return "Salve, §!"(nomen)
 }
@@ -492,19 +512,21 @@ fn greet(string nomen) → string {
 main {
     let i32 a ← 7
     let i32 b ← 2
-    print a / b
-    print a ≽ b and b ≢ 0
-    print greet("munde")
+    console.print("§"(a / b))
+    console.print("§"(a ≽ b and b ≢ 0))
+    console.print(greet("munde"))
 }
 ```
 
 `coalesce` fills in a missing value:
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 ∪ none missing ← null
     let i32 n ← missing coalesce 0
-    print n
+    console.print("§"(n))
 }
 ```
 """,
@@ -514,18 +536,21 @@ itself — that lives with [statements](statements.html) — it is the shape
 on the left of each `case`: a literal, a type, a binding, or a
 destructured object or array.
 
-`and` joins patterns that must all hold; `or` offers alternatives.
-`let` / `mut` / `as` bind a name to what matched. `rest` keeps the
-leftover fields or elements. The same atoms appear when a union-typed
-value is read back out by member type.
+`with` joins patterns across multi-subject `match a with b`; `or` offers
+alternatives within a pattern. `let` / `mut` / `as` bind a name to what
+matched, and `?` discards a payload slot. `rest` keeps leftover fields or
+elements. The same atoms appear when a union-typed value is read back out
+by member type.
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 ∪ string signum ← 7
 
     match signum {
-        case i32 let n { print "a number" }
-        case string let s { print "a text" }
+        case i32 let n { console.print("a number: §"(n)) }
+        case string let s { console.print("a text: §"(s)) }
     }
 }
 ```
@@ -540,10 +565,13 @@ value.
 
 `throw if` is the guarded form. `require` and `reject` (listed with
 [statements](statements.html)) compile to the same idea: throw when a
-condition fails, or when it holds. A call to a `⇥` function sits inside
-an active `do` / `catch` (or another statement that carries `catch`).
+condition fails, or when it holds. A call to a `⇥` function handles failure
+with `⊥ default`, a local `do` / `catch`, `trap { … }`, or an enclosing
+`⇥` function.
 
 ```faber locale=en
+import from "norma:console"
+
 fn divide(i32 a, i32 b) → i32 ⇥ string {
     if b ≡ 0 {
         throw "division by zero"
@@ -553,10 +581,11 @@ fn divide(i32 a, i32 b) → i32 ⇥ string {
 
 main {
     do {
-        print divide(7, 2)
+        let i32 q ← divide(7, 2)
+        console.out ⇇ "§\\n"(q)
     }
     catch err {
-        print err
+        console.out ⇇ "§\\n"(err)
     }
 }
 ```
@@ -578,13 +607,13 @@ shapes, not the vocabulary of the language. A short program that is
 mostly those tokens:
 
 ```faber locale=en
+import from "norma:console"
+
 main {
     let i32 narrow ← 7 ∷ i32
     let f32 single ← 1.5 ∷ f32
     let string name ← "Marcus"
-    print name
-    print narrow
-    print single
+    console.print("§ § §"(name, narrow, single))
 }
 ```
 """,
@@ -872,18 +901,25 @@ def load_english_projection(pack_path: Path) -> dict[str, str]:
             projection[key] = value
     if not doc.get("keywords"):
         raise SystemExit(f"generate-grammar-tree: no [keywords] table in {pack_path}")
-    # generate-grammar also promotes the null *type* row under the `nihil` key.
-    nihil = doc.get("types", {}).get("nihil")
-    if isinstance(nihil, str) and nihil:
-        projection["nihil"] = nihil
+    # Preserve type spellings when a key exists in both [types] and [keywords]
+    # (`nihil` -> `none`, `ratio` -> `record`, `cursor` -> `cursor`).
+    types_table = doc.get("types", {})
+    for key in ("nihil", "ratio"):
+        val = types_table.get(key)
+        if isinstance(val, str) and val:
+            projection[key] = val
     return projection
 
 
-def project_rhs(rhs: str, projection: dict[str, str]) -> str:
+def project_rhs(rhs: str, projection: dict[str, str], pid: str = "") -> str:
     """Project single-quoted Latin literals to their English reader spellings."""
 
     def repl(match: re.Match) -> str:
         inner = match.group(1)
+        # In `radix_directive`, `'in'` is the English domain-membership word
+        # (`type T in i32 f64`), not the Latin mutability keyword `in` -> `mut`.
+        if pid == "radix_directive" and inner == "in":
+            return "'in'"
         return f"'{projection[inner]}'" if inner in projection else match.group(0)
 
     return re.sub(r"'([^']*)'", repl, rhs)
@@ -914,15 +950,28 @@ def resolve_term(
     projection: dict[str, str],
     canonical: set[str],
     aliases: dict[str, str],
-) -> tuple[str, str] | None:
-    """Return (english spelling, canonical slug) when the term page exists."""
+    pid: str = "",
+) -> tuple[str, str | None] | None:
+    """Return (english spelling, canonical slug or None).
+
+    Keywords that have a canonical corpus page link to it; keywords without a
+    corpus page still appear as plain code spans so grammar productions are not
+    silently dropped from the Terms table.
+    """
+    if pid == "radix_directive" and latin == "in":
+        return "in", None
     english = projection.get(latin)
     if english is None:
         return None
-    slug = aliases.get(english, english)
+    # Avoid cross-language alias collisions: Latin `pro` projects to English
+    # `per` (grouping), whereas Latin `per` is a corpus alias for `step`.
+    if latin == "pro" and english == "per":
+        slug = "per" if "per" in canonical else None
+        return english, slug
+    slug = aliases.get(latin, aliases.get(english, english))
     if slug in canonical and SAFE_SLUG.match(slug):
         return english, slug
-    return None
+    return english, None
 
 
 def check_partition(productions: list[tuple[int, str, str]]) -> None:
@@ -981,12 +1030,19 @@ def render_family(
     term_rows: list[str] = []
     for number, pid, rhs in selected:
         terms: list[str] = []
+        seen_terms: set[str] = set()
         for latin in keywords.get(pid, []):
-            resolved = resolve_term(latin, projection, canonical, aliases)
+            resolved = resolve_term(latin, projection, canonical, aliases, pid)
             if resolved is None:
                 continue
             english, slug = resolved
-            terms.append(f"[`{english}`](/en-US/corpus/{slug}.html)")
+            if english in seen_terms:
+                continue
+            seen_terms.add(english)
+            if slug is not None:
+                terms.append(f"[`{english}`](/en-US/corpus/{slug}.html)")
+            else:
+                terms.append(f"`{english}`")
         if terms:
             term_rows.append(f"| {', '.join(terms)} | `{pid}` |")
 
@@ -1024,7 +1080,7 @@ def render_agent_page(
     lines: list[str] = []
     for number, pid, rhs in sorted(productions, key=lambda item: item[0]):
         lines.append(f"# [{number:03d}] {pid}")
-        lines.append(f"{pid} ::= {project_rhs(rhs, projection)}".rstrip())
+        lines.append(f"{pid} ::= {project_rhs(rhs, projection, pid)}".rstrip())
     return AGENT_PAGE_TEMPLATE.format(productions="\n".join(lines))
 
 

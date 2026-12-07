@@ -1,0 +1,10 @@
+start {
+    sei i32 narrow ← 7 ∷ i32
+    sei u64 wide ← 255 ∷ u64
+    sei f32 single ← 1.5 ∷ f32
+    sei u128 big ← 1000000
+    sei _ ? ← narrow
+    sei _ ? ← wide
+    sei _ ? ← single
+    sei _ ? ← big
+}

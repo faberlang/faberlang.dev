@@ -1,0 +1,23 @@
+匯入 取自 "norma:console"
+
+入口 {
+    設為 文字[8] tag ← "hello"
+    設為 ascii plain ↤ "abc"
+    設為 ascii[8] code ↤ plain
+    設為 列表<整數, [1 … 4]> bounded ← [10, 20]
+    設為 lb8 raw ← [1, 2]
+
+    可變 列表<整數> xs ← [3, 1, 2]
+    xs.插入(1, 9)
+    xs.對調(0, 1)
+    設為 整數 idx ← xs.二分(2)
+    設為 整數 ∪ 無 pos ← xs.位置(函式 (整數 v) 截獲 → 布林 ∴ v ≡ 9)
+    設為 列表<文字> parts ← ["a", "b", "c"]
+    設為 文字 joined ← parts.連接("-")
+
+    設為 副本<整數> s1 ↤ [1, 2]
+    設為 副本<整數> s2 ↤ [1, 2, 3]
+    設為 布林 is_sub ← s1 ⊂ s2
+
+    console.print("§ § § § § § § §"(tag, code, bounded.第一個(), raw.長度(), idx, pos 或取 (-1), joined, is_sub))
+}

@@ -1,0 +1,11 @@
+nhập từ "norma:console"
+
+bắt_đầu {
+    đặt danh_sách<số, [4]> buf ← [1, 2, 3]
+    đặt danh_sách<số, [4]> dup ← sao_chép buf
+    ra danh_sách<số, [4]> view ← buf
+    console.print("§ §"(dup.độ_dài(), view[0]))
+    khả_biến danh_sách<số, [4]> moved ← sở_hữu buf
+    moved.nối_đuôi(4)
+    console.print("§"(moved.độ_dài()))
+}

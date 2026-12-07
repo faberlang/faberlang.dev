@@ -1,0 +1,7 @@
+import from "norma:console"
+
+main {
+    let i32 narrow ← 7
+    let int widened ← narrow ∷ int
+    console.print("§"(widened))
+}

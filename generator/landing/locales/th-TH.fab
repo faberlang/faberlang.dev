@@ -1,3 +1,5 @@
+นำเข้า ออก "norma:console"
+
 ชนิด Span {
     กำหนด f64 low
     กำหนด f64 high
@@ -11,13 +13,13 @@
     }
 }
 
-ฟังก์ชัน choose<T>(ตรรกะ first, T a, T b) → T {
-    คืน first ✓ a ✗ b
+ฟังก์ชัน choose<T>(ตรรกะ first, T left, T right) → T {
+    คืน เมื่อ first ดังนั้น left มิฉะนั้น right
 }
 
 เริ่ม {
-    กำหนด Span bytes ← Span { low = 0.0, high = 255.0 }
-    บันทึก bytes.center()
-    บันทึก choose(bytes.contains(300.0), "inside", "outside")
-    บันทึก -7 / 2
+    กำหนด Span bytes ← Span { low ← 0.0, high ← 255.0 }
+    console.print("§"(bytes.center()))
+    console.print("§"(choose(bytes.contains(300.0), "inside", "outside")))
+    console.print("§"(-7 / 2))
 }

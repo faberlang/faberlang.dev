@@ -1,0 +1,16 @@
+importar desde "norma:console"
+
+función divide(entero a, entero b) → entero ⇥ texto {
+    si b ≡ 0 {
+        lanzar "division by zero"
+    }
+
+    devolver a / b
+}
+
+inicio {
+    sea entero safe ← divide(10, 0) ⊥ 0
+    sea entero ∪ nada maybe ← nulo
+    sea entero present ← maybe suplir 42
+    console.print("§ §"(safe, present))
+}

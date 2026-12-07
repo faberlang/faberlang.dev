@@ -1,137 +1,183 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Reader locale is a property of the compiler, not a translation of this site. English is the one maintained prose language; a reader locale changes the code s..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Reader locales — Faber"><meta property="og:description" content="Reader locale is a property of the compiler, not a translation of this site. English is the one maintained prose language; a reader locale changes the code s..."><meta property="og:url" content="https://faberlang.dev/en-US/language/reader-locales.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/reader-locales.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Reader locales — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/overview.html">Overview</a></li><li><details class="nav-branch"><summary>Behavior</summary><ul><li><a href="/en-US/language/behavior/type-first.html">Types before names</a></li><li><a href="/en-US/language/behavior/glyph-law.html">The glyph law</a></li><li><a href="/en-US/language/behavior/numeric-widths.html">Math in the ether</a></li><li><a href="/en-US/language/behavior/sealed-locales.html">Sealed reader locales</a></li><li><a href="/en-US/language/behavior/packages.html">A program is a package</a></li><li><a href="/en-US/language/behavior/errors-and-tests.html">Errors as values, tests as declarations</a></li></ul></details></li><li><details class="nav-branch"><summary>Grammar</summary><ul><li><a href="/en-US/reference/grammar.html">Grammar overview</a></li><li><a href="/en-US/reference/grammar/program.html">Programs, regions &amp; imports</a></li><li><a href="/en-US/reference/grammar/declarations.html">Declarations &amp; bindings</a></li><li><a href="/en-US/reference/grammar/annotations.html">Annotations &amp; directives</a></li><li><a href="/en-US/reference/grammar/types.html">Types &amp; contracts</a></li><li><a href="/en-US/reference/grammar/statements.html">Statements &amp; control flow</a></li><li><a href="/en-US/reference/grammar/expressions.html">Expressions &amp; operators</a></li><li><a href="/en-US/reference/grammar/patterns.html">Patterns &amp; destructuring</a></li><li><a href="/en-US/reference/grammar/errors.html">Error channel</a></li><li><a href="/en-US/reference/grammar/lexical.html">Lexical structure &amp; glyphs</a></li></ul></details></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li></ul><div class="side-h">Targets</div><ul class="nav"><li><a href="/en-US/targets/">All targets</a></li><li><details class="nav-branch"><summary>Application · HIR</summary><ul><li><a href="/en-US/targets/rust.html">Rust</a></li><li><a href="/en-US/targets/ts.html">TypeScript</a></li><li><a href="/en-US/targets/go.html">Go</a></li><li><a href="/en-US/targets/faber.html">Faber</a></li></ul></details></li><li><details class="nav-branch"><summary>Systems · MIR</summary><ul><li><a href="/en-US/targets/llvm-text.html">LLVM IR</a></li><li><a href="/en-US/targets/wasm-text.html">WebAssembly text</a></li></ul></details></li><li><details class="nav-branch"><summary>Device · GPU</summary><ul><li><a href="/en-US/targets/metal-text.html">Metal</a></li><li><a href="/en-US/targets/wgsl-text.html">WGSL</a></li></ul></details></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Reader locales</div><ul class="nav"><li><a href="/en-US/language/reader-locales.html" class="active">Reader locales</a></li><li><a href="/en-US/language/locales/keywords.html">Keyword reference</a></li><li><a href="/en-US/language/locales/examples.html">Locale examples</a></li><li><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></li></ul><div class="side-h">Libraries</div><ul class="nav"><li><a href="/en-US/libraries/norma.html">Norma — stdlib</a></li><li><a href="/en-US/libraries/triga.html">Triga — graphics</a></li><li><a href="/en-US/libraries/gradus.html">Gradus — autograd</a></li><li><a href="/en-US/libraries/tela.html">Tela — views</a></li><li><a href="/en-US/libraries/inferentia.html">Inferentia — inference</a></li><li><a href="/en-US/libraries/corpus.html">The corpus</a></li></ul><div class="side-h">Internals</div><ul class="nav"><li><a href="/en-US/compiler/">Compiler overview</a></li><li><a href="/en-US/compiler/hir.html">HIR</a></li><li><a href="/en-US/compiler/mir.html">MIR</a></li><li><a href="/en-US/compiler/adding-a-target.html">Adding a target</a></li><li><a href="/en-US/compiler/documentation-standard.html">Documentation standard</a></li></ul></aside><main id="main-content"><h1>Reader locales</h1><div class="content"><p>Reader locale is a property of the compiler, not a translation of this site.
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Reader locale is a property of the compiler, not a translation of this site. English is the one maintained prose language; a reader locale changes the code s..."><meta name="theme-color" content="#e8e5db" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)"><meta property="og:site_name" content="Faber"><meta property="og:type" content="website"><meta property="og:title" content="Reader locales — Faber"><meta property="og:description" content="Reader locale is a property of the compiler, not a translation of this site. English is the one maintained prose language; a reader locale changes the code s..."><meta property="og:url" content="https://faberlang.dev/en-US/language/reader-locales.html"><meta property="og:locale" content="en_US"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23ff5a2c'/%3E%3Cpath%20d='M46%2032H19M31%2019L18%2032L31%2045'%20fill='none'%20stroke='%230a0c0f'%20stroke-width='6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="canonical" href="https://faberlang.dev/en-US/language/reader-locales.html"><link rel="alternate" type="text/plain" href="/llms.txt" title="Agent index"><link rel="alternate" type="text/markdown" href="/agents/index.md" title="Agent guide"><link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills"><title>Reader locales — Faber</title><link rel="stylesheet" href="/speculum.css"><script src="/faber-search.js" defer></script><script src="/faber-demo-tabs.js" defer></script><script src="/faber-instrument.js" defer></script></head><body class="docs has-toc"><a href="#main-content" class="skip-link">Skip to content</a><div class="renderbar"><div class="in"><a class="portal-home" href="/porta/" title="porta · all languages" aria-label="porta · all languages"><span class="portal-mark" aria-hidden="true">←</span></a><span class="lbl">Rendering</span><a class="loclink" href="/porta/" title="porta · change language" aria-label="porta · change language">en-US</a><span class="searchbox" data-search hidden><input type="search" placeholder="keyword..." aria-label="Search keywords" autocomplete="off" spellcheck="false"></span><nav class="machine-links" aria-label="Machine documentation"><a href="/llms.txt">/llms.txt</a><a href="/agents/index.md">/agents</a><a href="/.well-known/agent-skills/index.json">/skills</a><a href="/install.md">install</a></nav></div></div><div class="fl-banner" role="status"><p><strong>Experimental through version 1.</strong> Version 0 was alpha. This is the first language release: the interface is relatively stable, not frozen. Nothing is promised stable until version 2.</p></div><div class="page"><aside><a class="brand" href="/en-US/"><span class="brand-mark" aria-hidden="true">←</span><span class="brand-text"><span class="brand-name">Faber</span><span class="brand-tag">language docs</span></span></a><div class="side-h">Start</div><ul class="nav"><li><a href="/en-US/">Site index</a></li><li><a href="/en-US/start/">Start here</a></li><li><a href="/en-US/releases/">Releases</a></li></ul><div class="side-h">The Language</div><ul class="nav"><li><a href="/en-US/language/">Language guide</a></li><li><a href="/en-US/language/overview.html">Overview</a></li><li><a href="/en-US/reference/grammar.html">Grammar</a></li><li><a href="/en-US/cheatsheet/">Cheat sheet</a></li><li><a href="/en-US/corpus/az.html">Terms A–Z</a></li><li><a href="/en-US/language/reader-locales.html" class="active">Reader locales</a></li></ul><div class="side-h">Toolchain &amp; Targets</div><ul class="nav"><li><a href="/en-US/toolchain/">Toolchain &amp; CLI</a></li><li><a href="/en-US/targets/">Targets</a></li><li><a href="/en-US/toolchain/target-matrix.html">Target matrix</a></li></ul><div class="side-h">Ecosystem &amp; Internals</div><ul class="nav"><li><a href="/en-US/libraries/">Libraries &amp; proofs</a></li><li><a href="/en-US/compiler/">Compiler internals</a></li><li><a href="/en-US/reference/">Reference &amp; design</a></li><li><a href="/en-US/open-source.html">Open source</a></li></ul></aside><main id="main-content"><h1>Reader locales</h1><div class="content"><p>Reader locale is a property of the compiler, not a translation of this site.
 English is the one maintained prose language; a reader locale changes the
-<strong>code surface</strong> — the keywords, type names, and diagnostic text the compiler
-reads and writes. The retired <code>/{locale}/</code> URL trees redirect here and to the
-English pages. This page is the hub of that feature; the pages below carry the
-reference data.</p><div class="table-scroll"><table><thead><tr><th>Page</th><th>What it holds</th></tr></thead><tbody><tr><td><a href="/en-US/language/locales/keywords.html">Keyword reference</a></td><td>index of the per-language mapping pages, plus the pack legend</td></tr><tr><td><a href="/en-US/language/locales/examples.html">Locale examples</a></td><td>one program shown in all eight surfaces</td></tr><tr><td><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></td><td>one compiler failure printed in each language</td></tr><tr><td><a href="/en-US/language/locales/la.html">Latin</a> · <a href="/en-US/language/locales/ar.html">العربية</a> · <a href="/en-US/language/locales/hi.html">हिन्दी</a> · <a href="/en-US/language/locales/th-TH.html">ไทย</a> · <a href="/en-US/language/locales/vi.html">Tiếng Việt</a> · <a href="/en-US/language/locales/zh-Hans.html">简体中文</a> · <a href="/en-US/language/locales/zh-Hant.html">繁體中文</a></td><td>per-language mapping (English \| Latin \| language), native name, and script notes</td></tr></tbody></table></div><p>The reference tables are generated from the eight reader packs themselves, so
-they cannot drift from the compiler by hand.</p><h2 id="reader-locale">Reader locale<a class="anchor" href="#reader-locale">#</a></h2><p>Reader locale is Faber's system for rendering source code, compiler diagnostics,
+<strong>code surface</strong> — the keywords, type names, intrinsic method names, and
+diagnostic text the compiler reads and writes. The retired <code>/{locale}/</code> URL
+trees redirect here and to the English pages. This page is the hub of that
+feature; the pages below carry the reference data.</p><div class="table-scroll"><table><thead><tr><th>Page</th><th>What it holds</th></tr></thead><tbody><tr><td><a href="/en-US/language/locales/keywords.html">Keyword reference</a></td><td>index of the per-language mapping pages, plus the pack legend</td></tr><tr><td><a href="/en-US/language/locales/examples.html">Locale examples</a></td><td>one program shown across all thirteen surfaces</td></tr><tr><td><a href="/en-US/language/locales/diagnostics.html">Diagnostics by locale</a></td><td>one compiler failure printed in each language</td></tr><tr><td><a href="/en-US/language/locales/la.html">Latin</a> · <a href="/en-US/language/locales/ar.html">العربية</a> · <a href="/en-US/language/locales/de.html">Deutsch</a> · <a href="/en-US/language/locales/es.html">Español</a> · <a href="/en-US/language/locales/fr.html">Français</a> · <a href="/en-US/language/locales/hi.html">हिन्दी</a> · <a href="/en-US/language/locales/pt-BR.html">Português</a> · <a href="/en-US/language/locales/ru.html">Русский</a> · <a href="/en-US/language/locales/th-TH.html">ไทย</a> · <a href="/en-US/language/locales/vi.html">Tiếng Việt</a> · <a href="/en-US/language/locales/zh-Hans.html">简体中文</a> · <a href="/en-US/language/locales/zh-Hant.html">繁體中文</a></td><td>per-language mapping (English \| Latin \| language), native name, and script notes</td></tr></tbody></table></div><p>The reference tables are generated directly from the thirteen reader packs.</p><h2 id="reader-locale">Reader locale<a class="anchor" href="#reader-locale">#</a></h2><p>Reader locale is Faber's system for rendering source code, compiler diagnostics,
 and language keywords in the reader's human language — without forking the
 semantics. A Thai programmer can read and write Faber source with Thai keywords,
-receive compiler errors in Thai, and collaborate through the same HIR as a Latin
-or Chinese user. The mechanism that localises code from Latin to Thai is the
-same mechanism that emits code to Rust: <code>HIR → surface</code> — neither is
-privileged.</p><h3 id="problem">Problem<a class="anchor" href="#problem">#</a></h3><p>Large language models have localised the <strong>conversation</strong> around programming —
+receive compiler errors in Thai, and collaborate through the same HIR as an
+English, Latin, German, or Chinese user. The mechanism that localises code from
+English to Thai is the same mechanism that emits code to Rust: <code>HIR → surface</code>
+— neither is privileged.</p><h3 id="problem">Problem<a class="anchor" href="#problem">#</a></h3><p>Large language models have localised the <strong>conversation</strong> around programming —
 a Thai computer scientist can ask an LLM for help in Thai — but not the durable
 <strong>artifact</strong>. The generated code, APIs, compiler errors, and documentation
 remain English-shaped. English proficiency becomes a gate to computer science,
 not merely to conversation.</p><p>Reader locale is the design response: the language a human uses to <em>understand</em>
-Faber — source, diagnostics, and optionally stdlib spellings — without English as
-a prerequisite. It is not application internationalisation (complete string-matrix
-coverage). It is reader dialect support: opt-in, partial packs over a semantic core
+Faber — source, diagnostics, and embedded standard-library member spellings —
+without English as a prerequisite. It is not application internationalisation.
+It is reader dialect support: complete, sealed packs over a single semantic core
 that does not fork.</p><blockquote><p><strong>Product thesis:</strong> English should not be the required review language for
 software intent. LLMs have localised the conversation around programming;
-reader locale localises the durable artifact.</p></blockquote><h3 id="how">How it works<a class="anchor" href="#how">#</a></h3><p>A reader-locale pack maps Faber keywords, primitive type spellings, and
-diagnostic templates into a target language. Packs are TOML files with three
-tables:</p><ul><li><code>[keywords]</code> — maps keyword names to their localised spellings</li><li><code>[types]</code> — maps primitive type names to localised spellings</li><li><code>[diagnostics.*]</code> — maps diagnostic codes to localised message templates</li><li><code>[llm]</code> — system prompt snippets and exemplars for LLM code generation</li></ul><p>The compiler validates packs against a generated Latin scaffold — every keyword
-and type must have a defined spelling or explicitly inherit from Latin.
-Missing rows produce visible fallback rather than silent gaps.</p><p>Select a locale at the command line or in <code>faber.toml</code>:</p><pre class="faber-code"><code class="lang-text">faber check --locale th-TH program.fab</code></pre><pre class="faber-code"><code class="lang-toml"><span class="tok-co"># faber.toml</span>
+reader locale localises the durable artifact.</p></blockquote><h3 id="how">How it works<a class="anchor" href="#how">#</a></h3><p>A reader-locale pack is a <code>pack.toml</code> file (<code>schema_version = 2</code>) containing
+six tables:</p><ul><li><code>[pack]</code> — metadata (locale identifier, display name, script, direction)</li><li><code>[keywords]</code> — maps canonical Latin keyword identities to the pack's spellings</li><li><code>[types]</code> — maps primitive and built-in type identities to the pack's spellings</li><li><code>[intrinsics]</code> — maps built-in method and intrinsic identities to the pack's spellings</li><li><code>[diagnostics.*]</code> — maps flat <code>[EWI]nnnn</code> diagnostic codes to localised message and help templates</li><li><code>[llm]</code> — system prompt guidance and exemplars for LLM code generation</li></ul><p><strong>Sealed surfaces, no fallback:</strong> <code>en</code> is the product default for untagged
+files, packages, stdin, and <code>fsh</code> / <code>faber shell</code>. Every surface is <strong>sealed</strong>
+against every other: the parser accepts <em>only</em> the active pack's spellings for
+keywords, types, values, and translated members. There is no Latin fallback on
+parse — writing a Latin type like <code>string</code> in an <code>en</code> file reports <code>E0438</code> and
+names the active pack's spelling (<code>string</code>). A Latin file must explicitly declare
+<code>locale = &quot;la&quot;</code> in its frontmatter or manifest (or pass <code>--locale la</code>).</p><p>Select a locale per file, in <code>faber.toml</code>, or at the command line:</p><pre class="faber-code"><code class="lang-toml"><span class="tok-co"># At the top of a .fab file</span>
++++ toml
+<span class="tok-an">locale</span> = <span class="tok-st">"th-TH"</span>
++++ faber</code></pre><pre class="faber-code"><code class="lang-toml"><span class="tok-co"># faber.toml</span>
 <span class="tok-kw">[locale]</span>
-<span class="tok-an">locale</span> = <span class="tok-st">"zh-Hans"</span></code></pre><p>The message language for diagnostics is independent of the code locale and is
-selected with <code>--diagnostics-locale &lt;locale&gt;</code>.</p><h4 id="what-localises">What localises and what does not<a class="anchor" href="#what-localises">#</a></h4><div class="table-scroll"><table><thead><tr><th>Layer</th><th>In the HIR?</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keywords, types, paired phrases</td><td>Yes</td><td>Lossless across all renderings</td></tr><tr><td>Glyphs <code>← → ∴ ≡ ∪ ⇥</code></td><td>Yes (invariant)</td><td>Identical in every rendering</td></tr><tr><td>Type-first structure</td><td>Yes</td><td>Identical in every rendering</td></tr><tr><td>Numerals</td><td>—</td><td>ASCII only in all locales</td></tr><tr><td>Comments</td><td>No</td><td>Out of compiler scope; LLM-mediated, opt-in</td></tr><tr><td>Identifier names</td><td>No</td><td>Preserved byte-for-byte</td></tr><tr><td>Stdlib spellings</td><td>No</td><td>Per-locale overlay</td></tr></tbody></table></div><p>The critical architectural guarantee: any locale surface can become any other,
-including Latin, at any time. A localised Faber file is never a trap because
-it is never the only form the code can take. <code>faber convert --to la</code>
-re-emits a file on the Latin surface.</p><h3 id="locales">Shipped packs<a class="anchor" href="#locales">#</a></h3><p>Eight packs ship with Radix today:</p><div class="table-scroll"><table><thead><tr><th>Code</th><th>Language</th><th>Script</th><th>Status</th></tr></thead><tbody><tr><td><code>la</code></td><td>Latina (Latin)</td><td>Latin</td><td><strong>Identity pack</strong></td></tr><tr><td><code>en</code></td><td>English</td><td>Latin</td><td><strong>Base surface</strong></td></tr><tr><td><code>th-TH</code></td><td>ไทย</td><td>Thai</td><td><strong>Reference proof</strong></td></tr><tr><td><code>zh-Hans</code></td><td>简体中文</td><td>Simplified Chinese</td><td>Coverage proof</td></tr><tr><td><code>zh-Hant</code></td><td>繁體中文</td><td>Traditional Chinese</td><td>Coverage proof</td></tr><tr><td><code>ar</code></td><td>العربية</td><td>Arabic</td><td>Coverage proof</td></tr><tr><td><code>hi</code></td><td>हिन्दी</td><td>Devanagari</td><td>Coverage proof</td></tr><tr><td><code>vi</code></td><td>Tiếng Việt</td><td>Vietnamese (Latin)</td><td>Coverage proof</td></tr></tbody></table></div><p><code>en</code> is the English reader surface — English keywords map to themselves,
-like <code>la</code> maps Latin to itself — and was renamed from the old <code>llm</code> pack in
-the 2026-08 locale rename. The reference locales below remain the
-<strong>collective architectural stress</strong> set; <code>en</code> and <code>la</code> do not stress the
-substrate because they are the base surfaces:</p><div class="table-scroll"><table><thead><tr><th>Locale</th><th>Access</th><th>Architectural stress</th></tr></thead><tbody><tr><td><code>th-TH</code></td><td>High</td><td>Spaceless script — the tokeniser stress test</td></tr><tr><td><code>zh-Hans</code> / <code>zh-Hant</code></td><td>Very high</td><td>Paired keywords; sibling pack inheritance; NFKC width collapse</td></tr><tr><td><code>ar</code></td><td>High</td><td>Right-to-left; bidi isolation in diagnostics</td></tr><tr><td><code>hi</code></td><td>Very high</td><td>Matra/virama clusters; Indic numerals</td></tr><tr><td><code>vi</code></td><td>High</td><td>Heavy diacritics on Latin script; NFKC edge cases</td></tr></tbody></table></div><p><em>The reference set is chosen for architectural coverage, not population. Population alone would prove nothing the substrate did not already handle.</em></p><h3 id="examples">Localised source examples<a class="anchor" href="#examples">#</a></h3><p>Each of the six reference locales has a complete Faber package under
-<code>examples/reader-locale/</code> with localised source, diagnostic test
-cases, and a <code>faber.toml</code> manifest. The same program rendered in the two
-base surfaces — English (this page's reader locale) and Latin —
-then the six packaged locale surfaces below:</p><p><strong>English</strong> <code>en</code> — <em>base surface</em></p><pre class="faber-code"><code class="lang-faber">fn salve(string name) <span class="tok-op">→</span> string {
-    let string msg <span class="tok-op">←</span> <span class="tok-st">"Salve, §!"</span>(name)
-    return msg
+<span class="tok-an">locale</span> = <span class="tok-st">"zh-Hans"</span></code></pre><pre class="faber-code"><code class="lang-bash"><span class="tok-fn">faber</span> check <span class="tok-op">--locale</span> th-TH program.fab
+<span class="tok-fn">faber</span> convert program.fab <span class="tok-op">--to</span> ref <span class="tok-op">--stdout</span>
+<span class="tok-fn">fsh</span> <span class="tok-op">-l</span> la <span class="tok-op">-c</span> <span class="tok-st">'adfirma 2 + 2 ≡ 4'</span></code></pre><p>The message language for diagnostics is independent of the code locale and is
+selected with <code>--diagnostics-locale &lt;locale&gt;</code> (default <code>en</code>).</p><h4 id="what-localises">What localises and what does not<a class="anchor" href="#what-localises">#</a></h4><div class="table-scroll"><table><thead><tr><th>Layer</th><th>In the HIR?</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keywords, types, intrinsics, paired phrases</td><td>Yes</td><td>Lossless across all thirteen surfaces</td></tr><tr><td>Glyphs <code>← ↤ ↢ ⇇ → ⇥ ∴ ≡ ∪ ‥ …</code></td><td>Yes (invariant)</td><td>Identical in every rendering</td></tr><tr><td>Type-first structure</td><td>Yes</td><td>Identical in every rendering</td></tr><tr><td>Numerals</td><td>—</td><td>ASCII digits (<code>0–9</code>) only in all locales</td></tr><tr><td>Comments</td><td>No</td><td>Preserved as written</td></tr><tr><td>Identifier names</td><td>No</td><td>Preserved byte-for-byte</td></tr><tr><td>Module paths (<code>&quot;norma:console&quot;</code>, <code>&quot;norma:fs&quot;</code>)</td><td>Yes</td><td>English module paths in every locale</td></tr><tr><td>Embedded Norma member packs</td><td>Yes</td><td>Shipped inside <code>faber</code> for translated stdlib members</td></tr></tbody></table></div><p>The critical architectural guarantee: any locale surface can convert to any
+other at any time. A localised Faber file is never a trap because it is never
+the only form the code can take. <code>faber convert --from en --to th-TH</code> or
+<code>faber convert --to la</code> translates the entire file losslessly while preserving
+its semantics.</p><h3 id="locales">Shipped packs<a class="anchor" href="#locales">#</a></h3><p>Thirteen reader-locale packs ship embedded in Faber 1.32.0:</p><div class="table-scroll"><table><thead><tr><th>Code</th><th>Language</th><th>Script</th><th>Notes</th></tr></thead><tbody><tr><td><code>en</code></td><td>English</td><td>Latin</td><td><strong>Product default</strong> for untagged files and packages</td></tr><tr><td><code>la</code></td><td>Latina (Latin)</td><td>Latin</td><td><strong>Identity pack</strong> (canonical pack keys)</td></tr><tr><td><code>ar</code></td><td>العربية</td><td>Arabic</td><td>Right-to-left script; terminal FSI/PDI bidi isolation</td></tr><tr><td><code>ref</code></td><td>Deutsch</td><td>Latin</td><td>European Latin-script surface</td></tr><tr><td><code>es</code></td><td>Español</td><td>Latin</td><td>European Latin-script surface</td></tr><tr><td><code>fr</code></td><td>Français</td><td>Latin</td><td>European Latin-script surface</td></tr><tr><td><code>hi</code></td><td>हिन्दी</td><td>Devanagari</td><td>Matra/virama clusters; ASCII digits enforced</td></tr><tr><td><code>pt-BR</code></td><td>Português</td><td>Latin</td><td>Brazilian Portuguese surface</td></tr><tr><td><code>ru</code></td><td>Русский</td><td>Cyrillic</td><td>Cyrillic script surface</td></tr><tr><td><code>th-TH</code></td><td>ภาษาไทย</td><td>Thai</td><td>Spaceless script — tokeniser stress test</td></tr><tr><td><code>vi</code></td><td>Tiếng Việt</td><td>Latin</td><td>Heavy diacritics on Latin script; NFKC stress test</td></tr><tr><td><code>zh-Hans</code></td><td>简体中文</td><td>Simplified Chinese</td><td>CJK paired keywords; NFKC width collapse</td></tr><tr><td><code>zh-Hant</code></td><td>繁體中文</td><td>Traditional Chinese</td><td>Standalone pack (no <code>inherits</code> dependency on <code>zh-Hans</code>)</td></tr></tbody></table></div><h3 id="examples">Localised source examples<a class="anchor" href="#examples">#</a></h3><p>Every block below is the exact output of <code>faber convert --from en --to &lt;locale&gt;</code>
+in Faber 1.32.0 and passes <code>faber check</code> cleanly on its own surface.</p><p><strong>English</strong> <code>en</code> — <em>product default</em></p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fn</span> greet(<span class="tok-kw">string</span> <span class="tok-kw">name</span>) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(<span class="tok-kw">name</span>)
+    <span class="tok-kw">return</span> msg
 }
 
-main {
-    let string m <span class="tok-op">←</span> salve(<span class="tok-st">"munde"</span>)
-    print m
-}</code></pre><p>The surface an English reader writes: <code>fn</code>, <code>let</code>, <code>string</code>, <code>return</code>,
-<code>main</code>, <code>print</code> — the spellings every page on this site teaches.</p><p><strong>Latin</strong> <code>la</code> — <em>identity pack</em></p><pre class="faber-code"><code class="lang-faber locale=la"><span class="tok-kw">functio</span> salve(<span class="tok-kw">textus</span> <span class="tok-kw">nomen</span>) <span class="tok-op">→</span> <span class="tok-kw">textus</span> {
-    <span class="tok-kw">sit</span> <span class="tok-kw">textus</span> msg <span class="tok-op">←</span> <span class="tok-st">"Salve, §!"</span>(<span class="tok-kw">nomen</span>)
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-kw">string</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.<span class="tok-kw">print</span>(m)
+}</code></pre><p><strong>Latin</strong> <code>la</code> — <em>identity pack</em></p><pre class="faber-code"><code class="lang-faber locale=la"><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">functio</span> greet(<span class="tok-kw">textus</span> name) <span class="tok-op">→</span> <span class="tok-kw">textus</span> {
+    <span class="tok-kw">sit</span> <span class="tok-kw">textus</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
     <span class="tok-kw">redde</span> msg
 }
 
 <span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> <span class="tok-kw">textus</span> m <span class="tok-op">←</span> salve(<span class="tok-st">"munde"</span>)
-    <span class="tok-kw">nota</span> m
-}</code></pre><p>The identity pack: its words are the pack keys, so Latin keywords map to
-themselves. <code>faber convert --to la</code> re-emits a file on this surface.</p><p><strong>ไทย</strong> <code>th-TH</code> — <em>reference proof</em></p><pre class="faber-code"><code class="lang-text">ฟังก์ชัน salve(ข้อความ name) → ข้อความ {
-    ค่าคงที่ ข้อความ msg ← &quot;Salve, §!&quot;(name)
-    คืนค่า msg
+    <span class="tok-kw">sit</span> <span class="tok-kw">textus</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>العربية</strong> <code>ar</code></p><pre class="faber-code"><code class="lang-faber locale=ar"><span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">دالة</span> greet(<span class="tok-kw">نص</span> name) <span class="tok-op">→</span> <span class="tok-kw">نص</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">نص</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">أعد</span> msg
 }
 
-เริ่มต้น {
-    ค่าคงที่ ข้อความ m ← salve(&quot;มุนเด&quot;)
-    แจ้ง m
-}</code></pre><p>The access-wedge proof. Thai is a spaceless script — no inter-word boundaries —
-making it the tokeniser stress test and the original architectural driver for
-the reader-locale system. Every token boundary must be resolved by the lexer
-through keyword matching alone.</p><p><strong>简体中文</strong> <code>zh-Hans</code></p><pre class="faber-code"><code class="lang-text">函数 问候(文本 名字) → 文本 {
-    常量 文本 问候语 ← &quot;你好，§!&quot;(名字)
-    返回 问候语
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">نص</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Deutsch</strong> <code>ref</code></p><pre class="faber-code"><code class="lang-faber locale=de"><span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">funktion</span> greet(<span class="tok-kw">text</span> <span class="tok-kw">name</span>) <span class="tok-op">→</span> <span class="tok-kw">text</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">text</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(<span class="tok-kw">name</span>)
+    <span class="tok-kw">rückgabe</span> msg
 }
 
-入口 {
-    常量 文本 消息 ← 问候(&quot;世界&quot;)
-    显示 消息
-}</code></pre><p>Paired keywords (如果/否则 for if/secus) requiring pack keyword groups;
-full/half-width punctuation; NFKC width collapse at lex entry. The hardest
-LLM emission case due to CJK tokeniser boundaries. A sibling pack for
-Traditional Chinese (zh-Hant) inherits and overrides zh-Hans roots.</p><p><strong>العربية</strong> <code>ar</code></p><pre class="faber-code"><code class="lang-text">دالة salve(نص name) → نص {
-    ثابت نص msg ← &quot;مرحبا، §!&quot;(name)
-    أعد msg
+<span class="tok-kw">start</span> {
+    <span class="tok-kw">sei</span> <span class="tok-kw">text</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Español</strong> <code>es</code></p><pre class="faber-code"><code class="lang-faber locale=es"><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">función</span> greet(<span class="tok-kw">texto</span> name) <span class="tok-op">→</span> <span class="tok-kw">texto</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">texto</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">devolver</span> msg
 }
 
-بداية {
-    ثابت نص m ← salve(&quot;عالم&quot;)
-    اعرض m
-}</code></pre><p>Right-to-left script embedded inside a logical-order LTR code block. Keywords
-are wrapped in <code>&lt;bdi&gt;</code> (bidirectional isolation) in the
-compiler's HTML diagnostic output to prevent RFO (right-follows-left)
-distortion. The raw source uses Arabic script in logical order; the display
-layer handles bidi presentation.</p><p><strong>हिन्दी</strong> <code>hi</code></p><pre class="faber-code"><code class="lang-text">फलन salve(पाठ name) → पाठ {
-    स्थिर पाठ msg ← &quot;Salve, §!&quot;(name)
-    लौटा msg
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-kw">texto</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Français</strong> <code>fr</code></p><pre class="faber-code"><code class="lang-faber locale=fr"><span class="tok-kw">importer</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">fonction</span> greet(<span class="tok-kw">chaîne</span> name) <span class="tok-op">→</span> <span class="tok-kw">chaîne</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">chaîne</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">retourner</span> msg
 }
 
-आरंभ {
-    स्थिर पाठ m ← salve(&quot;जगत&quot;)
-    दिखा m
-}</code></pre><p>Devanagari script with matra/virama consonant clusters. Proves the path for
-the wider Indic family — Bengali, Tamil, Telugu inherit the same shaping
-infrastructure — though pack authoring for each remains separate work.
-Indic numeral glyphs (०-९) are not accepted in numeric literals; ASCII
-digits are preserved across all locales.</p><p><strong>Tiếng Việt</strong> <code>vi</code></p><pre class="faber-code"><code class="lang-text">hàm chào(vănbản tên) → vănbản {
-    hằng vănbản lời_chào ← &quot;Xin chào, §!&quot;(tên)
-    trả lời_chào
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">soit</span> <span class="tok-kw">chaîne</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>हिन्दी</strong> <code>hi</code></p><pre class="faber-code"><code class="lang-faber locale=hi"><span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">फलन</span> greet(<span class="tok-kw">पाठ</span> name) <span class="tok-op">→</span> <span class="tok-kw">पाठ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">पाठ</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">लौटाओ</span> msg
 }
 
-bắtđầu {
-    hằng vănbản thông_điệp ← chào(&quot;thế giới&quot;)
-    in thông_điệp
-}</code></pre><p>The control case: Latin-script but not English. Heavy diacritic load (ế, ệ, ả)
-stresses NFKC edge cases in the lexer. Prevents an architecture that works on
-exotic scripts but is unproven on Latin-with-diacritics. Identifiers use
-Vietnamese words (chào, tên, lời_chào, thông_điệp), preserved byte-for-byte
-by the compiler.</p><blockquote><p>The glyphs (<code>← → ∴ ≡ ∪ ⇥</code>),
-structural positions, and identifier names are <strong>identical</strong> across all six
-renderings above. Only the keywords and type names change. The HIR is exactly
-the same program — the compiler treats all six as equivalent. Rendering Faber
-to Thai is the same compiler operation as rendering it to Rust:
-<code>HIR → surface</code>, with neither privileged.</p></blockquote><h3 id="diagnostics">Localised diagnostics<a class="anchor" href="#diagnostics">#</a></h3><p>Diagnostics are <strong>structured facts before prose</strong>. Each diagnostic carries a
-stable code (<code>LEX###</code>, <code>LOCALE###</code>, <code>PARSE###</code>, <code>SEM###</code>,
-<code>WARN###</code>) and named arguments; the pack owns the rendered template
-text. This means the diagnostic renderer can emit messages in any locale without
-changing the diagnostic infrastructure.</p><p>The reader-locale example packages include diagnostic test cases — type mismatches,
-undefined variables, non-ASCII numbers — proving the full pipeline is locale-aware:</p><ul><li><code>examples/reader-locale/vi/src/type-mismatch.fab</code></li><li><code>examples/reader-locale/vi/src/undefined-variable.fab</code></li><li><code>examples/reader-locale/vi/src/non-ascii-number.fab</code></li><li><code>examples/reader-locale/vi/src/keyword-suggestion.fab</code></li><li><code>examples/reader-locale/vi/src/keyword-edit-distance.fab</code></li></ul><p>Bidi isolation is built in: Arabic keywords inside logical-order LTR code blocks
-are wrapped in <code>&lt;bdi&gt;</code> elements in HTML output, preventing the
-RFO (right-follows-left) distortion that would otherwise make RTL runs unreadable.</p><h3 id="status">Status<a class="anchor" href="#status">#</a></h3><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Status</th></tr></thead><tbody><tr><td>Pack schema, aliases, inheritance, validation, diagnostics, LLM artifacts</td><td><strong>Shipped</strong></td></tr><tr><td>Pack-aware lexing, type resolution, manifest/CLI selection, visible fallback</td><td><strong>Shipped</strong></td></tr><tr><td>Pack-owned diagnostic rendering, <code>faber explain</code>, bidi-isolated display</td><td><strong>Shipped</strong></td></tr><tr><td>Faber formatting (<code>faber format</code>)</td><td><strong>Shipped</strong></td></tr><tr><td>Localised Faber re-emission (<code>convert --to &lt;locale&gt;</code>)</td><td><strong>Shipped</strong></td></tr><tr><td>Stdlib gloss overlays, measured LLM emission fidelity, complete locale coverage</td><td>Deferred</td></tr><tr><td>Multilingual documentation generation</td><td>Proposed</td></tr></tbody></table></div><p>The substrate prerequisite — NFKC normalisation at lex entry — has landed.
-Keyword tables, diagnostic named-args, the renderer, and pack delivery are
-shipped. The north-star layers (localised re-emission, stdlib glosses, LLM
-emission benchmarks, generated multilingual docs) remain explicitly partial
-or deferred.</p><h3 id="references">References<a class="anchor" href="#references">#</a></h3><ol><li><code>radix/docs/design/reader-locale.md</code> — full design document (69 KB)</li><li><code>examples/reader-locale/</code> — 6 locale packages with localised source</li><li><code>radix/locale/*/pack.toml</code> — 8 installed pack definitions</li><li><code>radix/crates/radix-module/src/locale.rs</code> — runtime implementation</li><li><code>radix/docs/design/faber-canonical-surface.md</code> — the formatter and the re-emitter</li><li><code>radix/docs/archived/lex-nfkc-normalization/</code> — NFKC prerequisite delivery</li></ol><h2 id="reader-locale-packages">Reader-locale packages<a class="anchor" href="#reader-locale-packages">#</a></h2><p>Each non-Latin reader locale has a complete Faber package under
-<code>examples/reader-locale/</code> with localised source, diagnostic test cases,
-and a <code>faber.toml</code> manifest.</p><h3 id="available-packages">Available packages<a class="anchor" href="#available-packages">#</a></h3><div class="table-scroll"><table><thead><tr><th>Locale</th><th>Path</th><th>Source example</th></tr></thead><tbody><tr><td>th-TH</td><td><code>examples/reader-locale/th-TH/</code></td><td><code>ฟังก์ชัน salve(ข้อความ name) → ข้อความ</code></td></tr><tr><td>zh-Hans</td><td><code>examples/reader-locale/zh-Hans/</code></td><td><code>函数 问候(文本 名字) → 文本</code></td></tr><tr><td>zh-Hant</td><td><code>examples/reader-locale/zh-Hant/</code></td><td><code>函式 問候(文字 名字) → 文字</code></td></tr><tr><td>ar</td><td><code>examples/reader-locale/ar/</code></td><td><code>دالة تحية(نص اسم) → نص</code></td></tr><tr><td>hi</td><td><code>examples/reader-locale/hi/</code></td><td><code>फलन नमस्कार(पाठ नाम) → पाठ</code></td></tr><tr><td>vi</td><td><code>examples/reader-locale/vi/</code></td><td><code>hàm chào(vănbản tên) → vănbản</code></td></tr></tbody></table></div><h3 id="diagnostic-test-cases">Diagnostic test cases<a class="anchor" href="#diagnostic-test-cases">#</a></h3><p>Each package includes test cases proving the full compiler pipeline is
-locale-aware:</p><ul><li><code>type-mismatch.fab</code> — localised type error diagnostics</li><li><code>undefined-variable.fab</code> — localised name resolution errors</li><li><code>non-ascii-number.fab</code> — NFKC handling</li><li><code>keyword-suggestion.fab</code> — localised &quot;did you mean?&quot; hints</li></ul></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reader-locale">Reader locale</a></li><li class="toc-3"><a href="#problem">Problem</a></li><li class="toc-3"><a href="#how">How it works</a></li><li class="toc-3"><a href="#locales">Shipped packs</a></li><li class="toc-3"><a href="#examples">Localised source examples</a></li><li class="toc-3"><a href="#diagnostics">Localised diagnostics</a></li><li class="toc-3"><a href="#status">Status</a></li><li class="toc-3"><a href="#references">References</a></li><li class="toc-2"><a href="#reader-locale-packages">Reader-locale packages</a></li><li class="toc-3"><a href="#available-packages">Available packages</a></li><li class="toc-3"><a href="#diagnostic-test-cases">Diagnostic test cases</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>
+<span class="tok-kw">आरंभ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">पाठ</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Português (Brasil)</strong> <code>pt-BR</code></p><pre class="faber-code"><code class="lang-faber locale=pt-BR"><span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">função</span> greet(<span class="tok-kw">texto</span> name) <span class="tok-op">→</span> <span class="tok-kw">texto</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">texto</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">retorne</span> msg
+}
+
+<span class="tok-kw">principal</span> {
+    <span class="tok-kw">seja</span> <span class="tok-kw">texto</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Русский</strong> <code>ru</code></p><pre class="faber-code"><code class="lang-faber locale=ru"><span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">функция</span> greet(<span class="tok-kw">текст</span> name) <span class="tok-op">→</span> <span class="tok-kw">текст</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">текст</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">верни</span> msg
+}
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-kw">текст</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>ภาษาไทย</strong> <code>th-TH</code></p><pre class="faber-code"><code class="lang-faber locale=th-TH"><span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">ฟังก์ชัน</span> greet(<span class="tok-kw">ข้อความ</span> name) <span class="tok-op">→</span> <span class="tok-kw">ข้อความ</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">ข้อความ</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">คืน</span> msg
+}
+
+<span class="tok-kw">เริ่ม</span> {
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">ข้อความ</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>Tiếng Việt</strong> <code>vi</code></p><pre class="faber-code"><code class="lang-faber locale=vi"><span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">hàm</span> greet(<span class="tok-kw">văn_bản</span> name) <span class="tok-op">→</span> <span class="tok-kw">văn_bản</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">văn_bản</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">trả</span> msg
+}
+
+<span class="tok-kw">bắt_đầu</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-kw">văn_bản</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>简体中文</strong> <code>zh-Hans</code></p><pre class="faber-code"><code class="lang-faber locale=zh-Hans"><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函数</span> greet(<span class="tok-kw">文本</span> name) <span class="tok-op">→</span> <span class="tok-kw">文本</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">文本</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">返回</span> msg
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-kw">文本</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><p><strong>繁體中文</strong> <code>zh-Hant</code></p><pre class="faber-code"><code class="lang-faber locale=zh-Hant"><span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-st">"norma:console"</span>
+
+<span class="tok-kw">函式</span> greet(<span class="tok-kw">文字</span> name) <span class="tok-op">→</span> <span class="tok-kw">文字</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">文字</span> msg <span class="tok-op">←</span> <span class="tok-st">"Hello, §!"</span>(name)
+    <span class="tok-kw">傳回</span> msg
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">設為</span> <span class="tok-kw">文字</span> m <span class="tok-op">←</span> greet(<span class="tok-st">"world"</span>)
+    console.print(m)
+}</code></pre><blockquote><p>The glyphs (<code class="glyph">← →</code>), structural positions, module path (<code>&quot;norma:console&quot;</code>),
+and user identifiers (<code>greet</code>, <code>name</code>, <code>msg</code>, <code>m</code>) are <strong>identical</strong> across
+all thirteen renderings above. Only the keywords and built-in type names
+change. The compiler produces the exact same HIR from every one.</p></blockquote><h3 id="diagnostics">Localised diagnostics<a class="anchor" href="#diagnostics">#</a></h3><p>Diagnostics are <strong>structured facts before prose</strong>. Every diagnostic carries a
+stable flat code (<code>E####</code> errors, <code>W####</code> warnings, <code>I####</code> placement info) and
+named arguments; the pack supplies the rendered message and help template text.
+Inspect any code with <code>faber explain &lt;CODE&gt;</code> or choose a message language
+independently of source locale with <code>faber check --diagnostics-locale &lt;locale&gt;</code>.</p><p>Terminal diagnostic output wraps source excerpts in Unicode **First Strong
+Isolate / Pop Directional Isolate** marks (<code>U+2068</code> FSI … <code>U+2069</code> PDI) so
+right-to-left Arabic code and mixed-script identifiers stay visually isolated in
+standard terminal emulators without HTML markup.</p><h3 id="status">Status<a class="anchor" href="#status">#</a></h3><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Status</th></tr></thead><tbody><tr><td><code>pack.toml</code> schema v2, sealed lexing, type &amp; intrinsic resolution, manifest/CLI/<code>fsh -l</code> selection</td><td><strong>Shipped</strong></td></tr><tr><td>Thirteen standalone reader packs (<code>en</code> default, <code>la</code>, <code>ar</code>, <code>ref</code>, <code>es</code>, <code>fr</code>, <code>hi</code>, <code>pt-BR</code>, <code>ru</code>, <code>th-TH</code>, <code>vi</code>, <code>zh-Hans</code>, <code>zh-Hant</code>)</td><td><strong>Shipped</strong></td></tr><tr><td>Flat <code>[EWI]nnnn</code> diagnostics, <code>faber explain</code>, Unicode FSI/PDI terminal bidi isolation</td><td><strong>Shipped</strong></td></tr><tr><td>Locale-preserving formatting (<code>faber format</code>) and lossless conversion (<code>faber convert --to &lt;locale&gt;</code>)</td><td><strong>Shipped</strong></td></tr><tr><td>Embedded Norma locale packs</td><td><strong>Shipped</strong></td></tr><tr><td>Full diagnostic template coverage across every newer European pack</td><td>In progress</td></tr></tbody></table></div></div></main><nav class="toc" aria-labelledby="toc-label"><div class="toc-h" id="toc-label">On this page</div><div class="toc-body"><ul><li class="toc-2"><a href="#reader-locale">Reader locale</a></li><li class="toc-3"><a href="#problem">Problem</a></li><li class="toc-3"><a href="#how">How it works</a></li><li class="toc-3"><a href="#locales">Shipped packs</a></li><li class="toc-3"><a href="#examples">Localised source examples</a></li><li class="toc-3"><a href="#diagnostics">Localised diagnostics</a></li><li class="toc-3"><a href="#status">Status</a></li></ul></div></nav><footer><div class="source-list"><span class="side-h">Sources</span><ul><li>[</li></ul></div><nav class="foot-links" aria-label="Site"><a href="/en-US/releases/">All releases</a></nav></footer></div></body></html>

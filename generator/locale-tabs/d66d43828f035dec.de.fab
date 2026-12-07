@@ -1,0 +1,14 @@
+importiere aus "norma:console"
+
+funktion primum(liste<ganzzahl> res) → ganzzahl ∪ nichts {
+    wenn res.länge() ≡ 0 dann rückgabe null
+
+    rückgabe res[0]
+}
+
+start {
+    sei text ∪ ganzzahl mixed ← 7
+    sei liste<text ∪ ganzzahl> both ← [1, "two", 3]
+    sei ganzzahl ∪ nichts head ← primum([1, 2, 3])
+    console.print("§ § §"(mixed, both.länge(), head sonstwert 0))
+}

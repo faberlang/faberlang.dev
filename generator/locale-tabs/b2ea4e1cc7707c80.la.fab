@@ -1,0 +1,20 @@
+importa ex "norma:console"
+
+implendum Mensurabilis {
+    fixum magnitudo N
+    functio capax() → numerus
+}
+
+genus Capsa<T, magnitudo K> implet Mensurabilis {
+    fixum magnitudo N = K
+    sit T datum
+
+    functio capax() → numerus {
+        redde Capsa.N
+    }
+}
+
+incipit {
+    sit _ c ← Capsa<numerus, magnitudo 4> { datum ← 10 }
+    console.print("§ §"(c.datum, c.capax()))
+}

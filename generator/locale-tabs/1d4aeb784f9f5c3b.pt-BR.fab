@@ -1,0 +1,17 @@
+importe de "norma:console"
+
+classe Punctum {
+    constante inteiro DIMENSIO = 2
+    seja inteiro x
+    mutável inteiro y
+
+    função summa() → inteiro {
+        retorne próprio.x + próprio.y
+    }
+}
+
+principal {
+    mutável _ p ← Punctum { x ← 1, y ← 2 }
+    p.y ← 5
+    console.print("§ §"(Punctum.DIMENSIO, p.summa()))
+}

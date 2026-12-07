@@ -1,0 +1,7 @@
+импорт из "norma:console"
+
+начало {
+    пусть целое good ↤ "42" ⊥ 0
+    пусть целое bad ↤ "not a number" ⊥ 0
+    console.print("§ §"(good, bad))
+}

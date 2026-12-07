@@ -1,0 +1,26 @@
+นำเข้า ออก "norma:console"
+
+ฟังก์ชัน serva_f<เศษ F = f32>(F x) → F {
+    คืน x
+}
+
+ฟังก์ชัน serva_i<มีเครื่องหมาย I>(I x) → I {
+    คืน x
+}
+
+ฟังก์ชัน serva_u<ไม่มีเครื่องหมาย U>(U x) → U {
+    คืน x
+}
+
+ฟังก์ชัน serva_b<บิต B>(B x) → B {
+    คืน x
+}
+
+ฟังก์ชัน serva_d<ทศนิยม D>(D x) → D {
+    คืน x
+}
+
+เริ่ม {
+    กำหนด b16 raw ← 4
+    console.print("§ § § § §"(serva_f(1.5 ↦ f32), serva_i(-3 ↦ i16), serva_u(7 ↦ u16), serva_b(raw), serva_d(1.25 ↦ d64)))
+}

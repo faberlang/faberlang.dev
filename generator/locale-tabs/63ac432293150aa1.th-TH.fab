@@ -1,0 +1,37 @@
+ทดสอบชุด "modifiers" {
+    ทดสอบ "stable" แท็ก "fast" {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "every run" ทำซ้ำ 3 {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "not written yet" ค้าง "waiting on parser" {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "deferred" ละเว้น "covered by integration suite" {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "known failure" คาดหวัง_ล้มเหลว {
+        ยืนยัน เท็จ ตาย "expected fail"
+    }
+
+    ทดสอบ "focused" เฉพาะ {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "bounded time" เวลา 5000 {
+        ยืนยัน จริง
+    }
+
+    ทดสอบ "benchmark" วัด {
+        ยืนยัน 1 + 1 ≡ 2
+    }
+
+    ทดสอบ "ci only" เฉพาะใน "ci" {
+        ยืนยัน จริง
+    }
+}

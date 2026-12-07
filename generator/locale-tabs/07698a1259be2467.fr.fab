@@ -1,0 +1,7 @@
+fonction divide(entier a, entier b) → entier ⇥ chaîne {
+    si b ≡ 0 {
+        lever "division by zero"
+    }
+
+    retourner a / b
+}

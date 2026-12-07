@@ -1,0 +1,13 @@
+importe de "norma:console"
+
+principal {
+    seja lista<inteiro> xs ← [1, 2, 3, 4, 5, 6]
+
+    para de xs seja n enquanto n ≺ 5 se n % 2 ≡ 1 {
+        console.print("§"(n))
+    }
+
+    para de xs seja n até n ≡ 4 {
+        console.print("§"(n))
+    }
+}

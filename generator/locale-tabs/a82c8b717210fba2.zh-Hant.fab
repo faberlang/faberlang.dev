@@ -1,0 +1,19 @@
+匯入 取自 "norma:console"
+
+函式 base() 異步 → 整數 {
+    傳回 21
+}
+
+函式 forwarded() 異步 → 整數 {
+    傳回 等棄 base()
+}
+
+函式 stream_one() 異步 流 → 整數 {
+    讓出 等棄 base()
+}
+
+入口 異步 {
+    設為 整數 v ↢ forwarded()
+    設為 _ ? ← stream_one()
+    console.print("§"(v))
+}

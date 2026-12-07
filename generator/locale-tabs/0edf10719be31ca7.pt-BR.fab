@@ -1,0 +1,15 @@
+importe de "norma:console"
+
+função computa() assíncrono → inteiro {
+    retorne 21 * 2
+}
+
+principal assíncrono {
+    seja inteiro parsed ↤ "42" ⊥ 0
+    seja tensor<f32, [2, 2]> grid ↤ [1.0, 2.0, 3.0, 4.0]
+    mutável tensor<f32, [2, 2]> copy_grid ↤ [0.0, 0.0, 0.0, 0.0]
+    copy_grid ⇇ grid
+    seja inteiro answer ↢ computa()
+    seja inteiro ? ↢ computa()
+    console.print("§ § §"(parsed, copy_grid[[1, 1]], answer))
+}

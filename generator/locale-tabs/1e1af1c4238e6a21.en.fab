@@ -1,0 +1,19 @@
+import from "norma:console"
+
+main {
+    let int total ← reduce via sum from 1 … 4
+    let int sym_sum ← reduce via sum from 1 … 4
+    let int prod ← reduce via product from 1 … 4
+    let bool all_pos ← ∀ from 1 … 4 let x ∴ x ≻ 0
+    let bool has_even ← ∃ from 1 … 4 let x ∴ x % 2 ≡ 0
+
+    let list<int> xs ← [1, 2, 3, 4]
+    let int capped ← reduce from xs carry 0 as acc let v {
+        if acc + v ≻ 6 {
+            stop
+        }
+
+        return acc + v
+    }
+    console.print("§ § § § § §"(total, sym_sum, prod, all_pos, has_even, capped))
+}

@@ -1,0 +1,14 @@
+आयात सेवन "norma:console"
+
+आरंभ {
+    करो बैच {
+        console.print("batched region")
+    }
+    पकड़ो err {
+        console.warn_line("§"(err))
+    }
+
+    करो योग्य शुद्ध {
+        बैठा _ ? ← 1 + 2
+    }
+}

@@ -1,0 +1,14 @@
+importer de "norma:console"
+
+principal {
+    faire lot {
+        console.print("batched region")
+    }
+    attraper err {
+        console.warn_line("§"(err))
+    }
+
+    faire éligible pur {
+        soit _ ? ← 1 + 2
+    }
+}

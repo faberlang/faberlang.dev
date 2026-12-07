@@ -1,0 +1,9 @@
+importiere aus "norma:console"
+
+start {
+    sei ganzzahl n ↤ "42"
+    sei text s ↤ 42
+    sei f64 f ↤ "3.14159"
+    sei text roundtrip ← ("42" ↦ ganzzahl) ↦ text
+    console.print("§ § § §"(n, s, f, roundtrip))
+}

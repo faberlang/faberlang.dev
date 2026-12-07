@@ -1,0 +1,11 @@
+importe de "norma:console"
+
+constante inteiro MAX_ITEMS = 64
+constante tamanho WIDTH = 4
+
+principal {
+    seja inteiro runtime_n ← 3
+    seja tamanho rows ← runtime_n
+    seja tf32[4] row ↤ [1.0, 2.0, 3.0, 4.0]
+    console.print("§ § §"(MAX_ITEMS, rows, row[0]))
+}

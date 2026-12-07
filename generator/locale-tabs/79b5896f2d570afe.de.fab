@@ -1,0 +1,16 @@
+importiere aus "norma:console"
+
+typenalias Nomen = text
+
+typenalias Puncta = liste<ganzzahl>
+
+klasse Persona {
+    sei Nomen nomen
+    sei ganzzahl aetas
+}
+
+start {
+    sei Puncta p ← [1, 2, 3]
+    sei _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.länge()))
+}

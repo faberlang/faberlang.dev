@@ -1,0 +1,60 @@
+นำเข้า ออก "norma:console"
+
+ลำดับ Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+สหภาพแยก Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+ฟังก์ชัน area(Forma f) → f64 {
+    แยก f {
+        กรณี Circulus กำหนด radius {
+            คืน π * radius * radius
+        }
+        กรณี Rectangulum กำหนด latus, altum {
+            คืน latus * altum
+        }
+    }
+}
+
+ฟังก์ชัน mixtura(Color a, Color b) → ข้อความ {
+    แยก a พร้อม b {
+        กรณี Ruber พร้อม Ruber {
+            คืน "warm"
+        }
+        กรณี Viridis หรือ Caeruleus พร้อม _ {
+            คืน "cool"
+        }
+        กรณี _ พร้อม _ {
+            คืน "mixed"
+        }
+    }
+}
+
+ฟังก์ชัน lege(ข้อความ ∪ บันทึก<x: จํานวน> v) → ข้อความ {
+    แยก v {
+        กรณี บันทึก ในชื่อ r {
+            คืน "§"(r.x)
+        }
+        กรณี _ {
+            คืน "text"
+        }
+    }
+}
+
+เริ่ม {
+    กำหนด บันทึก<x: จํานวน> rec ← _ { x ← 7 }
+    console.print("§"(area(สร้าง Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

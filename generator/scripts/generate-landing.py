@@ -55,56 +55,64 @@ LOCALES: list[dict[str, str]] = [
      "note": "English reader surface — the base spelling for everyday source"},
     {"id": "la", "name": "Latin", "code": "la", "script": "", "site": "la",
      "note": "Latin — the classical surface the language is named for"},
+    {"id": "ar", "name": "العربية", "code": "ar", "script": "ar", "site": "ar",
+     "note": "Arabic — right-to-left, bidi isolated", "rtl": "1"},
+    {"id": "de", "name": "Deutsch", "code": "de", "script": "", "site": "de",
+     "note": "German"},
+    {"id": "es", "name": "Español", "code": "es", "script": "", "site": "es",
+     "note": "Spanish"},
+    {"id": "fr", "name": "Français", "code": "fr", "script": "", "site": "fr",
+     "note": "French"},
+    {"id": "hi", "name": "हिन्दी", "code": "hi", "script": "hi", "site": "hi",
+     "note": "Hindi — Devanagari"},
+    {"id": "pt-BR", "name": "Português", "code": "pt-BR", "script": "", "site": "pt-BR",
+     "note": "Brazilian Portuguese"},
+    {"id": "ru", "name": "Русский", "code": "ru", "script": "", "site": "ru",
+     "note": "Russian — Cyrillic"},
     {"id": "th-TH", "name": "ภาษาไทย", "code": "th-TH", "script": "th", "site": "th-TH",
      "note": "Thai — spaceless script"},
+    {"id": "vi", "name": "Tiếng Việt", "code": "vi", "script": "", "site": "vi",
+     "note": "Vietnamese"},
     {"id": "zh-Hans", "name": "简体中文", "code": "zh-Hans", "script": "zh", "site": "zh-Hans",
      "note": "Simplified Chinese"},
     {"id": "zh-Hant", "name": "繁體中文", "code": "zh-Hant", "script": "zh", "site": "zh-Hant",
      "note": "Traditional Chinese"},
-    {"id": "vi", "name": "Tiếng Việt", "code": "vi", "script": "", "site": "vi",
-     "note": "Vietnamese"},
-    {"id": "ar", "name": "العربية", "code": "ar", "script": "ar", "site": "ar",
-     "note": "Arabic — right-to-left, bidi isolated", "rtl": "1"},
-    {"id": "hi", "name": "हिन्दी", "code": "hi", "script": "hi", "site": "hi",
-     "note": "Hindi — Devanagari"},
 ]
 
 # Library targets shown as emitted source. Only targets whose emitted library
 # was compile-checked in its own toolchain are listed (see the capture script).
 TARGETS: list[dict[str, str]] = [
     {"id": "rust", "name": "Rust",
-     "note": "builds as a Cargo package with `faber build`; uses the small faber runtime crate",
+     "note": "builds as a Cargo package with `faber build -t rust`; uses the small faber runtime crate",
      "elide_before": "#[derive(Clone, PartialEq)]"},
     {"id": "ts", "name": "TypeScript",
-     "note": "a source file you add to your project; imports `@faber/runtime`, which is not on npm yet",
+     "note": "builds as a self-contained Node project with `faber build -t ts` or runs via `faber run --target ts`",
      "elide_before": "class Span {"},
-    {"id": "go", "name": "Go", "note": "a source file in `package main`"},
+    {"id": "go", "name": "Go", "note": "builds as a self-contained Go module with `faber build -t go` or runs via `faber run --target go`"},
     {"id": "swift", "name": "Swift", "note": "a source file; no runtime dependency"},
 ]
 
 # Capability table rows: (target id in `faber targets`, display name, what it is).
-# The yes/no cells come from the toolchain; the sentence is editorial and kept
-# within what the cells and `radix/docs/design/target-capability-matrix.md`
-# actually say.
+# The yes/no cells come from the toolchain (`faber 1.32.0 targets`).
 CAPABILITY_GROUPS: list[tuple[str, list[tuple[str, str, str]]]] = [
     ("Source for your existing project", [
-        ("rust", "Rust", "The primary target: a full Cargo package, and runnable through faber."),
-        ("ts", "TypeScript", "Source emission; package assembly is not built yet."),
-        ("go", "Go", "Source emission; package assembly is not built yet."),
-        ("swift", "Swift", "Source emission; a subset."),
-        ("python", "Python", "Source emission; a limited subset."),
-        ("haskell", "Haskell", "Source emission; a limited subset."),
+        ("rust", "Rust", "Full Cargo package via `faber build -t rust`."),
+        ("ts", "TypeScript", "Self-contained Node package (`faber build -t ts`, `faber run --target ts`)."),
+        ("go", "Go", "Self-contained Go module (`faber build -t go`, `faber run --target go`)."),
+        ("c", "C", "Readable C11 units linked into a native binary with the host C compiler."),
+        ("swift", "Swift", "Single-file emission and execution (`faber run --target swift`)."),
+        ("python", "Python", "Single-file emission and execution (`faber run --target python`)."),
+        ("haskell", "Haskell", "Single-file source emission."),
     ]),
     ("Systems, native and device", [
-        ("llvm-host", "Native executable", "MIR lowered to LLVM, linked for the local host."),
-        ("wasm-text", "WebAssembly", "WAT text; binary conversion uses external tools."),
-        ("llvm-text", "LLVM IR", "Text for LLVM tooling; also the CUDA device route."),
-        ("metal-text", "Metal", "Shader source; device execution through the Metal route."),
+        ("clif", "Cranelift native", "Default `faber build` native executable and default `faber run` / `faber test` JIT (`clif-jit`)."),
+        ("wasm-text", "WebAssembly", "Package-aware WAT module set and link manifest (`faber build -t wasm`)."),
+        ("metal-text", "Metal", "MSL shader source and in-process Apple GPU execution (`--device metal`)."),
         ("wgsl-text", "WGSL", "WebGPU compute shader source."),
+        ("stablehlo", "StableHLO", "AIR-backed StableHLO MLIR text."),
     ]),
     ("Portable package images", [
-        ("fhir", "FHIR", "A portable analyzed-program package envelope."),
-        ("fmir", "FMIR", "A source-independent package image that faber can run."),
+        ("fhir", "FHIR", "A portable analyzed-HIR package envelope (`faber build -t fhir`)."),
     ]),
 ]
 
@@ -124,23 +132,23 @@ FRAMES: list[dict[str, str]] = [
 # AGENTS.md / source on 2026-09-30. Status wording is deliberately plain.
 LIBRARIES: list[dict[str, str]] = [
     {"name": "Norma", "href": "/en-US/libraries/norma.html", "status": "the standard library",
-     "desc": "The default public library: text, JSON, TOML and YAML, files, HTTP, time, "
-             "crypto, collections and math, imported as <code>norma:*</code>."},
+     "desc": "The embedded standard library: console, text, JSON, TOML, CSV, SQLite, "
+             "files, HTTP, WebSockets, time, crypto, math and tensors, imported as <code>norma:*</code>."},
     {"name": "Gradus", "href": "/en-US/libraries/gradus.html", "status": "autograd and ML",
-     "desc": "Automatic differentiation, losses, optimizers and neural-network primitives. "
-             "Models are pure functions; the backward pass is compiler-generated code."},
+     "desc": "Automatic differentiation, losses, optimizers, LoRA fine-tuning, 39 quantization "
+             "formats and neural-network primitives written in pure Faber."},
     {"name": "Triga", "href": "/en-US/libraries/triga.html", "status": "graphics and geometry",
      "desc": "Scene graph, materials and geometry modeled on three.js shapes, written as a "
              "small, readable Faber library."},
     {"name": "Tela", "href": "/en-US/libraries/tela.html", "status": "early; UI and view protocol",
      "desc": "Typed HTML and SVG view values with fail-closed validation and deterministic "
              "HTML and CSS output. The static renderer comes first."},
-    {"name": "Inferentia", "href": "/en-US/libraries/inferentia.html", "status": "in development",
-     "desc": "A local-first GGUF inference server written in Faber. Today it is a command-line "
-             "shell; model loading and HTTP serving are the next stages."},
-    {"name": "Cista", "href": "/en-US/toolchain/packages.html", "status": "package store",
-     "desc": "The package manager: install, resolve, inspect and cache Faber packages, "
-             "independent of the compiler."},
+    {"name": "Proof", "href": "/en-US/libraries/proof.html", "status": "benchmarks and workloads",
+     "desc": "Public benchmark and simulation suite: 10 physics simulations, SmolLM2 inference "
+             "and training ladders, stencils, and cross-target performance suites."},
+    {"name": "Demos", "href": "/en-US/libraries/demos.html", "status": "hardware showcases",
+     "desc": "Self-contained, reproducible GPU demonstrations compiled straight from .fab to "
+             "PTX on 1× and 8× NVIDIA B300 hardware with metered receipts and costs."},
 ]
 
 
@@ -383,7 +391,7 @@ def main() -> None:
     repo = gen.parent
     release = read_release(repo)
     icon = favicon_href(gen)
-    n_targets = sum(1 for t in targets.values() if t.get("available") == "yes")
+    n_targets = sum(1 for k, t in targets.items() if t.get("available") == "yes" and k != "device-runtime")
 
     # Ticker: every item is derived at generation time or a plain true
     # statement about this page. No invented numbers.
@@ -401,8 +409,8 @@ def main() -> None:
     title = "Faber Romanus — a programming language models write well, in the language you read"
     desc = ("Faber Romanus is a statically typed programming language for coding agents and human "
             "authors: a mechanical grammar, explicit generic types and math-oriented "
-            "operators, rendered in eight reader-pack surfaces and compiled to Rust, "
-            "TypeScript, Go, Swift and more.")
+            "operators, rendered in thirteen reader-pack surfaces and compiled to native "
+            "Cranelift, Rust, TypeScript, Go, C, Swift and more.")
 
     pass_html = render_pass(
         load_pass_strings("en-US"), release,
@@ -456,10 +464,10 @@ def main() -> None:
       <div class="rule" aria-hidden="true"></div>
       <p class="subhook">
         Faber Romanus has a clear mechanical grammar, explicit static and generic types,
-        and math-oriented operators. The same program renders in eight reader
-        pack surfaces, and compiles to Rust, TypeScript, Go, Swift and
-        more — so a library you write once can go into the project you already
-        have.
+        and math-oriented operators. The same program renders in thirteen reader
+        pack surfaces, runs in memory via Cranelift JIT, and compiles to native
+        executables, Rust, TypeScript, Go, C, Swift and more — so a library you
+        write once can go into the project you already have.
       </p>
       <p class="fl-no-model">
         No model? <a href="/en-US/start/#without-a-model">Install and run it yourself</a>
@@ -469,10 +477,10 @@ def main() -> None:
 
 {pass_html}
     <p class="fl-open-source">
-      The compiler front end, runner, standard library, and grammar are open
-      source under <strong>MIT OR Apache-2.0</strong>. The official release
-      also carries code generators that are not in the public source. Faber is
-      experimental through version 1.
+      The compiler front end, Cranelift and C codegens, standard library, and
+      grammar are open source under <strong>MIT OR Apache-2.0</strong>. The
+      official release also carries additional code generators that are not in
+      the public source. Faber is experimental through version 1.
     </p>
   </section>
 
@@ -483,7 +491,7 @@ def main() -> None:
 {esc(program_out)}</pre>
     </div>
     <p class="fl-note">
-      One program, eight readings. Every tab is the compiler’s own rendering
+      One program, thirteen readings. Every tab is the compiler’s own rendering
       (<code>faber convert</code>), and each one runs. Keywords, types and
       diagnostics change; identifiers and string literals do not.
     </p>
@@ -543,8 +551,8 @@ def main() -> None:
         <h3>Math-oriented operators</h3>
         <p>
           Integer <code>/</code> floors, so <code>-7 / 2</code> is <code>-4</code>; true
-          division is <code>÷</code>. Comparisons read as math (<code>≤ ≥ ≢ ≈</code>),
-          and tensor work has its own operators (<code>·</code> matmul,
+          division is <code>÷</code>. Comparisons read as math (<code>≼ ≽ ≢ ≈</code>),
+          and tensor work has its own operators (<code>⋅</code> inner product / matmul,
           <code>⊙</code> elementwise). When math and hardware convention disagree,
           Faber follows the math.
           <a href="/en-US/language/glyphs.html">Glyphs and Latin</a>
@@ -553,9 +561,10 @@ def main() -> None:
       <li>
         <h3>Machine-readable by design</h3>
         <p>
-          Diagnostics are coded and explainable. The documentation ships an agent
-          index and focused skill guides at fixed paths, so a model can learn the
-          language from the site itself.
+          Diagnostics carry flat codes (<code>E####</code>) and built-in help.
+          The binary ships embedded skills (<code>faber skill</code>) and live
+          stdlib docs (<code>faber doc norma</code>), while the site publishes
+          machine-readable guides at fixed root paths.
           <a href="/llms.txt">/llms.txt</a>
         </p>
       </li>
@@ -582,11 +591,11 @@ def main() -> None:
     <div class="fl-targets">
 {target_tabs}    </div>
     <p class="fl-note">
-      Rust builds as a Cargo package today. TypeScript, Go and Swift give you
-      source files to add to your project; assembling them into installable
-      packages is not built yet. Support is stated target by target: generics and
-      some operators do not lower to every target, and the target matrix records
-      where. <a href="/en-US/toolchain/target-matrix.html">Read the target matrix</a>
+      <code>faber build</code> defaults to a native Cranelift executable, and
+      <code>Rust</code>, <code>TypeScript</code>, <code>Go</code>, <code>C</code>
+      and <code>WebAssembly</code> all assemble packages. Support is stated
+      target by target, and the target matrix records every measured detail.
+      <a href="/en-US/toolchain/target-matrix.html">Read the target matrix</a>
     </p>
 {capability_table(targets)}  </section>
 
@@ -635,7 +644,8 @@ def main() -> None:
       <h2>Compute is one thing you can build</h2>
       <p>
         The same language carries numeric and device work. Tensor operators and
-        <code>kernel</code> declarations lower to WGSL, Metal and CUDA routes, and
+        <code>kernel</code> declarations lower to CPU, Metal, CUDA (PTX), AMD
+        (HIP) and WGSL routes, and
         <a href="/en-US/libraries/gradus.html">Gradus</a> uses them for
         autograd. Device execution is explicit and fail-closed: a requested
         backend never silently falls back to CPU. It is under active
@@ -667,8 +677,8 @@ def main() -> None:
         <span>Measured lowerability, every term × every backend.</span>
       </a>
       <a class="fl-door" href="/en-US/libraries/">
-        <strong>Libraries</strong>
-        <span>Norma, Gradus, Triga, Tela, Inferentia, Cista.</span>
+        <strong>Libraries &amp; proofs</strong>
+        <span>Norma, Gradus, Triga, Tela, Proof, Demos.</span>
       </a>
       <a class="fl-door" href="/en-US/reference/grammar.html">
         <strong>Grammar</strong>

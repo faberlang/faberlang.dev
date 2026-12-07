@@ -1,0 +1,18 @@
+importa ex "norma:console"
+
+functio gradus(numerus score) → textus {
+    custodi {
+        si score ≺ 0 {
+            redde "invalid"
+        }
+        si score ≻ 100 {
+            redde "invalid"
+        }
+    }
+
+    redde ubi score ≽ 60 ergo "pass" secus "fail"
+}
+
+incipit {
+    console.print("§ §"(gradus(-1), gradus(85)))
+}

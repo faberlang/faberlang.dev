@@ -1,0 +1,60 @@
+导入 取自 "norma:console"
+
+枚举 Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+判别 Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+函数 area(Forma f) → f64 {
+    匹配 f {
+        情况 Circulus 设 radius {
+            返回 π * radius * radius
+        }
+        情况 Rectangulum 设 latus, altum {
+            返回 latus * altum
+        }
+    }
+}
+
+函数 mixtura(Color a, Color b) → 文本 {
+    匹配 a 与 b {
+        情况 Ruber 与 Ruber {
+            返回 "warm"
+        }
+        情况 Viridis 或 Caeruleus 与 _ {
+            返回 "cool"
+        }
+        情况 _ 与 _ {
+            返回 "mixed"
+        }
+    }
+}
+
+函数 lege(文本 ∪ 记录<x: 整数> v) → 文本 {
+    匹配 v {
+        情况 记录 作为 r {
+            返回 "§"(r.x)
+        }
+        情况 _ {
+            返回 "text"
+        }
+    }
+}
+
+入口 {
+    设 记录<x: 整数> rec ← _ { x ← 7 }
+    console.print("§"(area(构造 Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

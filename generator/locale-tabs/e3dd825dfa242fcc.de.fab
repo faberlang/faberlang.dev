@@ -1,0 +1,60 @@
+importiere aus "norma:console"
+
+aufzählung Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+vereinigung Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+funktion area(Forma f) → f64 {
+    unterscheide f {
+        fall Circulus sei radius {
+            rückgabe π * radius * radius
+        }
+        fall Rectangulum sei latus, altum {
+            rückgabe latus * altum
+        }
+    }
+}
+
+funktion mixtura(Color a, Color b) → text {
+    unterscheide a mit b {
+        fall Ruber mit Ruber {
+            rückgabe "warm"
+        }
+        fall Viridis oder Caeruleus mit _ {
+            rückgabe "cool"
+        }
+        fall _ mit _ {
+            rückgabe "mixed"
+        }
+    }
+}
+
+funktion lege(text ∪ datensatz<x: ganzzahl> v) → text {
+    unterscheide v {
+        fall datensatz als r {
+            rückgabe "§"(r.x)
+        }
+        fall _ {
+            rückgabe "text"
+        }
+    }
+}
+
+start {
+    sei datensatz<x: ganzzahl> rec ← _ { x ← 7 }
+    console.print("§"(area(variante Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}
