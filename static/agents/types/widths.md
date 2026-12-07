@@ -29,7 +29,7 @@ main {
 ## Floats, decimals, complex numbers, and `NaN`
 
 - **Binary floats:** `float[S, E, M]` (`S ∈ {0, 1}`, `E ∈ 1..=11`, `M ∈ 0..=52`, `S + E + M ≤ 64`) and signed shorthand `float[E, M]`. Standard aliases are `f16` (`float[5, 10]`), `bf16` (`float[8, 7]`), `f32` (`float[8, 23]`), `f64` (`float[11, 52]`), and OCP exponent-only formats such as `float[0, 8, 0]` (`UE8M0`). `NaN` is the IEEE not-a-number value; float scalars provide `.finite()`, `.infinite()`, and `.nan()`.
-- **Decimals:** `decimal[W, S]` (`W ∈ 2..=64`, `10^S ≤ 2^(W - 1) - 1`) and 64-bit shorthand `decimal[S]`; `d64` is `decimal[64, 8]`.
+- **Decimals:** `decimal[W, S]` (`W ∈ 2..=64`, `10^S ≤ 2^(W - 1) - 1`) and 64-bit shorthand `decimal[S]`; `d64` is `decimal[64, 8]`. On Wasm, stored `d64` supports square root and whole-number rounding. Fixed-point and scientific formatting use exact decimal digits and half-even rounding, including sign and padding; scientific precision above 18 places is refused.
 - **Complex numbers:** `complex<T>` (`cf32`, `cf64`) pairs two signed IEEE binary float components (`a + b ⅈ` or `cf32 { re ← a, im ← b }`) with `.re`, `.im`, `.conj()`, `.abs()`, `.norm()`, `.exp()`, `.ln()`, `.sqrt()`, `.sin()`, and `.cos()`.
 
 ```faber locale=en
