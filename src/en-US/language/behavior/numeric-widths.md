@@ -178,6 +178,11 @@ ranges follow the same bracketed idea: see
 | Complex numbers | `complex<T>`, `cf32`, `cf64` (imaginary unit `ⅈ`) | none (pairs bare signed IEEE floats) | Supports `+ - * / ÷`, `.conj()`, `.abs()`, `.exp()`, `.ln()`, `.sqrt()`, `.sin()`, `.cos()` |
 | Raw bits | `bits[W]` (`W ∈ 1..=65535`), `b8` `b16` `b32` `b64` `b128` `b256` `b512` | none — not numbers | Fixed-width bit ops (`∧ ∨ ⊻ ¬ ⇐ ⇒`); arithmetic refused (`E1107`) |
 
+On Wasm, stored `d64` values support square root and whole-number rounding.
+Fixed-point and scientific formatting use exact decimal digits and half-even
+rounding, including sign and padding; scientific precision above 18 places is
+refused.
+
 Raw bits are a separate domain from numbers: a `bits[W]` value acts strictly at
 width `W` on every shift and bitwise operation (`b ⇐ 4` on a `b8` drops high
 bits; `¬ b` flips exactly 8 bits; `b + b` is refused with `E1107`). Bits and
