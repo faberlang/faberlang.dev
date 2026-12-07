@@ -698,7 +698,6 @@ def smoke(dist: Path, release: str) -> list[str]:
         ('href="/en-US/start/#without-a-model"', "landing no-model install link"),
         ("<code>faber targets</code>", "landing capability table source"),
         ("grammar productions", "landing grammar size"),
-        ("triga-budapest.png", "landing Triga frame"),
         ('href="/porta/"', "landing portal link"),
         ("faber-instrument.js", "landing instrument script include"),
         ('class="channel" href="/install.md"', "landing agent pass install link"),
@@ -714,10 +713,8 @@ def smoke(dist: Path, release: str) -> list[str]:
     if re.search(r'fl-loc-t-en[^>]*>English', landing_text) and re.search(
             r'fl-loc-p-en[^>]*>.*functio ', landing_text):
         failures.append("landing English reader panel is rendering Latin")
-    for frame in ("triga-budapest", "triga-terrain", "triga-geometries"):
-        path = dist / "images" / f"{frame}.png"
-        if not path.is_file() or path.stat().st_size == 0:
-            failures.append(f"landing frame asset missing: images/{frame}.png")
+    absent(landing, "triga-budapest.png", "landing must not embed Triga screenshot")
+    absent(landing, "fl-frames", "landing must not include Triga screenshot gallery")
     absent(landing, 'http-equiv="refresh"', "landing must not meta-refresh")
     for needle, label in [
         ('class="porta"', "portal body class"), ("ภาษาไทย", "portal Thai native"),
