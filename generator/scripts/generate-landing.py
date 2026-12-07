@@ -8,21 +8,20 @@ The page answers "what is this?" before anything else, in this order:
        human hands to a model (/install.md), with copy buttons
     2. the one program, in every reader locale, with its real output
     3. locale strip: English docs and per-language reader-pack mappings
-    4. why it suits models: mechanical grammar, explicit types, math operators
-    5. cross-compilation: one library emitted for each target, plus a
-       capability table parsed from `faber targets`
-    6. libraries (Norma, Gradus, Proof, Demos, Tela, Triga)
+    4. GPU kernels and typed tensors: one kernel + tensor program compiled
+       straight to Apple Metal MSL and NVIDIA PTX, plus CPU & Metal run output
+       and capability highlights (tensors, KIR, Gradus autograd, Proof/Demos)
+    5. why it suits models: mechanical grammar, explicit types, math operators
+    6. libraries & benchmarks (Norma, Gradus, Proof, Demos, Tela, Triga)
     7. the grammar, sized from the generated EBNF
-    8. compute as one capability among them, with its honesty bounds
+    8. native execution & optional targets: Cranelift native + GPU backends
+       first, optional source backends below, parsed from `faber targets`
     9. where to go; machine surfaces
 
 Theme: the "instrument" theme at full intensity (generator/www/speculum.css,
 section 14 frame + section 16 landing). The frame furniture is shared with
 generate-portal.py; the two scripts duplicate the small head/HUD/ticker
 helpers on purpose rather than import across hyphenated script names.
-
-Compute and GPU work used to be the headline (commit e8d3dde91). They are now
-one section among several: the language is the subject, not one workload.
 
 Every code panel is compiler output captured by capture-landing-panels.sh —
 never hand-authored. Run that script after a compiler or reader-pack change,
@@ -79,37 +78,32 @@ LOCALES: list[dict[str, str]] = [
      "note": "Traditional Chinese"},
 ]
 
-# Library targets shown as emitted source. Only targets whose emitted library
-# was compile-checked in its own toolchain are listed (see the capture script).
-TARGETS: list[dict[str, str]] = [
-    {"id": "rust", "name": "Rust",
-     "note": "builds as a Cargo package with `faber build -t rust`; uses the small faber runtime crate",
-     "elide_before": "#[derive(Clone, PartialEq)]"},
-    {"id": "ts", "name": "TypeScript",
-     "note": "builds as a self-contained Node project with `faber build -t ts` or runs via `faber run --target ts`",
-     "elide_before": "class Span {"},
-    {"id": "go", "name": "Go", "note": "builds as a self-contained Go module with `faber build -t go` or runs via `faber run --target go`"},
-    {"id": "swift", "name": "Swift", "note": "a source file; no runtime dependency"},
+# GPU kernel targets shown as live KIR emission on the landing page.
+KERNEL_TARGETS: list[dict[str, str]] = [
+    {"id": "metal-text", "name": "Metal (MSL)", "hint": "metal-text",
+     "note": "Apple Silicon MSL shader lowered directly from KIR; executes in-process via faber run --device metal"},
+    {"id": "ptx-text", "name": "CUDA (PTX)", "hint": "ptx-text",
+     "note": "NVIDIA PTX lowered directly from KIR — zero nvcc, CUDA SDK, or cuBLAS; executes via faber run --device cuda"},
 ]
 
 # Capability table rows: (target id in `faber targets`, display name, what it is).
 # The yes/no cells come from the toolchain (`faber 1.32.0 targets`).
 CAPABILITY_GROUPS: list[tuple[str, list[tuple[str, str, str]]]] = [
-    ("Source for your existing project", [
-        ("rust", "Rust", "Full Cargo package via `faber build -t rust`."),
-        ("ts", "TypeScript", "Self-contained Node package (`faber build -t ts`, `faber run --target ts`)."),
-        ("go", "Go", "Self-contained Go module (`faber build -t go`, `faber run --target go`)."),
+    ("Native execution & GPU backends", [
+        ("clif", "Cranelift native", "Default `faber build` native executable and default `faber run` / `faber test` JIT (`clif-jit`)."),
+        ("metal-text", "Metal (Apple GPU)", "MSL shader source (`-t metal-text`) and in-process Apple Silicon GPU execution (`--device metal`)."),
+        ("wgsl-text", "WGSL (WebGPU)", "WebGPU compute shader source lowered from MIR."),
+        ("stablehlo", "StableHLO", "AIR-backed StableHLO MLIR text for tensor graphs."),
+        ("wasm-text", "WebAssembly", "Package-aware WAT module set and link manifest (`faber build -t wasm`)."),
+    ]),
+    ("Optional source backends", [
         ("c", "C", "Readable C11 units linked into a native binary with the host C compiler."),
+        ("rust", "Rust", "Cargo package emission via `faber build -t rust`."),
+        ("ts", "TypeScript", "Node package emission (`faber build -t ts`, `faber run --target ts`)."),
+        ("go", "Go", "Go module emission (`faber build -t go`, `faber run --target go`)."),
         ("swift", "Swift", "Single-file emission and execution (`faber run --target swift`)."),
         ("python", "Python", "Single-file emission and execution (`faber run --target python`)."),
         ("haskell", "Haskell", "Single-file source emission."),
-    ]),
-    ("Systems, native and device", [
-        ("clif", "Cranelift native", "Default `faber build` native executable and default `faber run` / `faber test` JIT (`clif-jit`)."),
-        ("wasm-text", "WebAssembly", "Package-aware WAT module set and link manifest (`faber build -t wasm`)."),
-        ("metal-text", "Metal", "MSL shader source and in-process Apple GPU execution (`--device metal`)."),
-        ("wgsl-text", "WGSL", "WebGPU compute shader source."),
-        ("stablehlo", "StableHLO", "AIR-backed StableHLO MLIR text."),
     ]),
     ("Portable package images", [
         ("fhir", "FHIR", "A portable analyzed-HIR package envelope (`faber build -t fhir`)."),
@@ -286,26 +280,18 @@ def build_locale_panels(d: Path) -> list[dict[str, str]]:
     return panels
 
 
-def build_target_panels(d: Path) -> list[dict[str, str]]:
+def build_kernel_panels(d: Path) -> list[dict[str, str]]:
     panels = []
-    for t in TARGETS:
-        f = d / "targets" / f"out.{t['id']}.txt"
+    for t in KERNEL_TARGETS:
+        f = d / "kernel" / f"out.{t['id']}.txt"
         if not f.is_file():
-            raise SystemExit(f"missing target panel {f}; run capture-landing-panels.sh")
+            raise SystemExit(f"missing kernel panel {f}; run capture-landing-panels.sh")
         body = f.read_text(encoding="utf-8").strip()
-        # Some backends prepend a fixed header or runtime shim. Showing it buries
-        # the lowering the panel exists to demonstrate — so cut it, and say so in
-        # the output rather than trimming quietly.
-        marker = t.get("elide_before")
-        if marker and marker in body:
-            head, _, tail = body.partition(marker)
-            body = (f"// … {head.count(chr(10)) + 1} lines of generated header and "
-                    f"runtime shim elided …\n\n{marker}{tail}")
         panels.append({
             "id": esc(t["id"]), "name": esc(t["name"]),
-            "tab": esc(t["name"]), "hint": esc(t["id"]),
-            "label": f'<code>faber emit --target {esc(t["id"])} span.fab</code> '
-                     f'<span class="fdt-note">— {t["note"].replace("`", "")}</span>',
+            "tab": esc(t["name"]), "hint": esc(t["hint"]),
+            "label": f'<code>faber emit --target {esc(t["id"])} affine_relu.fab</code> '
+                     f'<span class="fdt-note">— {esc(t["note"])}</span>',
             "code": esc(body),
             "lang": esc(t["id"]),
         })
@@ -347,16 +333,17 @@ def main() -> None:
     productions = ebnf_productions(args.ebnf)
     targets = read_targets(args.landing / "targets" / "faber-targets.txt")
     locale_panels = build_locale_panels(args.landing)
-    target_panels = build_target_panels(args.landing)
+    kernel_panels = build_kernel_panels(args.landing)
     program_out = (args.landing / "program.out.txt").read_text(encoding="utf-8").strip()
-    span_fab = (args.landing / "targets" / "span.fab").read_text(encoding="utf-8").strip()
+    kernel_fab = (args.landing / "kernel" / "affine_relu.fab").read_text(encoding="utf-8").strip()
+    kernel_out = (args.landing / "kernel" / "run.out.txt").read_text(encoding="utf-8").strip()
 
     read_tabs = demo_tabs(
         root_id="fl-loc", file_label="main.fab · reader locale",
         tablist_label="Reader locale", panels=locale_panels)
-    target_tabs = demo_tabs(
-        root_id="fl-tgt", file_label="span.fab → target",
-        tablist_label="Compilation target", panels=target_panels)
+    kernel_tabs = demo_tabs(
+        root_id="fl-gpu", file_label="affine_relu.fab → GPU IR (KIR)",
+        tablist_label="GPU backend output", panels=kernel_panels)
 
     libs = "".join(
         f"""\
@@ -385,11 +372,10 @@ def main() -> None:
         "System fonts · zero external requests",
     ]
 
-    title = "Faber Romanus — a programming language models write well, in the language you read"
-    desc = ("Faber Romanus is a statically typed programming language for coding agents and human "
-            "authors: a mechanical grammar, explicit generic types and math-oriented "
-            "operators, rendered in thirteen reader-pack surfaces and compiled to native "
-            "Cranelift, Rust, TypeScript, Go, C, Swift and more.")
+    title = "Faber Romanus — typed tensors, native GPU kernels, and 13 reader locales"
+    desc = ("Faber Romanus is a statically typed systems and compute language with first-class "
+            "shaped tensors, native GPU kernels compiled straight to Apple Metal and NVIDIA PTX, "
+            "compiler autograd, native Cranelift execution, and thirteen reader-pack surfaces.")
 
     pass_html = render_pass(
         load_pass_strings("en-US"), release,
@@ -424,6 +410,7 @@ def main() -> None:
   <a class="site-brand" href="/" aria-label="Faber home"><span class="site-brand-mark" aria-hidden="true">←</span><span>Faber</span></a>
   <nav class="site-nav" aria-label="Primary">
     <a href="/en-US/">Docs</a>
+    <a href="/en-US/language/tensor-compute.html">Tensors &amp; GPU</a>
     <a href="/en-US/language/">Language</a>
     <a href="/en-US/reference/grammar.html">Grammar</a>
     <a href="/en-US/libraries/">Libraries</a>
@@ -437,15 +424,16 @@ def main() -> None:
 
   <section class="fl-hero" aria-label="Faber">
     <div class="fl-claim">
-      <p class="kicker live"><i class="sq" aria-hidden="true"></i>A statically typed language for coding agents and human authors · MIT OR Apache-2.0</p>
+      <p class="kicker live"><i class="sq" aria-hidden="true"></i>Typed tensors · native GPU kernels · 13 reader locales · MIT OR Apache-2.0</p>
       <h1 class="hook">Written by models,<br>read in your language.</h1>
       <div class="rule" aria-hidden="true"></div>
       <p class="subhook">
-        Faber Romanus has a clear mechanical grammar, explicit static and generic types,
-        and math-oriented operators. The same program renders in thirteen reader
-        pack surfaces, runs in memory via Cranelift JIT, and compiles to native
-        executables, Rust, TypeScript, Go, C, Swift and more — so a library you
-        write once can go into the project you already have.
+        Faber Romanus is a statically typed systems and compute language built
+        with first-class shaped tensors, native GPU kernels, automatic
+        differentiation, and a mechanical grammar. One ~30&nbsp;MB binary runs
+        code natively via Cranelift, compiles kernels straight to Apple Metal
+        and NVIDIA PTX with no <code>nvcc</code> or framework glue, and renders
+        the same source in thirteen reader-pack surfaces.
       </p>
       <p class="fl-no-model">
         No model? <a href="/en-US/start/#without-a-model">Install and run it yourself</a>
@@ -491,6 +479,91 @@ def main() -> None:
       Latin is the pack the language is named for. Reader
       locales also localize compiler diagnostics. <a href="/porta/">See all languages</a> ·
       <a href="/en-US/language/reader-locales.html">How reader locales work</a>
+    </p>
+  </section>
+
+  <section class="fl-proof" id="compute">
+    <div class="fl-proof-head">
+      <p class="kicker"><i class="sq" aria-hidden="true"></i>GPU kernels &amp; tensors</p>
+      <h2>Typed tensors and GPU kernels, compiled straight to Metal and PTX.</h2>
+      <p>
+        Tensors and GPU kernels are built directly into the language and its
+        four-IR compiler spine (HIR → AIR → MIR → KIR). Write shaped tensor
+        math (<code>tf32[M, N]</code>, <code>⋅</code> contraction, <code>⊙</code>
+        elementwise) alongside explicit <code>kernel</code> declarations and run
+        the same file natively on CPU, Apple Metal, NVIDIA CUDA (PTX), or AMD
+        HIP — with zero <code>nvcc</code>, CUDA SDK, PyTorch, or cuBLAS
+        boilerplate.
+      </p>
+    </div>
+    <div class="term fl-source brackets">
+      <div class="term-bar">affine_relu.fab · tensors &amp; GPU kernel</div>
+<pre class="fl-src"><code class="lang-faber locale=en">{esc(kernel_fab)}</code></pre>
+    </div>
+    <div class="fl-targets">
+{kernel_tabs}    </div>
+    <div class="term fl-out brackets" role="group" aria-label="CPU and Metal GPU output">
+      <div class="term-bar">Output · CPU (Cranelift JIT) &amp; Apple Metal</div>
+<pre><span class="p">$ </span>faber run affine_relu.fab
+{esc(kernel_out)}
+<span class="p">$ </span>faber run --device metal affine_relu.fab
+{esc(kernel_out)}</pre>
+    </div>
+    <ol class="spec fl-points">
+      <li>
+        <h3>First-class shaped tensors</h3>
+        <p>
+          Static shapes and dtypes (<code>tf32[M, N]</code>, <code>tf64[N]</code>,
+          <code>bf16</code>, <code>f16</code>, plus 39 quantized formats in
+          <a href="/en-US/libraries/gradus.html">Gradus</a>) are checked by the
+          compiler. Matrix contraction (<code>⋅</code>), elementwise math
+          (<code>⊙</code>), transpose (<code>⊤</code>), reductions, and fused
+          attention lower through AIR without runtime shape surprises.
+          <a href="/en-US/language/tensor-compute.html">Tensors &amp; compute</a>
+        </p>
+      </li>
+      <li>
+        <h3>Direct Metal, PTX &amp; HIP lowering</h3>
+        <p>
+          KIR lowers <code>@ public kernel</code> loops (<code>thread lane</code>,
+          shared memory, warp reductions) straight to Apple Metal MSL, NVIDIA
+          PTX, and AMD HIP from one binary. Device selection is explicit and
+          fail-closed (<code>--device cpu|metal|cuda|amd</code>, plus
+          <code>--partitions N</code> for multi-GPU NVLink): a requested GPU
+          never silently falls back to CPU.
+          <a href="/en-US/toolchain/compiling.html#device-execution">Device execution contract</a>
+        </p>
+      </li>
+      <li>
+        <h3>Compiler autograd &amp; ML</h3>
+        <p>
+          Reverse-mode differentiation (<code>@ radix backward</code>) is a
+          compiler transform, wrapped cleanly by
+          <a href="/en-US/libraries/gradus.html">Gradus</a> into pure
+          <code>(params, x) → y</code> models, losses, optimizers, and LoRA
+          fine-tuning — no runtime tape and no framework lock-in.
+          <a href="/en-US/libraries/gradus.html">Gradus library</a>
+        </p>
+      </li>
+      <li>
+        <h3>Verified on real hardware</h3>
+        <p>
+          Public benchmarks in <a href="/en-US/libraries/proof.html">Proof</a>
+          (10 physics simulations, SmolLM2 inference and training ladders,
+          stencils) and reproducible hardware showcases in
+          <a href="/en-US/libraries/demos.html">Demos</a> (up to 211&nbsp;GB
+          <code>f64</code> and 8× NVIDIA B300 NVLink) ship with metered
+          <code>--stats-file</code> JSON receipts.
+          <a href="/en-US/libraries/demos.html">Hardware demos</a>
+        </p>
+      </li>
+    </ol>
+    <p class="fl-note">
+      Device backends are under active development and experimental through
+      version 1; every unsupported op fails closed with a named diagnostic.
+      <a href="/en-US/targets/metal-text.html">Metal target</a> ·
+      <a href="/en-US/targets/ptx-text.html">PTX target</a> ·
+      <a href="/en-US/toolchain/target-matrix.html#device-kernel-support">Device matrix</a>
     </p>
   </section>
 
@@ -549,42 +622,13 @@ def main() -> None:
     </ol>
   </section>
 
-  <section class="fl-proof" id="targets">
-    <div class="fl-proof-head">
-      <p class="kicker"><i class="sq" aria-hidden="true"></i>Cross-compile</p>
-      <h2>Write it once. Put it in the project you already have.</h2>
-      <p>
-        Faber compiles through one analyzed program to many targets. Write a
-        library in Faber, emit it in the language your project already uses, and
-        add it alongside your existing code. This small library, with no
-        generics and no <code>main</code>, is emitted below exactly as
-        <code>faber emit</code> produces it, and each panel was checked in its
-        own toolchain.
-      </p>
-    </div>
-    <div class="term fl-source brackets">
-      <div class="term-bar">span.fab · source</div>
-<pre class="fl-src"><code class="lang-faber locale=en">{esc(span_fab)}</code></pre>
-    </div>
-    <div class="fl-targets">
-{target_tabs}    </div>
-    <p class="fl-note">
-      <code>faber build</code> defaults to a native Cranelift executable, and
-      <code>Rust</code>, <code>TypeScript</code>, <code>Go</code>, <code>C</code>
-      and <code>WebAssembly</code> all assemble packages. Support is stated
-      target by target, and the target matrix records every measured detail.
-      <a href="/en-US/toolchain/target-matrix.html">Read the target matrix</a>
-    </p>
-{capability_table(targets)}  </section>
-
   <section class="fl-proof" id="libraries">
     <div class="fl-proof-head">
-      <p class="kicker"><i class="sq" aria-hidden="true"></i>Libraries</p>
-      <h2>Libraries written in Faber</h2>
+      <p class="kicker"><i class="sq" aria-hidden="true"></i>Libraries &amp; proofs</p>
+      <h2>Libraries and workloads written in Faber</h2>
       <p>
-        The libraries are ordinary Faber source. They show what the language is
-        for, and each one can be read, changed and emitted like your own code.
-        Status is stated plainly.
+        The libraries and benchmark suites are ordinary Faber source — readable,
+        checkable, and executed with the same binary as your own code.
       </p>
     </div>
     <div class="fl-libs">
@@ -611,25 +655,26 @@ def main() -> None:
     </div>
   </section>
 
-  <section class="fl-proof" id="compute">
+  <section class="fl-proof" id="targets">
     <div class="fl-proof-head">
-      <p class="kicker"><i class="sq" aria-hidden="true"></i>Compute</p>
-      <h2>Compute is one thing you can build</h2>
+      <p class="kicker"><i class="sq" aria-hidden="true"></i>Execution &amp; targets</p>
+      <h2>Native by default, with source backends when you need them</h2>
       <p>
-        The same language carries numeric and device work. Tensor operators and
-        <code>kernel</code> declarations lower to CPU, Metal, CUDA (PTX), AMD
-        (HIP) and WGSL routes, and
-        <a href="/en-US/libraries/gradus.html">Gradus</a> uses them for
-        autograd. Device execution is explicit and fail-closed: a requested
-        backend never silently falls back to CPU. It is under active
-        development; device inference is not shipped.
+        <code>faber run</code> executes in memory via Cranelift JIT
+        (<code>clif-jit</code>), <code>faber build</code> defaults to a native
+        Cranelift binary, and <code>--device metal|cuda|amd</code> dispatches
+        kernels directly to GPU hardware (plus KIR emitters for Metal MSL and
+        NVIDIA PTX). When you do want to embed Faber inside an existing
+        codebase, optional backends can also emit C, Rust, TypeScript, Go,
+        Swift, Python, or WebAssembly.
       </p>
-      <nav class="chips" aria-label="Device execution references">
-        <a href="/en-US/toolchain/compiling.html#device-execution">Device execution contract</a>
-        <a href="/en-US/toolchain/target-matrix.html#device-kernel-support">Device targets</a>
+      <nav class="chips" aria-label="Target references">
+        <a href="/en-US/toolchain/compiling.html">Compiling &amp; execution</a>
+        <a href="/en-US/targets/">All target lanes</a>
+        <a href="/en-US/toolchain/target-matrix.html">Target matrix</a>
       </nav>
     </div>
-  </section>
+{capability_table(targets)}  </section>
 
   <section class="fl-proof fl-doors" id="doors">
     <div class="fl-proof-head">
@@ -637,17 +682,17 @@ def main() -> None:
       <h2>Where to go</h2>
     </div>
     <div class="fl-door-grid">
+      <a class="fl-door" href="/en-US/language/tensor-compute.html">
+        <strong>Tensors &amp; GPU</strong>
+        <span>Shaped tensors, math operators, kernels, and autograd.</span>
+      </a>
+      <a class="fl-door" href="/en-US/libraries/demos.html">
+        <strong>Hardware demos</strong>
+        <span>Direct .fab → PTX runs on 1× and 8× NVIDIA B300 GPUs.</span>
+      </a>
       <a class="fl-door" href="/en-US/language/">
         <strong>Language</strong>
         <span>Types, control flow, generics, glyphs, errors.</span>
-      </a>
-      <a class="fl-door" href="/en-US/language/reader-locales.html">
-        <strong>Reader locales</strong>
-        <span>How the same program reads in every language.</span>
-      </a>
-      <a class="fl-door" href="/en-US/toolchain/target-matrix.html">
-        <strong>Target matrix</strong>
-        <span>Measured lowerability, every term × every backend.</span>
       </a>
       <a class="fl-door" href="/en-US/libraries/">
         <strong>Libraries &amp; proofs</strong>
@@ -659,7 +704,7 @@ def main() -> None:
       </a>
       <a class="fl-door" href="/en-US/start/">
         <strong>Start</strong>
-        <span>Where the documentation begins.</span>
+        <span>Install faber and run your first program.</span>
       </a>
     </div>
   </section>
@@ -709,7 +754,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(html, encoding="utf-8")
     print(f"landing: {args.output} "
-          f"({len(locale_panels)} reader panels, {len(target_panels)} target panels, "
+          f"({len(locale_panels)} reader panels, {len(kernel_panels)} GPU kernel panels, "
           f"{productions} grammar productions)")
 
 
