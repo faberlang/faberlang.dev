@@ -122,7 +122,9 @@ including transposed weights and weights on either side of `⋅`. Cross-entropy
 accepts rank-one `i32` or `u32` class IDs, optionally with weights, subject to
 its rank, type, batch, weight, and alias checks. Cached attention accepts
 runtime cursor and scale arguments, including basic arithmetic scales in fused
-kernels; cursor types are checked.
+kernels; cursor types are checked. Reverse-mode differentiation of tensor
+permutations applies inverse axis maps to cotangents, including for composed
+views.
 
 Next: https://faberlang.dev/agents/device.md
 

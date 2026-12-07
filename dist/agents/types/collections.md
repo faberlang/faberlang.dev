@@ -47,7 +47,11 @@ main {
 
 Bounded buffers never alias: binding or passing one from a named place without
 `copy` (deep copy), `own` (move), or `ref` (read-only view freezing the source)
-is `E1666`.
+is `E1666`. Bounded reference results retain their storage through Rust and
+Swift callable values; contextual closure returns are checked against borrow
+origins. Bounded list view copies trap through the runtime when bounds cannot
+be met. Swift bounded byte views retain construction and append capacity
+checks.
 
 ## Indexing, windows, search, selection, and mutation
 

@@ -29,7 +29,20 @@ optional weights, subject to the existing rank, type, batch, weight, and alias
 checks. Cached attention accepts runtime cursor and scale arguments, including
 basic arithmetic scales in fused kernels; cursor types are checked. Ordered
 loops require a combine; ordered collectives are refused until their execution
-schedule is available.
+schedule is available. Reverse-mode differentiation of tensor permutations
+applies the inverse axis map to the cotangent, including for composed views.
+
+Device tensor views support signed and unsigned 16-bit cells. Lane kernels
+support OCP float bitcasts and widening, and half-precision fused multiply-add
+on CPU, Metal, and PTX; bfloat fused multiply-add remains unsupported.
+Eligible rank-one pipelines can use smaller slabs and proven local halos;
+elementwise output writes can be partitioned when proven safe, while
+read-modify-write expressions keep the conservative fallback. Vector loads
+likewise require proven alignment or other applicable safety facts, with scalar
+fallbacks and tails. Aligned lane-tiled read windows also require proven
+non-wrapping address arithmetic. Elementwise window addressing, slab origins,
+and fault lane arbitration support 64-bit indices; reshape shape literals are
+accepted by kernel legality checks.
 
 ## Reductions and math glyphs {#reduce}
 

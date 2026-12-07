@@ -31,6 +31,17 @@ WGSL refuse it by name, and AMD refuses it pending a verified native path.
 Nothing narrows `f64` silently; pass `--device cpu` when running without a
 compatible GPU.
 
+Device tensor views support signed and unsigned 16-bit cells. Lane kernels
+support OCP float bitcasts and widening, and half-precision fused multiply-add
+on CPU, Metal, and PTX; bfloat fused multiply-add remains unsupported. Eligible
+rank-one pipelines may use smaller slabs and proven local halos, and proven
+elementwise writes may use local output slabs. Read-modify-write expressions
+retain the conservative fallback. Vector loads require the applicable alignment
+and safety proofs, with scalar fallbacks and tails. Aligned lane-tiled read
+windows also require proven non-wrapping address arithmetic. Elementwise window
+addressing, slab origins, and fault lane arbitration support 64-bit indices;
+reshape shape literals are accepted by kernel legality checks.
+
 ## Argument exclusivity
 
 A writable kernel argument (`mut` or `own`) may not overlap another argument of
