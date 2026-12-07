@@ -6,11 +6,10 @@ sources = []
 +++
 
 **Norma** ships embedded in the `faber` binary and is available immediately.
-**Gradus**, **Triga**, and **Tela** are optional libraries you point the
-compiler at when you need automatic differentiation, graphics and geometry, or
-typed views. **Proof** and **Demos** are public workload and hardware
-demonstration repositories, and **the corpus** is the language's worked-example
-tree.
+**Gradus** provides pure-Faber autograd and ML primitives, **Proof** and
+**Demos** are public workload and hardware demonstration repositories,
+**Tela** and **Triga** are optional view and geometry libraries, and **the
+corpus** is the language's worked-example tree.
 
 ## Norma — bundled {#norma}
 
@@ -31,18 +30,6 @@ It covers I/O, collections, strings, math, wire codecs, SQLite, networking, and
 system interaction. It is deliberately small — the surface that exists is
 stable, rather than broad and provisional. [Norma →](/libraries/norma.html)
 
-## Triga — opt in {#triga}
-
-A native graphics and geometry engine written in Faber: math, scene graph,
-materials, geometry, and resource types as `triga:*` modules. Point the compiler
-at a checkout with `--library-home <DIR>` or `[paths] library_home` in
-`faber.toml`.
-
-Its shapes model the three.js abstractions so that models and people already
-familiar with that vocabulary can move quickly — but Triga is **not** a binding
-to three.js. These are native Faber types compiled to GPU shaders. The frames
-on the [home page](/) were produced by it. [Triga →](/libraries/triga.html)
-
 ## Gradus — opt in {#gradus}
 
 Automatic differentiation, losses, optimizers, quantization formats, LoRA
@@ -57,13 +44,6 @@ parameters, and there is no module class hierarchy or runtime tape. It is
 experimental until Faber 2, with compile-validated contracts alongside executed
 CPU training and resident Metal decode proofs.
 [Gradus →](/libraries/gradus.html)
-
-## Tela — opt in {#tela}
-
-A view library: typed HTML and SVG values, a fail-closed serializer that turns
-a valid tree into markup, and the DOM and Canvas2D contracts for a browser
-host. Imported as `tela:*`. It is early; read its status page before
-relying on it. [Tela →](/libraries/tela.html)
 
 ## Proof — workloads and benchmarks {#proof}
 
@@ -80,6 +60,24 @@ compiled straight from `.fab` to PTX with zero `nvcc`, PyTorch, or cuBLAS —
 complete with metered `faber --stats-file` JSON receipts, exact mathematical
 oracles, and measured cloud costs on 1× and 8× NVIDIA B300 SXM6 GPUs.
 [Demos →](/libraries/demos.html)
+
+## Tela — opt in {#tela}
+
+A view library: typed HTML and SVG values, a fail-closed serializer that turns
+a valid tree into markup, and the DOM and Canvas2D contracts for a browser
+host. Imported as `tela:*`. It is early; read its status page before
+relying on it. [Tela →](/libraries/tela.html)
+
+## Triga — opt in {#triga}
+
+An optional graphics and geometry library written in Faber: math, scene graph,
+materials, geometry, and resource types as `triga:*` modules. Point the compiler
+at a checkout with `--library-home <DIR>` or `[paths] library_home` in
+`faber.toml`.
+
+Its shapes model three.js abstractions for familiarity, though Triga is **not**
+a binding to three.js — these are native Faber types compiled to GPU shaders.
+[Triga →](/libraries/triga.html)
 
 ## The corpus — not a library {#corpus}
 

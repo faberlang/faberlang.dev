@@ -11,7 +11,7 @@ The page answers "what is this?" before anything else, in this order:
     4. why it suits models: mechanical grammar, explicit types, math operators
     5. cross-compilation: one library emitted for each target, plus a
        capability table parsed from `faber targets`
-    6. libraries (Norma, Gradus, Triga, Tela, Inferentia, Cista)
+    6. libraries (Norma, Gradus, Proof, Demos, Tela, Triga)
     7. the grammar, sized from the generated EBNF
     8. compute as one capability among them, with its honesty bounds
     9. where to go; machine surfaces
@@ -116,20 +116,8 @@ CAPABILITY_GROUPS: list[tuple[str, list[tuple[str, str, str]]]] = [
     ]),
 ]
 
-FRAMES: list[dict[str, str]] = [
-    {"src": "/images/triga-budapest.png",
-     "alt": "A low-poly 3D scene of a bridge with towers and lamp posts over water, rendered by Triga",
-     "cap": "Scene graph, materials, lighting — <code>triga-budapest</code>"},
-    {"src": "/images/triga-terrain.png",
-     "alt": "A procedurally generated 3D terrain with lakes and hills, rendered by Triga",
-     "cap": "Procedural heightmap terrain, biome shading"},
-    {"src": "/images/triga-geometries.png",
-     "alt": "Eight primitive 3D shapes — cylinder, cone, cube, torus, plane and others — rendered by Triga",
-     "cap": "Primitive geometry set from <code>triga:geometria</code>"},
-]
-
 # Libraries: honest one-line status, verified against each repo's own README /
-# AGENTS.md / source on 2026-09-30. Status wording is deliberately plain.
+# AGENTS.md / source. Status wording is deliberately plain.
 LIBRARIES: list[dict[str, str]] = [
     {"name": "Norma", "href": "/en-US/libraries/norma.html", "status": "the standard library",
      "desc": "The embedded standard library: console, text, JSON, TOML, CSV, SQLite, "
@@ -137,18 +125,17 @@ LIBRARIES: list[dict[str, str]] = [
     {"name": "Gradus", "href": "/en-US/libraries/gradus.html", "status": "autograd and ML",
      "desc": "Automatic differentiation, losses, optimizers, LoRA fine-tuning, 39 quantization "
              "formats and neural-network primitives written in pure Faber."},
-    {"name": "Triga", "href": "/en-US/libraries/triga.html", "status": "graphics and geometry",
-     "desc": "Scene graph, materials and geometry modeled on three.js shapes, written as a "
-             "small, readable Faber library."},
-    {"name": "Tela", "href": "/en-US/libraries/tela.html", "status": "early; UI and view protocol",
-     "desc": "Typed HTML and SVG view values with fail-closed validation and deterministic "
-             "HTML and CSS output. The static renderer comes first."},
     {"name": "Proof", "href": "/en-US/libraries/proof.html", "status": "benchmarks and workloads",
      "desc": "Public benchmark and simulation suite: 10 physics simulations, SmolLM2 inference "
              "and training ladders, stencils, and cross-target performance suites."},
     {"name": "Demos", "href": "/en-US/libraries/demos.html", "status": "hardware showcases",
      "desc": "Self-contained, reproducible GPU demonstrations compiled straight from .fab to "
              "PTX on 1× and 8× NVIDIA B300 hardware with metered receipts and costs."},
+    {"name": "Tela", "href": "/en-US/libraries/tela.html", "status": "early; UI and view protocol",
+     "desc": "Typed HTML and SVG view values with fail-closed validation and deterministic "
+             "HTML and CSS output. The static renderer comes first."},
+    {"name": "Triga", "href": "/en-US/libraries/triga.html", "status": "optional; scene graph and geometry",
+     "desc": "Optional three.js-shaped scene graph, materials and geometry contracts written in Faber."},
 ]
 
 
@@ -380,14 +367,6 @@ def main() -> None:
       </a>
 """ for l in LIBRARIES)
 
-    frames = "".join(
-        f"""\
-        <figure class="fl-frame">
-          <img src="{f['src']}" alt="{esc(f['alt'])}" loading="lazy" width="1400" height="788">
-          <figcaption>{f['cap']}</figcaption>
-        </figure>
-""" for f in FRAMES)
-
     repo = gen.parent
     release = read_release(repo)
     icon = favicon_href(gen)
@@ -436,8 +415,7 @@ def main() -> None:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faberlang.dev/">
-<meta property="og:image" content="https://faberlang.dev/images/triga-budapest.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 </head>
 <body class="landing">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -611,11 +589,6 @@ def main() -> None:
     </div>
     <div class="fl-libs">
 {libs}    </div>
-    <div class="fl-frames">
-{frames}    </div>
-    <p class="fl-note">
-      Example scenes built with <a href="/en-US/libraries/triga.html">Triga</a>.
-    </p>
   </section>
 
   <section class="fl-proof" id="grammar">
@@ -678,7 +651,7 @@ def main() -> None:
       </a>
       <a class="fl-door" href="/en-US/libraries/">
         <strong>Libraries &amp; proofs</strong>
-        <span>Norma, Gradus, Triga, Tela, Proof, Demos.</span>
+        <span>Norma, Gradus, Proof, Demos, Tela, Triga.</span>
       </a>
       <a class="fl-door" href="/en-US/reference/grammar.html">
         <strong>Grammar</strong>

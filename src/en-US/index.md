@@ -100,10 +100,10 @@ sources = []
 - [Libraries & proofs hub](/libraries/) — Embedded stdlib, pure-Faber libraries, benchmarks, and hardware showcases
 - [Norma](/libraries/norma.html) — Embedded standard library (28 top-level modules, `norma:*`)
 - [Gradus](/libraries/gradus.html) — Pure-Faber autograd, ML primitives, LoRA SFT, and 39 quantization formats
-- [Triga](/libraries/triga.html) — 3D graphics, scene graph, materials, and geometry
-- [Tela](/libraries/tela.html) — Typed HTML/SVG view protocol and deterministic static serializer
 - [Proof](/libraries/proof.html) — Public benchmark suite: 10 physics simulations, SmolLM2 inference/training ladders, stencils, and technical papers
 - [Demos](/libraries/demos.html) — Reproducible GPU hardware showcases compiled straight from `.fab` to PTX on 1× and 8× NVIDIA B300
+- [Tela](/libraries/tela.html) — Typed HTML/SVG view protocol and deterministic static serializer
+- [Triga](/libraries/triga.html) — Optional scene graph, materials, and geometry library
 - [The corpus](/libraries/corpus.html) — 8,300+ reference, behavior, and device programs backing compiler verification and `faber corpus`
 
 ### Compiler Internals {#internals}
