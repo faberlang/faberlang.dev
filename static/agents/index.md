@@ -8,7 +8,7 @@ skills: `faber skill list`, `faber skill read faber`, `faber doc norma`, and
 2. https://faberlang.dev/agents/functions.md — functions, parameters, returns, borrows, `main async`, and entry points.
 3. https://faberlang.dev/agents/types.md — type before name, widths, nullability, collections, conversions, and text.
 4. https://faberlang.dev/agents/errors.md — the `⇥` channel, `do` / `catch`, `⊥` fallbacks, `require` / `reject`, `assert`, and `panic`.
-5. https://faberlang.dev/agents/control.md — `if`, `c ✓ a ✗ b`, `match`, `switch`, `for`, `while`, and `until`.
+5. https://faberlang.dev/agents/control.md — `if`, `when c then a else b`, `c ✓ a ✗ b`, `match`, `switch`, `for`, `while`, and `until`.
 6. https://faberlang.dev/agents/generics.md — type, `size`, `via`, and numeric-family generic parameters.
 7. https://faberlang.dev/agents/modules.md — sibling source files, re-exports, and target imports.
 8. https://faberlang.dev/agents/packages.md — the manifest `faber init` writes, `--library-home`, and CLI commands.

@@ -68,7 +68,10 @@ fn noop() → void {
 Closures are **capture-free by default**: a closure reads only its own
 parameters and module constants unless it explicitly opts in with postfix
 `capture` (`(int x) capture → int ∴ x + k`; reading an outer local without
-`capture` is `E0887`). Use `static` for a closure guaranteed to capture nothing:
+`capture` is `E0887`). Parenthesized anonymous functions accept block,
+statement, and expression bodies. A statement body that returns a value has
+its return contract inferred and must not fall through. Use `static` for a
+closure guaranteed to capture nothing:
 
 ```faber locale=en
 import from "norma:console"
@@ -156,7 +159,9 @@ main async {
 `promise<T ⇥ E>` preserves the error channel alongside the eventual value
 (using `→` instead of `⇥` in `promise<…>` is `E0432`). Awaiting a failable
 promise is a failable operation handled with `do`/`catch`, `⊥`, or an enclosing
-`⇥ E`:
+`⇥ E`. Pending failable promises must be handled before an overwrite or a
+callable exit; the checker follows obligations through branches, loops,
+handlers, and short-circuit paths. Closures track their own obligations:
 
 ```faber locale=en
 import from "norma:console"
@@ -296,6 +301,10 @@ main args args {
 ## Control flow
 
 ### Conditional branching — `if` / `elif` / `else` {#conditional-branching}
+
+For a value, `when condition then value else value` is an alternative to the
+`condition ✓ value ✗ value` glyph spelling. `when` remains an ordinary name
+when it does not form a conditional, including in compact calls.
 
 No parentheses around conditions. Single-statement arms use `then`; valued
 returns use `∴` or `then return`:

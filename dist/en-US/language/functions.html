@@ -23,7 +23,10 @@ parameter syntax and <code class="glyph">→</code> for the return type.</p><h3 
 }</code></pre><h3 id="closures">Closures<a class="anchor" href="#closures">#</a></h3><p>Closures are <strong>capture-free by default</strong>: a closure reads only its own
 parameters and module constants unless it explicitly opts in with postfix
 <code>capture</code> (<code>(int x) capture → int ∴ x + k</code>; reading an outer local without
-<code>capture</code> is <code>E0887</code>). Use <code>static</code> for a closure guaranteed to capture nothing:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+<code>capture</code> is <code>E0887</code>). Parenthesized anonymous functions accept block,
+statement, and expression bodies. A statement body that returns a value has
+its return contract inferred and must not fall through. Use <code>static</code> for a
+closure guaranteed to capture nothing:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">fn</span> apply_pure(<span class="tok-kw">int</span> x, (<span class="tok-kw">int</span>) <span class="tok-op">→</span> <span class="tok-kw">int</span> f) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
     <span class="tok-kw">return</span> f(x)
@@ -69,7 +72,9 @@ operators, <code>E1850</code>):</p><div class="table-scroll"><table><thead><tr><
 <code>promise&lt;T ⇥ E&gt;</code> preserves the error channel alongside the eventual value
 (using <code class="glyph">→</code> instead of <code class="glyph">⇥</code> in <code>promise&lt;…&gt;</code> is <code>E0432</code>). Awaiting a failable
 promise is a failable operation handled with <code>do</code>/<code>catch</code>, <code class="glyph">⊥</code>, or an enclosing
-<code>⇥ E</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+<code>⇥ E</code>. Pending failable promises must be handled before an overwrite or a
+callable exit; the checker follows obligations through branches, loops,
+handlers, and short-circuit paths. Closures track their own obligations:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">fn</span> compute(<span class="tok-kw">int</span> density) <span class="tok-kw">async</span> <span class="tok-op">→</span> <span class="tok-kw">int</span> <span class="tok-op">⇥</span> <span class="tok-kw">string</span> {
     <span class="tok-kw">require</span> density <span class="tok-op">≽</span> <span class="tok-nu">0</span> <span class="tok-kw">throw</span> <span class="tok-st">"invalid input"</span>
@@ -156,7 +161,9 @@ parsed CLI arguments when annotated with <code>@ cli</code> / <code>@ option</co
     <span class="tok-kw">for</span> <span class="tok-kw">from</span> <span class="tok-kw">args</span>.<span class="tok-kw">words</span> <span class="tok-kw">let</span> <span class="tok-kw">word</span> {
         console.<span class="tok-kw">print</span>(<span class="tok-kw">word</span>)
     }
-}</code></pre><h2 id="control-flow">Control flow<a class="anchor" href="#control-flow">#</a></h2><h3 id="conditional-branching">Conditional branching — <code>if</code> / <code>elif</code> / <code>else</code><a class="anchor" href="#conditional-branching">#</a></h3><p>No parentheses around conditions. Single-statement arms use <code>then</code>; valued
+}</code></pre><h2 id="control-flow">Control flow<a class="anchor" href="#control-flow">#</a></h2><h3 id="conditional-branching">Conditional branching — <code>if</code> / <code>elif</code> / <code>else</code><a class="anchor" href="#conditional-branching">#</a></h3><p>For a value, <code>when condition then value else value</code> is an alternative to the
+<code>condition ✓ value ✗ value</code> glyph spelling. <code>when</code> remains an ordinary name
+when it does not form a conditional, including in compact calls.</p><p>No parentheses around conditions. Single-statement arms use <code>then</code>; valued
 returns use <code class="glyph">∴</code> or <code>then return</code>:</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">fn</span> grade(<span class="tok-kw">int</span> score) <span class="tok-op">→</span> <span class="tok-kw">string</span> {
     <span class="tok-kw">if</span> score <span class="tok-op">≽</span> <span class="tok-nu">90</span> {
         <span class="tok-kw">return</span> <span class="tok-st">"A"</span>

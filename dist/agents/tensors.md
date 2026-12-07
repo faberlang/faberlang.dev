@@ -88,7 +88,9 @@ main {
 
 `per key` groups reduction terms into buckets and returns a result tensor.
 `scan via` keeps the running prefix value at every position inside a `kernel`
-with `thread lane`. Shifted stencil views declare their boundary rule with
+with `thread lane`. Ordered loops require a combine; ordered collectives are
+refused until their execution schedule is available. Shifted stencil views
+declare their boundary rule with
 `.edge<clamp>()`, `.edge<reflect>()`, or `.edge<wrap>()`:
 
 ```faber locale=en
@@ -112,6 +114,15 @@ main {
     console.print("§ § §"(per_bucket(weights, rows), running(xs), clamped.flatten()))
 }
 ```
+
+Static-axis gathers and ordered scatters lower to device plans; scatter-add
+accepts signed or unsigned IDs, with ID validation and ordered updates. Lazy
+block-scaled weights are supported for validated rank-two contractions,
+including transposed weights and weights on either side of `⋅`. Cross-entropy
+accepts rank-one `i32` or `u32` class IDs, optionally with weights, subject to
+its rank, type, batch, weight, and alias checks. Cached attention accepts
+runtime cursor and scale arguments, including basic arithmetic scales in fused
+kernels; cursor types are checked.
 
 Next: https://faberlang.dev/agents/device.md
 

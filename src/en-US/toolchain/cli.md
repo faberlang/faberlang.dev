@@ -61,7 +61,18 @@ faber build my-package/ -o dist/     # place build output in dist/
 ```
 
 The `-t` / `--target` flag selects the codegen target. `faber targets` lists
-the live targets and capability flags compiled into your binary. Without `-t`,
+the live targets and capability flags compiled into your binary. Installed
+external emitters that fail capability discovery remain visible as unavailable,
+with their discovery paths. Unsupported build and package routes are refused
+before input preparation. Odin, COBOL, Pascal, Fortran, Haskell, BASIC, EVM,
+and WGSL emission uses external `faber-emit` plugins. Directory MIR support
+is negotiated independently of stdin MIR support. Validated module-local MIR
+bodies and embedded arenas are available to external emitters; device KIR
+emission also supports CLI operand packages. FHIR bundles validate their
+bundled source, schema, paths, and manifests and preserve import-aware freshness
+markers. Library bundle reuse checks resolved interface freshness and consumer
+analysis policy; missing, stale, unusable, or unproven caches fall back to
+source analysis. Without `-t`,
 `faber build` uses `[build] target` from `faber.toml` when declared, and
 defaults to **`clif`** otherwise — producing a native host executable linked
 against `runtime/clif` with no Rust toolchain required. A package `clif` build
@@ -368,6 +379,15 @@ faber explain --search slice        # ranked search across explain entries
 faber cost my-package/              # static MIR runtime-cost classes (C0..C3, F, U)
 faber cost my-package/ --min-class C1 --json
 ```
+
+`faber skill list` includes descriptions; its JSON output also gives paths and
+sizes. `faber skill read` resolves a file by path, name, or stem and lists the
+available files on a miss. `faber doc norma` lists resolved module summaries in
+text or JSON and suggests valid modules on lookup failures. Explain queries
+cover built-in type methods, `<type>.<method>` and common aliases; unambiguous
+cross-locale spellings can resolve after direct lookup. Corpus search accepts
+multiple unquoted terms, ranks phrase matches first, and localizes displayed
+results.
 
 `--locale <locale>` chooses the **code reader locale** for terms and source;
 `--diagnostics-locale <locale>` is independent and sets only the message

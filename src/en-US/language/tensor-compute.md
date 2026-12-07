@@ -20,6 +20,17 @@ on a chosen device route: `--device cpu`, `--device metal`, `--device cuda`, or
 Pass `--safe` to clamp every kernel to the default tier and `--deterministic`
 to disable FMA contraction and reduction reordering.
 
+Static-axis gathers and ordered scatters lower to typed KIR plans; scatter-add
+accepts signed or unsigned IDs, with shared ID validation and ordered update
+handling. Supported lazy block-scaled rank-two contractions retain their scaled
+operand through lowering, including transposed weights and weights on either
+side of `⋅`. Cross-entropy accepts rank-one `i32` or `u32` class IDs and
+optional weights, subject to the existing rank, type, batch, weight, and alias
+checks. Cached attention accepts runtime cursor and scale arguments, including
+basic arithmetic scales in fused kernels; cursor types are checked. Ordered
+loops require a combine; ordered collectives are refused until their execution
+schedule is available.
+
 ## Reductions and math glyphs {#reduce}
 
 `reduce via <op> from <source>` folds every element into one value. The

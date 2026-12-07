@@ -29,7 +29,7 @@ same visual skeleton.
 | `⇥` | Alternate exit — typed error channel (`→ T ⇥ E`) |
 | `⊥` | Fallback — inline default on a failable call or conversion (`divide(a, b) ⊥ 0`, `raw ↦ int ⊥ 0`) |
 | `∴` | Valued single-expression return body or closure joint (`(int n) → int ∴ n * 2`) |
-| `✓` `✗` | Value conditional (`cond ✓ when_true ✗ when_false`) |
+| `✓` `✗` | Value conditional (`cond ✓ when_true ✗ when_false`; also `when cond then when_true else when_false`) |
 | `?` | Name hole in binding/parameter/loop slots (`let int ? ← expr`); optional chaining in expressions (`?.`, `?[`, `?(`) |
 | `!` | Non-null assertion (`!.`, `![`, `!(`) |
 | `¶` | Display-format operator (`value ¶ "spec"`) |
@@ -177,14 +177,15 @@ Most keywords are contextual and parsed by grammar position.
 | Runtime assignment | `x = value` | `x ← value` (or `x ↤ value` with conversion) |
 | Equality & ordering | `==`, `!=`, `<=`, `>=` | `≡`, `≢`, `≼`, `≽` |
 | Nullability | `T?`, `Option<T>` | `T ∪ none` |
-| Value conditional | `c ? a : b` | `c ✓ a ✗ b` |
+| Value conditional | `c ? a : b` | `when c then a else b` or `c ✓ a ✗ b` |
 | Branch + single return | `if (cond) return x` | `if cond then return x` |
 | Static ascription vs conversion | `(T)v`, `v.try_into()` | `v ∷ T` (static), `v ↦ T` (runtime) |
 
 ## Canonical vs sugar surfaces
 
-Multiple surfaces parse to the exact same AST/HIR node, and `faber format`
-preserves whichever surface the author wrote.
+Multiple surfaces parse to the same AST/HIR node. `faber format` preserves
+some authored sugar, but rewrites the value-conditional glyph form `c ✓ a ✗ b`
+to `when c then a else b`.
 
 ### Numeric and container type sugar {#numeric-type-sugar}
 
@@ -242,7 +243,8 @@ main {}
 ### Formatting — `faber format` {#author-vs-canonical-formatting}
 
 `faber format` re-emits checked source at the file's own reader locale, keeping
-comments and the author's chosen sugar. By default it is report-only (exiting
+comments and supported authored sugar, except that value-conditional glyphs
+are emitted in prefix form. By default it is report-only (exiting
 `1` on drift); pass `--write` to apply or `--stdout` to print one file, and
 `--width N` (or `[format] width = N` in `faber.toml`) for opt-in line wrapping.
 
