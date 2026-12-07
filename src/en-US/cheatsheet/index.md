@@ -60,7 +60,7 @@ formats and writes one line to stdout.
 | [Types and widths](/cheatsheet/types.html) | Arbitrary numeric widths, policies, ranges, bounded collections, tensors, vectors, complex numbers, sets |
 | [Generics](/cheatsheet/generics.html) | Type, `size`, and `via` policy parameters, constrained parameters, `implet`, `genus`, and `implendum` |
 | [Loops](/cheatsheet/loops.html) | `itera` over values, keys, ranges, `ante`/`usque`, `dum`/`donec` guards, reductions, scans, and `filum` lanes |
-| [Control flow](/cheatsheet/control-flow.html) | `si` / `sin` / `secus`, `∴`, `✓ ✗`, `elige`, `discerne`, `custodi`, closures, and `exspecta` |
+| [Control flow](/cheatsheet/control-flow.html) | `si` / `sin` / `secus`, `∴`, `when` / `✓ ✗`, `elige`, `discerne`, `custodi`, closures, and `exspecta` |
 | [Errors and catching](/cheatsheet/errors.html) | The `⇥` error channel, `iace`, `mori`, `⊥` fallbacks, `cape`, `promissum<T ⇥ E>`, and `fac` regions |
 | [Conversions](/cheatsheet/conversions.html) | `↤` and `↦`, `via` policies, `⊥` recovery, bitcasts, `ratio ↔ genus`, and `∷` compile-time ascription |
 | [Imports](/cheatsheet/imports.html) | `norma:*`, local files, `sit` / `sit { … }` selective imports, `publica` re-exports, and target-bound imports |
@@ -116,7 +116,7 @@ English (`la` / `en`). Each links to the page that shows it in use.
 | `⊥` | inline fallback value when a conversion or failable call fails |
 | `≡` / `≢` | equals / not equals |
 | `≺` / `≼` / `≻` / `≽` | less, less-or-equal, greater, greater-or-equal |
-| `✓` / `✗` | value conditional: `cond ✓ when_true ✗ when_false` |
+| `✓` / `✗` | value conditional: `cond ✓ when_true ✗ when_false`, also `when cond then when_true else when_false` |
 | `∪` / `∩` | union of types / intersection of interface bounds |
 | `∈` | domain membership for a `via` policy parameter (`via P ∈ [a, b]`) |
 | `∴` | valued-return joint (`if c ∴ expr`, `fn f(int x) → int ∴ x + 1`, closures) |

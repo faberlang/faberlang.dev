@@ -443,11 +443,6 @@ main {
 }
 ```
 
-Field maps specialize generic maps for concrete record shapes, including
-recursive and imported maps. Within the documented Cranelift subset, field maps
-support lockstep sources and uniform result conversion. Class field maps visit
-reachable fields and refuse inaccessible ones.
-
 ### `map<K, V>` — key-value map {#tabula}
 
 ```faber locale=en
@@ -467,6 +462,11 @@ main {
 A `record<x: f64, y: int>` (Latin `ratio`) is an immutable structural value
 compared by label and value regardless of field order (writing a record field is
 `E1500`). A bare `{ x ← 1.5, y ← 2 }` without an expected type infers a record.
+
+Field maps specialize generic maps for concrete record shapes, including
+recursive and imported maps. Within the documented Cranelift subset, field maps
+support lockstep sources and uniform result conversion. Class field maps visit
+reachable fields and refuse inaccessible ones.
 
 A `record` and a `class` with the **exact same field labels and types** convert
 bidirectionally field by field with `↦` or `↤` (regardless of label order;

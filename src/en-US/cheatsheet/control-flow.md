@@ -46,10 +46,11 @@ incipit {
 }
 ```
 
-## Value conditional `✓ ✗` {#conditional}
+## Value conditional `when` / `✓ ✗` {#conditional}
 
-`cond ✓ when_true ✗ when_false` is the inline value conditional (ASCII `?:` is
-not valid).
+`when cond then when_true else when_false` and `cond ✓ when_true ✗ when_false`
+are value conditionals (ASCII `?:` is not valid). `when` is contextual: it
+remains available as a name or call when it does not form a conditional.
 
 ```faber locale-tabs
 importa ex "norma:console"

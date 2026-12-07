@@ -338,10 +338,7 @@ empty, so <code>.first()</code> and <code>.last()</code> return plain <code>int<
     xs.append(<span class="tok-nu">4</span>)
     <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, [<span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> pair <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
     console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(xs.<span class="tok-kw">first</span>(), xs.last(), test_bounds(), pair)
-}</code></pre><p>Field maps specialize generic maps for concrete record shapes, including
-recursive and imported maps. Within the documented Cranelift subset, field maps
-support lockstep sources and uniform result conversion. Class field maps visit
-reachable fields and refuse inaccessible ones.</p><h3 id="tabula"><code>map&lt;K, V&gt;</code> — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+}</code></pre><h3 id="tabula"><code>map&lt;K, V&gt;</code> — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> <span class="tok-kw">map</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span>, <span class="tok-kw">int</span><span class="tok-op">&gt;</span> fixed <span class="tok-op">←</span> { <span class="tok-st">"alice"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"bob"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> }
@@ -351,7 +348,10 @@ reachable fields and refuse inaccessible ones.</p><h3 id="tabula"><code>map&lt;K
     console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ §\n"</span>(fixed.length(), built.length())
 }</code></pre><h3 id="record">Records — labeled values &amp; <code>record ↔ class</code> conversion<a class="anchor" href="#record">#</a></h3><p>A <code>record&lt;x: f64, y: int&gt;</code> (Latin <code>ratio</code>) is an immutable structural value
 compared by label and value regardless of field order (writing a record field is
-<code>E1500</code>). A bare <code>{ x ← 1.5, y ← 2 }</code> without an expected type infers a record.</p><p>A <code>record</code> and a <code>class</code> with the <strong>exact same field labels and types</strong> convert
+<code>E1500</code>). A bare <code>{ x ← 1.5, y ← 2 }</code> without an expected type infers a record.</p><p>Field maps specialize generic maps for concrete record shapes, including
+recursive and imported maps. Within the documented Cranelift subset, field maps
+support lockstep sources and uniform result conversion. Class field maps visit
+reachable fields and refuse inaccessible ones.</p><p>A <code>record</code> and a <code>class</code> with the <strong>exact same field labels and types</strong> convert
 bidirectionally field by field with <code class="glyph">↦</code> or <code class="glyph">↤</code> (regardless of label order;
 mismatched field sets report <code>E1404</code>):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 

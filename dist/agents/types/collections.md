@@ -108,8 +108,13 @@ main {
 ## Records, matrices, sets, and ranges
 
 A record is a labeled value; a bare `{ x ← 1.5, y ← 2 }` in an inferred slot is
-a `record<*>` whose fields are immutable (`E1500` on assignment). Matrices read
-and write by `[row, col]` with double brackets (`m[[r, c]]`):
+a `record<*>` whose fields are immutable (`E1500` on assignment). Generic field
+maps specialize for concrete record shapes, including recursive and imported
+maps. Within the documented Cranelift subset, they support lockstep sources and
+uniform result conversion. Class field maps visit reachable fields and refuse
+inaccessible ones.
+
+Matrices read and write by `[row, col]` with double brackets (`m[[r, c]]`):
 
 ```faber locale=en
 import from "norma:console"
