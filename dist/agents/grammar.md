@@ -8,7 +8,7 @@ These are the forms the other pages check.
 - `const int LIMIT = 3` is a compile-time constant set with `=`. `const size N = 64` is a static size; `let size N ← n` is a runtime size witness. `var` is refused (`E0324`).
 - A function is `fn name(int a) → int { return a }` (single-expression shorthand `∴ expr`; single-statement shorthand `then stmt`). A `void` function uses a bare `return`.
 - Entry points are `main { }`, `main async { }`, `main exit N { }`, and `main args argv { }`.
-- Branches are `if`, `elif`, and `else`; value conditional is `c ✓ a ✗ b`; closed-set dispatch is `match`; open-value dispatch is `switch`.
+- Branches are `if`, `elif`, and `else`; value conditionals are `when c then a else b` or `c ✓ a ✗ b`; closed-set dispatch is `match`; open-value dispatch is `switch`.
 - Loops are `for from xs let x { }`, `for exclusive n let i { }`, `for inclusive n let i { }`, `for range lo ‥ hi let i { }`, `for ∞ let i { }`, `while cond { }`, and `until cond { }`. Lockstep sources join with `with`; nested clauses join with `,`; loops accept `while`/`until` and `if` guards.
 - Comparisons are `≺`, `≼`, `≻`, `≽`, `≡`, `≢`, `≅`, `≇`, `≈`, `≉`; shaped all-element comparisons are `⊏`, `⊑`, `⊐`, `⊒`; set/range inclusions are `⊂`, `⊆`, `⊃`, `⊇`.
 - Optional types are `T ∪ none`; the missing value is `null`; optional access is `?.` / `!.`; coalescing is `coalesce`.

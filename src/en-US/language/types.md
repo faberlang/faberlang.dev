@@ -205,6 +205,10 @@ Access markers (`ref`, `mut`, `own`, `copy`) follow three distinct type kinds:
    binds, enforce deep read-only (`E1662` when sharing a `let`/`ref` value into
    `mut`), and accept `ref`, `copy`, or `own`.
 
+Bounded reference results retain their storage through Rust and Swift callable
+values. Contextual closure returns are checked against borrow origins; copying a
+bounded list view traps through the runtime when its bounds cannot be met.
+
 At call sites, `mut` and `own` must be repeated (`E1550` if omitted):
 
 ```faber locale=en
@@ -430,6 +434,11 @@ main {
     console.out ⇇ "§ § § §\n"(xs.first(), xs.last(), test_bounds(), pair)
 }
 ```
+
+Field maps specialize generic maps for concrete record shapes, including
+recursive and imported maps. Within the documented Cranelift subset, field maps
+support lockstep sources and uniform result conversion. Class field maps visit
+reachable fields and refuse inaccessible ones.
 
 ### `map<K, V>` — key-value map {#tabula}
 

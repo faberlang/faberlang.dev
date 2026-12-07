@@ -119,6 +119,9 @@ main {
 
 `faber check --device cpu` (or `metal`, `cuda`, `amd`) builds the device image
 without running it and reports region placement diagnostics (`I0001`–`I0007`).
+Device inspection can lower kernels without runtime operands; check advice
+reports lane units that cannot be placed. Host-loop kernel calls use separate
+launches bound to their actual buffers, including setup and finalization calls.
 
 `do eligible { … }` grants device-eligibility permission to its body and
 synchronous callees with ordinary `do` fault timing. Each `do` takes at most

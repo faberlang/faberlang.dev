@@ -12,7 +12,7 @@ when <condition> then <then-expr> else <else-expr>
 
 ## What this teaches
 
-- The value conditional — `when c then a else b` (Latin `when c then an else b`) yields `a` when `c` holds, else `b`. `when` is contextual: a call or binding named `when` stays one. The glyph spelling `c ✓ a ✗ b` (U+2713 CHECK MARK, U+2717 BALLOT X, the same in every locale) is retained and lowers the same.
+- The value conditional — `when c then a else b` (Latin `when c then an else b`) yields `a` when `c` holds, else `b`. `when` is contextual: a call or binding named `when` stays one. The glyph spelling `c ✓ a ✗ b` (U+2713 CHECK MARK, U+2717 BALLOT X, the same in every locale) is temporarily accepted on input; formatting emits the prefix form.
 - Narrowing — the branches narrow like `if` branches: after `x not is none` the `then` branch sees `x` as non-`null`.
 - One level only — a conditional inside another (in the condition or in either branch, in either spelling) is rejected. More than two outcomes read better as `if`/`elif`/`else`, a `match`, or a small function that `return`s each case (shown below with early returns).
 

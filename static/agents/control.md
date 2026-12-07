@@ -1,7 +1,9 @@
 # Control
 
 `if`, `elif`, and `else` choose a branch without parentheses around the
-condition. The value conditional is `c ✓ a ✗ b` (`?:` is `E0383`). `for from`
+condition. A value conditional can use `when c then a else b` or the glyph
+spelling `c ✓ a ✗ b` (`?:` is `E0383`). `when` remains available as an
+ordinary name when it does not form a conditional. `for from`
 walks a collection, `while` repeats while a condition holds, and `until`
 repeats until a condition becomes true.
 
@@ -19,7 +21,7 @@ main {
     else {
         console.print("C")
     }
-    let string status ← score ≽ 70 ✓ "pass" ✗ "fail"
+    let string status ← when score ≽ 70 then "pass" else "fail"
     console.print(status)
 
     let list<int> nums ← [1, 2, 3]

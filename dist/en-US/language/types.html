@@ -195,7 +195,9 @@ alias. Reading one from a named place without <code>copy</code>, <code>own</code
 <code>E1666</code> (<code>ref</code> freezes the source until last use, <code>E1535</code>/<code>E1537</code>).</li><li><strong>Aliasing containers</strong> (unbounded <code>list</code>, <code>map</code>, <code>set</code>, <code>tensor</code>, <code>sparse</code>,
 <code>queue</code>, <code>stack</code>, <code>pages[N]</code>) <strong>and `class` instances</strong> alias on unmarked
 binds, enforce deep read-only (<code>E1662</code> when sharing a <code>let</code>/<code>ref</code> value into
-<code>mut</code>), and accept <code>ref</code>, <code>copy</code>, or <code>own</code>.</li></ol><p>At call sites, <code>mut</code> and <code>own</code> must be repeated (<code>E1550</code> if omitted):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+<code>mut</code>), and accept <code>ref</code>, <code>copy</code>, or <code>own</code>.</li></ol><p>Bounded reference results retain their storage through Rust and Swift callable
+values. Contextual closure returns are checked against borrow origins; copying a
+bounded list view traps through the runtime when its bounds cannot be met.</p><p>At call sites, <code>mut</code> and <code>own</code> must be repeated (<code>E1550</code> if omitted):</p><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">fn</span> peek_len(<span class="tok-kw">ref</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span><span class="tok-op">&gt;</span> xs) <span class="tok-op">→</span> <span class="tok-kw">int</span> {
     <span class="tok-kw">return</span> xs.length()
@@ -330,7 +332,10 @@ empty, so <code>.first()</code> and <code>.last()</code> return plain <code>int<
     xs.append(<span class="tok-nu">4</span>)
     <span class="tok-kw">let</span> <span class="tok-kw">list</span><span class="tok-op">&lt;</span><span class="tok-kw">int</span>, [<span class="tok-nu">0</span> <span class="tok-op">…</span> <span class="tok-nu">3</span>]<span class="tok-op">&gt;</span> pair <span class="tok-op">←</span> [<span class="tok-nu">1</span>, <span class="tok-nu">2</span>]
     console.out <span class="tok-op">⇇</span> <span class="tok-st">"§ § § §\n"</span>(xs.<span class="tok-kw">first</span>(), xs.last(), test_bounds(), pair)
-}</code></pre><h3 id="tabula"><code>map&lt;K, V&gt;</code> — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
+}</code></pre><p>Field maps specialize generic maps for concrete record shapes, including
+recursive and imported maps. Within the documented Cranelift subset, field maps
+support lockstep sources and uniform result conversion. Class field maps visit
+reachable fields and refuse inaccessible ones.</p><h3 id="tabula"><code>map&lt;K, V&gt;</code> — key-value map<a class="anchor" href="#tabula">#</a></h3><pre class="faber-code"><code class="lang-faber locale=en"><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-st">"norma:console"</span>
 
 <span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> <span class="tok-kw">map</span><span class="tok-op">&lt;</span><span class="tok-kw">string</span>, <span class="tok-kw">int</span><span class="tok-op">&gt;</span> fixed <span class="tok-op">←</span> { <span class="tok-st">"alice"</span><span class="tok-op">:</span> <span class="tok-nu">10</span>, <span class="tok-st">"bob"</span><span class="tok-op">:</span> <span class="tok-nu">20</span> }

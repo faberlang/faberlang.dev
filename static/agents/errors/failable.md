@@ -1,7 +1,10 @@
 # Failable
 
 `throw` sends a value on the `⇥` channel. The channel's type is the type of
-that value.
+that value. A failable `promise<T ⇥ E>` carries the error until it is awaited
+and handled. Pending failable promises must be handled before overwrite or
+callable exit; branches, loops, handlers, and short-circuit paths are tracked,
+and closures have independent obligations.
 
 ```faber locale=en
 import from "norma:console"

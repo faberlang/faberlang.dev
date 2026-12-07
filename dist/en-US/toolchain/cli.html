@@ -8,7 +8,18 @@ when omitted. Commands that accept <code>stdin</code> (<code>check</code>, <code
 <span class="tok-fn">faber</span> build my-package/ <span class="tok-op">--release</span>    # release profile
 <span class="tok-fn">faber</span> build my-package/ <span class="tok-op">-t</span> rust      # Cargo/Rust project (requires cargo)
 <span class="tok-fn">faber</span> build my-package/ <span class="tok-op">-o</span> dist/     # place build output in dist/</code></pre><p>The <code>-t</code> / <code>--target</code> flag selects the codegen target. <code>faber targets</code> lists
-the live targets and capability flags compiled into your binary. Without <code>-t</code>,
+the live targets and capability flags compiled into your binary. Installed
+external emitters that fail capability discovery remain visible as unavailable,
+with their discovery paths. Unsupported build and package routes are refused
+before input preparation. Odin, COBOL, Pascal, Fortran, Haskell, BASIC, EVM,
+and WGSL emission uses external <code>faber-emit</code> plugins. Directory MIR support
+is negotiated independently of stdin MIR support. Validated module-local MIR
+bodies and embedded arenas are available to external emitters; device KIR
+emission also supports CLI operand packages. FHIR bundles validate their
+bundled source, schema, paths, and manifests and preserve import-aware freshness
+markers. Library bundle reuse checks resolved interface freshness and consumer
+analysis policy; missing, stale, unusable, or unproven caches fall back to
+source analysis. Without <code>-t</code>,
 <code>faber build</code> uses <code>[build] target</code> from <code>faber.toml</code> when declared, and
 defaults to <strong>`clif`</strong> otherwise — producing a native host executable linked
 against <code>runtime/clif</code> with no Rust toolchain required. A package <code>clif</code> build
@@ -174,7 +185,14 @@ a single migrated file):</p><div class="table-scroll"><table><thead><tr><th>Migr
 <span class="tok-fn">faber</span> explain <span class="tok-op">--search</span> slice        # ranked search across explain entries
 
 <span class="tok-fn">faber</span> cost my-package/              # static MIR runtime-cost classes (C0..C3, F, U)
-<span class="tok-fn">faber</span> cost my-package/ <span class="tok-op">--min-class</span> C1 <span class="tok-op">--json</span></code></pre><p><code>--locale &lt;locale&gt;</code> chooses the <strong>code reader locale</strong> for terms and source;
+<span class="tok-fn">faber</span> cost my-package/ <span class="tok-op">--min-class</span> C1 <span class="tok-op">--json</span></code></pre><p><code>faber skill list</code> includes descriptions; its JSON output also gives paths and
+sizes. <code>faber skill read</code> resolves a file by path, name, or stem and lists the
+available files on a miss. <code>faber doc norma</code> lists resolved module summaries in
+text or JSON and suggests valid modules on lookup failures. Explain queries
+cover built-in type methods, <code>&lt;type&gt;.&lt;method&gt;</code> and common aliases; unambiguous
+cross-locale spellings can resolve after direct lookup. Corpus search accepts
+multiple unquoted terms, ranks phrase matches first, and localizes displayed
+results.</p><p><code>--locale &lt;locale&gt;</code> chooses the <strong>code reader locale</strong> for terms and source;
 <code>--diagnostics-locale &lt;locale&gt;</code> is independent and sets only the message
 language for diagnostics. An invalid or unloadable frontmatter locale is always
 an error (<code>E0087</code> / <code>E0088</code>), never silent English.</p><h3 id="library-corpus-perf">Libraries, corpus, benchmarks, and environment<a class="anchor" href="#library-corpus-perf">#</a></h3><pre class="faber-code"><code class="lang-bash"><span class="tok-fn">faber</span> doctor                        # show resolved library home and provider availability

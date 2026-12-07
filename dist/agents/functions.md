@@ -19,7 +19,10 @@ main {
 ## Closures (`capture` and `static`)
 
 Closures use `fn (...) → R` with optional `capture` (captures outer bindings)
-or `static` (allocation-free, no captures) modifiers before `→`:
+or `static` (allocation-free, no captures) modifiers before `→`.
+Parenthesized anonymous functions also accept block, statement, and expression
+bodies. Value-returning statement bodies infer a return contract and cannot
+fall through:
 
 ```faber locale=en
 import from "norma:console"

@@ -29,7 +29,7 @@ same visual skeleton.
 | `⇥` | Alternate exit — typed error channel (`→ T ⇥ E`) |
 | `⊥` | Fallback — inline default on a failable call or conversion (`divide(a, b) ⊥ 0`, `raw ↦ int ⊥ 0`) |
 | `∴` | Valued single-expression return body or closure joint (`(int n) → int ∴ n * 2`) |
-| `✓` `✗` | Value conditional (`cond ✓ when_true ✗ when_false`) |
+| `✓` `✗` | Value conditional (`cond ✓ when_true ✗ when_false`; also `when cond then when_true else when_false`) |
 | `?` | Name hole in binding/parameter/loop slots (`let int ? ← expr`); optional chaining in expressions (`?.`, `?[`, `?(`) |
 | `!` | Non-null assertion (`!.`, `![`, `!(`) |
 | `¶` | Display-format operator (`value ¶ "spec"`) |
@@ -177,7 +177,7 @@ Most keywords are contextual and parsed by grammar position.
 | Runtime assignment | `x = value` | `x ← value` (or `x ↤ value` with conversion) |
 | Equality & ordering | `==`, `!=`, `<=`, `>=` | `≡`, `≢`, `≼`, `≽` |
 | Nullability | `T?`, `Option<T>` | `T ∪ none` |
-| Value conditional | `c ? a : b` | `c ✓ a ✗ b` |
+| Value conditional | `c ? a : b` | `when c then a else b` or `c ✓ a ✗ b` |
 | Branch + single return | `if (cond) return x` | `if cond then return x` |
 | Static ascription vs conversion | `(T)v`, `v.try_into()` | `v ∷ T` (static), `v ↦ T` (runtime) |
 
