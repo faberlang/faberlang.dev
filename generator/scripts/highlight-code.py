@@ -47,7 +47,7 @@ SUPPORTED = {
     "faber", "bash", "toml",
     # Generated target output, shown beside the Faber it came from.
     "rust", "go", "ts", "typescript",
-    "metal-text", "wgsl-text", "llvm-text", "wasm-text",
+    "metal-text", "ptx-text", "wgsl-text", "llvm-text", "wasm-text",
 }
 
 # Faber's operator glyphs, longest first so ≠ never loses to =.
@@ -174,6 +174,7 @@ TARGET_SCANNERS: dict[str, re.Pattern] = {
     "ts": CLIKE_SCANNER,
     "typescript": CLIKE_SCANNER,
     "metal-text": CLIKE_SCANNER,
+    "ptx-text": IR_SCANNER,
     "wgsl-text": CLIKE_SCANNER,
     "llvm-text": IR_SCANNER,
     "wasm-text": IR_SCANNER,

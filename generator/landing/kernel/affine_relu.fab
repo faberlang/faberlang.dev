@@ -1,0 +1,20 @@
+import from "norma:console"
+
+@ public
+kernel affine_relu(tf32[4] x, tf32[4] bias, mut tf32[4] out, f32 scale) → void {
+    for from x at [i] thread lane let v {
+        let f32 y ← scale * v + bias[i]
+        out[i] ← when y ≻ 0.0 then y else 0.0
+    }
+}
+
+main {
+    let tf32[2, 2] w ↤ [[1.0, 2.0], [3.0, 4.0]]
+    let tf32[2, 2] x ↤ [[2.0, 0.0], [1.0, 2.0]]
+    let tf32[2, 2] prod ← w ⋅ x
+    let tf32[4] flat ↤ [-2.0, 1.0, -0.5, 4.0]
+    let tf32[4] bias ↤ [1.0, 0.5, 1.0, -1.0]
+    mut tf32[4] out ↤ [0.0, 0.0, 0.0, 0.0]
+    affine_relu(flat, bias, mut out, 2.0)
+    console.out ⇇ "matmul[1,0] = § · kernel = [§, §, §, §]\n"(prod[[1, 0]], out[0], out[1], out[2], out[3])
+}

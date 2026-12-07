@@ -78,7 +78,7 @@ fi
 OUT="${GENERATOR_DIR}/landing"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-mkdir -p "${OUT}/locales" "${OUT}/targets"
+mkdir -p "${OUT}/locales" "${OUT}/targets" "${OUT}/kernel"
 
 # -- the demo program ---------------------------------------------------------
 mkdir -p "${WORK}/demo/src"
@@ -167,6 +167,17 @@ for t in rust ts go swift; do
         echo "  ${t} — FAILED, panel omitted" >&2
         head -3 "${WORK}/err-${t}.txt" >&2
     fi
+done
+# -- axis 3: GPU kernel + tensor showcase -------------------------------------
+echo "gpu kernel showcase:"
+"$FABER" check "${OUT}/kernel/affine_relu.fab" >/dev/null
+"$FABER" run "${OUT}/kernel/affine_relu.fab" 2>/dev/null > "${OUT}/kernel/run.out.txt"
+sed 's/^/  run: /' "${OUT}/kernel/run.out.txt"
+for kt in metal-text ptx-text; do
+    "$FABER" emit --target "$kt" "${OUT}/kernel/affine_relu.fab" \
+        > "${OUT}/kernel/out.${kt}.txt"
+    [ -s "${OUT}/kernel/out.${kt}.txt" ] || { echo "  ${kt} — EMPTY" >&2; exit 1; }
+    echo "  ${kt} ($(wc -l < "${OUT}/kernel/out.${kt}.txt" | tr -d ' ') lines)"
 done
 # The capability table on the page is parsed from `faber targets`, so it
 # cannot drift from the toolchain. Strip any locally installed external plugin
