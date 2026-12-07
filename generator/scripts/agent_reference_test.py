@@ -260,6 +260,17 @@ class RenderTests(unittest.TestCase):
         self.assertIn("`faber explain functio`", stub)
 
 
+class ConditionalGuidanceTests(unittest.TestCase):
+    def test_formatter_guidance_agrees_with_agent_reference(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        guide = (root / "src/en-US/language/glyphs.md").read_text()
+        self.assertIn("to `when c then a else b`", guide)
+        self.assertNotIn("preserves whichever surface the author wrote", guide)
+        for name in ("when.md", "✓.md"):
+            reference = (root / "static/agents/reference" / name).read_text()
+            self.assertIn("formatting emits the prefix form", reference)
+
+
 class RealRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
