@@ -9,10 +9,12 @@ import unittest
 from pathlib import Path
 
 from agent_reference import (
+    alias_mentions,
     assign_slugs,
     bullets,
     choose_example,
     fence,
+    names_code,
     parse_list,
     parse_prose,
     render_index,
@@ -258,6 +260,83 @@ class RenderTests(unittest.TestCase):
         stub = render_stub(slug="function", target="fn", source="`faber explain functio`")
         self.assertIn("[`fn`](fn.md)", stub)
         self.assertIn("`faber explain functio`", stub)
+        # An alias is a lookup the registry routes to an entry, never a spelling
+        # of it: `remove_at` resolves to `list` because no such method exists.
+        self.assertNotIn("is another spelling", stub)
+        self.assertNotIn("\n\n\n", stub)
+
+
+class AliasStubTests(unittest.TestCase):
+    """An alias is a lookup the registry routes to an entry, not a spelling of it."""
+
+    LIST_BODY = """\
+=============================================================================
+list — Generic ordered collection type.
+=============================================================================
+What this teaches:
+• basic access: `longitudo()` and indexed reads via `[n]`
+• the full method surface:
+length() / is_empty()          size queries
+first() / last()               bounded reads as T ∪ none
+remove_first() / remove_last() removal (no `remove_at(i)`: rebuild via
+`slice`, `filter`, or a `for` loop)
+sort() / sorted() / reverse()  ordering
+sum() / join(sep)              reductions
+Common mistakes:
+• Writing len(xs) or xs.size() — the length
+method is `xs.length()`
+• Reaching for array indexing on a `set` — a set has no index
+See also: map, set
+"""
+
+    def test_a_name_is_code_only_inside_backticks_or_as_a_call(self) -> None:
+        self.assertTrue(names_code("no `remove_at(i)`", "remove_at"))
+        self.assertTrue(names_code("Writing len(x)", "len"))
+        self.assertTrue(names_code("or xs.size()", "size"))
+        # The prose between two code spans is not code.
+        self.assertFalse(names_code("Writing `upper()` for the text transform; text uses `s.uppercase()`", "text"))
+        self.assertFalse(names_code("Reaching for array indexing on a `set`", "array"))
+
+    def test_mentions_quote_the_rows_that_name_the_alias(self) -> None:
+        # A method-surface row stands on its own, its own hard wrap rejoined.
+        self.assertEqual(
+            alias_mentions(self.LIST_BODY, "remove_at"),
+            ["remove_first() / remove_last() removal (no `remove_at(i)`: rebuild via `slice`, `filter`, or a `for` loop)"],
+        )
+        self.assertEqual(alias_mentions(self.LIST_BODY, "join"), ["sum() / join(sep) reductions"])
+        # A hard-wrapped bullet is one line, as the page shows it.
+        self.assertEqual(alias_mentions(self.LIST_BODY, "len"), ["Writing len(xs) or xs.size() — the length method is `xs.length()`"])
+        # `array` is only an English word here, so nothing is quoted in its name.
+        self.assertEqual(alias_mentions(self.LIST_BODY, "array"), [])
+
+    def test_stub_says_a_refused_method_is_unavailable_and_shows_the_alternatives(self) -> None:
+        mentions = alias_mentions(self.LIST_BODY, "remove_at")
+        stub = render_stub(slug="remove_at", target="list", source="`faber explain list`", mentions=mentions)
+        self.assertIn("# remove_at\n", stub)
+        self.assertIn("`remove_at` is not available: the `list` entry documents no `remove_at(i)`.", stub)
+        self.assertIn("\n> remove_first() / remove_last() removal (no `remove_at(i)`", stub)
+        self.assertIn("[`list`](list.md)", stub)
+        self.assertNotIn("another spelling", stub)
+
+    def test_stub_never_calls_a_plain_alias_a_spelling(self) -> None:
+        for mentions in ([], alias_mentions(self.LIST_BODY, "join")):
+            stub = render_stub(slug="array", target="list", source="`faber explain list`", mentions=mentions)
+            self.assertNotIn("another spelling of", stub)
+            self.assertIn("is a lookup\nalias the registry routes there", stub)
+            self.assertIn("Read the full entry at [`list`](list.md).", stub)
+            self.assertNotIn("\n\n\n", stub)
+            self.assertEqual(stub.count("\n> "), len(mentions))
+
+    def test_generated_stub_and_its_dist_mirror_explain_the_refused_method(self) -> None:
+        # The committed output of generate-agent-reference.py at the pin.
+        root = Path(__file__).resolve().parents[2]
+        page = (root / "static/agents/reference/remove_at.md").read_text()
+        mirror = (root / "dist/agents/reference/remove_at.md").read_text()
+        self.assertEqual(page, mirror)
+        self.assertIn("`remove_at` is not available", page)
+        self.assertNotIn("another spelling", page)
+        self.assertIn("no `remove_at(i)`", page)
+        self.assertIn("[`list`](list.md)", page)
 
 
 class ConditionalGuidanceTests(unittest.TestCase):

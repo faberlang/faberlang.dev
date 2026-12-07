@@ -2,7 +2,7 @@
 
 Built-in one-scalar char type: literals, comparisons, classification predicates and conversions.
 
-**Term** `char` · **Section** TYPES · **Also** `littera`
+**Term** `char` · **Section** TYPES · **Also resolves** `littera`
 
 ## Syntax
 

@@ -1,7 +1,10 @@
 # assignment
 
-`assignment` is another spelling of the entry documented at
-[`←`](←.md).
+`faber explain assignment` resolves to the `←` entry. `assignment` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `←`.
+
+Read the full entry at [`←`](←.md).
 
 Source: `faber explain ←`.
 

@@ -2,7 +2,7 @@
 
 Imports names from another module or package source, including the `norma:*` stdlib.
 
-**Term** `import` · **Section** KEYWORDS · **Also** `fs`, `read_file`, `norma`, `console`, `process`
+**Term** `import` · **Section** KEYWORDS · **Also resolves** `fs`, `read_file`, `norma`, `console`, `process`
 
 ## Syntax
 

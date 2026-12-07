@@ -2,7 +2,7 @@
 
 Defines a single test case and its modifiers.
 
-**Term** `test` · **Section** KEYWORDS · **Also** `it`
+**Term** `test` · **Section** KEYWORDS · **Also resolves** `it`
 
 ## Syntax
 

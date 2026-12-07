@@ -2,7 +2,7 @@
 
 Primitive string/text type.
 
-**Term** `string (type)` · **Section** KEYWORDS · **Also** `string`
+**Term** `string (type)` · **Section** KEYWORDS · **Also resolves** `string`
 
 ## Syntax
 

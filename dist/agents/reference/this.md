@@ -1,7 +1,10 @@
 # this
 
-`this` is another spelling of the entry documented at
-[`self`](self.md).
+`faber explain this` resolves to the `self` entry. `this` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `self`.
+
+Read the full entry at [`self`](self.md).
 
 Source: `faber explain self`.
 

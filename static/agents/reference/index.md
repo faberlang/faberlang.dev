@@ -8,8 +8,8 @@ faber explain fn
 faber explain fn --json
 ```
 
-Each page names its registry term, its section, and any alternate spelling.
-Latin spellings are accepted lookups; the documented spelling is English.
+Each page names its registry term, its section, and the other lookups that
+resolve to it. Latin spellings are accepted lookups; the documented spelling is English.
 
 ## Keywords
 
@@ -184,10 +184,10 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [→](→.md) — Success return type and recoverable alternate-exit type in function signatures.
 - [↓](↓.md) — Postfix increment statement for a mutable `int` place.
 - [↞](↞.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
-- [↠](↠.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [↠](↠.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
 - [↢](↢.md) — Awaits a `promise` while initializing an ordinary binding.
 - [↤](↤.md) — Conversion-directed assignment: evaluate the right side, convert it to the statically known type of the left place through the ↦ route, then assign.
-- [↦](↦.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [↦](↦.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
 - [⇇](⇇.md) — Copy-into: target ⇇ value writes every value of a tensor into the existing storage of another tensor; storage identity is preserved and ← only ever rebinds a name.
 - [⇐](⇐.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [⇒](⇒.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
@@ -201,7 +201,7 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [∧](∧.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [∨](∨.md) — Bitwise or and est-negation operators.
 - [∴](∴.md) — Compact statement bodies via ergo and valued-return bodies via ∴.
-- [∷](∷.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [∷](∷.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
 - [≅](≅.md) — Numeric value equality (≅) after promotion join — exact, not fuzzy float.
 - [≇](≇.md) — Numeric value equality (≅) after promotion join — exact, not fuzzy float.
 - [≈](≈.md) — `≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.
@@ -228,7 +228,7 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [⊚](⊚.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
 - [⊛](⊛.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
 - [⊜](⊜.md) — Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
-- [⊥](⊥.md) — Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- [⊥](⊥.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
 - [⊺](⊺.md) — Postfix ⊺ transpose: rank-2 tensor [M,N] becomes [N,M].
 - [⊻](⊻.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [⋅](⋅.md) — Glyph inner product: vector ⋅ vector reduces to a scalar dot product.

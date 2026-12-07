@@ -2,7 +2,7 @@
 
 Primitive integer number type.
 
-**Term** `int` · **Section** KEYWORDS · **Also** `integer`
+**Term** `int` · **Section** KEYWORDS · **Also resolves** `integer`
 
 ## Syntax
 

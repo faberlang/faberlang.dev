@@ -2,7 +2,7 @@
 
 Negates a boolean expression.
 
-**Term** `not` · **Section** KEYWORDS · **Also** `!`
+**Term** `not` · **Section** KEYWORDS · **Also resolves** `!`
 
 ## Syntax
 

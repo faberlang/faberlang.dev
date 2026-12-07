@@ -2,7 +2,7 @@
 
 faber.toml package metadata for build, run, and test.
 
-**Term** `manifest` · **Section** CONCEPTS · **Also** `faber.toml`, `package manifest`
+**Term** `manifest` · **Section** CONCEPTS · **Also resolves** `faber.toml`, `package manifest`
 
 ## Syntax
 

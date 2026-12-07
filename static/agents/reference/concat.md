@@ -1,7 +1,10 @@
 # concat
 
-`concat` is another spelling of the entry documented at
-[`string`](string.md).
+`faber explain concat` resolves to the `string` entry. `concat` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `string`.
+
+Read the full entry at [`string`](string.md).
 
 Source: `faber explain string`.
 

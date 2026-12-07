@@ -1,7 +1,10 @@
 # selective imports
 
-`selective imports` is another spelling of the entry documented at
-[`selective_import`](selective_import.md).
+`faber explain selective imports` resolves to the `selective_import` entry. `selective imports` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `selective_import`.
+
+Read the full entry at [`selective_import`](selective_import.md).
 
 Source: `faber explain selective_import`.
 

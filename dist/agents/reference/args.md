@@ -2,7 +2,7 @@
 
 Binds command-line arguments for an entry point.
 
-**Term** `args` · **Section** KEYWORDS · **Also** `main args`
+**Term** `args` · **Section** KEYWORDS · **Also resolves** `main args`
 
 ## Syntax
 

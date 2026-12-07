@@ -1,7 +1,10 @@
 # silent noop
 
-`silent noop` is another spelling of the entry documented at
-[`pass`](pass.md).
+`faber explain silent noop` resolves to the `pass` entry. `silent noop` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `pass`.
+
+Read the full entry at [`pass`](pass.md).
 
 Source: `faber explain pass`.
 

@@ -2,7 +2,7 @@
 
 Marks a test case as pending future work with a reason.
 
-**Term** `todo` · **Section** KEYWORDS · **Also** `pending`
+**Term** `todo` · **Section** KEYWORDS · **Also resolves** `pending`
 
 ## Syntax
 

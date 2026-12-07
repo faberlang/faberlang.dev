@@ -2,7 +2,7 @@
 
 Built-in ordered list type: literals, indexed access, and the collection method surface.
 
-**Term** `list` · **Section** KEYWORDS · **Also** `array`, `join`, `remove_at`
+**Term** `list` · **Section** KEYWORDS · **Also resolves** `array`, `join`, `remove_at`
 
 ## Syntax
 

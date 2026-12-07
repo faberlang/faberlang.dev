@@ -2,7 +2,7 @@
 
 Marks a named declaration slot (parameter or `class` field) as voluntary — the caller or provider may omit the value.
 
-**Term** `optional` · **Section** KEYWORDS · **Also** `voluntary`
+**Term** `optional` · **Section** KEYWORDS · **Also resolves** `voluntary`
 
 ## Syntax
 

@@ -2,7 +2,7 @@
 
 Runs the fallback branch when preceding conditional branches do not match.
 
-**Term** `else` · **Section** KEYWORDS · **Also** `otherwise`
+**Term** `else` · **Section** KEYWORDS · **Also resolves** `otherwise`
 
 ## Syntax
 

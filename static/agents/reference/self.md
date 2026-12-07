@@ -2,7 +2,7 @@
 
 Refers to the current instance inside a method.
 
-**Term** `self` · **Section** KEYWORDS · **Also** `this`
+**Term** `self` · **Section** KEYWORDS · **Also resolves** `this`
 
 ## Syntax
 

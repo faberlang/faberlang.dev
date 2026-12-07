@@ -2,7 +2,7 @@
 
 Starts a value-based branch statement.
 
-**Term** `switch` · **Section** KEYWORDS · **Also** `choose`
+**Term** `switch` · **Section** KEYWORDS · **Also resolves** `choose`
 
 ## Syntax
 

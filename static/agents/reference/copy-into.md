@@ -1,7 +1,10 @@
 # copy-into
 
-`copy-into` is another spelling of the entry documented at
-[`⇇`](⇇.md).
+`faber explain copy-into` resolves to the `⇇` entry. `copy-into` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `⇇`.
+
+Read the full entry at [`⇇`](⇇.md).
 
 Source: `faber explain ⇇`.
 

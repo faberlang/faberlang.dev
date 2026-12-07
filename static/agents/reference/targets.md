@@ -2,7 +2,7 @@
 
 Compilation backends listed by faber targets or radix targets.
 
-**Term** `targets` · **Section** CONCEPTS · **Also** `target compatibility`, `backends`
+**Term** `targets` · **Section** CONCEPTS · **Also resolves** `target compatibility`, `backends`
 
 ## Syntax
 

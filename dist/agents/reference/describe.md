@@ -2,7 +2,7 @@
 
 Groups related test cases into a named suite.
 
-**Term** `describe` · **Section** KEYWORDS · **Also** `suite`
+**Term** `describe` · **Section** KEYWORDS · **Also resolves** `suite`
 
 ## Syntax
 

@@ -1,7 +1,10 @@
 # to_string
 
-`to_string` is another spelling of the entry documented at
-[`string`](string.md).
+`faber explain to_string` resolves to the `string` entry. `to_string` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `string`.
+
+Read the full entry at [`string`](string.md).
 
 Source: `faber explain string`.
 

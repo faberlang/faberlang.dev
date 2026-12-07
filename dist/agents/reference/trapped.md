@@ -2,7 +2,7 @@
 
 The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
 
-**Term** `trapped` · **Section** TYPES · **Also** `fault`
+**Term** `trapped` · **Section** TYPES · **Also resolves** `fault`, `error`, `result`
 
 ## Syntax
 
@@ -17,6 +17,7 @@ trapped<R, T>
 - R and T are separate slots, so a string success with a string error is legal — the variants carry the discrimination, not the types.
 - trap catches only the ⇥ channel — panic stays fatal.
 - Standard-library faults (`fault`) — I/O and library error types (such as `IoFault`) live in `norma:fault` (`faber doc norma:fault`) and travel on the `⇥` error channel, handled with `do`/`catch`, `⊥`, or `trap { ... }`.
+- Result / error handling — instead of a `Result<R, T>` wrapper type, failable functions declare `→ R ⇥ T`, callers handle errors with `do`/`catch`, `call() ⊥ default`, or reify them into `trapped<R, T>` with `trap { ... }`.
 
 ## Common mistakes
 

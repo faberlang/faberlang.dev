@@ -1,7 +1,10 @@
 # convert hint
 
-`convert hint` is another spelling of the entry documented at
-[`via`](via.md).
+`faber explain convert hint` resolves to the `via` entry. `convert hint` is a lookup
+alias the registry routes there, not a separate term and not another
+spelling of `via`.
+
+Read the full entry at [`via`](via.md).
 
 Source: `faber explain via`.
 

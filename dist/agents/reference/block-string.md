@@ -2,7 +2,7 @@
 
 Block `string` literals with embedded quotes and newlines.
 
-**Term** `block-string` · **Section** TYPES · **Also** `«...»`
+**Term** `block-string` · **Section** TYPES · **Also resolves** `«...»`
 
 ## Syntax
 

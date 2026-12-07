@@ -2,7 +2,7 @@
 
 Declares a concrete type with fields and methods.
 
-**Term** `class` · **Section** KEYWORDS · **Also** `struct`
+**Term** `class` · **Section** KEYWORDS · **Also resolves** `struct`
 
 ## Syntax
 

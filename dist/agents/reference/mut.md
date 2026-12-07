@@ -2,7 +2,7 @@
 
 Declares a mutable binding.
 
-**Term** `mut` · **Section** KEYWORDS · **Also** `let`, `mutable`
+**Term** `mut` · **Section** KEYWORDS · **Also resolves** `let`, `mutable`
 
 ## Syntax
 

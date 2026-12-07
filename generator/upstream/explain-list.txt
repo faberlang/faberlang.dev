@@ -169,10 +169,10 @@ OPERATORS
   →                        function    Success return type and recoverable alternate-exit type in function signatures.
   ↓                        arithmetic  Postfix increment statement for a mutable `int` place.
   ↞                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
-  ↠                        conversion  Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+  ↠                        conversion  Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
   ↢                        async       Awaits a `promise` while initializing an ordinary binding.
   ↤                        binding     Conversion-directed assignment: evaluate the right side, convert it to the statically known type of the left place through the ↦ route, then assign.
-  ↦                        conversion  Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+  ↦                        conversion  Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
   ⇇                        tensor      Copy-into: target ⇇ value writes every value of a tensor into the existing storage of another tensor; storage identity is preserved and ← only ever rebinds a name.
   ⇐                        bits        Bitwise and, or, xor, not, and shifts on `int` operands.
   ⇒                        bits        Bitwise and, or, xor, not, and shifts on `int` operands.
@@ -186,7 +186,7 @@ OPERATORS
   ∧                        bits        Bitwise and, or, xor, not, and shifts on `int` operands.
   ∨                        logic       Bitwise or and est-negation operators.
   ∴                        branch      Compact statement bodies via ergo and valued-return bodies via ∴.
-  ∷                        conversion  Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+  ∷                        conversion  Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
   ≅                        comparison  Numeric value equality (≅) after promotion join — exact, not fuzzy float.
   ≇                        comparison  Numeric value equality (≅) after promotion join — exact, not fuzzy float.
   ≈                        comparison  `≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.
@@ -213,7 +213,7 @@ OPERATORS
   ⊚                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
   ⊛                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
   ⊜                        binding     Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
-  ⊥                        conversion  Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+  ⊥                        conversion  Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
   ⊺                        tensor      Postfix ⊺ transpose: rank-2 tensor [M,N] becomes [N,M].
   ⊻                        bits        Bitwise and, or, xor, not, and shifts on `int` operands.
   ⋅                        vector      Glyph inner product: vector ⋅ vector reduces to a scalar dot product.

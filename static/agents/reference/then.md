@@ -2,7 +2,7 @@
 
 Introduces a compact statement consequent.
 
-**Term** `then` · **Section** OPERATORS · **Also** `ergo`, `therefore`
+**Term** `then` · **Section** OPERATORS · **Also resolves** `ergo`, `therefore`
 
 ## Syntax
 

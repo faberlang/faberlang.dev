@@ -2,7 +2,7 @@
 
 Primitive no-value return type.
 
-**Term** `void` · **Section** KEYWORDS · **Also** `unit`
+**Term** `void` · **Section** KEYWORDS · **Also resolves** `unit`
 
 ## Syntax
 

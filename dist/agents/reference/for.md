@@ -2,7 +2,7 @@
 
 Starts a for-each iteration statement.
 
-**Term** `for` · **Section** KEYWORDS · **Also** `iterate`
+**Term** `for` · **Section** KEYWORDS · **Also resolves** `iterate`
 
 ## Syntax
 

@@ -2,7 +2,7 @@
 
 Declares a tagged union with variant payloads.
 
-**Term** `union` · **Section** KEYWORDS · **Also** `sum type`
+**Term** `union` · **Section** KEYWORDS · **Also resolves** `sum type`
 
 ## Syntax
 
