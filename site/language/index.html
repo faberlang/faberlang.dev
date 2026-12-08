@@ -35,13 +35,15 @@
         <a href="/papers/">Papers</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/language/" aria-current="page">Language</a>
-        <a href="/playground/">Playground</a>
         <a href="/start/">Get Started</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
         <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
       </nav>
-      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
     </div>
   </div>
 </header>
@@ -81,7 +83,7 @@
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-cm"># Explicit recovery fallback (⊥)</span>
+    <span class="tok-cm"># ⊥ supplies a fallback on error; § is the positional format placeholder</span>
     <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
     console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
 }</code></pre>
@@ -110,6 +112,11 @@
       <h2 class="sec-h" id="l02"><span class="sec-num">02</span> Core language laws</h2>
       <a class="sec-meta" href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03: Lexical Semiotics (PDF) →</a>
     </div>
+    <p class="prose">
+      Faber has no ASCII aliases for its mathematical operators (<code>←</code>, <code>→</code>, <code>⇥</code>,
+      <code>≡</code>, <code>⊥</code>, <code>§</code>). It is designed on the premise that coding agents write the
+      source and engineers read the diffs; run <code>faber explain &lt;glyph&gt;</code> for the exact rule behind any sign.
+    </p>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
@@ -258,7 +265,7 @@
       <a href="/">Overview</a>
       <a href="/compute/">Compute</a>
       <a href="/papers/">Papers</a>
-      <a href="/playground/">Playground</a>
+      <a href="/start/">Get Started</a>
     </div>
   </div>
 </footer>

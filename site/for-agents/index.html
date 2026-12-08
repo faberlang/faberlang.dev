@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why Coding Agents Use Faber — Faber</title>
-<meta name="description" content="Written for engineering teams: why coding agents write safer, faster, more auditable systems and GPU code in Faber than in C++, CUDA, or Python.">
+<title>For Coding Agents — Faber</title>
+<meta name="description" content="How Faber is designed for coding agents: version-matched CLI docs, fail-closed compiler contracts, and human-auditable diffs.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/for-agents/">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Why Coding Agents Use Faber — Faber">
-<meta property="og:description" content="Written for engineering teams: why coding agents write safer, faster, more auditable systems and GPU code in Faber than in C++, CUDA, or Python.">
+<meta property="og:title" content="For Coding Agents — Faber">
+<meta property="og:description" content="How Faber is designed for coding agents: version-matched CLI docs, fail-closed compiler contracts, and human-auditable diffs.">
 <meta property="og:url" content="https://faberlang.dev/for-agents/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/silicon.css">
@@ -35,13 +35,15 @@
         <a href="/papers/">Papers</a>
         <a href="/for-agents/" aria-current="page">For Agents</a>
         <a href="/language/">Language</a>
-        <a href="/playground/">Playground</a>
         <a href="/start/">Get Started</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
         <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
       </nav>
-      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
     </div>
   </div>
 </header>
@@ -50,11 +52,12 @@
 
   <section class="doc-head">
     <p class="doc-kicker">Engineering brief · Coding agents</p>
-    <h1>Why coding agents write better systems &amp; GPU code in Faber.</h1>
+    <h1>Designing a systems language for coding agents.</h1>
     <p class="doc-lede">
       When an LLM writes C++, CUDA, or Python, it spends tokens working around implicit coercions, stale web
       documentation, and fragile CUDA or Python environments. Faber moves those checks into the compiler and
-      bundles version-matched documentation inside the CLI binary.
+      bundles version-matched documentation inside the CLI binary. Controlled pass@1 and convergence benchmarks
+      against Rust, Python, and Mojo are in preparation (<a href="/papers/#agentic-authoring">Papers 11 &amp; 12</a>).
     </p>
   </section>
 

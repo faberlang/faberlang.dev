@@ -228,6 +228,22 @@ textarea:focus-visible {
 }
 .nav-ext:hover { color: var(--ink) !important; }
 
+.nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 12px/1 var(--mono);
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.menu-btn:hover { color: var(--ink); border-color: var(--rule-mid); }
 .theme-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -931,6 +947,23 @@ table.booktabs td:last-child { padding-right: 8px; }
   .split-50-50,
   .pg-grid { grid-template-columns: 1fr; gap: 28px; }
   .pg-pane + .pg-pane { border-left: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 720px) {
+  .topbar-in { padding: 12px 18px 10px; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .nav-wrap { display: contents; }
+  .topnav {
+    display: none;
+    width: 100%;
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    gap: 10px 16px;
+  }
+  .topbar.nav-open .topnav { display: flex; }
+  .brand-div, .brand-sub { display: none; }
 }
 @media (max-width: 600px) {
   .topbar-in, .doc, .site-foot { padding-left: 18px; padding-right: 18px; }

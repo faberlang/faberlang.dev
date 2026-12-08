@@ -37,13 +37,15 @@
         <a href="/papers/">Papers</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/language/">Language</a>
-        <a href="/playground/">Playground</a>
         <a href="/start/">Get Started</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
         <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
       </nav>
-      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
     </div>
   </div>
 </header>
@@ -60,7 +62,8 @@
       B300 node today, designed for coding agents to write reliably and for humans to read in thirteen languages.
     </p>
     <p class="status-line">
-      <strong>Experimental through version 1.x</strong> (current release: <code>faber 1.33.0</code>).
+      <strong>Experimental through version 1.x</strong> (current release: <code>faber 1.33.0</code>; minor versions
+      increment rapidly during active development and language stability begins at <code>2.0</code>).
       CPU, Apple Metal, and 1×–8× NVIDIA B300 pods work today; 16–256 GPU clusters and AMD support are in progress.
     </p>
   </section>
@@ -107,10 +110,11 @@
           offline lookup.
         </p>
         <p class="prose">
-          For human diff review, mathematical operators (<code>⋅</code>, <code>←</code>, <code>→</code>,
-          <code>⇥</code>) and thirteen reader languages share one canonical AST, so teams can inspect the same
-          code in English, Chinese, Spanish, Arabic, or nine other languages. When embedding inside an existing
-          stack, the compiler can also emit Rust, C, Go, TypeScript, Swift, Python, or WebAssembly.
+          Syntax uses mathematical symbols (<code>←</code>, <code>→</code>, <code>⇥</code>, <code>≡</code>,
+          <code>⊥</code>, <code>§</code>) with no ASCII operator aliases. The assumption is direct: coding agents
+          write the source and humans read the diffs, with <code>faber explain &lt;glyph&gt;</code> documenting every
+          sign. Thirteen reader languages share one canonical AST (<a href="/language/">details</a>), and optional
+          backends emit Rust, C, Go, TypeScript, Swift, Python, or WebAssembly.
         </p>
       </div>
 
@@ -442,6 +446,13 @@ $L__BB2:
         </tbody>
       </table>
     </div>
+    <p class="prose" style="margin-top:10px;font-size:13px;color:var(--faint);">
+      <strong>Scope &amp; limits:</strong> Paper 01 evaluates bandwidth-bound EXL3 quantization, NVLink stencils,
+      FP64 shallow-water flood, and 3D particle tracing against <code>nvcc -O3</code>, <code>ExLlamaV3</code>, and
+      <code>torch.compile</code>. Dense tensor-core GEMM against <code>cuBLAS</code>/<code>CUTLASS</code> and custom
+      Triton kernels are not benchmarked here, and narrow 8-GPU EXL3 shapes still pay host launch-submission overhead
+      (documented in <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 §3</a>).
+    </p>
   </section>
 
   <!-- 04: Technical Papers & Ecosystem -->
@@ -456,7 +467,7 @@ $L__BB2:
         <thead>
           <tr>
             <th>#</th>
-            <th>Technical Paper &amp; Source</th>
+            <th>Core Papers</th>
             <th>Status</th>
             <th class="td-right">PDF</th>
           </tr>
@@ -484,97 +495,14 @@ $L__BB2:
             <td><span class="badge badge-frozen">Frozen</span></td>
             <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
           </tr>
-          <tr>
-            <td class="td-mono td-faint">02</td>
-            <td>
-              <a href="/papers/#gpu-scaling">Multi-Node GPU Cluster Scaling (16–256 GPUs)</a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Scaling beyond one 8-GPU node across 16–256 GPUs
-              </div>
-            </td>
-            <td><span class="badge badge-soon">In prep</span></td>
-            <td class="td-mono td-right td-faint">Soon</td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">03</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf"><strong>One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Grammar design &amp; verified parser probes · <a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">proof/papers/03</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">04</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf"><strong>One Canonical AST, Thirteen Sealed Locales</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Multilingual syntax, conversion round-trips &amp; collision sweep · <a href="https://github.com/faberlang/proof/tree/main/papers/04-sealed-locales">proof/papers/04</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">05</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf"><strong>Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                S-expression boundaries, plugins &amp; fail-closed refusals · <a href="https://github.com/faberlang/proof/tree/main/papers/05-four-purpose-built-irs">proof/papers/05</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">07</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf"><strong>Destination-Owned Numerics</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Exact intermediates, store policies &amp; parameterized floats · <a href="https://github.com/faberlang/proof/tree/main/papers/07-destination-owned-numerics">proof/papers/07</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">08</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf"><strong>Local Static Facts Without an SMT Solver</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Flow narrowing, proven indexing &amp; policy generics · <a href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">proof/papers/08</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">09</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf"><strong>Values, Arenas, and Conversations</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Value acquisition, root arenas, callable discipline &amp; routes · <a href="https://github.com/faberlang/proof/tree/main/papers/09-values-arenas-conversations">proof/papers/09</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">PDF</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono td-accent">10</td>
-            <td>
-              <a href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf"><strong>Compile-Time Reverse-Mode Autodiff (AIR) &amp; Quantized ML (Gradus)</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Tape-free VJP synthesis, StableHLO export &amp; 30 pure-Faber quant modules · <a href="https://github.com/faberlang/proof/tree/main/papers/10-autodiff-and-gradus">proof/papers/10</a>
-              </div>
-            </td>
-            <td><span class="badge badge-draft">Draft</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">PDF</a></td>
-          </tr>
         </tbody>
       </table>
     </div>
+    <p class="prose" style="margin-top:10px;font-size:13.5px;">
+      Seven additional working drafts covering lexical semiotics, sealed locales, the four-IR compiler, numerics,
+      static facts, arenas/routes, and AIR autodiff/Gradus (Papers 03–05 and 07–10) plus the upcoming roadmap are
+      cataloged on <a href="/papers/">/papers/</a>.
+    </p>
 
     <div class="split-50-50" style="margin-top:12px;">
       <div>
@@ -585,7 +513,6 @@ $L__BB2:
             <tr><th>Technical papers</th><td><a href="/papers/">/papers/</a></td></tr>
             <tr><th>For coding agents</th><td><a href="/for-agents/">/for-agents/</a></td></tr>
             <tr><th>Language &amp; locales</th><td><a href="/language/">/language/</a></td></tr>
-            <tr><th>WASM playground</th><td><a href="/playground/">/playground/</a></td></tr>
             <tr><th>Install &amp; CLI</th><td><a href="/start/">/start/</a></td></tr>
           </tbody>
         </table>
