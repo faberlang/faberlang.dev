@@ -52,9 +52,9 @@
     <p class="doc-kicker">Single-source GPU &amp; pod compute</p>
     <h1>Single-source GPU computing from laptop to 8× B300.</h1>
     <p class="doc-lede">
-      Write typed tensors and explicit <code>kernel</code> loops once in <code>.fab</code>, then execute the
-      identical source with the same ~30&nbsp;MB binary from an Apple M1 Mac Mini through desktop RTX cards up to
-      an 8× NVIDIA B300 NVLink pod—with zero <code>nvcc</code>, CUDA SDK, MPI, NCCL, or Python glue.
+      Write typed tensors and explicit <code>kernel</code> loops once in <code>.fab</code>, then run the same
+      source from an Apple M1 Mac Mini through desktop RTX cards up to an 8× NVIDIA B300 NVLink pod without
+      <code>nvcc</code>, the CUDA SDK, MPI, or NCCL.
     </p>
   </section>
 
@@ -65,7 +65,7 @@
         <!-- Chart (a): EXL3 Scaling Ladder -->
         <div>
           <p class="sec-sub" style="margin-bottom:14px;">(a) EXL3 4-bit scaling ladder (M1 → 8× B300, loop_gpu)</p>
-          <svg viewBox="0 0 410 184" width="100%" height="auto" role="img" aria-label="EXL3 4-bit bandwidth scaling from M1 Mac Mini to 8x B300 pod">
+          <svg viewBox="0 0 410 184" width="100%" role="img" aria-label="EXL3 4-bit bandwidth scaling from M1 Mac Mini to 8x B300 pod">
             <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="11.5">
               <text x="0" y="16" fill="var(--muted)">M1 Mac Mini (Metal)</text>
               <text x="410" y="16" text-anchor="end" fill="var(--ink)">35.7 GB/s (1×)</text>
@@ -83,7 +83,7 @@
               <rect x="0" y="111" width="208" height="9" rx="2" fill="var(--teal)"/>
 
               <text x="0" y="148" fill="var(--ink)" font-weight="650">8× B300 Pod (--partitions 8)</text>
-              <text x="410" y="148" text-anchor="end" fill="var(--accent)" font-weight="650">15,130 GB/s (423×)</text>
+              <text x="410" y="148" text-anchor="end" fill="var(--accent)" font-weight="650">15,100 GB/s (423×)</text>
               <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--border)"/>
               <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--accent)"/>
             </g>
@@ -93,7 +93,7 @@
         <!-- Chart (b): Throughput vs. Hand-Tuned Baselines -->
         <div>
           <p class="sec-sub" style="margin-bottom:14px;">(b) Throughput vs. reference baselines (100% = parity)</p>
-          <svg viewBox="0 0 410 184" width="100%" height="auto" role="img" aria-label="Faber throughput relative to nvcc -O3 and torch.compile baselines">
+          <svg viewBox="0 0 410 184" width="100%" role="img" aria-label="Faber throughput relative to nvcc -O3 and torch.compile baselines">
             <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="11.5">
               <!-- 100% parity dashed reference line at x=228 (scale: 0..180% -> 0..410px) -->
               <line x1="228" y1="6" x2="228" y2="170" stroke="var(--rule-mid)" stroke-width="1" stroke-dasharray="3 3"/>
@@ -105,7 +105,7 @@
               <rect x="0" y="23" width="231" height="9" rx="2" fill="var(--accent)"/>
 
               <text x="0" y="60" fill="var(--ink)" font-weight="600">8× EXL3 4-bit vs. nvcc</text>
-              <text x="410" y="60" text-anchor="end" fill="var(--accent)" font-weight="650">101.6% / 89.0%</text>
+              <text x="410" y="60" text-anchor="end" fill="var(--accent)" font-weight="650">101.5% / 89.0%</text>
               <rect x="0" y="67" width="410" height="9" rx="2" fill="var(--border)"/>
               <rect x="0" y="67" width="232" height="9" rx="2" fill="var(--accent)"/>
 
@@ -115,7 +115,7 @@
               <rect x="0" y="111" width="226" height="9" rx="2" fill="var(--teal)"/>
 
               <text x="0" y="148" fill="var(--ink)" font-weight="600">Flood V2 vs. compile (5070)</text>
-              <text x="410" y="148" text-anchor="end" fill="var(--teal)" font-weight="650">172% (4.57× A100)</text>
+              <text x="410" y="148" text-anchor="end" fill="var(--teal)" font-weight="650">172% (4.52× A100 C4096)</text>
               <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--border)"/>
               <rect x="0" y="155" width="392" height="9" rx="2" fill="var(--teal)"/>
             </g>
@@ -125,12 +125,12 @@
     </div>
     <figcaption>
       <strong>Figure 1.</strong> (a) Single-source EXL3 4.000 bpw trellis quantization (<code>K = 16,384</code>)
-      scaling 423× in isolated kernel bandwidth (<code>loop_gpu</code>) from an 8&nbsp;GB M1 Mac Mini to an 8× NVIDIA
-      B300 pod (15.13&nbsp;TB/s peak <code>loop_gpu</code> at <code>1M×80</code>; 15.10&nbsp;TB/s
-      <code>loop_gpu</code> / 13.24&nbsp;TB/s <code>exec</code> at 3.85T live parameters, 0
-      mismatches). (b) Verified <code>faber 1.33.0</code> ratios vs. <code>nvcc -O3</code> (<code>loop/busy</code>
-      and end-to-end <code>exec</code> co-equally) and <code>torch.compile</code> (<code>PyTorch 2.12.0+cu132</code>)
-      from <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 Rev. 2</a>.
+      scaling 423× in isolated kernel bandwidth (<code>loop_gpu</code>) from an 8.00&nbsp;GiB M1 Mac Mini to an 8× NVIDIA
+      B300 pod (15.10&nbsp;TB/s <code>loop_gpu</code> / 13.24&nbsp;TB/s <code>exec</code> at 3.85T live parameters;
+      15.13&nbsp;TB/s peak <code>loop_gpu</code> at <code>1M×80</code>; 0 mismatches). (b) Verified
+      <code>faber 1.33.0</code> ratios vs. <code>nvcc -O3</code> (<code>loop/busy</code> and end-to-end
+      <code>exec</code> co-equally) and <code>torch.compile</code> (<code>PyTorch 2.12.0+cu132</code>) from
+      <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 Rev. 2</a>.
     </figcaption>
   </figure>
 
@@ -167,7 +167,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
   <!-- 02: Pinned Hardware Runs & Observations -->
   <section class="sec" aria-labelledby="c02">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="c02"><span class="sec-num">02</span> Pinned hardware runs (<code>demos/</code>)</h2>
+      <h2 class="sec-h" id="c02"><span class="sec-num">02</span> Pinned hardware runs</h2>
       <a class="sec-meta" href="https://github.com/faberlang/demos">github.com/faberlang/demos →</a>
     </div>
 
@@ -200,7 +200,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
             </td>
             <td class="td-mono td-muted">M1 → M5 → 5070 → 8× B300</td>
             <td class="td-mono">15.10 / 13.24 TB/s (15.13 peak) · 3.85T</td>
-            <td class="td-mono td-teal">101.6% / 89.0% nvcc -O3</td>
+            <td class="td-mono td-teal">101.5% / 89.0% nvcc -O3</td>
             <td class="td-mono td-right td-ok">0 diff</td>
           </tr>
           <tr>
@@ -210,7 +210,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
             </td>
             <td class="td-mono td-muted">M5 → 5070 → A100 → 1× B300</td>
             <td class="td-mono">204.75 GB · 403.05M cells · 750.8M/s (A100)</td>
-            <td class="td-mono td-teal">4.57× compile (A100) · −25 GB B300</td>
+            <td class="td-mono td-teal">4.52× compile (A100 C4096) · −25 GB B300</td>
             <td class="td-mono td-right td-ok">0 ppb</td>
           </tr>
           <tr>
@@ -230,8 +230,8 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
     <p class="sec-sub" style="margin-top:6px;">Key observations from the v1.33.0 receipts (Paper 01 Rev. 2)</p>
     <ul class="obs-list">
       <li><strong>Owned-slab NVLink halo exchange:</strong> On 8× B300, the V2 stencil runtime transfers only <code>7.34 MB/step</code> of direct GPU-to-GPU boundary halos across 56 <code>NV18</code> peer links, hitting <strong>7.98× (99.7%) kernel scaling</strong> (<code>7.28×</code> end-to-end <code>exec</code>) and beating 251-line <code>nvcc -O3</code> in kernel time (<code>101.2%</code> <code>loop_gpu</code>, <code>92.3%</code> <code>exec</code>).</li>
-      <li><strong>Co-equal end-to-end transparency:</strong> Under <code>CUDA 13.2</code> / <code>PyTorch 2.12.0+cu132</code>, <code>torch.compile</code> runs natively on Blackwell <code>sm_103a</code>. Every receipt reports isolated kernel time (<code>loop_gpu</code>/<code>gpu_busy</code>) alongside end-to-end <code>exec</code> so 8-GPU host launch-submission overhead (<code>~0.26 ms/step</code> on Stencil, <code>11%–13%</code> on 8× B300 EXL3) is clearly visible.</li>
-      <li><strong>Zero CUDA toolchain &amp; fail-closed contract:</strong> Each demo harness pulls a SHA-256-verified ~30&nbsp;MB <code>faber-v1.33.0</code> binary in ~1–3 seconds and lets the NVIDIA driver JIT KIR-emitted PTX directly to <code>sm_103</code> SASS. Requesting <code>--device metal</code> or <code>--device cuda</code> never silently falls back to CPU.</li>
+      <li><strong>Co-equal end-to-end transparency:</strong> Under <code>CUDA 13.2</code> / <code>PyTorch 2.12.0+cu132</code>, <code>torch.compile</code> runs natively on Blackwell <code>sm_103a</code>. Every receipt reports isolated kernel time (<code>loop_gpu</code>/<code>gpu_busy</code>) alongside end-to-end <code>exec</code> so 8-GPU host launch-submission overhead (<code>~0.26 ms/step</code> on Stencil, <code>11.0%–28.5%</code> on wide 8× B300 EXL3 slabs) is visible.</li>
+      <li><strong>No CUDA toolkit &amp; fail-closed devices:</strong> Each demo harness pulls the SHA-256-verified <code>faber-v1.33.0</code> binary and lets the NVIDIA driver JIT KIR-emitted PTX directly to <code>sm_103</code> SASS. Requesting <code>--device metal</code> or <code>--device cuda</code> never silently falls back to CPU.</li>
     </ul>
   </section>
 
@@ -250,12 +250,12 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
         <tbody>
           <tr>
             <td class="td-mono"><strong>HIR</strong></td>
-            <td class="td-muted">Typed high-level IR, canonical Latin-keyed AST, Seam 2 locale wall, lossless <code>faber convert</code>.</td>
+            <td class="td-muted">Typed high-level IR, canonical Latin-keyed AST, thirteen sealed locale packs, and lossless <code>faber convert</code>.</td>
             <td class="td-mono td-muted">Rust, C, Go, TS, Swift, Python</td>
           </tr>
           <tr>
             <td class="td-mono"><strong>AIR</strong></td>
-            <td class="td-muted">Shaped tensor algebra (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>) and tape-free compile-time reverse-mode autograd (<code>@ radix backward</code>).</td>
+            <td class="td-muted">Pure-functional tensor SSA graph (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>) and compile-time reverse-mode autograd (<code>@ faber { lane = "air" }</code>).</td>
             <td class="td-mono td-muted">MIR lowering, StableHLO MLIR</td>
           </tr>
           <tr>
@@ -274,10 +274,10 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
 
     <div class="split-50-50" style="margin-top:6px;">
       <div class="notice">
-        <strong>Gradus: pure-Faber ML &amp; 39 quantization formats</strong>
-        <a href="https://github.com/faberlang/gradus">Gradus</a> builds directly on AIR compile-time autograd to
-        provide pure <code>(params, x) → y</code> models, losses, optimizers, LoRA fine-tuning, and 39 low-bit
-        quantization formats with zero runtime tape and zero framework lock-in.
+        <strong>Gradus: pure-Faber ML &amp; 30 quantization modules</strong>
+        <a href="https://github.com/faberlang/gradus">Gradus</a> comprises 120 pure-Faber library modules (zero FFI,
+        784 device kernels), pairing AIR compile-time autograd with 30 quantization modules across 8 format families
+        (GGML, K-quant, I-quant, ternary, OCP/NVFP4 microscaling, group-affine, EXL3 trellis, and QAT).
       </div>
       <div>
         <h3 class="kv-head">Reproduce locally or on cloud GPUs</h3>

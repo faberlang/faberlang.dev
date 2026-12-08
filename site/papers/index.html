@@ -249,10 +249,10 @@
             and end-to-end (<code>exec</code>) timings co-equally: 101.2% / 92.3% of <code>nvcc -O3</code> and
             7.98× / 7.28× NVLink scaling on 2D stencil diffusion (12.76&nbsp;TB/s), 15.10&nbsp;TB/s <code>loop_gpu</code>
             / 13.24&nbsp;TB/s <code>exec</code> (15.13&nbsp;TB/s peak <code>loop_gpu</code> at <code>1M×80</code>;
-            101.6% / 89.0% of <code>nvcc -O3</code>) on 3.85T-parameter EXL3 4-bit quantization, 204.75&nbsp;GB native
-            FP64 whole-Earth flood simulation (4.57× faster than <code>torch.compile</code> on A100 and 25&nbsp;GB
-            lower VRAM at C8192 on B300), and 1.70&nbsp;TB 3D tokamak containment (99.05% <code>gpu_busy</code> /
-            96.4% <code>exec</code> vs. <code>nvcc -O3</code>) with exact mathematical oracles.
+            101.5% / 89.0% of <code>nvcc -O3</code>) on 3.85T-parameter EXL3 4-bit quantization, 204.75&nbsp;GB native
+            FP64 whole-Earth flood simulation (2.65×–4.57× faster than <code>torch.compile</code> on A100; 4.52× at
+            C4096, and 25&nbsp;GB lower VRAM at C8192 on B300), and 1.70&nbsp;TB 3D tokamak containment (99.05%
+            <code>gpu_busy</code> / 96.4% <code>exec</code> vs. <code>nvcc -O3</code>) with exact mathematical oracles.
           </p>
           <div class="paper-links">
             <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF (Rev 2 · faber 1.33.0)</a>
@@ -578,7 +578,7 @@
       <div class="notice">
         <strong>Verification &amp; lifecycle status</strong>
         <span class="badge badge-living">Living</span> Paper 00 is revised in place across milestones.
-        <span class="badge badge-frozen">Frozen</span> reports are forensically audited, receipt-pinned snapshots.
+        <span class="badge badge-frozen">Frozen</span> reports are receipt-pinned, independently audited snapshots.
         <span class="badge badge-draft">Draft</span> reports are live-verified against the tagged <code>1.x</code>
         compiler release and remain open to revision as features evolve prior to Faber 2.0 or archival freezing.
         Every build runs <code>faber check --deny-warnings</code> on embedded listings and round-trips PDF text via

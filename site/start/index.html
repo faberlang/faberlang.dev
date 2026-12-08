@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Started &amp; Install — Faber</title>
-<meta name="description" content="Onboarding and installation guide for Faber: install the single ~30 MB binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
+<meta name="description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get Started &amp; Install — Faber">
-<meta property="og:description" content="Onboarding and installation guide for Faber: install the single ~30 MB binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
+<meta property="og:description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
 <meta property="og:url" content="https://faberlang.dev/start/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/silicon.css">
@@ -52,10 +52,10 @@
     <p class="doc-kicker">Onboarding &amp; installation</p>
     <h1>Get started with Faber in 60 seconds.</h1>
     <p class="doc-lede">
-      Faber ships as a single SHA-256-verified ~30&nbsp;MB binary (<code>faber</code> plus the <code>fsh</code>
-      script-runner symlink) for <strong>macOS arm64</strong> and <strong>Linux x64</strong>. Everything is
-      bundled inside: Cranelift JIT/AOT, direct Metal and PTX GPU emitters, the Norma standard library, all
-      thirteen reader locales, embedded agent skills, and the 8,300-program verification corpus.
+      Faber ships as a single SHA-256-verified binary (<code>45 MiB</code> macOS arm64 / <code>52 MiB</code> Linux
+      x64 compressed archive, exposing <code>faber</code> and <code>fsh</code>). Cranelift JIT/AOT, Metal and PTX
+      GPU emitters, all 46 Norma stdlib modules, thirteen reader locales, embedded skills, and 593 reference
+      examples are bundled inside.
     </p>
   </section>
 
@@ -135,8 +135,8 @@ quotient = 5 · floor = -4
 <span class="tok-cm"># Compile a standalone native executable via Cranelift</span>
 $ faber build hello.fab
 
-<span class="tok-cm"># Or evaluate one-liners with fsh</span>
-$ fsh -c <span class="tok-str">'import from "norma:console"; console.print("§"(-7 / 2))'</span>
+<span class="tok-cm"># Or evaluate a program inline with fsh</span>
+$ fsh -e $<span class="tok-str">'import from "norma:console"\nmain { console.print("§"(-7 / 2)) }'</span>
 -4</code></pre>
       </div>
     </div>
@@ -181,9 +181,9 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
         </thead>
         <tbody>
           <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for syntax, types, errors, Norma stdlib, and GPU kernels.</td></tr>
-          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 28 embedded <code>norma:*</code> modules.</td></tr>
+          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 46 embedded <code>norma:*</code> modules.</td></tr>
           <tr><td class="td-mono">faber explain &lt;term|glyph|E####&gt;</td><td class="td-muted">Exact grammar rules, operator laws, and diagnostic manuals (e.g., <code>faber explain E0877</code>).</td></tr>
-          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the 8,300-program compiler verification corpus.</td></tr>
+          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the 593-program embedded reference corpus.</td></tr>
           <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly converts any <code>.fab</code> file across all 13 sealed reader locales.</td></tr>
           <tr><td class="td-mono">faber targets</td><td class="td-muted">Capability table for every host and GPU target in the installed binary.</td></tr>
         </tbody>

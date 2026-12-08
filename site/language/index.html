@@ -52,10 +52,9 @@
     <p class="doc-kicker">Grammar, semiotics, locales &amp; host targets</p>
     <h1>Type-first syntax, thirteen sealed locales &amp; host interop.</h1>
     <p class="doc-lede">
-      Faber is a general-purpose statically typed systems language defined by one regular 344-production EBNF
-      grammar. Every file lowers through one canonical AST—so engineers worldwide can read and write identical
-      source in thirteen human languages, execute natively via Cranelift, or emit clean Rust, C, Go, TypeScript,
-      Swift, Python, and WebAssembly packages.
+      Faber is a statically typed systems language defined by one 346-production EBNF grammar. Every file lowers
+      through one canonical AST, so teams can read and write identical code in thirteen languages, execute natively
+      via Cranelift, or emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly packages.
     </p>
   </section>
 
@@ -215,7 +214,7 @@
             <td class="td-muted">Default native executable and instant in-memory JIT (<code>clif-jit</code>, <code>fsh</code>).</td>
           </tr>
           <tr>
-            <td class="td-mono"><strong>Metal / PTX / WGSL</strong></td>
+            <td class="td-mono"><strong>Metal / PTX</strong></td>
             <td class="td-mono td-teal">KIR</td>
             <td class="td-mono">--device metal|cuda</td>
             <td class="td-muted">Direct GPU shader &amp; PTX emission with in-process execution on Apple Silicon &amp; NVIDIA GPUs.</td>
