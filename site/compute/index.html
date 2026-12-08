@@ -126,7 +126,8 @@
     <figcaption>
       <strong>Figure 1.</strong> (a) Single-source EXL3 4.000 bpw trellis quantization (<code>K = 16,384</code>)
       scaling 423× in isolated kernel bandwidth (<code>loop_gpu</code>) from an 8&nbsp;GB M1 Mac Mini to an 8× NVIDIA
-      B300 pod (15.13&nbsp;TB/s <code>loop_gpu</code>, 13.24&nbsp;TB/s <code>exec</code>, 3.85T live parameters, 0
+      B300 pod (15.13&nbsp;TB/s peak <code>loop_gpu</code> at <code>1M×80</code>; 15.10&nbsp;TB/s
+      <code>loop_gpu</code> / 13.24&nbsp;TB/s <code>exec</code> at 3.85T live parameters, 0
       mismatches). (b) Verified <code>faber 1.33.0</code> ratios vs. <code>nvcc -O3</code> (<code>loop/busy</code>
       and end-to-end <code>exec</code> co-equally) and <code>torch.compile</code> (<code>PyTorch 2.12.0+cu132</code>)
       from <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 Rev. 2</a>.
@@ -198,7 +199,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
               · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-exl3-quantization/b300-8x-exl3-quantization-deck.pdf">PDF</a>
             </td>
             <td class="td-mono td-muted">M1 → M5 → 5070 → 8× B300</td>
-            <td class="td-mono">15.13 / 13.24 TB/s · 60.49 TB/s FP16-eq · 3.85T</td>
+            <td class="td-mono">15.10 / 13.24 TB/s (15.13 peak) · 3.85T</td>
             <td class="td-mono td-teal">101.6% / 89.0% nvcc -O3</td>
             <td class="td-mono td-right td-ok">0 diff</td>
           </tr>
@@ -286,6 +287,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
             <tr><th>Gradus ML</th><td><a href="https://github.com/faberlang/gradus">github.com/faberlang/gradus</a></td></tr>
             <tr><th>Proof suite</th><td><a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a></td></tr>
             <tr><th>Paper 01 (PDF)</th><td><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">01-single-source-gpu-scaling.pdf</a></td></tr>
+            <tr><th>Paper 05 &amp; 10 (Draft)</th><td><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Four IRs</a> · <a href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">AIR &amp; Gradus</a></td></tr>
           </tbody>
         </table>
       </div>

@@ -670,11 +670,52 @@ table.booktabs td:last-child { padding-right: 8px; }
 .paper-num.reserved { color: var(--faint); }
 .paper-status {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   font: 500 11.5px/1.25 var(--mono);
   color: var(--teal);
 }
 .paper-status.reserved { color: var(--faint); }
+.paper-meta-ver {
+  display: block;
+  margin-top: 4px;
+  font: 500 11px/1.3 var(--mono);
+  color: var(--faint);
+}
+
+/* Status Badges (Paper Lifecycle: Frozen / Living / Draft / Forthcoming) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+.badge-frozen {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  background: color-mix(in srgb, var(--ok) 9%, transparent);
+}
+.badge-living {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.badge-draft {
+  color: var(--ochre);
+  border-color: color-mix(in srgb, var(--ochre) 38%, transparent);
+  background: color-mix(in srgb, var(--ochre) 10%, transparent);
+}
+.badge-soon {
+  color: var(--faint);
+  border-color: var(--border);
+  background: transparent;
+}
 .paper-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .paper-title {
   margin: 0;
