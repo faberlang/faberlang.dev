@@ -77,6 +77,13 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="td-mono td-accent">00</td>
+            <td><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf"><strong>Introducing Faber</strong></a></td>
+            <td class="td-mono td-muted">Rev 2 (Living)</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+          </tr>
           <tr class="highlight">
             <td class="td-mono td-accent">01</td>
             <td><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a></td>
@@ -92,11 +99,32 @@
             <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
           </tr>
           <tr>
-            <td class="td-mono td-accent">00</td>
-            <td><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf"><strong>Introducing Faber</strong></a></td>
-            <td class="td-mono td-muted">Rev 2 (Living)</td>
-            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00</a></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+            <td class="td-mono td-accent">04</td>
+            <td><a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf"><strong>One Canonical AST, Thirteen Sealed Locales</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/04-sealed-locales">proof/papers/04</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">05</td>
+            <td><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf"><strong>Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/05-four-purpose-built-irs">proof/papers/05</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">07</td>
+            <td><a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf"><strong>Destination-Owned Numerics</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/07-destination-owned-numerics">proof/papers/07</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">08</td>
+            <td><a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf"><strong>Local Static Facts Without an SMT Solver</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">proof/papers/08</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">PDF</a></td>
           </tr>
         </tbody>
       </table>
@@ -146,19 +174,24 @@
 
       <article class="paper-entry">
         <div>
-          <span class="paper-num reserved">Paper 05</span>
-          <span class="paper-status reserved">Paper forthcoming</span>
+          <span class="paper-num">Paper 05</span>
+          <span class="paper-status">Published · 2026-12-07</span>
         </div>
         <div class="paper-body">
-          <h3 class="paper-title">Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries</h3>
+          <h3 class="paper-title">
+            <a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries</a>
+          </h3>
           <p class="paper-abstract">
-            Layer responsibilities and invariants across HIR, AIR (above MIR), MIR, and KIR (below MIR),
-            canonical <code>faber emit</code> S-expression exports, external <code>faber-emit-*</code> plugins,
-            fail-closed named refusals, and oracle isolation.
+            Layer responsibilities and invariants across typed structured HIR, pure-functional AIR (above MIR for
+            compile-time reverse-mode AD and StableHLO export), hybrid basic-block/place MIR, and validated GPU/CPU
+            KIR (below MIR), with schema-versioned <code>faber emit</code> S-expression boundaries, in-file HIR
+            caches, protocol-v1 <code>faber-emit-*</code> plugins, fail-closed named refusals, compile-time oracle
+            isolation, and 62 live <code>faber 1.33.0</code> probes.
           </p>
           <div class="paper-links">
-            <span class="repo-tag">Tracking &amp; IR suites:</span>
-            <a href="https://github.com/faberlang/proof/tree/main/papers">github.com/faberlang/proof/papers</a>
+            <a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">PDF (faber 1.33.0)</a>
+            <span class="repo-tag">LaTeX &amp; verified probes:</span>
+            <a href="https://github.com/faberlang/proof/tree/main/papers/05-four-purpose-built-irs">github.com/faberlang/proof/papers/05-four-purpose-built-irs</a>
           </div>
         </div>
       </article>
@@ -279,58 +312,72 @@
 
       <article class="paper-entry">
         <div>
-          <span class="paper-num reserved">Paper 04</span>
-          <span class="paper-status reserved">Paper forthcoming</span>
+          <span class="paper-num">Paper 04</span>
+          <span class="paper-status">Published · 2026-12-07</span>
         </div>
         <div class="paper-body">
-          <h3 class="paper-title">One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift</h3>
+          <h3 class="paper-title">
+            <a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift</a>
+          </h3>
           <p class="paper-abstract">
-            Canonical Latin-keyed semantic identity registry, thirteen sealed locale packs (including RTL Arabic,
-            Devanagari, Thai, Vietnamese, and Simplified/Traditional Chinese), lossless HIR-backed
-            <code>faber convert</code>, decoupled code vs. diagnostic locales, and localized EBNF generation.
+            Canonical Latin-keyed semantic identity registry projected through thirteen sealed, non-inheriting locale
+            packs across seven writing scripts, with an exhaustive 13-pack census, lossless HIR-backed
+            <code>faber convert</code> round-trips, decoupled code vs. diagnostic locales, a 281-word Latin
+            collision sweep, and localized EBNF generation.
           </p>
           <div class="paper-links">
-            <span class="repo-tag">Companion repo:</span>
-            <a href="https://github.com/faberlang/faber">github.com/faberlang/faber</a>
+            <a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">PDF (faber 1.33.0)</a>
+            <span class="repo-tag">LaTeX &amp; verified examples:</span>
+            <a href="https://github.com/faberlang/proof/tree/main/papers/04-sealed-locales">github.com/faberlang/proof/papers/04-sealed-locales</a>
           </div>
         </div>
       </article>
 
       <article class="paper-entry">
         <div>
-          <span class="paper-num reserved">Paper 07</span>
-          <span class="paper-status reserved">Paper forthcoming</span>
+          <span class="paper-num">Paper 07</span>
+          <span class="paper-status">Published · 2026-12-07</span>
         </div>
         <div class="paper-body">
-          <h3 class="paper-title">Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point</h3>
+          <h3 class="paper-title">
+            <a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point</a>
+          </h3>
           <p class="paper-abstract">
-            Arbitrary-width exact host integer intermediates versus the 64-bit kernel envelope, single-application
-            store policies (<code>trapping</code>, <code>saturating</code>, <code>wrapping</code>) with interval
-            refinements, <code>float[S, E, M]</code>, OCP <code>UE8M0</code>, <code>decimal[W, S]</code>,
-            <code>bits[W]</code>, and <code>complex&lt;T&gt;</code>.
+            Exact host integer intermediates (widening inline past 64 bits and overflowing to unbounded
+            <code>inf</code>) versus the explicit 64-bit kernel envelope, single-application store policies
+            (<code>trapping</code>, <code>saturating</code>, <code>wrapping</code>) with interval refinements,
+            <code>float[S, E, M]</code>, OCP <code>UE8M0</code>, <code>decimal[W, S]</code>, <code>bits[W]</code>,
+            and <code>complex&lt;T&gt;</code>, audited across live 10-host × 22-feature and 5-kernel × 15-feature
+            capability matrices.
           </p>
           <div class="paper-links">
-            <span class="repo-tag">Companion repo:</span>
-            <a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a>
+            <a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">PDF (faber 1.33.0)</a>
+            <span class="repo-tag">LaTeX &amp; verified probes:</span>
+            <a href="https://github.com/faberlang/proof/tree/main/papers/07-destination-owned-numerics">github.com/faberlang/proof/papers/07-destination-owned-numerics</a>
           </div>
         </div>
       </article>
 
       <article class="paper-entry">
         <div>
-          <span class="paper-num reserved">Paper 08</span>
-          <span class="paper-status reserved">Paper forthcoming</span>
+          <span class="paper-num">Paper 08</span>
+          <span class="paper-status">Published · 2026-12-07</span>
         </div>
         <div class="paper-body">
-          <h3 class="paper-title">Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</h3>
+          <h3 class="paper-title">
+            <a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</a>
+          </h3>
           <p class="paper-abstract">
-            Deterministic intraprocedural range/null narrowing with versioned container lengths
-            (<code>LiveLen</code>), three-way indexing &amp; contracts, <code>&lt;via P&gt;</code> compile-time
-            policy generics, stratified generics, and unified clause-based <code>for</code>/<code>∑</code>/<code>scan</code>/<code>sort</code>.
+            Deterministic intraprocedural null/union narrowing and single-endpoint integer intervals with versioned
+            container lengths, three-way indexing &amp; <code>slice</code> contracts (including GPU Metal bounds-check
+            and fault-buffer elision), <code>&lt;via P&gt;</code> compile-time policy generics with branch-free
+            monomorphization, and unified clause-based <code>for</code>/<code>∑</code>/<code>scan</code>/<code>sort</code>
+            loops verified live against <code>faber 1.33.0</code>.
           </p>
           <div class="paper-links">
-            <span class="repo-tag">Companion repo:</span>
-            <a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a>
+            <a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">PDF (faber 1.33.0)</a>
+            <span class="repo-tag">LaTeX &amp; verified probes:</span>
+            <a href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">github.com/faberlang/proof/papers/08-local-static-facts</a>
           </div>
         </div>
       </article>
