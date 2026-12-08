@@ -80,4 +80,46 @@
   });
 
   syncThemeButton();
+
+  // 4. Auto-fold social sub-navigation bar after scrolling past ~5% (5–10 lines)
+  const topbar = document.querySelector('.topbar');
+  if (topbar && topbar.querySelector('.subbar')) {
+    let subbarHidden = false;
+    let ticking = false;
+
+    function syncSubbar() {
+      ticking = false;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        if (subbarHidden) {
+          subbarHidden = false;
+          topbar.classList.remove('subbar-hidden');
+        }
+        return;
+      }
+      // ~5% of page scroll, clamped to ~5.5–9.5 body lines (140px–240px)
+      const hideAt = Math.min(240, Math.max(140, Math.round(maxScroll * 0.05)));
+      const showAt = Math.max(60, hideAt - 60);
+      const y = window.scrollY;
+
+      if (!subbarHidden && y > hideAt) {
+        subbarHidden = true;
+        topbar.classList.add('subbar-hidden');
+      } else if (subbarHidden && y < showAt) {
+        subbarHidden = false;
+        topbar.classList.remove('subbar-hidden');
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncSubbar);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    syncSubbar();
+  }
 })();
