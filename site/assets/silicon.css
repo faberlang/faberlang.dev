@@ -897,18 +897,20 @@ a.btn-secondary {
 .paper-toc {
   list-style: none;
   margin: 0;
-  padding: 14px 0;
+  padding: 10px 0;
   border-top: 1.5px solid var(--border-strong);
   border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 32px;
+  column-count: 2;
+  column-gap: 36px;
 }
 .paper-toc li {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  padding: 5px 0;
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--ink);
@@ -1121,9 +1123,8 @@ a.btn-secondary {
   .metric:nth-child(n+3) { border-top: 1px solid var(--border); }
   .split-60-40,
   .split-50-50,
-  .pg-grid,
-  .paper-toc { grid-template-columns: 1fr; gap: 28px; }
-  .paper-toc { gap: 10px; }
+  .pg-grid { grid-template-columns: 1fr; gap: 28px; }
+  .paper-toc { column-count: 1; }
   .pg-pane + .pg-pane { border-left: 0; border-top: 1px solid var(--border); }
 }
 @media (max-width: 720px) {
