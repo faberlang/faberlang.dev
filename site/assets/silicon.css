@@ -601,6 +601,14 @@ table.booktabs td {
   vertical-align: top;
   color: var(--ink);
 }
+table.booktabs td code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.td-nowrap { white-space: nowrap; }
 table.booktabs th:first-child,
 table.booktabs td:first-child { padding-left: 8px; }
 table.booktabs th:last-child,
@@ -732,40 +740,29 @@ table.booktabs td:last-child { padding-right: 8px; }
   white-space: nowrap;
 }
 
-/* Status Badges (Paper Lifecycle: Frozen / Living / Draft / Forthcoming) */
+/* Status Labels (Typographic, non-button: Frozen / Living / Draft / Forthcoming) */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
-  border-radius: 3px;
-  font: 600 11px/1.5 var(--mono);
-  letter-spacing: 0.02em;
+  gap: 6px;
+  font: 500 12px/1.35 var(--mono);
   white-space: nowrap;
-  vertical-align: middle;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  vertical-align: baseline;
   color: var(--muted);
 }
-.badge-frozen {
-  color: var(--ok);
-  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
-  background: color-mix(in srgb, var(--ok) 9%, transparent);
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
 }
-.badge-living {
-  color: var(--accent);
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-}
-.badge-draft {
-  color: var(--ochre);
-  border-color: color-mix(in srgb, var(--ochre) 38%, transparent);
-  background: color-mix(in srgb, var(--ochre) 10%, transparent);
-}
-.badge-soon {
-  color: var(--faint);
-  border-color: var(--border);
-  background: transparent;
-}
+.badge-frozen { color: var(--ok); font-weight: 600; }
+.badge-living { color: var(--accent); font-weight: 600; }
+.badge-draft { color: var(--ochre); }
+.badge-soon { color: var(--faint); }
+.badge-soon::before { display: none; }
 .paper-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .paper-title {
   margin: 0;

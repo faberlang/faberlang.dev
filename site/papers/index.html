@@ -474,20 +474,20 @@
           <tr>
             <th>#</th>
             <th>Target Backend</th>
-            <th>Reserved Report Scope</th>
-            <th class="td-right">Paper</th>
+            <th>Report Scope</th>
+            <th class="td-right">Status</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="td-mono">06-01</td><td><strong>Native Cranelift</strong> (<code>clif</code> / <code>clif-jit</code> / <code>fsh</code>)</td><td class="td-muted">MIR-to-native lowering, instant JIT scripting vs. AOT binaries, root arena runtime.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-02</td><td><strong>C</strong> (<code>c</code>)</td><td class="td-muted">HIR-to-C11 lowering avoiding C UB while preserving exact checked numerics and store policies.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-03</td><td><strong>Rust</strong> (<code>rust</code>)</td><td class="td-muted">Mapping three-tier acquisition and aliasing containers onto Rust's borrow checker without lifetimes.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-04</td><td><strong>Go</strong> (<code>go</code>)</td><td class="td-muted">GC and slice/map trade-offs behind cross-target timings and refusal boundaries.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-05</td><td><strong>TypeScript</strong> (<code>ts</code>)</td><td class="td-muted"><code>number</code>/<code>BigInt</code> exact-numeric emulation, V8 behavior, app vs. library emission.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-06</td><td><strong>Python</strong> (<code>python</code>)</td><td class="td-muted">Wrapper overhead of exact checked semantics vs. idiomatic CPython calibration.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-07</td><td><strong>Swift</strong> (<code>swift</code>)</td><td class="td-muted">External vs. internal parameter labels and ARC/value-type interaction.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-08</td><td><strong>WebAssembly</strong> (<code>wasm</code>)</td><td class="td-muted">Direct MIR-to-<code>.wasm</code> binary emission, linear-memory slices, and browser playground execution.</td><td class="td-mono td-right td-faint">Soon</td></tr>
-          <tr><td class="td-mono">06-09+</td><td><strong>External Plugins</strong> (<code>faber-emit-*</code>)</td><td class="td-muted">S-expression backend plugin protocol (WGSL, Haskell, Racket, domain targets).</td><td class="td-mono td-right td-faint">Soon</td></tr>
+          <tr><td class="td-mono td-faint">06-01</td><td class="td-nowrap"><strong>Native Cranelift</strong></td><td class="td-muted">MIR-to-native lowering, JIT scripting vs. AOT binaries, and root arena runtime.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-02</td><td class="td-nowrap"><strong>C</strong></td><td class="td-muted">C11 lowering avoiding C UB while preserving checked numerics and store policies.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-03</td><td class="td-nowrap"><strong>Rust</strong></td><td class="td-muted">Mapping three-tier acquisition and aliasing containers onto Rust's borrow checker without lifetimes.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-04</td><td class="td-nowrap"><strong>Go</strong></td><td class="td-muted">GC and slice/map trade-offs behind cross-target timings and refusal boundaries.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-05</td><td class="td-nowrap"><strong>TypeScript</strong></td><td class="td-muted"><code>number</code>/<code>BigInt</code> exact-numeric emulation, V8 behavior, and app vs. library emission.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-06</td><td class="td-nowrap"><strong>Python</strong></td><td class="td-muted">Wrapper overhead of exact checked semantics vs. idiomatic CPython calibration.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-07</td><td class="td-nowrap"><strong>Swift</strong></td><td class="td-muted">External vs. internal parameter labels and ARC/value-type interaction.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-08</td><td class="td-nowrap"><strong>WebAssembly</strong></td><td class="td-muted">Direct MIR-to-<code>.wasm</code> binary emission, linear-memory slices, and browser execution.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
+          <tr><td class="td-mono td-faint">06-09+</td><td class="td-nowrap"><strong>External Plugins</strong></td><td class="td-muted">S-expression backend plugin protocol for custom and community targets.</td><td class="td-right"><span class="badge badge-soon">Forthcoming</span></td></tr>
         </tbody>
       </table>
     </div>
