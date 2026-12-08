@@ -451,7 +451,7 @@ $L__BB2:
       FP64 shallow-water flood, and 3D particle tracing against <code>nvcc -O3</code>, <code>ExLlamaV3</code>, and
       <code>torch.compile</code>. Dense tensor-core GEMM against <code>cuBLAS</code>/<code>CUTLASS</code> and custom
       Triton kernels are not benchmarked here, and narrow 8-GPU EXL3 shapes still pay host launch-submission overhead
-      (documented in <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 §3</a>).
+      (documented in <a href="/papers/01-single-source-gpu-scaling/">Paper 01 §3</a>).
     </p>
   </section>
 
@@ -459,7 +459,7 @@ $L__BB2:
   <section class="sec" aria-labelledby="s04">
     <div class="sec-title-row">
       <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Technical papers &amp; repositories</h2>
-      <a class="sec-meta" href="/papers/">Full paper catalog (9 PDFs)</a>
+      <a class="sec-meta" href="/papers/">Full paper catalog (9 papers)</a>
     </div>
 
     <div class="table-wrap">
@@ -469,31 +469,31 @@ $L__BB2:
             <th>#</th>
             <th>Core Papers</th>
             <th>Status</th>
-            <th class="td-right">PDF</th>
+            <th class="td-right">Read</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td class="td-mono td-accent">00</td>
             <td>
-              <a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf"><strong>Introducing Faber</strong></a>
+              <a href="/papers/00-introducing-faber/"><strong>Introducing Faber</strong></a>
               <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
                 Living architectural overview · <a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00</a>
               </div>
             </td>
             <td><span class="badge badge-living">Living</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+            <td class="td-mono td-right"><a href="/papers/00-introducing-faber/">Abstract &amp; PDF</a></td>
           </tr>
           <tr class="highlight">
             <td class="td-mono td-accent">01</td>
             <td>
-              <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a>
+              <a href="/papers/01-single-source-gpu-scaling/"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a>
               <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
                 Pinned evaluation vs. CUDA C++, ExLlamaV3, and PyTorch · <a href="https://github.com/faberlang/demos">faberlang/demos</a>
               </div>
             </td>
             <td><span class="badge badge-frozen">Frozen</span></td>
-            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
+            <td class="td-mono td-right"><a href="/papers/01-single-source-gpu-scaling/">Abstract &amp; PDF</a></td>
           </tr>
         </tbody>
       </table>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 05: Four Purpose-Built IRs — Faber</title>
+<meta name="description" content="Architecture of Radix&#x27;s four-IR pipeline (HIR, AIR, MIR, KIR), schema-versioned S-expression boundaries, protocol-v1 external plugins, fail-closed refusals, and 62 live probes.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/05-four-purpose-built-irs/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 05: Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries">
+<meta property="og:description" content="Architecture of Radix&#x27;s four-IR pipeline (HIR, AIR, MIR, KIR), schema-versioned S-expression boundaries, protocol-v1 external plugins, fail-closed refusals, and 62 live probes.">
+<meta property="og:url" content="https://faberlang.dev/papers/05-four-purpose-built-irs/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 05">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 05</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 05</span>
+      <span class="badge badge-draft">Draft</span>
+      <span>faber 1.33.0 · 2026-12-07</span>
+    </div>
+    <h1>Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries</h1>
+    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/05-four-purpose-built-irs">LaTeX &amp; source</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>Compilers that target high-level host languages, native execution, reverse-mode automatic differentiation (AD), and heterogeneous GPUs face conflicting intermediate-representation (IR) demands. Lowering early to flat static single assignment (SSA) forces source backends to reconstruct structured control flow, whereas open multi-dialect meta-frameworks trade closed-world simplicity for dialect-conversion complexity. We present the four-IR architecture of Faber's Radix compiler (<code>faber 1.33.0</code>): typed structured <strong>HIR</strong>, pure-functional <strong>AIR</strong> positioned <em>above</em> MIR for compile-time reverse-mode AD and direct StableHLO export, hybrid basic-block/place <strong>MIR</strong>, and structured non-SSA <strong>KIR</strong> positioned <em>below</em> MIR for validated single-instruction multiple-thread GPU and CPU kernels.</p>
+          <p>HIR (schema 157), MIR (unit schema 2, package schema 4), and KIR (schema 1, self-verifying on encode across five hardware profiles) expose canonical, schema-versioned S-expression boundaries at the CLI, enabling freshness-hashed in-file HIR caches (<code>+++ sexp hir sha256:...</code>) and protocol-v1 <code>faber-emit-&lt;name&gt;</code> plugins. Across every IR edge, printer, and plugin seam, unsupported types, missing hardware features, or schema skew fail closed with named diagnostics. Compile-time dependency isolation separates per-layer reference oracles from the lowering pipelines they check.</p>
+          <p>We substantiate externally observable IR boundaries, cross-target parity, and refusal contracts with four runnable programs and 62 automated <code>faber 1.33.0</code> probes (39 fail-closed refusals), while stating our boundaries plainly: no runtime benchmarks (Paper 06), no mechanized soundness proofs, and explicit separation of release-binary probes from source-build-only internals.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 05</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Paper 05 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/05-four-purpose-built-irs">proof/papers/05</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction</li>
+        <li data-sec="02">The Four Purpose-Built IRs and Their Placement</li>
+        <li data-sec="03">Canonical S-Expression Boundaries and External Plugins</li>
+        <li data-sec="04">Target Routing and Backend Stratification</li>
+        <li data-sec="05">Fail-Closed Lowering and Named Capability Refusals</li>
+        <li data-sec="06">Oracle Isolation and Cross-Layer Verification</li>
+        <li data-sec="07">Related Work and Design Trade-Offs</li>
+        <li data-sec="08">Conclusion</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper05,
+  title       = {Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 05},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/05-four-purpose-built-irs/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper05,
+  title       = {Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 05},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/05-four-purpose-built-irs/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/04-sealed-locales/">← Paper 04: Thirteen Sealed Locales</a>
+    <a class="pager-next" href="/papers/07-destination-owned-numerics/">Paper 07: Destination-Owned Numerics →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/05-four-purpose-built-irs · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 05</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

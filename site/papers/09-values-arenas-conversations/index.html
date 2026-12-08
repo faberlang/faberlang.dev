@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 09: Values, Arenas, and Conversations — Faber</title>
+<meta name="description" content="Three-tier value acquisition without lifetimes, explicit Cranelift root arenas and selective tensor reclamation, postfix callable qualifiers, statement-boundary async, and typed route conversations.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/09-values-arenas-conversations/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 09: Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State">
+<meta property="og:description" content="Three-tier value acquisition without lifetimes, explicit Cranelift root arenas and selective tensor reclamation, postfix callable qualifiers, statement-boundary async, and typed route conversations.">
+<meta property="og:url" content="https://faberlang.dev/papers/09-values-arenas-conversations/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 09">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 09</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 09</span>
+      <span class="badge badge-draft">Draft</span>
+      <span>faber 1.33.0 · 2026-12-07</span>
+    </div>
+    <h1>Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State</h1>
+    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/09-values-arenas-conversations">LaTeX &amp; source</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>Systems languages typically ask programmers to choose among pervasive lifetime-parameter annotations (as in Rust), general tracing garbage collection (as in Go or Java), or unchecked manual allocators paired with shared-memory synchronization (as in C and Zig). We present and audit the memory-lifecycle and effect-isolation model of <strong>Faber</strong> (<code>faber 1.33.0</code>), which coordinates five locally inspectable mechanisms without lifetime polymorphism or shared-mutable-state concurrency.</p>
+          <p>These five mechanisms are: (1) a three-tier value-acquisition taxonomy partitioning always-copy scalars and register aggregates, non-aliasing bounded buffers with body-local freeze-until-last-use borrows (<code>ref</code>) and parameter-backed view returns (<code>→ ref T</code>), and aliasing heap containers guarded by deep read-only <code>let</code>; (2) an explicit stack-owned Cranelift native root arena paired with transient arbitrary-precision <code>inf</code> operand pooling and precise root-stack mark-and-sweep recycling over the host tensor handle table alone; (3) four orthogonal postfix callable and block qualifiers (<code>pure</code>, <code>static</code>, <code>readonly</code>, <code>capture</code>) with intra-module greatest-fixed-point inference for <code>pure</code> and <code>static</code>; (4) statement-boundary <code>async</code> and generators (<code>await</code>, <code>← await</code>, <code>↢</code>, <code>return await</code>, <code>yield await</code>) enforcing hard compile-time checks against discarded failable promises; and (5) typed <code>call</code>/<code>@ answer</code> route conversations (<code>channel&lt;O, R&gt;</code>) separating host and service effects from shared state.</p>
+          <p>Every runnable <code>.fab</code> listing, diagnostic refusal code, and cross-target capability matrix cell in this report is verified live against <code>faber 1.33.0</code>. We state our boundaries plainly: scoped child arena regions for mid-run reclamation of unbounded lists, strings, maps, and classes are not yet shipped (excluding long-lived daemon workloads today); Tier 3 heap containers allow sequential mutable aliasing; <code>static</code> forbids unbounded host collections, strings, <code>inf</code>, promises, iterators, and routes while still admitting <code>class</code>, <code>tensor</code>, <code>sparse</code>, and <code>pages[N]</code>; Cranelift <code>async</code> currently executes eagerly and refuses stored failable promise carriers; user <code>@ answer</code> single-turn routes currently dispatch synchronously on the caller's thread (and generator routes on a lockstep rendezvous thread) rather than via a concurrent actor scheduler; and this report evaluates static contracts and runtime architecture rather than wall-clock performance benchmarks.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 09</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">Paper 09 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/09-values-arenas-conversations">proof/papers/09</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction</li>
+        <li data-sec="02">Three-Tier Value Acquisition Without Lifetimes</li>
+        <li data-sec="03">Explicit Root Arenas and Selective Reclamation</li>
+        <li data-sec="04">Postfix Callable and Block Effect Discipline</li>
+        <li data-sec="05">Statement-Boundary <code>async</code> and Generators</li>
+        <li data-sec="06">Typed Route Conversations (<code>call</code> / <code>@ answer</code>)</li>
+        <li data-sec="07">Cross-Target Lowering Boundaries and Related Work</li>
+        <li data-sec="08">Threats to Validity, Limitations, and Conclusion</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper09,
+  title       = {Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 09},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/09-values-arenas-conversations/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper09,
+  title       = {Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 09},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/09-values-arenas-conversations/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/08-local-static-facts/">← Paper 08: Local Static Facts</a>
+    <a class="pager-next" href="/papers/10-autodiff-and-gradus/">Paper 10: Autodiff (AIR) &amp; Gradus →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/09-values-arenas-conversations · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 09</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
