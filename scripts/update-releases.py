@@ -587,6 +587,7 @@ def build_updated_html(template_html: str, snapshot: dict[str, Any]) -> tuple[st
     meta = {
         "latest_version": latest_ver,
         "latest_date": latest_date,
+        "source_main_sha": main_sha,
         "faber_count": len(fabers),
         "radix_count": len(radixes),
         "nightly_count": len(nightly_list),
@@ -594,10 +595,90 @@ def build_updated_html(template_html: str, snapshot: dict[str, Any]) -> tuple[st
     return updated, meta
 
 
+def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, main_sha: str) -> list[tuple[Path, str, str]]:
+    """Return (path, current_text, updated_text) for all rolling install endpoints."""
+    tag = f"faber-v{latest_ver}"
+    dl = f"https://github.com/{RELEASES_REPO}/releases/download/{tag}"
+    changes: list[tuple[Path, str, str]] = []
+
+    def apply(rel: str, transform) -> None:
+        path = site_dir / rel
+        if not path.exists():
+            return
+        cur = path.read_text(encoding="utf-8")
+        nxt = transform(cur)
+        changes.append((path, cur, nxt))
+
+    # 1. site/start/index.html
+    def upd_start(s: str) -> str:
+        s = re.sub(r"Install <code>faber \d+\.\d+\.\d+</code>", f"Install <code>faber {latest_ver}</code>", s)
+        s = re.sub(
+            r"https://raw\.githubusercontent\.com/faberlang/faber/[0-9a-f]+/install\.sh \\\n  \| sh -s -- --version \d+\.\d+\.\d+",
+            f"https://raw.githubusercontent.com/faberlang/faber/{main_sha}/install.sh \\\n  | sh -s -- --version {latest_ver}",
+            s,
+        )
+        s = re.sub(
+            r"(<span>faberlang\.dev/start · MIT OR Apache-2\.0</span>\n    <span>faber )\d+\.\d+\.\d+(</span>)",
+            rf"\g<1>{latest_ver}\g<2>",
+            s,
+        )
+        return s
+
+    apply("start/index.html", upd_start)
+
+    # 2. site/install.md
+    apply(
+        "install.md",
+        lambda s: re.sub(r"Current release: Faber \d+\.\d+\.\d+\.", f"Current release: Faber {latest_ver}.", s),
+    )
+
+    # 3. site/llms.txt
+    apply(
+        "llms.txt",
+        lambda s: re.sub(r"current release: `faber \d+\.\d+\.\d+`", f"current release: `faber {latest_ver}`", s),
+    )
+
+    # 4. site/.well-known/agent-skills/index.json
+    apply(
+        ".well-known/agent-skills/index.json",
+        lambda s: re.sub(r'"version": "\d+\.\d+\.\d+"', f'"version": "{latest_ver}"', s, count=1),
+    )
+
+    # 5. site/.well-known/agent-skills/install/SKILL.md
+    def upd_skill(s: str) -> str:
+        s = re.sub(r"- \*\*Version:\*\* \d+\.\d+\.\d+", f"- **Version:** {latest_ver}", s)
+        s = re.sub(r"- \*\*Tag:\*\* `faber-v\d+\.\d+\.\d+`", f"- **Tag:** `{tag}`", s)
+        s = re.sub(r"- \*\*Published:\*\* \d{4}-\d{2}-\d{2}", f"- **Published:** {latest_date}", s)
+        s = re.sub(
+            r"- \*\*Release page:\*\* https://github\.com/faberlang/releases/releases/tag/faber-v\d+\.\d+\.\d+",
+            f"- **Release page:** https://github.com/{RELEASES_REPO}/releases/tag/{tag}",
+            s,
+        )
+        s = re.sub(
+            r"https://github\.com/faberlang/releases/releases/download/faber-v\d+\.\d+\.\d+/faber-v\d+\.\d+\.\d+-aarch64-apple-darwin\.tar\.gz(\.sha256)?",
+            lambda m: f"{dl}/{tag}-aarch64-apple-darwin.tar.gz{m.group(1) or ''}",
+            s,
+        )
+        s = re.sub(
+            r"https://github\.com/faberlang/releases/releases/download/faber-v\d+\.\d+\.\d+/faber-v\d+\.\d+\.\d+-x86_64-unknown-linux-gnu\.tar\.gz(\.sha256)?",
+            lambda m: f"{dl}/{tag}-x86_64-unknown-linux-gnu.tar.gz{m.group(1) or ''}",
+            s,
+        )
+        s = re.sub(
+            r"https://raw\.githubusercontent\.com/faberlang/faber/[0-9a-f]+/install\.sh \\\n  \| sh -s -- --version \d+\.\d+\.\d+",
+            f"https://raw.githubusercontent.com/faberlang/faber/{main_sha}/install.sh \\\n  | sh -s -- --version {latest_ver}",
+            s,
+        )
+        return s
+
+    apply(".well-known/agent-skills/install/SKILL.md", upd_skill)
+    return changes
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", type=Path, default=DEFAULT_TARGET, help="Path to site/releases/index.html")
-    parser.add_argument("--check", action="store_true", help="Exit non-zero if target would change")
+    parser.add_argument("--check", action="store_true", help="Exit non-zero if any synced file would change")
     parser.add_argument("--from-json", type=Path, help="Read snapshot JSON instead of querying GitHub")
     parser.add_argument("--dump-json", type=Path, help="Write fetched GitHub snapshot JSON to path")
     args = parser.parse_args()
@@ -611,21 +692,37 @@ def main() -> int:
 
     current = args.target.read_text(encoding="utf-8")
     updated, meta = build_updated_html(current, snapshot)
+    site_dir = args.target.resolve().parent.parent
+    install_updates = sync_install_surfaces(
+        site_dir,
+        meta["latest_version"],
+        meta["latest_date"],
+        meta["source_main_sha"],
+    )
+
+    all_files = [(args.target, current, updated), *install_updates]
+    stale = [path for path, cur, nxt in all_files if cur != nxt]
 
     if args.check:
-        if current != updated:
-            print(
-                f"STALE: {args.target} differs from live releases "
-                f"(latest v{meta['latest_version']}, {meta['faber_count']} 1.x, {meta['radix_count']} pre-1.0).",
-                file=sys.stderr,
-            )
+        if stale:
+            for p in stale:
+                print(
+                    f"STALE: {p} differs from live releases "
+                    f"(latest v{meta['latest_version']}, {meta['faber_count']} 1.x, {meta['radix_count']} pre-1.0).",
+                    file=sys.stderr,
+                )
             return 1
-        print(f"OK: {args.target} is up to date (v{meta['latest_version']}, {meta['faber_count']} 1.x releases).")
+        print(
+            f"OK: {len(all_files)} release & install endpoints are up to date "
+            f"(v{meta['latest_version']}, {meta['faber_count']} 1.x releases)."
+        )
         return 0
 
-    args.target.write_text(updated, encoding="utf-8")
+    for path, cur, nxt in all_files:
+        if cur != nxt:
+            path.write_text(nxt, encoding="utf-8")
     print(
-        f"Updated {args.target}: latest faber v{meta['latest_version']} ({meta['latest_date']}), "
+        f"Updated {len(stale)} file(s): latest faber v{meta['latest_version']} ({meta['latest_date']}), "
         f"{meta['faber_count']} Faber 1.x releases, {meta['radix_count']} pre-1.0 archive releases."
     )
     return 0

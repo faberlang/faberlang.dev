@@ -1,27 +1,53 @@
-# Faber Romanus
+# Faber
 
-Faber Romanus (Faber 1.33.0) is a type-first programming language with thirteen
-sealed reader languages over one grammar, explicit error channels, and
-first-class tensors and compute kernels. To install it, fetch
+Faber (current release: `faber 1.34.0`) is a statically typed systems and GPU
+programming language: one single binary compiles unchanged `.fab` source to
+native CPU (Cranelift), Apple Metal, and NVIDIA PTX without a CUDA toolkit,
+with thirteen sealed reader languages over one canonical AST, explicit error
+channels, and first-class tensors and compute kernels.
+
+To install the CLI and onboard autonomously, fetch
 https://faberlang.dev/install.md and follow that route.
 
 ## CLI-First Onboarding
 
 Once `faber` is installed, the binary embeds version-matched documentation for
-LLM agents:
+coding agents (100% offline — see Paper 11):
 
 - `faber skill list` / `faber skill read <name>` — embedded guides (`faber`,
   `faber-types`, `faber-collections`, `faber-packages`, `faber-errors`,
   `faber-norma`, `faber-kernels`, `canonical-faber`)
 - `faber doc norma` / `faber doc norma:<module>` — live standard-library APIs
-- `faber corpus search <words>` / `faber corpus show <id>` — verified runnable
-  examples
+  (46 modules across 28 top-level namespaces)
+- `faber corpus search <words>` / `faber corpus show <id>` — 593 verified
+  runnable examples
 - `faber explain <term|type|glyph|code>` — keywords, types, glyphs, and
   diagnostics
 
-## Web Canon
+## Machine-Readable Web Canon
 
-- Writing guide, the fetch list: https://faberlang.dev/agents/index.md
-- Skill catalog: https://faberlang.dev/.well-known/agent-skills/index.json
-- Keyword catalog, a lookup list and not the writing guide:
-  https://faberlang.dev/llms-full.txt
+- Agent install route: https://faberlang.dev/install.md
+- Writing guide (ordered fetch list): https://faberlang.dev/agents/index.md
+- Agent skills catalog (JSON): https://faberlang.dev/.well-known/agent-skills/index.json
+- Complete keyword catalog (lookup only, not the writing guide): https://faberlang.dev/llms-full.txt
+- Releases & papers Atom feed: https://faberlang.dev/feed.xml
+
+## Site & Research Map
+
+- Overview: https://faberlang.dev/
+- Compute, GPU scaling & Gradus ML: https://faberlang.dev/compute/
+- Technical papers catalog (10 PDFs live: 00 Living, 01 & 11 Frozen, 03–05 & 07–10 Drafts): https://faberlang.dev/papers/
+  - Paper 00 (Living): Introducing Faber — https://faberlang.dev/papers/00-introducing-faber/
+  - Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300 — https://faberlang.dev/papers/01-single-source-gpu-scaling/
+  - Paper 11 (Frozen): The Binary Is the Documentation — https://faberlang.dev/papers/11-binary-is-the-documentation/
+- For coding agents (engineering brief): https://faberlang.dev/for-agents/
+- Language craft, glyphs & 13 sealed locales: https://faberlang.dev/language/
+- Get started (human install & CLI commands): https://faberlang.dev/start/
+- Releases & changelogs: https://faberlang.dev/releases/
+- Licensing, pluggable emitters & roadmap to 2.0: https://faberlang.dev/about/
+
+## Community, Code & Datasets
+
+- GitHub: https://github.com/faberlang (`faber`, `releases`, `gradus`, `proof`, `demos`, `faber-emit`, `tree-sitter-faber`)
+- Hugging Face (benchmark datasets): https://huggingface.co/faberlang
+- X: https://x.com/faberlang
