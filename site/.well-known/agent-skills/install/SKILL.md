@@ -13,18 +13,18 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 
 ## Current release
 
-- **Version:** 1.33.0
-- **Tag:** `faber-v1.33.0`
-- **Published:** 2026-12-07
-- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.33.0
+- **Version:** 1.34.0
+- **Tag:** `faber-v1.34.0`
+- **Published:** 2026-12-08
+- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.34.0
 - **License:** MIT OR Apache-2.0
 
 ## Archives
 
 | Platform | Archive | Checksum |
 |---|---|---|
-| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-aarch64-apple-darwin.tar.gz.sha256 |
-| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
+| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz.sha256 |
+| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
 
 The archive ships one file, `bin/faber`; all thirteen reader packs, the
 embedded skills and corpus, and the Norma standard library are built into the
@@ -40,7 +40,7 @@ binary alongside both the `faber` link (managed by `faber update` and
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/faberlang/faber/4d2996b85b6667dc6f27c67eba90667b49c4f5f7/install.sh \
-  | sh -s -- --version 1.33.0
+  | sh -s -- --version 1.34.0
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version
 faber explain E0877
@@ -79,9 +79,9 @@ runs, but `faber update` and `faber versions` cannot manage it.
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-aarch64-apple-darwin.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-aarch64-apple-darwin.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(shasum -a 256 faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"
@@ -99,9 +99,9 @@ faber --version
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-x86_64-unknown-linux-gnu.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(sha256sum faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"

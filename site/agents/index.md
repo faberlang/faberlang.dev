@@ -1,4 +1,4 @@
-# Faber Romanus — agent canon
+# Faber — agent canon
 
 Read these, in order. Writing Faber starts here (or with the CLI-embedded
 skills: `faber skill list`, `faber skill read faber`, `faber doc norma`, and
@@ -14,7 +14,7 @@ skills: `faber skill list`, `faber skill read faber`, `faber doc norma`, and
 8. https://faberlang.dev/agents/packages.md — the manifest `faber init` writes, `--library-home`, and CLI commands.
 9. https://faberlang.dev/agents/check.md — `faber check` diagnostics (`E####` / `W####` / `I####`) and `faber explain`.
 10. https://faberlang.dev/agents/locales.md — one pack per file across thirteen reader locales, and the cross-language table.
-11. https://faberlang.dev/agents/libraries.md — `import from "norma:text"`, the 28 `norma:*` modules, and sibling libraries.
+11. https://faberlang.dev/agents/libraries.md — `import from "norma:text"`, the 46 `norma:*` modules (28 top-level namespaces), and sibling libraries.
 12. https://faberlang.dev/agents/grammar.md — the forms the other pages use.
 13. https://faberlang.dev/agents/tensors.md — `reduce via`, `reduce … carry`, `∑∏∀∃`, `⊏⊑⊐⊒`, `⇇`, `scan via`, and `.edge<clamp>()`.
 14. https://faberlang.dev/agents/device.md — `kernel`, `relaxed` / `unsafe`, argument exclusivity, `do batch`, `do device`, `do eligible`, and `--device`.

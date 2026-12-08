@@ -11,17 +11,17 @@ This file is the generated keyword catalog, not the writing guide.
 ## Start here
 
 1. Fetch https://faberlang.dev/agents/index.md and follow it.
-2. Host: https://faberlang.dev. `/` is the overview; `/papers/`, `/compute/`, `/for-agents/`, `/language/`, and `/start/` cover each domain.
+2. Host: https://faberlang.dev. `/` is the overview; `/compute/`, `/papers/`, `/for-agents/`, `/language/`, `/start/`, `/releases/`, and `/about/` cover each domain.
 3. The records below are a term lookup. They are not the writing guide.
 4. Install the CLI by following https://faberlang.dev/install.md.
 
 ## Language shape
 
 - Type-first bindings: `string name`, not `name: string`.
-- English reader words: `fn`, `class`, `const`, `return`, `if`, `for`, `main`, `print`.
-- Glyphs: `←` bind, `→` return type, `≡` equality, `∪` union.
+- English reader words: `fn`, `class`, `const`, `return`, `if`, `for`, `main` (console output uses `import from "norma:console"` + `console.print(...)`, not deprecated `print`).
+- Glyphs: `←` bind, `→` return type, `⇥` error channel, `≡` equality, `∪` union.
 - Nullable type: `T ∪ none`. Null value: `null`.
-- Comments: `#` only, on its own line. No `//`, no trailing `#`.
+- Comments: `#` (own line or end-of-line). No `//`.
 - Packages: directory with `faber.toml` + `src/*.fab`.
 
 ## Generated corpus frontmatter reference
@@ -3692,21 +3692,32 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - https://faberlang.dev/ — Overview (single-source native & GPU computing)
 - https://faberlang.dev/compute/ — Single-source GPU scaling, four-IR spine, Gradus ML & demos
-- https://faberlang.dev/papers/ — Categorized technical papers (9 PDFs live: 00 Living, 01 Frozen, 03–05 & 07–10 Drafts) and demo repos
+- https://faberlang.dev/papers/ — Categorized technical papers (10 PDFs live: 00 Living, 01 & 11 Frozen, 03–05 & 07–10 Drafts) and demo repos
+  - https://faberlang.dev/papers/00-introducing-faber/ — Paper 00 (Living): Introducing Faber
+  - https://faberlang.dev/papers/01-single-source-gpu-scaling/ — Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300
+  - https://faberlang.dev/papers/11-binary-is-the-documentation/ — Paper 11 (Frozen): The Binary Is the Documentation
 - https://faberlang.dev/for-agents/ — Designing a systems language for coding agents (closed offline compiler loop & diff review)
 - https://faberlang.dev/language/ — Type-first syntax, glyph law, 13 sealed reader locales & host interop
 - https://faberlang.dev/start/ — Human onboarding, installation & embedded binary docs (`faber doc`, `faber explain`, `faber skill`, `faber corpus`)
+- https://faberlang.dev/releases/ — Latest compiler release, direct archives & exhaustive release history
+- https://faberlang.dev/about/ — Plain-English licensing plan, pluggable emitters & roadmap to 2.0
+- https://faberlang.dev/feed.xml — Atom 1.0 feed for releases and technical papers
 - https://faberlang.dev/install.md — Ordered installation route for coding agents
 - https://faberlang.dev/agents/index.md — Machine-readable writing guide
 - https://faberlang.dev/.well-known/agent-skills/index.json — Structured agent skill catalog
 
-## Repositories
+## Repositories & Community
 
 - https://github.com/faberlang/faber — the open-source core: compiler front end, Cranelift/C codegens, standard library, grammar
 - https://github.com/faberlang/releases — tagged CLI release assets
-- https://github.com/faberlang/triga — graphics / geometry
 - https://github.com/faberlang/gradus — autograd and ML
-- https://github.com/faberlang/tela — UI and views
 - https://github.com/faberlang/proof — real-world benchmarks, simulations, inference/training workloads, papers
 - https://github.com/faberlang/demos — reproducible GPU hardware showcases (1× and 8× NVIDIA B300)
+- https://github.com/faberlang/faber-emit — official pure-Faber external emitter plugins (`faber-emit-*`)
+- https://github.com/faberlang/tree-sitter-faber — Tree-sitter grammar and editor syntax highlighting
+- https://github.com/faberlang/triga — graphics / geometry
+- https://github.com/faberlang/tela — UI and views
+- https://github.com/faberlang/redigo — rewrite existing source programs into editable Faber
 - https://github.com/faberlang/faberlang.dev — this site
+- https://huggingface.co/faberlang — published benchmark datasets (including `faberlang/paper-01-gpu-scaling`)
+- https://x.com/faberlang — project updates and announcements

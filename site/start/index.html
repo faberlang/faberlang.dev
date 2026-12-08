@@ -9,6 +9,9 @@
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/start/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get Started &amp; Install — Faber">
@@ -101,7 +104,7 @@
 
     <div class="code-block" data-tab-group>
       <div class="code-head">
-        <span class="code-title">Install <code>faber 1.33.0</code></span>
+        <span class="code-title">Install <code>faber 1.34.0</code></span>
         <div class="code-right">
           <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>
           <div class="tab-strip" role="tablist" aria-label="Install method">
@@ -114,7 +117,7 @@
       </div>
 
 <pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/4d2996b85b6667dc6f27c67eba90667b49c4f5f7/install.sh \
-  | sh -s -- --version 1.33.0
+  | sh -s -- --version 1.34.0
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version</code></pre>
 
@@ -275,7 +278,7 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.dev/start · MIT OR Apache-2.0</span>
-    <span>faber 1.33.0</span>
+    <span>faber 1.34.0</span>
     <div class="foot-links">
       <a href="/">Overview</a>
       <a href="/compute/">Compute</a>
