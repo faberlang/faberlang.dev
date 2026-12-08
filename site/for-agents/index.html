@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Coding Agents Use Faber — Faber</title>
 <meta name="description" content="Written for engineering teams: why coding agents write safer, faster, more auditable systems and GPU code in Faber than in C++, CUDA, or Python.">
-<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/for-agents/">
@@ -19,7 +19,8 @@
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">←</span>
       <span>Faber</span>
-      <span class="brand-sub">faberlang.dev</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">For coding agents</span>
     </a>
     <div class="nav-wrap">
       <nav class="topnav" aria-label="Primary">
@@ -39,217 +40,171 @@
   </div>
 </header>
 
-<div class="shell" id="main">
-  <main class="main-col">
+<main class="doc" id="main">
 
-    <section class="intro">
-      <h1>Why coding agents write better systems &amp; GPU code in Faber.</h1>
-      <p>
-        Most programming languages were designed for human fingers typing ASCII decades before coding agents or
-        modern GPUs existed. When an LLM generates C++, CUDA, or Python today, it spends tokens fighting implicit
-        coercions, version-skewed web documentation, fragile CUDA/PyTorch environments, and ambiguous syntax.
-        Faber is designed from the ground up for an asymmetric workflow: <strong>a coding agent writes the code
-        mechanically, and a human engineer reads and audits the diff.</strong>
-      </p>
-    </section>
+  <section class="doc-head">
+    <p class="doc-kicker">Engineering brief · Programming after the keyboard</p>
+    <h1>Why coding agents write better systems &amp; GPU code in Faber.</h1>
+    <p class="doc-lede">
+      Most languages were designed for human fingers typing ASCII decades before coding agents or modern GPUs
+      existed. When an LLM writes C++, CUDA, or Python today, it spends tokens fighting implicit coercions,
+      version-skewed web documentation, and fragile CUDA/PyTorch environments. Faber removes those failure modes
+      at the language boundary: <strong>the agent writes mechanically, and the human audits the math.</strong>
+    </p>
+  </section>
 
-    <!-- Hook: The Closed Offline Compiler Feedback Loop -->
-    <section class="sec" aria-labelledby="loop-heading">
-      <div class="sec-head">
-        <h2 id="loop-heading">The Closed Offline Compiler Loop</h2>
-        <span class="sec-note">Zero web searches · zero stale API docs · sub-second JIT verification</span>
+  <section class="metric-strip" aria-label="Agent ergonomics highlights">
+    <div class="metric">
+      <span class="metric-val">344 rules</span>
+      <span class="metric-label">Regular EBNF grammar</span>
+      <span class="metric-sub">One spelling per construct · low ambiguity</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">Offline</span>
+      <span class="metric-label">Binary is the docs</span>
+      <span class="metric-sub">faber skill · doc · explain · 8,300+ corpus</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">~3 s</span>
+      <span class="metric-label">Empty pod to PTX</span>
+      <span class="metric-sub">One ~30 MB binary · zero nvcc / PyTorch</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">Fail-closed</span>
+      <span class="metric-label">Numerics &amp; GPU dispatch</span>
+      <span class="metric-sub">Explicit ↦ narrowing · zero silent fallback</span>
+    </div>
+  </section>
+
+  <!-- 01: The Asymmetric Premise + Machine Bootstrap Provenance -->
+  <section class="sec" aria-labelledby="a01">
+    <div class="split-60-40">
+      <div>
+        <h2 class="sec-h" id="a01"><span class="sec-num">01</span> The post-keyboard engineering premise</h2>
+        <p class="prose" style="margin-top:12px;">
+          When coding agents generate 400 lines of numerical or GPU kernel code in seconds, typing speed stops
+          mattering. The real engineering bottlenecks become <strong>first-pass correctness</strong>,
+          <strong>sandbox reproducibility</strong>, and <strong>human diff auditability</strong>.
+        </p>
+        <p class="prose">
+          Faber optimizes directly for those three constraints. Its compiler checks exact static shapes,
+          destination-owned numerics, explicit error channels (<code>⇥</code>), and call-site mutability
+          (<code>mut</code>) before execution—while embedding the entire language manual inside the binary so
+          any model can verify exact APIs offline instead of guessing from stale training weights.
+        </p>
       </div>
 
-      <div class="workbench">
-        <div class="wb-bar">
-          <span class="wb-title">Self-contained agent workflow (~30 MB single binary)</span>
-          <span class="wb-sub">faber 1.32.0</span>
-        </div>
-<pre class="code-pre"><code><span class="tok-cm"># 1. Agent discovers exact language &amp; stdlib rules straight from the installed binary</span>
+      <div>
+        <h3 class="kv-head">Agent bootstrap &amp; machine surfaces</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Install bootstrap</th><td><a href="/install.md">/install.md</a></td></tr>
+            <tr><th>Compact index</th><td><a href="/llms.txt">/llms.txt</a></td></tr>
+            <tr><th>Web canon</th><td><a href="/agents/index.md">/agents/index.md</a></td></tr>
+            <tr><th>Skill catalog</th><td><a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a></td></tr>
+            <tr><th>Empirical study</th><td><a href="/papers/#agentic-authoring">Papers 11 &amp; 12</a></td></tr>
+            <tr><th>Semiotics report</th><td><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03 (PDF)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: Closed Offline Compiler Loop (Full-Width Left-Striped Code Block) -->
+  <section class="sec" aria-labelledby="a02">
+    <h2 class="sec-h" id="a02"><span class="sec-num">02</span> The closed offline compiler loop</h2>
+    <p class="prose">
+      Instead of relying on web searches or outdated StackOverflow snippets, an agent works directly against the
+      installed <code>faber</code> binary—querying embedded skills, stdlib signatures, diagnostic explanations,
+      and verified corpus programs in a tight sub-second Cranelift JIT loop.
+    </p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span class="code-title">Self-guided agent workflow (~30 MB single binary)</span>
+        <span class="code-caption">Zero web requests · exact version match</span>
+      </div>
+<pre class="code-pre"><code><span class="tok-cm"># 1. Agent inspects exact language &amp; stdlib rules directly from the binary</span>
 $ faber skill list
   faber · faber-types · faber-collections · faber-errors · faber-norma · faber-kernels
 
 $ faber doc norma:tensor
 $ faber corpus search <span class="tok-str">"kernel thread lane"</span>
 
-<span class="tok-cm"># 2. Tight generate → check → explain → test loop (no network, no nvcc build)</span>
+<span class="tok-cm"># 2. Generate → check → explain → test → run on GPU</span>
 $ faber check --deny-warnings sim/stencil.fab
   error[<span class="tok-kw">E0064</span>]: cannot assign f64 to f32 without explicit narrowing (↦)
 
 $ faber explain <span class="tok-kw">E0064</span>
-$ faber test sim/stencil.fab                    <span class="tok-cm"># runs inline test declarations on Cranelift JIT</span>
-$ faber run --device cuda --partitions 8 sim/stencil.fab</code></pre>
-        <div class="wb-foot">
-          <span>Every command answers from the exact binary version on disk—never from stale training data.</span>
-          <a href="/papers/#agentic-authoring">Papers 11 &amp; 12 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Engineering Advantages -->
-    <section class="sec" aria-labelledby="adv-heading">
-      <div class="sec-head">
-        <h2 id="adv-heading">Five Engineering Advantages for Agent-Authored Code</h2>
-      </div>
-
-      <div class="panel-grid">
-        <div class="panel">
-          <span class="kicker">01 · MECHANICAL GRAMMAR</span>
-          <h3>One construct, one spelling</h3>
-          <p>
-            Faber is specified in 344 regular EBNF productions with strict lexical semiotics: runtime arrows
-            (<code>←</code>, <code>→</code>, <code>⇥</code>) never collide with compile-time facts (<code>=</code>,
-            <code>:</code>), declarations are uniformly type-first (<code>f64 x</code>), and there is no C++
-            template ambiguity or CUDA host/device macro soup. Smaller ambiguity surface means higher first-pass
-            compile rates.
-          </p>
-        </div>
-
-        <div class="panel">
-          <span class="kicker">02 · THE BINARY IS THE DOCUMENTATION</span>
-          <h3>Zero training-cutoff drift</h3>
-          <p>
-            When an LLM works in PyTorch, CUDA, or Rust, it constantly hallucinates deprecated flags or mismatched
-            crate versions. A Faber binary embeds its own version-matched skills (<code>faber skill</code>), live
-            stdlib APIs (<code>faber doc</code>), diagnostic manuals (<code>faber explain E####</code>), and 8,300+
-            runnable corpus examples (<code>faber corpus</code>).
-          </p>
-        </div>
-
-        <div class="panel">
-          <span class="kicker">03 · FAIL-CLOSED GUARDRAILS</span>
-          <h3>Autonomous code cannot fail silently</h3>
-          <p>
-            Integer-to-float crossing requires explicit <code>↦</code>, store overflow policies
-            (<code>trapping</code> / <code>saturating</code> / <code>wrapping</code>) are explicit, error channels
-            (<code>⇥</code>, <code>⊥</code>) cannot be dropped, and <code>--device cuda|metal</code> fails closed
-            instead of quietly running slow CPU fallback code.
-          </p>
-        </div>
-
-        <div class="panel">
-          <span class="kicker">04 · ZERO SANDBOX FRICTION</span>
-          <h3>3 seconds from empty container to PTX</h3>
-          <p>
-            Autonomous agents waste huge amounts of time debugging CUDA toolkit installs, mismatched PyTorch wheels,
-            or MPI/NCCL builds inside ephemeral cloud pods. Downloading one SHA-256-verified ~30&nbsp;MB
-            <code>faber</code> binary takes ~3 seconds and JITs PTX directly on the host NVIDIA driver.
-          </p>
-        </div>
-      </div>
-
-      <div class="panel">
-        <span class="kicker">05 · OPTIMIZED FOR HUMAN DIFF REVIEW</span>
-        <h3>Readability across mathematics and thirteen human languages</h3>
-        <p>
-          Once coding agents do most of the typing, <strong>human code review becomes the real bottleneck</strong>.
-          Faber compresses dense tensor and numerical logic into clean mathematical notation (<code>⋅</code> matmul,
-          <code>⊙</code> elementwise, <code>≼</code>, <code>⊤</code>) so a reviewer can verify physics or ML math
-          directly against equations—and with <strong>13 sealed reader locales</strong>, an engineer in Beijing,
-          Madrid, Cairo, or San Francisco can inspect the agent's exact AST in their native language via
-          <code>faber convert</code>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Comparison Table: Agent Failure Modes -->
-    <section class="sec" aria-labelledby="compare-heading">
-      <div class="sec-head">
-        <h2 id="compare-heading">How Faber Eliminates Common Agent Failure Modes</h2>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Agent Failure Mode</th>
-              <th>Typical C++ / CUDA / Python Stack</th>
-              <th>Faber Compiler Contract</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Stale API hallucinations</strong></td>
-              <td class="td-muted">Model guesses deprecated PyTorch / CUDA / crate APIs from training memory.</td>
-              <td class="td-teal">Queries installed binary directly (<code>faber doc</code>, <code>faber skill</code>, <code>faber corpus</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>Environment &amp; build breakage</strong></td>
-              <td class="td-muted"><code>nvcc</code>, cuBLAS, MPI, NCCL, CMake, and Python wheel version conflicts.</td>
-              <td class="td-teal">One ~30 MB binary; direct Metal MSL &amp; NVIDIA PTX emission against host driver.</td>
-            </tr>
-            <tr>
-              <td><strong>Silent numeric or GPU bugs</strong></td>
-              <td class="td-muted">C signed overflow UB, implicit float truncation, silent CPU fallback.</td>
-              <td class="td-teal">Destination-owned exact numerics, explicit <code>↦</code>, fail-closed <code>--device</code>.</td>
-            </tr>
-            <tr>
-              <td><strong>Opaque diff review</strong></td>
-              <td class="td-muted">Verbose boilerplate hides indexing bugs and sign errors from human reviewers.</td>
-              <td class="td-teal">Math glyphs, explicit call-site <code>mut</code>, and 13 native human reader locales.</td>
-            </tr>
-            <tr>
-              <td><strong>Host ecosystem lock-in</strong></td>
-              <td class="td-muted">DSLs trap logic inside one runtime or require hand-written FFI wrappers.</td>
-              <td class="td-teal">Native Cranelift by default, or emit clean Rust, C, Go, TS, Swift, Python packages.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <aside class="rail" aria-label="Agent resources">
-    <div class="rail-block">
-      <h2 class="rail-h">Point Your Agent Here</h2>
-      <p style="margin:0;color:var(--muted);line-height:1.55;">
-        When you are ready to have Claude, Codex, Gemini, or another coding agent install and use Faber, give it
-        the raw machine bootstrap URL:
-      </p>
-      <div class="cmd-box">
-        <code>https://faberlang.dev/install.md</code>
-        <button type="button" class="copy-btn" data-copy="https://faberlang.dev/install.md">Copy</button>
-      </div>
+$ faber test sim/stencil.fab                                <span class="tok-cm"># inline test declarations via Cranelift JIT</span>
+$ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"># direct PTX · zero nvcc / MPI / NCCL</span></code></pre>
     </div>
+  </section>
 
-    <div class="rail-block">
-      <h2 class="rail-h">Machine Endpoints</h2>
-      <ul class="rail-list">
-        <li><a class="td-mono" href="/install.md">/install.md</a><span class="meta">Ordered agent installation procedure</span></li>
-        <li><a class="td-mono" href="/llms.txt">/llms.txt</a><span class="meta">Compact index &amp; CLI-first onboarding</span></li>
-        <li><a class="td-mono" href="/agents/index.md">/agents/index.md</a><span class="meta">Web canon &amp; language writing guide</span></li>
-        <li><a class="td-mono" href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a><span class="meta">Structured agent skill manifest</span></li>
-      </ul>
+  <!-- 03: Failure-Mode Comparison Table -->
+  <section class="sec" aria-labelledby="a03">
+    <h2 class="sec-h" id="a03"><span class="sec-num">03</span> Eliminating common agent failure modes</h2>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Failure Mode</th>
+            <th>Typical C++ / CUDA / Python Stack</th>
+            <th>Faber Compiler Contract</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stale API hallucinations</strong></td>
+            <td class="td-muted">Model guesses deprecated PyTorch, CUDA, or crate APIs from training memory.</td>
+            <td class="td-teal">Queries installed binary directly (<code>faber doc</code>, <code>faber skill</code>, <code>faber corpus</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Sandbox &amp; build breakage</strong></td>
+            <td class="td-muted"><code>nvcc</code>, cuBLAS, MPI, NCCL, CMake, and Python wheel version mismatches.</td>
+            <td class="td-teal">One SHA-256 ~30 MB binary; direct Metal MSL &amp; NVIDIA PTX against host driver.</td>
+          </tr>
+          <tr>
+            <td><strong>Silent numeric or GPU bugs</strong></td>
+            <td class="td-muted">C signed overflow UB, implicit float truncation, silent CPU fallback.</td>
+            <td class="td-teal">Destination-owned exact numerics, explicit <code>↦</code>, fail-closed <code>--device</code>.</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Opaque human diff review</strong></td>
+            <td class="td-muted">Verbose boilerplate hides indexing errors, mutation, and sign mistakes.</td>
+            <td class="td-accent">Math glyphs (<code>⋅</code>, <code>⊙</code>, <code>≼</code>), call-site <code>mut</code>, and 13 native human reader locales.</td>
+          </tr>
+          <tr>
+            <td><strong>Host ecosystem lock-in</strong></td>
+            <td class="td-muted">Custom GPU DSLs trap logic inside one runtime or require hand-written FFI.</td>
+            <td class="td-teal">Cranelift native by default, or emit clean Rust, C, Go, TS, Swift, Python crates.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </section>
 
-    <div class="rail-block">
-      <h2 class="rail-h">Empirical Research</h2>
-      <ul class="rail-list">
-        <li>
-          <a href="/papers/#agentic-authoring"><strong>Paper 11 · The Binary Is the Documentation</strong></a>
-          <span class="meta">Zero-external-docs LLM ramp-up &amp; ablations</span>
-        </li>
-        <li>
-          <a href="/papers/#agentic-authoring"><strong>Paper 12 · Programming After the Keyboard</strong></a>
-          <span class="meta">Comparative pass@1 &amp; human diff-review study</span>
-        </li>
-        <li>
-          <a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf"><strong>Paper 03 · Lexical Semiotics (PDF)</strong></a>
-          <span class="meta">Published · Why one sign has one job</span>
-        </li>
-      </ul>
-    </div>
-  </aside>
-</div>
+  <!-- 04: Why Human Review Improves -->
+  <section class="sec" aria-labelledby="a04">
+    <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Human auditability across math and native languages</h2>
+    <ul class="obs-list">
+      <li><strong>One sign, one job (<a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03</a>):</strong> Runtime arrows (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel) never collide with compile-time declarations (<code>=</code>, <code>:</code>), so a human reviewer distinguishes mutation from types in one scan.</li>
+      <li><strong>Native-language diff review:</strong> Because all thirteen reader locales map losslessly onto one canonical AST, an engineer in Beijing, Madrid, Cairo, or San Francisco can inspect an agent-generated GPU kernel in their own language via <code>faber convert</code>.</li>
+      <li><strong>Tested agent onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.dev/install.md</code></a> lets the agent install the verified binary, read its embedded skills, and verify a working program autonomously—while humans can follow the step-by-step guide on <a href="/start/">Get Started</a>.</li>
+    </ul>
+  </section>
+
+</main>
 
 <footer class="site-foot">
   <div class="site-foot-in">
-    <span>Faber for Coding Agents · MIT OR Apache-2.0</span>
+    <span>faberlang.dev/for-agents · MIT OR Apache-2.0</span>
+    <span>Papers 03, 11, 12</span>
     <div class="foot-links">
       <a href="/">Overview</a>
       <a href="/compute/">Compute</a>
       <a href="/papers/">Papers</a>
-      <a href="/start/">Install</a>
+      <a href="/start/">Get Started</a>
     </div>
   </div>
 </footer>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language, Locales &amp; Interop — Faber</title>
 <meta name="description" content="Faber language design: type-first syntax, mathematical glyphs, destination-owned exact numerics, 13 sealed human reader locales over one canonical AST, and host-language interop across Rust, C, Go, TypeScript, Swift, Python, and WebAssembly.">
-<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/language/">
@@ -19,7 +19,8 @@
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">←</span>
       <span>Faber</span>
-      <span class="brand-sub">faberlang.dev</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Language &amp; interop</span>
     </a>
     <div class="nav-wrap">
       <nav class="topnav" aria-label="Primary">
@@ -39,208 +40,213 @@
   </div>
 </header>
 
-<div class="shell" id="main">
-  <main class="main-col">
+<main class="doc" id="main">
 
-    <section class="intro">
-      <h1>Language Design, 13 Reader Locales &amp; Host Interop</h1>
-      <p>
-        Beyond GPU kernels, Faber is a general-purpose statically typed systems language built on one mechanical
-        344-production EBNF grammar. Every source file lowers through a single canonical AST—allowing engineers
-        worldwide to read and write identical programs in thirteen native human languages, run natively via
-        Cranelift, or emit clean host packages directly into Rust, C, Go, TypeScript, Swift, Python, and WebAssembly.
-      </p>
-    </section>
+  <section class="doc-head">
+    <p class="doc-kicker">Grammar, semiotics, locales &amp; host targets</p>
+    <h1>Type-first syntax, thirteen sealed locales &amp; host interop.</h1>
+    <p class="doc-lede">
+      Faber is a general-purpose statically typed systems language defined by one regular 344-production EBNF
+      grammar. Every file lowers through one canonical AST—so engineers worldwide can read and write identical
+      source in thirteen human languages, execute natively via Cranelift, or emit clean Rust, C, Go, TypeScript,
+      Swift, Python, and WebAssembly packages.
+    </p>
+  </section>
 
-    <!-- Hook: Error Channels, Exact Math & Inline Tests -->
-    <section class="sec" aria-labelledby="syntax-heading">
-      <div class="sec-head">
-        <h2 id="syntax-heading">Type-First Syntax, Error Channels &amp; Exact Arithmetic</h2>
-        <span class="sec-note">Switch between host logic and embedded test declarations</span>
-      </div>
+  <!-- 01: Core Syntax & Inline Tests -->
+  <section class="sec" aria-labelledby="l01">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="l01"><span class="sec-num">01</span> Type-first declarations, error channels &amp; exact math</h2>
+      <a class="sec-meta" href="/playground/">Try in Playground →</a>
+    </div>
 
-      <div class="workbench" data-tab-group>
-        <div class="wb-bar">
-          <span class="wb-title">divide.fab</span>
-          <div class="wb-tabs" role="tablist">
-            <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="ex-err" data-cmd-note="$ faber run divide.fab → quotient = 5 · floor = -4">Error Channel &amp; Floor Math</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="ex-test" data-cmd-note="$ faber test divide.fab → 2 passed in 14 ms (clif-jit)">Inline Tests</button>
-          </div>
+    <div class="code-stack">
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title">Error channels (<code>⇥</code>), recovery (<code>⊥</code>) &amp; mathematical floor division</span>
+          <span class="code-caption">$ faber run divide.fab → quotient = 5 · floor = -4</span>
         </div>
+<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
 
-<pre class="code-pre" data-tab-panel="ex-err"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
-
-<span class="tok-cm">// Type-first bindings, explicit error channel (⇥), mathematical comparison (≡)</span>
+<span class="tok-cm">// Type precedes name everywhere; errors travel on an explicit second channel (⇥)</span>
 <span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> a, <span class="tok-ty">int</span> b) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
-    <span class="tok-kw">return</span> a / b                                <span class="tok-cm">// integer / floors: -7 / 2 ≡ -4</span>
+    <span class="tok-kw">return</span> a / b                                    <span class="tok-cm">// integer / floors: -7 / 2 ≡ -4</span>
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>               <span class="tok-cm">// explicit fallback (⊥)</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>                   <span class="tok-cm">// explicit recovery fallback</span>
     console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
 }</code></pre>
+      </div>
 
-<pre class="code-pre" data-tab-panel="ex-test" hidden><code><span class="tok-kw">describe</span> <span class="tok-str">"division semantics"</span> {
+      <div class="code-block secondary">
+        <div class="code-head">
+          <span class="code-title">First-class inline test declarations</span>
+          <span class="code-caption">$ faber test divide.fab (Cranelift JIT)</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">describe</span> <span class="tok-str">"division semantics"</span> {
     <span class="tok-kw">test</span> <span class="tok-str">"floors negative quotients"</span> {
-        <span class="tok-kw">let</span> <span class="tok-ty">int</span> r <span class="tok-op">←</span> divide(-<span class="tok-num">7</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-        <span class="tok-kw">assert</span> r <span class="tok-op">≡</span> -<span class="tok-num">4</span>
+        <span class="tok-kw">assert</span> (divide(-<span class="tok-num">7</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>) <span class="tok-op">≡</span> -<span class="tok-num">4</span>
     }
-
     <span class="tok-kw">test</span> <span class="tok-str">"recovers through explicit error channel"</span> {
-        <span class="tok-kw">let</span> <span class="tok-ty">int</span> r <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>
-        <span class="tok-kw">assert</span> r <span class="tok-op">≡</span> -<span class="tok-num">1</span>
+        <span class="tok-kw">assert</span> (divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>) <span class="tok-op">≡</span> -<span class="tok-num">1</span>
     }
 }</code></pre>
-
-        <div class="wb-foot">
-          <span data-cmd-target>$ faber run divide.fab → quotient = 5 · floor = -4</span>
-          <a href="/playground/">Try in Playground →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Pillars Table -->
-    <section class="sec" aria-labelledby="pillars-heading">
-      <div class="sec-head">
-        <h2 id="pillars-heading">Core Language Laws</h2>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Principle</th>
-              <th>Surface Rule</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Type-first declarations</strong></td>
-              <td class="td-mono">let f64 x ← 1.0</td>
-              <td class="td-muted">Type precedes name everywhere (parameters, fields, locals); nullability is explicit <code>T ∪ none</code>.</td>
-            </tr>
-            <tr>
-              <td><strong>The Glyph Law</strong></td>
-              <td class="td-mono">← ↤ → ⇥ vs. = :</td>
-              <td class="td-muted">Arrows exclusively denote runtime flow and mutation; <code>=</code> and <code>:</code> only state compile-time facts (<a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03</a>).</td>
-            </tr>
-            <tr>
-              <td><strong>Destination-owned numerics</strong></td>
-              <td class="td-mono">signed[W] · float[S,E,M] · ↦</td>
-              <td class="td-muted">Exact host integer intermediates; explicit narrowing/coercion (<code>↦</code>); explicit store policies (<code>trapping</code> / <code>saturating</code> / <code>wrapping</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>Explicit error channels</strong></td>
-              <td class="td-mono">→ T ⇥ E · ⊥ · do / catch</td>
-              <td class="td-muted">Errors travel on a typed second channel alongside return values and cannot be silently discarded.</td>
-            </tr>
-            <tr>
-              <td><strong>Call-site mutability</strong></td>
-              <td class="td-mono">affine_relu(x, bias, mut out)</td>
-              <td class="td-muted">Mutations are visible at every call site, making diff reviews and GPU buffer writes unambiguous.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 13 Sealed Reader Locales -->
-    <section class="sec" aria-labelledby="locales-heading">
-      <div class="sec-head">
-        <h2 id="locales-heading">13 Sealed Reader Locales Over One Canonical AST</h2>
-        <span class="sec-note">Lossless faber convert --to &lt;locale&gt;</span>
-      </div>
-      <p class="sec-prose">
-        A Chinese GPU engineer or Spanish systems developer can author, read, and receive compiler diagnostics in
-        their own language without forking the language or drifting semantics. Every file declares one sealed locale
-        pack; identifiers and string literals remain untouched while keywords, types, and diagnostics render natively.
-      </p>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Language</th>
-              <th>Script / Axis</th>
-              <th>Code</th>
-              <th>Language</th>
-              <th>Script / Axis</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-mono">en</td><td>English</td><td class="td-muted">Latin · base</td><td class="td-mono">pt-BR</td><td>Português</td><td class="td-muted">Latin · diacritics</td></tr>
-            <tr><td class="td-mono">la</td><td>Latina</td><td class="td-muted">Latin · canonical keys</td><td class="td-mono">ru</td><td>Русский</td><td class="td-muted">Cyrillic</td></tr>
-            <tr><td class="td-mono">ar</td><td>العربية</td><td class="td-muted">Arabic · RTL bidi</td><td class="td-mono">th-TH</td><td>ภาษาไทย</td><td class="td-muted">Thai · unspaced</td></tr>
-            <tr><td class="td-mono">de</td><td>Deutsch</td><td class="td-muted">Latin · compounds</td><td class="td-mono">vi</td><td>Tiếng Việt</td><td class="td-muted">Latin · stacked tones</td></tr>
-            <tr><td class="td-mono">es</td><td>Español</td><td class="td-muted">Latin · diacritics</td><td class="td-mono">zh-Hans</td><td>简体中文</td><td class="td-muted">Simplified Han</td></tr>
-            <tr><td class="td-mono">fr</td><td>Français</td><td class="td-muted">Latin · diacritics</td><td class="td-mono">zh-Hant</td><td>繁體中文</td><td class="td-muted">Traditional Han</td></tr>
-            <tr><td class="td-mono">hi</td><td>हिन्दी</td><td class="td-muted">Devanagari · grapheme</td><td class="td-mono td-faint">—</td><td class="td-faint">All 13 built into binary</td><td class="td-faint">Zero external packs</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Host-Language Interop -->
-    <section class="sec" aria-labelledby="interop-heading">
-      <div class="sec-head">
-        <h2 id="interop-heading">Native by Default, Host Interop When You Need It</h2>
-        <span class="sec-note">Embed Faber logic &amp; GPU compute inside existing codebases</span>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Target</th>
-              <th>IR Lane</th>
-              <th>Role in Practice</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-mono"><strong>Cranelift</strong></td><td class="td-mono td-teal">MIR</td><td class="td-muted">Default native executable (<code>faber build</code>) and instant in-memory JIT (<code>faber run</code>, <code>faber test</code>, <code>fsh</code>).</td></tr>
-            <tr><td class="td-mono"><strong>Metal / PTX / WGSL</strong></td><td class="td-mono td-teal">KIR</td><td class="td-muted">Direct GPU shader &amp; PTX lowering; in-process Apple Silicon and NVIDIA CUDA execution.</td></tr>
-            <tr><td class="td-mono"><strong>WebAssembly</strong></td><td class="td-mono td-teal">MIR</td><td class="td-muted">Direct WAT / <code>.wasm</code> emission (<code>faber build -t wasm</code>) powering browser execution and the playground.</td></tr>
-            <tr><td class="td-mono"><strong>Rust</strong></td><td class="td-mono td-muted">HIR</td><td class="td-muted">Cargo crate emission (<code>faber build -t rust</code>) for embedding Faber compute inside Rust applications.</td></tr>
-            <tr><td class="td-mono"><strong>C (C11)</strong></td><td class="td-mono td-muted">HIR</td><td class="td-muted">Readable C11 units linked with the host C compiler without C undefined behavior.</td></tr>
-            <tr><td class="td-mono"><strong>TypeScript / Go / Swift / Python</strong></td><td class="td-mono td-muted">HIR</td><td class="td-muted">Optional host package &amp; single-file emission for integrating verified Faber modules into existing stacks.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <aside class="rail" aria-label="Language references">
-    <div class="rail-block">
-      <h2 class="rail-h">Inspect Locally</h2>
-      <p style="margin:0;color:var(--muted);line-height:1.55;">
-        Every grammar rule, keyword, glyph, and standard-library module is inspectable offline from the binary:
-      </p>
-      <div class="cmd-box">
-        <code>faber explain "⇥"</code>
-        <button type="button" class="copy-btn" data-copy='faber explain "⇥"'>Copy</button>
-      </div>
-      <div class="cmd-box">
-        <code>faber convert --to zh-Hans main.fab</code>
-        <button type="button" class="copy-btn" data-copy="faber convert --to zh-Hans main.fab">Copy</button>
       </div>
     </div>
+  </section>
 
-    <div class="rail-block">
-      <h2 class="rail-h">Related Papers</h2>
-      <ul class="rail-list">
-        <li><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf"><strong>Paper 03 · Lexical Semiotics (PDF)</strong></a><span class="meta">Published · Glyphs &amp; positional keywords</span></li>
-        <li><a href="/papers/#language-semantics"><strong>Paper 04 · 13 Sealed Locales</strong></a><span class="meta">Canonical Latin AST &amp; lossless conversion</span></li>
-        <li><a href="/papers/#language-semantics"><strong>Paper 07 · Destination-Owned Numerics</strong></a><span class="meta">Exact intermediates &amp; store policies</span></li>
-        <li><a href="/papers/#cross-target"><strong>Paper 06-XX · Target Deep Dives</strong></a><span class="meta">Cranelift, C, Rust, Go, TS, Python, Swift, WASM</span></li>
-      </ul>
+  <!-- 02: Core Language Laws -->
+  <section class="sec" aria-labelledby="l02">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="l02"><span class="sec-num">02</span> Core language laws</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03: Lexical Semiotics (PDF) →</a>
     </div>
-  </aside>
-</div>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Principle</th>
+            <th>Surface Rule</th>
+            <th>Engineering Guarantee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Type-first declarations</strong></td>
+            <td class="td-mono">let f64 x ← 1.0</td>
+            <td class="td-muted">Type precedes name in locals, parameters, and fields; nullability is explicit <code>T ∪ none</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>The Glyph Law</strong></td>
+            <td class="td-mono">← ↤ → ⇥ vs. = :</td>
+            <td class="td-muted">Runtime arrows never overlap with compile-time declarations; mathematical comparisons (<code>≡ ≢ ≼ ≽</code>) avoid <code>=</code> confusion.</td>
+          </tr>
+          <tr>
+            <td><strong>Destination-owned numerics</strong></td>
+            <td class="td-mono">signed[W] · float[S,E,M] · ↦</td>
+            <td class="td-muted">Exact host integer intermediates; explicit narrowing/coercion (<code>↦</code>); declared store policies (<code>trapping</code> / <code>saturating</code> / <code>wrapping</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Explicit error channels</strong></td>
+            <td class="td-mono">→ T ⇥ E · ⊥ · do / catch</td>
+            <td class="td-muted">Failable calls carry typed error channels that cannot be silently ignored.</td>
+          </tr>
+          <tr>
+            <td><strong>Call-site mutability</strong></td>
+            <td class="td-mono">step_diffuse(a, mut b)</td>
+            <td class="td-muted">Mutable borrows and GPU output buffers are marked explicitly at every call site.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03: 13 Sealed Reader Locales -->
+  <section class="sec" aria-labelledby="l03">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="l03"><span class="sec-num">03</span> Thirteen sealed reader locales</h2>
+      <span class="sec-meta">Lossless faber convert --to &lt;locale&gt; · built into binary</span>
+    </div>
+    <p class="prose">
+      Every file declares one sealed locale pack over the same canonical Latin-keyed AST. Keywords, built-in types,
+      and compiler diagnostics render natively—allowing a Chinese GPU engineer or Spanish systems developer to
+      work in their native language with zero semantic drift.
+    </p>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Language</th>
+            <th>Script / Axis</th>
+            <th>Code</th>
+            <th>Language</th>
+            <th>Script / Axis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-mono td-accent">en</td><td>English</td><td class="td-muted">Latin · base</td><td class="td-mono td-accent">pt-BR</td><td>Português</td><td class="td-muted">Latin · diacritics</td></tr>
+          <tr><td class="td-mono td-accent">la</td><td>Latina</td><td class="td-muted">Latin · canonical keys</td><td class="td-mono td-accent">ru</td><td>Русский</td><td class="td-muted">Cyrillic</td></tr>
+          <tr><td class="td-mono td-accent">ar</td><td>العربية</td><td class="td-muted">Arabic · RTL bidi</td><td class="td-mono td-accent">th-TH</td><td>ภาษาไทย</td><td class="td-muted">Thai · unspaced</td></tr>
+          <tr><td class="td-mono td-accent">de</td><td>Deutsch</td><td class="td-muted">Latin · compounds</td><td class="td-mono td-accent">vi</td><td>Tiếng Việt</td><td class="td-muted">Latin · stacked tones</td></tr>
+          <tr><td class="td-mono td-accent">es</td><td>Español</td><td class="td-muted">Latin · diacritics</td><td class="td-mono td-accent">zh-Hans</td><td>简体中文</td><td class="td-muted">Simplified Han</td></tr>
+          <tr><td class="td-mono td-accent">fr</td><td>Français</td><td class="td-muted">Latin · diacritics</td><td class="td-mono td-accent">zh-Hant</td><td>繁體中文</td><td class="td-muted">Traditional Han</td></tr>
+          <tr><td class="td-mono td-accent">hi</td><td>हिन्दी</td><td class="td-muted">Devanagari · grapheme</td><td class="td-mono td-faint">—</td><td class="td-faint">All 13 bundled</td><td class="td-faint">Zero external downloads</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04: Host-Language Interop -->
+  <section class="sec" aria-labelledby="l04">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="l04"><span class="sec-num">04</span> Native by default, host interop when needed</h2>
+      <a class="sec-meta" href="/papers/#cross-target">Paper 06-XX target series →</a>
+    </div>
+    <p class="prose">
+      Run standalone via Cranelift + direct GPU runtimes by default, or emit idiomatic host packages when embedding
+      verified Faber compute inside an existing Rust, C, Go, TypeScript, Swift, Python, or browser codebase.
+    </p>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>IR Lane</th>
+            <th>Command</th>
+            <th>Role in Practice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="td-mono"><strong>Cranelift native</strong></td>
+            <td class="td-mono td-accent">MIR</td>
+            <td class="td-mono">faber build / run</td>
+            <td class="td-muted">Default native executable and instant in-memory JIT (<code>clif-jit</code>, <code>fsh</code>).</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><strong>Metal / PTX / WGSL</strong></td>
+            <td class="td-mono td-teal">KIR</td>
+            <td class="td-mono">--device metal|cuda</td>
+            <td class="td-muted">Direct GPU shader &amp; PTX emission with in-process execution on Apple Silicon &amp; NVIDIA GPUs.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><strong>WebAssembly</strong></td>
+            <td class="td-mono td-teal">MIR</td>
+            <td class="td-mono">faber build -t wasm</td>
+            <td class="td-muted">Direct WAT / <code>.wasm</code> emission for browser and edge runtimes.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><strong>Rust</strong></td>
+            <td class="td-mono td-muted">HIR</td>
+            <td class="td-mono">faber build -t rust</td>
+            <td class="td-muted">Embeddable Cargo crate emission for Rust applications needing Faber logic or GPU kernels.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><strong>C (C11)</strong></td>
+            <td class="td-mono td-muted">HIR</td>
+            <td class="td-mono">faber build -t c</td>
+            <td class="td-muted">Readable C11 units linked with the host compiler without C undefined behavior.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><strong>Go / TS / Swift / Python</strong></td>
+            <td class="td-mono td-muted">HIR</td>
+            <td class="td-mono">faber build -t &lt;lang&gt;</td>
+            <td class="td-muted">Host module emission for integrating checked Faber libraries into existing polyglot stacks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
 
 <footer class="site-foot">
   <div class="site-foot-in">
-    <span>Faber Language · MIT OR Apache-2.0</span>
+    <span>faberlang.dev/language · MIT OR Apache-2.0</span>
+    <span>faber 1.32.0</span>
     <div class="foot-links">
       <a href="/">Overview</a>
       <a href="/compute/">Compute</a>

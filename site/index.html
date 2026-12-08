@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faber — Single-source systems and GPU computing</title>
-<meta name="description" content="Faber is a statically typed systems and GPU compute language compiled from a single binary—scaling unchanged from a laptop to an 8x NVIDIA B300 pod, built for coding agents to write reliably and engineers to audit in 13 languages.">
-<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="description" content="Faber is a statically typed systems and GPU compute language compiled from a single ~30 MB binary—scaling unchanged from an M1 Mac Mini to an 8x NVIDIA B300 pod, built for coding agents to write reliably and engineers to audit in 13 languages.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/">
@@ -21,7 +21,8 @@
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">←</span>
       <span>Faber</span>
-      <span class="brand-sub">faberlang.dev</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Language &amp; research</span>
     </a>
     <div class="nav-wrap">
       <nav class="topnav" aria-label="Primary">
@@ -41,43 +42,178 @@
   </div>
 </header>
 
-<div class="shell" id="main">
-  <main class="main-col">
+<main class="doc" id="main">
 
-    <!-- Title + One-Paragraph Overview -->
-    <section class="intro">
-      <h1>Faber: single-source native &amp; GPU computing.</h1>
-      <p>
-        Faber is a statically typed systems and compute language compiled by the four-IR Radix compiler
-        (<code>HIR → AIR → MIR → KIR</code>). One ~30&nbsp;MB binary executes natively via Cranelift and lowers
-        first-class shaped tensors and explicit GPU kernels straight to Apple Metal and NVIDIA PTX—scaling
-        unchanged from an Apple M1 Mac Mini to an 8× NVIDIA B300 pod with zero <code>nvcc</code>, MPI, NCCL,
-        or framework glue. Designed from the beginning to be written mechanically by coding agents, audited
-        mathematically in thirteen native human languages, and embedded into Rust, C, Go, TypeScript, Swift,
-        Python, or WebAssembly codebases.
-      </p>
-    </section>
+  <!-- Opening Title Block -->
+  <section class="doc-head">
+    <p class="doc-kicker">Single-source systems &amp; GPU compute</p>
+    <h1>One language, from an M1 Mac Mini to an 8× NVIDIA B300 pod.</h1>
+    <p class="doc-lede">
+      Faber is a statically typed systems and compute language compiled by the four-IR Radix compiler
+      (<code>HIR → AIR → MIR → KIR</code>). A single ~30&nbsp;MB binary executes natively via Cranelift and lowers
+      typed tensors and explicit GPU kernels directly to Apple Metal and NVIDIA PTX—with zero <code>nvcc</code>,
+      MPI, NCCL, or framework glue. Designed to be authored unambiguously by coding agents, read in thirteen native
+      human languages, and embedded cleanly into Rust, C, Go, TypeScript, Swift, Python, or WebAssembly codebases.
+    </p>
+  </section>
 
-    <!-- The Hook: Live Interactive Kernel + Locales + Direct Emission -->
-    <section class="sec" aria-labelledby="hook-heading">
-      <div class="sec-head">
-        <h2 id="hook-heading">Direct Kernel Emission</h2>
-        <span class="sec-note">Switch human reader locale (top) or emitted backend (bottom)</span>
+  <!-- Ruled 4-Column Hairline Strip (PDF Page 1) -->
+  <section class="metric-strip" aria-label="Measured highlights">
+    <div class="metric">
+      <span class="metric-val">101.2%</span>
+      <span class="metric-label">of <code>nvcc -O3</code> (8× B300)</span>
+      <span class="metric-sub">797.9 Gcells/s · 12.77 TB/s · 2.69 ms/step</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">7.97×</span>
+      <span class="metric-label">NVLink pod scaling</span>
+      <span class="metric-sub">99.6% efficiency across 8× B300 (NV18)</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">~30 MB</span>
+      <span class="metric-label">Single static binary</span>
+      <span class="metric-sub">Cranelift JIT · Metal · PTX · embedded docs</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">13 locales</span>
+      <span class="metric-label">Sealed human languages</span>
+      <span class="metric-sub">One canonical AST · lossless conversion</span>
+    </div>
+  </section>
+
+  <!-- 01: Overview & Provenance (Localized 60/40 Split, PDF Page 1) -->
+  <section class="sec" aria-labelledby="s01">
+    <div class="split-60-40">
+      <div>
+        <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Overview and design premise</h2>
+        <p class="prose" style="margin-top:12px;">
+          Writing portable GPU and multi-device compute usually fractures across separate languages, host build
+          systems, and distributed communication stacks. Faber separates numerical intent from hardware topology:
+          the same <code>.fab</code> source executes locally on CPU or Apple Metal and scales across an 8× NVIDIA
+          B300 pod with a single CLI flag (<code>--device cuda --partitions 8</code>). Multi-node cluster scaling
+          (16–256 GPUs) and AMD GPU emission are in active development.
+        </p>
+        <p class="prose">
+          The language is engineered from the start for <strong>agentic authoring and human verification</strong>.
+          Its mechanical 344-production EBNF grammar eliminates syntactic ambiguity, destination-owned exact numerics
+          prevent silent C undefined behavior, and the installed binary embeds its own version-matched skills,
+          stdlib reference, diagnostic explanations, and 8,300-program corpus—so coding agents converge without
+          stale web searches.
+        </p>
+        <p class="prose">
+          When engineers need to review diffs or integrate compute into existing stacks, mathematical glyphs
+          (<code>⋅</code>, <code>⊙</code>, <code>←</code>, <code>→</code>, <code>⇥</code>) and thirteen sealed
+          reader locales make source auditable in English, Chinese, Spanish, Arabic, and nine other languages—while
+          optional HIR/MIR backends emit clean Rust, C, Go, TypeScript, Swift, Python, and WebAssembly modules.
+        </p>
       </div>
 
-      <div class="workbench">
-        <div class="wb-grid">
-          <!-- Left: Real compiler-converted affine_relu.fab across locales -->
-          <div class="wb-pane" data-tab-group>
-            <div class="wb-bar">
-              <span class="wb-title">affine_relu.fab</span>
-              <div class="wb-tabs" role="tablist" aria-label="Reader locale">
-                <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="loc-en" data-cmd-note="faber convert --to en · canonical English surface">EN</button>
-                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="faber convert --to zh-Hans · Simplified Chinese surface">中文</button>
-                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-es" data-cmd-note="faber convert --to es · Spanish surface">Español</button>
-                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-la" data-cmd-note="faber convert --to la · Latin surface">Latina</button>
-              </div>
+      <div>
+        <h3 class="kv-head">Toolchain and provenance</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Release</th><td>faber 1.32.0</td></tr>
+            <tr><th>Binary size</th><td>~30 MB (SHA-256)</td></tr>
+            <tr><th>Platforms</th><td>macOS arm64 · Linux x64</td></tr>
+            <tr><th>Host execution</th><td>Cranelift JIT &amp; AOT</td></tr>
+            <tr><th>Proven GPU</th><td>Metal MSL · PTX (1×–8×)</td></tr>
+            <tr><th>In progress</th><td>16–256 GPUs · AMD</td></tr>
+            <tr><th>Host interop</th><td>Rust · C · Go · TS · Py · WASM</td></tr>
+            <tr><th>Reader locales</th><td>13 sealed packs</td></tr>
+            <tr><th>License</th><td>MIT OR Apache-2.0</td></tr>
+            <tr><th>Onboarding</th><td><a href="/start/">Get Started →</a></td></tr>
+            <tr><th>Research org</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Figure 1: Four-IR & Multi-Hardware Topology (PDF Page 1 style) -->
+    <figure class="figure" style="margin-top:8px;">
+      <p class="sec-sub">Single-source compilation topology</p>
+      <div class="figure-frame">
+        <svg viewBox="0 0 900 176" width="100%" height="auto" role="img" aria-label="Single .fab source lowering through HIR, AIR, MIR, and KIR to native CPU, Apple Metal, 8x NVIDIA B300, and host packages">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--faint)"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Source -->
+          <rect x="6" y="34" width="206" height="108" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="109" y="62" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Single .fab Source</text>
+          <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">13 sealed reader locales</text>
+          <text x="109" y="106" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">en · zh-Hans · es · ar · la…</text>
+          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">Mechanical 344-rule EBNF</text>
+
+          <line x1="212" y1="88" x2="254" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+          <!-- Box 2: Four-IR Spine -->
+          <rect x="260" y="12" width="380" height="152" rx="4" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1.2"/>
+          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Radix Four-IR Compiler (~30 MB single binary)</text>
+
+          <rect x="278" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="360" y="67" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">HIR</text>
+          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Canonical AST · host codegen</text>
+
+          <rect x="458" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.1"/>
+          <text x="540" y="67" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">AIR</text>
+          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Shaped tensors · compile AD</text>
+
+          <rect x="278" y="104" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="360" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
+          <text x="360" y="139" text-anchor="middle" fill="var(--faint)" font-size="10.5">Checked IR · Cranelift · WASM</text>
+
+          <rect x="458" y="104" width="164" height="44" rx="3" fill="var(--tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="540" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
+          <text x="540" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Direct Metal · PTX · AMD</text>
+
+          <line x1="640" y1="88" x2="682" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+          <!-- Box 3: Execution Targets -->
+          <rect x="688" y="20" width="206" height="136" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="791" y="46" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Execution &amp; Interop</text>
+          <text x="791" y="72" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">M1/M5 Metal · 1×–8× B300</text>
+          <text x="791" y="92" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">101.2% nvcc · 0.0 seam err</text>
+          <line x1="712" y1="106" x2="870" y2="106" stroke="var(--border)" stroke-width="1"/>
+          <text x="791" y="124" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">Cranelift native · WASM</text>
+          <text x="791" y="142" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">Rust · C · Go · TS · Swift · Py</text>
+        </svg>
+      </div>
+      <figcaption>
+        <strong>Figure 1.</strong> Single-source compilation from any of thirteen sealed reader locales through the
+        four-IR Radix spine to Apple Metal, NVIDIA PTX (1× to 8× B300 NVLink pods), native Cranelift binaries,
+        WebAssembly, or embeddable host-language packages.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- 02: Direct Kernel Emission (Full-Width Stacked Left-Striped Blocks, PDF Page 2) -->
+  <section class="sec" aria-labelledby="s02">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Single-source kernel, reader locales &amp; direct emission</h2>
+      <a class="sec-meta" href="/playground/">Open browser WASM playground →</a>
+    </div>
+    <p class="prose">
+      Toggle the reader locale in the top block—every surface is generated losslessly by <code>faber convert</code>
+      from the exact same canonical AST. Toggle the target in the bottom block to inspect direct KIR GPU emission
+      or embeddable Rust host output.
+    </p>
+
+    <div class="code-stack">
+      <!-- Top Block: Faber Source with Left Accent Stripe -->
+      <div class="code-block" data-tab-group>
+        <div class="code-head">
+          <span class="code-title">Faber (verbatim kernel from <code>affine_relu.fab</code>)</span>
+          <div class="code-right">
+            <span class="code-caption" data-cmd-target>Canonical English surface</span>
+            <div class="tab-strip" role="tablist" aria-label="Reader locale">
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="loc-en" data-cmd-note="Canonical English surface (en)">English</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="Simplified Chinese surface (zh-Hans)">中文</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-es" data-cmd-note="Spanish surface (es)">Español</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-la" data-cmd-note="Classical Latin surface (la)">Latina</button>
             </div>
+          </div>
+        </div>
 
 <pre class="code-pre" data-tab-panel="loc-en"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
 
@@ -138,30 +274,28 @@
     <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] prod <span class="tok-op">←</span> w <span class="tok-op">⋅</span> x
     affine_relu(flat, bias, <span class="tok-kw">varia</span> out, <span class="tok-num">2.0</span>)
 }</code></pre>
+      </div>
 
-            <div class="wb-foot">
-              <span data-cmd-target>faber convert --to en · canonical English surface</span>
-              <span>Identical AST</span>
+      <!-- Bottom Block: Emitted Target Output (Muted Neutral Left Stripe) -->
+      <div class="code-block secondary" data-tab-group>
+        <div class="code-head">
+          <span class="code-title">Emitted target output</span>
+          <div class="code-right">
+            <span class="code-caption" data-cmd-target>$ faber emit --target ptx-text affine_relu.fab</span>
+            <div class="tab-strip" role="tablist" aria-label="Target backend">
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target ptx-text affine_relu.fab">NVIDIA PTX</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal-text affine_relu.fab">Apple Metal (MSL)</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-rust" data-cmd-note="$ faber build --target rust affine_relu.fab">Rust Interop</button>
             </div>
           </div>
+        </div>
 
-          <!-- Right: Emitted Target Output (PTX / Metal / Rust) -->
-          <div class="wb-pane" data-tab-group>
-            <div class="wb-bar">
-              <span class="wb-sub">Emitted output</span>
-              <div class="wb-tabs" role="tablist" aria-label="Target backend">
-                <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target ptx-text affine_relu.fab">NVIDIA PTX</button>
-                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal-text affine_relu.fab">Apple Metal</button>
-                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-rust" data-cmd-note="$ faber build --target rust affine_relu.fab">Rust Interop</button>
-              </div>
-            </div>
-
-<pre class="code-pre" data-tab-panel="tgt-ptx"><code><span class="tok-cm">// Lowered directly from KIR to PTX (zero nvcc / CUDA SDK).</span>
+<pre class="code-pre" data-tab-panel="tgt-ptx"><code><span class="tok-cm">// Lowered directly from KIR to NVIDIA PTX (zero nvcc, CUDA SDK, or cuBLAS).</span>
 <span class="tok-kw">.version</span> <span class="tok-num">7.8</span>
 <span class="tok-kw">.target</span> sm_80
 <span class="tok-kw">.visible .entry</span> kir_k0(
-    <span class="tok-ty">.param .u64</span> p0, <span class="tok-ty">.param .u64</span> p1,
-    <span class="tok-ty">.param .u64</span> p2, <span class="tok-ty">.param .u64</span> p3__constants
+    <span class="tok-ty">.param .u64</span> kir_k0_p0, <span class="tok-ty">.param .u64</span> kir_k0_p1,
+    <span class="tok-ty">.param .u64</span> kir_k0_p2, <span class="tok-ty">.param .u64</span> kir_k0_p3__radix_constants
 ) {
     <span class="tok-kw">ld.global.f32</span>  %f5, [%rd17];
     <span class="tok-kw">mul.f32</span>        %f6, %f1, %f5;
@@ -172,7 +306,7 @@
     <span class="tok-kw">ret</span>;
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="tgt-metal" hidden><code><span class="tok-cm">// Lowered directly from KIR to Apple Metal MSL.</span>
+<pre class="code-pre" data-tab-panel="tgt-metal" hidden><code><span class="tok-cm">// Lowered directly from KIR to Apple Silicon Metal MSL (executes via --device metal).</span>
 <span class="tok-kw">#include</span> <span class="tok-str">&lt;metal_stdlib&gt;</span>
 <span class="tok-kw">using namespace</span> metal;
 
@@ -186,7 +320,7 @@
     b_b2[tid.x] = (y &gt; <span class="tok-num">0.0f</span>) ? y : <span class="tok-num">0.0f</span>;
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="tgt-rust" hidden><code><span class="tok-cm">// Embeddable Rust package emitted from HIR.</span>
+<pre class="code-pre" data-tab-panel="tgt-rust" hidden><code><span class="tok-cm">// Embeddable Rust crate emitted from HIR (faber build --target rust).</span>
 <span class="tok-kw">pub fn</span> affine_relu(
     x: &amp;[<span class="tok-ty">f32</span>; <span class="tok-num">4</span>],
     bias: &amp;[<span class="tok-ty">f32</span>; <span class="tok-num">4</span>],
@@ -198,268 +332,185 @@
         out[i] = <span class="tok-kw">if</span> y &gt; <span class="tok-num">0.0</span> { y } <span class="tok-kw">else</span> { <span class="tok-num">0.0</span> };
     }
 }</code></pre>
+      </div>
+    </div>
+  </section>
 
-            <div class="wb-foot">
-              <span data-cmd-target>$ faber emit --target ptx-text affine_relu.fab</span>
-              <a href="/playground/">Open Playground →</a>
-            </div>
-          </div>
+  <!-- 03: Measured Hardware Runs (Full-Width Booktabs Table, PDF Page 3) -->
+  <section class="sec" aria-labelledby="s03">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Measured hardware runs (<code>demos/</code>)</h2>
+      <a class="sec-meta" href="/compute/">Full compute &amp; scaling breakdown →</a>
+    </div>
+    <p class="prose">
+      Every published benchmark is frozen in <a href="https://github.com/faberlang/demos">faberlang/demos</a> with
+      pinned <code>.fab</code> source, SHA-256 toolchain provenance, raw <code>faber --stats-file</code> JSON
+      telemetry, exact mathematical oracles, and metered cloud costs.
+    </p>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Workload</th>
+            <th>Hardware</th>
+            <th>Measured Result</th>
+            <th>Reference Baseline</th>
+            <th class="td-right">Oracle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil (V2)</a></td>
+            <td class="td-mono td-muted">8× B300 SXM6 (NV18)</td>
+            <td class="td-mono">2.69 ms/step · 12.77 TB/s · 7.97×</td>
+            <td class="td-mono td-accent">101.15% of nvcc -O3</td>
+            <td class="td-mono td-right td-ok">0.0 seam err</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">EXL3 4-bit Quantization</a></td>
+            <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
+            <td class="td-mono">15.11 TB/s · 3.85T live params</td>
+            <td class="td-mono td-teal">101.4% of nvcc -O3</td>
+            <td class="td-mono td-right td-ok">0 mismatches</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Whole-Earth FP64 Flood (V2)</a></td>
+            <td class="td-mono td-muted">1× B300 (288 GB)</td>
+            <td class="td-mono">204.75 GB · 403M cells · 223.6M/s</td>
+            <td class="td-mono td-teal">1.52× torch.compile</td>
+            <td class="td-mono td-right td-ok">0 ppb mass</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">3D Tokamak Containment</a></td>
+            <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
+            <td class="td-mono">1.70 TB f32 (52.43B particles)</td>
+            <td class="td-mono td-teal">91.8–100.2% nvcc -O3</td>
+            <td class="td-mono td-right td-ok">0 mismatches</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04: Technical Papers & Ecosystem (Booktabs + Paired Bottom Tables, PDF Page 4) -->
+  <section class="sec" aria-labelledby="s04">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Technical papers, domains &amp; repositories</h2>
+      <a class="sec-meta" href="/papers/">All 20+ categorized papers →</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Technical Paper &amp; Demo Data Repository</th>
+            <th>Status</th>
+            <th class="td-right">PDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-mono td-accent">00</td>
+            <td>
+              <a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf"><strong>Introducing Faber</strong></a>
+              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                Living architectural overview · <a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">github.com/faberlang/proof/papers/00-introducing-faber</a>
+              </div>
+            </td>
+            <td class="td-mono td-teal">Rev 2</td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">01</td>
+            <td>
+              <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a>
+              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                Empirical evaluation vs. CUDA C++, ExLlamaV3 &amp; PyTorch · <a href="https://github.com/faberlang/demos">github.com/faberlang/demos</a>
+              </div>
+            </td>
+            <td class="td-mono td-teal">Published</td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">03</td>
+            <td>
+              <a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf"><strong>One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords</strong></a>
+              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                Unambiguous syntax &amp; verified parser probes · <a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">github.com/faberlang/proof/papers/03-lexical-semiotics</a>
+              </div>
+            </td>
+            <td class="td-mono td-teal">Published</td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-faint">02</td>
+            <td>
+              <a href="/papers/#gpu-scaling">Multi-Node GPU Cluster Scaling (16–256 GPUs)</a>
+              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                Scaling single-source Faber beyond an 8-GPU pod across 16–256 GPUs · <a href="/papers/">Full 00–12 catalog</a>
+              </div>
+            </td>
+            <td class="td-mono td-faint">Active</td>
+            <td class="td-mono td-right td-faint">In prep</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paired Bottom 50/50 Tables + Notice Box (PDF Page 4) -->
+    <div class="split-50-50" style="margin-top:12px;">
+      <div>
+        <h3 class="kv-head">Explore domains</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Compute &amp; GPU</th><td><a href="/compute/">/compute/</a></td></tr>
+            <tr><th>Technical papers</th><td><a href="/papers/">/papers/</a></td></tr>
+            <tr><th>Why coding agents</th><td><a href="/for-agents/">/for-agents/</a></td></tr>
+            <tr><th>Language &amp; 13 locales</th><td><a href="/language/">/language/</a></td></tr>
+            <tr><th>WASM playground</th><td><a href="/playground/">/playground/</a></td></tr>
+            <tr><th>Onboarding &amp; install</th><td><a href="/start/">/start/</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <h3 class="kv-head">Repositories &amp; machine endpoints</h3>
+          <table class="kv-table">
+            <tbody>
+              <tr><th>Compiler &amp; Norma</th><td><a href="https://github.com/faberlang/faber">faberlang/faber</a></td></tr>
+              <tr><th>Gradus ML &amp; autograd</th><td><a href="https://github.com/faberlang/gradus">faberlang/gradus</a></td></tr>
+              <tr><th>Proof &amp; demos</th><td><a href="https://github.com/faberlang/proof">proof</a> · <a href="https://github.com/faberlang/demos">demos</a></td></tr>
+              <tr><th>Hugging Face org</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
+              <tr><th>Agent surfaces</th><td><a href="/install.md">/install.md</a> · <a href="/llms.txt">/llms.txt</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice">
+          <strong>Experimental through version 1</strong>
+          Faber 1.x is under active development. Hardware results above are pinned point-in-time receipts; CPU,
+          Apple Metal, and 1×–8× NVIDIA B300 pods are proven today, while 16–256 GPU multi-node clusters and AMD
+          emission are in active engineering.
         </div>
       </div>
-    </section>
-
-    <!-- Hardware Verification Ledger -->
-    <section class="sec" aria-labelledby="ledger-heading">
-      <div class="sec-head">
-        <h2 id="ledger-heading">Measured Hardware Runs (demos/)</h2>
-        <a class="sec-note" href="/compute/">Full compute breakdown &amp; scaling →</a>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Workload</th>
-              <th>Hardware</th>
-              <th>Measured</th>
-              <th>Baseline</th>
-              <th class="td-right">Oracle</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">b300-8x-nvlink-stencil-v2</a></td>
-              <td class="td-mono td-muted">8× B300 (NV18)</td>
-              <td class="td-mono">2.69 ms · 12.77 TB/s · 7.97×</td>
-              <td class="td-mono td-teal">101.15% nvcc -O3</td>
-              <td class="td-mono td-right td-muted">0.0 seam</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">b300-8x-exl3-quantization</a></td>
-              <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
-              <td class="td-mono">15.11 TB/s · 3.85T params</td>
-              <td class="td-mono td-teal">101.4% nvcc -O3</td>
-              <td class="td-mono td-right td-muted">0 diff</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">b300-global-flood-v2</a></td>
-              <td class="td-mono td-muted">1× B300 (288 GB)</td>
-              <td class="td-mono">204.75 GB FP64 · 223.6M/s</td>
-              <td class="td-mono td-teal">1.52× torch.compile</td>
-              <td class="td-mono td-right td-muted">0 ppb</td>
-            </tr>
-            <tr>
-              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">b300-8x-fusion-containment</a></td>
-              <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
-              <td class="td-mono">1.70 TB · 52.4B particles</td>
-              <td class="td-mono td-teal">91.8–100.2% nvcc</td>
-              <td class="td-mono td-right td-muted">0 diff</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="sec-prose">
-        Every row is a frozen point-in-time package under <a href="https://github.com/faberlang/demos">faberlang/demos</a>
-        with pinned <code>.fab</code> source, SHA-256 toolchain receipts, raw <code>--stats-file</code> JSON telemetry,
-        and metered cloud costs.
-      </p>
-    </section>
-
-    <!-- Technical Papers Table -->
-    <section class="sec" aria-labelledby="papers-heading">
-      <div class="sec-head">
-        <h2 id="papers-heading">Technical Papers (proof/papers/)</h2>
-        <a class="sec-note" href="/papers/">All 20+ published &amp; planned papers →</a>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Title &amp; Companion Repo</th>
-              <th>Status</th>
-              <th class="td-right">Artifacts</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-mono">00</td>
-              <td>
-                <a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">Introducing Faber</a>
-                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                  Living architectural overview · <a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00-introducing-faber</a>
-                </div>
-              </td>
-              <td class="td-mono td-teal">Rev 2</td>
-              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono">01</td>
-              <td>
-                <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Single-Source GPU Computing from Laptop to 8× B300</a>
-                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                  Empirical GPU scaling vs. CUDA C++, ExLlamaV3 &amp; PyTorch · <a href="https://github.com/faberlang/demos">faberlang/demos</a>
-                </div>
-              </td>
-              <td class="td-mono td-teal">Published</td>
-              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono">03</td>
-              <td>
-                <a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords</a>
-                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                  Front-end semiotics &amp; unambiguous syntax · <a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">proof/papers/03-lexical-semiotics</a>
-                </div>
-              </td>
-              <td class="td-mono td-teal">Published</td>
-              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono td-faint">02</td>
-              <td>
-                <a href="/papers/#gpu-scaling">Multi-Node GPU Cluster Scaling (16–256 GPUs)</a>
-                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                  Single-source scaling beyond an 8-GPU pod across 16–256 GPUs
-                </div>
-              </td>
-              <td class="td-mono td-faint">In prep</td>
-              <td class="td-mono td-right td-faint">Roadmap</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Public Repositories Table -->
-    <section class="sec" aria-labelledby="repos-heading">
-      <div class="sec-head">
-        <h2 id="repos-heading">Public Repositories &amp; Libraries</h2>
-        <span class="sec-note">Dual-licensed MIT OR Apache-2.0</span>
-      </div>
-      <div class="table-wrap">
-        <table class="ledger">
-          <thead>
-            <tr>
-              <th>Project</th>
-              <th>Role</th>
-              <th class="td-right">Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-mono">faber</td>
-              <td class="td-muted">Language frontend, Cranelift &amp; C backends, Norma stdlib, grammar, and 13 reader locales.</td>
-              <td class="td-mono td-right"><a href="https://github.com/faberlang/faber">github</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono">gradus</td>
-              <td class="td-muted">Pure-Faber ML &amp; compile-time autograd library: optimizers, LoRA fine-tuning, 39 quantization formats.</td>
-              <td class="td-mono td-right"><a href="https://github.com/faberlang/gradus">github</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono">proof</td>
-              <td class="td-muted">Technical papers, 10 physics simulations, SmolLM2 inference/training ladders, and cross-target benchmarks.</td>
-              <td class="td-mono td-right"><a href="https://github.com/faberlang/proof">github</a></td>
-            </tr>
-            <tr>
-              <td class="td-mono">demos</td>
-              <td class="td-muted">Frozen, self-contained GPU hardware showcases compiled straight from <code>.fab</code> to PTX with JSON receipts.</td>
-              <td class="td-mono td-right"><a href="https://github.com/faberlang/demos">github</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Quiet Technical Dispatch Rail -->
-  <aside class="rail" aria-label="Toolchain and quick links">
-    <div class="rail-block">
-      <h2 class="rail-h">Release</h2>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;">
-        <strong>faber 1.32.0</strong>
-        <span class="td-mono td-faint">~30 MB</span>
-      </div>
-      <div class="td-muted">
-        Single binary for macOS arm64 &amp; Linux x64 · MIT OR Apache-2.0.
-      </div>
-      <div class="td-mono" style="display:flex;gap:12px;flex-wrap:wrap;padding-top:4px;">
-        <a href="/start/"><strong>Get Started →</strong></a>
-        <a href="https://github.com/faberlang/releases">Releases</a>
-      </div>
     </div>
+  </section>
 
-    <div class="rail-block">
-      <h2 class="rail-h">Domains</h2>
-      <ul class="rail-list">
-        <li>
-          <a href="/compute/"><strong>Compute &amp; GPU Scaling</strong></a>
-          <span class="meta">M1 → 8× B300 pod · Metal, PTX, AMD · Gradus</span>
-        </li>
-        <li>
-          <a href="/papers/"><strong>Technical Papers (00–12)</strong></a>
-          <span class="meta">Categorized PDFs, abstracts &amp; demo data repos</span>
-        </li>
-        <li>
-          <a href="/for-agents/"><strong>Why Coding Agents Use Faber</strong></a>
-          <span class="meta">Closed compiler loop, fail-closed safety &amp; diff review</span>
-        </li>
-        <li>
-          <a href="/language/"><strong>Language, Locales &amp; Interop</strong></a>
-          <span class="meta">13 sealed languages · Rust/C/Go/TS/Swift/Python</span>
-        </li>
-        <li>
-          <a href="/playground/"><strong>WASM Playground</strong></a>
-          <span class="meta">In-browser Faber → WebAssembly execution shell</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="rail-block">
-      <h2 class="rail-h">Research &amp; Datasets</h2>
-      <ul class="rail-list">
-        <li>
-          <a href="https://huggingface.co/faberlang">Hugging Face Organization</a>
-          <span class="meta">huggingface.co/faberlang · papers &amp; benchmark datasets</span>
-        </li>
-        <li>
-          <a href="https://github.com/faberlang/demos">Frozen Hardware Briefs</a>
-          <span class="meta">Pinned .fab source, JSON receipts &amp; cloud costs</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="rail-block">
-      <h2 class="rail-h">Machine Surfaces</h2>
-      <div class="td-mono" style="display:flex;flex-direction:column;gap:6px;">
-        <a href="/install.md">/install.md</a>
-        <a href="/llms.txt">/llms.txt</a>
-        <a href="/agents/index.md">/agents/index.md</a>
-        <a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a>
-      </div>
-    </div>
-
-    <div class="rail-block">
-      <h2 class="rail-h">Current Scope</h2>
-      <p style="margin:0;color:var(--faint);line-height:1.55;">
-        <strong style="color:var(--ink);">Proven today:</strong> CPU (Cranelift), Apple Metal, and NVIDIA PTX up to an 8× B300 NVLink pod.<br>
-        <strong style="color:var(--ink);">In active progress:</strong> Multi-node cluster scaling (16–256 GPUs) and AMD GPU emission. Experimental through v1.
-      </p>
-    </div>
-  </aside>
-</div>
+</main>
 
 <footer class="site-foot">
   <div class="site-foot-in">
-    <span>Faber programming language · Designed by Ian Zepp · MIT OR Apache-2.0</span>
+    <span>faberlang.dev · MIT OR Apache-2.0</span>
+    <span>faber 1.32.0 · Designed by Ian Zepp</span>
     <div class="foot-links">
-      <a href="/papers/">Papers</a>
       <a href="/compute/">Compute</a>
+      <a href="/papers/">Papers</a>
       <a href="/for-agents/">For Agents</a>
-      <a href="/start/">Install</a>
+      <a href="/start/">Get Started</a>
       <a href="/llms.txt">/llms.txt</a>
-      <a href="https://github.com/faberlang">GitHub</a>
     </div>
   </div>
 </footer>
