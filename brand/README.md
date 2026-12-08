@@ -37,6 +37,10 @@
 - `tokens.css` — Standalone CSS custom properties
 - `faber-silicon.sty` — Drop-in LaTeX color palette for papers and demo technical brief PDFs
 - `matplotlib-silicon.mplstyle` — Drop-in Matplotlib style for benchmark figures
-- `favicon.svg` — Site mark (64×64)
-- `hf-avatar.svg` — Hugging Face organization avatar (512×512)
+- `favicon.svg` — Site mark (64×64, `↦` conversion glyph)
+- `avatar-square.svg` — Full-bleed square avatar source (512×512, circle- and rounded-square-safe)
+- `hf-avatar.svg` — Rounded-square organization avatar SVG (512×512)
 - `hf-banner-light.svg` / `hf-banner-dark.svg` — Hugging Face & GitHub README banners (1280×320)
+- `x-header-light.svg` / `x-header-dark.svg` — X profile header banners (1500×500, bottom-left avatar safe zone)
+- `og-card.svg` — OpenGraph / X share card source (1200×630, exported to `site/assets/og-card.png`)
+- `exports/` — Pre-rendered PNG exports (`avatar-1024.png`, `avatar-512.png`, `avatar-400.png`, `x-header-light.png`, `x-header-dark.png`) ready to upload to GitHub, Hugging Face, and X

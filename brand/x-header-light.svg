@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" role="img" aria-label="Faber — Statically typed systems and GPU language">
+  <defs>
+    <pattern id="xgrid-l" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#dce2ea" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="1500" height="500" fill="#f6f8fa"/>
+  <rect width="1500" height="500" fill="url(#xgrid-l)" opacity="0.6"/>
+  <rect width="1500" height="6" fill="#1b46a8"/>
+
+  <!-- Left identity block (kept in upper half so X circular avatar in bottom-left never overlaps) -->
+  <g transform="translate(96, 84)">
+    <rect width="72" height="72" rx="14" fill="#1b46a8"/>
+    <path d="M21 25V47M21 36H51M39 24L51 36L39 48" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="96" y="46" fill="#101620" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">Faber</text>
+    <text x="98" y="70" fill="#6e7b8e" font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.1">FABERLANG.DEV · SYSTEMS &amp; GPU LANGUAGE</text>
+  </g>
+
+  <text x="96" y="220" fill="#101620" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="650" letter-spacing="-0.4">One binary. Native CPU, Apple Metal, and NVIDIA PTX.</text>
+  <text x="96" y="258" fill="#465264" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="18">Same .fab source from an Apple Silicon laptop to an 8× B300 pod — no CUDA toolkit.</text>
+
+  <!-- Right architectural pipeline card -->
+  <g transform="translate(964, 88)">
+    <rect width="440" height="324" rx="8" fill="#ffffff" stroke="#dce2ea" stroke-width="1.5"/>
+    <rect width="440" height="4" rx="2" fill="#1b46a8"/>
+    <text x="28" y="46" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5" font-weight="600" letter-spacing="1.0">FOUR-IR COMPILER SPINE</text>
+    <line x1="28" y1="64" x2="412" y2="64" stroke="#dce2ea" stroke-width="1"/>
+    <g font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14.5">
+      <text x="28" y="106" fill="#1b46a8" font-weight="700">HIR</text><text x="86" y="106" fill="#465264">13 locales · Rust/C/Go/TS/Py</text>
+      <text x="28" y="150" fill="#0f6e6e" font-weight="700">AIR</text><text x="86" y="150" fill="#465264">Shaped tensors · reverse-mode AD</text>
+      <text x="28" y="194" fill="#1b46a8" font-weight="700">MIR</text><text x="86" y="194" fill="#465264">Cranelift native · WebAssembly</text>
+      <text x="28" y="238" fill="#0f6e6e" font-weight="700">KIR</text><text x="86" y="238" fill="#465264">Metal MSL · NVIDIA PTX · CPU</text>
+    </g>
+    <line x1="28" y1="268" x2="412" y2="268" stroke="#dce2ea" stroke-width="1"/>
+    <text x="28" y="298" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5">M1 / M5 Max → RTX 5070 → 2× A100 → 8× B300</text>
+  </g>
+</svg>
