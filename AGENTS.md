@@ -1,0 +1,23 @@
+# faberlang.dev — Maintainer & Agent Guide
+
+Zero-build static site deployed directly from `site/` to GitHub Pages (`.github/workflows/deploy-pages.yml`). Scan `site/` and `site/assets/silicon.css` directly for page structure; this file records only the non-obvious invariants.
+
+## Invariants
+
+- **Pinned vs. rolling versions:**
+  - `site/releases/index.html` tracks the newest published release automatically via `python3 scripts/update-releases.py`.
+  - Benchmark figures and telemetry citations on `/`, `/compute/`, `/papers/`, and individual paper landing pages are pinned to the evaluated compiler version (currently `faber 1.33.0` / Paper 01 Rev. 2). Do not blindly bump version strings across benchmark copy when a newer minor release ships.
+- **Top navigation stays at 6 links:** Keep `<nav class="topnav">` limited to `Overview`, `Compute`, `Papers`, `For Agents`, `Language`, and `Get Started` (plus `GitHub` and `HF`). Secondary pages (`/releases/`, `/about/`, `/merch/`, `/feed.xml`) belong in section links and footers, not the top bar.
+- **Preserved machine endpoints:** `site/install.md`, `site/llms.txt`, `site/llms-full.txt`, `site/agents/`, and `site/.well-known/agent-skills/` are public agent contracts. Do not rename, remove, or break their paths.
+- **Paper routing & metadata:** Route all on-site paper links through `/papers/<slug>/` landing pages rather than linking straight to raw PDFs. Keep `citation_*` meta tags, OpenGraph tags (`og:image` -> `https://faberlang.dev/assets/og-card.png`, `twitter:card="summary_large_image"`), and Page 1 previews (`site/assets/papers/<slug>-p1.webp`) in sync when adding or revising papers.
+- **Entity & brand boundary:**
+  - `faberlang.dev` is the **Faber** language project (Admiralty Navy `#16325b` light / `#6e9be0` dark).
+  - `faberlabs.org` is **Faber Research Labs LLC** (Carbon Ink `#101620` + 4×4 Bayer perimeter dither).
+  - See `brand/README.md` for tokens/exports and `brand/merch/README.md` for print assets.
+- **Public repository:** Never include local machine paths, private internal hostnames, or non-public repository internals in HTML, scripts, commits, or PRs.
+
+## Routine Maintenance
+
+- **After a new compiler release:** Run `python3 scripts/update-releases.py` (uses `gh api` if authenticated, otherwise GitHub's REST API; zero external dependencies). Verify with `python3 scripts/update-releases.py --check`. Update `site/feed.xml` if announcing a major milestone, and update `site/start/index.html` / `site/install.md` / `site/.well-known/agent-skills/install/SKILL.md` only when intentionally advancing the recommended install version.
+- **When adding a page or paper:** Add its canonical URL to `site/sitemap.xml`, wire OpenGraph `og:image`, and add a feed entry to `site/feed.xml` for new papers or releases.
+- **Before pushing:** Validate XML (`site/sitemap.xml`, `site/feed.xml`), verify no malformed attributes (e.g., escaped `href=\"`), and preview locally with `python3 -m http.server 8080 -d site`.
