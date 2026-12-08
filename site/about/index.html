@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About, Licensing &amp; Roadmap — Faber</title>
+<meta name="description" content="Plain-English licensing plan for Faber: open-source core compiler (MIT OR Apache-2.0), pluggable emitter protocol, path to open-sourcing remaining backends by Faber 2.0, roadmap, and issue routing.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/about/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About, Licensing &amp; Roadmap — Faber">
+<meta property="og:description" content="Open-source core compiler (MIT OR Apache-2.0), pluggable emitter protocol, path to Faber 2.0, governance, and issue routing.">
+<meta property="og:url" content="https://faberlang.dev/about/">
+<meta property="og:image" content="https://faberlang.dev/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.dev/assets/og-card.png">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">About &amp; licensing</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="doc-head">
+    <p class="doc-kicker">Licensing, architecture &amp; governance</p>
+    <h1>Open-core today, pluggable by design, headed to open source by 2.0.</h1>
+    <p class="doc-lede">
+      Faber's core compiler, standard library, grammar, locale packs, and native host runtime are open source under
+      <code>MIT OR Apache-2.0</code>. During experimental <code>1.x</code> development, first-party GPU backends and
+      compile-time autodiff ship in official prebuilt binaries—with the stated intent to open-source them by or before
+      Faber 2.0.
+    </p>
+  </section>
+
+  <!-- 01: Plain-English Licensing -->
+  <section class="sec" aria-labelledby="ab01">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="ab01"><span class="sec-num">01</span> Plain-English licensing plan</h2>
+      <a class="sec-meta" href="https://github.com/faberlang/faber">github.com/faberlang/faber →</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Distribution</th>
+            <th>License / Plan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core compiler &amp; native runtime</strong></td>
+            <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a></td>
+            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 13 locale packs, Norma stdlib, Cranelift JIT/AOT runtime, EBNF grammar, corpus, and S-expression IR boundaries.</td>
+          </tr>
+          <tr>
+            <td><strong>Libraries, papers, demos &amp; plugins</strong></td>
+            <td class="td-mono"><a href="https://github.com/faberlang">gradus · proof · demos · faber-emit</a></td>
+            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>); Hugging Face benchmark datasets published under <code>CC-BY-4.0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>First-party GPU backends &amp; AIR autodiff</strong></td>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases">faberlang/releases</a></td>
+            <td class="td-muted">Included in official prebuilt <code>faber</code> binaries during <code>1.x</code> (Metal MSL, NVIDIA PTX, compile-time AIR autodiff). Intended to be open-sourced by or before <strong>Faber 2.0</strong> when the language stabilizes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02: Pluggable Emitters -->
+  <section class="sec" aria-labelledby="ab02">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="ab02"><span class="sec-num">02</span> Pluggable emitters (no backend lock-in)</h2>
+      <a class="sec-meta" href="/papers/05-four-purpose-built-irs/">Paper 05: Four Purpose-Built IRs →</a>
+    </div>
+    <p class="prose">
+      The open-source compiler already lowers Faber source through canonical, schema-versioned S-expression boundaries
+      (<code>+++ sexp hir</code>, <code>mir</code>, and self-verifying <code>kir</code>) and supports external
+      protocol-v1 emitter plugins (<code>faber-emit-&lt;target&gt;</code>).
+    </p>
+    <p class="prose">
+      In practice, that means no one is blocked on first-party backends: if you want to write your own NVIDIA PTX
+      emitter, a custom GPU target, or a host emitter for another language, you can plug a standalone
+      <code>faber-emit-&lt;name&gt;</code> binary straight into the open-source compiler today. Working pure-Faber
+      reference plugins (<code>odin</code>, <code>basic</code>, <code>evm</code>, <code>cobol</code>) live in
+      <a href="https://github.com/faberlang/faber-emit"><code>faberlang/faber-emit</code></a>.
+    </p>
+  </section>
+
+  <!-- 03: Status & Roadmap to 2.0 -->
+  <section class="sec" aria-labelledby="ab03">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="ab03"><span class="sec-num">03</span> Status &amp; roadmap to 2.0</h2>
+      <a class="sec-meta" href="/feed.xml">Atom feed (/feed.xml) →</a>
+    </div>
+    <p class="prose">
+      Minor versions in the <code>1.x</code> line ship rapidly as syntax, diagnostics, and runtime contracts are
+      stress-tested against real workloads. Backwards-compatibility guarantees begin at <strong>Faber 2.0</strong>.
+    </p>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Language, 13 locales &amp; Norma stdlib</strong></td>
+            <td><span class="badge badge-living">Active 1.x</span></td>
+            <td class="td-muted">346 EBNF productions, 46 <code>norma:*</code> modules, 593 embedded corpus programs verified on <code>faber 1.33.0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Single-node CPU, Metal &amp; 8× CUDA PTX</strong></td>
+            <td><span class="badge badge-frozen">Proven</span></td>
+            <td class="td-muted">Pinned Rev. 2 receipts from M1/M5 laptops through RTX 5070, 2× A100, and 8× B300 (<a href="/papers/01-single-source-gpu-scaling/">Paper 01</a>).</td>
+          </tr>
+          <tr>
+            <td><strong>Scoped arena reclamation (daemons)</strong></td>
+            <td><span class="badge badge-soon">Planned</span></td>
+            <td class="td-muted">Cranelift currently uses a process root arena plus selective host tensor recycling (<a href="/papers/09-values-arenas-conversations/">Paper 09</a>); child arena scopes for long-lived daemons are not yet shipped.</td>
+          </tr>
+          <tr>
+            <td><strong>Editor tooling &amp; LSP</strong></td>
+            <td><span class="badge badge-soon">Partial</span></td>
+            <td class="td-muted">Tree-sitter syntax highlighting ships in <a href="https://github.com/faberlang/tree-sitter-faber"><code>tree-sitter-faber</code></a>; LSP and glyph-input plugins are not yet shipped.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-node GPU clusters (16–256 GPUs)</strong></td>
+            <td><span class="badge badge-soon">In prep</span></td>
+            <td class="td-muted">Inter-node halo exchange and multi-node scaling are tracked for Paper 02.</td>
+          </tr>
+          <tr>
+            <td><strong>Faber 2.0 stabilization</strong></td>
+            <td><span class="badge badge-soon">Milestone</span></td>
+            <td class="td-muted">Syntax freeze, frozen reference papers, and planned open-sourcing of remaining first-party backends.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04: Entities, Issues & Contact -->
+  <section class="sec" aria-labelledby="ab04">
+    <h2 class="sec-h" id="ab04"><span class="sec-num">04</span> Organizations, bug reports &amp; updates</h2>
+    <div class="split-50-50">
+      <div>
+        <h3 class="kv-head">Two entities, one glyph</h3>
+        <p class="prose">
+          <strong>Faber</strong> (<code>faberlang.dev</code>, Admiralty Navy <code>↦</code>) is the programming
+          language, compiler, and technical specification.
+        </p>
+        <p class="prose">
+          <strong>Faber Research Labs LLC</strong> (<code>faberlabs.org</code>, Carbon Ink <code>↦</code>) is a
+          separate Series LLC research arm built to execute applied projects, hardware studies, and frontier prototypes
+          using Faber as its primary language.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="kv-head">Where to file issues &amp; subscribe</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Compiler &amp; language bugs</th><td><a href="https://github.com/faberlang/faber/issues">faberlang/faber/issues</a></td></tr>
+            <tr><th>Papers &amp; benchmark errata</th><td><a href="https://github.com/faberlang/proof/issues">faberlang/proof/issues</a></td></tr>
+            <tr><th>Gradus ML library</th><td><a href="https://github.com/faberlang/gradus/issues">faberlang/gradus/issues</a></td></tr>
+            <tr><th>Website &amp; brand assets</th><td><a href="https://github.com/faberlang/faberlang.dev/issues">faberlang.dev/issues</a></td></tr>
+            <tr><th>Releases &amp; papers feed</th><td><a href="/feed.xml">/feed.xml</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/about · MIT OR Apache-2.0</span>
+    <span>Faber Language · faberlabs.org</span>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/papers/">Papers</a>
+      <a href="/start/">Get Started</a>
+      <a href="/feed.xml">Atom Feed</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
