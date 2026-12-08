@@ -35,13 +35,15 @@
         <a href="/papers/">Papers</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/language/">Language</a>
-        <a href="/playground/">Playground</a>
         <a href="/start/" aria-current="page">Get Started</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
         <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
       </nav>
-      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
     </div>
   </div>
 </header>
@@ -80,7 +82,8 @@
         </div>
       </div>
 
-<pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
+<pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/4d2996b85b6667dc6f27c67eba90667b49c4f5f7/install.sh \
+  | sh -s -- --version 1.33.0
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version</code></pre>
 
@@ -118,7 +121,9 @@ Read https://faberlang.dev/install.md and install Faber, then check and run a he
 }
 
 <span class="tok-kw">main</span> {
+    <span class="tok-cm"># ⊥ supplies a fallback value when the error channel (⇥) fires</span>
     <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-cm"># § is the positional format placeholder</span>
     console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
 }</code></pre>
       </div>
@@ -208,7 +213,7 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
         <strong>Let your coding agent onboard itself</strong>
         You can skip manual setup entirely by giving Claude, Codex, or Gemini the single link
         <a href="/install.md"><code>https://faberlang.dev/install.md</code></a>. Read
-        <a href="/for-agents/">Why Coding Agents Use Faber</a> for the engineering rationale behind the closed
+        <a href="/for-agents/">For Coding Agents</a> for the engineering rationale behind the closed
         offline compiler loop.
       </div>
     </div>

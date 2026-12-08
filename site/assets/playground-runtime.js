@@ -87,7 +87,7 @@
     if (!statusEl) return;
     statusEl.innerHTML = live
       ? '<span class="status-dot"></span>WASM runtime loaded (live in-browser execution)'
-      : '<span class="status-dot warn"></span>Reference preview mode · drop /assets/wasm/faber_wasm.js + .wasm to enable live edits';
+      : '<span class="status-dot warn"></span>In-browser WASM execution coming soon';
   }
 
   function loadExample() {
@@ -164,6 +164,12 @@
     }
   });
 
-  probeWasmRuntime();
-  loadExample();
+  const shell = document.querySelector('.pg-shell');
+  if (shell && shell.classList.contains('is-disabled')) {
+    updateStatus(false);
+    loadExample();
+  } else {
+    probeWasmRuntime();
+    loadExample();
+  }
 })();

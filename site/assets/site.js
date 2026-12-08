@@ -22,6 +22,17 @@
   }
 
   document.addEventListener('click', (e) => {
+    const menuBtn = e.target.closest('[data-menu-toggle]');
+    if (menuBtn) {
+      const header = menuBtn.closest('.topbar');
+      if (header) {
+        const open = header.classList.toggle('nav-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+      }
+      return;
+    }
+
     const toggle = e.target.closest('[data-theme-toggle]');
     if (toggle) {
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
