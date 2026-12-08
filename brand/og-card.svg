@@ -6,26 +6,23 @@
   </defs>
   <rect width="1200" height="630" fill="#f7f9fc"/>
   <rect width="1200" height="630" fill="url(#og-grid)" opacity="0.6"/>
-  <rect width="1200" height="8" fill="#1b46a8"/>
+  <rect width="1200" height="8" fill="#16325b"/>
 
-  <!-- Brand Header -->
   <g transform="translate(80, 74)">
-    <rect width="60" height="60" rx="12" fill="#1b46a8"/>
+    <rect width="60" height="60" rx="12" fill="#16325b"/>
     <path d="M17 21V39M17 30H43M33 20L43 30L33 40" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="80" y="38" fill="#101620" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.8">Faber</text>
     <text x="82" y="58" fill="#6e7b8e" font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="13.5" letter-spacing="0.8">FABERLANG.DEV · TECHNICAL PAPERS &amp; COMPILER</text>
   </g>
 
-  <!-- Main Headline -->
   <text x="80" y="226" fill="#101620" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.1">Statically typed language for</text>
   <text x="80" y="280" fill="#101620" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.1">systems and GPU code.</text>
   <text x="80" y="330" fill="#465264" font-family="Avenir Next, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="21">One binary compiles unchanged .fab source to native CPU, Apple Metal, and NVIDIA PTX.</text>
 
-  <!-- 4-IR Strip -->
   <g transform="translate(80, 386)">
     <rect x="0" y="0" width="242" height="126" rx="6" fill="#ffffff" stroke="#dce2ea" stroke-width="1.5"/>
-    <rect x="0" y="0" width="242" height="4" rx="2" fill="#1b46a8"/>
-    <text x="20" y="38" fill="#1b46a8" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="16" font-weight="700">HIR</text>
+    <rect x="0" y="0" width="242" height="4" rx="2" fill="#16325b"/>
+    <text x="20" y="38" fill="#16325b" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="16" font-weight="700">HIR</text>
     <text x="20" y="68" fill="#101620" font-family="Avenir Next, -apple-system, sans-serif" font-size="15.5" font-weight="600">Typed structured IR</text>
     <text x="20" y="96" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5">13 locales · 6 host targets</text>
 
@@ -36,8 +33,8 @@
     <text x="286" y="96" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5">Tape-free VJP · StableHLO</text>
 
     <rect x="532" y="0" width="242" height="126" rx="6" fill="#ffffff" stroke="#dce2ea" stroke-width="1.5"/>
-    <rect x="532" y="0" width="242" height="4" rx="2" fill="#1b46a8"/>
-    <text x="552" y="38" fill="#1b46a8" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="16" font-weight="700">MIR</text>
+    <rect x="532" y="0" width="242" height="4" rx="2" fill="#16325b"/>
+    <text x="552" y="38" fill="#16325b" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="16" font-weight="700">MIR</text>
     <text x="552" y="68" fill="#101620" font-family="Avenir Next, -apple-system, sans-serif" font-size="15.5" font-weight="600">Native host lowering</text>
     <text x="552" y="96" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5">Cranelift JIT/AOT · WASM</text>
 
@@ -48,7 +45,6 @@
     <text x="818" y="96" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12.5">Metal MSL · NVIDIA PTX</text>
   </g>
 
-  <!-- Footer -->
   <line x1="80" y1="556" x2="1120" y2="556" stroke="#cbd4e1" stroke-width="1"/>
   <text x="80" y="590" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14">https://faberlang.dev</text>
   <text x="1120" y="590" text-anchor="end" fill="#6e7b8e" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="14">Laptop M1/M5 → RTX 5070 → 2× A100 → 8× B300 · MIT OR Apache-2.0</text>

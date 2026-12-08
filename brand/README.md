@@ -1,29 +1,39 @@
 # Faber Brand Identity — Silicon
 
-**Silicon** is Faber's unified visual system across `faberlang.dev`, the Hugging Face organization (`huggingface.co/faberlang`), LaTeX technical papers (`proof/papers/`), and frozen hardware demo briefs (`demos/`).
+**Silicon** is the unified visual system shared across the **Faber language** (`faberlang.dev`), **Faber Research Labs LLC** (`faberlabs.org`), technical papers (`proof/papers/`), hardware briefs (`demos/`), GitHub, Hugging Face, and X.
+
+## Three-Mark System (One Shared `↦` Conversion Glyph)
+
+All three identities share the exact same right-facing `↦` conversion glyph and calm cool-neutral Silicon surfaces, separated cleanly by mark surface so readers can immediately tell language publications from applied research-lab work:
+
+| Entity | Domain | Role | Mark Surface | Mark Glyph |
+| :--- | :--- | :--- | :--- | :--- |
+| **Faber** | `faberlang.dev` | Language, compiler, standard library, specification | Admiralty Navy (`#16325b`) | White (`#ffffff`) |
+| **Faber Research Labs LLC** | `faberlabs.org` | Series LLC research arm, applied Faber systems, prototypes, adversarial R&D | Carbon Ink (`#101620`) + 4×4 Bayer perimeter pixel dither | White (`#ffffff`) |
+| **Dual-Org / Umbrella** | Both `.dev` & `.org` | Shared or founder accounts representing both organizations simultaneously | Alabaster (`#f6f8fa`) + Carbon Ink (`#101620`) frame | Admiralty Navy (`#16325b`) |
 
 ## Design Principles
 
 - **Relaxed technical, never pitchy.** Lead with code, dated measurements, and publications—never giant KPI brag banners, glassmorphism cards, neon glows, or HUD gimmicks.
 - **Achromatic chrome, purposeful signal.** Surfaces and typography remain calm cool-neutral so syntax tokens, scaling plots, and measured baselines carry the visual weight.
-- **Light-first, first-class dark.** Documents, PDFs, and web pages default to crisp cool alabaster (`#f6f8fa`) with deep ink (`#101620`), adapting cleanly to carbon-navy dark mode (`#0f141c`).
+- **Light-first, first-class dark.** Documents, PDFs, and web pages default to crisp white/alabaster with deep Carbon Ink (`#101620`), adapting cleanly to dark carbon (`#0f141c`).
 
 ## Color Palette
 
 | Role | Light | Dark | Usage |
 | :--- | :--- | :--- | :--- |
-| Canvas (`--bg`) | `#f6f8fa` | `#0f141c` | Page background, chart backdrop |
-| Surface (`--surface`) | `#ffffff` | `#151c26` | Code panels, dispatch rail, paper cards |
-| Code Surface (`--code`) | `#f1f4f8` | `#121822` | Fenced code, CLI commands |
-| Primary Ink (`--ink`) | `#101620` | `#e6ebf2` | Headings, body, primary table cells |
+| Canvas (`--bg`) | `#ffffff` / `#f6f8fa` | `#0f141c` | Page background, banner backdrop |
+| Surface (`--surface`) | `#f7f9fc` | `#151c26` | Code panels, dispatch rail, cards |
+| Code Surface (`--code`) | `#f6f8fb` | `#121822` | Fenced code, CLI commands |
+| Primary Ink (`--ink`) | `#101620` | `#e6ebf2` | Headings, body, primary cells, Labs mark surface |
 | Muted Ink (`--muted`) | `#465264` | `#99a5b8` | Abstracts, secondary prose |
 | Faint Ink (`--faint`) | `#6e7b8e` | `#6d7a8e` | Dates, metadata, axis labels |
-| Hairline Border (`--border`) | `#dce2ea` | `#242f40` | Table rows, section dividers |
-| Strong Rule (`--border-strong`) | `#9fb0c4` | `#41526b` | Booktabs table top/bottom rules |
-| Blueprint Cobalt (`--accent`) | `#1b46a8` | `#74a0ff` | Links, keywords, primary series, brand mark |
+| Hairline Border (`--border`) | `#e2e7ef` | `#242f40` | Table rows, section dividers |
+| Strong Rule (`--border-strong`) | `#101620` | `#41526b` | Booktabs table top/bottom rules |
+| Admiralty Navy (`--accent`) | `#16325b` | `#6e9be0` | Links, keywords, primary series, Faber language mark |
 | Silicon Teal (`--teal`) | `#0f6e6e` | `#4ecdc4` | Measured hardware wins, types, secondary series |
-| Warm Ochre (`--ochre`) | `#8a4b14` | `#e0b377` | String literals, tertiary chart series |
-| Verification Green (`--ok`) | `#166534` | `#72d59a` | Oracle pass, numeric literals |
+| Warm Ochre (`--ochre`) | `#8a4b14` | `#e0b377` | String literals, draft badges, tertiary series |
+| Verification Green (`--ok`) | `#166534` | `#72d59a` | Frozen/oracle pass, numeric literals |
 
 ## Typography
 
@@ -33,14 +43,31 @@
 
 ## Files in This Pack
 
-- `tokens.json` — Machine-readable tokens for scripts and SVG generators
+### Tokens & Stylesheets
+- `tokens.json` — Machine-readable tokens including the `entities` (`faber`, `labs`, `dual`) registry
 - `tokens.css` — Standalone CSS custom properties
-- `faber-silicon.sty` — Drop-in LaTeX color palette for papers and demo technical brief PDFs
+- `faber-silicon.sty` — Drop-in LaTeX color palette (`FaberNavy` / `FaberTeal` / `FaberInk`)
 - `matplotlib-silicon.mplstyle` — Drop-in Matplotlib style for benchmark figures
-- `favicon.svg` — Site mark (64×64, `↦` conversion glyph)
-- `avatar-square.svg` — Full-bleed square avatar source (512×512, circle- and rounded-square-safe)
-- `hf-avatar.svg` — Rounded-square organization avatar SVG (512×512)
-- `hf-banner-light.svg` / `hf-banner-dark.svg` — Hugging Face & GitHub README banners (1280×320)
-- `x-header-light.svg` / `x-header-dark.svg` — X profile header banners (1500×500, bottom-left avatar safe zone)
-- `og-card.svg` — OpenGraph / X share card source (1200×630, exported to `site/assets/og-card.png`)
-- `exports/` — Pre-rendered PNG exports (`avatar-1024.png`, `avatar-512.png`, `avatar-400.png`, `x-header-light.png`, `x-header-dark.png`) ready to upload to GitHub, Hugging Face, and X
+
+### Faber Language (`faberlang.dev` — Admiralty Navy)
+- `favicon.svg` — Site mark (`64×64`)
+- `faber-avatar.svg` (and `avatar-square.svg` alias) — Full-bleed square avatar (`512×512`)
+- `hf-avatar.svg` — Rounded-square organization avatar (`512×512`)
+- `hf-banner-light.svg` / `hf-banner-dark.svg` — GitHub & Hugging Face README banners (`1280×320`)
+- `x-header-light.svg` / `x-header-dark.svg` — X profile headers (`1500×500`, bottom-left avatar safe zone)
+- `og-card.svg` — OpenGraph / X share card (`1200×630`, exported to `site/assets/og-card.png`)
+
+### Faber Research Labs LLC (`faberlabs.org` — Carbon Ink + Bayer Pixel Dither)
+- `labs-avatar.svg` — Full-bleed square avatar (`512×512`) with deterministic 4×4 Bayer perimeter dither
+- `labs-banner-light.svg` / `labs-banner-dark.svg` — GitHub / README banners (`1280×320`)
+- `labs-x-header-light.svg` / `labs-x-header-dark.svg` — X profile headers (`1500×500`, bottom-left avatar safe zone)
+
+### Dual-Org / Umbrella (Both `faberlang.dev` & `faberlabs.org` — Alabaster + Navy `↦`)
+- `dual-avatar-square.svg` — Framed square avatar (`512×512`) for GitHub / Hugging Face
+- `dual-avatar-circle.svg` — Framed circle-crop avatar (`512×512`) for X
+- `dual-x-header-light.svg` / `dual-x-header-dark.svg` — X profile headers (`1500×500`) representing both entities
+
+### Pre-Rendered PNG Exports (`exports/`)
+- **Faber (`faberlang.dev`):** `faber-avatar-{1024,512,400}.png`, `faber-x-header-{light,dark}.png`
+- **Labs (`faberlabs.org`):** `labs-avatar-{1024,512,400}.png`, `labs-x-header-{light,dark}.png`
+- **Dual-Org:** `dual-avatar-square-{1024,512}.png`, `dual-avatar-circle-{1024,400}.png`, `dual-x-header-{light,dark}.png`
