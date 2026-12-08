@@ -52,79 +52,101 @@
     </p>
   </section>
 
-  <section class="metric-strip" aria-label="GPU highlights">
-    <div class="metric">
-      <span class="metric-val">15.11 TB/s</span>
-      <span class="metric-label">EXL3 4-bit bandwidth</span>
-      <span class="metric-sub">60.43 TB/s FP16-eq · 3.85T live params</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">101.15%</span>
-      <span class="metric-label">of <code>nvcc -O3</code> stencil</span>
-      <span class="metric-sub">2.69 ms/step · 7.97× (99.6%) on 8× B300</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">204.75 GB</span>
-      <span class="metric-label">Single-GPU FP64 flood</span>
-      <span class="metric-sub">403M cells · 1.52× torch.compile · 0 ppb</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">0.0 err</span>
-      <span class="metric-label">Exact oracle verification</span>
-      <span class="metric-sub">Checked across every seam &amp; partition</span>
-    </div>
-  </section>
+  <!-- Opening Visual Anchor: Paired (a) & (b) Benchmark Charts (PDF Page 3 style) -->
+  <figure class="figure">
+    <div class="figure-frame">
+      <div class="split-50-50">
+        <!-- Chart (a): EXL3 Scaling Ladder -->
+        <div>
+          <p class="sec-sub" style="margin-bottom:14px;">(a) EXL3 4-bit scaling ladder (M1 → 8× B300)</p>
+          <svg viewBox="0 0 410 184" width="100%" height="auto" role="img" aria-label="EXL3 4-bit bandwidth scaling from M1 Mac Mini to 8x B300 pod">
+            <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="11.5">
+              <text x="0" y="16" fill="var(--muted)">M1 Mac Mini (Metal)</text>
+              <text x="410" y="16" text-anchor="end" fill="var(--ink)">36.0 GB/s (1×)</text>
+              <rect x="0" y="23" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="23" width="48" height="9" rx="2" fill="var(--teal)" opacity="0.72"/>
 
-  <!-- 01: Measured Scaling Ladder + Single-Flag Invocation -->
+              <text x="0" y="60" fill="var(--muted)">M5 Studio (Metal)</text>
+              <text x="410" y="60" text-anchor="end" fill="var(--ink)">~380 GB/s (98.8%)</text>
+              <rect x="0" y="67" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="67" width="142" height="9" rx="2" fill="var(--teal)" opacity="0.84"/>
+
+              <text x="0" y="104" fill="var(--muted)">RTX 5070 (PTX)</text>
+              <text x="410" y="104" text-anchor="end" fill="var(--ink)">~620 GB/s</text>
+              <rect x="0" y="111" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="111" width="204" height="9" rx="2" fill="var(--teal)"/>
+
+              <text x="0" y="148" fill="var(--ink)" font-weight="650">8× B300 Pod (--partitions 8)</text>
+              <text x="410" y="148" text-anchor="end" fill="var(--accent)" font-weight="650">15,110 GB/s (420×)</text>
+              <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--accent)"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Chart (b): Throughput vs. Hand-Tuned Baselines -->
+        <div>
+          <p class="sec-sub" style="margin-bottom:14px;">(b) Throughput vs. reference baselines (100% = parity)</p>
+          <svg viewBox="0 0 410 184" width="100%" height="auto" role="img" aria-label="Faber throughput relative to nvcc -O3 and torch.compile baselines">
+            <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="11.5">
+              <!-- 100% parity dashed reference line at x=260 (scale: 0..160% -> 0..410px, 100% = 256px) -->
+              <line x1="256" y1="6" x2="256" y2="170" stroke="var(--rule-mid)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="256" y="182" text-anchor="middle" fill="var(--faint)" font-size="10.5">100% baseline</text>
+
+              <text x="0" y="16" fill="var(--ink)" font-weight="600">8× Stencil V2 vs. nvcc -O3</text>
+              <text x="410" y="16" text-anchor="end" fill="var(--accent)" font-weight="650">101.2%</text>
+              <rect x="0" y="23" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="23" width="259" height="9" rx="2" fill="var(--accent)"/>
+
+              <text x="0" y="60" fill="var(--ink)" font-weight="600">8× EXL3 4-bit vs. nvcc -O3</text>
+              <text x="410" y="60" text-anchor="end" fill="var(--accent)" font-weight="650">101.4%</text>
+              <rect x="0" y="67" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="67" width="260" height="9" rx="2" fill="var(--accent)"/>
+
+              <text x="0" y="104" fill="var(--muted)">8× Fusion vs. nvcc -O3</text>
+              <text x="410" y="104" text-anchor="end" fill="var(--ink)">91.8–100.2%</text>
+              <rect x="0" y="111" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="111" width="256" height="9" rx="2" fill="var(--teal)"/>
+
+              <text x="0" y="148" fill="var(--ink)" font-weight="600">Flood V2 vs. torch.compile</text>
+              <text x="410" y="148" text-anchor="end" fill="var(--teal)" font-weight="650">152.0% (1.52×)</text>
+              <rect x="0" y="155" width="410" height="9" rx="2" fill="var(--border)"/>
+              <rect x="0" y="155" width="389" height="9" rx="2" fill="var(--teal)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <strong>Figure 1.</strong> (a) Single-source EXL3 4.000 bpw trellis quantization (<code>K = 16,384</code>)
+      scaling 420× from an 8&nbsp;GB M1 Mac Mini to an 8× NVIDIA B300 pod (3.85T live parameters, 0 mismatches).
+      (b) Steady-state Faber throughput compared directly against hand-tuned <code>nvcc -O3</code> and
+      <code>torch.compile</code> baselines from <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01</a>.
+    </figcaption>
+  </figure>
+
+  <!-- 01: Single-Flag Invocation -->
   <section class="sec" aria-labelledby="c01">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="c01"><span class="sec-num">01</span> Measured bandwidth scaling (M1 → 8× B300 pod)</h2>
+      <h2 class="sec-h" id="c01"><span class="sec-num">01</span> Single-flag hardware dispatch</h2>
       <a class="sec-meta" href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Read Paper 01 (PDF) →</a>
     </div>
-
-    <figure class="figure">
-      <div class="figure-frame">
-        <svg viewBox="0 0 880 184" width="100%" height="auto" role="img" aria-label="Measured EXL3 4-bit quantization bandwidth scaling from M1 Mac Mini to 8x B300 pod">
-          <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="12">
-            <text x="0" y="18" fill="var(--muted)">M1 Mac Mini (8 GB unified · Apple Metal)</text>
-            <text x="880" y="18" text-anchor="end" fill="var(--ink)">36.0 GB/s (1.0×)</text>
-            <rect x="0" y="26" width="880" height="9" rx="2" fill="var(--border)"/>
-            <rect x="0" y="26" width="110" height="9" rx="2" fill="var(--teal)" opacity="0.72"/>
-
-            <text x="0" y="62" fill="var(--muted)">M5 Studio (Unified memory · Apple Metal)</text>
-            <text x="880" y="62" text-anchor="end" fill="var(--ink)">~380 GB/s (98.8% peak)</text>
-            <rect x="0" y="70" width="880" height="9" rx="2" fill="var(--border)"/>
-            <rect x="0" y="70" width="300" height="9" rx="2" fill="var(--teal)" opacity="0.84"/>
-
-            <text x="0" y="106" fill="var(--muted)">NVIDIA RTX 5070 (Direct KIR → PTX driver JIT)</text>
-            <text x="880" y="106" text-anchor="end" fill="var(--ink)">~620 GB/s</text>
-            <rect x="0" y="114" width="880" height="9" rx="2" fill="var(--border)"/>
-            <rect x="0" y="114" width="440" height="9" rx="2" fill="var(--teal)"/>
-
-            <text x="0" y="150" fill="var(--ink)" font-weight="650">8× NVIDIA B300 SXM6 Pod (2.3 TB HBM3e · --device cuda --partitions 8)</text>
-            <text x="880" y="150" text-anchor="end" fill="var(--accent)" font-weight="650">15,110 GB/s · 3.85T params (420×)</text>
-            <rect x="0" y="158" width="880" height="9" rx="2" fill="var(--border)"/>
-            <rect x="0" y="158" width="880" height="9" rx="2" fill="var(--accent)"/>
-          </g>
-        </svg>
-      </div>
-      <figcaption>
-        <strong>Figure 1.</strong> Single-source EXL3 4.000 bpw trellis quantization (<code>K = 16,384</code>)
-        scaling 420× from an 8&nbsp;GB M1 Mac Mini to an 8× NVIDIA B300 pod (15.11&nbsp;TB/s real / 60.43&nbsp;TB/s
-        FP16-equivalent, 101.4% of 8-wide <code>nvcc -O3</code>, 0 mismatches).
-      </figcaption>
-    </figure>
+    <p class="prose">
+      Faber separates numerical kernels from device topology. The exact same <code>.fab</code> source runs on a
+      laptop CPU, Apple Silicon Metal, a single NVIDIA card, or an 8-GPU NVLink pod—and can be audited offline for
+      8-way partitioning on a laptop at zero cloud cost.
+    </p>
 
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title">Single-flag hardware dispatch</span>
+        <span class="code-title">Device selection &amp; multi-GPU pod partitioning</span>
         <span class="code-caption">Identical .fab source · zero MPI, NCCL, or CUDA build scripts</span>
       </div>
-<pre class="code-pre"><code><span class="tok-cm"># Laptop CPU or Apple Silicon GPU</span>
+<pre class="code-pre"><code><span class="tok-cm"># Laptop CPU (Cranelift JIT) or Apple Silicon GPU (direct Metal MSL)</span>
 $ faber run sim/main.fab
 $ faber run --device metal sim/main.fab
 
-<span class="tok-cm"># Single NVIDIA GPU or 8× B300 NVLink pod inside one process</span>
+<span class="tok-cm"># Single NVIDIA GPU or 8× B300 NVLink pod inside one process (direct PTX)</span>
 $ faber run --device cuda sim/main.fab
 $ faber run --device cuda --partitions 8 sim/main.fab
 

@@ -53,26 +53,47 @@
     </p>
   </section>
 
-  <section class="metric-strip" aria-label="Series summary">
-    <div class="metric">
-      <span class="metric-val">3 PDFs</span>
-      <span class="metric-label">Published reports</span>
-      <span class="metric-sub">Papers 00 (Rev 2), 01, and 03</span>
+  <!-- Opening Visual Anchor: Direct Published PDFs Quick Table (No repeated metric strip) -->
+  <section class="sec" aria-label="Published PDFs">
+    <div class="sec-title-row">
+      <h2 class="sec-h">Published PDFs (ready to read)</h2>
+      <a class="sec-meta" href="https://huggingface.co/faberlang">Hugging Face org →</a>
     </div>
-    <div class="metric">
-      <span class="metric-val">22 slots</span>
-      <span class="metric-label">Planned series roadmap</span>
-      <span class="metric-sub">00–12 plus 06-01..06-09+ targets</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">100%</span>
-      <span class="metric-label">Compiler-verified listings</span>
-      <span class="metric-sub">faber check + pdftotext round-trip</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">Open data</span>
-      <span class="metric-label">Hugging Face &amp; GitHub</span>
-      <span class="metric-sub">faberlang/proof · faberlang/demos</span>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Revision</th>
+            <th>Companion Data</th>
+            <th class="td-right">Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="td-mono td-accent">01</td>
+            <td><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/demos/tree/main/2026/12">faberlang/demos</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">03</td>
+            <td><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf"><strong>One Sign, One Job: Lexical Semiotics &amp; Positional Keywords</strong></a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">proof/papers/03</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
+          </tr>
+          <tr>
+            <td class="td-mono td-accent">00</td>
+            <td><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf"><strong>Introducing Faber</strong></a></td>
+            <td class="td-mono td-muted">Rev 2 (Living)</td>
+            <td class="td-mono"><a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00</a></td>
+            <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

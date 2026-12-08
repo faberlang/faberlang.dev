@@ -53,28 +53,74 @@
     </p>
   </section>
 
-  <section class="metric-strip" aria-label="Agent ergonomics highlights">
-    <div class="metric">
-      <span class="metric-val">344 rules</span>
-      <span class="metric-label">Regular EBNF grammar</span>
-      <span class="metric-sub">One spelling per construct · low ambiguity</span>
+  <!-- Opening Visual Anchor: Workflow Comparison Diagram (No repeated metric strip) -->
+  <figure class="figure">
+    <div class="figure-frame">
+      <svg viewBox="0 0 900 176" width="100%" height="auto" role="img" aria-label="Comparison of legacy C++/CUDA/Python agent loop versus Faber's closed offline compiler loop">
+        <defs>
+          <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)"/>
+          </marker>
+          <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--faint)"/>
+          </marker>
+        </defs>
+
+        <!-- Row 1: Legacy Stack -->
+        <text x="6" y="22" fill="var(--faint)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">TYPICAL C++ / CUDA / PYTHON AGENT LOOP</text>
+        <rect x="6" y="32" width="184" height="44" rx="3" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1"/>
+        <text x="98" y="51" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">Guess from weights</text>
+        <text x="98" y="66" text-anchor="middle" fill="var(--faint)" font-size="10.5">Stale APIs &amp; web search</text>
+
+        <line x1="190" y1="54" x2="226" y2="54" stroke="var(--faint)" stroke-width="1.2" marker-end="url(#arr-m)"/>
+
+        <rect x="232" y="32" width="204" height="44" rx="3" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1"/>
+        <text x="334" y="51" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">Provision toolchain</text>
+        <text x="334" y="66" text-anchor="middle" fill="var(--faint)" font-size="10.5">nvcc · wheels · MPI / NCCL</text>
+
+        <line x1="436" y1="54" x2="472" y2="54" stroke="var(--faint)" stroke-width="1.2" marker-end="url(#arr-m)"/>
+
+        <rect x="478" y="32" width="194" height="44" rx="3" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1"/>
+        <text x="575" y="51" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">Silent failure modes</text>
+        <text x="575" y="66" text-anchor="middle" fill="var(--faint)" font-size="10.5">C UB · silent CPU fallback</text>
+
+        <line x1="672" y1="54" x2="708" y2="54" stroke="var(--faint)" stroke-width="1.2" marker-end="url(#arr-m)"/>
+
+        <rect x="714" y="32" width="180" height="44" rx="3" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1"/>
+        <text x="804" y="51" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">Dense boilerplate diff</text>
+        <text x="804" y="66" text-anchor="middle" fill="var(--faint)" font-size="10.5">Slow human review</text>
+
+        <!-- Row 2: Faber Closed Loop -->
+        <text x="6" y="106" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">FABER CLOSED OFFLINE COMPILER LOOP (~30 MB SINGLE BINARY)</text>
+        <rect x="6" y="116" width="184" height="48" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="98" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Query binary docs</text>
+        <text x="98" y="152" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">skill · doc · corpus</text>
+
+        <line x1="190" y1="140" x2="226" y2="140" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#arr-a)"/>
+
+        <rect x="232" y="116" width="204" height="48" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="334" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Check &amp; JIT test (&lt;1 s)</text>
+        <text x="334" y="152" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">explain E#### · faber test</text>
+
+        <line x1="436" y1="140" x2="472" y2="140" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#arr-a)"/>
+
+        <rect x="478" y="116" width="194" height="48" rx="3" fill="var(--tint)" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="575" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Fail-closed GPU run</text>
+        <text x="575" y="152" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">Metal · PTX · 0 fallback</text>
+
+        <line x1="672" y1="140" x2="708" y2="140" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#arr-a)"/>
+
+        <rect x="714" y="116" width="180" height="48" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
+        <text x="804" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Human math audit</text>
+        <text x="804" y="152" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">13 native locales</text>
+      </svg>
     </div>
-    <div class="metric">
-      <span class="metric-val">Offline</span>
-      <span class="metric-label">Binary is the docs</span>
-      <span class="metric-sub">faber skill · doc · explain · 8,300+ corpus</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">~3 s</span>
-      <span class="metric-label">Empty pod to PTX</span>
-      <span class="metric-sub">One ~30 MB binary · zero nvcc / PyTorch</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">Fail-closed</span>
-      <span class="metric-label">Numerics &amp; GPU dispatch</span>
-      <span class="metric-sub">Explicit ↦ narrowing · zero silent fallback</span>
-    </div>
-  </section>
+    <figcaption>
+      <strong>Figure 1.</strong> Contrast between open-loop generation on legacy GPU/systems stacks and Faber's
+      closed, version-matched offline compiler loop—where the ~30&nbsp;MB binary serves documentation, diagnostics,
+      JIT testing, and direct GPU emission in one tool.
+    </figcaption>
+  </figure>
 
   <!-- 01: The Asymmetric Premise + Machine Bootstrap Provenance -->
   <section class="sec" aria-labelledby="a01">
