@@ -867,6 +867,10 @@ a.btn-secondary {
   padding: 8px 13px;
   font-size: 12.5px;
 }
+.split-60-40:has(.paper-abstract-col) {
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 40px;
+}
 .paper-abstract-col {
   display: flex;
   flex-direction: column;
@@ -896,8 +900,8 @@ a.btn-secondary {
 }
 .paper-preview {
   display: block;
-  margin-top: 22px;
-  max-width: 360px;
+  margin-top: 18px;
+  max-width: 264px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1159,6 +1163,7 @@ a.btn-secondary {
   .metric:nth-child(3) { border-left: 0; padding-left: 0; }
   .metric:nth-child(n+3) { border-top: 1px solid var(--border); }
   .split-60-40,
+  .split-60-40:has(.paper-abstract-col),
   .split-50-50,
   .pg-grid { grid-template-columns: 1fr; gap: 28px; }
   .paper-toc { column-count: 1; }
