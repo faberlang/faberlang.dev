@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 11: The Binary Is the Documentation — Faber</title>
+<meta name="description" content="Self-guided LLM language discovery and ramp-up across 325 airgapped Firecracker trials on faber 1.33.0: 25 models × 10 tasks (163/250 pass, 9 sweeping 10/10) and a hardened 4-arm matched ablation.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/11-binary-is-the-documentation/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 11: The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up">
+<meta property="og:description" content="Empirical evaluation of progressive-disclosure compiler self-documentation across 325 airgapped Firecracker trials (25 models × 10 tasks + hardened 4-arm matched ablation) on faber 1.33.0.">
+<meta property="og:url" content="https://faberlang.dev/papers/11-binary-is-the-documentation/">
+<meta property="og:image" content="https://faberlang.dev/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.dev/assets/og-card.png">
+<meta name="citation_title" content="The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/08">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 11">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/11-binary-is-the-documentation.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 11</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 11</span>
+      <span class="badge badge-frozen">Frozen</span>
+      <span>faber 1.33.0 · 2026-12-08</span>
+    </div>
+    <h1>The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up</h1>
+    <p class="paper-byline">Faber Language Project · Pinned Empirical Report · 2026-12-08</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/11-binary-is-the-documentation.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation">LaTeX &amp; source</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation/runs/2026-12-08-v1.33.0">Trial receipts</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation/harness">Firecracker harness</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>New programming languages face an AI cold-start barrier: LLMs struggle on syntax absent from pretraining, while doc sites, RAG indices, and hosted MCP servers fail offline and drift from toolchains. We evaluate a compiler-side alternative—<em>the binary is the documentation</em>—embedding progressive-disclosure docs inside <code>faber 1.33.0</code>: a <code>--help</code> banner, 8 skills (<code>faber skill</code>), 46 stdlib indices (<code>faber doc</code>), 271 term and 1,982 diagnostic pages (<code>faber explain</code>), 593 canonical examples (<code>faber corpus</code>), and structured diagnostics.</p>
+          <p>Across 325 airgapped Firecracker trials (<code>unshare --net</code>, <code>opencode 1.18.21</code>, hidden <code>root</code> verifiers, $100.24 spend, <em>k</em> = 1), we evaluate 25 models across 6 tiers on 10 tasks (Study 1, <em>N</em> = 250) and a hardened 4-arm matched contrast over 5 models × 5 tasks (Study 2, 100 cells). In Study 1, models pass <strong>163/250 (65.2%)</strong> trials (<strong>71/100</strong> calibration; <strong>92/150</strong> held-out; 0/2,068 literal marker hits in the corpus); nine sweep <strong>10/10</strong> (<code>gpt-6-luna</code> $0.16; open-weights <code>deepseek-v4.1-flash</code> $0.32), and <strong>163/163</strong> passing trials consult self-help before editing (163/226 vs. 0/2 code-writers; 22 wrote no files).</p>
+          <p>In Study 2 (unshimmed <code>full</code> cells finishing ≈ 5.4–7.4 h before matched cells across the three hardened arms), outcomes shift from <code>full</code> (<strong>23/25</strong>, 30.0 turns, 124 s, 7.2 failed cmds, $3.09) to <code>diagnostics-only</code> (<strong>18/25</strong>, 57.0 turns, 247 s, 26.3 failed cmds, $7.36; Holm Wilcoxon <em>p</em> ≤ 0.0016 across all four metrics, robust excluding <code>kimi-k2.7-code</code>; McNemar <em>p</em> = 0.0625, 3/5 holding 5/5). After a pilot exposed agents running <code>strings</code> on the binary, an execute-only <code>setgid</code> C shim (<code>chmod 2111</code>) closed binary leaks (0/75 bypasses) while revealing 21/25 <code>diagnostics-only</code> trials read unpacked stdlib sources via <code>doctor</code>/<code>init</code>.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 11</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-frozen">Frozen</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-08</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/11-binary-is-the-documentation.pdf">Paper 11 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation">proof/papers/11</a></td></tr>
+            <tr><th>Trial receipts</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation/runs/2026-12-08-v1.33.0">325 airgapped trials</a></td></tr>
+          </tbody>
+        </table>
+        <a class="paper-preview" href="https://faberlang.github.io/proof/papers/11-binary-is-the-documentation.pdf" aria-label="Open Paper 11 PDF">
+          <img src="/assets/papers/11-binary-is-the-documentation-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 11: The Binary Is the Documentation (PDF)">
+          <span class="paper-preview-cap">
+            <span>Page 1 preview</span>
+            <span class="paper-preview-cta">Open PDF ↗</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/11-binary-is-the-documentation.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction</li>
+        <li data-sec="02">Self-Documenting Compiler Architecture</li>
+        <li data-sec="03">Evaluation Harness, Scenarios, and Isolation Threat Model</li>
+        <li data-sec="04">Study 1: 25-Model × 10-Scenario Convergence Matrix</li>
+        <li data-sec="05">Study 2: Hardened 4-Arm Matched Ablation</li>
+        <li data-sec="06">Discovery Trajectories, Failure Modes, and Cost–Accuracy Frontier</li>
+        <li data-sec="07">Related Work, Threats to Validity, and Conclusion</li>
+        <li data-sec="A">Complete 25-Model Study 1 Scoreboard and Receipt Provenance</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper11,
+  title       = {The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 11},
+  year        = {2026},
+  month       = {dec},
+  note        = {Pinned empirical report, verified on faber 1.33.0 (325 airgapped trials)},
+  url         = {https://faberlang.dev/papers/11-binary-is-the-documentation/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper11,
+  title       = {The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 11},
+  year        = {2026},
+  month       = {dec},
+  note        = {Pinned empirical report, verified on faber 1.33.0 (325 airgapped trials)},
+  url         = {https://faberlang.dev/papers/11-binary-is-the-documentation/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/10-autodiff-and-gradus/">← Paper 10: Autodiff (AIR) &amp; Gradus</a>
+    <a class="pager-next" href="/papers/">All technical papers →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/11-binary-is-the-documentation · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 11</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/for-agents/">For Agents</a>
+      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

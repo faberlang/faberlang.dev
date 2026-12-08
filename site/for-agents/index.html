@@ -60,8 +60,10 @@
     <p class="doc-lede">
       When an LLM writes C++, CUDA, or Python, it spends tokens working around implicit coercions, stale web
       documentation, and fragile CUDA or Python environments. Faber moves those checks into the compiler and
-      bundles version-matched documentation inside the CLI binary. Controlled pass@1 and convergence benchmarks
-      against Rust, Python, and Mojo are in preparation (<a href="/papers/#agentic-authoring">Papers 11 &amp; 12</a>).
+      bundles version-matched documentation inside the CLI binary. Across 325 airgapped Firecracker trials in
+      <a href="/papers/11-binary-is-the-documentation/"><strong>Paper 11</strong></a>, 25 models passed 163/250
+      (65.2%) zero-external-doc tasks (nine sweeping 10/10); cross-language authoring comparisons against Rust,
+      Python, and Mojo are tracked in <a href="/papers/#agentic-authoring">Paper 12</a>.
     </p>
   </section>
 
@@ -157,7 +159,7 @@
             <tr><th>Compact index</th><td><a href="/llms.txt">/llms.txt</a></td></tr>
             <tr><th>Web canon</th><td><a href="/agents/index.md">/agents/index.md</a></td></tr>
             <tr><th>Skill catalog</th><td><a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a></td></tr>
-            <tr><th>Empirical study</th><td><a href="/papers/#agentic-authoring">Papers 11 &amp; 12</a></td></tr>
+            <tr><th>Empirical study</th><td><a href="/papers/11-binary-is-the-documentation/">Paper 11</a> · <a href="/papers/#agentic-authoring">Paper 12</a></td></tr>
             <tr><th>Semiotics report</th><td><a href="/papers/03-lexical-semiotics/">Paper 03</a></td></tr>
           </tbody>
         </table>

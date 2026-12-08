@@ -5,11 +5,19 @@
   <link href="https://faberlang.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://faberlang.dev/" rel="alternate" type="text/html"/>
   <id>https://faberlang.dev/feed.xml</id>
-  <updated>2026-12-08T12:00:00Z</updated>
+  <updated>2026-12-08T15:20:00Z</updated>
   <author>
     <name>Faber Language Project</name>
     <uri>https://faberlang.dev/</uri>
   </author>
+
+  <entry>
+    <title>Paper 11 (Frozen): The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up</title>
+    <link href="https://faberlang.dev/papers/11-binary-is-the-documentation/"/>
+    <id>https://faberlang.dev/papers/11-binary-is-the-documentation/</id>
+    <updated>2026-12-08T15:20:00Z</updated>
+    <summary>Pinned empirical report on faber 1.33.0 across 325 airgapped Firecracker trials: 25 models × 10 zero-external-doc tasks (163/250 pass, 9 sweeping 10/10) and a hardened 4-arm matched ablation (23/25 full vs. 18/25 diagnostics-only).</summary>
+  </entry>
 
   <entry>
     <title>Paper 10: Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)</title>
