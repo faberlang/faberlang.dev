@@ -615,10 +615,18 @@ table.booktabs td:last-child { padding-right: 8px; }
 .td-sub {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 400;
   color: var(--faint);
   line-height: 1.4;
+}
+.td-sub a {
+  color: var(--faint);
+  text-decoration: none;
+}
+.td-sub a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* ---------- Notice / Callout Box (PDF Page 4) ---------- */

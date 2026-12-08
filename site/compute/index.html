@@ -177,52 +177,52 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
       <table class="booktabs">
         <thead>
           <tr>
-            <th>Demo &amp; Technical Brief</th>
-            <th>Scaling Ladder</th>
-            <th>Peak Measured Result (<code>loop</code> / <code>exec</code>)</th>
-            <th>Reference Baseline</th>
+            <th>Workload</th>
+            <th>Hardware</th>
+            <th>Measured (loop / exec)</th>
+            <th>vs. Baseline</th>
             <th class="td-right">Oracle</th>
           </tr>
         </thead>
         <tbody>
           <tr class="highlight">
             <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil (V2)</a>
-              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-nvlink-stencil-v2/b300-8x-nvlink-stencil-v2-deck.pdf">Technical brief (PDF)</a></span>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2"><strong>8× NVLink Stencil (V2)</strong></a>
+              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-nvlink-stencil-v2/b300-8x-nvlink-stencil-v2-deck.pdf">Brief PDF →</a></span>
             </td>
-            <td class="td-mono td-muted">M5 → 5070<br>→ 2× A100<br>→ 8× B300</td>
+            <td class="td-mono">M5 → 8× B300<span class="td-sub">via 5070, 2× A100</span></td>
             <td class="td-mono">2.691 / 2.951 ms<span class="td-sub">12.76 TB/s · 7.98× / 7.28×</span></td>
-            <td class="td-mono td-accent">101.2% / 92.3%<span class="td-sub">nvcc -O3</span></td>
+            <td class="td-mono td-accent">101.2% / 92.3%<span class="td-sub">vs. nvcc -O3</span></td>
             <td class="td-mono td-right td-ok">0.0 seam</td>
           </tr>
           <tr>
             <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">8× EXL3 Quantization</a>
-              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-exl3-quantization/b300-8x-exl3-quantization-deck.pdf">Technical brief (PDF)</a></span>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization"><strong>8× EXL3 Quantization</strong></a>
+              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-exl3-quantization/b300-8x-exl3-quantization-deck.pdf">Brief PDF →</a></span>
             </td>
-            <td class="td-mono td-muted">M1 → M5<br>→ 5070<br>→ 8× B300</td>
+            <td class="td-mono">M1 → 8× B300<span class="td-sub">via M5, 5070</span></td>
             <td class="td-mono">15.10 / 13.24 TB/s<span class="td-sub">3.85T params · 15.13 peak</span></td>
-            <td class="td-mono td-teal">101.5% / 89.0%<span class="td-sub">nvcc -O3</span></td>
+            <td class="td-mono td-teal">101.5% / 89.0%<span class="td-sub">vs. nvcc -O3</span></td>
             <td class="td-mono td-right td-ok">0 diff</td>
           </tr>
           <tr>
             <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Global Flood V2 (FP64)</a>
-              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-global-flood-v2/b300-global-flood-v2-deck.pdf">Technical brief (PDF)</a></span>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2"><strong>Global Flood V2 (FP64)</strong></a>
+              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-global-flood-v2/b300-global-flood-v2-deck.pdf">Brief PDF →</a></span>
             </td>
-            <td class="td-mono td-muted">M5 → 5070<br>→ A100<br>→ 1× B300</td>
-            <td class="td-mono">204.75 GB · 403.05M cells<span class="td-sub">750.8 Mcells/s (A100 exec)</span></td>
-            <td class="td-mono td-teal">4.52× torch.compile<span class="td-sub">A100 C4096 · −25 GB B300</span></td>
+            <td class="td-mono">M5 → 1× B300<span class="td-sub">via 5070, A100</span></td>
+            <td class="td-mono">204.75 GB · 403.05M cells<span class="td-sub">750.8 M/s exec (A100 C4096)</span></td>
+            <td class="td-mono td-teal">4.52×<span class="td-sub">vs. compile (A100) · −25 GB B300</span></td>
             <td class="td-mono td-right td-ok">0 ppb</td>
           </tr>
           <tr>
             <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">8× Tokamak Fusion</a>
-              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-fusion-containment/b300-8x-fusion-containment-deck.pdf">Technical brief (PDF)</a></span>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment"><strong>8× Tokamak Fusion</strong></a>
+              <span class="td-sub"><a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-fusion-containment/b300-8x-fusion-containment-deck.pdf">Brief PDF →</a></span>
             </td>
-            <td class="td-mono td-muted">M1 → M5<br>→ 5070<br>→ 8× B300</td>
+            <td class="td-mono">M1 → 8× B300<span class="td-sub">via M5, 5070</span></td>
             <td class="td-mono">1.70 TB f32 (52.43B)<span class="td-sub">1.12 TB f64 (16.78B)</span></td>
-            <td class="td-mono td-teal">99.05% / 96.4%<span class="td-sub">nvcc -O3 (busy / exec)</span></td>
+            <td class="td-mono td-teal">99.05% / 96.4%<span class="td-sub">vs. nvcc -O3 (busy / exec)</span></td>
             <td class="td-mono td-right td-ok">0 diff</td>
           </tr>
         </tbody>
