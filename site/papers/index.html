@@ -141,7 +141,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 05</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries</h3>
@@ -218,7 +218,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 10</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)</h3>
@@ -270,7 +270,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 04</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift</h3>
@@ -289,7 +289,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 07</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point</h3>
@@ -309,7 +309,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 08</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</h3>
@@ -328,7 +328,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 09</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State</h3>
@@ -357,7 +357,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 06</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">One Source, Many Targets: Cross-Target Performance, Codegen Complexity, and Semantic Fidelity</h3>
@@ -374,26 +374,32 @@
       </article>
     </div>
 
+    <p class="prose">
+      All built-in compilation targets below are already implemented in the Radix compiler; the table tracks the
+      forthcoming per-target evaluation papers.
+    </p>
+
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
           <tr>
-            <th>Report</th>
+            <th>#</th>
             <th>Target Backend</th>
-            <th>Reserved Scope</th>
-            <th class="td-right">Status</th>
+            <th>Reserved Report Scope</th>
+            <th>Backend</th>
+            <th class="td-right">Paper</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="td-mono">06-01</td><td><strong>Native Cranelift</strong> (<code>clif</code> / <code>clif-jit</code> / <code>fsh</code>)</td><td class="td-muted">MIR-to-native lowering, instant JIT scripting vs. AOT binaries, root arena runtime.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-02</td><td><strong>C</strong> (<code>c</code>)</td><td class="td-muted">HIR-to-C11 lowering avoiding C UB while preserving exact checked numerics and store policies.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-03</td><td><strong>Rust</strong> (<code>rust</code>)</td><td class="td-muted">Mapping three-tier acquisition and aliasing containers onto Rust's borrow checker without lifetimes.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-04</td><td><strong>Go</strong> (<code>go</code>)</td><td class="td-muted">GC and slice/map trade-offs behind cross-target timings and refusal boundaries.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-05</td><td><strong>TypeScript</strong> (<code>ts</code>)</td><td class="td-muted"><code>number</code>/<code>BigInt</code> exact-numeric emulation, V8 behavior, app vs. library emission.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-06</td><td><strong>Python</strong> (<code>python</code>)</td><td class="td-muted">Wrapper overhead of exact checked semantics vs. idiomatic CPython calibration.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-07</td><td><strong>Swift</strong> (<code>swift</code>)</td><td class="td-muted">External vs. internal parameter labels and ARC/value-type interaction.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-08</td><td><strong>WebAssembly</strong> (<code>wasm</code>)</td><td class="td-muted">Direct MIR-to-<code>.wasm</code> binary emission, linear-memory slices, and browser playground execution.</td><td class="td-mono td-right td-faint">Planned</td></tr>
-          <tr><td class="td-mono">06-09+</td><td><strong>External Plugins</strong> (<code>faber-emit-*</code>)</td><td class="td-muted">S-expression backend plugin protocol (WGSL, Haskell, Racket, domain targets).</td><td class="td-mono td-right td-faint">Planned</td></tr>
+          <tr><td class="td-mono">06-01</td><td><strong>Native Cranelift</strong> (<code>clif</code> / <code>clif-jit</code> / <code>fsh</code>)</td><td class="td-muted">MIR-to-native lowering, instant JIT scripting vs. AOT binaries, root arena runtime.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-02</td><td><strong>C</strong> (<code>c</code>)</td><td class="td-muted">HIR-to-C11 lowering avoiding C UB while preserving exact checked numerics and store policies.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-03</td><td><strong>Rust</strong> (<code>rust</code>)</td><td class="td-muted">Mapping three-tier acquisition and aliasing containers onto Rust's borrow checker without lifetimes.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-04</td><td><strong>Go</strong> (<code>go</code>)</td><td class="td-muted">GC and slice/map trade-offs behind cross-target timings and refusal boundaries.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-05</td><td><strong>TypeScript</strong> (<code>ts</code>)</td><td class="td-muted"><code>number</code>/<code>BigInt</code> exact-numeric emulation, V8 behavior, app vs. library emission.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-06</td><td><strong>Python</strong> (<code>python</code>)</td><td class="td-muted">Wrapper overhead of exact checked semantics vs. idiomatic CPython calibration.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-07</td><td><strong>Swift</strong> (<code>swift</code>)</td><td class="td-muted">External vs. internal parameter labels and ARC/value-type interaction.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-08</td><td><strong>WebAssembly</strong> (<code>wasm</code>)</td><td class="td-muted">Direct MIR-to-<code>.wasm</code> binary emission, linear-memory slices, and browser playground execution.</td><td class="td-mono td-ok">Implemented</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
+          <tr><td class="td-mono">06-09+</td><td><strong>External Plugins</strong> (<code>faber-emit-*</code>)</td><td class="td-muted">S-expression backend plugin protocol (WGSL, Haskell, Racket, domain targets).</td><td class="td-mono td-teal">Protocol</td><td class="td-mono td-right td-faint">Forthcoming</td></tr>
         </tbody>
       </table>
     </div>
@@ -410,7 +416,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 11</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">The Binary Is the Documentation: Self-Guided LLM Language Discovery and Ramp-Up</h3>
@@ -431,7 +437,7 @@
       <article class="paper-entry">
         <div>
           <span class="paper-num reserved">Paper 12</span>
-          <span class="paper-status reserved">Planned</span>
+          <span class="paper-status reserved">Paper forthcoming</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">Programming After the Keyboard: Comparative LLM Authoring and Human Diff-Review Evaluation</h3>
