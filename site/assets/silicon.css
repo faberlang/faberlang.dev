@@ -612,6 +612,14 @@ table.booktabs td:last-child { padding-right: 8px; }
 .td-muted { color: var(--muted); }
 .td-faint { color: var(--faint); }
 .td-right { text-align: right; }
+.td-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--faint);
+  line-height: 1.4;
+}
 
 /* ---------- Notice / Callout Box (PDF Page 4) ---------- */
 .notice {
