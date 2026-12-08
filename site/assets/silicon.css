@@ -231,6 +231,13 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.subbar-group {
+  display: flex;
+  align-items: center;
   gap: 14px;
   flex-wrap: wrap;
 }
@@ -249,16 +256,16 @@ textarea:focus-visible {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 6px 18px;
+  gap: 8px 24px;
   flex-wrap: wrap;
 }
 .subbar-links a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--muted);
   text-decoration: none;
-  font: 500 12.5px/1.2 var(--sans);
+  font: 500 12.5px/1.2 var(--mono);
   padding: 3px 6px;
   margin: -3px -6px;
   border-radius: 3px;
@@ -269,31 +276,32 @@ textarea:focus-visible {
   background: var(--accent-soft);
 }
 .subbar-icon {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   flex: 0 0 auto;
-  color: var(--faint);
-  transition: color 120ms ease;
+  color: var(--ink);
+  opacity: 0.78;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+.subbar-icon-hf {
+  width: 15px;
+  height: 15px;
 }
 .subbar-links a:hover .subbar-icon {
   color: var(--accent);
+  opacity: 1;
 }
-.subbar-name {
-  font-weight: 600;
-  color: var(--ink);
+.subbar-handle {
+  color: var(--muted);
   transition: color 120ms ease;
 }
-.subbar-links a:hover .subbar-name {
+.subbar-links a:hover .subbar-handle {
   color: var(--accent);
-}
-.subbar-meta {
-  font: 400 11.5px/1 var(--mono);
-  color: var(--faint);
 }
 .subbar-ext {
   font: 400 11px/1 var(--mono);
   color: var(--faint);
-  opacity: 0.7;
+  opacity: 0.65;
   transition: opacity 120ms ease, color 120ms ease;
 }
 .subbar-links a:hover .subbar-ext {
@@ -1424,8 +1432,9 @@ a.btn-secondary {
 }
 @media (max-width: 600px) {
   .topbar-in, .subbar-in, .doc, .site-foot { padding-left: 18px; padding-right: 18px; }
-  .subbar-label, .subbar-meta { display: none; }
+  .subbar-label, .subbar-ext { display: none; }
   .subbar-links { gap: 6px 14px; }
+  .subbar-links a { font-size: 11.5px; gap: 5px; }
   .metric-strip { grid-template-columns: 1fr; }
   .metric + .metric { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); }
   .paper-entry { grid-template-columns: 1fr; gap: 6px; }
