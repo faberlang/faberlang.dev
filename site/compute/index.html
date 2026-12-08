@@ -132,7 +132,7 @@
       15.13&nbsp;TB/s peak <code>loop_gpu</code> at <code>1M×80</code>; 0 mismatches). (b) Verified
       <code>faber 1.33.0</code> ratios vs. <code>nvcc -O3</code> (<code>loop/busy</code> and end-to-end
       <code>exec</code> co-equally) and <code>torch.compile</code> (<code>PyTorch 2.12.0+cu132</code>) from
-      <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 Rev. 2</a>.
+      <a href="/papers/01-single-source-gpu-scaling/">Paper 01 Rev. 2</a>.
     </figcaption>
   </figure>
 
@@ -140,7 +140,7 @@
   <section class="sec" aria-labelledby="c01">
     <div class="sec-title-row">
       <h2 class="sec-h" id="c01"><span class="sec-num">01</span> Single-flag hardware dispatch</h2>
-      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Read Paper 01 (PDF) →</a>
+      <a class="sec-meta" href="/papers/01-single-source-gpu-scaling/">Read Paper 01 →</a>
     </div>
     <p class="prose">
       Faber separates numerical kernels from device topology. The exact same <code>.fab</code> source runs on a
@@ -288,8 +288,8 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
             <tr><th>Demo archive</th><td><a href="https://github.com/faberlang/demos">github.com/faberlang/demos</a></td></tr>
             <tr><th>Gradus ML</th><td><a href="https://github.com/faberlang/gradus">github.com/faberlang/gradus</a></td></tr>
             <tr><th>Proof suite</th><td><a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a></td></tr>
-            <tr><th>Paper 01 (PDF)</th><td><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">01-single-source-gpu-scaling.pdf</a></td></tr>
-            <tr><th>Paper 05 &amp; 10 (Draft)</th><td><a href="https://faberlang.github.io/proof/papers/05-four-purpose-built-irs.pdf">Four IRs</a> · <a href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">AIR &amp; Gradus</a></td></tr>
+            <tr><th>Paper 01</th><td><a href="/papers/01-single-source-gpu-scaling/">Single-Source GPU Computing</a></td></tr>
+            <tr><th>Papers 05 &amp; 10</th><td><a href="/papers/05-four-purpose-built-irs/">Four IRs</a> · <a href="/papers/10-autodiff-and-gradus/">AIR &amp; Gradus</a></td></tr>
           </tbody>
         </table>
       </div>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 08: Local Static Facts — Faber</title>
+<meta name="description" content="Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, first-class &lt;via P&gt; policy generics, and unified clause-based iteration.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/08-local-static-facts/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 08: Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics">
+<meta property="og:description" content="Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, first-class &lt;via P&gt; policy generics, and unified clause-based iteration.">
+<meta property="og:url" content="https://faberlang.dev/papers/08-local-static-facts/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 08">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 08</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 08</span>
+      <span class="badge badge-draft">Draft</span>
+      <span>faber 1.33.0 · 2026-12-07</span>
+    </div>
+    <h1>Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</h1>
+    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">LaTeX &amp; source</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>Static safety for indexing, nullability, and compile-time specialization usually forces a binary choice: either rely on silent backend optimizers that offer no language-level contract when a check fails to disappear, or adopt a Satisfiability Modulo Theories (SMT)-backed refinement or dependent verifier that carries annotation burden and documented proof instability. We present the solver-free local static-fact layer of <strong>Faber</strong> (<code>faber 1.33.0</code>), which coordinates four language mechanisms around a deterministic, strictly intraprocedural dataflow pass.</p>
+          <p>Specifically, we detail: (1) unified flow-sensitive null/union narrowing and single-endpoint integer intervals with versioned container lengths and symbolic size-product equalities; (2) three-way explicit indexing (<code>xs[i]</code>, <code>xs.get(i)</code>, <code>xs.at(i)</code>) and <code>slice</code> contracts that discharge compile-time error handlers on the host and physically elide bounds checks and fault buffers in GPU device kernels; (3) first-class compile-time policy generics (<code>&lt;via P&gt;</code>) with definition-time closed-domain exhaustion and branch-free monomorphization inside a three-stratum generic parameter system (<code>Type</code>, <code>size</code>, <code>via</code>); and (4) a unified clause-based iteration grammar (<code>for</code>, <code>reduce</code>/<code>∑</code>, <code>scan</code>, <code>sort</code>) whose loop heads directly seed static bounds and narrowing facts.</p>
+          <p>Every cited diagnostic code, GPU Metal lowering receipt, TypeScript policy-specialization receipt, and runnable <code>.fab</code> listing in this report is verified live against <code>faber 1.33.0</code>. We state our boundaries plainly: the analysis is strictly intraprocedural, stores at most one lower and one upper endpoint per binding, conservatively invalidates list lengths across any non-read-only call (including <code>pure</code> user functions), does not eliminate host native Cranelift runtime bounds checks, and reports no wall-clock timing or corpus proof-coverage benchmarks in this report.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 08</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Paper 08 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">proof/papers/08</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction</li>
+        <li data-sec="02">Unified Flow-Sensitive Narrowing and Versioned Lengths</li>
+        <li data-sec="03">Three-Way Indexing, Contracts, and Device Proven Indexing</li>
+        <li data-sec="04">First-Class Policy Generics (<code>&lt;via P&gt;</code>)</li>
+        <li data-sec="05">Stratified Generics</li>
+        <li data-sec="06">Unified Clause-Based Iteration (<code>for</code>, <code>reduce</code>, <code>scan</code>, <code>sort</code>)</li>
+        <li data-sec="07">Related Work and Comparative Analysis</li>
+        <li data-sec="08">Threats to Validity, Limitations, and Conclusion</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper08,
+  title       = {Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 08},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/08-local-static-facts/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper08,
+  title       = {Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 08},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/08-local-static-facts/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/07-destination-owned-numerics/">← Paper 07: Destination-Owned Numerics</a>
+    <a class="pager-next" href="/papers/09-values-arenas-conversations/">Paper 09: Values, Arenas, and Conversations →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/08-local-static-facts · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 08</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

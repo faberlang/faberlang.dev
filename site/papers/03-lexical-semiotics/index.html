@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 03: One Sign, One Job — Faber</title>
+<meta name="description" content="Front-end design report covering Faber&#x27;s partition of universal mathematical glyphs and strictly positional keywords across thirteen reader locales, verified by a 226-keyword slot census.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/03-lexical-semiotics/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 03: One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber">
+<meta property="og:description" content="Front-end design report covering Faber&#x27;s partition of universal mathematical glyphs and strictly positional keywords across thirteen reader locales, verified by a 226-keyword slot census.">
+<meta property="og:url" content="https://faberlang.dev/papers/03-lexical-semiotics/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 03">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 03</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 03</span>
+      <span class="badge badge-draft">Draft</span>
+      <span>faber 1.33.0 · 2026-12-07</span>
+    </div>
+    <h1>One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber</h1>
+    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">LaTeX &amp; source</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>Classical programming languages multiplex a small 7-bit ASCII punctuation alphabet across incompatible syntactic roles: <code>&lt;</code> denotes both less-than and generic delimiters, <code>=</code> serves both compile-time definition and runtime assignment, <code>_</code> marks both type inference and discarded bindings, and globally reserved English keywords collide with ordinary names and future syntax additions. We present the lexical and front-end surface architecture of <strong>Faber</strong> (<code>faber 1.33.0</code>), built around a post-keyboard design hypothesis that partitions concrete syntax between universal mathematical and engineering glyphs for structural operators and strictly positional words with zero globally reserved lexer tokens across thirteen reader locale packs.</p>
+          <p>Combining this sign partition with type-first declarations, disjoint inference (<code>_</code>) and name-discard (<code>?</code>) holes, call-site echoing across six mandatory modifiers (<code>mut</code>, <code>copy</code>, <code>own</code>, <code>axis</code>, <code>size</code>, <code>via</code>) plus optional <code>ref</code>, braced semicolon-free statements, and pre-lexed <code>+++</code> multi-section files eliminates canonical ASCII lexer-parser hazards (<code>&lt;...&gt;</code> vs. comparisons, <code>0..5</code> vs. member access, <code>=</code> vs. <code>==</code>) and makes individual diffs locally legible.</p>
+          <p>We report an exhaustive 226-keyword slot census (226/226 passing in local, parameter, and field declarations alongside 8 value-read and 16 call-head exceptions, including a confirmed localization defect on <code>only</code>), document scoped multi-role operators (including <code>/</code> for division vs. regex literals), specify same-line boundaries and cross-line postfix capture, and state our boundaries plainly: no shipped IDE glyph-input plugin and no empirical human or LLM productivity measurements in this report.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 03</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">proof/papers/03</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction: The Lexical Tax of Legacy ASCII Grammars</li>
+        <li data-sec="02">Sign Partition: Universal Glyphs vs. Localized Words</li>
+        <li data-sec="03">Zero Global Reserved Keywords: Positional Slot Claiming</li>
+        <li data-sec="04">Disjoint Holes (<code>_</code>, <code>?</code>) and Call-Site Echoing</li>
+        <li data-sec="05">Braced Semicolon-Free Syntax and <code>+++</code> Multi-Section Files</li>
+        <li data-sec="06">Fail-Closed Diagnostics and Honest Ergonomic Trade-Offs</li>
+        <li data-sec="07">Related Work and Lineage</li>
+        <li data-sec="08">Conclusion and Artifact Provenance</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper03,
+  title       = {One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 03},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/03-lexical-semiotics/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper03,
+  title       = {One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 03},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/03-lexical-semiotics/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/01-single-source-gpu-scaling/">← Paper 01: Single-Source GPU Computing</a>
+    <a class="pager-next" href="/papers/04-sealed-locales/">Paper 04: Thirteen Sealed Locales →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/03-lexical-semiotics · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 03</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 10: Autodiff (AIR) &amp; Gradus — Faber</title>
+<meta name="description" content="Tape-free reverse-mode VJP synthesis in pure-functional AIR, pre-emission-validated StableHLO export, and the compiler-vs.-library boundary across Gradus&#x27;s 120 pure-Faber ML modules and 30 quantization codecs.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/papers/10-autodiff-and-gradus/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper 10: Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)">
+<meta property="og:description" content="Tape-free reverse-mode VJP synthesis in pure-functional AIR, pre-emission-validated StableHLO export, and the compiler-vs.-library boundary across Gradus&#x27;s 120 pure-Faber ML modules and 30 quantization codecs.">
+<meta property="og:url" content="https://faberlang.dev/papers/10-autodiff-and-gradus/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)">
+<meta name="citation_author" content="Faber Language Project">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_technical_report_institution" content="Faber Language Project">
+<meta name="citation_technical_report_number" content="Faber Technical Paper 10">
+<meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Paper 10</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/" aria-current="page">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="paper-hero">
+    <p class="paper-crumb"><a href="/papers/">← Technical papers</a></p>
+    <div class="paper-hero-meta">
+      <span class="paper-hero-id">Faber Technical Paper 10</span>
+      <span class="badge badge-draft">Draft</span>
+      <span>faber 1.33.0 · 2026-12-07</span>
+    </div>
+    <h1>Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)</h1>
+    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <div class="paper-actions">
+      <a class="btn-primary" href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">Read PDF ↗</a>
+      <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/10-autodiff-and-gradus">LaTeX &amp; source</a>
+        <a class="btn-secondary" href="https://github.com/faberlang/gradus">Gradus Library</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abstract-h">
+    <div class="split-60-40">
+      <div class="paper-abstract-col">
+        <h2 class="sec-h" id="abstract-h">Abstract</h2>
+        <div class="paper-abstract-body">
+          <p>Machine-learning stacks commonly face a two-language split: reverse-mode automatic differentiation (AD) either records a dynamic runtime tape in a host scripting language or differentiates low-level mutating compiler intermediate representation (IR) via shadow-memory alias analysis, while low-bit weight quantization formats accumulate inside C, C++, and CUDA foreign-function interface (FFI) libraries outside the host type checker. We present the differentiable machine-learning architecture of <strong>Faber</strong> (<code>faber 1.33.0</code>) and its standalone public ML library <strong>Gradus</strong>, which draws a strict boundary between compiler-owned functional AD and library-owned ML semantics and quantization codecs.</p>
+          <p>In the Faber compiler, checked pure tensor functions marked <code>@ faber { lane = "air" }</code> lower into <strong>AIR</strong> (the Autodiff IR), a pure-functional static single assignment (SSA) graph positioned <em>between</em> high-level IR (HIR) and mid-level IR (MIR). Reverse-mode vector-Jacobian product (VJP) synthesis transforms 41 of AIR's 47 tensor operations into tape-free companions via compile-time forward replay and a uniform positional application binary interface (ABI) supporting scalar, tensor, and nested record gradients. Synthesized companions lower directly through the AIR-to-MIR bridge to Cranelift execution and MIR-backed targets, or emit pre-emission-validated StableHLO MLIR via <code>faber emit -t stablehlo</code> across 40 tensor operations and 13 MLIR element types.</p>
+          <p>Outside the compiler, Gradus comprises 120 library modules (plus 14 test modules) with zero standard-library imports, zero FFI bindings, and 784 device <code>kernel</code> declarations. We document Gradus's split between compiler-synthesized companions (five across two modules) and hand-authored backward kernels (13 modules plus host backward orchestration), and audit all 30 pure-Faber quantization modules across eight format families (GGML legacy, K-quant, I-quant, ternary, Open Compute Project / NVFP4 microscaling, group-affine, EXL3 trellis, and quantization-aware training). Four runnable programs and 38 live <code>faber 1.33.0</code> probes (29 refusal/trap, 4 numeric-primitive guardrail, and 5 behavior probes) verify all contracts, while stating our boundaries plainly: no wall-clock benchmarks, no external <code>stablehlo-opt</code> verification or XLA execution, no higher-order AD or dynamic control flow in AIR, and transparent reporting of blocked tests and release-binary quirks.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="kv-head">Publication details</h2>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Series</th><td>Paper 10</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
+            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
+            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Author</th><td>Faber Language Project</td></tr>
+            <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">Paper 10 PDF ↗</a></td></tr>
+            <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/10-autodiff-and-gradus">proof/papers/10</a></td></tr>
+            <tr><th>Gradus Library</th><td><a href="https://github.com/faberlang/gradus">faberlang/gradus</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contents-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="contents-h">Contents</h2>
+      <a class="sec-meta" href="https://faberlang.github.io/proof/papers/10-autodiff-and-gradus.pdf">Open full PDF →</a>
+    </div>
+    <ol class="paper-toc">
+        <li data-sec="01">Introduction</li>
+        <li data-sec="02">AIR Graph Model and Compile-Time VJP Synthesis</li>
+        <li data-sec="03">Pre-Emission-Validated StableHLO Export and Fail-Closed Diagnostics</li>
+        <li data-sec="04">The Compiler-vs.-Library Boundary in Gradus</li>
+        <li data-sec="05">Pure-Faber Low-Bit Quantization in Gradus</li>
+        <li data-sec="06">Limitations, Unshipped Paths, and Threats to Validity</li>
+        <li data-sec="07">Related Work</li>
+        <li data-sec="08">Conclusion</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cite-h">
+    <h2 class="sec-h" id="cite-h">Citation</h2>
+    <div class="code-block secondary">
+      <div class="code-head">
+        <span class="code-title">BibTeX</span>
+        <div class="code-right">
+          <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper10,
+  title       = {Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 10},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/10-autodiff-and-gradus/}
+}">Copy</button>
+        </div>
+      </div>
+<pre class="code-pre"><code>@techreport{faber2026paper10,
+  title       = {Compile-Time Reverse-Mode Autodiff (AIR) and Pure-Faber Quantized ML (Gradus)},
+  author      = {{Faber Language Project}},
+  institution = {Faber Language Project},
+  number      = {Faber Technical Paper 10},
+  year        = {2026},
+  month       = {dec},
+  note        = {Working draft, verified on faber 1.33.0},
+  url         = {https://faberlang.dev/papers/10-autodiff-and-gradus/}
+}</code></pre>
+    </div>
+  </section>
+
+  <nav class="paper-pager" aria-label="Paper series navigation">
+    <a href="/papers/09-values-arenas-conversations/">← Paper 09: Values, Arenas, and Conversations</a>
+    <a class="pager-next" href="/papers/">All technical papers →</a>
+  </nav>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/papers/10-autodiff-and-gradus · MIT OR Apache-2.0</span>
+    <span>Faber Technical Paper 10</span>
+    <div class="foot-links">
+      <a href="/papers/">All papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
