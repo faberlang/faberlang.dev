@@ -39,7 +39,8 @@ binary alongside both the `faber` link (managed by `faber update` and
 `faber versions`) and the `fsh -> faber` script-runner symlink:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/faberlang/faber/4d2996b85b6667dc6f27c67eba90667b49c4f5f7/install.sh \
+  | sh -s -- --version 1.33.0
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version
 faber explain E0877
@@ -133,12 +134,11 @@ faber check "$tmp/hello.fab"
 faber run "$tmp/hello.fab"
 ```
 
-You can also run one-liners directly through `fsh` (`faber shell`) on the
-Cranelift JIT:
+You can also evaluate an inline program directly through `fsh` (`faber shell`) on the
+Cranelift JIT (Faber is semicolon-free, so separate lines with `\n`):
 
 ```bash
-fsh -c 'import from "norma:console"; console.print("Hello, world!")'
-fsh -e 'import from "norma:console"; main { console.print("Hello, world!") }'
+fsh -e $'import from "norma:console"\nmain { console.print("Hello, world!") }'
 ```
 
 `faber run` prints `Hello, world!`. The install is done when `faber --version`
