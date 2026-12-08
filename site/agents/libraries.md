@@ -27,7 +27,7 @@ faber doc norma:text     # render exported declarations and doc comments for nor
 faber doc norma:console  # print, write_line, read_line, out / err sinks, TTY helpers
 ```
 
-The 28 top-level `norma:*` modules in Faber 1.32.0:
+The 28 top-level `norma:*` modules in Faber 1.33.0:
 
 - **I/O, system, and concurrency:** `console`, `fault`, `fs` (`fs/path`), `machine`, `process`, `time`
 - **Networking and web:** `http` (`chunked`, `client`, `headers`, `request`, `response`, `server`, `sse`), `net` (`connection`, `endpoint`, `listener`), `websocket`

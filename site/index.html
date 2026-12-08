@@ -68,12 +68,12 @@
     <div class="metric">
       <span class="metric-val">101.2%</span>
       <span class="metric-label">of <code>nvcc -O3</code> (8× B300)</span>
-      <span class="metric-sub">797.9 Gcells/s · 12.77 TB/s · 2.69 ms/step</span>
+      <span class="metric-sub">2.691 ms loop · 2.951 ms exec · 12.76 TB/s</span>
     </div>
     <div class="metric">
-      <span class="metric-val">7.97×</span>
+      <span class="metric-val">7.98×</span>
       <span class="metric-label">NVLink pod scaling</span>
-      <span class="metric-sub">99.6% efficiency across 8× B300 (NV18)</span>
+      <span class="metric-sub">99.7% kernel eff. across 8× B300 (7.28× exec)</span>
     </div>
     <div class="metric">
       <span class="metric-val">~30 MB</span>
@@ -118,7 +118,7 @@
         <h3 class="kv-head">Toolchain and provenance</h3>
         <table class="kv-table">
           <tbody>
-            <tr><th>Release</th><td>faber 1.32.0</td></tr>
+            <tr><th>Release</th><td>faber 1.33.0</td></tr>
             <tr><th>Binary size</th><td>~30 MB (SHA-256)</td></tr>
             <tr><th>Platforms</th><td>macOS arm64 · Linux x64</td></tr>
             <tr><th>Host execution</th><td>Cranelift JIT &amp; AOT</td></tr>
@@ -351,47 +351,60 @@
     <p class="prose">
       Every published benchmark is frozen in <a href="https://github.com/faberlang/demos">faberlang/demos</a> with
       pinned <code>.fab</code> source, SHA-256 toolchain provenance, raw <code>faber --stats-file</code> JSON
-      telemetry, exact mathematical oracles, and metered cloud costs.
+      receipts (<code>faber 1.33.0</code>, Paper 01 Rev. 2), co-equal isolated kernel (<code>loop_gpu</code>) and
+      end-to-end (<code>exec</code>) timings, exact mathematical oracles, and 4-page Technical Brief PDFs.
     </p>
 
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
           <tr>
-            <th>Workload</th>
+            <th>Workload &amp; Brief</th>
             <th>Hardware</th>
-            <th>Measured Result</th>
+            <th>Measured Result (<code>loop</code> / <code>exec</code>)</th>
             <th>Reference Baseline</th>
             <th class="td-right">Oracle</th>
           </tr>
         </thead>
         <tbody>
           <tr class="highlight">
-            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil (V2)</a></td>
+            <td>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil (V2)</a>
+              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-nvlink-stencil-v2/b300-8x-nvlink-stencil-v2-deck.pdf">PDF</a>
+            </td>
             <td class="td-mono td-muted">8× B300 SXM6 (NV18)</td>
-            <td class="td-mono">2.69 ms/step · 12.77 TB/s · 7.97×</td>
-            <td class="td-mono td-accent">101.15% of nvcc -O3</td>
+            <td class="td-mono">2.691 / 2.951 ms · 12.76 TB/s · 7.98×</td>
+            <td class="td-mono td-accent">101.2% / 92.3% nvcc -O3</td>
             <td class="td-mono td-right td-ok">0.0 seam err</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">EXL3 4-bit Quantization</a></td>
-            <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
-            <td class="td-mono">15.11 TB/s · 3.85T live params</td>
-            <td class="td-mono td-teal">101.4% of nvcc -O3</td>
+            <td>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">EXL3 4-bit Quantization</a>
+              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-exl3-quantization/b300-8x-exl3-quantization-deck.pdf">PDF</a>
+            </td>
+            <td class="td-mono td-muted">M1 → 8× B300 (2.31 TB)</td>
+            <td class="td-mono">15.13 / 13.24 TB/s · 3.85T params</td>
+            <td class="td-mono td-teal">101.6% / 89.0% nvcc -O3</td>
             <td class="td-mono td-right td-ok">0 mismatches</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Whole-Earth FP64 Flood (V2)</a></td>
-            <td class="td-mono td-muted">1× B300 (288 GB)</td>
-            <td class="td-mono">204.75 GB · 403M cells · 223.6M/s</td>
-            <td class="td-mono td-teal">1.52× torch.compile</td>
+            <td>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Whole-Earth FP64 Flood (V2)</a>
+              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-global-flood-v2/b300-global-flood-v2-deck.pdf">PDF</a>
+            </td>
+            <td class="td-mono td-muted">A100 → 1× B300 (288 GB)</td>
+            <td class="td-mono">204.75 GB · 403.05M cells · 750.8M/s (A100)</td>
+            <td class="td-mono td-teal">4.57× torch.compile (A100)</td>
             <td class="td-mono td-right td-ok">0 ppb mass</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">3D Tokamak Containment</a></td>
-            <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
-            <td class="td-mono">1.70 TB f32 (52.43B particles)</td>
-            <td class="td-mono td-teal">91.8–100.2% nvcc -O3</td>
+            <td>
+              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">3D Tokamak Containment</a>
+              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-fusion-containment/b300-8x-fusion-containment-deck.pdf">PDF</a>
+            </td>
+            <td class="td-mono td-muted">M1 → 8× B300 (2.31 TB)</td>
+            <td class="td-mono">1.70 TB f32 (52.43B) · 1.12 TB f64</td>
+            <td class="td-mono td-teal">99.05% busy / 96.4% exec nvcc</td>
             <td class="td-mono td-right td-ok">0 mismatches</td>
           </tr>
         </tbody>
@@ -436,7 +449,7 @@
                 Empirical evaluation vs. CUDA C++, ExLlamaV3 &amp; PyTorch · <a href="https://github.com/faberlang/demos">github.com/faberlang/demos</a>
               </div>
             </td>
-            <td class="td-mono td-teal">Published</td>
+            <td class="td-mono td-teal">Rev 2</td>
             <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
           </tr>
           <tr>
@@ -510,7 +523,7 @@
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.dev · MIT OR Apache-2.0</span>
-    <span>faber 1.32.0 · Designed by Ian Zepp</span>
+    <span>faber 1.33.0 · Designed by Ian Zepp</span>
     <div class="foot-links">
       <a href="/compute/">Compute</a>
       <a href="/papers/">Papers</a>
