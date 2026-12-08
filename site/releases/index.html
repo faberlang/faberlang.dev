@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases &amp; Changelogs — Faber</title>
+<meta name="description" content="Latest Faber compiler release, SHA-256-verified prebuilt binaries for macOS arm64 and Linux x64, and the complete release history with links to every public changelog.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/releases/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Releases &amp; Changelogs — Faber">
+<meta property="og:description" content="Latest Faber release, SHA-256 binary downloads, and exhaustive history of every public release and changelog.">
+<meta property="og:url" content="https://faberlang.dev/releases/">
+<meta property="og:image" content="https://faberlang.dev/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.dev/assets/og-card.png">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Releases &amp; changelogs</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/start/">Get Started</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <section class="doc-head">
+    <p class="doc-kicker">Release cadence &amp; binary archive</p>
+    <h1>Every public Faber release, binary, and changelog.</h1>
+    <p class="doc-lede">
+      Prebuilt SHA-256-verified binaries for macOS arm64 and Linux x64, along with comprehensive per-release
+      technical changelogs, are published on
+      <a href="https://github.com/faberlang/releases"><code>faberlang/releases</code></a>. Looking for a 60-second
+      walkthrough or agent setup? Start at <a href="/start/"><strong>Get Started</strong></a>.
+    </p>
+  </section>
+
+<!-- BEGIN:METRICS -->
+  <div class="metric-strip" aria-label="Release summary">
+    <div class="metric">
+      <span class="metric-val">v1.34.0</span>
+      <span class="metric-label">Latest release</span>
+      <span class="metric-sub">December 8, 2026</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">32</span>
+      <span class="metric-label">Faber 1.x releases</span>
+      <span class="metric-sub">2026-07-17 → 2026-12-08</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">81,424</span>
+      <span class="metric-label">Words of 1.x notes</span>
+      <span class="metric-sub">Full technical changelogs</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">75</span>
+      <span class="metric-label">Total tagged builds</span>
+      <span class="metric-sub">1.x + 43 pre-1.0 archive</span>
+    </div>
+  </div>
+<!-- END:METRICS -->
+
+  <!-- 01: Latest Release -->
+  <section class="sec" aria-labelledby="r01">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="r01"><span class="sec-num">01</span> Latest release</h2>
+      <a class="sec-meta" href="/start/">Onboarding &amp; CLI guide →</a>
+    </div>
+<!-- BEGIN:LATEST_RELEASE -->
+    <div class="split-60-40">
+      <div>
+        <div class="rel-latest-head">
+          <span class="badge badge-living">Latest · faber 1.34.0</span>
+          <span class="sec-meta">December 8, 2026</span>
+        </div>
+        <p class="prose" style="margin-top:10px;">Faber 1.34 updates the Faber skills documentation to list all 13 embedded locale packs.</p>
+        <div class="paper-actions" style="margin-top:14px;">
+          <a class="btn-primary" href="https://github.com/faberlang/releases/releases/tag/faber-v1.34.0">Release notes &amp; assets ↗</a>
+          <a class="btn-secondary" href="/start/">Full install &amp; onboarding guide →</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="kv-head">Direct archives (<code>faber-v1.34.0</code>)</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>macOS arm64</th><td><a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz">.tar.gz (44.9 MiB)</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz.sha256">SHA-256</a></td></tr>
+            <tr><th>Linux x64</th><td><a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz">.tar.gz (51.5 MiB)</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz.sha256">SHA-256</a></td></tr>
+            <tr><th>Release notes</th><td><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.34.0">faber-v1.34.0 (139 words) ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="code-block" data-tab-group style="margin-top:6px;">
+      <div class="code-head">
+        <span class="code-title">Install <code>faber 1.34.0</code></span>
+        <div class="code-right">
+          <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>
+          <div class="tab-strip" role="tablist" aria-label="Install method">
+            <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="rel-sh" data-cmd-note="Downloads, verifies SHA-256, installs into ~/.faber/bin">Shell script</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="rel-brew" data-cmd-note="Homebrew tap for macOS arm64 &amp; Linux x64">Homebrew</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="rel-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>
+          </div>
+        </div>
+      </div>
+
+<pre class="code-pre" data-tab-panel="rel-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/4d2996b85b6667dc6f27c67eba90667b49c4f5f7/install.sh \
+  | sh -s -- --version 1.34.0
+export PATH="$HOME/.faber/bin:$PATH"
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="rel-brew" hidden><code>brew install faberlang/tap/faber
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="rel-pkg" hidden><code><span class="tok-cm"># npm (exposes faber and fsh)</span>
+npm install -g faberlang
+
+<span class="tok-cm"># PyPI / uv</span>
+uvx faberlang --version
+
+<span class="tok-cm"># Cargo binstall</span>
+cargo binstall faber</code></pre>
+    </div>
+<!-- END:LATEST_RELEASE -->
+  </section>
+
+  <!-- 02: Exhaustive Faber 1.x History -->
+  <section class="sec" aria-labelledby="r02">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="r02"><span class="sec-num">02</span> Faber 1.x release history</h2>
+      <span class="sec-meta"><!-- BEGIN:HISTORY_COUNT -->32 releases<!-- END:HISTORY_COUNT --> · newest first · <a href="https://github.com/faberlang/releases">faberlang/releases ↗</a></span>
+    </div>
+    <p class="prose">
+      Minor versions in the <code>1.x</code> line ship on a rapid cadence while syntax, diagnostics, and GPU routes
+      are exercised on real workloads (see <a href="/about/">Licensing &amp; roadmap to 2.0</a>). Every entry below
+      links to its full GitHub release notes and SHA-256-verified binaries.
+    </p>
+<!-- BEGIN:RELEASES_TABLE -->
+    <div class="table-wrap">
+      <table class="booktabs rel-table">
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Date</th>
+            <th>Highlights</th>
+            <th class="td-right">Notes &amp; Binaries</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="td-mono td-accent"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.34.0">v1.34.0</a></td>
+            <td class="td-mono td-muted">2026-12-08</td>
+            <td class="rel-summary">Faber 1.34 updates the Faber skills documentation to list all 13 embedded locale packs.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.34.0">Release notes ↗</a>
+              <span class="td-sub">139 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.33.0">v1.33.0</a></td>
+            <td class="td-mono td-muted">2026-12-07</td>
+            <td class="rel-summary">Faber 1.33 adds KIR lowering for indexed gathers and ordered scatters, preserves lazy block-scaled contractions and differentiates tensor permutations and axis log-sum-exp.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.33.0">Release notes ↗</a>
+              <span class="td-sub">6,138 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.33.0/faber-v1.33.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.32.0">v1.32.0</a></td>
+            <td class="td-mono td-muted">2026-12-05</td>
+            <td class="rel-summary">Faber 1.32 expands complex tensor support on the Cranelift CPU lane, adds native StableHLO indexed operations and reductions, extends range-led reductions across MIR targets, and extracts supported host list…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.32.0">Release notes ↗</a>
+              <span class="td-sub">3,294 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.32.0/faber-v1.32.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.32.0/faber-v1.32.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.31.0">v1.31.0</a></td>
+            <td class="td-mono td-muted">2026-12-04</td>
+            <td class="rel-summary">Faber 1.31 adds cooperative thread group loops to device dispatch, indexed tensor gather and scatter on the Cranelift CPU lane, resident transpose handling for matrix products, list bisect and position…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.31.0">Release notes ↗</a>
+              <span class="td-sub">1,473 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.31.0/faber-v1.31.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.31.0/faber-v1.31.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.31.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.30.0">v1.30.0</a></td>
+            <td class="td-mono td-muted">2026-12-03</td>
+            <td class="rel-summary">Faber 1.30 adds wide static integer and bit types, float classification and activation methods, decimal square roots, exact-value integer equality, and copy markers on array elements and spreads.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.30.0">Release notes ↗</a>
+              <span class="td-sub">3,263 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.30.0/faber-v1.30.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.30.0/faber-v1.30.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.30.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.29.0">v1.29.0</a></td>
+            <td class="td-mono td-muted">2026-12-02</td>
+            <td class="rel-summary">Faber 1.29 adds grouped switch case values, loop stop guards, compile-time policy dispatch and inference, parameterized raw-bits and fixed-point decimal types, set and range inclusion and shaped comparison…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.29.0">Release notes ↗</a>
+              <span class="td-sub">5,177 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.29.0/faber-v1.29.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.29.0/faber-v1.29.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.29.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.28.0">v1.28.0</a></td>
+            <td class="td-mono td-muted">2026-12-01</td>
+            <td class="rel-summary">Faber 1.28 connects type checking for carried reductions, strengthens read-only and bounded-reference checks, validates computed integer widths, and adds scalar aggregate equality and elementwise equality…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.28.0">Release notes ↗</a>
+              <span class="td-sub">3,111 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.28.0/faber-v1.28.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.28.0/faber-v1.28.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.28.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.27.0">v1.27.0</a></td>
+            <td class="td-mono td-muted">2026-11-30</td>
+            <td class="rel-summary">Faber 1.27 adds a first-class scalar <code>complex&lt;T&gt;</code> type with <code>cf32</code> and <code>cf64</code> sugar, character classification methods, sized byte-list views, policy generic defaults and host unbounded loops.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.27.0">Release notes ↗</a>
+              <span class="td-sub">5,105 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.27.0/faber-v1.27.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.27.0/faber-v1.27.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.27.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.26.0">v1.26.0</a></td>
+            <td class="td-mono td-muted">2026-11-29</td>
+            <td class="rel-summary">Faber 1.26 extends conversion tails to iteration, scan and reduction binders, standardizes async, lockstep and carried-reduction syntax, adds parameterized binary floats and compile-time policy generics…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.26.0">Release notes ↗</a>
+              <span class="td-sub">5,395 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.26.0/faber-v1.26.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.26.0/faber-v1.26.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.25.0">v1.25.0</a></td>
+            <td class="td-mono td-muted">2026-11-28</td>
+            <td class="rel-summary">Faber 1.25 admits grouped single-axis <code>argmin</code> and <code>argmax</code> on the host and Rust route, and lockstep reduction walks over independent tensors of one shape.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.25.0">Release notes ↗</a>
+              <span class="td-sub">8,953 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.25.0/faber-v1.25.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.25.0/faber-v1.25.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.25.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.24.0">v1.24.0</a></td>
+            <td class="td-mono td-muted">2026-11-24</td>
+            <td class="rel-summary">Faber 1.24 adds four math prefix words, <code>exp</code>, <code>ln</code>, <code>abs</code> and <code>sigmoid</code>, and a rule for a binding that shares a math word&#x27;s spelling.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.24.0">Release notes ↗</a>
+              <span class="td-sub">2,298 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.24.0/faber-v1.24.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.24.0/faber-v1.24.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.24.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.19.1">v1.19.1</a></td>
+            <td class="td-mono td-muted">2026-11-09</td>
+            <td class="rel-summary">Faber 1.19.1 is a patch release. It prints <code>u64</code> values above 2⁶³ correctly on <code>--device cpu</code>, which was a known issue in 1.19.0, and it fixes a MIR validation failure on methods with an immutable <code>ref</code>…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.19.1">Release notes ↗</a>
+              <span class="td-sub">275 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.19.1/faber-v1.19.1-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.19.1/faber-v1.19.1-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.19.1">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.19.0">v1.19.0</a></td>
+            <td class="td-mono td-muted">2026-11-08</td>
+            <td class="rel-summary">Faber 1.19 follows 1.18 with a sectioned source file: one <code>.fab</code> file can now hold its program, its tests and the input and output a test run expects.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.19.0">Release notes ↗</a>
+              <span class="td-sub">2,251 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.19.0/faber-v1.19.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.19.0/faber-v1.19.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.19.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.18.1">v1.18.1</a></td>
+            <td class="td-mono td-muted">2026-10-31</td>
+            <td class="rel-summary">Faber 1.18.1 is a patch release. It fixes Norma imports on an installed <code>faber</code>, a load failure on <code>.fhirpkg</code> artifacts and a Cranelift failure on Linux, and it brings the public source up to date.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.18.1">Release notes ↗</a>
+              <span class="td-sub">487 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.18.1/faber-v1.18.1-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.18.1/faber-v1.18.1-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.18.1">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.18.0">v1.18.0</a></td>
+            <td class="td-mono td-muted">2026-10-31</td>
+            <td class="rel-summary">Faber 1.18 follows 1.17 with a new kernel declaration form, a compile-time refusal for copying resources and a faster default engine: a plain <code>faber run</code> now compiles in memory with Cranelift and falls back…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.18.0">Release notes ↗</a>
+              <span class="td-sub">3,514 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.18.0/faber-v1.18.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.18.0/faber-v1.18.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.17.0">v1.17.0</a></td>
+            <td class="td-mono td-muted">2026-10-29</td>
+            <td class="rel-summary">Faber 1.17 follows 1.16 with list size ranges, ranged integer stores and more device execution.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.17.0">Release notes ↗</a>
+              <span class="td-sub">4,969 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.17.0/faber-v1.17.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.17.0/faber-v1.17.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.17.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.16.0">v1.16.0</a></td>
+            <td class="td-mono td-muted">2026-10-23</td>
+            <td class="rel-summary">Faber 1.16 follows 1.15.2 with a few new language forms and a long run of correctness fixes.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.16.0">Release notes ↗</a>
+              <span class="td-sub">1,873 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.16.0/faber-v1.16.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.16.0/faber-v1.16.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.16.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.15.2">v1.15.2</a></td>
+            <td class="td-mono td-muted">2026-10-21</td>
+            <td class="rel-summary">Faber 1.15.2 is a patch release. It fixes the <code>llvm-host</code> target in the released binary and makes its errors say what went wrong.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.15.2">Release notes ↗</a>
+              <span class="td-sub">372 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.15.2/faber-v1.15.2-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.15.2/faber-v1.15.2-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.15.2">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.15.1">v1.15.1</a></td>
+            <td class="td-mono td-muted">2026-10-21</td>
+            <td class="rel-summary">Faber 1.15 follows 1.14 with a smaller language surface and a large correctness sweep.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.15.1">Release notes ↗</a>
+              <span class="td-sub">1,173 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.15.1/faber-v1.15.1-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.15.1/faber-v1.15.1-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.15.1">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.14.0">v1.14.0</a></td>
+            <td class="td-mono td-muted">2026-10-16</td>
+            <td class="rel-summary">Faber 1.14 is the first release after the source went public.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.14.0">Release notes ↗</a>
+              <span class="td-sub">4,255 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.14.0/faber-v1.14.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.14.0/faber-v1.14.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.14.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.13.0">v1.13.0</a></td>
+            <td class="td-mono td-muted">2026-10-12</td>
+            <td class="rel-summary">Faber 1.13 turns the device route on: <code>faber run</code> can now execute <code>@ kernel</code> functions on the CPU and on Metal, with loops, reductions, run-time shapes and fault delivery, all in-process.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.13.0">Release notes ↗</a>
+              <span class="td-sub">3,307 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.13.0/faber-v1.13.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.13.0/faber-v1.13.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.12.0">v1.12.0</a></td>
+            <td class="td-mono td-muted">2026-10-02</td>
+            <td class="rel-summary">Faber 1.12 adds text processing and a cleaner set of operators to the language, and it changes what generated code looks like.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.12.0">Release notes ↗</a>
+              <span class="td-sub">4,644 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.12.0/faber-v1.12.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.12.0/faber-v1.12.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.12.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.11.0">v1.11.0</a></td>
+            <td class="td-mono td-muted">2026-10-02</td>
+            <td class="rel-summary">Faber 1.11 is a large language step. Since 1.10.0 (2 September 2026) the language-decisions work landed: numbers now state their overflow policy in the type, the unbounded integer <code>inf</code> exists, failure…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.11.0">Release notes ↗</a>
+              <span class="td-sub">3,111 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.11.0/faber-v1.11.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.11.0/faber-v1.11.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.11.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.8.0">v1.8.0</a></td>
+            <td class="td-mono td-muted">2026-08-24</td>
+            <td class="rel-summary">The compiler package surface moves into <code>radix-package</code> (RP1–RP5), packed quantized kernel plans land on Metal/NVVM (Q8_0 / Q4_K / Q5_K / Q5_0 / Q6_K / BF16 / F16 + QuantizedGather), shape-generics Phase 3+4…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.8.0">Release notes ↗</a>
+              <span class="td-sub">1,047 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.8.0/faber-v1.8.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.8.0/faber-v1.8.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.8.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.7.0">v1.7.0</a></td>
+            <td class="td-mono td-muted">2026-08-15</td>
+            <td class="rel-summary">Haskell and Python source targets are planned and wired as emittable HIR backends, the visibility model flips to <code>@ publica</code> / <code>@ interna</code>-only export, the composite-plan surface lands (typed shape, assembly…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.7.0">Release notes ↗</a>
+              <span class="td-sub">1,366 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.7.0/faber-v1.7.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.7.0/faber-v1.7.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.6.0">v1.6.0</a></td>
+            <td class="td-mono td-muted">2026-08-10</td>
+            <td class="rel-summary">The first stable release on the rewritten packaging/CI pipeline — the 1.5.1 dev-kit tooling (consumer smoke-test gate, CI packaging rewrite) is rolled into main, and the release pins the tested radix 0.81.0…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.6.0">Release notes ↗</a>
+              <span class="td-sub">680 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.6.0/faber-v1.6.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.6.0/faber-v1.6.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.6.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.5.1">v1.5.1</a></td>
+            <td class="td-mono td-muted">2026-08-10</td>
+            <td class="rel-summary">Patch release: language packs ship beside the binary (packaging fix); consumer smoke-test gate added; supersedes 1.5.0.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.5.1">Release notes ↗</a>
+              <span class="td-sub">19 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.5.1/faber-v1.5.1-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/faber/tree/v1.5.1">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.5.0">v1.5.0</a></td>
+            <td class="td-mono td-muted">2026-08-08</td>
+            <td class="rel-summary">Device execution on Apple Metal and NVIDIA CUDA via <code>faber run --backend metal|cuda</code> — the first real device-execution surface — supported by hardened install-time pack resolution and the first versioned…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.5.0">Release notes ↗</a>
+              <span class="td-sub">759 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.5.0/faber-v1.5.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.5.0/faber-v1.5.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.5.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.4.0">v1.4.0</a></td>
+            <td class="td-mono td-muted">2026-07-31</td>
+            <td class="rel-summary">Stepper-exclusive <code>faber test</code>, corpus alignment with Radix 0.79.0 (incl. the <code>tempta</code> clean break), green exempla e2e ledgers with floor ratchets, and a compiler pin to Radix 0.79.0.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.4.0">Release notes ↗</a>
+              <span class="td-sub">789 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.4.0/faber-v1.4.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.4.0/faber-v1.4.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.4.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.3.0">v1.3.0</a></td>
+            <td class="td-mono td-muted">2026-07-31</td>
+            <td class="rel-summary">Browser product package pipeline, test selection CLI, package MIR adaptation to Radix ValidatedMir / async-cursor morphology, and a compiler pin to Radix 0.78.0.</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.3.0">Release notes ↗</a>
+              <span class="td-sub">593 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.3.0/faber-v1.3.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.3.0/faber-v1.3.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.3.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.2.0">v1.2.0</a></td>
+            <td class="td-mono td-muted">2026-07-22</td>
+            <td class="rel-summary">Cista-composed install/resolve, the browser product pipeline (DEFER-120), a compiler pin to Radix 0.77.0, FMIR artifact version 3 with unsigned constants, hosts-monorepo core-support, and a large hygiene/test…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.2.0">Release notes ↗</a>
+              <span class="td-sub">1,154 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.2.0/faber-v1.2.0-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.2.0/faber-v1.2.0-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.2.0">Source</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.1.1">v1.1.1</a></td>
+            <td class="td-mono td-muted">2026-07-17</td>
+            <td class="rel-summary">CI lock hygiene — <code>Cargo.lock</code> refreshed against current sibling <code>main</code> tips so the tag-driven release workflow&#x27;s <code>cargo build --locked</code> succeeds; version bumped to <code>1.1.1</code> while the <code>v1.1.0</code> tag remains as…</td>
+            <td class="td-mono td-right">
+              <a href="https://github.com/faberlang/releases/releases/tag/faber-v1.1.1">Release notes ↗</a>
+              <span class="td-sub">440 words · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.1.1/faber-v1.1.1-aarch64-apple-darwin.tar.gz">macOS</a> · <a href="https://github.com/faberlang/releases/releases/download/faber-v1.1.1/faber-v1.1.1-x86_64-unknown-linux-gnu.tar.gz">Linux</a> · <a href="https://github.com/faberlang/faber/tree/v1.1.1">Source</a></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- END:RELEASES_TABLE -->
+  </section>
+
+  <!-- 03: Rolling Builds & Pre-1.0 Archive -->
+  <section class="sec" aria-labelledby="r03">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="r03"><span class="sec-num">03</span> Rolling builds &amp; pre-1.0 archive</h2>
+      <a class="sec-meta" href="/feed.xml">Atom feed (/feed.xml) →</a>
+    </div>
+    <p class="prose">
+      Between tagged minor releases, rolling builds of <code>main</code> publish to <code>faber-edge</code>.
+      Historical pre-1.0 compiler releases (<code>radix v0.32.0</code> – <code>v0.81.0</code>) remain archived
+      below for provenance.
+    </p>
+<!-- BEGIN:ROLLING_AND_ARCHIVE -->
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Description</th>
+            <th class="td-right">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-edge">faber-edge</a></td><td class="td-muted">Rolling build of <code>main</code> (refreshed automatically on macOS arm64 &amp; Linux x64).</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/faber-edge">Edge binaries ↗</a></td></tr>
+          <tr><td class="td-mono"><a href="https://github.com/faberlang/releases/releases/tag/faber-v1.24.0-nightly.20261127">faber-v1.24.0-nightly.20261127</a></td><td class="td-muted">Latest dated nightly snapshot (5 archived on GitHub Releases).</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases">All snapshots ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="archive-details">
+      <summary>Pre-1.0 compiler archive — 43 releases (<code>radix v0.32.0</code> – <code>v0.81.0</code>)</summary>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Date</th>
+              <th>Notes</th>
+              <th class="td-right">Archive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-mono">radix v0.81.0</td><td class="td-mono td-muted">2026-08-10</td><td class="td-mono td-muted">1,436 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.81.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.80.0</td><td class="td-mono td-muted">2026-08-08</td><td class="td-mono td-muted">1,421 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.80.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.79.0</td><td class="td-mono td-muted">2026-07-31</td><td class="td-mono td-muted">935 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.79.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.75.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">295 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.75.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.74.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">845 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.74.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.70.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">902 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.70.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.69.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">801 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.69.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.68.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,922 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.68.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.67.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,055 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.67.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.66.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">2,303 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.66.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.65.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">828 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.65.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.64.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">698 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.64.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.63.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">808 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.63.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.62.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">839 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.62.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.61.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">891 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.61.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.60.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,687 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.60.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.59.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">869 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.59.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.58.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">711 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.58.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.57.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">388 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.57.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.56.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,336 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.56.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.55.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">398 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.55.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.54.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">454 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.54.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.53.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">766 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.53.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.52.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">558 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.52.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.51.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">808 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.51.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.50.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,023 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.50.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.49.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">661 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.49.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.48.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">518 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.48.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.47.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">580 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.47.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.46.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">340 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.46.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.45.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">445 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.45.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.44.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">774 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.44.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.43.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">738 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.43.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.42.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">530 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.42.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.41.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">741 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.41.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.40.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,095 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.40.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.39.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">941 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.39.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.38.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">698 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.38.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.37.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">942 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.37.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.36.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">699 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.36.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.35.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">659 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.35.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.34.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">639 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.34.0">Release notes &amp; binaries ↗</a></td></tr>
+            <tr><td class="td-mono">radix v0.32.0</td><td class="td-mono td-muted">2026-07-16</td><td class="td-mono td-muted">1,054 words</td><td class="td-mono td-right"><a href="https://github.com/faberlang/releases/releases/tag/radix-v0.32.0">Release notes &amp; binaries ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+<!-- END:ROLLING_AND_ARCHIVE -->
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.dev/releases · MIT OR Apache-2.0</span>
+    <span><!-- BEGIN:FOOTER_VERSION -->faber 1.34.0<!-- END:FOOTER_VERSION --></span>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/start/">Get Started</a>
+      <a href="/papers/">Papers</a>
+      <a href="/about/">About</a>
+      <a href="/feed.xml">Feed</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
