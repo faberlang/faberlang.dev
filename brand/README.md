@@ -71,3 +71,6 @@ All three identities share the exact same right-facing `↦` conversion glyph an
 - **Faber (`faberlang.dev`):** `faber-avatar-{1024,512,400}.png`, `faber-x-header-{light,dark}.png`
 - **Labs (`faberlabs.org`):** `labs-avatar-{1024,512,400}.png`, `labs-x-header-{light,dark}.png`
 - **Dual-Org:** `dual-avatar-square-{1024,512}.png`, `dual-avatar-circle-{1024,400}.png`, `dual-x-header-{light,dark}.png`
+
+### Apparel & Merch (`merch/`)
+- Print-ready 300+ DPI transparent PNGs, vector SVGs, and production specs for hats (`2"×2"` woven patches + back-strap wordmarks) and heavyweight tees (Tee A Compiler Spine, Tee B Faber Research Labs, Tee C 8×6 Swiss Glyph Specimen) — see `merch/README.md`.
