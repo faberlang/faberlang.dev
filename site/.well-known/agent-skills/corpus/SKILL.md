@@ -35,8 +35,8 @@ faber doc norma                      # list Norma stdlib modules (`faber doc nor
 |---|---|
 | Writing guide | https://faberlang.dev/agents/index.md |
 | Keyword catalog | https://faberlang.dev/llms-full.txt |
-| One term page the catalog names | https://faberlang.dev/en-US/corpus/fn.html |
-| Corpus index | https://faberlang.dev/en-US/corpus/index.html |
+| One term page the catalog names | https://faberlang.dev/agents/reference/fn.md |
+| CLI corpus lookup | `faber corpus search <words>` |
 
 ## How to look up a construct on the web
 
@@ -47,7 +47,7 @@ faber doc norma                      # list Norma stdlib modules (`faber doc nor
    simulations, and end-to-end workloads live in the public `Proof` and `Demos`
    repositories.
 
-The catalog record for `fn` names https://faberlang.dev/en-US/corpus/fn.html.
+The catalog record for `fn` names https://faberlang.dev/agents/reference/fn.md (or run `faber explain fn`).
 
 ## Related
 

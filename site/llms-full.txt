@@ -11,7 +11,7 @@ This file is the generated keyword catalog, not the writing guide.
 ## Start here
 
 1. Fetch https://faberlang.dev/agents/index.md and follow it.
-2. Host: https://faberlang.dev. `/` is the product landing page. `/porta/` is the locale chooser.
+2. Host: https://faberlang.dev. `/` is the overview; `/papers/`, `/compute/`, `/for-agents/`, `/language/`, and `/start/` cover each domain.
 3. The records below are a term lookup. They are not the writing guide.
 4. Install the CLI by following https://faberlang.dev/install.md.
 
@@ -30,50 +30,50 @@ This file is the generated keyword catalog, not the writing guide.
 - Canonical term pages: 287
 - Alias spellings: 147
 - Categories: 38
-- Source: radix/corpus/**/*.fab TOML frontmatter
+- Source: `faber corpus` (embedded in the binary)
 
 Each canonical record has: term, kind, category, summary, syntax signature, aliases, relations, and page URL.
 
 ### Categories
 
-- annotation (4) — https://faberlang.dev/en-US/corpus/category/annotation.html
-- arithmetic (20) — https://faberlang.dev/en-US/corpus/category/arithmetic.html
-- async (8) — https://faberlang.dev/en-US/corpus/category/async.html
-- binding (8) — https://faberlang.dev/en-US/corpus/category/binding.html
-- bits (4) — https://faberlang.dev/en-US/corpus/category/bits.html
-- branch (14) — https://faberlang.dev/en-US/corpus/category/branch.html
-- class (11) — https://faberlang.dev/en-US/corpus/category/class.html
-- cli (6) — https://faberlang.dev/en-US/corpus/category/cli.html
-- comparison (10) — https://faberlang.dev/en-US/corpus/category/comparison.html
-- comptime (2) — https://faberlang.dev/en-US/corpus/category/comptime.html
-- console (6) — https://faberlang.dev/en-US/corpus/category/console.html
-- conversion (7) — https://faberlang.dev/en-US/corpus/category/conversion.html
-- endpoint (7) — https://faberlang.dev/en-US/corpus/category/endpoint.html
-- error (9) — https://faberlang.dev/en-US/corpus/category/error.html
-- format (5) — https://faberlang.dev/en-US/corpus/category/format.html
-- function (19) — https://faberlang.dev/en-US/corpus/category/function.html
-- generic (10) — https://faberlang.dev/en-US/corpus/category/generic.html
-- identifier (3) — https://faberlang.dev/en-US/corpus/category/identifier.html
-- integration (2) — https://faberlang.dev/en-US/corpus/category/integration.html
-- jump (4) — https://faberlang.dev/en-US/corpus/category/jump.html
-- kernel (3) — https://faberlang.dev/en-US/corpus/category/kernel.html
-- list (5) — https://faberlang.dev/en-US/corpus/category/list.html
-- literal (11) — https://faberlang.dev/en-US/corpus/category/literal.html
-- logic (8) — https://faberlang.dev/en-US/corpus/category/logic.html
-- loop (9) — https://faberlang.dev/en-US/corpus/category/loop.html
-- map (1) — https://faberlang.dev/en-US/corpus/category/map.html
-- package (4) — https://faberlang.dev/en-US/corpus/category/package.html
-- page-param (1) — https://faberlang.dev/en-US/corpus/category/page-param.html
-- range (5) — https://faberlang.dev/en-US/corpus/category/range.html
-- reduction (13) — https://faberlang.dev/en-US/corpus/category/reduction.html
-- set (1) — https://faberlang.dev/en-US/corpus/category/set.html
-- sort (16) — https://faberlang.dev/en-US/corpus/category/sort.html
-- tensor (7) — https://faberlang.dev/en-US/corpus/category/tensor.html
-- testing (18) — https://faberlang.dev/en-US/corpus/category/testing.html
-- type (18) — https://faberlang.dev/en-US/corpus/category/type.html
-- variant (5) — https://faberlang.dev/en-US/corpus/category/variant.html
-- vector (2) — https://faberlang.dev/en-US/corpus/category/vector.html
-- word-param (1) — https://faberlang.dev/en-US/corpus/category/word-param.html
+- annotation (4) — `faber corpus list --category annotation`
+- arithmetic (20) — `faber corpus list --category arithmetic`
+- async (8) — `faber corpus list --category async`
+- binding (8) — `faber corpus list --category binding`
+- bits (4) — `faber corpus list --category bits`
+- branch (14) — `faber corpus list --category branch`
+- class (11) — `faber corpus list --category class`
+- cli (6) — `faber corpus list --category cli`
+- comparison (10) — `faber corpus list --category comparison`
+- comptime (2) — `faber corpus list --category comptime`
+- console (6) — `faber corpus list --category console`
+- conversion (7) — `faber corpus list --category conversion`
+- endpoint (7) — `faber corpus list --category endpoint`
+- error (9) — `faber corpus list --category error`
+- format (5) — `faber corpus list --category format`
+- function (19) — `faber corpus list --category function`
+- generic (10) — `faber corpus list --category generic`
+- identifier (3) — `faber corpus list --category identifier`
+- integration (2) — `faber corpus list --category integration`
+- jump (4) — `faber corpus list --category jump`
+- kernel (3) — `faber corpus list --category kernel`
+- list (5) — `faber corpus list --category list`
+- literal (11) — `faber corpus list --category literal`
+- logic (8) — `faber corpus list --category logic`
+- loop (9) — `faber corpus list --category loop`
+- map (1) — `faber corpus list --category map`
+- package (4) — `faber corpus list --category package`
+- page-param (1) — `faber corpus list --category page-param`
+- range (5) — `faber corpus list --category range`
+- reduction (13) — `faber corpus list --category reduction`
+- set (1) — `faber corpus list --category set`
+- sort (16) — `faber corpus list --category sort`
+- tensor (7) — `faber corpus list --category tensor`
+- testing (18) — `faber corpus list --category testing`
+- type (18) — `faber corpus list --category type`
+- variant (5) — `faber corpus list --category variant`
+- vector (2) — `faber corpus list --category vector`
+- word-param (1) — `faber corpus list --category word-param`
 
 ### Kinds
 
@@ -103,8 +103,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression>!.<name> | <expression>![<expression>] | <expression>!(<args>)`
 - Aliases: none
 - Related: `!.`, `![`, `!(`
-- Page: https://faberlang.dev/en-US/corpus/%21..html
-- Source: radix/corpus/operator-group/bang-dot/nonnull-chain.fab
+- Page: https://faberlang.dev/agents/reference/%21..md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `?.`
 
@@ -115,8 +115,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression>?.<name> | <expression>?[<expression>] | <expression>?(<args>)`
 - Aliases: none
 - Related: `?.`, `?[`, `?(`, `vel`, `sponte`
-- Page: https://faberlang.dev/en-US/corpus/%3F..html
-- Source: radix/corpus/operator-group/question-dot/optional-chain.fab
+- Page: https://faberlang.dev/agents/reference/%3F..md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `@`
 
@@ -127,8 +127,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ <name>`
 - Aliases: `annotation`
 - Related: `nondum`, `cli`, `futura`
-- Page: https://faberlang.dev/en-US/corpus/%40.html
-- Source: radix/corpus/annotation/annotation/directiva.fab
+- Page: https://faberlang.dev/agents/reference/%40.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `Sink<T> ⇇ T`
 
@@ -139,8 +139,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<mut Sink<T>> ⇇ <T>`
 - Aliases: none
 - Related: `⇇`, `transfer`
-- Page: https://faberlang.dev/en-US/corpus/Sink%3CT%3E%20%E2%87%87%20T.html
-- Source: radix/corpus/operator/sink-into/sink-into.fab
+- Page: https://faberlang.dev/agents/reference/Sink%3CT%3E%20%E2%87%87%20T.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ab`
 
@@ -151,8 +151,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `itera ab <range> <binding>`
 - Aliases: none
 - Related: `itera`, `ex`, `de`, `per`, `ab pipeline`
-- Page: https://faberlang.dev/en-US/corpus/range.html
-- Source: radix/corpus/keyword/ab/ab.fab
+- Page: https://faberlang.dev/agents/reference/range.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ad`
 
@@ -163,8 +163,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ ad 'prefix:name' functio f(O o) → R { … }`
 - Aliases: none
 - Related: `ad`, `sermo`, `conversio`
-- Page: https://faberlang.dev/en-US/corpus/call.html
-- Source: radix/corpus/annotation/ad/serve-plain.fab
+- Page: https://faberlang.dev/agents/reference/call.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `adfirma`
 
@@ -175,8 +175,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `adfirma <expression> [mori <expression>]`
 - Aliases: `assert`
 - Related: `proba`, `fac`, `cape`
-- Page: https://faberlang.dev/en-US/corpus/assert.html
-- Source: radix/corpus/keyword/adfirma/adfirma.fab
+- Page: https://faberlang.dev/agents/reference/assert.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ante`
 
@@ -187,8 +187,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for exclusive <expression> let <name> { … }`
 - Aliases: none
 - Related: `usque`, `‥`
-- Page: https://faberlang.dev/en-US/corpus/exclusive.html
-- Source: radix/corpus/keyword/ante/ante.fab
+- Page: https://faberlang.dev/agents/reference/exclusive.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `applications`
 
@@ -199,8 +199,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: `cli`, `argumenta`, `operandus`, `exitus`
-- Page: https://faberlang.dev/en-US/corpus/applications.html
-- Source: radix/corpus/pointer/applications/coreutils.fab
+- Lookup: `faber explain applications`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `apud`
 
@@ -211,8 +211,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for from <a> with <b> at [i] let <x> with <y> { }`
 - Aliases: none
 - Related: `apud`, `itera`, `ex`
-- Page: https://faberlang.dev/en-US/corpus/at.html
-- Source: radix/corpus/keyword/apud/lockstep-at-index.fab
+- Page: https://faberlang.dev/agents/reference/at.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `argumenta`
 
@@ -223,8 +223,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `incipit argumenta <name> <block> | functio <name>() argumenta <name> <block>`
 - Aliases: none
 - Related: `incipit`, `cli`, `imperium`, `optio`, `operandus`
-- Page: https://faberlang.dev/en-US/corpus/args.html
-- Source: radix/corpus/keyword/argumenta/argumenta.fab
+- Page: https://faberlang.dev/agents/reference/args.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ascii`
 
@@ -235,8 +235,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `'<text>'`
 - Aliases: `'...'`
 - Related: `textus`, `string`
-- Page: https://faberlang.dev/en-US/corpus/ascii.html
-- Source: radix/corpus/existing-home/ascii/ascii.fab
+- Lookup: `faber explain ascii`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `async fs leget`
 
@@ -247,8 +247,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fs.read_file_async<textus>(via)`
 - Aliases: none
 - Related: `ad`, `fs`, `futura`, `sermo`
-- Page: https://faberlang.dev/en-US/corpus/async%20fs%20leget.html
-- Source: radix/corpus/concept/async-fs-leget/async-solum-leget.fab
+- Lookup: `faber explain async fs leget`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `async tempus dormiet`
 
@@ -259,8 +259,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `tempus.sleep(ms) | exspecta tempus.sleep_async(ms)`
 - Aliases: none
 - Related: `ad`, `tempus`, `futura`, `sermo`
-- Page: https://faberlang.dev/en-US/corpus/async%20tempus%20dormiet.html
-- Source: radix/corpus/concept/async-tempus-dormiet/async-tempus-dormiet.fab
+- Lookup: `faber explain async tempus dormiet`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `aut`
 
@@ -271,8 +271,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> aut <expression>`
 - Aliases: `or`
 - Related: `et`, `vel`, `⊻`
-- Page: https://faberlang.dev/en-US/corpus/or.html
-- Source: radix/corpus/operator-group/aut/binarius.fab
+- Page: https://faberlang.dev/agents/reference/or.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `await-name-hole`
 
@@ -283,8 +283,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `let T ? ↢ promise`
 - Aliases: none
 - Related: `?`, `↢`, `promise`
-- Page: https://faberlang.dev/en-US/corpus/await-name-hole.html
-- Source: radix/corpus/feature/await-name-hole/await-name-hole.fab
+- Lookup: `faber explain await-name-hole`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `bits`
 
@@ -295,8 +295,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `list<b8> ↦ list<u16> via le | list<b8> ↦ list<u8>`
 - Aliases: none
 - Related: `bits`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/bits.html
-- Source: radix/corpus/conversio/bits/bits-bulk-la.fab
+- Lookup: `faber explain bits`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `bits-param`
 
@@ -307,8 +307,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/bits-param.html
-- Source: radix/corpus/concept/bits-param/bits-param.fab
+- Lookup: `faber explain bits-param`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `bivalens`
 
@@ -319,8 +319,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `bivalens | vacuum | ignotum`
 - Aliases: none
 - Related: `verum`, `falsum`, `functio`, `∷`, `vacuum`
-- Page: https://faberlang.dev/en-US/corpus/bool.html
-- Source: radix/corpus/keyword/bivalens/primitiva.fab
+- Page: https://faberlang.dev/agents/reference/bool.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `block-string`
 
@@ -331,8 +331,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `«<text>»`
 - Aliases: `«...»`
 - Related: `string`, `textus`
-- Page: https://faberlang.dev/en-US/corpus/block-string.html
-- Source: radix/corpus/existing-home/block-string/block-string.fab
+- Page: https://faberlang.dev/agents/reference/block-string.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `bounded-capacity`
 
@@ -343,8 +343,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `string[N] / ascii[N] / list<T, [N]> / list<T, [lo … hi]> / vector<T, [N]> / queue<T, [N]> / stack<T, [N]>`
 - Aliases: none
 - Related: `textus`, `ascii`, `lista`, `vector`, `queue-stack`
-- Page: https://faberlang.dev/en-US/corpus/bounded-capacity.html
-- Source: radix/corpus/type/bounded-capacity/bounded-capacity-brackets.fab
+- Lookup: `faber explain bounded-capacity`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `cape`
 
@@ -355,8 +355,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<structured-statement> cape <name> <block>`
 - Aliases: `catch`
 - Related: `fac`, `iace`, `⇥`
-- Page: https://faberlang.dev/en-US/corpus/catch.html
-- Source: radix/corpus/keyword/cape/cape.fab
+- Page: https://faberlang.dev/agents/reference/catch.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `captura`
 
@@ -367,8 +367,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `(<params>) captura → <type>`
 - Aliases: none
 - Related: `purus`, `clausura`
-- Page: https://faberlang.dev/en-US/corpus/capture.html
-- Source: radix/corpus/modifier/captura/captura.fab
+- Page: https://faberlang.dev/agents/reference/capture.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `casu`
 
@@ -379,8 +379,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `casu <expression> <block>`
 - Aliases: `case`
 - Related: `elige`, `discerne`
-- Page: https://faberlang.dev/en-US/corpus/case.html
-- Source: radix/corpus/keyword/casu/casu.fab
+- Page: https://faberlang.dev/agents/reference/case.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `cede`
 
@@ -391,8 +391,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `cede <expression>`
 - Aliases: `yield`
 - Related: `cursor`, `fiunt`, `fiet`
-- Page: https://faberlang.dev/en-US/corpus/yield.html
-- Source: radix/corpus/keyword/cede/cede.fab
+- Page: https://faberlang.dev/agents/reference/yield.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ceteri`
 
@@ -403,8 +403,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `ceteri <type> <name>`
 - Aliases: `rest`
 - Related: `functio`, `operandus`, `ex`
-- Page: https://faberlang.dev/en-US/corpus/rest.html
-- Source: radix/corpus/keyword/ceteri/ceteri.fab
+- Page: https://faberlang.dev/agents/reference/rest.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ceterum`
 
@@ -415,8 +415,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `ceterum <block>`
 - Aliases: `default`
 - Related: `elige`, `discerne`
-- Page: https://faberlang.dev/en-US/corpus/default.html
-- Source: radix/corpus/keyword/ceterum/ceterum.fab
+- Page: https://faberlang.dev/agents/reference/default.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `clausa`
 
@@ -427,8 +427,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<params> ∴ <expression> | (<params>) → <type> ∴ <expression>`
 - Aliases: `lambda`, `closure`
 - Related: `∴`, `functio`, `numerus`
-- Page: https://faberlang.dev/en-US/corpus/clausa.html
-- Source: radix/corpus/keyword/clausa/clausa.fab
+- Lookup: `faber explain clausa`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `clausura`
 
@@ -439,8 +439,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<type> <name> [→ <type>] [⇥ <error-type>] ∴ <expression|fac-block>`
 - Aliases: none
 - Related: `∴`, `functio`, `fac`, `cape`, `cede`
-- Page: https://faberlang.dev/en-US/corpus/lambda.html
-- Source: radix/corpus/keyword/clausura/clausura.fab
+- Page: https://faberlang.dev/agents/reference/lambda.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `cli`
 
@@ -451,8 +451,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ cli { nomen = "NAME" }`
 - Aliases: none
 - Related: `cli`, `optio`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/cli.html
-- Source: radix/corpus/annotation/cli/cli-braced.fab
+- Page: https://faberlang.dev/agents/reference/cli.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `columna`
 
@@ -463,8 +463,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `columna <type> <name> (: <sourceName>)?`
 - Aliases: `column`
 - Related: `schema`
-- Page: https://faberlang.dev/en-US/corpus/column.html
-- Source: radix/corpus/keyword/columna/columna.fab
+- Page: https://faberlang.dev/agents/reference/column.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `commune`
 
@@ -475,8 +475,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ commune`
 - Aliases: `shared`
 - Related: `discretio`, `discerne`, `finge`
-- Page: https://faberlang.dev/en-US/corpus/shared.html
-- Source: radix/corpus/annotation/commune/commune.fab
+- Lookup: `faber explain commune`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `complex`
 
@@ -487,8 +487,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `complex<T> | cf32 | cf64`
 - Aliases: none
 - Related: `f16`, `bf16`, `f32`, `f64`, `param-float`
-- Page: https://faberlang.dev/en-US/corpus/complex.html
-- Source: radix/corpus/type/complex/complex.fab
+- Lookup: `faber explain complex`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `conversio-fallibilis`
 
@@ -499,8 +499,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ↦ <type> | functio … → T ⇥ E | fac { … } cape err { … }`
 - Aliases: none
 - Related: `↦`, `⇥`, `⊥`, `fac`, `cape`, `iace`
-- Page: https://faberlang.dev/en-US/corpus/conversio-fallibilis.html
-- Source: radix/corpus/conversio/conversio-fallibilis/fallibilis.fab
+- Lookup: `faber explain conversio-fallibilis`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `conversio-functio`
 
@@ -511,8 +511,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ conversion fn f(A a) → B [⇥ E] { … } … a ↦ B [⊥ <default>]`
 - Aliases: none
 - Related: `↦`, `⊥`, `⇥`
-- Page: https://faberlang.dev/en-US/corpus/conversio-functio.html
-- Source: radix/corpus/conversio/conversio-functio/conversio-functio.fab
+- Lookup: `faber explain conversio-functio`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `copia`
 
@@ -523,8 +523,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `copia<T>`
 - Aliases: `set`
 - Related: `lista`, `tabula`, `∈`
-- Page: https://faberlang.dev/en-US/corpus/set.html
-- Source: radix/corpus/keyword/copia/copia-fundamenta.fab
+- Page: https://faberlang.dev/agents/reference/set.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `cursor`
 
@@ -535,8 +535,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio name() fiunt → T`
 - Aliases: none
 - Related: `fiunt`, `fiet`, `cede`
-- Page: https://faberlang.dev/en-US/corpus/iterator.html
-- Source: radix/corpus/keyword/cursor/cursor.fab
+- Page: https://faberlang.dev/agents/reference/cursor.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `custodi`
 
@@ -547,8 +547,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `custodi <block>`
 - Aliases: `guard`
 - Related: `si`, `redde`
-- Page: https://faberlang.dev/en-US/corpus/guard.html
-- Source: radix/corpus/keyword/custodi/custodi.fab
+- Page: https://faberlang.dev/agents/reference/guard.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `de`
 
@@ -559,8 +559,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `de <expression>`
 - Aliases: none
 - Related: `ex`, `in`
-- Page: https://faberlang.dev/en-US/corpus/ref.html
-- Source: radix/corpus/keyword/de/de-in-itera.fab
+- Page: https://faberlang.dev/agents/reference/ref.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `defectus`
 
@@ -571,8 +571,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<failable call> ⊥ <default>`
 - Aliases: none
 - Related: `⊥`, `⇥`, `iace`, `capta`, `mori`
-- Page: https://faberlang.dev/en-US/corpus/defectus.html
-- Source: radix/corpus/operator/defectus/defectus.fab
+- Lookup: `faber explain defectus`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `descriptio`
 
@@ -583,8 +583,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ descriptio <string>`
 - Aliases: none
 - Related: `versio`
-- Page: https://faberlang.dev/en-US/corpus/description.html
-- Source: radix/corpus/keyword/descriptio/descriptio.fab
+- Page: https://faberlang.dev/agents/reference/description.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `dimension-peer`
 
@@ -595,8 +595,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `let I jj ← j % (2 * h) ⋅ let U p ← j - 1 ⋅ let I k ← N + h`
 - Aliases: none
 - Related: `signed-param`, `unsigned-param`, `integer-param-body`
-- Page: https://faberlang.dev/en-US/corpus/dimension-peer.html
-- Source: radix/corpus/concept/dimension-peer/dimension-peer.fab
+- Lookup: `faber explain dimension-peer`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `discerne`
 
@@ -607,8 +607,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `discerne <subject> <block>`
 - Aliases: `match`
 - Related: `discretio`, `casu`
-- Page: https://faberlang.dev/en-US/corpus/match.html
-- Source: radix/corpus/keyword/discerne/discerne.fab
+- Page: https://faberlang.dev/agents/reference/match.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `discerne type patterns`
 
@@ -619,8 +619,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `discerne <union> { casu <type> sit <name> { ... } }`
 - Aliases: none
 - Related: `discerne`, `casu`, `discretio`, `est`
-- Page: https://faberlang.dev/en-US/corpus/discerne%20type%20patterns.html
-- Source: radix/corpus/feature/discerne-type-patterns/type-patterns.fab
+- Lookup: `faber explain discerne type patterns`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `discretio`
 
@@ -631,8 +631,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `discretio <name> [<type-params>] <block>`
 - Aliases: `union`, `sum type`
 - Related: `ordo`, `discerne`, `finge`
-- Page: https://faberlang.dev/en-US/corpus/union.html
-- Source: radix/corpus/keyword/discretio/discretio.fab
+- Page: https://faberlang.dev/agents/reference/union.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `donec`
 
@@ -643,8 +643,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for <clause> [let <binders>] [until <cond>] [if <cond>] { ... }`
 - Aliases: `until`
 - Related: `itera`, `si`, `rumpe`
-- Page: https://faberlang.dev/en-US/corpus/until.html
-- Source: radix/corpus/keyword/donec/donec-en.fab
+- Page: https://faberlang.dev/agents/reference/until.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `dum`
 
@@ -655,8 +655,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `dum <condition> <block|ergo statement>`
 - Aliases: `while`
 - Related: `si`, `ergo`, `fac`
-- Page: https://faberlang.dev/en-US/corpus/while.html
-- Source: radix/corpus/keyword/dum/dum.fab
+- Page: https://faberlang.dev/agents/reference/while.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ego`
 
@@ -667,8 +667,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `ego.<member>`
 - Aliases: `self`, `this`
 - Related: `fixum`, `genus`
-- Page: https://faberlang.dev/en-US/corpus/self.html
-- Source: radix/corpus/keyword/ego/ego.fab
+- Page: https://faberlang.dev/agents/reference/self.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `elige`
 
@@ -679,8 +679,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `elige <expression> <block>`
 - Aliases: `switch`, `choose`
 - Related: `casu`, `ceterum`
-- Page: https://faberlang.dev/en-US/corpus/switch.html
-- Source: radix/corpus/keyword/elige/elige.fab
+- Page: https://faberlang.dev/agents/reference/switch.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `elige duplicate case value`
 
@@ -691,8 +691,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `switch d { case 1 { } case 1 { } default { } }`
 - Aliases: none
 - Related: `elige`, `casu`, `ceterum`
-- Page: https://faberlang.dev/en-US/corpus/elige%20duplicate%20case%20value.html
-- Source: radix/corpus/reject/elige-duplicate-case-value/duplicate-case-reject.fab
+- Lookup: `faber explain elige duplicate case value`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `elige negative patterns`
 
@@ -703,8 +703,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `elige <number> { casu -1 ... casu -2.5 ... casu -∞ ... }`
 - Aliases: none
 - Related: `elige`, `casu`, `ceterum`
-- Page: https://faberlang.dev/en-US/corpus/elige%20negative%20patterns.html
-- Source: radix/corpus/feature/elige-negative-patterns/negative-patterns.fab
+- Lookup: `faber explain elige negative patterns`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `elige pattern type mismatch`
 
@@ -715,8 +715,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `switch level { case 1 { } case "high" { } default { } }`
 - Aliases: none
 - Related: `elige`, `casu`, `ceterum`
-- Page: https://faberlang.dev/en-US/corpus/elige%20pattern%20type%20mismatch.html
-- Source: radix/corpus/reject/elige-pattern-type-mismatch/pattern-type-reject.fab
+- Lookup: `faber explain elige pattern type mismatch`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ergo`
 
@@ -727,8 +727,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<head> ergo <statement> | <head> ∴ <expression>`
 - Aliases: `ergo`, `therefore`
 - Related: `si`, `redde`, `clausura`, `ergo`
-- Page: https://faberlang.dev/en-US/corpus/then.html
-- Source: radix/corpus/operator-group/ergo/control.fab
+- Page: https://faberlang.dev/agents/reference/then.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `errata`
 
@@ -739,8 +739,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(...) errata <ident> → <type>`
 - Aliases: none
 - Related: `⇥`, `cape`, `iace`
-- Page: https://faberlang.dev/en-US/corpus/errors.html
-- Source: radix/corpus/keyword/errata/errata.fab
+- Page: https://faberlang.dev/agents/reference/errors.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `erratur`
 
@@ -751,8 +751,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `proba <name> erratur <block>`
 - Aliases: `expect failure`
 - Related: `proba`, `fragilis`, `futurum`
-- Page: https://faberlang.dev/en-US/corpus/expect_failure.html
-- Source: radix/corpus/keyword/erratur/erratur.fab
+- Page: https://faberlang.dev/agents/reference/expect_failure.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `est`
 
@@ -763,8 +763,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> est <type>`
 - Aliases: `is`
 - Related: `non est`, `≡`
-- Page: https://faberlang.dev/en-US/corpus/is.html
-- Source: radix/corpus/keyword/est/est.fab
+- Page: https://faberlang.dev/agents/reference/is.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `et`
 
@@ -775,8 +775,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> et <expression>`
 - Aliases: `and`
 - Related: `aut`, `non`
-- Page: https://faberlang.dev/en-US/corpus/and.html
-- Source: radix/corpus/operator-group/et/et.fab
+- Page: https://faberlang.dev/agents/reference/and.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ex`
 
@@ -787,8 +787,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for from <collection> let|mut <pattern> { ... }`
 - Aliases: none
 - Related: `de`, `ut`, `ceteri`
-- Page: https://faberlang.dev/en-US/corpus/from.html
-- Source: radix/corpus/keyword/ex/destructuring.fab
+- Page: https://faberlang.dev/agents/reference/from.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `exitus`
 
@@ -799,8 +799,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `incipit argumenta <name> exitus <expr> <block>`
 - Aliases: none
 - Related: `incipit`, `fiet`, `argumenta`
-- Page: https://faberlang.dev/en-US/corpus/exit.html
-- Source: radix/corpus/keyword/exitus/exitus.fab
+- Page: https://faberlang.dev/agents/reference/exit.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `exspecta`
 
@@ -811,8 +811,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `exspecta future`
 - Aliases: `await`
 - Related: `redde`, `fiet`, `promissum`
-- Page: https://faberlang.dev/en-US/corpus/await.html
-- Source: radix/corpus/keyword/exspecta/exspecta.fab
+- Page: https://faberlang.dev/agents/reference/await.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `faber`
 
@@ -823,8 +823,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ faber deprecated [since] [note] | @ faber allow/warn/deny(target, ...)`
 - Aliases: none
 - Related: `annotation`, `nondum`
-- Page: https://faberlang.dev/en-US/corpus/faber.html
-- Source: radix/corpus/annotation/faber/faber.fab
+- Page: https://faberlang.dev/agents/reference/faber.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fac`
 
@@ -835,8 +835,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fac <block> [cape <name> <block>] [dum <condition>]`
 - Aliases: `do`
 - Related: `dum`, `cape`, `clausura`, `perge`
-- Page: https://faberlang.dev/en-US/corpus/do.html
-- Source: radix/corpus/keyword/fac/fac-cape.fab
+- Page: https://faberlang.dev/agents/reference/do.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `failable-in-closure`
 
@@ -847,8 +847,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `(<T>) → <R> <name> ← <params> → <R> ∴ do { do { … risky(x) … } catch err { … } }`
 - Aliases: none
 - Related: `clausura`, `⇥`, `fac`, `cape`
-- Page: https://faberlang.dev/en-US/corpus/failable-in-closure.html
-- Source: radix/corpus/concept/failable-in-closure/failable-in-closure.fab
+- Lookup: `faber explain failable-in-closure`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `falsum`
 
@@ -859,8 +859,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `falsum [<expression>]`
 - Aliases: none
 - Related: `verum`, `nihil`
-- Page: https://faberlang.dev/en-US/corpus/false.html
-- Source: radix/corpus/keyword/falsum/falsum.fab
+- Page: https://faberlang.dev/agents/reference/false.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fiet`
 
@@ -871,8 +871,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio name(…) fiet → T`
 - Aliases: `async`
 - Related: `futura`, `promissum`, `exspecta`
-- Page: https://faberlang.dev/en-US/corpus/async.html
-- Source: radix/corpus/keyword/fiet/fiet.fab
+- Page: https://faberlang.dev/agents/reference/async.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `finge`
 
@@ -883,8 +883,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `finge <variant> [{ <field> ← <expr>, ... }] [∷ <type>]`
 - Aliases: none
 - Related: `discretio`
-- Page: https://faberlang.dev/en-US/corpus/variant.html
-- Source: radix/corpus/keyword/finge/finge.fab
+- Page: https://faberlang.dev/agents/reference/variant.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `finite`
 
@@ -895,8 +895,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607`
 - Aliases: none
 - Related: `↦`, `fractus`, `functio`
-- Page: https://faberlang.dev/en-US/corpus/finite.html
-- Source: radix/corpus/conversio/finite/finite-nan.fab
+- Page: https://faberlang.dev/agents/reference/finite.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fiunt`
 
@@ -907,8 +907,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio name(…) fiunt → T`
 - Aliases: `generator`
 - Related: `cursor`, `cede`, `fiet`
-- Page: https://faberlang.dev/en-US/corpus/generator.html
-- Source: radix/corpus/keyword/fiunt/fiunt.fab
+- Page: https://faberlang.dev/agents/reference/generator.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fixum`
 
@@ -919,8 +919,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `const <type> <NAME> = <expression>`
 - Aliases: `const`, `immutable`
 - Related: `varia`, `sit`, `←`
-- Page: https://faberlang.dev/en-US/corpus/const.html
-- Source: radix/corpus/keyword/fixum/fixum.fab
+- Page: https://faberlang.dev/agents/reference/const.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `float-generic`
 
@@ -931,8 +931,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn scale<float F>(F x, F factor) → F — call sites infer F or pass <f64> explicitly`
 - Aliases: none
 - Related: `float-param`, `generic`
-- Page: https://faberlang.dev/en-US/corpus/float-generic.html
-- Source: radix/corpus/concept/float-generic/float-generic.fab
+- Lookup: `faber explain float-generic`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `float-param`
 
@@ -943,8 +943,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn identity<float F>(F value) → F — the locale's float type word constrains F`
 - Aliases: none
 - Related: `generic`, `generic-defaults`
-- Page: https://faberlang.dev/en-US/corpus/float-param.html
-- Source: radix/corpus/concept/float-param/float-param.fab
+- Lookup: `faber explain float-param`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `forma`
 
@@ -955,8 +955,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: ``template`(args)`
 - Aliases: none
 - Related: `scriptum`, `textus`
-- Page: https://faberlang.dev/en-US/corpus/forma.html
-- Source: radix/corpus/literal/forma/forma.fab
+- Page: https://faberlang.dev/agents/reference/forma.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fractus`
 
@@ -967,8 +967,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fractus`
 - Aliases: `float`
 - Related: `numerus`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/float.html
-- Source: radix/corpus/keyword/fractus/fractus-comparatio.fab
+- Page: https://faberlang.dev/agents/reference/float.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fragilis`
 
@@ -979,8 +979,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fragilis <number>`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/flaky.html
-- Source: radix/corpus/keyword/fragilis/fragilis.fab
+- Page: https://faberlang.dev/agents/reference/flaky.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `fs lege carpe hauri`
 
@@ -991,8 +991,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `charta.read_file<textus>(via) | call 'solum:carpe' (via) ↦ lista<textus> | call 'solum:hauri' (via) ↦ list<b8>`
 - Aliases: none
 - Related: `ad`, `fs`, `lege`, `carpe`, `hauri`
-- Page: https://faberlang.dev/en-US/corpus/fs%20lege%20carpe%20hauri.html
-- Source: radix/corpus/concept/fs-lege-carpe-hauri/solum-lege-generic.fab
+- Lookup: `faber explain fs lege carpe hauri`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `functio`
 
@@ -1003,8 +1003,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>`
 - Aliases: `function`
 - Related: `→`, `⇥`, `redde`, `sponte`, `ceteri`, `prae`, `futura`, `cursor`
-- Page: https://faberlang.dev/en-US/corpus/fn.html
-- Source: radix/corpus/keyword/functio/functio.fab
+- Page: https://faberlang.dev/agents/reference/fn.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `futurum`
 
@@ -1015,8 +1015,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `proba <name> futurum <reason> <block>`
 - Aliases: `todo`, `pending`
 - Related: `proba`, `omitte`
-- Page: https://faberlang.dev/en-US/corpus/todo.html
-- Source: radix/corpus/keyword/futurum/futurum.fab
+- Page: https://faberlang.dev/agents/reference/todo.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `generic`
 
@@ -1027,8 +1027,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name><T, magnitudo N>(<params>) → <type> <block>`
 - Aliases: none
 - Related: `functio`, `genus`, `magnitudo`
-- Page: https://faberlang.dev/en-US/corpus/generic.html
-- Source: radix/corpus/concept/generic/generic.fab
+- Lookup: `faber explain generic`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `generic-call-type-args`
 
@@ -1039,8 +1039,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `callee<type, ...>(args) — id<textus>(...), module.f<T>(...), tensor.creata<T>(...)`
 - Aliases: none
 - Related: `functio`, `tensor`, `typi-parametri`
-- Page: https://faberlang.dev/en-US/corpus/generic-call-type-args.html
-- Source: radix/corpus/concept/generic-call-type-args/generic-call-type-args.fab
+- Lookup: `faber explain generic-call-type-args`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `generic-defaults`
 
@@ -1051,8 +1051,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn f<T = string, size D = 64>(...) — binding order: explicit, then inference, then the declared default`
 - Aliases: none
 - Related: `generic`, `generic-call-type-args`, `functio`
-- Page: https://faberlang.dev/en-US/corpus/generic-defaults.html
-- Source: radix/corpus/concept/generic-defaults/generic-defaults.fab
+- Lookup: `faber explain generic-defaults`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `generics`
 
@@ -1063,8 +1063,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio name<T>(...) | genus Name<T, magnitudo N>`
 - Aliases: `type parameters`, `magnitudo`
 - Related: `typus`, `functio`
-- Page: https://faberlang.dev/en-US/corpus/generics.html
-- Source: radix/corpus/concept/generics/prae.fab
+- Lookup: `faber explain generics`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `generis`
 
@@ -1075,8 +1075,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(...) generis → <type>`
 - Aliases: none
 - Related: `purus`, `captura`, `immutata`
-- Page: https://faberlang.dev/en-US/corpus/static.html
-- Source: radix/corpus/modifier/generis/generis.fab
+- Page: https://faberlang.dev/agents/reference/static.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `genus`
 
@@ -1087,8 +1087,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `genus <name> [<type-params>] <block>`
 - Aliases: `class`, `struct`
 - Related: `implendum`, `implet`
-- Page: https://faberlang.dev/en-US/corpus/class.html
-- Source: radix/corpus/keyword/genus/genus.fab
+- Page: https://faberlang.dev/agents/reference/class.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `gradient selection`
 
@@ -1099,8 +1099,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `call() ∇ [place, ...] or call() ∇`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/gradient%20selection.html
-- Source: radix/corpus/reject/gradient/selected-gradient-reject.fab
+- Lookup: `faber explain gradient selection`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `guillemet`
 
@@ -1111,8 +1111,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `«<text>»`
 - Aliases: none
 - Related: `string`, `block-string`, `textus`
-- Page: https://faberlang.dev/en-US/corpus/guillemet.html
-- Source: radix/corpus/existing-home/guillemet/guillemet-quotes.fab
+- Page: https://faberlang.dev/agents/reference/guillemet.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `iace`
 
@@ -1123,8 +1123,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `iace <expression> si <condition>`
 - Aliases: none
 - Related: `cape`, `mori`, `si`, `⇥`
-- Page: https://faberlang.dev/en-US/corpus/throw.html
-- Source: radix/corpus/keyword/iace/iace-si-guard.fab
+- Page: https://faberlang.dev/agents/reference/throw.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `iacit`
 
@@ -1135,8 +1135,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(...) iacit → <type> [⇥ <error-type>]`
 - Aliases: none
 - Related: `iace`, `cape`, `⇥`, `errata`, `immutata`
-- Page: https://faberlang.dev/en-US/corpus/throws.html
-- Source: radix/corpus/modifier/iacit/iacit.fab
+- Page: https://faberlang.dev/agents/reference/throws.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `idonea`
 
@@ -1147,8 +1147,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `do eligible <block> catch <name> <block> while <condition>`
 - Aliases: none
 - Related: `fac`, `cape`, `omnia`, `machina`
-- Page: https://faberlang.dev/en-US/corpus/eligible.html
-- Source: radix/corpus/keyword/idonea/eligible.fab
+- Page: https://faberlang.dev/agents/reference/eligible.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `immutata`
 
@@ -1159,8 +1159,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn <name>(...) readonly → <type>`
 - Aliases: none
 - Related: `iacit`
-- Page: https://faberlang.dev/en-US/corpus/readonly.html
-- Source: radix/corpus/keyword/immutata/immutata.fab
+- Page: https://faberlang.dev/agents/reference/readonly.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `implendum`
 
@@ -1171,8 +1171,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `implendum <name> [<type-params>] <block>`
 - Aliases: `interface`
 - Related: `genus`, `implet`
-- Page: https://faberlang.dev/en-US/corpus/interface.html
-- Source: radix/corpus/keyword/implendum/implendum.fab
+- Page: https://faberlang.dev/agents/reference/interface.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `implet`
 
@@ -1183,8 +1183,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `genus <name> implet <interface-list> <block>`
 - Aliases: `implements`
 - Related: `genus`, `implendum`
-- Page: https://faberlang.dev/en-US/corpus/implements.html
-- Source: radix/corpus/keyword/implet/implet.fab
+- Page: https://faberlang.dev/agents/reference/implements.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `importa`
 
@@ -1195,8 +1195,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `import { from = "norma:text" }`
 - Aliases: `import`
 - Related: `ex`, `privata`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/import.html
-- Source: radix/corpus/keyword/importa/default-braced.fab
+- Page: https://faberlang.dev/agents/reference/import.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `in`
 
@@ -1207,8 +1207,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `in <type> <name>`
 - Aliases: none
 - Related: `de`, `ex`
-- Page: https://faberlang.dev/en-US/corpus/mut.html
-- Source: radix/corpus/keyword/in/in.fab
+- Page: https://faberlang.dev/agents/reference/mut.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `incipit`
 
@@ -1219,8 +1219,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `incipit <block>`
 - Aliases: `main`, `entry`
 - Related: `functio`, `importa`
-- Page: https://faberlang.dev/en-US/corpus/main.html
-- Source: radix/corpus/keyword/incipit/incipit.fab
+- Page: https://faberlang.dev/agents/reference/main.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `infinity`
 
@@ -1231,8 +1231,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `∞ | -∞ | NaN`
 - Aliases: none
 - Related: `fractus`, `numerus`
-- Page: https://faberlang.dev/en-US/corpus/infinity.html
-- Source: radix/corpus/literal/infinity/infinity.fab
+- Lookup: `faber explain infinity`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `insere`
 
@@ -1243,8 +1243,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `const <type> <name> = embed "<path>"`
 - Aliases: none
 - Related: `fixum`, `textus`, `list<b8>`, `praefixum`
-- Page: https://faberlang.dev/en-US/corpus/embed.html
-- Source: radix/corpus/keyword/insere/insere.fab
+- Page: https://faberlang.dev/agents/reference/embed.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `instans`
 
@@ -1255,8 +1255,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ↦ instans | instans<ms> | instans<us> | instans<ns>`
 - Aliases: none
 - Related: `↦`, `⊥`, `textus`
-- Page: https://faberlang.dev/en-US/corpus/instant.html
-- Source: radix/corpus/conversio/instans/instans.fab
+- Page: https://faberlang.dev/agents/reference/instant.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `integratio`
 
@@ -1267,8 +1267,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `integratio — multi-feature happy path`
 - Aliases: none
 - Related: `functio`, `fixum`, `si`, `nota`
-- Page: https://faberlang.dev/en-US/corpus/integratio.html
-- Source: radix/corpus/concept/integratio/minimum-smoke.fab
+- Lookup: `faber explain integratio`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `interna`
 
@@ -1279,8 +1279,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `genus <Name> { @ interna <modifier> <type> <field> … }`
 - Aliases: none
 - Related: `genus`, `privata`, `interna`
-- Page: https://faberlang.dev/en-US/corpus/package-visibility.html
-- Source: radix/corpus/keyword/genus/privata.fab
+- Lookup: `faber explain interna`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `intervallum`
 
@@ -1291,8 +1291,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: `intersect`, `union`, `longitudo`, `nihil`
-- Page: https://faberlang.dev/en-US/corpus/range.html
-- Source: radix/corpus/type/intervallum/algebra.fab
+- Page: https://faberlang.dev/agents/reference/range.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `itera`
 
@@ -1303,8 +1303,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `itera <mode> <expression> <binding> <block>`
 - Aliases: `iterate`
 - Related: `ex`, `de`, `ab`
-- Page: https://faberlang.dev/en-US/corpus/for.html
-- Source: radix/corpus/keyword/itera/cursor-iteratio.fab
+- Page: https://faberlang.dev/agents/reference/for.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `iuncta`
 
@@ -1315,8 +1315,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `tuple<gx: A, B>`
 - Aliases: none
 - Related: `lista`, `ceteri`, `∪`
-- Page: https://faberlang.dev/en-US/corpus/tuple.html
-- Source: radix/corpus/keyword/iuncta/labeled-elements.fab
+- Page: https://faberlang.dev/agents/reference/tuple.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `json`
 
@@ -1327,8 +1327,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/json.html
-- Source: radix/corpus/type/json/json.fab
+- Lookup: `faber explain json`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `keyword-as-ident`
 
@@ -1339,8 +1339,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `let string print ← "print"; console.print(print)`
 - Aliases: none
 - Related: `nota`, `fixum`
-- Page: https://faberlang.dev/en-US/corpus/keyword-as-ident.html
-- Source: radix/corpus/concept/keyword-as-ident/print-binding.fab
+- Lookup: `faber explain keyword-as-ident`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `lege`
 
@@ -1351,8 +1351,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `lege`
 - Aliases: none
 - Related: `lineam`, `scribe`
-- Page: https://faberlang.dev/en-US/corpus/read.html
-- Source: radix/corpus/keyword/lege/lege-stdin.fab
+- Page: https://faberlang.dev/agents/reference/read.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `lineam`
 
@@ -1363,8 +1363,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `lege lineam`
 - Aliases: none
 - Related: `lege`
-- Page: https://faberlang.dev/en-US/corpus/line.html
-- Source: radix/corpus/keyword/lineam/lineam-stdin.fab
+- Page: https://faberlang.dev/agents/reference/line.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `list<T, size lo ‥ hi>`
 
@@ -1375,8 +1375,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `list<int, [4 ‥ 8]> — lengths 4 to 7; list<int, [1 … ∞]> — never empty`
 - Aliases: none
 - Related: `lista`, `‥`, `…`, `trapping<W, lo ‥ hi>`
-- Page: https://faberlang.dev/en-US/corpus/list%3CT%2C%20size%20lo%20%E2%80%A5%20hi%3E.html
-- Source: radix/corpus/operator-group/list-t-size-lo-dot-dot-hi/ranged-length.fab
+- Page: https://faberlang.dev/agents/reference/list%3CT%2C%20size%20lo%20%E2%80%A5%20hi%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `list<b8>`
 
@@ -1387,8 +1387,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `list<b8>`
 - Aliases: none
 - Related: `textus`, `lista`
-- Page: https://faberlang.dev/en-US/corpus/list%3Cb8%3E.html
-- Source: radix/corpus/keyword/list-b8/octeti.fab
+- Page: https://faberlang.dev/agents/reference/list%3Cb8%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `lista`
 
@@ -1399,8 +1399,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `lista<T>`
 - Aliases: `array`, `list`
 - Related: `tabula`, `copia`, `∷`, `itera`
-- Page: https://faberlang.dev/en-US/corpus/list.html
-- Source: radix/corpus/keyword/lista/lista.fab
+- Page: https://faberlang.dev/agents/reference/list.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `machina`
 
@@ -1411,8 +1411,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `do device <block> catch <name> <block>`
 - Aliases: `fac machina`
 - Related: `fac`, `cape`, `omnia`
-- Page: https://faberlang.dev/en-US/corpus/device.html
-- Source: radix/corpus/keyword/machina/region.fab
+- Page: https://faberlang.dev/agents/reference/device.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `manifest`
 
@@ -1423,8 +1423,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `faber.toml`
 - Aliases: `faber.toml`, `package manifest`
 - Related: `targets`, `cli`, `incipit`, `proba`
-- Page: https://faberlang.dev/en-US/corpus/manifest.html
-- Source: radix/corpus/concept/manifest/manifest.fab
+- Page: https://faberlang.dev/agents/reference/manifest.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `mean-sugar`
 
@@ -1435,8 +1435,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/mean-sugar.html
-- Source: radix/corpus/concept/mean-sugar/mean-sugar.fab
+- Lookup: `faber explain mean-sugar`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `membrum`
 
@@ -1447,8 +1447,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expr>.<field> | <expr>[<index>] | <expr>?.<field>`
 - Aliases: none
 - Related: `?.`, `lista`, `tabula`, `genus`
-- Page: https://faberlang.dev/en-US/corpus/membrum.html
-- Source: radix/corpus/concept/membrum/membrum.fab
+- Lookup: `faber explain membrum`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `metior`
 
@@ -1459,8 +1459,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `metior`
 - Aliases: none
 - Related: `temporis`, `prima`, `ultima`
-- Page: https://faberlang.dev/en-US/corpus/bench.html
-- Source: radix/corpus/existing-home/metior/methodi-accessus.fab
+- Page: https://faberlang.dev/agents/reference/bench.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `meus`
 
@@ -1471,8 +1471,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: `ad`, `sermo`, `tuus`, `scrinium`, `cursor`, `accipe`
-- Page: https://faberlang.dev/en-US/corpus/send.html
-- Source: radix/corpus/method/meus/sermo-live-directional.fab
+- Lookup: `faber explain meus`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `modulus<i32>`
 
@@ -1483,8 +1483,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `wrapping<i32>`
 - Aliases: none
 - Related: `numerus`, `modulus<u32>`, `¬`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/modulus%3Ci32%3E.html
-- Source: radix/corpus/operator-group/modulus-i32/modular-word-signed.fab
+- Lookup: `faber explain modulus<i32>`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `modulus<u16>`
 
@@ -1495,8 +1495,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `modulus<u16>`
 - Aliases: none
 - Related: `numerus`, `¬`, `⇐`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu16%3E.html
-- Source: radix/corpus/operator-group/modulus-u16/modular-word-u16.fab
+- Page: https://faberlang.dev/agents/reference/modulus%3Cu16%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `modulus<u32>`
 
@@ -1507,8 +1507,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `modulus<u32>`
 - Aliases: none
 - Related: `numerus`, `¬`, `⇐`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu32%3E.html
-- Source: radix/corpus/operator-group/modulus-u32/modular-word.fab
+- Page: https://faberlang.dev/agents/reference/modulus%3Cu32%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `modulus<u64>`
 
@@ -1519,8 +1519,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `modulus<u64>`
 - Aliases: none
 - Related: `numerus`, `¬`, `⇐`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu64%3E.html
-- Source: radix/corpus/operator-group/modulus-u64/modular-word-u64.fab
+- Page: https://faberlang.dev/agents/reference/modulus%3Cu64%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `modulus<u8>`
 
@@ -1531,8 +1531,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `modulus<u8>`
 - Aliases: none
 - Related: `numerus`, `¬`, `⇐`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu8%3E.html
-- Source: radix/corpus/operator-group/modulus-u8/modular-word-u8.fab
+- Page: https://faberlang.dev/agents/reference/modulus%3Cu8%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `mone`
 
@@ -1543,8 +1543,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `mone <expression>`
 - Aliases: none
 - Related: `scribe`, `vide`
-- Page: https://faberlang.dev/en-US/corpus/warn.html
-- Source: radix/corpus/keyword/mone/mone.fab
+- Page: https://faberlang.dev/agents/reference/warn.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `mori`
 
@@ -1555,8 +1555,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `mori <expression> si <condition>`
 - Aliases: none
 - Related: `iace`, `ergo`, `si`
-- Page: https://faberlang.dev/en-US/corpus/panic.html
-- Source: radix/corpus/keyword/mori/mori-si-guard.fab
+- Page: https://faberlang.dev/agents/reference/panic.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `morphologia`
 
@@ -1567,8 +1567,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<collection>.<verb-a|verb-ata|verb-e|verb-ita>(<args>)`
 - Aliases: none
 - Related: `lista`, `appende`, `filtrata`
-- Page: https://faberlang.dev/en-US/corpus/morphologia.html
-- Source: radix/corpus/concept/morphologia/morphologia.fab
+- Lookup: `faber explain morphologia`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `mutabilitas`
 
@@ -1579,8 +1579,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `mut list<int> xs`
 - Aliases: none
 - Related: `fixum`, `lista`
-- Page: https://faberlang.dev/en-US/corpus/mutabilitas.html
-- Source: radix/corpus/concept/mutabilitas/shallow-const.fab
+- Lookup: `faber explain mutabilitas`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `name-hole`
 
@@ -1591,8 +1591,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `let T ? ← e | fn(T ?) | let [?, name, ?] ← e | for from e let ?`
 - Aliases: none
 - Related: `let`, `for`, `ex`
-- Page: https://faberlang.dev/en-US/corpus/name-hole.html
-- Source: radix/corpus/feature/name-hole/name-hole.fab
+- Lookup: `faber explain name-hole`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `named-holes`
 
@@ -1603,8 +1603,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"§{label} …"(label: value)`
 - Aliases: none
 - Related: `forma`, `scriptum`, `string`, `textus`, `§`
-- Page: https://faberlang.dev/en-US/corpus/named-holes.html
-- Source: radix/corpus/existing-home/named-holes/named-holes.fab
+- Page: https://faberlang.dev/agents/reference/named-holes.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `nihil`
 
@@ -1615,8 +1615,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `T ∪ none | null`
 - Aliases: none
 - Related: `∪`, `sponte`
-- Page: https://faberlang.dev/en-US/corpus/none.html
-- Source: radix/corpus/type/nihil/nihil.fab
+- Page: https://faberlang.dev/agents/reference/none.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `non`
 
@@ -1627,8 +1627,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `non <expression>`
 - Aliases: `!`
 - Related: `verum`, `falsum`
-- Page: https://faberlang.dev/en-US/corpus/not.html
-- Source: radix/corpus/keyword/non/non.fab
+- Page: https://faberlang.dev/agents/reference/not.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `nondum`
 
@@ -1639,8 +1639,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ unstable { target = rs, ratio = "…" }`
 - Aliases: none
 - Related: `nondum`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/unstable.html
-- Source: radix/corpus/annotation/nondum/nondum-braced.fab
+- Page: https://faberlang.dev/agents/reference/unstable.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `nota`
 
@@ -1651,8 +1651,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `nota <expr> | vide <expr> | mone <expr>`
 - Aliases: none
 - Related: `nota`, `vide`, `mone`, `scribe`
-- Page: https://faberlang.dev/en-US/corpus/print.html
-- Source: radix/corpus/keyword/nota/gradus.fab
+- Page: https://faberlang.dev/agents/reference/print.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `nulla`
 
@@ -1663,8 +1663,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `nihil`
 - Aliases: none
 - Related: `∪`, `sponte`, `nihil`
-- Page: https://faberlang.dev/en-US/corpus/null.html
-- Source: radix/corpus/literal/nulla/nulla.fab
+- Page: https://faberlang.dev/agents/reference/null.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `numerus`
 
@@ -1675,8 +1675,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `numerus`
 - Aliases: `integer`, `int`
 - Related: `fractus`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/int.html
-- Source: radix/corpus/keyword/numerus/numerus-methodi.fab
+- Page: https://faberlang.dev/agents/reference/int.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `numquam`
 
@@ -1687,8 +1687,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `numquam`
 - Aliases: `never`
 - Related: `mori`, `exitus`
-- Page: https://faberlang.dev/en-US/corpus/never.html
-- Source: radix/corpus/keyword/numquam/numquam.fab
+- Page: https://faberlang.dev/agents/reference/never.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `omitte`
 
@@ -1699,8 +1699,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `proba <name> omitte <reason> <block>`
 - Aliases: `skip`
 - Related: `proba`, `futurum`
-- Page: https://faberlang.dev/en-US/corpus/skip.html
-- Source: radix/corpus/keyword/omitte/omitte.fab
+- Page: https://faberlang.dev/agents/reference/skip.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `omnia`
 
@@ -1711,8 +1711,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `omnia`
 - Aliases: none
 - Related: `praepara`, `postpara`
-- Page: https://faberlang.dev/en-US/corpus/all.html
-- Source: radix/corpus/keyword/omnia/omnia.fab
+- Page: https://faberlang.dev/agents/reference/all.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `operandus`
 
@@ -1723,8 +1723,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ operandus [ceteri] <type> <binding> [descriptio "..."] [ubique] [vel <default>]`
 - Aliases: none
 - Related: `optio`, `cli`, `imperium`, `ceteri`, `ubique`
-- Page: https://faberlang.dev/en-US/corpus/operand.html
-- Source: radix/corpus/keyword/operandus/operandus.fab
+- Page: https://faberlang.dev/agents/reference/operand.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `optio`
 
@@ -1735,8 +1735,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ optio { binding = NAME, brevis = "x", longum = "name", typus = TYPE, descriptio = "...", ubique = verum }`
 - Aliases: none
 - Related: `optio`, `cli`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/option.html
-- Source: radix/corpus/annotation/optio/optio-braced.fab
+- Page: https://faberlang.dev/agents/reference/option.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `optiones`
 
@@ -1747,8 +1747,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(...) optiones <ident> → <type>`
 - Aliases: none
 - Related: `argumenta`, `ad`
-- Page: https://faberlang.dev/en-US/corpus/options.html
-- Source: radix/corpus/keyword/optiones/optiones.fab
+- Page: https://faberlang.dev/agents/reference/options.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ordo`
 
@@ -1759,8 +1759,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `ordo <name> <block>`
 - Aliases: `enum`
 - Related: `discretio`
-- Page: https://faberlang.dev/en-US/corpus/enum.html
-- Source: radix/corpus/keyword/ordo/ordo.fab
+- Page: https://faberlang.dev/agents/reference/enum.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ordo-conversio`
 
@@ -1771,8 +1771,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<ordo-value> ↦ int | <ordo-value> ↦ string | <int-expression> ↦ <Ordo> [⊥ <default>]`
 - Aliases: none
 - Related: `ordo`, `↦`, `⊥`
-- Page: https://faberlang.dev/en-US/corpus/ordo-conversio.html
-- Source: radix/corpus/conversio/ordo-conversio/ordo-conversio.fab
+- Lookup: `faber explain ordo-conversio`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `pages`
 
@@ -1783,8 +1783,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio f<pagina P>(de P x) → verba[32]`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/pages.html
-- Source: radix/corpus/reject/page-param/page-param-radix-typus-reject.fab
+- Lookup: `faber explain pages`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `param-bits`
 
@@ -1795,8 +1795,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `bits[W]`
 - Aliases: none
 - Related: `b8`, `b16`, `b32`, `b64`, `param-float`, `param-int`
-- Page: https://faberlang.dev/en-US/corpus/param-bits.html
-- Source: radix/corpus/type/param-bits/param-bits.fab
+- Lookup: `faber explain param-bits`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `param-decimal`
 
@@ -1807,8 +1807,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `decimal[S] | decimal[W, S] | decimal | <decimal D>`
 - Aliases: none
 - Related: `d64`, `trapping`
-- Page: https://faberlang.dev/en-US/corpus/param-decimal.html
-- Source: radix/corpus/type/param-decimal/param-decimal.fab
+- Lookup: `faber explain param-decimal`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `param-float`
 
@@ -1819,8 +1819,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `float[E, M] | float[S, E, M]`
 - Aliases: none
 - Related: `f16`, `bf16`, `f32`, `f64`, `trapping`
-- Page: https://faberlang.dev/en-US/corpus/param-float.html
-- Source: radix/corpus/type/param-float/param-float.fab
+- Lookup: `faber explain param-float`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `param-int`
 
@@ -1831,8 +1831,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `signed[W] | unsigned[W] | signed | unsigned`
 - Aliases: none
 - Related: `numerus`, `param-bits`, `wide-int`
-- Page: https://faberlang.dev/en-US/corpus/param-int.html
-- Source: radix/corpus/type/param-int/param-int.fab
+- Lookup: `faber explain param-int`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `per`
 
@@ -1843,8 +1843,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<range> per <expression>`
 - Aliases: none
 - Related: `ante`, `usque`
-- Page: https://faberlang.dev/en-US/corpus/step.html
-- Source: radix/corpus/keyword/per/per.fab
+- Page: https://faberlang.dev/agents/reference/step.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `perge`
 
@@ -1855,8 +1855,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `perge`
 - Aliases: `continue`
 - Related: `rumpe`, `itera`
-- Page: https://faberlang.dev/en-US/corpus/continue.html
-- Source: radix/corpus/keyword/perge/perge.fab
+- Page: https://faberlang.dev/agents/reference/continue.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `policy-param`
 
@@ -1867,8 +1867,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn tag<via V>(int x) → int — call sites pass `<via max>` inside angle brackets`
 - Aliases: none
 - Related: `generic`, `generic-defaults`
-- Page: https://faberlang.dev/en-US/corpus/policy-param.html
-- Source: radix/corpus/concept/policy-param/policy-param.fab
+- Lookup: `faber explain policy-param`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `postpara`
 
@@ -1879,8 +1879,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `postpara <block>`
 - Aliases: none
 - Related: `praepara`, `omnia`
-- Page: https://faberlang.dev/en-US/corpus/teardown.html
-- Source: radix/corpus/keyword/postpara/postpara.fab
+- Page: https://faberlang.dev/agents/reference/teardown.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `postparabit`
 
@@ -1891,8 +1891,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `postparabit <block>`
 - Aliases: none
 - Related: `postpara`, `praeparabit`
-- Page: https://faberlang.dev/en-US/corpus/async_teardown.html
-- Source: radix/corpus/keyword/postparabit/postparabit.fab
+- Page: https://faberlang.dev/agents/reference/async_teardown.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `praefixum`
 
@@ -1903,8 +1903,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `const <type> <name> = comptime { … return <value> }`
 - Aliases: none
 - Related: `fixum`, `insere`, `redde`
-- Page: https://faberlang.dev/en-US/corpus/comptime.html
-- Source: radix/corpus/keyword/praefixum/praefixum.fab
+- Page: https://faberlang.dev/agents/reference/comptime.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `praepara`
 
@@ -1915,8 +1915,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `praepara <block>`
 - Aliases: none
 - Related: `postpara`, `omnia`
-- Page: https://faberlang.dev/en-US/corpus/setup.html
-- Source: radix/corpus/keyword/praepara/praepara.fab
+- Page: https://faberlang.dev/agents/reference/setup.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `praeparabit`
 
@@ -1927,8 +1927,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `praeparabit <block>`
 - Aliases: none
 - Related: `praepara`, `postparabit`
-- Page: https://faberlang.dev/en-US/corpus/async_setup.html
-- Source: radix/corpus/keyword/praeparabit/praeparabit.fab
+- Page: https://faberlang.dev/agents/reference/async_setup.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `privata`
 
@@ -1939,8 +1939,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ privata <declaration>`
 - Aliases: `private`
 - Related: `publica`, `importa`
-- Page: https://faberlang.dev/en-US/corpus/private.html
-- Source: radix/corpus/keyword/privata/privata.fab
+- Page: https://faberlang.dev/agents/reference/private.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `proba`
 
@@ -1951,8 +1951,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `proba <name> [modifiers] <block>`
 - Aliases: `test`, `it`
 - Related: `probandum`, `adfirma`, `omitte`, `futurum`
-- Page: https://faberlang.dev/en-US/corpus/test.html
-- Source: radix/corpus/keyword/proba/proba.fab
+- Page: https://faberlang.dev/agents/reference/test.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `probandum`
 
@@ -1963,8 +1963,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `probandum <name> [modifiers] <block>`
 - Aliases: `describe`, `suite`
 - Related: `proba`, `adfirma`
-- Page: https://faberlang.dev/en-US/corpus/describe.html
-- Source: radix/corpus/keyword/probandum/probandum.fab
+- Page: https://faberlang.dev/agents/reference/describe.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `promissum`
 
@@ -1975,8 +1975,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `promissum<T> | promissum<T ⇥ E>`
 - Aliases: `promise`
 - Related: `fiet`, `futura`, `exspecta`
-- Page: https://faberlang.dev/en-US/corpus/promise.html
-- Source: radix/corpus/keyword/promissum/promissum.fab
+- Page: https://faberlang.dev/agents/reference/promise.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `protecta`
 
@@ -1987,8 +1987,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ protecta`
 - Aliases: `protected`
 - Related: `publica`, `privata`
-- Page: https://faberlang.dev/en-US/corpus/protected.html
-- Source: radix/corpus/keyword/protecta/protecta.fab
+- Page: https://faberlang.dev/agents/reference/protected.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `publica`
 
@@ -1999,8 +1999,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `importa ex <source> publica <name>`
 - Aliases: `public`
 - Related: `privata`, `importa`
-- Page: https://faberlang.dev/en-US/corpus/public.html
-- Source: radix/corpus/keyword/publica/publica.fab
+- Page: https://faberlang.dev/agents/reference/public.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `purus`
 
@@ -2011,8 +2011,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(...) purus → <type>`
 - Aliases: none
 - Related: `captura`, `immutata`
-- Page: https://faberlang.dev/en-US/corpus/pure.html
-- Source: radix/corpus/modifier/purus/purus.fab
+- Page: https://faberlang.dev/agents/reference/pure.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `radix-lane`
 
@@ -2023,8 +2023,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ radix { lane = "hir-direct" }`
 - Aliases: none
 - Related: `radix`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/radix-lane.html
-- Source: radix/corpus/annotation/radix-lane/radix-lane-braced.fab
+- Lookup: `faber explain radix-lane`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `range-head-sugar-en`
 
@@ -2035,8 +2035,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for exclusive n let i { … }`
 - Aliases: none
 - Related: `itera`, `range`, `exclusive`, `inclusive`
-- Page: https://faberlang.dev/en-US/corpus/range-head-sugar-en.html
-- Source: radix/corpus/concept/range-head-sugar-en/range-head-sugar-en.fab
+- Lookup: `faber explain range-head-sugar-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `range-head-sugar-la`
 
@@ -2047,8 +2047,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `itera ante n sit i { … }`
 - Aliases: none
 - Related: `itera`, `range`
-- Page: https://faberlang.dev/en-US/corpus/range-head-sugar-la.html
-- Source: radix/corpus/concept/range-head-sugar-la/range-head-sugar-la.fab
+- Lookup: `faber explain range-head-sugar-la`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `range-inclusion`
 
@@ -2059,8 +2059,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<range> ⊂ <range> | <range> ⊆ <range> | <range> ⊃ <range> | <range> ⊇ <range>`
 - Aliases: none
 - Related: `⊆`, `∈`, `intervallum`
-- Page: https://faberlang.dev/en-US/corpus/range-inclusion.html
-- Source: radix/corpus/type/intervallum/range-inclusion.fab
+- Lookup: `faber explain range-inclusion`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ranged static size end`
 
@@ -2071,8 +2071,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `trapping<i32, 0 ‥ ROWS>`
 - Aliases: none
 - Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `saturating<W, lo ‥ hi>`, `praefixum`
-- Page: https://faberlang.dev/en-US/corpus/ranged%20static%20size%20end.html
-- Source: radix/corpus/operator-group/range/ranged-static-size.fab
+- Lookup: `faber explain ranged static size end`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ratio`
 
@@ -2083,8 +2083,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `record<label: type, …> { label = value }`
 - Aliases: `record`
 - Related: `genus`, `ceteri`, `iuncta`
-- Page: https://faberlang.dev/en-US/corpus/record.html
-- Source: radix/corpus/keyword/ratio/ratio.fab
+- Page: https://faberlang.dev/agents/reference/record.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `recursive types`
 
@@ -2095,8 +2095,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `discretio <name> { <Variant> { <name> <field> } } ⋅ genus <name> { <name> ∪ nihil <field> }`
 - Aliases: none
 - Related: `discretio`, `genus`, `discerne`, `finge`, `nihil`
-- Page: https://faberlang.dev/en-US/corpus/recursive%20types.html
-- Source: radix/corpus/feature/recursive-types/expressio-arbor.fab
+- Lookup: `faber explain recursive types`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `redde`
 
@@ -2107,8 +2107,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `redde <expression>`
 - Aliases: `return`
 - Related: `→`, `⇥`, `ergo`, `iace`, `tacet`
-- Page: https://faberlang.dev/en-US/corpus/return.html
-- Source: radix/corpus/keyword/redde/redde.fab
+- Page: https://faberlang.dev/agents/reference/return.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-arg`
 
@@ -2119,8 +2119,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-arg.html
-- Source: radix/corpus/concept/reducta-arg/reducta-arg.fab
+- Lookup: `faber explain reducta-arg`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-carry-roundtrip-la`
 
@@ -2131,8 +2131,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reducta <fontes> [apud [<coordinatae>]] cum <initialisatio> ut <status> [sit <vincula>] { <corpus> }`
 - Aliases: none
 - Related: `reducta`, `itera`
-- Page: https://faberlang.dev/en-US/corpus/reducta-carry-roundtrip-la.html
-- Source: radix/corpus/concept/reducta-carry-roundtrip-la/reducta-carry-roundtrip-la.fab
+- Lookup: `faber explain reducta-carry-roundtrip-la`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-first`
 
@@ -2143,8 +2143,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reducta via prima ex <source> [apud [coords]] sit <binder> { redde <predicate> }`
 - Aliases: none
 - Related: `nihil`, `summa`
-- Page: https://faberlang.dev/en-US/corpus/reducta-first.html
-- Source: radix/corpus/concept/reducta-first/reducta-first.fab
+- Page: https://faberlang.dev/agents/reference/reducta-first.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-first-en`
 
@@ -2155,8 +2155,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reduce via first from <tensor> [at [coords]] let <binder> { return <predicate> }`
 - Aliases: none
 - Related: `reduce`, `none`, `tensor`
-- Page: https://faberlang.dev/en-US/corpus/reducta-first-en.html
-- Source: radix/corpus/concept/reducta-first-en/reducta-first-en.fab
+- Lookup: `faber explain reducta-first-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-glyph-en`
 
@@ -2167,8 +2167,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `∑ | ∏ | ∀ | ∃ from source at [index] let value ∴ expression`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-glyph-en.html
-- Source: radix/corpus/concept/reducta-glyph-en/reducta-glyph-en.fab
+- Lookup: `faber explain reducta-glyph-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-glyph-la`
 
@@ -2179,8 +2179,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-glyph-la.html
-- Source: radix/corpus/concept/reducta-glyph-la/reducta-glyph-la.fab
+- Lookup: `faber explain reducta-glyph-la`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-ops`
 
@@ -2191,8 +2191,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-ops.html
-- Source: radix/corpus/concept/reducta-ops/reducta-ops.fab
+- Lookup: `faber explain reducta-ops`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-ops-en`
 
@@ -2203,8 +2203,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-ops-en.html
-- Source: radix/corpus/concept/reducta-ops-en/reducta-ops-en.fab
+- Lookup: `faber explain reducta-ops-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-pro`
 
@@ -2215,8 +2215,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/reducta-pro.html
-- Source: radix/corpus/concept/reducta-pro/reducta-pro.fab
+- Lookup: `faber explain reducta-pro`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reducta-range-sugar-la`
 
@@ -2227,8 +2227,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reducta via summa usque <finis> sit <vinculum> { redde <terminus> }`
 - Aliases: none
 - Related: `reducta`, `intervallum`, `ante`, `usque`
-- Page: https://faberlang.dev/en-US/corpus/reducta-range-sugar-la.html
-- Source: radix/corpus/concept/reducta-range-sugar-la/reducta-range-sugar-la.fab
+- Lookup: `faber explain reducta-range-sugar-la`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `regex`
 
@@ -2239,8 +2239,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<textus> ↦ regex`
 - Aliases: none
 - Related: `lege`, `conversio`, `scriptum`
-- Page: https://faberlang.dev/en-US/corpus/regex.html
-- Source: radix/corpus/conversio/regex/regex-compile.fab
+- Lookup: `faber explain regex`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `reice`
 
@@ -2251,8 +2251,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reice <expression> iace <expression>`
 - Aliases: `reject`
 - Related: `requirit`, `adfirma`, `iace`, `cape`, `⇥`
-- Page: https://faberlang.dev/en-US/corpus/reject.html
-- Source: radix/corpus/keyword/reice/reice.fab
+- Page: https://faberlang.dev/agents/reference/reject.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `repete`
 
@@ -2263,8 +2263,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `repete <number>`
 - Aliases: none
 - Related: `fragilis`
-- Page: https://faberlang.dev/en-US/corpus/repeat.html
-- Source: radix/corpus/keyword/repete/repete.fab
+- Page: https://faberlang.dev/agents/reference/repeat.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `requirit`
 
@@ -2275,8 +2275,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `requirit <expression> iace <expression>`
 - Aliases: `require`
 - Related: `adfirma`, `iace`, `cape`, `⇥`
-- Page: https://faberlang.dev/en-US/corpus/require.html
-- Source: radix/corpus/keyword/requirit/requirit.fab
+- Page: https://faberlang.dev/agents/reference/require.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `rumpe`
 
@@ -2287,8 +2287,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `rumpe`
 - Aliases: `break`
 - Related: `perge`, `itera`
-- Page: https://faberlang.dev/en-US/corpus/break.html
-- Source: radix/corpus/keyword/rumpe/rumpe.fab
+- Page: https://faberlang.dev/agents/reference/break.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `rust-reserved-names`
 
@@ -2299,8 +2299,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `class Cista { mut int box; fn move(int yield) → int { let int match ← yield; return match + self.box } }`
 - Aliases: none
 - Related: `keyword-as-ident`, `fixum`
-- Page: https://faberlang.dev/en-US/corpus/rust-reserved-names.html
-- Source: radix/corpus/concept/rust-reserved-names/rust-reserved-names.fab
+- Lookup: `faber explain rust-reserved-names`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `saturating<W, lo ‥ hi>`
 
@@ -2311,8 +2311,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `saturating<u32, 0 ‥ 8>`
 - Aliases: none
 - Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `‥`, `…`
-- Page: https://faberlang.dev/en-US/corpus/saturating%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
-- Source: radix/corpus/operator-group/saturating-w-lo-dot-dot-hi/ranged-saturating.fab
+- Page: https://faberlang.dev/agents/reference/saturating%3CW%2C%20lo%20%E2%80%A5%20hi%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `saturatus`
 
@@ -2323,8 +2323,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `saturating<W>`
 - Aliases: none
 - Related: `numerus`, `modulus<u32>`
-- Page: https://faberlang.dev/en-US/corpus/saturating.html
-- Source: radix/corpus/operator-group/saturatus/saturating-word.fab
+- Lookup: `faber explain saturatus`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `scalaria`
 
@@ -2335,8 +2335,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(<scalar-params>) → <scalar-type> <block>`
 - Aliases: none
 - Related: `numerus`, `fractus`, `bivalens`
-- Page: https://faberlang.dev/en-US/corpus/scalaria.html
-- Source: radix/corpus/concept/scalaria/scalaria.fab
+- Lookup: `faber explain scalaria`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `schema`
 
@@ -2347,8 +2347,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `schema <Name> { columna <type> <name> ... }`
 - Aliases: `relational heading`
 - Related: `columna`, `genus`
-- Page: https://faberlang.dev/en-US/corpus/schema.html
-- Source: radix/corpus/keyword/schema/schema.fab
+- Page: https://faberlang.dev/agents/reference/schema.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `scribe`
 
@@ -2359,8 +2359,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `scribe <expression>`
 - Aliases: none
 - Related: `vide`, `mone`
-- Page: https://faberlang.dev/en-US/corpus/write.html
-- Source: radix/corpus/keyword/scribe/nota.fab
+- Page: https://faberlang.dev/agents/reference/write.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `scriptum`
 
@@ -2371,8 +2371,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"<template>"(<args>...)`
 - Aliases: none
 - Related: `lege`, `lineam`
-- Page: https://faberlang.dev/en-US/corpus/format.html
-- Source: radix/corpus/keyword/scriptum/scriptum.fab
+- Page: https://faberlang.dev/agents/reference/format.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `scriptum-display`
 
@@ -2383,8 +2383,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"<template>"(<args>...)`
 - Aliases: none
 - Related: `scriptum`, `scribe`
-- Page: https://faberlang.dev/en-US/corpus/scriptum-display.html
-- Source: radix/corpus/concept/scriptum-display/scriptum-display.fab
+- Lookup: `faber explain scriptum-display`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `scriptum-display-option`
 
@@ -2395,8 +2395,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"<template>"(<option>)`
 - Aliases: none
 - Related: `scriptum`, `scriptum-display`, `scribe`
-- Page: https://faberlang.dev/en-US/corpus/scriptum-display-option.html
-- Source: radix/corpus/concept/scriptum-display-option/scriptum-display-option.fab
+- Lookup: `faber explain scriptum-display-option`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `secus`
 
@@ -2407,8 +2407,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `secus <block>`
 - Aliases: `else`, `otherwise`
 - Related: `si`, `sin`
-- Page: https://faberlang.dev/en-US/corpus/else.html
-- Source: radix/corpus/keyword/secus/secus-in-si.fab
+- Page: https://faberlang.dev/agents/reference/else.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sermo`
 
@@ -2419,8 +2419,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sit bivalens clausa ← s.close()`
 - Aliases: none
 - Related: `ad`, `sermo`, `tuus`, `fac`, `cape`
-- Page: https://faberlang.dev/en-US/corpus/channel.html
-- Source: radix/corpus/method/sermo/sermo-close.fab
+- Lookup: `faber explain sermo`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `si`
 
@@ -2431,8 +2431,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `si <condition> <block>`
 - Aliases: `if`
 - Related: `sin`, `secus`, `ergo`
-- Page: https://faberlang.dev/en-US/corpus/if.html
-- Source: radix/corpus/keyword/si/nidificatus.fab
+- Page: https://faberlang.dev/agents/reference/if.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `signed-param`
 
@@ -2443,8 +2443,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn identity<signed I>(I value) → I — the word `signed` constrains I to i8, i16, i32 or i64`
 - Aliases: none
 - Related: `generic`, `generic-defaults`, `float-param`, `unsigned-param`
-- Page: https://faberlang.dev/en-US/corpus/signed-param.html
-- Source: radix/corpus/concept/signed-param/signed-param.fab
+- Lookup: `faber explain signed-param`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `signed-param-la`
 
@@ -2455,8 +2455,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio tene<signatus I>(I valor) → I`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/signed-param-la.html
-- Source: radix/corpus/concept/signed-param/signed-param-la.fab
+- Lookup: `faber explain signed-param-la`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sin`
 
@@ -2467,8 +2467,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sin <condition> <block>`
 - Aliases: `else if`
 - Related: `si`, `secus`
-- Page: https://faberlang.dev/en-US/corpus/elif.html
-- Source: radix/corpus/keyword/sin/sin-in-si.fab
+- Page: https://faberlang.dev/agents/reference/elif.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sit`
 
@@ -2479,8 +2479,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sit <name> [← <expression>]`
 - Aliases: none
 - Related: `fixum`, `varia`, `←`
-- Page: https://faberlang.dev/en-US/corpus/let.html
-- Source: radix/corpus/keyword/sit/sit.fab
+- Page: https://faberlang.dev/agents/reference/let.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `solum`
 
@@ -2491,8 +2491,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `solum`
 - Aliases: none
 - Related: `omitte`, `futurum`
-- Page: https://faberlang.dev/en-US/corpus/only.html
-- Source: radix/corpus/keyword/solum/solum.fab
+- Page: https://faberlang.dev/agents/reference/only.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `solum_in`
 
@@ -2503,8 +2503,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `solum_in <string> <string>`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/only_in.html
-- Source: radix/corpus/keyword/solum-in/solum-in.fab
+- Page: https://faberlang.dev/agents/reference/only_in.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-body-stable`
 
@@ -2515,8 +2515,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-body-stable.html
-- Source: radix/corpus/concept/sort-body-stable/body-stable.fab
+- Lookup: `faber explain sort-body-stable`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-body-stable-en`
 
@@ -2527,8 +2527,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-body-stable-en.html
-- Source: radix/corpus/concept/sort-body-stable-en/body-stable-en.fab
+- Lookup: `faber explain sort-body-stable-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-bool-key-en`
 
@@ -2539,8 +2539,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-bool-key-en.html
-- Source: radix/corpus/concept/sort-bool-key-en/bool-key.fab
+- Lookup: `faber explain sort-bool-key-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-empty`
 
@@ -2551,8 +2551,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-empty.html
-- Source: radix/corpus/concept/sort-empty/list-empty.fab
+- Lookup: `faber explain sort-empty`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-empty-en`
 
@@ -2563,8 +2563,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-empty-en.html
-- Source: radix/corpus/concept/sort-empty-en/list-empty-en.fab
+- Lookup: `faber explain sort-empty-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-float`
 
@@ -2575,8 +2575,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-float.html
-- Source: radix/corpus/concept/sort-float/list-float.fab
+- Lookup: `faber explain sort-float`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-float-en`
 
@@ -2587,8 +2587,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-float-en.html
-- Source: radix/corpus/concept/sort-float-en/list-float-en.fab
+- Lookup: `faber explain sort-float-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-list`
 
@@ -2599,8 +2599,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-list.html
-- Source: radix/corpus/concept/sort-list/list-asc-desc.fab
+- Lookup: `faber explain sort-list`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-list-en`
 
@@ -2611,8 +2611,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-list-en.html
-- Source: radix/corpus/concept/sort-list-en/list-asc-desc-en.fab
+- Lookup: `faber explain sort-list-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-map`
 
@@ -2623,8 +2623,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-map.html
-- Source: radix/corpus/concept/sort-map/map-from-ref.fab
+- Lookup: `faber explain sort-map`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-map-en`
 
@@ -2635,8 +2635,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-map-en.html
-- Source: radix/corpus/concept/sort-map-en/map-from-ref-en.fab
+- Lookup: `faber explain sort-map-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-nan-text-order-en`
 
@@ -2647,8 +2647,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-nan-text-order-en.html
-- Source: radix/corpus/concept/sort-nan-text-order-en/nan-text-order.fab
+- Lookup: `faber explain sort-nan-text-order-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-set`
 
@@ -2659,8 +2659,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-set.html
-- Source: radix/corpus/concept/sort-set/set-asc-desc.fab
+- Lookup: `faber explain sort-set`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-set-en`
 
@@ -2671,8 +2671,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-set-en.html
-- Source: radix/corpus/concept/sort-set-en/set-asc-desc-en.fab
+- Lookup: `faber explain sort-set-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-text`
 
@@ -2683,8 +2683,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-text.html
-- Source: radix/corpus/concept/sort-text/list-text.fab
+- Lookup: `faber explain sort-text`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sort-text-en`
 
@@ -2695,8 +2695,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/sort-text-en.html
-- Source: radix/corpus/concept/sort-text-en/list-text-en.fab
+- Lookup: `faber explain sort-text-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sparge`
 
@@ -2707,8 +2707,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sparge <expression>`
 - Aliases: `...`
 - Related: `lista`
-- Page: https://faberlang.dev/en-US/corpus/spread.html
-- Source: radix/corpus/keyword/sparge/sparge.fab
+- Page: https://faberlang.dev/agents/reference/spread.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sparsa`
 
@@ -2719,8 +2719,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sparse<T, Figura> | sparse<T, []>`
 - Aliases: none
 - Related: `sparsa`, `tensor`, `vacua`
-- Page: https://faberlang.dev/en-US/corpus/sparse.html
-- Source: radix/corpus/type/sparsa/decl.fab
+- Lookup: `faber explain sparsa`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sponte`
 
@@ -2731,8 +2731,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<type> <name> sponte [= default | vel default]`
 - Aliases: `optional`, `voluntary`
 - Related: `vel`, `nihil`, `∪`, `functio`, `genus`
-- Page: https://faberlang.dev/en-US/corpus/optional.html
-- Source: radix/corpus/keyword/sponte/sponte.fab
+- Page: https://faberlang.dev/agents/reference/optional.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `string`
 
@@ -2743,8 +2743,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"<text>"`
 - Aliases: `"..."`
 - Related: `block-string`, `§`, `textus`
-- Page: https://faberlang.dev/en-US/corpus/string.html
-- Source: radix/corpus/existing-home/string/textus.fab
+- Page: https://faberlang.dev/agents/reference/string.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `sum-empty-float`
 
@@ -2755,8 +2755,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<lista<float>>.sum()`
 - Aliases: none
 - Related: `prima`, `ultima`, `lista`
-- Page: https://faberlang.dev/en-US/corpus/sum-empty-float.html
-- Source: radix/corpus/existing-home/sum-empty-float/sum-empty-float.fab
+- Lookup: `faber explain sum-empty-float`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `summa`
 
@@ -2767,8 +2767,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `reducta via summa ex <source> apud [coords] sit <binder> { redde <term> }`
 - Aliases: none
 - Related: `tensor`, `filum`
-- Page: https://faberlang.dev/en-US/corpus/sum.html
-- Source: radix/corpus/concept/summa/summa.fab
+- Page: https://faberlang.dev/agents/reference/sum.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tabula`
 
@@ -2779,8 +2779,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `tabula<K,V>`
 - Aliases: `map`, `dictionary`
 - Related: `lista`, `copia`, `∷`, `itera`
-- Page: https://faberlang.dev/en-US/corpus/map.html
-- Source: radix/corpus/keyword/tabula/methodi-accessus.fab
+- Page: https://faberlang.dev/agents/reference/map.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tacet`
 
@@ -2791,8 +2791,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `tacet`
 - Aliases: `silent noop`
 - Related: `ergo`, `redde`
-- Page: https://faberlang.dev/en-US/corpus/pass.html
-- Source: radix/corpus/keyword/tacet/tacet.fab
+- Page: https://faberlang.dev/agents/reference/pass.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tag`
 
@@ -2803,8 +2803,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `tag <string>`
 - Aliases: none
 - Related: `solum`, `temporis`
-- Page: https://faberlang.dev/en-US/corpus/tag.html
-- Source: radix/corpus/keyword/tag/tag.fab
+- Page: https://faberlang.dev/agents/reference/tag.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `targets`
 
@@ -2815,8 +2815,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `faber targets`
 - Aliases: `target compatibility`, `backends`
 - Related: `manifest`, `cli`, `∷`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/targets.html
-- Source: radix/corpus/concept/targets/targets.fab
+- Page: https://faberlang.dev/agents/reference/targets.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `temporis`
 
@@ -2827,8 +2827,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `temporis <number>`
 - Aliases: none
 - Related: `metior`, `repete`
-- Page: https://faberlang.dev/en-US/corpus/timeout.html
-- Source: radix/corpus/keyword/temporis/temporis.fab
+- Page: https://faberlang.dev/agents/reference/timeout.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tensor`
 
@@ -2839,8 +2839,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `a ≡ b | a ≢ b | a ≅ b | a.eq(b) | a.neq(b) | reduce via all from mask`
 - Aliases: none
 - Related: `tensor`, `reducta`, `bivalens`
-- Page: https://faberlang.dev/en-US/corpus/tensor.html
-- Source: radix/corpus/operator-group/tensor/equality-whole.fab
+- Page: https://faberlang.dev/agents/reference/tensor.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tensor-shape-generic`
 
@@ -2851,8 +2851,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio name<T, magnitudo Figura>(tensor<T, Figura> …) → tensor<T, Figura>`
 - Aliases: none
 - Related: `tensor`, `magnitudo`, `functio`, `vector`
-- Page: https://faberlang.dev/en-US/corpus/tensor-shape-generic.html
-- Source: radix/corpus/concept/tensor-shape-generic/generic-shape.fab
+- Lookup: `faber explain tensor-shape-generic`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `textus`
 
@@ -2863,8 +2863,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `textus`
 - Aliases: `string`
 - Related: `string`, `scriptum`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/string.html
-- Source: radix/corpus/keyword/textus/textus-transformationes.fab
+- Page: https://faberlang.dev/agents/reference/string.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `trapped`
 
@@ -2875,8 +2875,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `trapped<R, T>`
 - Aliases: none
 - Related: `discerne`, `iace`, `cape`
-- Page: https://faberlang.dev/en-US/corpus/trapped.html
-- Source: radix/corpus/type/trapped/trapped.fab
+- Page: https://faberlang.dev/agents/reference/trapped.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `trapping<W, lo ‥ hi>`
 
@@ -2887,8 +2887,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `trapping<i32, -2 ‥ 3>`
 - Aliases: none
 - Related: `saturating<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `‥`, `…`
-- Page: https://faberlang.dev/en-US/corpus/trapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
-- Source: radix/corpus/operator-group/trapping-w-lo-dot-dot-hi/ranged-trapping.fab
+- Page: https://faberlang.dev/agents/reference/trapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ts-reserved-field-names`
 
@@ -2899,8 +2899,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `class Pouch { mut int yield; fn delete(int await) → int { let int let ← await + self.yield; return let } }`
 - Aliases: none
 - Related: `keyword-as-ident`, `rust-reserved-names`
-- Page: https://faberlang.dev/en-US/corpus/ts-reserved-field-names.html
-- Source: radix/corpus/concept/ts-reserved-field-names/ts-reserved-field-names.fab
+- Lookup: `faber explain ts-reserved-field-names`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `tuus`
 
@@ -2911,8 +2911,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `n/a`
 - Aliases: none
 - Related: `ad`, `sermo`, `scrinium`, `cursor`
-- Page: https://faberlang.dev/en-US/corpus/receive.html
-- Source: radix/corpus/method/tuus/sermo-tuus.fab
+- Lookup: `faber explain tuus`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `type-hole-union`
 
@@ -2923,8 +2923,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sit _ x ← value; sit ∪ x ← a; x ← b; sit lista<∪> xs ← [a, b]`
 - Aliases: none
 - Related: `unio`, `nihil`
-- Page: https://faberlang.dev/en-US/corpus/type-hole-union.html
-- Source: radix/corpus/type/type-hole-union/type-hole-union.fab
+- Lookup: `faber explain type-hole-union`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `typus`
 
@@ -2935,8 +2935,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `typus <name> = <type>`
 - Aliases: `type`
 - Related: `genus`, `implendum`, `objectum`, `∪`
-- Page: https://faberlang.dev/en-US/corpus/type.html
-- Source: radix/corpus/keyword/typus/typus.fab
+- Page: https://faberlang.dev/agents/reference/type.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ubique`
 
@@ -2947,8 +2947,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `ubique`
 - Aliases: none
 - Related: `optio`, `operandus`
-- Page: https://faberlang.dev/en-US/corpus/global.html
-- Source: radix/corpus/keyword/ubique/ubique.fab
+- Page: https://faberlang.dev/agents/reference/global.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `unarius`
 
@@ -2959,8 +2959,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `-<expr> | non <expr> | <expr> > 0 | <expr> est nihil`
 - Aliases: none
 - Related: `non`, `est`, `non est`
-- Page: https://faberlang.dev/en-US/corpus/unarius.html
-- Source: radix/corpus/operator-group/unarius/unarius.fab
+- Lookup: `faber explain unarius`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `unbounded-loop-en`
 
@@ -2971,8 +2971,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for ∞ [step k] [let i] { … } | for range start ‥ ∞ [step k] [let i] { … }`
 - Aliases: none
 - Related: `itera`, `range`, `∞`
-- Page: https://faberlang.dev/en-US/corpus/unbounded-loop-en.html
-- Source: radix/corpus/concept/unbounded-loop-en/unbounded-loop-en.fab
+- Lookup: `faber explain unbounded-loop-en`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `unsigned-param`
 
@@ -2983,8 +2983,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `fn keep<unsigned U>(U value) → U — the word `unsigned` constrains U to u8, u16, u32 or u64`
 - Aliases: none
 - Related: `generic`, `generic-defaults`, `float-param`, `signed-param`
-- Page: https://faberlang.dev/en-US/corpus/unsigned-param.html
-- Source: radix/corpus/concept/unsigned-param/unsigned-param.fab
+- Lookup: `faber explain unsigned-param`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `usque`
 
@@ -2995,8 +2995,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `for inclusive <expression> let <name> { … }`
 - Aliases: none
 - Related: `ante`, `…`
-- Page: https://faberlang.dev/en-US/corpus/inclusive.html
-- Source: radix/corpus/keyword/usque/usque.fab
+- Page: https://faberlang.dev/agents/reference/inclusive.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `ut`
 
@@ -3007,8 +3007,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<name> ut <alias>`
 - Aliases: `as`
 - Related: `ex`, `argumenta`
-- Page: https://faberlang.dev/en-US/corpus/as.html
-- Source: radix/corpus/keyword/ut/ut.fab
+- Page: https://faberlang.dev/agents/reference/as.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `vacuum`
 
@@ -3019,8 +3019,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `vacuum`
 - Aliases: `void`, `unit`
 - Related: `functio`, `redde`
-- Page: https://faberlang.dev/en-US/corpus/void.html
-- Source: radix/corpus/keyword/vacuum/vacuum.fab
+- Page: https://faberlang.dev/agents/reference/void.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `valor`
 
@@ -3031,8 +3031,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<typed-expression> ↦ valor`
 - Aliases: none
 - Related: `↦`, `valor`, `list<b8>`, `lista`, `tabula`, `genus`, `tensor`
-- Page: https://faberlang.dev/en-US/corpus/value.html
-- Source: radix/corpus/conversio/valor/valor-boxing.fab
+- Lookup: `faber explain valor`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `valor collection defaults`
 
@@ -3043,8 +3043,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<valor-expression> ↦ <genus-type>`
 - Aliases: none
 - Related: `↦`, `valor`, `lista`, `tabula`, `copia`
-- Page: https://faberlang.dev/en-US/corpus/valor%20collection%20defaults.html
-- Source: radix/corpus/conversio/valor-collection-defaults/valor-genus-collections.fab
+- Lookup: `faber explain valor collection defaults`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `varia`
 
@@ -3055,8 +3055,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `varia <type|_> <pattern> [← <expression>]`
 - Aliases: `let`, `mutable`
 - Related: `fixum`, `←`, `↑`
-- Page: https://faberlang.dev/en-US/corpus/mut.html
-- Source: radix/corpus/keyword/varia/varia.fab
+- Page: https://faberlang.dev/agents/reference/mut.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `vel`
 
@@ -3067,8 +3067,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> vel <expression>`
 - Aliases: `nullish coalescing`
 - Related: `nihil`
-- Page: https://faberlang.dev/en-US/corpus/coalesce.html
-- Source: radix/corpus/operator-group/vel/vel.fab
+- Page: https://faberlang.dev/agents/reference/coalesce.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `versio`
 
@@ -3079,8 +3079,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ version <string>`
 - Aliases: none
 - Related: `cli`, `descriptio`
-- Page: https://faberlang.dev/en-US/corpus/version.html
-- Source: radix/corpus/annotation/versio/versio.fab
+- Page: https://faberlang.dev/agents/reference/version.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `verte`
 
@@ -3091,8 +3091,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `@ verte { target = rs, methodus = "…" }`
 - Aliases: none
 - Related: `verte`, `annotation-sugar`
-- Page: https://faberlang.dev/en-US/corpus/rename.html
-- Source: radix/corpus/annotation/verte/verte-braced.fab
+- Lookup: `faber explain verte`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `verum`
 
@@ -3103,8 +3103,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `verum | falsum`
 - Aliases: none
 - Related: `falsum`, `bivalens`, `verum`
-- Page: https://faberlang.dev/en-US/corpus/true.html
-- Source: radix/corpus/keyword/verum/boolean.fab
+- Page: https://faberlang.dev/agents/reference/true.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `vide`
 
@@ -3115,8 +3115,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `vide <expression>`
 - Aliases: none
 - Related: `scribe`, `mone`
-- Page: https://faberlang.dev/en-US/corpus/debug.html
-- Source: radix/corpus/keyword/vide/vide.fab
+- Page: https://faberlang.dev/agents/reference/debug.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `vocatio`
 
@@ -3127,8 +3127,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<name>(<args>) | <expr>.<method>(<args>) | <name>(sparge <lista>)`
 - Aliases: none
 - Related: `functio`, `sparge`, `genus`
-- Page: https://faberlang.dev/en-US/corpus/vocatio.html
-- Source: radix/corpus/concept/vocatio/vocatio.fab
+- Lookup: `faber explain vocatio`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `wide-int`
 
@@ -3139,8 +3139,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `signed[W] / unsigned[W] / bits[W] / i128 / u128 / b128 / i256 / u256 / b256 / i512 / u512 / b512`
 - Aliases: none
 - Related: `param-bits`, `numerus`, `inf`
-- Page: https://faberlang.dev/en-US/corpus/wide-int.html
-- Source: radix/corpus/type/wide-int/wide-int.fab
+- Lookup: `faber explain wide-int`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `word-list-sum`
 
@@ -3151,8 +3151,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<lista<wrapping<W>>>.sum()`
 - Aliases: none
 - Related: `wrapping`, `saturating`, `lista`
-- Page: https://faberlang.dev/en-US/corpus/word-list-sum.html
-- Source: radix/corpus/operator-group/word-list-sum/word-list-sum.fab
+- Lookup: `faber explain word-list-sum`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `words`
 
@@ -3163,8 +3163,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio f<verbum W>(W x) → W`
 - Aliases: none
 - Related: none
-- Page: https://faberlang.dev/en-US/corpus/words.html
-- Source: radix/corpus/reject/word-param/word-param-radix-typus-reject.fab
+- Lookup: `faber explain words`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `wrapping<W, lo ‥ hi>`
 
@@ -3175,8 +3175,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `wrapping<u32, 0 ‥ 5>`
 - Aliases: none
 - Related: `saturating<W, lo ‥ hi>`, `trapping<W, lo ‥ hi>`, `‥`, `…`
-- Page: https://faberlang.dev/en-US/corpus/wrapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
-- Source: radix/corpus/operator-group/wrapping-w-lo-dot-dot-hi/ranged-wrapping.fab
+- Page: https://faberlang.dev/agents/reference/wrapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `wrapping<u64> to int`
 
@@ -3187,8 +3187,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `(<wrapping<u64>> % m) ↦ int`
 - Aliases: none
 - Related: `wrapping`, `int`, `↦`
-- Page: https://faberlang.dev/en-US/corpus/wrapping%3Cu64%3E%20to%20int.html
-- Source: radix/corpus/operator-group/wrapping-u64-to-int/modular-word-u64-to-int.fab
+- Lookup: `faber explain wrapping<u64> to int`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `§`
 
@@ -3199,8 +3199,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `"<template>"(<args>...)`
 - Aliases: none
 - Related: `textus`, `scribe`
-- Page: https://faberlang.dev/en-US/corpus/%C2%A7.html
-- Source: radix/corpus/operator-group/text-hole/metadata.fab
+- Page: https://faberlang.dev/agents/reference/%C2%A7.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `×`
 
@@ -3211,8 +3211,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> × <expression>`
 - Aliases: none
 - Related: `vector`
-- Page: https://faberlang.dev/en-US/corpus/%C3%97.html
-- Source: radix/corpus/operator-group/cross/glyph-cross.fab
+- Page: https://faberlang.dev/agents/reference/%C3%97.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `‥`
 
@@ -3223,8 +3223,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ‥ <expression> | <expression> … <expression>`
 - Aliases: none
 - Related: `‥`, `…`, `ante`, `usque`, `∈`
-- Page: https://faberlang.dev/en-US/corpus/%E2%80%A5.html
-- Source: radix/corpus/operator-group/range/range-glyphs.fab
+- Page: https://faberlang.dev/agents/reference/%E2%80%A5.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `←`
 
@@ -3235,8 +3235,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
 - Aliases: `assignment`, `assign`
 - Related: `=`, `fixum`, `varia`, `↑`, `↓`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%90.html
-- Source: radix/corpus/operator-group/assign/assignatio.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%90.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `↑`
 
@@ -3247,8 +3247,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<place> ↑`
 - Aliases: `postfix increment`, `increment statement`
 - Related: `↓`, `varia`, `←`, `numerus`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%91.html
-- Source: radix/corpus/operator/post-inc/incrementa.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%91.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `→`
 
@@ -3259,8 +3259,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name>(<params>) → <type> | functio <name>(<params>) → <success> ⇥ <error>`
 - Aliases: none
 - Related: `⇥`, `functio`, `redde`, `iace`, `cape`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%92.html
-- Source: radix/corpus/operator-group/arrow/function-types.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%92.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `↢`
 
@@ -3271,8 +3271,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `sit T name ↢ future`
 - Aliases: none
 - Related: `sit`, `varia`, `exspecta`, `fiet`, `promissum`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%A2.html
-- Source: radix/corpus/operator/await-assign/await-assignment.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%A2.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `↤`
 
@@ -3283,8 +3283,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<place> ↤ <expression> [⊥ <recovery>]`
 - Aliases: `conversion-directed-assignment`, `conversio assign`
 - Related: `←`, `↦`, `⊥`, `fixum`, `varia`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%A4.html
-- Source: radix/corpus/operator-group/conversion-assign/conversio-assign.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%A4.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `↦`
 
@@ -3295,8 +3295,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ↦ <type> [⊥ <recovery>] | <expression> ↠ <element-type> [via <policy>] [⊥ <recovery>]`
 - Aliases: `convert`, `conversio`
 - Related: `∷`, `⊥`
-- Page: https://faberlang.dev/en-US/corpus/%E2%86%A6.html
-- Source: radix/corpus/operator-group/conversion/conversio.fab
+- Page: https://faberlang.dev/agents/reference/%E2%86%A6.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `∈`
 
@@ -3307,8 +3307,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ∈ <collection>`
 - Aliases: none
 - Related: `‥`, `…`
-- Page: https://faberlang.dev/en-US/corpus/%E2%88%88.html
-- Source: radix/corpus/operator-group/element-of/membership-collection.fab
+- Page: https://faberlang.dev/agents/reference/%E2%88%88.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `∧`
 
@@ -3319,8 +3319,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ¬ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `¬`, `⇐`, `⇒`
-- Page: https://faberlang.dev/en-US/corpus/%E2%88%A7.html
-- Source: radix/corpus/operator-group/bitwise-and/bitwise.fab
+- Page: https://faberlang.dev/agents/reference/%E2%88%A7.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `∨`
 
@@ -3331,8 +3331,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ∨ <expression> | <expression> non est <expression>`
 - Aliases: none
 - Related: `∧`, `⊻`, `¬`, `et`, `aut`, `vel`, `non est`, `est`
-- Page: https://faberlang.dev/en-US/corpus/%E2%88%A8.html
-- Source: radix/corpus/operator-group/bitwise-or/logica.fab
+- Page: https://faberlang.dev/agents/reference/%E2%88%A8.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `∩`
 
@@ -3343,8 +3343,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `functio <name><T implements <A> ∩ <B>>(…) | genus <name> implements <A>, <B> <block>`
 - Aliases: none
 - Related: `implet`, `implendum`
-- Page: https://faberlang.dev/en-US/corpus/%E2%88%A9.html
-- Source: radix/corpus/keyword/implet/multi-bound.fab
+- Page: https://faberlang.dev/agents/reference/%E2%88%A9.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `∪`
 
@@ -3355,8 +3355,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `typus <name> = <type> ∪ <type>`
 - Aliases: none
 - Related: `typus`, `discerne`, `discretio`
-- Page: https://faberlang.dev/en-US/corpus/%E2%88%AA.html
-- Source: radix/corpus/operator-group/cup/unio.fab
+- Page: https://faberlang.dev/agents/reference/%E2%88%AA.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≅`
 
@@ -3367,8 +3367,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ≅ <expression> | <expression> ≇ <expression>`
 - Aliases: none
 - Related: `≡`, `≢`, `↦`, `adfirma`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%85.html
-- Source: radix/corpus/operator/approx-eq/numeric-value-eq.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%85.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≈`
 
@@ -3379,8 +3379,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<integer> ≈ <integer> | <integer> ≉ <integer>`
 - Aliases: none
 - Related: `≡`, `≅`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%88.html
-- Source: radix/corpus/operator-group/fuzzy-eq/approx-integers.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%88.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≡`
 
@@ -3391,8 +3391,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ≡ <expression> | <expression> ≢ <expression> | <expression> ≼ <expression> | <expression> ≽ <expression>`
 - Aliases: none
 - Related: `≢`, `≼`, `≽`, `est`, `adfirma`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%A1.html
-- Source: radix/corpus/operator-group/eq-eq/comparatio.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%A1.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≺`
 
@@ -3403,8 +3403,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<string> ≺ <string> | <string> ≻ <string> | <string> ≼ <string> | <string> ≽ <string>`
 - Aliases: none
 - Related: `≡`, `≼`, `≽`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%BA.html
-- Source: radix/corpus/operator-group/lt/textus-ordo.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%BA.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≼`
 
@@ -3415,8 +3415,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ≼ <expression>`
 - Aliases: none
 - Related: `≺`, `≽`, `≻`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%BC.html
-- Source: radix/corpus/operator-group/lt/inclusive-less-equal.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%BC.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `≽`
 
@@ -3427,8 +3427,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ≽ <expression>`
 - Aliases: none
 - Related: `≻`, `≼`, `≺`
-- Page: https://faberlang.dev/en-US/corpus/%E2%89%BD.html
-- Source: radix/corpus/operator-group/lt/inclusive-greater-equal.fab
+- Page: https://faberlang.dev/agents/reference/%E2%89%BD.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊆`
 
@@ -3439,8 +3439,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<set> ⊂ <set> | <set> ⊆ <set> | <set> ⊃ <set> | <set> ⊇ <set>`
 - Aliases: none
 - Related: `∈`, `copia`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%86.html
-- Source: radix/corpus/operator-group/set-inclusion/set-inclusion-glyphs.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%86.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊏`
 
@@ -3451,8 +3451,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
 - Aliases: none
 - Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%8F.html
-- Source: radix/corpus/operator-group/square-compare/square-compare.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%8F.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊔`
 
@@ -3463,8 +3463,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ⊔ <expression> | <expression> ⊓ <expression>`
 - Aliases: none
 - Related: `⊔`, `⊓`, `lista`, `tensor`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%94.html
-- Source: radix/corpus/operator-group/maximum/minmax-infix.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%94.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊗`
 
@@ -3475,8 +3475,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ⊗ <expression>`
 - Aliases: none
 - Related: `vector`, `matrix`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%97.html
-- Source: radix/corpus/operator-group/circled-times/glyph-outer.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%97.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊘`
 
@@ -3487,8 +3487,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ⊘ <expression> | <expression> ÷ <expression>`
 - Aliases: none
 - Related: `tensor`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%98.html
-- Source: radix/corpus/operator-group/circled-divide/arithmetic-int-division.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%98.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⊙`
 
@@ -3499,8 +3499,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ⊙ <expression>`
 - Aliases: none
 - Related: `tensor`, `vector`, `matrix`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8A%99.html
-- Source: radix/corpus/operator-group/circled-dot/glyph-elementwise.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8A%99.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⋅`
 
@@ -3511,8 +3511,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<expression> ⋅ <expression>`
 - Aliases: none
 - Related: `vector`, `matrix`, `tensor`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8B%85.html
-- Source: radix/corpus/operator-group/middle-dot/glyph-dot.fab
+- Page: https://faberlang.dev/agents/reference/%E2%8B%85.md
+- Source: `faber corpus` (embedded in the binary)
 
 #### `⌊x⌉`
 
@@ -3523,8 +3523,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `⌊x⌋ pavimentum | ⌈x⌉ tectum | ⌊x⌉ proximum (paria ad parem)`
 - Aliases: none
 - Related: `⌊x⌋`, `⌈x⌉`, `⌊x⌉`
-- Page: https://faberlang.dev/en-US/corpus/%E2%8C%8Ax%E2%8C%89.html
-- Source: radix/corpus/operator-group/round-nearest/rounding-glyphs-la.fab
+- Lookup: `faber explain ⌊x⌉`
+- Source: `faber corpus` (embedded in the binary)
 
 #### `✓`
 
@@ -3535,8 +3535,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Syntax: `<condition> ✓ <then-expr> ✗ <else-expr>`
 - Aliases: `✗`
 - Related: `si`, `sin`, `discerne`
-- Page: https://faberlang.dev/en-US/corpus/%E2%9C%93.html
-- Source: radix/corpus/operator-group/check/ternarius.fab
+- Page: https://faberlang.dev/agents/reference/%E2%9C%93.md
+- Source: `faber corpus` (embedded in the binary)
 
 ### Alias map
 
@@ -3690,21 +3690,16 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 ## Documentation map
 
-- https://faberlang.dev/ — language portal (pick a site locale)
-- https://faberlang.dev/en-US/ — English overview (canonical full tree)
-- https://faberlang.dev/install.md — install route for agents; the human page is /en-US/start/
-- https://faberlang.dev/en-US/localization.html — the thirteen reader locales, and why each
-- https://faberlang.dev/en-US/cheatsheet/ — short worked examples by topic
-- https://faberlang.dev/en-US/language/ — language reference
-- https://faberlang.dev/en-US/toolchain/ — compiler, CLI, targets, device execution
-- https://faberlang.dev/en-US/targets/ — source beside what each target lowers to
-- https://faberlang.dev/en-US/libraries/ — Norma, Gradus, Proof, Demos, Tela, Triga, and the corpus
-- https://faberlang.dev/en-US/corpus/ — generated keyword / construct pages
-- https://faberlang.dev/en-US/releases/ — every version, pinned installs, release notes
-- https://faberlang.dev/en-US/open-source.html — licensing, repositories, issue routing
-- https://faberlang.dev/en-US/reference/ — EBNF, design docs
-- Prefer /en-US/… over bare paths. /syntax/, /features/, /tooling/,
-  /ecosystem/, /history/ and /references/ are retired redirect stubs.
+- https://faberlang.dev/ — Overview (single-source native & GPU computing)
+- https://faberlang.dev/compute/ — Single-source GPU scaling, four-IR spine, Gradus ML & demos
+- https://faberlang.dev/papers/ — Categorized technical papers (00–12 & 06-XX) with PDFs and demo repos
+- https://faberlang.dev/for-agents/ — Why coding agents use Faber (closed offline compiler loop & diff review)
+- https://faberlang.dev/language/ — Type-first syntax, glyph law, 13 sealed reader locales & host interop
+- https://faberlang.dev/playground/ — Browser WASM playground (coming soon)
+- https://faberlang.dev/start/ — Human onboarding, installation & embedded binary docs (`faber doc`, `faber explain`, `faber skill`, `faber corpus`)
+- https://faberlang.dev/install.md — Ordered installation route for coding agents
+- https://faberlang.dev/agents/index.md — Machine-readable writing guide
+- https://faberlang.dev/.well-known/agent-skills/index.json — Structured agent skill catalog
 
 ## Repositories
 

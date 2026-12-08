@@ -9,6 +9,12 @@
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://faberlang.dev/language/">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Language, Locales &amp; Interop — Faber">
+<meta property="og:description" content="Faber language design: type-first syntax, mathematical glyphs, destination-owned exact numerics, 13 sealed human reader locales over one canonical AST, and host-language interop across Rust, C, Go, TypeScript, Swift, Python, and WebAssembly.">
+<meta property="og:url" content="https://faberlang.dev/language/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/silicon.css">
 </head>
 <body>
@@ -68,14 +74,16 @@
         </div>
 <pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
 
-<span class="tok-cm">// Type precedes name everywhere; errors travel on an explicit second channel (⇥)</span>
+<span class="tok-cm"># Type precedes name everywhere; errors travel on an explicit second channel (⇥)</span>
 <span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> a, <span class="tok-ty">int</span> b) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
-    <span class="tok-kw">return</span> a / b                                    <span class="tok-cm">// integer / floors: -7 / 2 ≡ -4</span>
+    <span class="tok-cm"># Integer / floors: -7 / 2 ≡ -4</span>
+    <span class="tok-kw">return</span> a / b
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>                   <span class="tok-cm">// explicit recovery fallback</span>
+    <span class="tok-cm"># Explicit recovery fallback (⊥)</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
     console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
 }</code></pre>
       </div>
