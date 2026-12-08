@@ -49,20 +49,19 @@
 <main class="doc" id="main">
 
   <section class="doc-head">
-    <p class="doc-kicker">Engineering brief · Programming after the keyboard</p>
+    <p class="doc-kicker">Engineering brief · Coding agents</p>
     <h1>Why coding agents write better systems &amp; GPU code in Faber.</h1>
     <p class="doc-lede">
-      Most languages were designed for human fingers typing ASCII decades before coding agents or modern GPUs
-      existed. When an LLM writes C++, CUDA, or Python today, it spends tokens fighting implicit coercions,
-      version-skewed web documentation, and fragile CUDA/PyTorch environments. Faber removes those failure modes
-      at the language boundary: <strong>the agent writes mechanically, and the human audits the math.</strong>
+      When an LLM writes C++, CUDA, or Python, it spends tokens working around implicit coercions, stale web
+      documentation, and fragile CUDA or Python environments. Faber moves those checks into the compiler and
+      bundles version-matched documentation inside the CLI binary.
     </p>
   </section>
 
-  <!-- Opening Visual Anchor: Workflow Comparison Diagram (No repeated metric strip) -->
+  <!-- Opening Visual Anchor: Workflow Comparison Diagram -->
   <figure class="figure">
     <div class="figure-frame">
-      <svg viewBox="0 0 900 176" width="100%" height="auto" role="img" aria-label="Comparison of legacy C++/CUDA/Python agent loop versus Faber's closed offline compiler loop">
+      <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Comparison of legacy C++/CUDA/Python agent loop versus Faber's closed offline compiler loop">
         <defs>
           <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)"/>
@@ -97,7 +96,7 @@
         <text x="804" y="66" text-anchor="middle" fill="var(--faint)" font-size="10.5">Slow human review</text>
 
         <!-- Row 2: Faber Closed Loop -->
-        <text x="6" y="106" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">FABER CLOSED OFFLINE COMPILER LOOP (~30 MB SINGLE BINARY)</text>
+        <text x="6" y="106" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">FABER CLOSED OFFLINE COMPILER LOOP (SINGLE BINARY)</text>
         <rect x="6" y="116" width="184" height="48" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
         <text x="98" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Query binary docs</text>
         <text x="98" y="152" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">skill · doc · corpus</text>
@@ -122,9 +121,8 @@
       </svg>
     </div>
     <figcaption>
-      <strong>Figure 1.</strong> Contrast between open-loop generation on legacy GPU/systems stacks and Faber's
-      closed, version-matched offline compiler loop—where the ~30&nbsp;MB binary serves documentation, diagnostics,
-      JIT testing, and direct GPU emission in one tool.
+      <strong>Figure 1.</strong> Contrast between open-loop generation on C++/CUDA/Python stacks and Faber's
+      offline compiler loop, where one binary serves documentation, diagnostics, JIT tests, and GPU execution.
     </figcaption>
   </figure>
 
@@ -132,17 +130,15 @@
   <section class="sec" aria-labelledby="a01">
     <div class="split-60-40">
       <div>
-        <h2 class="sec-h" id="a01"><span class="sec-num">01</span> The post-keyboard engineering premise</h2>
+        <h2 class="sec-h" id="a01"><span class="sec-num">01</span> Design premise</h2>
         <p class="prose" style="margin-top:12px;">
-          When coding agents generate 400 lines of numerical or GPU kernel code in seconds, typing speed stops
-          mattering. The real engineering bottlenecks become <strong>first-pass correctness</strong>,
-          <strong>sandbox reproducibility</strong>, and <strong>human diff auditability</strong>.
+          When coding agents generate hundreds of lines of numerical or GPU code in seconds, typing speed is no
+          longer the bottleneck. First-pass correctness, reproducible environments, and readable diffs are.
         </p>
         <p class="prose">
-          Faber optimizes directly for those three constraints. Its compiler checks exact static shapes,
-          destination-owned numerics, explicit error channels (<code>⇥</code>), and call-site mutability
-          (<code>mut</code>) before execution—while embedding the entire language manual inside the binary so
-          any model can verify exact APIs offline instead of guessing from stale training weights.
+          Faber checks static tensor shapes, numeric narrowing, explicit error channels (<code>⇥</code>), and
+          call-site mutability (<code>mut</code>) at compile time, and ships its reference docs inside the binary
+          so models can verify APIs offline instead of guessing from training weights.
         </p>
       </div>
 
@@ -173,29 +169,30 @@
 
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title">Self-guided agent workflow (~30 MB single binary)</span>
-        <span class="code-caption">Zero web requests · exact version match</span>
+        <span class="code-title">Self-guided agent workflow (<code>faber 1.33.0</code>)</span>
+        <span class="code-caption">Offline docs · exact version match</span>
       </div>
-<pre class="code-pre"><code><span class="tok-cm"># 1. Agent inspects exact language &amp; stdlib rules directly from the binary</span>
+<pre class="code-pre"><code><span class="tok-cm"># 1. Query language guides, stdlib signatures, and verified examples from the CLI</span>
 $ faber skill list
-  faber · faber-types · faber-collections · faber-errors · faber-norma · faber-kernels
+  faber · canonical-faber · faber-collections · faber-errors · faber-kernels · faber-norma · faber-packages · faber-types
 
 $ faber doc norma:tensor
 $ faber corpus search <span class="tok-str">"kernel thread lane"</span>
 
-<span class="tok-cm"># 2. Generate → check → explain → test → run on GPU</span>
+<span class="tok-cm"># 2. Check, inspect diagnostics, run inline tests, and execute on GPU</span>
 $ faber check --deny-warnings sim/stencil.fab
-  error[<span class="tok-kw">E0064</span>]: cannot assign f64 to f32 without explicit narrowing (↦)
+  error[<span class="tok-kw">E0877</span>]: expression type mismatch
+  help: provide a value of the required type, or convert it with `↦` when supported
 
-$ faber explain <span class="tok-kw">E0064</span>
-$ faber test sim/stencil.fab                                <span class="tok-cm"># inline test declarations via Cranelift JIT</span>
-$ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"># direct PTX · zero nvcc / MPI / NCCL</span></code></pre>
+$ faber explain <span class="tok-kw">E0877</span>
+$ faber test sim/stencil.fab                                <span class="tok-cm"># inline tests via Cranelift JIT</span>
+$ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"># direct PTX · no nvcc / MPI / NCCL</span></code></pre>
     </div>
   </section>
 
   <!-- 03: Failure-Mode Comparison Table -->
   <section class="sec" aria-labelledby="a03">
-    <h2 class="sec-h" id="a03"><span class="sec-num">03</span> Eliminating common agent failure modes</h2>
+    <h2 class="sec-h" id="a03"><span class="sec-num">03</span> Common agent failure modes</h2>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
@@ -214,7 +211,7 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
           <tr>
             <td><strong>Sandbox &amp; build breakage</strong></td>
             <td class="td-muted"><code>nvcc</code>, cuBLAS, MPI, NCCL, CMake, and Python wheel version mismatches.</td>
-            <td class="td-teal">One SHA-256 ~30 MB binary; direct Metal MSL &amp; NVIDIA PTX against host driver.</td>
+            <td class="td-teal">Single SHA-256 binary; direct Metal MSL and NVIDIA PTX against the host driver.</td>
           </tr>
           <tr>
             <td><strong>Silent numeric or GPU bugs</strong></td>
@@ -229,7 +226,7 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
           <tr>
             <td><strong>Host ecosystem lock-in</strong></td>
             <td class="td-muted">Custom GPU DSLs trap logic inside one runtime or require hand-written FFI.</td>
-            <td class="td-teal">Cranelift native by default, or emit clean Rust, C, Go, TS, Swift, Python crates.</td>
+            <td class="td-teal">Cranelift native by default, or emit Rust, C, Go, TS, Swift, and Python modules.</td>
           </tr>
         </tbody>
       </table>
@@ -240,9 +237,9 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
   <section class="sec" aria-labelledby="a04">
     <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Human auditability across math and native languages</h2>
     <ul class="obs-list">
-      <li><strong>One sign, one job (<a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03</a>):</strong> Runtime arrows (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel) never collide with compile-time declarations (<code>=</code>, <code>:</code>), so a human reviewer distinguishes mutation from types in one scan.</li>
-      <li><strong>Native-language diff review:</strong> Because all thirteen reader locales map losslessly onto one canonical AST, an engineer in Beijing, Madrid, Cairo, or San Francisco can inspect an agent-generated GPU kernel in their own language via <code>faber convert</code>.</li>
-      <li><strong>Tested agent onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.dev/install.md</code></a> lets the agent install the verified binary, read its embedded skills, and verify a working program autonomously—while humans can follow the step-by-step guide on <a href="/start/">Get Started</a>.</li>
+      <li><strong>One sign, one job (<a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">Paper 03</a>):</strong> Runtime arrows (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel) never collide with compile-time declarations (<code>=</code>, <code>:</code>), separating mutation from type definitions at a glance.</li>
+      <li><strong>Native-language diff review (<a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">Paper 04</a>):</strong> Because all thirteen reader locales map onto one canonical AST, reviewers can inspect agent-generated code in their preferred language via <code>faber convert</code>.</li>
+      <li><strong>Autonomous onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.dev/install.md</code></a> lets the agent install the binary, read embedded skills, and verify a program locally. Human setup steps are on <a href="/start/">Get Started</a>.</li>
     </ul>
   </section>
 
