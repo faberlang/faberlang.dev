@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install &amp; Start — Faber</title>
+<meta name="description" content="Install the single ~30 MB Faber binary on macOS arm64 or Linux x64, run your first CPU or GPU program in 60 seconds, and use the embedded binary documentation commands.">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/start/">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">←</span>
+      <span>Faber</span>
+      <span class="brand-sub">faberlang.dev</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/playground/">Playground</a>
+        <a href="/start/" aria-current="page">Start</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="main">
+  <main class="main-col">
+
+    <section class="intro">
+      <h1>Install Faber &amp; Run in 60 Seconds</h1>
+      <p>
+        Faber ships as a single SHA-256-verified ~30&nbsp;MB binary (<code>faber</code> plus the <code>fsh</code>
+        script-runner symlink) for <strong>macOS arm64</strong> and <strong>Linux x64</strong>. The binary bundles
+        the Cranelift JIT/AOT engine, direct Metal and PTX GPU emitters, the Norma standard library, all thirteen
+        reader locales, embedded skills, and the 8,300-program verification corpus.
+      </p>
+    </section>
+
+    <!-- Hook: Tabbed Install Channels -->
+    <section class="sec" aria-labelledby="install-heading">
+      <div class="sec-head">
+        <h2 id="install-heading">Install Channels</h2>
+        <span class="sec-note">faber 1.32.0 · MIT OR Apache-2.0</span>
+      </div>
+
+      <div class="workbench" data-tab-group>
+        <div class="wb-bar">
+          <span class="wb-title">Select install method</span>
+          <div class="wb-tabs" role="tablist">
+            <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-sh" data-cmd-note="Installs into ~/.faber/bin with checksum verification">Shell script</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-brew" data-cmd-note="macOS Apple Silicon &amp; Linux x64">Homebrew</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-agent" data-cmd-note="Hand this URL directly to Claude, Codex, or Gemini">Coding Agent</button>
+          </div>
+        </div>
+
+<pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
+export PATH="$HOME/.faber/bin:$PATH"
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-brew" hidden><code>brew install faberlang/tap/faber
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-pkg" hidden><code><span class="tok-cm"># npm</span>
+npm install -g faberlang
+
+<span class="tok-cm"># PyPI / uv</span>
+uvx faberlang --version
+
+<span class="tok-cm"># Cargo binstall</span>
+cargo binstall faber</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-agent" hidden><code><span class="tok-cm"># Give your coding agent this single link:</span>
+Read https://faberlang.dev/install.md and install Faber, then verify with faber check.</code></pre>
+
+        <div class="wb-foot">
+          <span data-cmd-target>Installs into ~/.faber/bin with checksum verification</span>
+          <a href="https://github.com/faberlang/releases">SHA-256 archives on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- First CPU & GPU Run -->
+    <section class="sec" aria-labelledby="first-run-heading">
+      <div class="sec-head">
+        <h2 id="first-run-heading">First CPU &amp; GPU Run</h2>
+      </div>
+      <div class="workbench">
+        <div class="wb-bar">
+          <span class="wb-title">60-second verification</span>
+          <span class="wb-sub">CPU (Cranelift) · Apple Metal · NVIDIA PTX</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-cm"># Check and execute on CPU via Cranelift JIT</span>
+$ faber check main.fab
+$ faber run main.fab
+
+<span class="tok-cm"># Run the exact same file on Apple Silicon GPU or NVIDIA GPU (zero nvcc)</span>
+$ faber run --device metal main.fab
+$ faber run --device cuda main.fab
+
+<span class="tok-cm"># One-line script execution via fsh</span>
+$ fsh -c <span class="tok-str">'import from "norma:console"; console.print("§"(-7 / 2))'</span>
+-4</code></pre>
+      </div>
+    </section>
+
+    <!-- The Binary Is the Documentation -->
+    <section class="sec" aria-labelledby="binary-docs-heading">
+      <div class="sec-head">
+        <h2 id="binary-docs-heading">The Binary Is the Documentation</h2>
+        <span class="sec-note">Offline, version-matched, zero web drift</span>
+      </div>
+      <p class="sec-prose">
+        Instead of maintaining hundreds of sprawling web pages that drift out of sync with the compiler, Faber
+        embeds its complete reference manual directly inside the executable:
+      </p>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>What It Returns</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for language syntax, types, errors, Norma stdlib, and GPU kernels.</td></tr>
+            <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library signatures for all 28 embedded <code>norma:*</code> modules.</td></tr>
+            <tr><td class="td-mono">faber explain &lt;term|glyph|E####&gt;</td><td class="td-muted">Exact grammar rules, operator laws, and diagnostic manuals (e.g., <code>faber explain E0877</code>).</td></tr>
+            <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples drawn from the 8,300-program compiler corpus.</td></tr>
+            <tr><td class="td-mono">faber targets</td><td class="td-muted">Measured capability table for every compilation and GPU target in the installed binary.</td></tr>
+            <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly renders any <code>.fab</code> file across all 13 sealed reader locales.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="rail" aria-label="Machine endpoints and releases">
+    <div class="rail-block">
+      <h2 class="rail-h">Machine Endpoints</h2>
+      <ul class="rail-list">
+        <li><a class="td-mono" href="/install.md">/install.md</a><span class="meta">Ordered agent bootstrap</span></li>
+        <li><a class="td-mono" href="/llms.txt">/llms.txt</a><span class="meta">Compact LLM index</span></li>
+        <li><a class="td-mono" href="/llms-full.txt">/llms-full.txt</a><span class="meta">Complete keyword catalog</span></li>
+        <li><a class="td-mono" href="/agents/index.md">/agents/index.md</a><span class="meta">Full web writing canon</span></li>
+        <li><a class="td-mono" href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a><span class="meta">Agent skills manifest</span></li>
+      </ul>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Release Archives</h2>
+      <ul class="rail-list">
+        <li><a href="https://github.com/faberlang/releases">github.com/faberlang/releases</a><span class="meta">Signed tarballs &amp; SHA-256 checksums</span></li>
+        <li><a href="https://github.com/faberlang/faber">github.com/faberlang/faber</a><span class="meta">Open-source compiler &amp; Norma stdlib</span></li>
+      </ul>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Next Steps</h2>
+      <ul class="rail-list">
+        <li><a href="/compute/">Explore GPU scaling &amp; demos →</a></li>
+        <li><a href="/papers/">Read the technical papers →</a></li>
+        <li><a href="/for-agents/">Why coding agents use Faber →</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>Faber Install &amp; Binary Docs · MIT OR Apache-2.0</span>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/compute/">Compute</a>
+      <a href="/papers/">Papers</a>
+      <a href="/playground/">Playground</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

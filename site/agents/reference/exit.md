@@ -1,0 +1,44 @@
+# exit
+
+Sets the exit code or exit expression for an entry point.
+
+**Term** `exit` · **Section** KEYWORDS
+
+## Syntax
+
+```
+main args <name> exit <expr> <block>
+```
+
+## What this teaches
+
+- Sets the exit code or exit expression for an entry point.
+- Related keywords: main, async, args
+
+## Common mistakes
+
+- Using `throw` without a `⇥` on the enclosing function — `throw` requires an enclosing function with a `⇥` alternate-exit type (SEM010).
+
+## Grammar
+
+```
+entryModifier :← 'exitus' integer
+```
+
+## Expected output
+
+```
+The entry terminates with exit code 1, as selected by `exit 1` below.
+```
+
+## Example
+
+```fab
+@ cli { name = "exitus-smoke" }
+main args args exit 1 {
+}
+```
+
+See also: [`main`](main.md), [`async`](async.md), [`args`](args.md).
+
+Fetch list: https://faberlang.dev/agents/index.md

@@ -1,0 +1,33 @@
+# faberlang.dev
+
+Static website and brand asset pack for the [Faber programming language](https://github.com/faberlang/faber).
+
+## Layout
+
+- `site/` — Zero-build static HTML pages, stylesheet (`assets/silicon.css`), lightweight interactivity (`assets/site.js`), and preserved machine-readable agent endpoints (`install.md`, `llms.txt`, `llms-full.txt`, `agents/`, `.well-known/agent-skills/`).
+  - `site/index.html` — Overview (Systems Front Page)
+  - `site/compute/index.html` — Compute, GPU scaling & Gradus
+  - `site/papers/index.html` — Categorized technical papers catalog & demo repos
+  - `site/for-agents/index.html` — Why coding agents use Faber (human-facing engineering brief)
+  - `site/language/index.html` — Language craft, 13 sealed reader locales & host interop
+  - `site/playground/index.html` — Browser WASM playground (ready for `faber_wasm.wasm`)
+  - `site/start/index.html` — Install, 60-second run & binary documentation commands
+- `brand/` — Unified **Silicon** brand identity tokens (`tokens.json`, `tokens.css`), LaTeX palette (`faber-silicon.sty`), Matplotlib chart style (`matplotlib-silicon.mplstyle`), favicon, and Hugging Face organization SVGs (`hf-avatar.svg`, `hf-banner-light.svg`, `hf-banner-dark.svg`).
+
+## Local Preview
+
+No build step required:
+
+```bash
+python3 -m http.server 8080 -d site
+```
+
+Open `http://127.0.0.1:8080/`.
+
+## Deployment
+
+`.github/workflows/deploy-pages.yml` deploys `./site` directly to GitHub Pages.
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.

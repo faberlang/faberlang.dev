@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compute &amp; GPU Scaling — Faber</title>
+<meta name="description" content="Single-source GPU and systems computing in Faber: direct Apple Metal and NVIDIA PTX emission, proven 8x B300 NVLink pod scaling, Gradus ML and quantization, and active multi-node cluster and AMD work.">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/compute/">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">←</span>
+      <span>Faber</span>
+      <span class="brand-sub">faberlang.dev</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/" aria-current="page">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/playground/">Playground</a>
+        <a href="/start/">Start</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="main">
+  <main class="main-col">
+
+    <section class="intro">
+      <h1>Compute &amp; Single-Source GPU Scaling</h1>
+      <p>
+        Write typed tensors and explicit <code>kernel</code> loops once in <code>.fab</code>, then run the exact
+        same program with the exact same ~30&nbsp;MB binary from an Apple M1 Mac Mini through desktop RTX GPUs up to
+        an 8× NVIDIA B300 NVLink pod. Faber emits Apple Metal MSL and NVIDIA PTX directly from its KIR layer—with
+        zero <code>nvcc</code>, CUDA toolkit, MPI, NCCL, or Python framework glue—and enforces fail-closed device
+        dispatch so a requested GPU never silently falls back to CPU.
+      </p>
+    </section>
+
+    <!-- Hook: Measured Scaling Chart + Single-Flag Invocation -->
+    <section class="sec" aria-labelledby="scaling-heading">
+      <div class="sec-head">
+        <h2 id="scaling-heading">Measured Bandwidth Scaling (EXL3 4-bit · M1 → 8× B300 Pod)</h2>
+        <span class="sec-note">Same .fab source · 420× speedup · 101.4% of 8-wide nvcc -O3</span>
+      </div>
+
+      <div class="panel">
+        <svg viewBox="0 0 680 176" width="100%" height="auto" role="img" aria-label="Measured EXL3 4-bit quantization bandwidth scaling from M1 Mac Mini to 8x B300 pod">
+          <g font-family="ui-monospace, SF Mono, SFMono-Regular, Menlo, monospace" font-size="12">
+            <!-- Row 1 -->
+            <text x="0" y="18" fill="var(--muted)">M1 Mac Mini (8 GB · Metal)</text>
+            <text x="680" y="18" text-anchor="end" fill="var(--ink)">36.0 GB/s (1.0×)</text>
+            <rect x="0" y="25" width="680" height="8" rx="2" fill="var(--border)"/>
+            <rect x="0" y="25" width="96" height="8" rx="2" fill="var(--teal)" opacity="0.72"/>
+
+            <!-- Row 2 -->
+            <text x="0" y="60" fill="var(--muted)">M5 Studio (Unified · Metal)</text>
+            <text x="680" y="60" text-anchor="end" fill="var(--ink)">~380 GB/s (98.8% peak)</text>
+            <rect x="0" y="67" width="680" height="8" rx="2" fill="var(--border)"/>
+            <rect x="0" y="67" width="248" height="8" rx="2" fill="var(--teal)" opacity="0.82"/>
+
+            <!-- Row 3 -->
+            <text x="0" y="102" fill="var(--muted)">RTX 5070 (PTX · Direct Driver JIT)</text>
+            <text x="680" y="102" text-anchor="end" fill="var(--ink)">~620 GB/s</text>
+            <rect x="0" y="109" width="680" height="8" rx="2" fill="var(--border)"/>
+            <rect x="0" y="109" width="352" height="8" rx="2" fill="var(--teal)" opacity="0.92"/>
+
+            <!-- Row 4 -->
+            <text x="0" y="144" fill="var(--ink)" font-weight="600">8× NVIDIA B300 Pod (2.3 TB · PTX · --partitions 8)</text>
+            <text x="680" y="144" text-anchor="end" fill="var(--accent)" font-weight="600">15,110 GB/s · 3.85T params (420×)</text>
+            <rect x="0" y="151" width="680" height="8" rx="2" fill="var(--border)"/>
+            <rect x="0" y="151" width="680" height="8" rx="2" fill="var(--accent)"/>
+          </g>
+        </svg>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:grid;gap:8px;">
+          <div class="cmd-box">
+            <code>faber run --device metal sim/main.fab &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Apple Silicon laptop</code>
+            <button type="button" class="copy-btn" data-copy="faber run --device metal sim/main.fab">Copy</button>
+          </div>
+          <div class="cmd-box">
+            <code>faber run --device cuda --partitions 8 sim/main.fab &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 8× B300 NVLink pod (zero MPI / NCCL)</code>
+            <button type="button" class="copy-btn" data-copy="faber run --device cuda --partitions 8 sim/main.fab">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured Hardware Runs Full Table -->
+    <section class="sec" aria-labelledby="demos-heading">
+      <div class="sec-head">
+        <h2 id="demos-heading">Pinned Hardware Runs (Paper 01 &amp; demos/)</h2>
+        <a class="sec-note" href="https://github.com/faberlang/demos">github.com/faberlang/demos</a>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Demo</th>
+              <th>Scaling Ladder</th>
+              <th>Peak Measured Result</th>
+              <th>Reference Baseline</th>
+              <th class="td-right">Oracle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil V2</a></td>
+              <td class="td-mono td-muted">M5 → 5070 → 2× A100 → 8× B300</td>
+              <td class="td-mono">2.69 ms · 797.9 Gcells/s · 12.77 TB/s · 7.97×</td>
+              <td class="td-mono td-teal">101.15% nvcc -O3</td>
+              <td class="td-mono td-right td-ok">0.0 seam</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">8× EXL3 Quantization</a></td>
+              <td class="td-mono td-muted">M1 → M5 → 5070 → 8× B300</td>
+              <td class="td-mono">15.11 TB/s real · 60.43 TB/s FP16-eq · 3.85T params</td>
+              <td class="td-mono td-teal">101.4% nvcc -O3</td>
+              <td class="td-mono td-right td-ok">0 diff</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Global Flood V2 (FP64)</a></td>
+              <td class="td-mono td-muted">M5 → 5070 → A100 → 1× B300</td>
+              <td class="td-mono">204.75 GB · 403M cells · 223.6M cells/s</td>
+              <td class="td-mono td-teal">1.52× torch.compile</td>
+              <td class="td-mono td-right td-ok">0 ppb</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">8× Tokamak Fusion</a></td>
+              <td class="td-mono td-muted">M1 → M5 → 5070 → 8× B300</td>
+              <td class="td-mono">1.70 TB f32 (52.43B) · 1.12 TB f64 (16.78B)</td>
+              <td class="td-mono td-teal">91.8–100.2% nvcc</td>
+              <td class="td-mono td-right td-ok">0 diff</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Four-IR Architecture & Gradus -->
+    <section class="sec" aria-labelledby="arch-heading">
+      <div class="sec-head">
+        <h2 id="arch-heading">Four-IR Compiler Spine &amp; Gradus ML</h2>
+        <span class="sec-note">Device-neutral semantics · physical execution in runtime</span>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Responsibility</th>
+              <th>Downstream Targets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono"><strong>HIR</strong></td>
+              <td class="td-muted">Typed high-level IR, canonical Latin-keyed AST, Seam 2 locale wall, lossless <code>faber convert</code>.</td>
+              <td class="td-mono td-muted">Rust, C, Go, TS, Swift, Python</td>
+            </tr>
+            <tr>
+              <td class="td-mono"><strong>AIR</strong></td>
+              <td class="td-muted">Shaped tensor algebra (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>), tape-free compile-time reverse-mode autograd (<code>@ radix backward</code>).</td>
+              <td class="td-mono td-muted">MIR lowering, StableHLO MLIR</td>
+            </tr>
+            <tr>
+              <td class="td-mono"><strong>MIR</strong></td>
+              <td class="td-muted">Checked mid-level IR, exact numerics lowering, root arena lifecycle, kernel handoff.</td>
+              <td class="td-mono td-muted">Cranelift JIT/AOT, WebAssembly</td>
+            </tr>
+            <tr>
+              <td class="td-mono"><strong>KIR</strong></td>
+              <td class="td-muted">Explicit GPU kernel IR: <code>thread lane</code>/<code>group</code>, shared memory, warp reductions, owned-slab halo exchange.</td>
+              <td class="td-mono td-muted">Apple Metal MSL, NVIDIA PTX, AMD (active)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <span class="kicker">GRADUS · PURE-FABER ML</span>
+          <h3>Autograd, LoRA &amp; 39 Quantization Formats</h3>
+          <p>
+            <a href="https://github.com/faberlang/gradus">Gradus</a> wraps compiler-synthesized reverse-mode
+            differentiation into pure <code>(params, x) → y</code> models, losses, optimizers, LoRA fine-tuning,
+            and 39 low-bit quantization formats—zero runtime tape and zero framework lock-in.
+          </p>
+        </div>
+        <div class="panel">
+          <span class="kicker">FAIL-CLOSED CONTRACT</span>
+          <h3>Explicit Device Execution</h3>
+          <p>
+            Device selection is explicit (<code>--device cpu|metal|cuda</code>) and strictly fail-closed: an
+            unsupported operation or missing GPU driver emits a named diagnostic rather than silently executing
+            a slow CPU fallback.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proven vs. Active Roadmap -->
+    <section class="sec" aria-labelledby="roadmap-heading">
+      <div class="sec-head">
+        <h2 id="roadmap-heading">Hardware Scope: Proven Today vs. Active Development</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Execution Target</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">CPU (Cranelift JIT &amp; AOT)</td>
+              <td class="td-mono td-ok">Proven</td>
+              <td class="td-muted">Default <code>faber run</code>, <code>faber test</code>, <code>fsh</code>, and native executables on macOS arm64 &amp; Linux x64.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">Apple Silicon (Metal MSL)</td>
+              <td class="td-mono td-ok">Proven</td>
+              <td class="td-muted">Direct KIR → MSL emission and in-process execution verified on M1 and M5 unified memory.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">NVIDIA CUDA (Direct PTX · 1×–8× Pod)</td>
+              <td class="td-mono td-ok">Proven</td>
+              <td class="td-muted">Direct KIR → PTX (sm_80+) JIT'd by host driver; verified on RTX 5070, A100, and 8× B300 NVLink pods via <code>--partitions N</code>.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">AMD GPU Emission</td>
+              <td class="td-mono td-faint">In progress</td>
+              <td class="td-muted">Direct AMD backend emission under active implementation so one <code>.fab</code> file spans Apple, NVIDIA, and AMD.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">Multi-Node Clusters (16–256 GPUs)</td>
+              <td class="td-mono td-faint">In progress</td>
+              <td class="td-muted">Extending the single-source pod runtime across multi-node GPU and CPU clusters (tracked in <a href="/papers/#gpu-scaling">Paper 02</a>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="rail" aria-label="Compute references">
+    <div class="rail-block">
+      <h2 class="rail-h">Reproduce in 30 Seconds</h2>
+      <p style="margin:0;color:var(--muted);line-height:1.55;">
+        Any Ubuntu 24.04 machine with NVIDIA driver ≥ 570 (zero <code>nvcc</code> or Python packages) can run the
+        frozen B300 demos directly:
+      </p>
+      <div class="cmd-box">
+        <code>git clone https://github.com/faberlang/demos.git</code>
+        <button type="button" class="copy-btn" data-copy="git clone https://github.com/faberlang/demos.git">Copy</button>
+      </div>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Key Papers</h2>
+      <ul class="rail-list">
+        <li>
+          <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf"><strong>Paper 01 · GPU Scaling (PDF)</strong></a>
+          <span class="meta">Laptop to 8× B300 · Full receipts &amp; baselines</span>
+        </li>
+        <li>
+          <a href="/papers/#gpu-scaling"><strong>Paper 02 · 16–256 GPU Clusters</strong></a>
+          <span class="meta">Active multi-node roadmap</span>
+        </li>
+        <li>
+          <a href="/papers/#gpu-scaling"><strong>Paper 10 · AIR Autodiff &amp; Gradus</strong></a>
+          <span class="meta">Compile-time VJP &amp; quantized ML</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Benchmarks &amp; ML</h2>
+      <ul class="rail-list">
+        <li><a href="https://github.com/faberlang/demos">faberlang/demos</a><span class="meta">Frozen point-in-time GPU showcases</span></li>
+        <li><a href="https://github.com/faberlang/gradus">faberlang/gradus</a><span class="meta">Pure-Faber ML &amp; 39 quant formats</span></li>
+        <li><a href="https://github.com/faberlang/proof">faberlang/proof</a><span class="meta">10 physics sims &amp; SmolLM2 ladders</span></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>Faber Compute · MIT OR Apache-2.0</span>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/papers/">Papers</a>
+      <a href="/for-agents/">For Agents</a>
+      <a href="/start/">Install</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

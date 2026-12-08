@@ -1,0 +1,3718 @@
+# Faber
+
+Faber is a package-oriented programming language. Meaning lives in a
+semantic core (HIR); reader locales and codegen targets are renderings
+of that core. Write the English reader spelling unless asked otherwise.
+
+The writing guide is https://faberlang.dev/agents/index.md.
+Follow only /agents/ links from that page.
+This file is the generated keyword catalog, not the writing guide.
+
+## Start here
+
+1. Fetch https://faberlang.dev/agents/index.md and follow it.
+2. Host: https://faberlang.dev. `/` is the product landing page. `/porta/` is the locale chooser.
+3. The records below are a term lookup. They are not the writing guide.
+4. Install the CLI by following https://faberlang.dev/install.md.
+
+## Language shape
+
+- Type-first bindings: `string name`, not `name: string`.
+- English reader words: `fn`, `class`, `const`, `return`, `if`, `for`, `main`, `print`.
+- Glyphs: `←` bind, `→` return type, `≡` equality, `∪` union.
+- Nullable type: `T ∪ none`. Null value: `null`.
+- Comments: `#` only, on its own line. No `//`, no trailing `#`.
+- Packages: directory with `faber.toml` + `src/*.fab`.
+
+## Generated corpus frontmatter reference
+
+- Distinct frontmatter terms: 924
+- Canonical term pages: 287
+- Alias spellings: 147
+- Categories: 38
+- Source: radix/corpus/**/*.fab TOML frontmatter
+
+Each canonical record has: term, kind, category, summary, syntax signature, aliases, relations, and page URL.
+
+### Categories
+
+- annotation (4) — https://faberlang.dev/en-US/corpus/category/annotation.html
+- arithmetic (20) — https://faberlang.dev/en-US/corpus/category/arithmetic.html
+- async (8) — https://faberlang.dev/en-US/corpus/category/async.html
+- binding (8) — https://faberlang.dev/en-US/corpus/category/binding.html
+- bits (4) — https://faberlang.dev/en-US/corpus/category/bits.html
+- branch (14) — https://faberlang.dev/en-US/corpus/category/branch.html
+- class (11) — https://faberlang.dev/en-US/corpus/category/class.html
+- cli (6) — https://faberlang.dev/en-US/corpus/category/cli.html
+- comparison (10) — https://faberlang.dev/en-US/corpus/category/comparison.html
+- comptime (2) — https://faberlang.dev/en-US/corpus/category/comptime.html
+- console (6) — https://faberlang.dev/en-US/corpus/category/console.html
+- conversion (7) — https://faberlang.dev/en-US/corpus/category/conversion.html
+- endpoint (7) — https://faberlang.dev/en-US/corpus/category/endpoint.html
+- error (9) — https://faberlang.dev/en-US/corpus/category/error.html
+- format (5) — https://faberlang.dev/en-US/corpus/category/format.html
+- function (19) — https://faberlang.dev/en-US/corpus/category/function.html
+- generic (10) — https://faberlang.dev/en-US/corpus/category/generic.html
+- identifier (3) — https://faberlang.dev/en-US/corpus/category/identifier.html
+- integration (2) — https://faberlang.dev/en-US/corpus/category/integration.html
+- jump (4) — https://faberlang.dev/en-US/corpus/category/jump.html
+- kernel (3) — https://faberlang.dev/en-US/corpus/category/kernel.html
+- list (5) — https://faberlang.dev/en-US/corpus/category/list.html
+- literal (11) — https://faberlang.dev/en-US/corpus/category/literal.html
+- logic (8) — https://faberlang.dev/en-US/corpus/category/logic.html
+- loop (9) — https://faberlang.dev/en-US/corpus/category/loop.html
+- map (1) — https://faberlang.dev/en-US/corpus/category/map.html
+- package (4) — https://faberlang.dev/en-US/corpus/category/package.html
+- page-param (1) — https://faberlang.dev/en-US/corpus/category/page-param.html
+- range (5) — https://faberlang.dev/en-US/corpus/category/range.html
+- reduction (13) — https://faberlang.dev/en-US/corpus/category/reduction.html
+- set (1) — https://faberlang.dev/en-US/corpus/category/set.html
+- sort (16) — https://faberlang.dev/en-US/corpus/category/sort.html
+- tensor (7) — https://faberlang.dev/en-US/corpus/category/tensor.html
+- testing (18) — https://faberlang.dev/en-US/corpus/category/testing.html
+- type (18) — https://faberlang.dev/en-US/corpus/category/type.html
+- variant (5) — https://faberlang.dev/en-US/corpus/category/variant.html
+- vector (2) — https://faberlang.dev/en-US/corpus/category/vector.html
+- word-param (1) — https://faberlang.dev/en-US/corpus/category/word-param.html
+
+### Kinds
+
+- annotation: 10
+- concept: 61
+- conversio: 9
+- existing-home: 7
+- feature: 5
+- keyword: 116
+- literal: 3
+- method: 3
+- modifier: 4
+- operator: 5
+- operator-group: 47
+- pointer: 1
+- reject: 2
+- type: 14
+
+### Canonical terms
+
+#### `!.`
+
+- Canonical: `!.`
+- Kind: operator-group
+- Category: type
+- Summary: Asserted member, index, and call access on known-present values.
+- Syntax: `<expression>!.<name> | <expression>![<expression>] | <expression>!(<args>)`
+- Aliases: none
+- Related: `!.`, `![`, `!(`
+- Page: https://faberlang.dev/en-US/corpus/%21..html
+- Source: radix/corpus/operator-group/bang-dot/nonnull-chain.fab
+
+#### `?.`
+
+- Canonical: `?.`
+- Kind: operator-group
+- Category: type
+- Summary: Null-safe member, index, and call access.
+- Syntax: `<expression>?.<name> | <expression>?[<expression>] | <expression>?(<args>)`
+- Aliases: none
+- Related: `?.`, `?[`, `?(`, `vel`, `sponte`
+- Page: https://faberlang.dev/en-US/corpus/%3F..html
+- Source: radix/corpus/operator-group/question-dot/optional-chain.fab
+
+#### `@`
+
+- Canonical: `@`
+- Kind: annotation
+- Category: annotation
+- Summary: Introduces an annotation for the following declaration or statement.
+- Syntax: `@ <name>`
+- Aliases: `annotation`
+- Related: `nondum`, `cli`, `futura`
+- Page: https://faberlang.dev/en-US/corpus/%40.html
+- Source: radix/corpus/annotation/annotation/directiva.fab
+
+#### `Sink<T> ⇇ T`
+
+- Canonical: `Sink<T> ⇇ T`
+- Kind: operator
+- Category: tensor
+- Summary: Sink-into writes one exactly typed item with ⇇, the operator form of sink.sink(item).
+- Syntax: `<mut Sink<T>> ⇇ <T>`
+- Aliases: none
+- Related: `⇇`, `transfer`
+- Page: https://faberlang.dev/en-US/corpus/Sink%3CT%3E%20%E2%87%87%20T.html
+- Source: radix/corpus/operator/sink-into/sink-into.fab
+
+#### `ab`
+
+- Canonical: `ab`
+- Kind: keyword
+- Category: loop
+- Summary: Selects numeric range iteration in an `itera` loop.
+- Syntax: `itera ab <range> <binding>`
+- Aliases: none
+- Related: `itera`, `ex`, `de`, `per`, `ab pipeline`
+- Page: https://faberlang.dev/en-US/corpus/range.html
+- Source: radix/corpus/keyword/ab/ab.fab
+
+#### `ad`
+
+- Canonical: `ad`
+- Kind: annotation
+- Category: endpoint
+- Summary: @ ad serves a route from a Faber function; a caller ads the route and materializes the one reply frame.
+- Syntax: `@ ad 'prefix:name' functio f(O o) → R { … }`
+- Aliases: none
+- Related: `ad`, `sermo`, `conversio`
+- Page: https://faberlang.dev/en-US/corpus/call.html
+- Source: radix/corpus/annotation/ad/serve-plain.fab
+
+#### `adfirma`
+
+- Canonical: `adfirma`
+- Kind: keyword
+- Category: testing
+- Summary: Asserts that a condition is true at runtime.
+- Syntax: `adfirma <expression> [mori <expression>]`
+- Aliases: `assert`
+- Related: `proba`, `fac`, `cape`
+- Page: https://faberlang.dev/en-US/corpus/assert.html
+- Source: radix/corpus/keyword/adfirma/adfirma.fab
+
+#### `ante`
+
+- Canonical: `ante`
+- Kind: keyword
+- Category: range
+- Summary: Creates an implied zero-start exclusive range with the English `exclusive` keyword.
+- Syntax: `for exclusive <expression> let <name> { … }`
+- Aliases: none
+- Related: `usque`, `‥`
+- Page: https://faberlang.dev/en-US/corpus/exclusive.html
+- Source: radix/corpus/keyword/ante/ante.fab
+
+#### `applications`
+
+- Canonical: `applications`
+- Kind: pointer
+- Category: integration
+- Summary: Points to the coreutils application exempla workspace.
+- Syntax: `n/a`
+- Aliases: none
+- Related: `cli`, `argumenta`, `operandus`, `exitus`
+- Page: https://faberlang.dev/en-US/corpus/applications.html
+- Source: radix/corpus/pointer/applications/coreutils.fab
+
+#### `apud`
+
+- Canonical: `apud`
+- Kind: keyword
+- Category: loop
+- Summary: One shared at [i] coordinate on a lockstep list walk.
+- Syntax: `for from <a> with <b> at [i] let <x> with <y> { }`
+- Aliases: none
+- Related: `apud`, `itera`, `ex`
+- Page: https://faberlang.dev/en-US/corpus/at.html
+- Source: radix/corpus/keyword/apud/lockstep-at-index.fab
+
+#### `argumenta`
+
+- Canonical: `argumenta`
+- Kind: keyword
+- Category: function
+- Summary: Binds command-line arguments for an entry point.
+- Syntax: `incipit argumenta <name> <block> | functio <name>() argumenta <name> <block>`
+- Aliases: none
+- Related: `incipit`, `cli`, `imperium`, `optio`, `operandus`
+- Page: https://faberlang.dev/en-US/corpus/args.html
+- Source: radix/corpus/keyword/argumenta/argumenta.fab
+
+#### `ascii`
+
+- Canonical: `ascii`
+- Kind: existing-home
+- Category: literal
+- Summary: Single-quoted ASCII machine-text literals.
+- Syntax: `'<text>'`
+- Aliases: `'...'`
+- Related: `textus`, `string`
+- Page: https://faberlang.dev/en-US/corpus/ascii.html
+- Source: radix/corpus/existing-home/ascii/ascii.fab
+
+#### `async fs leget`
+
+- Canonical: `async fs leget`
+- Kind: concept
+- Category: endpoint
+- Summary: Async fs.read_file_async<T> uses the same fs:lege route as sync fs.read_file<T>.
+- Syntax: `fs.read_file_async<textus>(via)`
+- Aliases: none
+- Related: `ad`, `fs`, `futura`, `sermo`
+- Page: https://faberlang.dev/en-US/corpus/async%20fs%20leget.html
+- Source: radix/corpus/concept/async-fs-leget/async-solum-leget.fab
+
+#### `async tempus dormiet`
+
+- Canonical: `async tempus dormiet`
+- Kind: concept
+- Category: endpoint
+- Summary: Async tempus.sleep_async and sync tempus.sleep share the tempus:dormiet route.
+- Syntax: `tempus.sleep(ms) | exspecta tempus.sleep_async(ms)`
+- Aliases: none
+- Related: `ad`, `tempus`, `futura`, `sermo`
+- Page: https://faberlang.dev/en-US/corpus/async%20tempus%20dormiet.html
+- Source: radix/corpus/concept/async-tempus-dormiet/async-tempus-dormiet.fab
+
+#### `aut`
+
+- Canonical: `aut`
+- Kind: operator-group
+- Category: logic
+- Summary: Combines boolean expressions with logical or.
+- Syntax: `<expression> aut <expression>`
+- Aliases: `or`
+- Related: `et`, `vel`, `⊻`
+- Page: https://faberlang.dev/en-US/corpus/or.html
+- Source: radix/corpus/operator-group/aut/binarius.fab
+
+#### `await-name-hole`
+
+- Canonical: `await-name-hole`
+- Kind: feature
+- Category: async
+- Summary: Awaits and type-checks a promise while binding no name, with its initializer evaluated exactly once.
+- Syntax: `let T ? ↢ promise`
+- Aliases: none
+- Related: `?`, `↢`, `promise`
+- Page: https://faberlang.dev/en-US/corpus/await-name-hole.html
+- Source: radix/corpus/feature/await-name-hole/await-name-hole.fab
+
+#### `bits`
+
+- Canonical: `bits`
+- Kind: conversio
+- Category: bits
+- Summary: A bits list converts to a wider list with a via le or via be clause, and a same-width list takes none.
+- Syntax: `list<b8> ↦ list<u16> via le | list<b8> ↦ list<u8>`
+- Aliases: none
+- Related: `bits`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/bits.html
+- Source: radix/corpus/conversio/bits/bits-bulk-la.fab
+
+#### `bits-param`
+
+- Canonical: `bits-param`
+- Kind: concept
+- Category: generic
+- Summary: A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
+- Syntax: `fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/bits-param.html
+- Source: radix/corpus/concept/bits-param/bits-param.fab
+
+#### `bivalens`
+
+- Canonical: `bivalens`
+- Kind: keyword
+- Category: type
+- Summary: Primitive types `bivalens`, `vacuum`, and `ignotum`.
+- Syntax: `bivalens | vacuum | ignotum`
+- Aliases: none
+- Related: `verum`, `falsum`, `functio`, `∷`, `vacuum`
+- Page: https://faberlang.dev/en-US/corpus/bool.html
+- Source: radix/corpus/keyword/bivalens/primitiva.fab
+
+#### `block-string`
+
+- Canonical: `block-string`
+- Kind: existing-home
+- Category: literal
+- Summary: Block `textus` literals with embedded quotes and newlines.
+- Syntax: `«<text>»`
+- Aliases: `«...»`
+- Related: `string`, `textus`
+- Page: https://faberlang.dev/en-US/corpus/block-string.html
+- Source: radix/corpus/existing-home/block-string/block-string.fab
+
+#### `bounded-capacity`
+
+- Canonical: `bounded-capacity`
+- Kind: type
+- Category: type
+- Summary: Bounded capacities on string[N], ascii[N], list<T, [N]>, list<T, [lo … hi]>, vector<T, [N]>, queue<T, [N]>, and stack<T, [N]>.
+- Syntax: `string[N] / ascii[N] / list<T, [N]> / list<T, [lo … hi]> / vector<T, [N]> / queue<T, [N]> / stack<T, [N]>`
+- Aliases: none
+- Related: `textus`, `ascii`, `lista`, `vector`, `queue-stack`
+- Page: https://faberlang.dev/en-US/corpus/bounded-capacity.html
+- Source: radix/corpus/type/bounded-capacity/bounded-capacity-brackets.fab
+
+#### `cape`
+
+- Canonical: `cape`
+- Kind: keyword
+- Category: error
+- Summary: Starts a catch block.
+- Syntax: `<structured-statement> cape <name> <block>`
+- Aliases: `catch`
+- Related: `fac`, `iace`, `⇥`
+- Page: https://faberlang.dev/en-US/corpus/catch.html
+- Source: radix/corpus/keyword/cape/cape.fab
+
+#### `captura`
+
+- Canonical: `captura`
+- Kind: modifier
+- Category: function
+- Summary: Marks a closure or function type as capturing outer bindings.
+- Syntax: `(<params>) captura → <type>`
+- Aliases: none
+- Related: `purus`, `clausura`
+- Page: https://faberlang.dev/en-US/corpus/capture.html
+- Source: radix/corpus/modifier/captura/captura.fab
+
+#### `casu`
+
+- Canonical: `casu`
+- Kind: keyword
+- Category: branch
+- Summary: Introduces a branch inside an `elige` or `discerne` statement.
+- Syntax: `casu <expression> <block>`
+- Aliases: `case`
+- Related: `elige`, `discerne`
+- Page: https://faberlang.dev/en-US/corpus/case.html
+- Source: radix/corpus/keyword/casu/casu.fab
+
+#### `cede`
+
+- Canonical: `cede`
+- Kind: keyword
+- Category: async
+- Summary: Yields one value from a generator.
+- Syntax: `cede <expression>`
+- Aliases: `yield`
+- Related: `cursor`, `fiunt`, `fiet`
+- Page: https://faberlang.dev/en-US/corpus/yield.html
+- Source: radix/corpus/keyword/cede/cede.fab
+
+#### `ceteri`
+
+- Canonical: `ceteri`
+- Kind: keyword
+- Category: function
+- Summary: Collects remaining parameters, operands, or extracted fields.
+- Syntax: `ceteri <type> <name>`
+- Aliases: `rest`
+- Related: `functio`, `operandus`, `ex`
+- Page: https://faberlang.dev/en-US/corpus/rest.html
+- Source: radix/corpus/keyword/ceteri/ceteri.fab
+
+#### `ceterum`
+
+- Canonical: `ceterum`
+- Kind: keyword
+- Category: branch
+- Summary: Starts the default branch of an `elige` or `discerne` statement.
+- Syntax: `ceterum <block>`
+- Aliases: `default`
+- Related: `elige`, `discerne`
+- Page: https://faberlang.dev/en-US/corpus/default.html
+- Source: radix/corpus/keyword/ceterum/ceterum.fab
+
+#### `clausa`
+
+- Canonical: `clausa`
+- Kind: keyword
+- Category: function
+- Summary: Closure and lambda expressions with inferred or annotated types.
+- Syntax: `<params> ∴ <expression> | (<params>) → <type> ∴ <expression>`
+- Aliases: `lambda`, `closure`
+- Related: `∴`, `functio`, `numerus`
+- Page: https://faberlang.dev/en-US/corpus/clausa.html
+- Source: radix/corpus/keyword/clausa/clausa.fab
+
+#### `clausura`
+
+- Canonical: `clausura`
+- Kind: keyword
+- Category: function
+- Summary: Declares or explains an inline closure expression; compact ∴ syntax is preferred for new code.
+- Syntax: `<type> <name> [→ <type>] [⇥ <error-type>] ∴ <expression|fac-block>`
+- Aliases: none
+- Related: `∴`, `functio`, `fac`, `cape`, `cede`
+- Page: https://faberlang.dev/en-US/corpus/lambda.html
+- Source: radix/corpus/keyword/clausura/clausura.fab
+
+#### `cli`
+
+- Canonical: `cli`
+- Kind: annotation
+- Category: cli
+- Summary: Braced canonical @ cli program marker.
+- Syntax: `@ cli { nomen = "NAME" }`
+- Aliases: none
+- Related: `cli`, `optio`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/cli.html
+- Source: radix/corpus/annotation/cli/cli-braced.fab
+
+#### `columna`
+
+- Canonical: `columna`
+- Kind: keyword
+- Category: type
+- Summary: Declares one typed column inside a schema body (experimental).
+- Syntax: `columna <type> <name> (: <sourceName>)?`
+- Aliases: `column`
+- Related: `schema`
+- Page: https://faberlang.dev/en-US/corpus/column.html
+- Source: radix/corpus/keyword/columna/columna.fab
+
+#### `commune`
+
+- Canonical: `commune`
+- Kind: annotation
+- Category: type
+- Summary: Declares shared fields once on a tagged union.
+- Syntax: `@ commune`
+- Aliases: `shared`
+- Related: `discretio`, `discerne`, `finge`
+- Page: https://faberlang.dev/en-US/corpus/shared.html
+- Source: radix/corpus/annotation/commune/commune.fab
+
+#### `complex`
+
+- Canonical: `complex`
+- Kind: type
+- Category: arithmetic
+- Summary: First-class complex floating-point value type `complex<T>` (`la`: `complexus<T>`) with width sugars `cf32` (`complex<f32>`) and `cf64` (`complex<f64>`), pairing two bare signed IEEE binary float components (`re`, `im`).
+- Syntax: `complex<T> | cf32 | cf64`
+- Aliases: none
+- Related: `f16`, `bf16`, `f32`, `f64`, `param-float`
+- Page: https://faberlang.dev/en-US/corpus/complex.html
+- Source: radix/corpus/type/complex/complex.fab
+
+#### `conversio-fallibilis`
+
+- Canonical: `conversio-fallibilis`
+- Kind: conversio
+- Category: conversion
+- Summary: Three recovery postures for fallible conversio: inline ⊥ default, ⇥ propagation, and fac/cape.
+- Syntax: `<expression> ↦ <type> | functio … → T ⇥ E | fac { … } cape err { … }`
+- Aliases: none
+- Related: `↦`, `⇥`, `⊥`, `fac`, `cape`, `iace`
+- Page: https://faberlang.dev/en-US/corpus/conversio-fallibilis.html
+- Source: radix/corpus/conversio/conversio-fallibilis/fallibilis.fab
+
+#### `conversio-functio`
+
+- Canonical: `conversio-functio`
+- Kind: conversio
+- Category: conversion
+- Summary: A registered @ conversion function also serves an explicit ↦ between its two types.
+- Syntax: `@ conversion fn f(A a) → B [⇥ E] { … } … a ↦ B [⊥ <default>]`
+- Aliases: none
+- Related: `↦`, `⊥`, `⇥`
+- Page: https://faberlang.dev/en-US/corpus/conversio-functio.html
+- Source: radix/corpus/conversio/conversio-functio/conversio-functio.fab
+
+#### `copia`
+
+- Canonical: `copia`
+- Kind: keyword
+- Category: set
+- Summary: Generic set collection type.
+- Syntax: `copia<T>`
+- Aliases: `set`
+- Related: `lista`, `tabula`, `∈`
+- Page: https://faberlang.dev/en-US/corpus/set.html
+- Source: radix/corpus/keyword/copia/copia-fundamenta.fab
+
+#### `cursor`
+
+- Canonical: `cursor`
+- Kind: keyword
+- Category: async
+- Summary: The generator posture word marks a synchronous stream function.
+- Syntax: `functio name() fiunt → T`
+- Aliases: none
+- Related: `fiunt`, `fiet`, `cede`
+- Page: https://faberlang.dev/en-US/corpus/iterator.html
+- Source: radix/corpus/keyword/cursor/cursor.fab
+
+#### `custodi`
+
+- Canonical: `custodi`
+- Kind: keyword
+- Category: branch
+- Summary: Groups early-exit guard checks before the main body of a function.
+- Syntax: `custodi <block>`
+- Aliases: `guard`
+- Related: `si`, `redde`
+- Page: https://faberlang.dev/en-US/corpus/guard.html
+- Source: radix/corpus/keyword/custodi/custodi.fab
+
+#### `de`
+
+- Canonical: `de`
+- Kind: keyword
+- Category: loop
+- Summary: Introduces borrowed iteration or borrowed parameters.
+- Syntax: `de <expression>`
+- Aliases: none
+- Related: `ex`, `in`
+- Page: https://faberlang.dev/en-US/corpus/ref.html
+- Source: radix/corpus/keyword/de/de-in-itera.fab
+
+#### `defectus`
+
+- Canonical: `defectus`
+- Kind: operator
+- Category: error
+- Summary: Supplies a default value when a failable call fails: f(x) ⊥ v.
+- Syntax: `<failable call> ⊥ <default>`
+- Aliases: none
+- Related: `⊥`, `⇥`, `iace`, `capta`, `mori`
+- Page: https://faberlang.dev/en-US/corpus/defectus.html
+- Source: radix/corpus/operator/defectus/defectus.fab
+
+#### `descriptio`
+
+- Canonical: `descriptio`
+- Kind: keyword
+- Category: cli
+- Summary: Attaches a description string to CLI metadata.
+- Syntax: `@ descriptio <string>`
+- Aliases: none
+- Related: `versio`
+- Page: https://faberlang.dev/en-US/corpus/description.html
+- Source: radix/corpus/keyword/descriptio/descriptio.fab
+
+#### `dimension-peer`
+
+- Canonical: `dimension-peer`
+- Kind: concept
+- Category: generic
+- Summary: An at [j] coordinate and a size N read are widthless dimensions: beside a typed integer they adopt its type, and the store applies the width.
+- Syntax: `let I jj ← j % (2 * h) ⋅ let U p ← j - 1 ⋅ let I k ← N + h`
+- Aliases: none
+- Related: `signed-param`, `unsigned-param`, `integer-param-body`
+- Page: https://faberlang.dev/en-US/corpus/dimension-peer.html
+- Source: radix/corpus/concept/dimension-peer/dimension-peer.fab
+
+#### `discerne`
+
+- Canonical: `discerne`
+- Kind: keyword
+- Category: branch
+- Summary: Starts an exhaustive pattern match over a value or values.
+- Syntax: `discerne <subject> <block>`
+- Aliases: `match`
+- Related: `discretio`, `casu`
+- Page: https://faberlang.dev/en-US/corpus/match.html
+- Source: radix/corpus/keyword/discerne/discerne.fab
+
+#### `discerne type patterns`
+
+- Canonical: `discerne type patterns`
+- Kind: feature
+- Category: branch
+- Summary: Discerne cases can test nominal type members and bind the narrowed value.
+- Syntax: `discerne <union> { casu <type> sit <name> { ... } }`
+- Aliases: none
+- Related: `discerne`, `casu`, `discretio`, `est`
+- Page: https://faberlang.dev/en-US/corpus/discerne%20type%20patterns.html
+- Source: radix/corpus/feature/discerne-type-patterns/type-patterns.fab
+
+#### `discretio`
+
+- Canonical: `discretio`
+- Kind: keyword
+- Category: variant
+- Summary: Declares a tagged union with variant payloads.
+- Syntax: `discretio <name> [<type-params>] <block>`
+- Aliases: `union`, `sum type`
+- Related: `ordo`, `discerne`, `finge`
+- Page: https://faberlang.dev/en-US/corpus/union.html
+- Source: radix/corpus/keyword/discretio/discretio.fab
+
+#### `donec`
+
+- Canonical: `donec`
+- Kind: keyword
+- Category: loop
+- Summary: Stop guard (`until` / `donec`) on a `for` loop head that breaks when true before optional `if` filtering and body entry.
+- Syntax: `for <clause> [let <binders>] [until <cond>] [if <cond>] { ... }`
+- Aliases: `until`
+- Related: `itera`, `si`, `rumpe`
+- Page: https://faberlang.dev/en-US/corpus/until.html
+- Source: radix/corpus/keyword/donec/donec-en.fab
+
+#### `dum`
+
+- Canonical: `dum`
+- Kind: keyword
+- Category: loop
+- Summary: Repeats a block while a condition remains true.
+- Syntax: `dum <condition> <block|ergo statement>`
+- Aliases: `while`
+- Related: `si`, `ergo`, `fac`
+- Page: https://faberlang.dev/en-US/corpus/while.html
+- Source: radix/corpus/keyword/dum/dum.fab
+
+#### `ego`
+
+- Canonical: `ego`
+- Kind: keyword
+- Category: class
+- Summary: Refers to the current instance inside a method.
+- Syntax: `ego.<member>`
+- Aliases: `self`, `this`
+- Related: `fixum`, `genus`
+- Page: https://faberlang.dev/en-US/corpus/self.html
+- Source: radix/corpus/keyword/ego/ego.fab
+
+#### `elige`
+
+- Canonical: `elige`
+- Kind: keyword
+- Category: branch
+- Summary: Starts a value-based branch statement.
+- Syntax: `elige <expression> <block>`
+- Aliases: `switch`, `choose`
+- Related: `casu`, `ceterum`
+- Page: https://faberlang.dev/en-US/corpus/switch.html
+- Source: radix/corpus/keyword/elige/elige.fab
+
+#### `elige duplicate case value`
+
+- Canonical: `elige duplicate case value`
+- Kind: reject
+- Category: branch
+- Summary: A switch case value may be claimed once; a repeat is a duplicate literal.
+- Syntax: `switch d { case 1 { } case 1 { } default { } }`
+- Aliases: none
+- Related: `elige`, `casu`, `ceterum`
+- Page: https://faberlang.dev/en-US/corpus/elige%20duplicate%20case%20value.html
+- Source: radix/corpus/reject/elige-duplicate-case-value/duplicate-case-reject.fab
+
+#### `elige negative patterns`
+
+- Canonical: `elige negative patterns`
+- Kind: feature
+- Category: branch
+- Summary: A leading minus before a number literal is a case value in elige.
+- Syntax: `elige <number> { casu -1 ... casu -2.5 ... casu -∞ ... }`
+- Aliases: none
+- Related: `elige`, `casu`, `ceterum`
+- Page: https://faberlang.dev/en-US/corpus/elige%20negative%20patterns.html
+- Source: radix/corpus/feature/elige-negative-patterns/negative-patterns.fab
+
+#### `elige pattern type mismatch`
+
+- Canonical: `elige pattern type mismatch`
+- Kind: reject
+- Category: branch
+- Summary: A switch case literal must unify with the scrutinee type.
+- Syntax: `switch level { case 1 { } case "high" { } default { } }`
+- Aliases: none
+- Related: `elige`, `casu`, `ceterum`
+- Page: https://faberlang.dev/en-US/corpus/elige%20pattern%20type%20mismatch.html
+- Source: radix/corpus/reject/elige-pattern-type-mismatch/pattern-type-reject.fab
+
+#### `ergo`
+
+- Canonical: `ergo`
+- Kind: operator-group
+- Category: branch
+- Summary: Compact statement bodies via ergo and valued-return bodies via ∴.
+- Syntax: `<head> ergo <statement> | <head> ∴ <expression>`
+- Aliases: `ergo`, `therefore`
+- Related: `si`, `redde`, `clausura`, `ergo`
+- Page: https://faberlang.dev/en-US/corpus/then.html
+- Source: radix/corpus/operator-group/ergo/control.fab
+
+#### `errata`
+
+- Canonical: `errata`
+- Kind: keyword
+- Category: function
+- Summary: Marks a function parameter or binding as carrying an error value.
+- Syntax: `functio <name>(...) errata <ident> → <type>`
+- Aliases: none
+- Related: `⇥`, `cape`, `iace`
+- Page: https://faberlang.dev/en-US/corpus/errors.html
+- Source: radix/corpus/keyword/errata/errata.fab
+
+#### `erratur`
+
+- Canonical: `erratur`
+- Kind: keyword
+- Category: testing
+- Summary: Marks a test as expected to fail.
+- Syntax: `proba <name> erratur <block>`
+- Aliases: `expect failure`
+- Related: `proba`, `fragilis`, `futurum`
+- Page: https://faberlang.dev/en-US/corpus/expect_failure.html
+- Source: radix/corpus/keyword/erratur/erratur.fab
+
+#### `est`
+
+- Canonical: `est`
+- Kind: keyword
+- Category: logic
+- Summary: Tests whether a value's runtime type is a given type.
+- Syntax: `<expression> est <type>`
+- Aliases: `is`
+- Related: `non est`, `≡`
+- Page: https://faberlang.dev/en-US/corpus/is.html
+- Source: radix/corpus/keyword/est/est.fab
+
+#### `et`
+
+- Canonical: `et`
+- Kind: operator-group
+- Category: logic
+- Summary: Combines boolean expressions with logical and.
+- Syntax: `<expression> et <expression>`
+- Aliases: `and`
+- Related: `aut`, `non`
+- Page: https://faberlang.dev/en-US/corpus/and.html
+- Source: radix/corpus/operator-group/et/et.fab
+
+#### `ex`
+
+- Canonical: `ex`
+- Kind: keyword
+- Category: binding
+- Summary: Extracts fields from a value into local bindings.
+- Syntax: `for from <collection> let|mut <pattern> { ... }`
+- Aliases: none
+- Related: `de`, `ut`, `ceteri`
+- Page: https://faberlang.dev/en-US/corpus/from.html
+- Source: radix/corpus/keyword/ex/destructuring.fab
+
+#### `exitus`
+
+- Canonical: `exitus`
+- Kind: keyword
+- Category: function
+- Summary: Sets the exit code or exit expression for an entry point.
+- Syntax: `incipit argumenta <name> exitus <expr> <block>`
+- Aliases: none
+- Related: `incipit`, `fiet`, `argumenta`
+- Page: https://faberlang.dev/en-US/corpus/exit.html
+- Source: radix/corpus/keyword/exitus/exitus.fab
+
+#### `exspecta`
+
+- Canonical: `exspecta`
+- Kind: keyword
+- Category: async
+- Summary: Awaits a `promissum` and discards the success value.
+- Syntax: `exspecta future`
+- Aliases: `await`
+- Related: `redde`, `fiet`, `promissum`
+- Page: https://faberlang.dev/en-US/corpus/await.html
+- Source: radix/corpus/keyword/exspecta/exspecta.fab
+
+#### `faber`
+
+- Canonical: `faber`
+- Kind: annotation
+- Category: annotation
+- Summary: Marks declarations deprecated and configures scoped diagnostic policy under the reserved @ faber annotation root.
+- Syntax: `@ faber deprecated [since] [note] | @ faber allow/warn/deny(target, ...)`
+- Aliases: none
+- Related: `annotation`, `nondum`
+- Page: https://faberlang.dev/en-US/corpus/faber.html
+- Source: radix/corpus/annotation/faber/faber.fab
+
+#### `fac`
+
+- Canonical: `fac`
+- Kind: keyword
+- Category: error
+- Summary: Starts a scoped do-while style loop.
+- Syntax: `fac <block> [cape <name> <block>] [dum <condition>]`
+- Aliases: `do`
+- Related: `dum`, `cape`, `clausura`, `perge`
+- Page: https://faberlang.dev/en-US/corpus/do.html
+- Source: radix/corpus/keyword/fac/fac-cape.fab
+
+#### `failable-in-closure`
+
+- Canonical: `failable-in-closure`
+- Kind: concept
+- Category: function
+- Summary: A closure is its own frame: it neither inherits the enclosing function's `⇥` channel nor leaks one; a failable call inside a closure is handled inside the closure.
+- Syntax: `(<T>) → <R> <name> ← <params> → <R> ∴ do { do { … risky(x) … } catch err { … } }`
+- Aliases: none
+- Related: `clausura`, `⇥`, `fac`, `cape`
+- Page: https://faberlang.dev/en-US/corpus/failable-in-closure.html
+- Source: radix/corpus/concept/failable-in-closure/failable-in-closure.fab
+
+#### `falsum`
+
+- Canonical: `falsum`
+- Kind: keyword
+- Category: logic
+- Summary: Represents the false boolean value and can prefix a falsity check.
+- Syntax: `falsum [<expression>]`
+- Aliases: none
+- Related: `verum`, `nihil`
+- Page: https://faberlang.dev/en-US/corpus/false.html
+- Source: radix/corpus/keyword/falsum/falsum.fab
+
+#### `fiet`
+
+- Canonical: `fiet`
+- Kind: keyword
+- Category: async
+- Summary: Callable posture for asynchronous finite functions.
+- Syntax: `functio name(…) fiet → T`
+- Aliases: `async`
+- Related: `futura`, `promissum`, `exspecta`
+- Page: https://faberlang.dev/en-US/corpus/async.html
+- Source: radix/corpus/keyword/fiet/fiet.fab
+
+#### `finge`
+
+- Canonical: `finge`
+- Kind: keyword
+- Category: class
+- Summary: Constructs a tagged union variant.
+- Syntax: `finge <variant> [{ <field> ← <expr>, ... }] [∷ <type>]`
+- Aliases: none
+- Related: `discretio`
+- Page: https://faberlang.dev/en-US/corpus/variant.html
+- Source: radix/corpus/keyword/finge/finge.fab
+
+#### `finite`
+
+- Canonical: `finite`
+- Kind: conversio
+- Category: conversion
+- Summary: finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0).
+- Syntax: `x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607`
+- Aliases: none
+- Related: `↦`, `fractus`, `functio`
+- Page: https://faberlang.dev/en-US/corpus/finite.html
+- Source: radix/corpus/conversio/finite/finite-nan.fab
+
+#### `fiunt`
+
+- Canonical: `fiunt`
+- Kind: keyword
+- Category: async
+- Summary: Callable posture for synchronous stream (generator) functions.
+- Syntax: `functio name(…) fiunt → T`
+- Aliases: `generator`
+- Related: `cursor`, `cede`, `fiet`
+- Page: https://faberlang.dev/en-US/corpus/generator.html
+- Source: radix/corpus/keyword/fiunt/fiunt.fab
+
+#### `fixum`
+
+- Canonical: `fixum`
+- Kind: keyword
+- Category: binding
+- Summary: Declares a compile-time constant.
+- Syntax: `const <type> <NAME> = <expression>`
+- Aliases: `const`, `immutable`
+- Related: `varia`, `sit`, `←`
+- Page: https://faberlang.dev/en-US/corpus/const.html
+- Source: radix/corpus/keyword/fixum/fixum.fab
+
+#### `float-generic`
+
+- Canonical: `float-generic`
+- Kind: concept
+- Category: generic
+- Summary: A float-constrained host generic function specializes to concrete f32 and f64 instances on executable targets.
+- Syntax: `fn scale<float F>(F x, F factor) → F — call sites infer F or pass <f64> explicitly`
+- Aliases: none
+- Related: `float-param`, `generic`
+- Page: https://faberlang.dev/en-US/corpus/float-generic.html
+- Source: radix/corpus/concept/float-generic/float-generic.fab
+
+#### `float-param`
+
+- Canonical: `float-param`
+- Kind: concept
+- Category: generic
+- Summary: A float-constrained generic type parameter stays opaque while accepting f32 and f64 witnesses.
+- Syntax: `fn identity<float F>(F value) → F — the locale's float type word constrains F`
+- Aliases: none
+- Related: `generic`, `generic-defaults`
+- Page: https://faberlang.dev/en-US/corpus/float-param.html
+- Source: radix/corpus/concept/float-param/float-param.fab
+
+#### `forma`
+
+- Canonical: `forma`
+- Kind: literal
+- Category: literal
+- Summary: Captured backtick templates for bound payloads.
+- Syntax: ``template`(args)`
+- Aliases: none
+- Related: `scriptum`, `textus`
+- Page: https://faberlang.dev/en-US/corpus/forma.html
+- Source: radix/corpus/literal/forma/forma.fab
+
+#### `fractus`
+
+- Canonical: `fractus`
+- Kind: keyword
+- Category: type
+- Summary: Primitive floating-point number type.
+- Syntax: `fractus`
+- Aliases: `float`
+- Related: `numerus`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/float.html
+- Source: radix/corpus/keyword/fractus/fractus-comparatio.fab
+
+#### `fragilis`
+
+- Canonical: `fragilis`
+- Kind: keyword
+- Category: testing
+- Summary: Rejected by faber test because flaky retries are not executed.
+- Syntax: `fragilis <number>`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/flaky.html
+- Source: radix/corpus/keyword/fragilis/fragilis.fab
+
+#### `fs lege carpe hauri`
+
+- Canonical: `fs lege carpe hauri`
+- Kind: concept
+- Category: endpoint
+- Summary: fs file reads are shape-specific: lege<textus>, carpe (lista<textus>), hauri (list<b8>).
+- Syntax: `charta.read_file<textus>(via) | call 'solum:carpe' (via) ↦ lista<textus> | call 'solum:hauri' (via) ↦ list<b8>`
+- Aliases: none
+- Related: `ad`, `fs`, `lege`, `carpe`, `hauri`
+- Page: https://faberlang.dev/en-US/corpus/fs%20lege%20carpe%20hauri.html
+- Source: radix/corpus/concept/fs-lege-carpe-hauri/solum-lege-generic.fab
+
+#### `functio`
+
+- Canonical: `functio`
+- Kind: keyword
+- Category: function
+- Summary: Declares a named function or method.
+- Syntax: `functio <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>`
+- Aliases: `function`
+- Related: `→`, `⇥`, `redde`, `sponte`, `ceteri`, `prae`, `futura`, `cursor`
+- Page: https://faberlang.dev/en-US/corpus/fn.html
+- Source: radix/corpus/keyword/functio/functio.fab
+
+#### `futurum`
+
+- Canonical: `futurum`
+- Kind: keyword
+- Category: testing
+- Summary: Marks a test case as pending future work with a reason.
+- Syntax: `proba <name> futurum <reason> <block>`
+- Aliases: `todo`, `pending`
+- Related: `proba`, `omitte`
+- Page: https://faberlang.dev/en-US/corpus/todo.html
+- Source: radix/corpus/keyword/futurum/futurum.fab
+
+#### `generic`
+
+- Canonical: `generic`
+- Kind: concept
+- Category: generic
+- Summary: Generic functions with angle-bracket type and magnitudo parameters.
+- Syntax: `functio <name><T, magnitudo N>(<params>) → <type> <block>`
+- Aliases: none
+- Related: `functio`, `genus`, `magnitudo`
+- Page: https://faberlang.dev/en-US/corpus/generic.html
+- Source: radix/corpus/concept/generic/generic.fab
+
+#### `generic-call-type-args`
+
+- Canonical: `generic-call-type-args`
+- Kind: concept
+- Category: function
+- Summary: Explicit type arguments at function and namespaced call sites.
+- Syntax: `callee<type, ...>(args) — id<textus>(...), module.f<T>(...), tensor.creata<T>(...)`
+- Aliases: none
+- Related: `functio`, `tensor`, `typi-parametri`
+- Page: https://faberlang.dev/en-US/corpus/generic-call-type-args.html
+- Source: radix/corpus/concept/generic-call-type-args/generic-call-type-args.fab
+
+#### `generic-defaults`
+
+- Canonical: `generic-defaults`
+- Kind: concept
+- Category: generic
+- Summary: Generic parameter defaults declared with = ; explicit arguments and inference beat the default.
+- Syntax: `fn f<T = string, size D = 64>(...) — binding order: explicit, then inference, then the declared default`
+- Aliases: none
+- Related: `generic`, `generic-call-type-args`, `functio`
+- Page: https://faberlang.dev/en-US/corpus/generic-defaults.html
+- Source: radix/corpus/concept/generic-defaults/generic-defaults.fab
+
+#### `generics`
+
+- Canonical: `generics`
+- Kind: concept
+- Category: type
+- Summary: Angle-bracket generic parameters on functions and declarations.
+- Syntax: `functio name<T>(...) | genus Name<T, magnitudo N>`
+- Aliases: `type parameters`, `magnitudo`
+- Related: `typus`, `functio`
+- Page: https://faberlang.dev/en-US/corpus/generics.html
+- Source: radix/corpus/concept/generics/prae.fab
+
+#### `generis`
+
+- Canonical: `generis`
+- Kind: modifier
+- Category: function
+- Summary: Marks a function, method, closure, or function type as allocation-free.
+- Syntax: `functio <name>(...) generis → <type>`
+- Aliases: none
+- Related: `purus`, `captura`, `immutata`
+- Page: https://faberlang.dev/en-US/corpus/static.html
+- Source: radix/corpus/modifier/generis/generis.fab
+
+#### `genus`
+
+- Canonical: `genus`
+- Kind: keyword
+- Category: class
+- Summary: Declares a concrete type with fields and methods.
+- Syntax: `genus <name> [<type-params>] <block>`
+- Aliases: `class`, `struct`
+- Related: `implendum`, `implet`
+- Page: https://faberlang.dev/en-US/corpus/class.html
+- Source: radix/corpus/keyword/genus/genus.fab
+
+#### `gradient selection`
+
+- Canonical: `gradient selection`
+- Kind: operator-group
+- Category: type
+- Summary: Postfix ∇ parses a gradient request with optional selected places, but semantic support is not implemented.
+- Syntax: `call() ∇ [place, ...] or call() ∇`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/gradient%20selection.html
+- Source: radix/corpus/reject/gradient/selected-gradient-reject.fab
+
+#### `guillemet`
+
+- Canonical: `guillemet`
+- Kind: existing-home
+- Category: literal
+- Summary: Guillemet `textus` literals: quotes and apostrophes need no escape.
+- Syntax: `«<text>»`
+- Aliases: none
+- Related: `string`, `block-string`, `textus`
+- Page: https://faberlang.dev/en-US/corpus/guillemet.html
+- Source: radix/corpus/existing-home/guillemet/guillemet-quotes.fab
+
+#### `iace`
+
+- Canonical: `iace`
+- Kind: keyword
+- Category: error
+- Summary: Conditional throw with si guard.
+- Syntax: `iace <expression> si <condition>`
+- Aliases: none
+- Related: `cape`, `mori`, `si`, `⇥`
+- Page: https://faberlang.dev/en-US/corpus/throw.html
+- Source: radix/corpus/keyword/iace/iace-si-guard.fab
+
+#### `iacit`
+
+- Canonical: `iacit`
+- Kind: modifier
+- Category: error
+- Summary: Marks a function as able to throw along a recoverable channel.
+- Syntax: `functio <name>(...) iacit → <type> [⇥ <error-type>]`
+- Aliases: none
+- Related: `iace`, `cape`, `⇥`, `errata`, `immutata`
+- Page: https://faberlang.dev/en-US/corpus/throws.html
+- Source: radix/corpus/modifier/iacit/iacit.fab
+
+#### `idonea`
+
+- Canonical: `idonea`
+- Kind: keyword
+- Category: kernel
+- Summary: Eligible blocks retain regular do control flow while marking active placement permission.
+- Syntax: `do eligible <block> catch <name> <block> while <condition>`
+- Aliases: none
+- Related: `fac`, `cape`, `omnia`, `machina`
+- Page: https://faberlang.dev/en-US/corpus/eligible.html
+- Source: radix/corpus/keyword/idonea/eligible.fab
+
+#### `immutata`
+
+- Canonical: `immutata`
+- Kind: keyword
+- Category: function
+- Summary: Constrains a function not to mutate its receiver or parameters.
+- Syntax: `fn <name>(...) readonly → <type>`
+- Aliases: none
+- Related: `iacit`
+- Page: https://faberlang.dev/en-US/corpus/readonly.html
+- Source: radix/corpus/keyword/immutata/immutata.fab
+
+#### `implendum`
+
+- Canonical: `implendum`
+- Kind: keyword
+- Category: class
+- Summary: Declares a behavioral contract with method signatures.
+- Syntax: `implendum <name> [<type-params>] <block>`
+- Aliases: `interface`
+- Related: `genus`, `implet`
+- Page: https://faberlang.dev/en-US/corpus/interface.html
+- Source: radix/corpus/keyword/implendum/implendum.fab
+
+#### `implet`
+
+- Canonical: `implet`
+- Kind: keyword
+- Category: class
+- Summary: Declares that a type implements one or more `implendum` contracts.
+- Syntax: `genus <name> implet <interface-list> <block>`
+- Aliases: `implements`
+- Related: `genus`, `implendum`
+- Page: https://faberlang.dev/en-US/corpus/implements.html
+- Source: radix/corpus/keyword/implet/implet.fab
+
+#### `importa`
+
+- Canonical: `importa`
+- Kind: keyword
+- Category: package
+- Summary: Canonical braced import record with private binding inferred from the path.
+- Syntax: `import { from = "norma:text" }`
+- Aliases: `import`
+- Related: `ex`, `privata`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/import.html
+- Source: radix/corpus/keyword/importa/default-braced.fab
+
+#### `in`
+
+- Canonical: `in`
+- Kind: keyword
+- Category: function
+- Summary: Marks a mutable borrowed parameter.
+- Syntax: `in <type> <name>`
+- Aliases: none
+- Related: `de`, `ex`
+- Page: https://faberlang.dev/en-US/corpus/mut.html
+- Source: radix/corpus/keyword/in/in.fab
+
+#### `incipit`
+
+- Canonical: `incipit`
+- Kind: keyword
+- Category: function
+- Summary: Declares the synchronous program entry point.
+- Syntax: `incipit <block>`
+- Aliases: `main`, `entry`
+- Related: `functio`, `importa`
+- Page: https://faberlang.dev/en-US/corpus/main.html
+- Source: radix/corpus/keyword/incipit/incipit.fab
+
+#### `infinity`
+
+- Canonical: `infinity`
+- Kind: literal
+- Category: literal
+- Summary: Non-finite floating-point literals with contextual width, unary negation, and fail-closed integer contexts.
+- Syntax: `∞ | -∞ | NaN`
+- Aliases: none
+- Related: `fractus`, `numerus`
+- Page: https://faberlang.dev/en-US/corpus/infinity.html
+- Source: radix/corpus/literal/infinity/infinity.fab
+
+#### `insere`
+
+- Canonical: `insere`
+- Kind: keyword
+- Category: comptime
+- Summary: Embeds a package file into a module constant at build time.
+- Syntax: `const <type> <name> = embed "<path>"`
+- Aliases: none
+- Related: `fixum`, `textus`, `list<b8>`, `praefixum`
+- Page: https://faberlang.dev/en-US/corpus/embed.html
+- Source: radix/corpus/keyword/insere/insere.fab
+
+#### `instans`
+
+- Canonical: `instans`
+- Kind: conversio
+- Category: conversion
+- Summary: Conversio arms for instans precision family and textus datetime provenance.
+- Syntax: `<expression> ↦ instans | instans<ms> | instans<us> | instans<ns>`
+- Aliases: none
+- Related: `↦`, `⊥`, `textus`
+- Page: https://faberlang.dev/en-US/corpus/instant.html
+- Source: radix/corpus/conversio/instans/instans.fab
+
+#### `integratio`
+
+- Canonical: `integratio`
+- Kind: concept
+- Category: integration
+- Summary: Minimal multi-feature happy path across functio, sit, si, and nota.
+- Syntax: `integratio — multi-feature happy path`
+- Aliases: none
+- Related: `functio`, `fixum`, `si`, `nota`
+- Page: https://faberlang.dev/en-US/corpus/integratio.html
+- Source: radix/corpus/concept/integratio/minimum-smoke.fab
+
+#### `interna`
+
+- Canonical: `interna`
+- Kind: keyword
+- Category: class
+- Summary: Member privacy: `@ private` is module-scoped, `@ internal` is package-scoped, and construction literals require every instance field to be visible.
+- Syntax: `genus <Name> { @ interna <modifier> <type> <field> … }`
+- Aliases: none
+- Related: `genus`, `privata`, `interna`
+- Page: https://faberlang.dev/en-US/corpus/package-visibility.html
+- Source: radix/corpus/keyword/genus/privata.fab
+
+#### `intervallum`
+
+- Canonical: `intervallum`
+- Kind: type
+- Category: range
+- Summary: Interval algebra: intersection, union, and span count.
+- Syntax: `n/a`
+- Aliases: none
+- Related: `intersect`, `union`, `longitudo`, `nihil`
+- Page: https://faberlang.dev/en-US/corpus/range.html
+- Source: radix/corpus/type/intervallum/algebra.fab
+
+#### `itera`
+
+- Canonical: `itera`
+- Kind: keyword
+- Category: loop
+- Summary: Starts a for-each iteration statement.
+- Syntax: `itera <mode> <expression> <binding> <block>`
+- Aliases: `iterate`
+- Related: `ex`, `de`, `ab`
+- Page: https://faberlang.dev/en-US/corpus/for.html
+- Source: radix/corpus/keyword/itera/cursor-iteratio.fab
+
+#### `iuncta`
+
+- Canonical: `iuncta`
+- Kind: keyword
+- Category: literal
+- Summary: Labeled `iuncta` elements: type args, construction, member access, objectPattern, and holes.
+- Syntax: `tuple<gx: A, B>`
+- Aliases: none
+- Related: `lista`, `ceteri`, `∪`
+- Page: https://faberlang.dev/en-US/corpus/tuple.html
+- Source: radix/corpus/keyword/iuncta/labeled-elements.fab
+
+#### `json`
+
+- Canonical: `json`
+- Kind: type
+- Category: format
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/json.html
+- Source: radix/corpus/type/json/json.fab
+
+#### `keyword-as-ident`
+
+- Canonical: `keyword-as-ident`
+- Kind: concept
+- Category: identifier
+- Summary: A binding named print used as an argument to the console namespace.
+- Syntax: `let string print ← "print"; console.print(print)`
+- Aliases: none
+- Related: `nota`, `fixum`
+- Page: https://faberlang.dev/en-US/corpus/keyword-as-ident.html
+- Source: radix/corpus/concept/keyword-as-ident/print-binding.fab
+
+#### `lege`
+
+- Canonical: `lege`
+- Kind: keyword
+- Category: console
+- Summary: Reads all of stdin to end of input.
+- Syntax: `lege`
+- Aliases: none
+- Related: `lineam`, `scribe`
+- Page: https://faberlang.dev/en-US/corpus/read.html
+- Source: radix/corpus/keyword/lege/lege-stdin.fab
+
+#### `lineam`
+
+- Canonical: `lineam`
+- Kind: keyword
+- Category: console
+- Summary: Reads one line of stdin without its terminator; none at end of input.
+- Syntax: `lege lineam`
+- Aliases: none
+- Related: `lege`
+- Page: https://faberlang.dev/en-US/corpus/line.html
+- Source: radix/corpus/keyword/lineam/lineam-stdin.fab
+
+#### `list<T, size lo ‥ hi>`
+
+- Canonical: `list<T, size lo ‥ hi>`
+- Kind: operator-group
+- Category: list
+- Summary: A length range on a list: growing past the maximum or shrinking below the minimum reports on the error channel, and a range of at least one element is never empty.
+- Syntax: `list<int, [4 ‥ 8]> — lengths 4 to 7; list<int, [1 … ∞]> — never empty`
+- Aliases: none
+- Related: `lista`, `‥`, `…`, `trapping<W, lo ‥ hi>`
+- Page: https://faberlang.dev/en-US/corpus/list%3CT%2C%20size%20lo%20%E2%80%A5%20hi%3E.html
+- Source: radix/corpus/operator-group/list-t-size-lo-dot-dot-hi/ranged-length.fab
+
+#### `list<b8>`
+
+- Canonical: `list<b8>`
+- Kind: keyword
+- Category: bits
+- Summary: A byte buffer is a list<b8>; hex literals like |de ad be ef| write one.
+- Syntax: `list<b8>`
+- Aliases: none
+- Related: `textus`, `lista`
+- Page: https://faberlang.dev/en-US/corpus/list%3Cb8%3E.html
+- Source: radix/corpus/keyword/list-b8/octeti.fab
+
+#### `lista`
+
+- Canonical: `lista`
+- Kind: keyword
+- Category: list
+- Summary: Generic ordered collection type.
+- Syntax: `lista<T>`
+- Aliases: `array`, `list`
+- Related: `tabula`, `copia`, `∷`, `itera`
+- Page: https://faberlang.dev/en-US/corpus/list.html
+- Source: radix/corpus/keyword/lista/lista.fab
+
+#### `machina`
+
+- Canonical: `machina`
+- Kind: keyword
+- Category: kernel
+- Summary: A checked device region: `do device { … } catch e { … }` holds kernel launches that stay on the device, with one fault report at the block exit.
+- Syntax: `do device <block> catch <name> <block>`
+- Aliases: `fac machina`
+- Related: `fac`, `cape`, `omnia`
+- Page: https://faberlang.dev/en-US/corpus/device.html
+- Source: radix/corpus/keyword/machina/region.fab
+
+#### `manifest`
+
+- Canonical: `manifest`
+- Kind: concept
+- Category: package
+- Summary: faber.toml package metadata for build, run, and test.
+- Syntax: `faber.toml`
+- Aliases: `faber.toml`, `package manifest`
+- Related: `targets`, `cli`, `incipit`, `proba`
+- Page: https://faberlang.dev/en-US/corpus/manifest.html
+- Source: radix/corpus/concept/manifest/manifest.fab
+
+#### `mean-sugar`
+
+- Canonical: `mean-sugar`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/mean-sugar.html
+- Source: radix/corpus/concept/mean-sugar/mean-sugar.fab
+
+#### `membrum`
+
+- Canonical: `membrum`
+- Kind: concept
+- Category: class
+- Summary: Dot, bracket, chained, and optional member access expressions.
+- Syntax: `<expr>.<field> | <expr>[<index>] | <expr>?.<field>`
+- Aliases: none
+- Related: `?.`, `lista`, `tabula`, `genus`
+- Page: https://faberlang.dev/en-US/corpus/membrum.html
+- Source: radix/corpus/concept/membrum/membrum.fab
+
+#### `metior`
+
+- Canonical: `metior`
+- Kind: existing-home
+- Category: testing
+- Summary: Marks a test for metered or measured execution.
+- Syntax: `metior`
+- Aliases: none
+- Related: `temporis`, `prima`, `ultima`
+- Page: https://faberlang.dev/en-US/corpus/bench.html
+- Source: radix/corpus/existing-home/metior/methodi-accessus.fab
+
+#### `meus`
+
+- Canonical: `meus`
+- Kind: method
+- Category: endpoint
+- Summary: live outbound and inbound sermo directional views
+- Syntax: `n/a`
+- Aliases: none
+- Related: `ad`, `sermo`, `tuus`, `scrinium`, `cursor`, `accipe`
+- Page: https://faberlang.dev/en-US/corpus/send.html
+- Source: radix/corpus/method/meus/sermo-live-directional.fab
+
+#### `modulus<i32>`
+
+- Canonical: `modulus<i32>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Signed wrapping integers: the ring of 2^W values with signed representatives, as in a Java hash.
+- Syntax: `wrapping<i32>`
+- Aliases: none
+- Related: `numerus`, `modulus<u32>`, `¬`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/modulus%3Ci32%3E.html
+- Source: radix/corpus/operator-group/modulus-i32/modular-word-signed.fab
+
+#### `modulus<u16>`
+
+- Canonical: `modulus<u16>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Unsigned 16-bit modular-word arithmetic and bit-pattern edges.
+- Syntax: `modulus<u16>`
+- Aliases: none
+- Related: `numerus`, `¬`, `⇐`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu16%3E.html
+- Source: radix/corpus/operator-group/modulus-u16/modular-word-u16.fab
+
+#### `modulus<u32>`
+
+- Canonical: `modulus<u32>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
+- Syntax: `modulus<u32>`
+- Aliases: none
+- Related: `numerus`, `¬`, `⇐`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu32%3E.html
+- Source: radix/corpus/operator-group/modulus-u32/modular-word.fab
+
+#### `modulus<u64>`
+
+- Canonical: `modulus<u64>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Unsigned 64-bit modular-word arithmetic and bit-pattern edges.
+- Syntax: `modulus<u64>`
+- Aliases: none
+- Related: `numerus`, `¬`, `⇐`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu64%3E.html
+- Source: radix/corpus/operator-group/modulus-u64/modular-word-u64.fab
+
+#### `modulus<u8>`
+
+- Canonical: `modulus<u8>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Unsigned 8-bit modular-word arithmetic and bit-pattern edges.
+- Syntax: `modulus<u8>`
+- Aliases: none
+- Related: `numerus`, `¬`, `⇐`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/modulus%3Cu8%3E.html
+- Source: radix/corpus/operator-group/modulus-u8/modular-word-u8.fab
+
+#### `mone`
+
+- Canonical: `mone`
+- Kind: keyword
+- Category: console
+- Summary: Writes a warning message.
+- Syntax: `mone <expression>`
+- Aliases: none
+- Related: `scribe`, `vide`
+- Page: https://faberlang.dev/en-US/corpus/warn.html
+- Source: radix/corpus/keyword/mone/mone.fab
+
+#### `mori`
+
+- Canonical: `mori`
+- Kind: keyword
+- Category: error
+- Summary: Conditional fatal abort with si guard.
+- Syntax: `mori <expression> si <condition>`
+- Aliases: none
+- Related: `iace`, `ergo`, `si`
+- Page: https://faberlang.dev/en-US/corpus/panic.html
+- Source: radix/corpus/keyword/mori/mori-si-guard.fab
+
+#### `morphologia`
+
+- Canonical: `morphologia`
+- Kind: concept
+- Category: list
+- Summary: Verb-form dispatch on collection methodi (imperative vs participle endings).
+- Syntax: `<collection>.<verb-a|verb-ata|verb-e|verb-ita>(<args>)`
+- Aliases: none
+- Related: `lista`, `appende`, `filtrata`
+- Page: https://faberlang.dev/en-US/corpus/morphologia.html
+- Source: radix/corpus/concept/morphologia/morphologia.fab
+
+#### `mutabilitas`
+
+- Canonical: `mutabilitas`
+- Kind: concept
+- Category: binding
+- Summary: MU-1 baseline narrowed by tcs1: in-place list mutation requires a mut binding.
+- Syntax: `mut list<int> xs`
+- Aliases: none
+- Related: `fixum`, `lista`
+- Page: https://faberlang.dev/en-US/corpus/mutabilitas.html
+- Source: radix/corpus/concept/mutabilitas/shallow-const.fab
+
+#### `name-hole`
+
+- Canonical: `name-hole`
+- Kind: feature
+- Category: binding
+- Summary: Discards positional name slots with ? while preserving and evaluating their initializers exactly once; _ remains for type holes.
+- Syntax: `let T ? ← e | fn(T ?) | let [?, name, ?] ← e | for from e let ?`
+- Aliases: none
+- Related: `let`, `for`, `ex`
+- Page: https://faberlang.dev/en-US/corpus/name-hole.html
+- Source: radix/corpus/feature/name-hole/name-hole.fab
+
+#### `named-holes`
+
+- Canonical: `named-holes`
+- Kind: existing-home
+- Category: literal
+- Summary: Named template holes, positional rendering, and forma capture.
+- Syntax: `"§{label} …"(label: value)`
+- Aliases: none
+- Related: `forma`, `scriptum`, `string`, `textus`, `§`
+- Page: https://faberlang.dev/en-US/corpus/named-holes.html
+- Source: radix/corpus/existing-home/named-holes/named-holes.fab
+
+#### `nihil`
+
+- Canonical: `nihil`
+- Kind: type
+- Category: logic
+- Summary: The absent-member type: `nihil` is the type, `nulla` is its value.
+- Syntax: `T ∪ none | null`
+- Aliases: none
+- Related: `∪`, `sponte`
+- Page: https://faberlang.dev/en-US/corpus/none.html
+- Source: radix/corpus/type/nihil/nihil.fab
+
+#### `non`
+
+- Canonical: `non`
+- Kind: keyword
+- Category: logic
+- Summary: Negates a boolean expression.
+- Syntax: `non <expression>`
+- Aliases: `!`
+- Related: `verum`, `falsum`
+- Page: https://faberlang.dev/en-US/corpus/not.html
+- Source: radix/corpus/keyword/non/non.fab
+
+#### `nondum`
+
+- Canonical: `nondum`
+- Kind: annotation
+- Category: annotation
+- Summary: Braced canonical @ unstable availability record.
+- Syntax: `@ unstable { target = rs, ratio = "…" }`
+- Aliases: none
+- Related: `nondum`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/unstable.html
+- Source: radix/corpus/annotation/nondum/nondum-braced.fab
+
+#### `nota`
+
+- Canonical: `nota`
+- Kind: keyword
+- Category: console
+- Summary: Diagnostic output severities: nota, vide, and mone.
+- Syntax: `nota <expr> | vide <expr> | mone <expr>`
+- Aliases: none
+- Related: `nota`, `vide`, `mone`, `scribe`
+- Page: https://faberlang.dev/en-US/corpus/print.html
+- Source: radix/corpus/keyword/nota/gradus.fab
+
+#### `nulla`
+
+- Canonical: `nulla`
+- Kind: literal
+- Category: literal
+- Summary: Null literal and nullable union bindings.
+- Syntax: `nihil`
+- Aliases: none
+- Related: `∪`, `sponte`, `nihil`
+- Page: https://faberlang.dev/en-US/corpus/null.html
+- Source: radix/corpus/literal/nulla/nulla.fab
+
+#### `numerus`
+
+- Canonical: `numerus`
+- Kind: keyword
+- Category: type
+- Summary: Primitive integer number type.
+- Syntax: `numerus`
+- Aliases: `integer`, `int`
+- Related: `fractus`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/int.html
+- Source: radix/corpus/keyword/numerus/numerus-methodi.fab
+
+#### `numquam`
+
+- Canonical: `numquam`
+- Kind: keyword
+- Category: type
+- Summary: Primitive never type for code paths that do not return normally.
+- Syntax: `numquam`
+- Aliases: `never`
+- Related: `mori`, `exitus`
+- Page: https://faberlang.dev/en-US/corpus/never.html
+- Source: radix/corpus/keyword/numquam/numquam.fab
+
+#### `omitte`
+
+- Canonical: `omitte`
+- Kind: keyword
+- Category: testing
+- Summary: Marks a test case as skipped with a reason.
+- Syntax: `proba <name> omitte <reason> <block>`
+- Aliases: `skip`
+- Related: `proba`, `futurum`
+- Page: https://faberlang.dev/en-US/corpus/skip.html
+- Source: radix/corpus/keyword/omitte/omitte.fab
+
+#### `omnia`
+
+- Canonical: `omnia`
+- Kind: keyword
+- Category: testing
+- Summary: Marks a test hook as applying to every case.
+- Syntax: `omnia`
+- Aliases: none
+- Related: `praepara`, `postpara`
+- Page: https://faberlang.dev/en-US/corpus/all.html
+- Source: radix/corpus/keyword/omnia/omnia.fab
+
+#### `operandus`
+
+- Canonical: `operandus`
+- Kind: keyword
+- Category: cli
+- Summary: Declares a CLI operand annotation.
+- Syntax: `@ operandus [ceteri] <type> <binding> [descriptio "..."] [ubique] [vel <default>]`
+- Aliases: none
+- Related: `optio`, `cli`, `imperium`, `ceteri`, `ubique`
+- Page: https://faberlang.dev/en-US/corpus/operand.html
+- Source: radix/corpus/keyword/operandus/operandus.fab
+
+#### `optio`
+
+- Canonical: `optio`
+- Kind: annotation
+- Category: cli
+- Summary: Braced canonical @ optio CLI option record.
+- Syntax: `@ optio { binding = NAME, brevis = "x", longum = "name", typus = TYPE, descriptio = "...", ubique = verum }`
+- Aliases: none
+- Related: `optio`, `cli`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/option.html
+- Source: radix/corpus/annotation/optio/optio-braced.fab
+
+#### `optiones`
+
+- Canonical: `optiones`
+- Kind: keyword
+- Category: function
+- Summary: Binds CLI options metadata to a function declaration.
+- Syntax: `functio <name>(...) optiones <ident> → <type>`
+- Aliases: none
+- Related: `argumenta`, `ad`
+- Page: https://faberlang.dev/en-US/corpus/options.html
+- Source: radix/corpus/keyword/optiones/optiones.fab
+
+#### `ordo`
+
+- Canonical: `ordo`
+- Kind: keyword
+- Category: variant
+- Summary: Declares an enumeration.
+- Syntax: `ordo <name> <block>`
+- Aliases: `enum`
+- Related: `discretio`
+- Page: https://faberlang.dev/en-US/corpus/enum.html
+- Source: radix/corpus/keyword/ordo/ordo.fab
+
+#### `ordo-conversio`
+
+- Canonical: `ordo-conversio`
+- Kind: conversio
+- Category: variant
+- Summary: An ordo converts to its number and name, and a number converts back to a member.
+- Syntax: `<ordo-value> ↦ int | <ordo-value> ↦ string | <int-expression> ↦ <Ordo> [⊥ <default>]`
+- Aliases: none
+- Related: `ordo`, `↦`, `⊥`
+- Page: https://faberlang.dev/en-US/corpus/ordo-conversio.html
+- Source: radix/corpus/conversio/ordo-conversio/ordo-conversio.fab
+
+#### `pages`
+
+- Canonical: `pages`
+- Kind: keyword
+- Category: page-param
+- Summary: `pagina` marks a page-aligned buffer generic type parameter; it cannot be combined with a `@ radix typus` bound.
+- Syntax: `functio f<pagina P>(de P x) → verba[32]`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/pages.html
+- Source: radix/corpus/reject/page-param/page-param-radix-typus-reject.fab
+
+#### `param-bits`
+
+- Canonical: `param-bits`
+- Kind: type
+- Category: bits
+- Summary: Parameterized raw-bits types `bits[W]` (`W ∈ 1..=64`) with byte-aligned shorthands (`b8`..`b64`), exact-width bitwise operations, universal exact-width bitcasts (including `float[S, E, M] ↔ bits[S + E + M]`), `<bits B>` generics, and packed `tensor<bits[W], ...>` storage.
+- Syntax: `bits[W]`
+- Aliases: none
+- Related: `b8`, `b16`, `b32`, `b64`, `param-float`, `param-int`
+- Page: https://faberlang.dev/en-US/corpus/param-bits.html
+- Source: radix/corpus/type/param-bits/param-bits.fab
+
+#### `param-decimal`
+
+- Canonical: `param-decimal`
+- Kind: type
+- Category: arithmetic
+- Summary: Parameterized fixed-point decimal types `decimal[S]` (64-bit) and `decimal[W, S]` (`W`-bit signed carrier scaled by `10^-S`), bare host `decimal` (`≡ d64`), and `<decimal D>` generic parameter.
+- Syntax: `decimal[S] | decimal[W, S] | decimal | <decimal D>`
+- Aliases: none
+- Related: `d64`, `trapping`
+- Page: https://faberlang.dev/en-US/corpus/param-decimal.html
+- Source: radix/corpus/type/param-decimal/param-decimal.fab
+
+#### `param-float`
+
+- Canonical: `param-float`
+- Kind: type
+- Category: arithmetic
+- Summary: Parameterized binary floating-point types `float[E, M]` (signed) and `float[S, E, M]` (explicit sign bit count `0` or `1`), unifying with canonical aliases (`f16`, `bf16`, `f32`, `f64`) and supporting OCP exponent-only formats (`M = 0`).
+- Syntax: `float[E, M] | float[S, E, M]`
+- Aliases: none
+- Related: `f16`, `bf16`, `f32`, `f64`, `trapping`
+- Page: https://faberlang.dev/en-US/corpus/param-float.html
+- Source: radix/corpus/type/param-float/param-float.fab
+
+#### `param-int`
+
+- Canonical: `param-int`
+- Kind: type
+- Category: arithmetic
+- Summary: Parameterized fixed-width integers `signed[W]` (`W ∈ 2..=65535`) and `unsigned[W]` (`W ∈ 1..=65535`) unifying with power-of-two byte/word aliases (`i8`..`i512`, `u8`..`u512`), bare host defaults `signed` (`≡ i64`) and `unsigned` (`≡ u64`), and `<signed I>` / `<unsigned U>` generics.
+- Syntax: `signed[W] | unsigned[W] | signed | unsigned`
+- Aliases: none
+- Related: `numerus`, `param-bits`, `wide-int`
+- Page: https://faberlang.dev/en-US/corpus/param-int.html
+- Source: radix/corpus/type/param-int/param-int.fab
+
+#### `per`
+
+- Canonical: `per`
+- Kind: keyword
+- Category: range
+- Summary: Sets the step for a range.
+- Syntax: `<range> per <expression>`
+- Aliases: none
+- Related: `ante`, `usque`
+- Page: https://faberlang.dev/en-US/corpus/step.html
+- Source: radix/corpus/keyword/per/per.fab
+
+#### `perge`
+
+- Canonical: `perge`
+- Kind: keyword
+- Category: jump
+- Summary: Continues with the next loop iteration.
+- Syntax: `perge`
+- Aliases: `continue`
+- Related: `rumpe`, `itera`
+- Page: https://faberlang.dev/en-US/corpus/continue.html
+- Source: radix/corpus/keyword/perge/perge.fab
+
+#### `policy-param`
+
+- Canonical: `policy-param`
+- Kind: concept
+- Category: generic
+- Summary: A `via V` generic parameter selects a compile-time policy inside angle brackets and forwards across generic callers.
+- Syntax: `fn tag<via V>(int x) → int — call sites pass `<via max>` inside angle brackets`
+- Aliases: none
+- Related: `generic`, `generic-defaults`
+- Page: https://faberlang.dev/en-US/corpus/policy-param.html
+- Source: radix/corpus/concept/policy-param/policy-param.fab
+
+#### `postpara`
+
+- Canonical: `postpara`
+- Kind: keyword
+- Category: testing
+- Summary: Registers an after-each test hook.
+- Syntax: `postpara <block>`
+- Aliases: none
+- Related: `praepara`, `omnia`
+- Page: https://faberlang.dev/en-US/corpus/teardown.html
+- Source: radix/corpus/keyword/postpara/postpara.fab
+
+#### `postparabit`
+
+- Canonical: `postparabit`
+- Kind: keyword
+- Category: testing
+- Summary: Registers an async after-each test hook.
+- Syntax: `postparabit <block>`
+- Aliases: none
+- Related: `postpara`, `praeparabit`
+- Page: https://faberlang.dev/en-US/corpus/async_teardown.html
+- Source: radix/corpus/keyword/postparabit/postparabit.fab
+
+#### `praefixum`
+
+- Canonical: `praefixum`
+- Kind: keyword
+- Category: comptime
+- Summary: Computes a module constant's value at build time.
+- Syntax: `const <type> <name> = comptime { … return <value> }`
+- Aliases: none
+- Related: `fixum`, `insere`, `redde`
+- Page: https://faberlang.dev/en-US/corpus/comptime.html
+- Source: radix/corpus/keyword/praefixum/praefixum.fab
+
+#### `praepara`
+
+- Canonical: `praepara`
+- Kind: keyword
+- Category: testing
+- Summary: Registers a before-each test hook.
+- Syntax: `praepara <block>`
+- Aliases: none
+- Related: `postpara`, `omnia`
+- Page: https://faberlang.dev/en-US/corpus/setup.html
+- Source: radix/corpus/keyword/praepara/praepara.fab
+
+#### `praeparabit`
+
+- Canonical: `praeparabit`
+- Kind: keyword
+- Category: testing
+- Summary: Registers an async before-each test hook.
+- Syntax: `praeparabit <block>`
+- Aliases: none
+- Related: `praepara`, `postparabit`
+- Page: https://faberlang.dev/en-US/corpus/async_setup.html
+- Source: radix/corpus/keyword/praeparabit/praeparabit.fab
+
+#### `privata`
+
+- Canonical: `privata`
+- Kind: keyword
+- Category: class
+- Summary: Marks a declaration as module-private (the default tier).
+- Syntax: `@ privata <declaration>`
+- Aliases: `private`
+- Related: `publica`, `importa`
+- Page: https://faberlang.dev/en-US/corpus/private.html
+- Source: radix/corpus/keyword/privata/privata.fab
+
+#### `proba`
+
+- Canonical: `proba`
+- Kind: keyword
+- Category: testing
+- Summary: Defines a single test case and its modifiers.
+- Syntax: `proba <name> [modifiers] <block>`
+- Aliases: `test`, `it`
+- Related: `probandum`, `adfirma`, `omitte`, `futurum`
+- Page: https://faberlang.dev/en-US/corpus/test.html
+- Source: radix/corpus/keyword/proba/proba.fab
+
+#### `probandum`
+
+- Canonical: `probandum`
+- Kind: keyword
+- Category: testing
+- Summary: Groups related test cases into a named suite.
+- Syntax: `probandum <name> [modifiers] <block>`
+- Aliases: `describe`, `suite`
+- Related: `proba`, `adfirma`
+- Page: https://faberlang.dev/en-US/corpus/describe.html
+- Source: radix/corpus/keyword/probandum/probandum.fab
+
+#### `promissum`
+
+- Canonical: `promissum`
+- Kind: keyword
+- Category: async
+- Summary: Promise-like result type associated with async finite functions.
+- Syntax: `promissum<T> | promissum<T ⇥ E>`
+- Aliases: `promise`
+- Related: `fiet`, `futura`, `exspecta`
+- Page: https://faberlang.dev/en-US/corpus/promise.html
+- Source: radix/corpus/keyword/promissum/promissum.fab
+
+#### `protecta`
+
+- Canonical: `protecta`
+- Kind: keyword
+- Category: class
+- Summary: Reserved visibility annotation rejected by semantic analysis.
+- Syntax: `@ protecta`
+- Aliases: `protected`
+- Related: `publica`, `privata`
+- Page: https://faberlang.dev/en-US/corpus/protected.html
+- Source: radix/corpus/keyword/protecta/protecta.fab
+
+#### `publica`
+
+- Canonical: `publica`
+- Kind: keyword
+- Category: class
+- Summary: Marks an import as re-exported from the current module.
+- Syntax: `importa ex <source> publica <name>`
+- Aliases: `public`
+- Related: `privata`, `importa`
+- Page: https://faberlang.dev/en-US/corpus/public.html
+- Source: radix/corpus/keyword/publica/publica.fab
+
+#### `purus`
+
+- Canonical: `purus`
+- Kind: modifier
+- Category: function
+- Summary: Marks a function, closure, or function type as effect-free.
+- Syntax: `functio <name>(...) purus → <type>`
+- Aliases: none
+- Related: `captura`, `immutata`
+- Page: https://faberlang.dev/en-US/corpus/pure.html
+- Source: radix/corpus/modifier/purus/purus.fab
+
+#### `radix-lane`
+
+- Canonical: `radix-lane`
+- Kind: annotation
+- Category: kernel
+- Summary: Braced canonical @ radix lane routing record for the Rust HIR-direct lane.
+- Syntax: `@ radix { lane = "hir-direct" }`
+- Aliases: none
+- Related: `radix`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/radix-lane.html
+- Source: radix/corpus/annotation/radix-lane/radix-lane-braced.fab
+
+#### `range-head-sugar-en`
+
+- Canonical: `range-head-sugar-en`
+- Kind: concept
+- Category: loop
+- Summary: Zero-start range loops and reductions use exclusive or inclusive directly in the head.
+- Syntax: `for exclusive n let i { … }`
+- Aliases: none
+- Related: `itera`, `range`, `exclusive`, `inclusive`
+- Page: https://faberlang.dev/en-US/corpus/range-head-sugar-en.html
+- Source: radix/corpus/concept/range-head-sugar-en/range-head-sugar-en.fab
+
+#### `range-head-sugar-la`
+
+- Canonical: `range-head-sugar-la`
+- Kind: concept
+- Category: loop
+- Summary: Intervalla a zero incipientia verbis ante et usque in capite iterationis scribuntur.
+- Syntax: `itera ante n sit i { … }`
+- Aliases: none
+- Related: `itera`, `range`
+- Page: https://faberlang.dev/en-US/corpus/range-head-sugar-la.html
+- Source: radix/corpus/concept/range-head-sugar-la/range-head-sugar-la.fab
+
+#### `range-inclusion`
+
+- Canonical: `range-inclusion`
+- Kind: type
+- Category: comparison
+- Summary: Tests strict and inclusive point-set inclusion glyphs and methods on ranges.
+- Syntax: `<range> ⊂ <range> | <range> ⊆ <range> | <range> ⊃ <range> | <range> ⊇ <range>`
+- Aliases: none
+- Related: `⊆`, `∈`, `intervallum`
+- Page: https://faberlang.dev/en-US/corpus/range-inclusion.html
+- Source: radix/corpus/type/intervallum/range-inclusion.fab
+
+#### `ranged static size end`
+
+- Canonical: `ranged static size end`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
+- Syntax: `trapping<i32, 0 ‥ ROWS>`
+- Aliases: none
+- Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `saturating<W, lo ‥ hi>`, `praefixum`
+- Page: https://faberlang.dev/en-US/corpus/ranged%20static%20size%20end.html
+- Source: radix/corpus/operator-group/range/ranged-static-size.fab
+
+#### `ratio`
+
+- Canonical: `ratio`
+- Kind: keyword
+- Category: type
+- Summary: Labeled ad-hoc record type: construction, .name access, objectPattern, and holes.
+- Syntax: `record<label: type, …> { label = value }`
+- Aliases: `record`
+- Related: `genus`, `ceteri`, `iuncta`
+- Page: https://faberlang.dev/en-US/corpus/record.html
+- Source: radix/corpus/keyword/ratio/ratio.fab
+
+#### `recursive types`
+
+- Canonical: `recursive types`
+- Kind: feature
+- Category: type
+- Summary: A discretio or genus may name itself in its own fields; every backend gives it a finite carrier.
+- Syntax: `discretio <name> { <Variant> { <name> <field> } } ⋅ genus <name> { <name> ∪ nihil <field> }`
+- Aliases: none
+- Related: `discretio`, `genus`, `discerne`, `finge`, `nihil`
+- Page: https://faberlang.dev/en-US/corpus/recursive%20types.html
+- Source: radix/corpus/feature/recursive-types/expressio-arbor.fab
+
+#### `redde`
+
+- Canonical: `redde`
+- Kind: keyword
+- Category: jump
+- Summary: Returns a value from a function.
+- Syntax: `redde <expression>`
+- Aliases: `return`
+- Related: `→`, `⇥`, `ergo`, `iace`, `tacet`
+- Page: https://faberlang.dev/en-US/corpus/return.html
+- Source: radix/corpus/keyword/redde/redde.fab
+
+#### `reducta-arg`
+
+- Canonical: `reducta-arg`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-arg.html
+- Source: radix/corpus/concept/reducta-arg/reducta-arg.fab
+
+#### `reducta-carry-roundtrip-la`
+
+- Canonical: `reducta-carry-roundtrip-la`
+- Kind: concept
+- Category: reduction
+- Summary: Formae capitum reductionis cum statu translato Latine integre revertuntur.
+- Syntax: `reducta <fontes> [apud [<coordinatae>]] cum <initialisatio> ut <status> [sit <vincula>] { <corpus> }`
+- Aliases: none
+- Related: `reducta`, `itera`
+- Page: https://faberlang.dev/en-US/corpus/reducta-carry-roundtrip-la.html
+- Source: radix/corpus/concept/reducta-carry-roundtrip-la/reducta-carry-roundtrip-la.fab
+
+#### `reducta-first`
+
+- Canonical: `reducta-first`
+- Kind: concept
+- Category: reduction
+- Summary: First-match reduction: `reducta` via `prima` ex <tensor> `sit` x { `redde` <predicate> } yields the first live element (row-major) whose predicate holds, `nihil` for no match and empty sources.
+- Syntax: `reducta via prima ex <source> [apud [coords]] sit <binder> { redde <predicate> }`
+- Aliases: none
+- Related: `nihil`, `summa`
+- Page: https://faberlang.dev/en-US/corpus/reducta-first.html
+- Source: radix/corpus/concept/reducta-first/reducta-first.fab
+
+#### `reducta-first-en`
+
+- Canonical: `reducta-first-en`
+- Kind: concept
+- Category: reduction
+- Summary: First-match reduction: reduce via first returns the first element whose predicate holds, `none` for no match and empty sources.
+- Syntax: `reduce via first from <tensor> [at [coords]] let <binder> { return <predicate> }`
+- Aliases: none
+- Related: `reduce`, `none`, `tensor`
+- Page: https://faberlang.dev/en-US/corpus/reducta-first-en.html
+- Source: radix/corpus/concept/reducta-first-en/reducta-first-en.fab
+
+#### `reducta-glyph-en`
+
+- Canonical: `reducta-glyph-en`
+- Kind: concept
+- Category: reduction
+- Summary: Reduction glyphs compute sums, products, and all-or-any predicates over a source.
+- Syntax: `∑ | ∏ | ∀ | ∃ from source at [index] let value ∴ expression`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-glyph-en.html
+- Source: radix/corpus/concept/reducta-glyph-en/reducta-glyph-en.fab
+
+#### `reducta-glyph-la`
+
+- Canonical: `reducta-glyph-la`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-glyph-la.html
+- Source: radix/corpus/concept/reducta-glyph-la/reducta-glyph-la.fab
+
+#### `reducta-ops`
+
+- Canonical: `reducta-ops`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-ops.html
+- Source: radix/corpus/concept/reducta-ops/reducta-ops.fab
+
+#### `reducta-ops-en`
+
+- Canonical: `reducta-ops-en`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-ops-en.html
+- Source: radix/corpus/concept/reducta-ops-en/reducta-ops-en.fab
+
+#### `reducta-pro`
+
+- Canonical: `reducta-pro`
+- Kind: concept
+- Category: reduction
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/reducta-pro.html
+- Source: radix/corpus/concept/reducta-pro/reducta-pro.fab
+
+#### `reducta-range-sugar-la`
+
+- Canonical: `reducta-range-sugar-la`
+- Kind: concept
+- Category: reduction
+- Summary: Intervalla reductionis zero incipientia verbis ante et usque scribi possunt.
+- Syntax: `reducta via summa usque <finis> sit <vinculum> { redde <terminus> }`
+- Aliases: none
+- Related: `reducta`, `intervallum`, `ante`, `usque`
+- Page: https://faberlang.dev/en-US/corpus/reducta-range-sugar-la.html
+- Source: radix/corpus/concept/reducta-range-sugar-la/reducta-range-sugar-la.fab
+
+#### `regex`
+
+- Canonical: `regex`
+- Kind: conversio
+- Category: literal
+- Summary: Compile textus patterns to regex via ↦ regex.
+- Syntax: `<textus> ↦ regex`
+- Aliases: none
+- Related: `lege`, `conversio`, `scriptum`
+- Page: https://faberlang.dev/en-US/corpus/regex.html
+- Source: radix/corpus/conversio/regex/regex-compile.fab
+
+#### `reice`
+
+- Canonical: `reice`
+- Kind: keyword
+- Category: error
+- Summary: Reject a condition or throw a recoverable error.
+- Syntax: `reice <expression> iace <expression>`
+- Aliases: `reject`
+- Related: `requirit`, `adfirma`, `iace`, `cape`, `⇥`
+- Page: https://faberlang.dev/en-US/corpus/reject.html
+- Source: radix/corpus/keyword/reice/reice.fab
+
+#### `repete`
+
+- Canonical: `repete`
+- Kind: keyword
+- Category: testing
+- Summary: Runs a test N times and passes only if every run passes.
+- Syntax: `repete <number>`
+- Aliases: none
+- Related: `fragilis`
+- Page: https://faberlang.dev/en-US/corpus/repeat.html
+- Source: radix/corpus/keyword/repete/repete.fab
+
+#### `requirit`
+
+- Canonical: `requirit`
+- Kind: keyword
+- Category: error
+- Summary: Require a condition or throw a recoverable error.
+- Syntax: `requirit <expression> iace <expression>`
+- Aliases: `require`
+- Related: `adfirma`, `iace`, `cape`, `⇥`
+- Page: https://faberlang.dev/en-US/corpus/require.html
+- Source: radix/corpus/keyword/requirit/requirit.fab
+
+#### `rumpe`
+
+- Canonical: `rumpe`
+- Kind: keyword
+- Category: jump
+- Summary: Breaks out of the innermost loop.
+- Syntax: `rumpe`
+- Aliases: `break`
+- Related: `perge`, `itera`
+- Page: https://faberlang.dev/en-US/corpus/break.html
+- Source: radix/corpus/keyword/rumpe/rumpe.fab
+
+#### `rust-reserved-names`
+
+- Canonical: `rust-reserved-names`
+- Kind: concept
+- Category: identifier
+- Summary: Locals, parameters, fields and methods may be spelled like target-language reserved words.
+- Syntax: `class Cista { mut int box; fn move(int yield) → int { let int match ← yield; return match + self.box } }`
+- Aliases: none
+- Related: `keyword-as-ident`, `fixum`
+- Page: https://faberlang.dev/en-US/corpus/rust-reserved-names.html
+- Source: radix/corpus/concept/rust-reserved-names/rust-reserved-names.fab
+
+#### `saturating<W, lo ‥ hi>`
+
+- Canonical: `saturating<W, lo ‥ hi>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A range as the second argument of saturating: a store clamps into the range, not only into the width.
+- Syntax: `saturating<u32, 0 ‥ 8>`
+- Aliases: none
+- Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `‥`, `…`
+- Page: https://faberlang.dev/en-US/corpus/saturating%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
+- Source: radix/corpus/operator-group/saturating-w-lo-dot-dot-hi/ranged-saturating.fab
+
+#### `saturatus`
+
+- Canonical: `saturatus`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Saturating integers: a store clamps at both ends of the width.
+- Syntax: `saturating<W>`
+- Aliases: none
+- Related: `numerus`, `modulus<u32>`
+- Page: https://faberlang.dev/en-US/corpus/saturating.html
+- Source: radix/corpus/operator-group/saturatus/saturating-word.fab
+
+#### `scalaria`
+
+- Canonical: `scalaria`
+- Kind: concept
+- Category: type
+- Summary: Scalar operations on numerus, fractus, and bivalens in function signatures.
+- Syntax: `functio <name>(<scalar-params>) → <scalar-type> <block>`
+- Aliases: none
+- Related: `numerus`, `fractus`, `bivalens`
+- Page: https://faberlang.dev/en-US/corpus/scalaria.html
+- Source: radix/corpus/concept/scalaria/scalaria.fab
+
+#### `schema`
+
+- Canonical: `schema`
+- Kind: keyword
+- Category: type
+- Summary: Declares an application-owned relational heading (experimental).
+- Syntax: `schema <Name> { columna <type> <name> ... }`
+- Aliases: `relational heading`
+- Related: `columna`, `genus`
+- Page: https://faberlang.dev/en-US/corpus/schema.html
+- Source: radix/corpus/keyword/schema/schema.fab
+
+#### `scribe`
+
+- Canonical: `scribe`
+- Kind: keyword
+- Category: console
+- Summary: Writes a value to standard output.
+- Syntax: `scribe <expression>`
+- Aliases: none
+- Related: `vide`, `mone`
+- Page: https://faberlang.dev/en-US/corpus/write.html
+- Source: radix/corpus/keyword/scribe/nota.fab
+
+#### `scriptum`
+
+- Canonical: `scriptum`
+- Kind: keyword
+- Category: format
+- Summary: Creates a formatted string with `§` placeholders.
+- Syntax: `"<template>"(<args>...)`
+- Aliases: none
+- Related: `lege`, `lineam`
+- Page: https://faberlang.dev/en-US/corpus/format.html
+- Source: radix/corpus/keyword/scriptum/scriptum.fab
+
+#### `scriptum-display`
+
+- Canonical: `scriptum-display`
+- Kind: concept
+- Category: format
+- Summary: A `§` slot shows each value exactly as `print` does: booleans as `verum`/`falsum`, a whole float with `.0`.
+- Syntax: `"<template>"(<args>...)`
+- Aliases: none
+- Related: `scriptum`, `scribe`
+- Page: https://faberlang.dev/en-US/corpus/scriptum-display.html
+- Source: radix/corpus/concept/scriptum-display/scriptum-display.fab
+
+#### `scriptum-display-option`
+
+- Canonical: `scriptum-display-option`
+- Kind: concept
+- Category: format
+- Summary: A `§` slot shows an option exactly as `print` does: an absent option as `nihil`, a present one as its value.
+- Syntax: `"<template>"(<option>)`
+- Aliases: none
+- Related: `scriptum`, `scriptum-display`, `scribe`
+- Page: https://faberlang.dev/en-US/corpus/scriptum-display-option.html
+- Source: radix/corpus/concept/scriptum-display-option/scriptum-display-option.fab
+
+#### `secus`
+
+- Canonical: `secus`
+- Kind: keyword
+- Category: branch
+- Summary: Runs the fallback branch when preceding conditional branches do not match.
+- Syntax: `secus <block>`
+- Aliases: `else`, `otherwise`
+- Related: `si`, `sin`
+- Page: https://faberlang.dev/en-US/corpus/else.html
+- Source: radix/corpus/keyword/secus/secus-in-si.fab
+
+#### `sermo`
+
+- Canonical: `sermo`
+- Kind: method
+- Category: endpoint
+- Summary: A sermo closes itself when its conversation completes; a pool of many keeps only the unfinished ones open, and close() ends one early and reports its error.
+- Syntax: `sit bivalens clausa ← s.close()`
+- Aliases: none
+- Related: `ad`, `sermo`, `tuus`, `fac`, `cape`
+- Page: https://faberlang.dev/en-US/corpus/channel.html
+- Source: radix/corpus/method/sermo/sermo-close.fab
+
+#### `si`
+
+- Canonical: `si`
+- Kind: keyword
+- Category: branch
+- Summary: Starts a conditional branch that runs when its condition is true.
+- Syntax: `si <condition> <block>`
+- Aliases: `if`
+- Related: `sin`, `secus`, `ergo`
+- Page: https://faberlang.dev/en-US/corpus/if.html
+- Source: radix/corpus/keyword/si/nidificatus.fab
+
+#### `signed-param`
+
+- Canonical: `signed-param`
+- Kind: concept
+- Category: generic
+- Summary: A signed-integer generic type parameter stays opaque while accepting i8 through i64 witnesses.
+- Syntax: `fn identity<signed I>(I value) → I — the word `signed` constrains I to i8, i16, i32 or i64`
+- Aliases: none
+- Related: `generic`, `generic-defaults`, `float-param`, `unsigned-param`
+- Page: https://faberlang.dev/en-US/corpus/signed-param.html
+- Source: radix/corpus/concept/signed-param/signed-param.fab
+
+#### `signed-param-la`
+
+- Canonical: `signed-param-la`
+- Kind: concept
+- Category: generic
+- Summary: The Latin markers `signatus` and `insignatus` constrain generic type parameters to fixed signed and unsigned integer widths.
+- Syntax: `functio tene<signatus I>(I valor) → I`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/signed-param-la.html
+- Source: radix/corpus/concept/signed-param/signed-param-la.fab
+
+#### `sin`
+
+- Canonical: `sin`
+- Kind: keyword
+- Category: branch
+- Summary: Adds an else-if branch after a previous si branch.
+- Syntax: `sin <condition> <block>`
+- Aliases: `else if`
+- Related: `si`, `secus`
+- Page: https://faberlang.dev/en-US/corpus/elif.html
+- Source: radix/corpus/keyword/sin/sin-in-si.fab
+
+#### `sit`
+
+- Canonical: `sit`
+- Kind: keyword
+- Category: binding
+- Summary: Declares an inferred immutable local.
+- Syntax: `sit <name> [← <expression>]`
+- Aliases: none
+- Related: `fixum`, `varia`, `←`
+- Page: https://faberlang.dev/en-US/corpus/let.html
+- Source: radix/corpus/keyword/sit/sit.fab
+
+#### `solum`
+
+- Canonical: `solum`
+- Kind: keyword
+- Category: testing
+- Summary: Marks a test as the only test to run.
+- Syntax: `solum`
+- Aliases: none
+- Related: `omitte`, `futurum`
+- Page: https://faberlang.dev/en-US/corpus/only.html
+- Source: radix/corpus/keyword/solum/solum.fab
+
+#### `solum_in`
+
+- Canonical: `solum_in`
+- Kind: keyword
+- Category: testing
+- Summary: Restricts a test to a named environment or target.
+- Syntax: `solum_in <string> <string>`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/only_in.html
+- Source: radix/corpus/keyword/solum-in/solum-in.fab
+
+#### `sort-body-stable`
+
+- Canonical: `sort-body-stable`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-body-stable.html
+- Source: radix/corpus/concept/sort-body-stable/body-stable.fab
+
+#### `sort-body-stable-en`
+
+- Canonical: `sort-body-stable-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-body-stable-en.html
+- Source: radix/corpus/concept/sort-body-stable-en/body-stable-en.fab
+
+#### `sort-bool-key-en`
+
+- Canonical: `sort-bool-key-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-bool-key-en.html
+- Source: radix/corpus/concept/sort-bool-key-en/bool-key.fab
+
+#### `sort-empty`
+
+- Canonical: `sort-empty`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-empty.html
+- Source: radix/corpus/concept/sort-empty/list-empty.fab
+
+#### `sort-empty-en`
+
+- Canonical: `sort-empty-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-empty-en.html
+- Source: radix/corpus/concept/sort-empty-en/list-empty-en.fab
+
+#### `sort-float`
+
+- Canonical: `sort-float`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-float.html
+- Source: radix/corpus/concept/sort-float/list-float.fab
+
+#### `sort-float-en`
+
+- Canonical: `sort-float-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-float-en.html
+- Source: radix/corpus/concept/sort-float-en/list-float-en.fab
+
+#### `sort-list`
+
+- Canonical: `sort-list`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-list.html
+- Source: radix/corpus/concept/sort-list/list-asc-desc.fab
+
+#### `sort-list-en`
+
+- Canonical: `sort-list-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-list-en.html
+- Source: radix/corpus/concept/sort-list-en/list-asc-desc-en.fab
+
+#### `sort-map`
+
+- Canonical: `sort-map`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-map.html
+- Source: radix/corpus/concept/sort-map/map-from-ref.fab
+
+#### `sort-map-en`
+
+- Canonical: `sort-map-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-map-en.html
+- Source: radix/corpus/concept/sort-map-en/map-from-ref-en.fab
+
+#### `sort-nan-text-order-en`
+
+- Canonical: `sort-nan-text-order-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-nan-text-order-en.html
+- Source: radix/corpus/concept/sort-nan-text-order-en/nan-text-order.fab
+
+#### `sort-set`
+
+- Canonical: `sort-set`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-set.html
+- Source: radix/corpus/concept/sort-set/set-asc-desc.fab
+
+#### `sort-set-en`
+
+- Canonical: `sort-set-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-set-en.html
+- Source: radix/corpus/concept/sort-set-en/set-asc-desc-en.fab
+
+#### `sort-text`
+
+- Canonical: `sort-text`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-text.html
+- Source: radix/corpus/concept/sort-text/list-text.fab
+
+#### `sort-text-en`
+
+- Canonical: `sort-text-en`
+- Kind: concept
+- Category: sort
+- Summary: n/a
+- Syntax: `n/a`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/sort-text-en.html
+- Source: radix/corpus/concept/sort-text-en/list-text-en.fab
+
+#### `sparge`
+
+- Canonical: `sparge`
+- Kind: keyword
+- Category: list
+- Summary: Spreads an array or collection literal into its surrounding expression.
+- Syntax: `sparge <expression>`
+- Aliases: `...`
+- Related: `lista`
+- Page: https://faberlang.dev/en-US/corpus/spread.html
+- Source: radix/corpus/keyword/sparge/sparge.fab
+
+#### `sparsa`
+
+- Canonical: `sparsa`
+- Kind: type
+- Category: tensor
+- Summary: sparse<T, Figura> declaration shell with all-zero vacua.
+- Syntax: `sparse<T, Figura> | sparse<T, []>`
+- Aliases: none
+- Related: `sparsa`, `tensor`, `vacua`
+- Page: https://faberlang.dev/en-US/corpus/sparse.html
+- Source: radix/corpus/type/sparsa/decl.fab
+
+#### `sponte`
+
+- Canonical: `sponte`
+- Kind: keyword
+- Category: function
+- Summary: Marks a named declaration slot (parameter or `genus` field) as voluntary — the caller or provider may omit the value.
+- Syntax: `<type> <name> sponte [= default | vel default]`
+- Aliases: `optional`, `voluntary`
+- Related: `vel`, `nihil`, `∪`, `functio`, `genus`
+- Page: https://faberlang.dev/en-US/corpus/optional.html
+- Source: radix/corpus/keyword/sponte/sponte.fab
+
+#### `string`
+
+- Canonical: `string`
+- Kind: existing-home
+- Category: literal
+- Summary: Short quoted `textus` literals and template application.
+- Syntax: `"<text>"`
+- Aliases: `"..."`
+- Related: `block-string`, `§`, `textus`
+- Page: https://faberlang.dev/en-US/corpus/string.html
+- Source: radix/corpus/existing-home/string/textus.fab
+
+#### `sum-empty-float`
+
+- Canonical: `sum-empty-float`
+- Kind: existing-home
+- Category: list
+- Summary: Returns 0.0, not 0, for an empty float list.
+- Syntax: `<lista<float>>.sum()`
+- Aliases: none
+- Related: `prima`, `ultima`, `lista`
+- Page: https://faberlang.dev/en-US/corpus/sum-empty-float.html
+- Source: radix/corpus/existing-home/sum-empty-float/sum-empty-float.fab
+
+#### `summa`
+
+- Canonical: `summa`
+- Kind: concept
+- Category: reduction
+- Summary: Sequential sum-reduce expression: `reducta` via `summa` ex <tensor> apud [i] `sit` s.
+- Syntax: `reducta via summa ex <source> apud [coords] sit <binder> { redde <term> }`
+- Aliases: none
+- Related: `tensor`, `filum`
+- Page: https://faberlang.dev/en-US/corpus/sum.html
+- Source: radix/corpus/concept/summa/summa.fab
+
+#### `tabula`
+
+- Canonical: `tabula`
+- Kind: keyword
+- Category: map
+- Summary: Generic key/value map type.
+- Syntax: `tabula<K,V>`
+- Aliases: `map`, `dictionary`
+- Related: `lista`, `copia`, `∷`, `itera`
+- Page: https://faberlang.dev/en-US/corpus/map.html
+- Source: radix/corpus/keyword/tabula/methodi-accessus.fab
+
+#### `tacet`
+
+- Canonical: `tacet`
+- Kind: keyword
+- Category: jump
+- Summary: Marks an explicit no-op statement.
+- Syntax: `tacet`
+- Aliases: `silent noop`
+- Related: `ergo`, `redde`
+- Page: https://faberlang.dev/en-US/corpus/pass.html
+- Source: radix/corpus/keyword/tacet/tacet.fab
+
+#### `tag`
+
+- Canonical: `tag`
+- Kind: keyword
+- Category: testing
+- Summary: Attaches a test tag string.
+- Syntax: `tag <string>`
+- Aliases: none
+- Related: `solum`, `temporis`
+- Page: https://faberlang.dev/en-US/corpus/tag.html
+- Source: radix/corpus/keyword/tag/tag.fab
+
+#### `targets`
+
+- Canonical: `targets`
+- Kind: concept
+- Category: package
+- Summary: Compilation backends listed by faber targets or radix targets.
+- Syntax: `faber targets`
+- Aliases: `target compatibility`, `backends`
+- Related: `manifest`, `cli`, `∷`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/targets.html
+- Source: radix/corpus/concept/targets/targets.fab
+
+#### `temporis`
+
+- Canonical: `temporis`
+- Kind: keyword
+- Category: testing
+- Summary: Sets a wall-clock timeout in seconds for a test modifier.
+- Syntax: `temporis <number>`
+- Aliases: none
+- Related: `metior`, `repete`
+- Page: https://faberlang.dev/en-US/corpus/timeout.html
+- Source: radix/corpus/keyword/temporis/temporis.fab
+
+#### `tensor`
+
+- Canonical: `tensor`
+- Kind: operator-group
+- Category: tensor
+- Summary: ≡, ≢, ≅, and ≇ compare whole tensors and give one yes/no; .eq() and .neq() give a per-element mask, and a mask reduces to one answer.
+- Syntax: `a ≡ b | a ≢ b | a ≅ b | a.eq(b) | a.neq(b) | reduce via all from mask`
+- Aliases: none
+- Related: `tensor`, `reducta`, `bivalens`
+- Page: https://faberlang.dev/en-US/corpus/tensor.html
+- Source: radix/corpus/operator-group/tensor/equality-whole.fab
+
+#### `tensor-shape-generic`
+
+- Canonical: `tensor-shape-generic`
+- Kind: concept
+- Category: tensor
+- Summary: Shape-generic tensor functions: a magnitudo shape param binds implicitly at call sites.
+- Syntax: `functio name<T, magnitudo Figura>(tensor<T, Figura> …) → tensor<T, Figura>`
+- Aliases: none
+- Related: `tensor`, `magnitudo`, `functio`, `vector`
+- Page: https://faberlang.dev/en-US/corpus/tensor-shape-generic.html
+- Source: radix/corpus/concept/tensor-shape-generic/generic-shape.fab
+
+#### `textus`
+
+- Canonical: `textus`
+- Kind: keyword
+- Category: type
+- Summary: Primitive string/text type.
+- Syntax: `textus`
+- Aliases: `string`
+- Related: `string`, `scriptum`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/string.html
+- Source: radix/corpus/keyword/textus/textus-transformationes.fab
+
+#### `trapped`
+
+- Canonical: `trapped`
+- Kind: type
+- Category: error
+- Summary: The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
+- Syntax: `trapped<R, T>`
+- Aliases: none
+- Related: `discerne`, `iace`, `cape`
+- Page: https://faberlang.dev/en-US/corpus/trapped.html
+- Source: radix/corpus/type/trapped/trapped.fab
+
+#### `trapping<W, lo ‥ hi>`
+
+- Canonical: `trapping<W, lo ‥ hi>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A range as the second argument of trapping: a store inside the range keeps its value, a store outside it traps.
+- Syntax: `trapping<i32, -2 ‥ 3>`
+- Aliases: none
+- Related: `saturating<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `‥`, `…`
+- Page: https://faberlang.dev/en-US/corpus/trapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
+- Source: radix/corpus/operator-group/trapping-w-lo-dot-dot-hi/ranged-trapping.fab
+
+#### `ts-reserved-field-names`
+
+- Canonical: `ts-reserved-field-names`
+- Kind: concept
+- Category: identifier
+- Summary: Genus fields, methods, variant fields, parameters and locals may be spelled like ECMAScript reserved words; a field is read, written and built under the name it was declared with.
+- Syntax: `class Pouch { mut int yield; fn delete(int await) → int { let int let ← await + self.yield; return let } }`
+- Aliases: none
+- Related: `keyword-as-ident`, `rust-reserved-names`
+- Page: https://faberlang.dev/en-US/corpus/ts-reserved-field-names.html
+- Source: radix/corpus/concept/ts-reserved-field-names/ts-reserved-field-names.fab
+
+#### `tuus`
+
+- Canonical: `tuus`
+- Kind: method
+- Category: endpoint
+- Summary: typed inbound sermo stream view
+- Syntax: `n/a`
+- Aliases: none
+- Related: `ad`, `sermo`, `scrinium`, `cursor`
+- Page: https://faberlang.dev/en-US/corpus/receive.html
+- Source: radix/corpus/method/tuus/sermo-tuus.fab
+
+#### `type-hole-union`
+
+- Canonical: `type-hole-union`
+- Kind: type
+- Category: variant
+- Summary: The `_` hole infers one inhabitant type; the `∪` hole infers a finite union; `T ∪ nihil` stays a single optional inhabitant.
+- Syntax: `sit _ x ← value; sit ∪ x ← a; x ← b; sit lista<∪> xs ← [a, b]`
+- Aliases: none
+- Related: `unio`, `nihil`
+- Page: https://faberlang.dev/en-US/corpus/type-hole-union.html
+- Source: radix/corpus/type/type-hole-union/type-hole-union.fab
+
+#### `typus`
+
+- Canonical: `typus`
+- Kind: keyword
+- Category: type
+- Summary: Declares a type alias.
+- Syntax: `typus <name> = <type>`
+- Aliases: `type`
+- Related: `genus`, `implendum`, `objectum`, `∪`
+- Page: https://faberlang.dev/en-US/corpus/type.html
+- Source: radix/corpus/keyword/typus/typus.fab
+
+#### `ubique`
+
+- Canonical: `ubique`
+- Kind: keyword
+- Category: cli
+- Summary: Marks an option or operand as global.
+- Syntax: `ubique`
+- Aliases: none
+- Related: `optio`, `operandus`
+- Page: https://faberlang.dev/en-US/corpus/global.html
+- Source: radix/corpus/keyword/ubique/ubique.fab
+
+#### `unarius`
+
+- Canonical: `unarius`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Unary negation, logical not, sign comparisons, and optional presence tests.
+- Syntax: `-<expr> | non <expr> | <expr> > 0 | <expr> est nihil`
+- Aliases: none
+- Related: `non`, `est`, `non est`
+- Page: https://faberlang.dev/en-US/corpus/unarius.html
+- Source: radix/corpus/operator-group/unarius/unarius.fab
+
+#### `unbounded-loop-en`
+
+- Canonical: `unbounded-loop-en`
+- Kind: concept
+- Category: loop
+- Summary: Host unbounded loops use `for ∞` or `for range start ‥ ∞` with optional step and counter binder; a `-∞` end is retired.
+- Syntax: `for ∞ [step k] [let i] { … } | for range start ‥ ∞ [step k] [let i] { … }`
+- Aliases: none
+- Related: `itera`, `range`, `∞`
+- Page: https://faberlang.dev/en-US/corpus/unbounded-loop-en.html
+- Source: radix/corpus/concept/unbounded-loop-en/unbounded-loop-en.fab
+
+#### `unsigned-param`
+
+- Canonical: `unsigned-param`
+- Kind: concept
+- Category: generic
+- Summary: An unsigned-integer generic type parameter stays opaque while accepting u8 through u64 witnesses.
+- Syntax: `fn keep<unsigned U>(U value) → U — the word `unsigned` constrains U to u8, u16, u32 or u64`
+- Aliases: none
+- Related: `generic`, `generic-defaults`, `float-param`, `signed-param`
+- Page: https://faberlang.dev/en-US/corpus/unsigned-param.html
+- Source: radix/corpus/concept/unsigned-param/unsigned-param.fab
+
+#### `usque`
+
+- Canonical: `usque`
+- Kind: keyword
+- Category: range
+- Summary: Creates an implied zero-start inclusive range with the English `inclusive` keyword.
+- Syntax: `for inclusive <expression> let <name> { … }`
+- Aliases: none
+- Related: `ante`, `…`
+- Page: https://faberlang.dev/en-US/corpus/inclusive.html
+- Source: radix/corpus/keyword/usque/usque.fab
+
+#### `ut`
+
+- Canonical: `ut`
+- Kind: keyword
+- Category: package
+- Summary: Introduces an alias name.
+- Syntax: `<name> ut <alias>`
+- Aliases: `as`
+- Related: `ex`, `argumenta`
+- Page: https://faberlang.dev/en-US/corpus/as.html
+- Source: radix/corpus/keyword/ut/ut.fab
+
+#### `vacuum`
+
+- Canonical: `vacuum`
+- Kind: keyword
+- Category: type
+- Summary: Primitive no-value return type.
+- Syntax: `vacuum`
+- Aliases: `void`, `unit`
+- Related: `functio`, `redde`
+- Page: https://faberlang.dev/en-US/corpus/void.html
+- Source: radix/corpus/keyword/vacuum/vacuum.fab
+
+#### `valor`
+
+- Canonical: `valor`
+- Kind: conversio
+- Category: conversion
+- Summary: T ↦ valor boxing for scalar, byte, collection, genus, and tensor carriers.
+- Syntax: `<typed-expression> ↦ valor`
+- Aliases: none
+- Related: `↦`, `valor`, `list<b8>`, `lista`, `tabula`, `genus`, `tensor`
+- Page: https://faberlang.dev/en-US/corpus/value.html
+- Source: radix/corpus/conversio/valor/valor-boxing.fab
+
+#### `valor collection defaults`
+
+- Canonical: `valor collection defaults`
+- Kind: conversio
+- Category: conversion
+- Summary: Missing list, map, and set fields extracted from valor receive usable empty collection handles.
+- Syntax: `<valor-expression> ↦ <genus-type>`
+- Aliases: none
+- Related: `↦`, `valor`, `lista`, `tabula`, `copia`
+- Page: https://faberlang.dev/en-US/corpus/valor%20collection%20defaults.html
+- Source: radix/corpus/conversio/valor-collection-defaults/valor-genus-collections.fab
+
+#### `varia`
+
+- Canonical: `varia`
+- Kind: keyword
+- Category: binding
+- Summary: Declares a mutable binding.
+- Syntax: `varia <type|_> <pattern> [← <expression>]`
+- Aliases: `let`, `mutable`
+- Related: `fixum`, `←`, `↑`
+- Page: https://faberlang.dev/en-US/corpus/mut.html
+- Source: radix/corpus/keyword/varia/varia.fab
+
+#### `vel`
+
+- Canonical: `vel`
+- Kind: operator-group
+- Category: logic
+- Summary: Provides a default when the left side holds `null`.
+- Syntax: `<expression> vel <expression>`
+- Aliases: `nullish coalescing`
+- Related: `nihil`
+- Page: https://faberlang.dev/en-US/corpus/coalesce.html
+- Source: radix/corpus/operator-group/vel/vel.fab
+
+#### `versio`
+
+- Canonical: `versio`
+- Kind: annotation
+- Category: cli
+- Summary: Attaches a version string to a CLI root.
+- Syntax: `@ version <string>`
+- Aliases: none
+- Related: `cli`, `descriptio`
+- Page: https://faberlang.dev/en-US/corpus/version.html
+- Source: radix/corpus/annotation/versio/versio.fab
+
+#### `verte`
+
+- Canonical: `verte`
+- Kind: annotation
+- Category: annotation
+- Summary: Braced canonical @ verte rename mapping.
+- Syntax: `@ verte { target = rs, methodus = "…" }`
+- Aliases: none
+- Related: `verte`, `annotation-sugar`
+- Page: https://faberlang.dev/en-US/corpus/rename.html
+- Source: radix/corpus/annotation/verte/verte-braced.fab
+
+#### `verum`
+
+- Canonical: `verum`
+- Kind: keyword
+- Category: literal
+- Summary: Boolean literals verum and falsum with bivalens bindings.
+- Syntax: `verum | falsum`
+- Aliases: none
+- Related: `falsum`, `bivalens`, `verum`
+- Page: https://faberlang.dev/en-US/corpus/true.html
+- Source: radix/corpus/keyword/verum/boolean.fab
+
+#### `vide`
+
+- Canonical: `vide`
+- Kind: keyword
+- Category: console
+- Summary: Writes a debug value to standard error.
+- Syntax: `vide <expression>`
+- Aliases: none
+- Related: `scribe`, `mone`
+- Page: https://faberlang.dev/en-US/corpus/debug.html
+- Source: radix/corpus/keyword/vide/vide.fab
+
+#### `vocatio`
+
+- Canonical: `vocatio`
+- Kind: concept
+- Category: function
+- Summary: Function, method, chained, and sparge spread call expressions.
+- Syntax: `<name>(<args>) | <expr>.<method>(<args>) | <name>(sparge <lista>)`
+- Aliases: none
+- Related: `functio`, `sparge`, `genus`
+- Page: https://faberlang.dev/en-US/corpus/vocatio.html
+- Source: radix/corpus/concept/vocatio/vocatio.fab
+
+#### `wide-int`
+
+- Canonical: `wide-int`
+- Kind: type
+- Category: arithmetic
+- Summary: Static wide integers (`signed[2..=65535]`, `unsigned[1..=65535]`) and raw bits (`bits[1..=65535]`) with power-of-two shorthands (`i128`..`b512`), power-of-two `let _` widening, exact host intermediates without a 64-bit cap, and fixed-limb bitcasts and masked operations.
+- Syntax: `signed[W] / unsigned[W] / bits[W] / i128 / u128 / b128 / i256 / u256 / b256 / i512 / u512 / b512`
+- Aliases: none
+- Related: `param-bits`, `numerus`, `inf`
+- Page: https://faberlang.dev/en-US/corpus/wide-int.html
+- Source: radix/corpus/type/wide-int/wide-int.fab
+
+#### `word-list-sum`
+
+- Canonical: `word-list-sum`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A list sum over wrapping or saturating words is exact; the store applies the word's policy.
+- Syntax: `<lista<wrapping<W>>>.sum()`
+- Aliases: none
+- Related: `wrapping`, `saturating`, `lista`
+- Page: https://faberlang.dev/en-US/corpus/word-list-sum.html
+- Source: radix/corpus/operator-group/word-list-sum/word-list-sum.fab
+
+#### `words`
+
+- Canonical: `words`
+- Kind: keyword
+- Category: word-param
+- Summary: `verbum` marks a word-aligned generic type parameter; it cannot be combined with a `@ radix typus` bound.
+- Syntax: `functio f<verbum W>(W x) → W`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.dev/en-US/corpus/words.html
+- Source: radix/corpus/reject/word-param/word-param-radix-typus-reject.fab
+
+#### `wrapping<W, lo ‥ hi>`
+
+- Canonical: `wrapping<W, lo ‥ hi>`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A range as the second argument of wrapping: a store wraps around the range, offset by its low end.
+- Syntax: `wrapping<u32, 0 ‥ 5>`
+- Aliases: none
+- Related: `saturating<W, lo ‥ hi>`, `trapping<W, lo ‥ hi>`, `‥`, `…`
+- Page: https://faberlang.dev/en-US/corpus/wrapping%3CW%2C%20lo%20%E2%80%A5%20hi%3E.html
+- Source: radix/corpus/operator-group/wrapping-w-lo-dot-dot-hi/ranged-wrapping.fab
+
+#### `wrapping<u64> to int`
+
+- Canonical: `wrapping<u64> to int`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: A 64-bit word reduced by a remainder, mask, shift or quotient converts to int exactly.
+- Syntax: `(<wrapping<u64>> % m) ↦ int`
+- Aliases: none
+- Related: `wrapping`, `int`, `↦`
+- Page: https://faberlang.dev/en-US/corpus/wrapping%3Cu64%3E%20to%20int.html
+- Source: radix/corpus/operator-group/wrapping-u64-to-int/modular-word-u64-to-int.fab
+
+#### `§`
+
+- Canonical: `§`
+- Kind: operator-group
+- Category: format
+- Summary: String-template substitution holes inside quoted literals.
+- Syntax: `"<template>"(<args>...)`
+- Aliases: none
+- Related: `textus`, `scribe`
+- Page: https://faberlang.dev/en-US/corpus/%C2%A7.html
+- Source: radix/corpus/operator-group/text-hole/metadata.fab
+
+#### `×`
+
+- Canonical: `×`
+- Kind: operator-group
+- Category: vector
+- Summary: Glyph cross product: width-3 vectors × multiply into the perpendicular vector.
+- Syntax: `<expression> × <expression>`
+- Aliases: none
+- Related: `vector`
+- Page: https://faberlang.dev/en-US/corpus/%C3%97.html
+- Source: radix/corpus/operator-group/cross/glyph-cross.fab
+
+#### `‥`
+
+- Canonical: `‥`
+- Kind: operator-group
+- Category: range
+- Summary: Half-open and inclusive range endpoints in `itera` `ab` and ∈.
+- Syntax: `<expression> ‥ <expression> | <expression> … <expression>`
+- Aliases: none
+- Related: `‥`, `…`, `ante`, `usque`, `∈`
+- Page: https://faberlang.dev/en-US/corpus/%E2%80%A5.html
+- Source: radix/corpus/operator-group/range/range-glyphs.fab
+
+#### `←`
+
+- Canonical: `←`
+- Kind: operator-group
+- Category: binding
+- Summary: Assigns a value; `↞` is planned shaped conversion into the destination shape and is not yet implemented.
+- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Aliases: `assignment`, `assign`
+- Related: `=`, `fixum`, `varia`, `↑`, `↓`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%90.html
+- Source: radix/corpus/operator-group/assign/assignatio.fab
+
+#### `↑`
+
+- Canonical: `↑`
+- Kind: operator
+- Category: arithmetic
+- Summary: Postfix increment statement for a mutable `numerus` place.
+- Syntax: `<place> ↑`
+- Aliases: `postfix increment`, `increment statement`
+- Related: `↓`, `varia`, `←`, `numerus`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%91.html
+- Source: radix/corpus/operator/post-inc/incrementa.fab
+
+#### `→`
+
+- Canonical: `→`
+- Kind: operator-group
+- Category: function
+- Summary: Success return type and recoverable alternate-exit type in function signatures.
+- Syntax: `functio <name>(<params>) → <type> | functio <name>(<params>) → <success> ⇥ <error>`
+- Aliases: none
+- Related: `⇥`, `functio`, `redde`, `iace`, `cape`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%92.html
+- Source: radix/corpus/operator-group/arrow/function-types.fab
+
+#### `↢`
+
+- Canonical: `↢`
+- Kind: operator
+- Category: async
+- Summary: Awaits a `promissum` while initializing an ordinary binding.
+- Syntax: `sit T name ↢ future`
+- Aliases: none
+- Related: `sit`, `varia`, `exspecta`, `fiet`, `promissum`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%A2.html
+- Source: radix/corpus/operator/await-assign/await-assignment.fab
+
+#### `↤`
+
+- Canonical: `↤`
+- Kind: operator-group
+- Category: binding
+- Summary: Conversion-directed assignment: evaluate the right side, convert it to the statically known type of the left place through the ↦ route, then assign.
+- Syntax: `<place> ↤ <expression> [⊥ <recovery>]`
+- Aliases: `conversion-directed-assignment`, `conversio assign`
+- Related: `←`, `↦`, `⊥`, `fixum`, `varia`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%A4.html
+- Source: radix/corpus/operator-group/conversion-assign/conversio-assign.fab
+
+#### `↦`
+
+- Canonical: `↦`
+- Kind: operator-group
+- Category: conversion
+- Summary: Converts a value; `↠` is planned element conversion preserving container shape and is not yet implemented.
+- Syntax: `<expression> ↦ <type> [⊥ <recovery>] | <expression> ↠ <element-type> [via <policy>] [⊥ <recovery>]`
+- Aliases: `convert`, `conversio`
+- Related: `∷`, `⊥`
+- Page: https://faberlang.dev/en-US/corpus/%E2%86%A6.html
+- Source: radix/corpus/operator-group/conversion/conversio.fab
+
+#### `∈`
+
+- Canonical: `∈`
+- Kind: operator-group
+- Category: comparison
+- Summary: Checks whether a value appears in a collection.
+- Syntax: `<expression> ∈ <collection>`
+- Aliases: none
+- Related: `‥`, `…`
+- Page: https://faberlang.dev/en-US/corpus/%E2%88%88.html
+- Source: radix/corpus/operator-group/element-of/membership-collection.fab
+
+#### `∧`
+
+- Canonical: `∧`
+- Kind: operator-group
+- Category: bits
+- Summary: Bitwise and, or, xor, not, and shifts on `numerus` operands.
+- Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ¬ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
+- Aliases: none
+- Related: `∨`, `⊻`, `¬`, `⇐`, `⇒`
+- Page: https://faberlang.dev/en-US/corpus/%E2%88%A7.html
+- Source: radix/corpus/operator-group/bitwise-and/bitwise.fab
+
+#### `∨`
+
+- Canonical: `∨`
+- Kind: operator-group
+- Category: logic
+- Summary: Bitwise or and est-negation operators.
+- Syntax: `<expression> ∨ <expression> | <expression> non est <expression>`
+- Aliases: none
+- Related: `∧`, `⊻`, `¬`, `et`, `aut`, `vel`, `non est`, `est`
+- Page: https://faberlang.dev/en-US/corpus/%E2%88%A8.html
+- Source: radix/corpus/operator-group/bitwise-or/logica.fab
+
+#### `∩`
+
+- Canonical: `∩`
+- Kind: keyword
+- Category: class
+- Summary: Bounds a type parameter by the intersection of two contracts.
+- Syntax: `functio <name><T implements <A> ∩ <B>>(…) | genus <name> implements <A>, <B> <block>`
+- Aliases: none
+- Related: `implet`, `implendum`
+- Page: https://faberlang.dev/en-US/corpus/%E2%88%A9.html
+- Source: radix/corpus/keyword/implet/multi-bound.fab
+
+#### `∪`
+
+- Canonical: `∪`
+- Kind: operator-group
+- Category: variant
+- Summary: Inline value unions and discerne on discretio variants.
+- Syntax: `typus <name> = <type> ∪ <type>`
+- Aliases: none
+- Related: `typus`, `discerne`, `discretio`
+- Page: https://faberlang.dev/en-US/corpus/%E2%88%AA.html
+- Source: radix/corpus/operator-group/cup/unio.fab
+
+#### `≅`
+
+- Canonical: `≅`
+- Kind: operator
+- Category: comparison
+- Summary: Numeric value equality (≅) after promotion join — exact, not fuzzy float.
+- Syntax: `<expression> ≅ <expression> | <expression> ≇ <expression>`
+- Aliases: none
+- Related: `≡`, `≢`, `↦`, `adfirma`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%85.html
+- Source: radix/corpus/operator/approx-eq/numeric-value-eq.fab
+
+#### `≈`
+
+- Canonical: `≈`
+- Kind: operator-group
+- Category: comparison
+- Summary: `≈` between integers is exact tolerance equality: `10^9 ⋅ |a − b| ≤ max(|a|, |b|)` at every width, with no overflow in the difference, the magnitude or the scaled product.
+- Syntax: `<integer> ≈ <integer> | <integer> ≉ <integer>`
+- Aliases: none
+- Related: `≡`, `≅`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%88.html
+- Source: radix/corpus/operator-group/fuzzy-eq/approx-integers.fab
+
+#### `≡`
+
+- Canonical: `≡`
+- Kind: operator-group
+- Category: comparison
+- Summary: Equality and ordering comparisons returning `bivalens`.
+- Syntax: `<expression> ≡ <expression> | <expression> ≢ <expression> | <expression> ≼ <expression> | <expression> ≽ <expression>`
+- Aliases: none
+- Related: `≢`, `≼`, `≽`, `est`, `adfirma`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%A1.html
+- Source: radix/corpus/operator-group/eq-eq/comparatio.fab
+
+#### `≺`
+
+- Canonical: `≺`
+- Kind: operator-group
+- Category: comparison
+- Summary: Whole-string ordering on text compares Unicode code points.
+- Syntax: `<string> ≺ <string> | <string> ≻ <string> | <string> ≼ <string> | <string> ≽ <string>`
+- Aliases: none
+- Related: `≡`, `≼`, `≽`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%BA.html
+- Source: radix/corpus/operator-group/lt/textus-ordo.fab
+
+#### `≼`
+
+- Canonical: `≼`
+- Kind: operator-group
+- Category: comparison
+- Summary: Inclusive less-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
+- Syntax: `<expression> ≼ <expression>`
+- Aliases: none
+- Related: `≺`, `≽`, `≻`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%BC.html
+- Source: radix/corpus/operator-group/lt/inclusive-less-equal.fab
+
+#### `≽`
+
+- Canonical: `≽`
+- Kind: operator-group
+- Category: comparison
+- Summary: Inclusive greater-than-or-equal orders scalars and strings with Orderable dispatch and lifts per element over numeric lists.
+- Syntax: `<expression> ≽ <expression>`
+- Aliases: none
+- Related: `≻`, `≼`, `≺`
+- Page: https://faberlang.dev/en-US/corpus/%E2%89%BD.html
+- Source: radix/corpus/operator-group/lt/inclusive-greater-equal.fab
+
+#### `⊆`
+
+- Canonical: `⊆`
+- Kind: operator-group
+- Category: comparison
+- Summary: Tests strict and inclusive subset and superset relations on sets.
+- Syntax: `<set> ⊂ <set> | <set> ⊆ <set> | <set> ⊃ <set> | <set> ⊇ <set>`
+- Aliases: none
+- Related: `∈`, `copia`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%86.html
+- Source: radix/corpus/operator-group/set-inclusion/set-inclusion-glyphs.fab
+
+#### `⊏`
+
+- Canonical: `⊏`
+- Kind: operator-group
+- Category: comparison
+- Summary: Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
+- Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
+- Aliases: none
+- Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%8F.html
+- Source: radix/corpus/operator-group/square-compare/square-compare.fab
+
+#### `⊔`
+
+- Canonical: `⊔`
+- Kind: operator-group
+- Category: reduction
+- Summary: Maximum/minimum infix operators on scalars, lists, and tensors, including chained clamp syntax.
+- Syntax: `<expression> ⊔ <expression> | <expression> ⊓ <expression>`
+- Aliases: none
+- Related: `⊔`, `⊓`, `lista`, `tensor`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%94.html
+- Source: radix/corpus/operator-group/maximum/minmax-infix.fab
+
+#### `⊗`
+
+- Canonical: `⊗`
+- Kind: operator-group
+- Category: tensor
+- Summary: Glyph outer product: vector ⊗ vector yields the rank-summed matrix of pairwise products.
+- Syntax: `<expression> ⊗ <expression>`
+- Aliases: none
+- Related: `vector`, `matrix`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%97.html
+- Source: radix/corpus/operator-group/circled-times/glyph-outer.fab
+
+#### `⊘`
+
+- Canonical: `⊘`
+- Kind: operator-group
+- Category: tensor
+- Summary: Tensor division semantics: floored integer ⊘, / and %, exact ÷ into float, IEEE float division by zero.
+- Syntax: `<expression> ⊘ <expression> | <expression> ÷ <expression>`
+- Aliases: none
+- Related: `tensor`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%98.html
+- Source: radix/corpus/operator-group/circled-divide/arithmetic-int-division.fab
+
+#### `⊙`
+
+- Canonical: `⊙`
+- Kind: operator-group
+- Category: tensor
+- Summary: Glyph Hadamard: identical-shape elementwise product on vectors, matrices, and tensors.
+- Syntax: `<expression> ⊙ <expression>`
+- Aliases: none
+- Related: `tensor`, `vector`, `matrix`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8A%99.html
+- Source: radix/corpus/operator-group/circled-dot/glyph-elementwise.fab
+
+#### `⋅`
+
+- Canonical: `⋅`
+- Kind: operator-group
+- Category: vector
+- Summary: Glyph inner product: vector ⋅ vector reduces to a scalar dot product.
+- Syntax: `<expression> ⋅ <expression>`
+- Aliases: none
+- Related: `vector`, `matrix`, `tensor`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8B%85.html
+- Source: radix/corpus/operator-group/middle-dot/glyph-dot.fab
+
+#### `⌊x⌉`
+
+- Canonical: `⌊x⌉`
+- Kind: operator-group
+- Category: arithmetic
+- Summary: Signa rotundandi: pavimentum, tectum, proximum cum paribus ad parem.
+- Syntax: `⌊x⌋ pavimentum | ⌈x⌉ tectum | ⌊x⌉ proximum (paria ad parem)`
+- Aliases: none
+- Related: `⌊x⌋`, `⌈x⌉`, `⌊x⌉`
+- Page: https://faberlang.dev/en-US/corpus/%E2%8C%8Ax%E2%8C%89.html
+- Source: radix/corpus/operator-group/round-nearest/rounding-glyphs-la.fab
+
+#### `✓`
+
+- Canonical: `✓`
+- Kind: operator-group
+- Category: branch
+- Summary: The value conditional: c ✓ a ✗ b, one level only.
+- Syntax: `<condition> ✓ <then-expr> ✗ <else-expr>`
+- Aliases: `✗`
+- Related: `si`, `sin`, `discerne`
+- Page: https://faberlang.dev/en-US/corpus/%E2%9C%93.html
+- Source: radix/corpus/operator-group/check/ternarius.fab
+
+### Alias map
+
+- `!` → `non`
+- `"..."` → `string`
+- `'...'` → `ascii`
+- `...` → `sparge`
+- `Bits hint` → `Bits`
+- `Orderable` → `implet`
+- `and` → `et`
+- `annotation` → `@`
+- `array` → `lista`
+- `as` → `ut`
+- `assert` → `adfirma`
+- `assign` → `←`
+- `assignment` → `←`
+- `async` → `fiet`
+- `await` → `exspecta`
+- `backends` → `targets`
+- `block-body closure` → `clausura`
+- `block-level comptime` → `praefixum =`
+- `break` → `rumpe`
+- `capture by reference` → `clausura`
+- `capture field write` → `clausura`
+- `case` → `casu`
+- `catch` → `cape`
+- `choose` → `elige`
+- `class` → `genus`
+- `class const initializer` → `class constant use`
+- `class const member` → `class constant`
+- `class constant read` → `class constant read`
+- `class constant read across modules` → `class constant import`
+- `closure` → `clausa`
+- `closure mutates captured value` → `clausura`
+- `column` → `columna`
+- `compare` → `implet`
+- `const` → `fixum`
+- `const T x = e` → `fixum =`
+- `continue` → `perge`
+- `conversio` → `↦`
+- `conversio assign` → `↤`
+- `conversion-directed-assignment` → `↤`
+- `convert` → `↦`
+- `convert hint` → `via`
+- `copy-into` → `⇇`
+- `default` → `ceterum`
+- `describe` → `probandum`
+- `dictionary` → `tabula`
+- `do` → `fac`
+- `do all` → `fac`
+- `else` → `secus`
+- `else if` → `sin`
+- `embed field default` → `insere =`
+- `entry` → `incipit`
+- `enum` → `ordo`
+- `ergo` → `ergo`
+- `error-channel closure` → `clausura`
+- `expect failure` → `erratur`
+- `faber.toml` → `manifest`
+- `fac machina` → `machina`
+- `fac-block closure` → `clausura`
+- `float` → `fractus`
+- `format` → `¶`
+- `function` → `functio`
+- `generator` → `fiunt`
+- `guard` → `custodi`
+- `if` → `si`
+- `immutable` → `fixum`
+- `implements` → `implet`
+- `import` → `importa`
+- `importa sit` → `selective_import`
+- `increment statement` → `↑`
+- `int` → `numerus`
+- `integer` → `numerus`
+- `interface` → `implendum`
+- `interface access parameter` → `implendum`
+- `interface mutation` → `implendum`
+- `is` → `est`
+- `it` → `proba`
+- `iterate` → `itera`
+- `json` → `valor`
+- `lambda` → `clausa`
+- `ledger` → `tabulae`
+- `legacy clausura head` → `clausura`
+- `let` → `varia`
+- `list` → `lista`
+- `local comptime` → `praefixum =`
+- `local constant` → `fixum =`
+- `local embed` → `insere =`
+- `magnitudo` → `generics`
+- `main` → `incipit`
+- `map` → `tabula`
+- `match` → `discerne`
+- `multiple interfaces` → `implendum`
+- `mutable` → `varia`
+- `mutable binder capture` → `clausura`
+- `never` → `numquam`
+- `nullish coalescing` → `vel`
+- `object` → `valor`
+- `optional` → `sponte`
+- `or` → `aut`
+- `otherwise` → `secus`
+- `package manifest` → `manifest`
+- `panic` → `mori`
+- `pending` → `futurum`
+- `postfix increment` → `↑`
+- `private` → `privata`
+- `promise` → `promissum`
+- `protected` → `protecta`
+- `public` → `publica`
+- `record` → `ratio`
+- `reject` → `reice`
+- `relational heading` → `schema`
+- `require` → `requirit`
+- `rest` → `ceteri`
+- `return` → `redde`
+- `selective imports` → `selective_import`
+- `self` → `ego`
+- `set` → `copia`
+- `shared` → `commune`
+- `shared capture` → `clausura`
+- `silent noop` → `tacet`
+- `skip` → `omitte`
+- `string` → `textus`
+- `struct` → `genus`
+- `suite` → `probandum`
+- `sum type` → `discretio`
+- `switch` → `elige`
+- `target compatibility` → `targets`
+- `test` → `proba`
+- `therefore` → `ergo`
+- `this` → `ego`
+- `throw` → `iace`
+- `todo` → `futurum`
+- `transfer` → `⇇`
+- `type` → `typus`
+- `type parameters` → `generics`
+- `type-level constant` → `class constant`
+- `type-name constant read` → `class constant read`
+- `union` → `discretio`
+- `union access parameter` → `∪`
+- `unit` → `vacuum`
+- `until` → `donec`
+- `via clause` → `via`
+- `void` → `vacuum`
+- `voluntary` → `sponte`
+- `while` → `dum`
+- `yield` → `cede`
+- `«...»` → `block-string`
+- `✗` → `✓`
+
+## Documentation map
+
+- https://faberlang.dev/ — language portal (pick a site locale)
+- https://faberlang.dev/en-US/ — English overview (canonical full tree)
+- https://faberlang.dev/install.md — install route for agents; the human page is /en-US/start/
+- https://faberlang.dev/en-US/localization.html — the thirteen reader locales, and why each
+- https://faberlang.dev/en-US/cheatsheet/ — short worked examples by topic
+- https://faberlang.dev/en-US/language/ — language reference
+- https://faberlang.dev/en-US/toolchain/ — compiler, CLI, targets, device execution
+- https://faberlang.dev/en-US/targets/ — source beside what each target lowers to
+- https://faberlang.dev/en-US/libraries/ — Norma, Gradus, Proof, Demos, Tela, Triga, and the corpus
+- https://faberlang.dev/en-US/corpus/ — generated keyword / construct pages
+- https://faberlang.dev/en-US/releases/ — every version, pinned installs, release notes
+- https://faberlang.dev/en-US/open-source.html — licensing, repositories, issue routing
+- https://faberlang.dev/en-US/reference/ — EBNF, design docs
+- Prefer /en-US/… over bare paths. /syntax/, /features/, /tooling/,
+  /ecosystem/, /history/ and /references/ are retired redirect stubs.
+
+## Repositories
+
+- https://github.com/faberlang/faber — the open-source core: compiler front end, Cranelift/C codegens, standard library, grammar
+- https://github.com/faberlang/releases — tagged CLI release assets
+- https://github.com/faberlang/triga — graphics / geometry
+- https://github.com/faberlang/gradus — autograd and ML
+- https://github.com/faberlang/tela — UI and views
+- https://github.com/faberlang/proof — real-world benchmarks, simulations, inference/training workloads, papers
+- https://github.com/faberlang/demos — reproducible GPU hardware showcases (1× and 8× NVIDIA B300)
+- https://github.com/faberlang/faberlang.dev — this site

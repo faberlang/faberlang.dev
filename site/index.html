@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faber — Single-source systems and GPU computing</title>
+<meta name="description" content="Faber is a statically typed systems and GPU compute language compiled from a single binary—scaling unchanged from a laptop to an 8x NVIDIA B300 pod, built for coding agents to write reliably and engineers to audit in 13 languages.">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">←</span>
+      <span>Faber</span>
+      <span class="brand-sub">faberlang.dev</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" aria-current="page">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/playground/">Playground</a>
+        <a href="/start/">Start</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="main">
+  <main class="main-col">
+
+    <!-- Title + One-Paragraph Overview -->
+    <section class="intro">
+      <h1>Faber: single-source native &amp; GPU computing.</h1>
+      <p>
+        Faber is a statically typed systems and compute language compiled by the four-IR Radix compiler
+        (<code>HIR → AIR → MIR → KIR</code>). One ~30&nbsp;MB binary executes natively via Cranelift and lowers
+        first-class shaped tensors and explicit GPU kernels straight to Apple Metal and NVIDIA PTX—scaling
+        unchanged from an Apple M1 Mac Mini to an 8× NVIDIA B300 pod with zero <code>nvcc</code>, MPI, NCCL,
+        or framework glue. Designed from the beginning to be written mechanically by coding agents, audited
+        mathematically in thirteen native human languages, and embedded into Rust, C, Go, TypeScript, Swift,
+        Python, or WebAssembly codebases.
+      </p>
+    </section>
+
+    <!-- The Hook: Live Interactive Kernel + Locales + Direct Emission -->
+    <section class="sec" aria-labelledby="hook-heading">
+      <div class="sec-head">
+        <h2 id="hook-heading">Direct Kernel Emission</h2>
+        <span class="sec-note">Switch human reader locale (left) or emitted backend (right)</span>
+      </div>
+
+      <div class="workbench">
+        <div class="wb-grid">
+          <!-- Left: Real compiler-converted affine_relu.fab across locales -->
+          <div class="wb-pane" data-tab-group>
+            <div class="wb-bar">
+              <span class="wb-title">affine_relu.fab</span>
+              <div class="wb-tabs" role="tablist" aria-label="Reader locale">
+                <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="loc-en" data-cmd-note="faber convert --to en · canonical English surface">EN</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="faber convert --to zh-Hans · Simplified Chinese surface">中文</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-es" data-cmd-note="faber convert --to es · Spanish surface">Español</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-la" data-cmd-note="faber convert --to la · Latin surface">Latina</button>
+              </div>
+            </div>
+
+<pre class="code-pre" data-tab-panel="loc-en"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">public</span>
+<span class="tok-kw">kernel</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
+    <span class="tok-kw">for</span> <span class="tok-kw">from</span> x <span class="tok-kw">at</span> [i] <span class="tok-kw">thread</span> <span class="tok-kw">lane</span> <span class="tok-kw">let</span> v {
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">when</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">then</span> y <span class="tok-kw">else</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] prod <span class="tok-op">←</span> w <span class="tok-op">⋅</span> x
+    affine_relu(flat, bias, <span class="tok-kw">mut</span> out, <span class="tok-num">2.0</span>)
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-zh" hidden><code><span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">公开</span>
+<span class="tok-kw">内核</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
+    <span class="tok-kw">遍历</span> <span class="tok-kw">取自</span> x <span class="tok-kw">在</span> [i] <span class="tok-kw">线程</span> lane <span class="tok-kw">设</span> v {
+        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">每当</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">则</span> y <span class="tok-kw">否则</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] prod <span class="tok-op">←</span> w <span class="tok-op">⋅</span> x
+    affine_relu(flat, bias, <span class="tok-kw">可变</span> out, <span class="tok-num">2.0</span>)
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-es" hidden><code><span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">núcleo</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacío</span> {
+    <span class="tok-kw">iterar</span> <span class="tok-kw">desde</span> x <span class="tok-kw">en</span> [i] <span class="tok-kw">hilo</span> lane <span class="tok-kw">sea</span> v {
+        <span class="tok-kw">sea</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">cuando</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">entonces</span> y <span class="tok-kw">sino</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] prod <span class="tok-op">←</span> w <span class="tok-op">⋅</span> x
+    affine_relu(flat, bias, <span class="tok-kw">mutable</span> out, <span class="tok-num">2.0</span>)
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-la" hidden><code><span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">nucleum</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
+    <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> x <span class="tok-kw">apud</span> [i] <span class="tok-kw">filum</span> lane <span class="tok-kw">sit</span> v {
+        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">ubi</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">ergo</span> y <span class="tok-kw">secus</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] prod <span class="tok-op">←</span> w <span class="tok-op">⋅</span> x
+    affine_relu(flat, bias, <span class="tok-kw">varia</span> out, <span class="tok-num">2.0</span>)
+}</code></pre>
+
+            <div class="wb-foot">
+              <span data-cmd-target>faber convert --to en · canonical English surface</span>
+              <span>Identical AST</span>
+            </div>
+          </div>
+
+          <!-- Right: Emitted Target Output (PTX / Metal / Rust) -->
+          <div class="wb-pane" data-tab-group>
+            <div class="wb-bar">
+              <span class="wb-sub">Emitted output</span>
+              <div class="wb-tabs" role="tablist" aria-label="Target backend">
+                <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target ptx-text affine_relu.fab">NVIDIA PTX</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal-text affine_relu.fab">Apple Metal</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-rust" data-cmd-note="$ faber build --target rust affine_relu.fab">Rust Interop</button>
+              </div>
+            </div>
+
+<pre class="code-pre" data-tab-panel="tgt-ptx"><code><span class="tok-cm">// Lowered directly from KIR to PTX (zero nvcc / CUDA SDK).</span>
+<span class="tok-kw">.version</span> <span class="tok-num">7.8</span>
+<span class="tok-kw">.target</span> sm_80
+<span class="tok-kw">.visible .entry</span> kir_k0(
+    <span class="tok-ty">.param .u64</span> p0, <span class="tok-ty">.param .u64</span> p1,
+    <span class="tok-ty">.param .u64</span> p2, <span class="tok-ty">.param .u64</span> p3__constants
+) {
+    <span class="tok-kw">ld.global.f32</span>  %f5, [%rd17];
+    <span class="tok-kw">mul.f32</span>        %f6, %f1, %f5;
+    <span class="tok-kw">add.f32</span>        %f8, %f6, %f7;
+    <span class="tok-kw">setp.gt.f32</span>    %p2, %f8, <span class="tok-num">0f00000000</span>;
+    @!%p2 <span class="tok-kw">bra</span>      $L__ZERO;
+    <span class="tok-kw">st.global.f32</span>  [%rd19], %f8;
+    <span class="tok-kw">ret</span>;
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="tgt-metal" hidden><code><span class="tok-cm">// Lowered directly from KIR to Apple Metal MSL.</span>
+<span class="tok-kw">#include</span> <span class="tok-str">&lt;metal_stdlib&gt;</span>
+<span class="tok-kw">using namespace</span> metal;
+
+<span class="tok-kw">kernel void</span> kir_k0(
+    <span class="tok-ty">device const float*</span> b_b0 [[buffer(<span class="tok-num">0</span>)]],
+    <span class="tok-ty">device const float*</span> b_b1 [[buffer(<span class="tok-num">1</span>)]],
+    <span class="tok-ty">device float*</span>       b_b2 [[buffer(<span class="tok-num">2</span>)]],
+    <span class="tok-ty">uint3</span> tid [[thread_position_in_threadgroup]]
+) {
+    <span class="tok-ty">const float</span> y = (scale * b_b0[tid.x]) + b_b1[tid.x];
+    b_b2[tid.x] = (y &gt; <span class="tok-num">0.0f</span>) ? y : <span class="tok-num">0.0f</span>;
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="tgt-rust" hidden><code><span class="tok-cm">// Embeddable Rust package emitted from HIR.</span>
+<span class="tok-kw">pub fn</span> affine_relu(
+    x: &amp;[<span class="tok-ty">f32</span>; <span class="tok-num">4</span>],
+    bias: &amp;[<span class="tok-ty">f32</span>; <span class="tok-num">4</span>],
+    out: &amp;<span class="tok-kw">mut</span> [<span class="tok-ty">f32</span>; <span class="tok-num">4</span>],
+    scale: <span class="tok-ty">f32</span>,
+) {
+    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-num">0</span>..<span class="tok-num">4</span> {
+        <span class="tok-kw">let</span> y = scale * x[i] + bias[i];
+        out[i] = <span class="tok-kw">if</span> y &gt; <span class="tok-num">0.0</span> { y } <span class="tok-kw">else</span> { <span class="tok-num">0.0</span> };
+    }
+}</code></pre>
+
+            <div class="wb-foot">
+              <span data-cmd-target>$ faber emit --target ptx-text affine_relu.fab</span>
+              <a href="/playground/">Open Playground →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Verification Ledger -->
+    <section class="sec" aria-labelledby="ledger-heading">
+      <div class="sec-head">
+        <h2 id="ledger-heading">Measured Hardware Runs (demos/)</h2>
+        <a class="sec-note" href="/compute/">Full compute breakdown &amp; scaling →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Hardware</th>
+              <th>Measured</th>
+              <th>Baseline</th>
+              <th class="td-right">Oracle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">b300-8x-nvlink-stencil-v2</a></td>
+              <td class="td-mono td-muted">8× B300 (NV18)</td>
+              <td class="td-mono">2.69 ms · 12.77 TB/s · 7.97×</td>
+              <td class="td-mono td-teal">101.15% nvcc -O3</td>
+              <td class="td-mono td-right td-muted">0.0 seam</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">b300-8x-exl3-quantization</a></td>
+              <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
+              <td class="td-mono">15.11 TB/s · 3.85T params</td>
+              <td class="td-mono td-teal">101.4% nvcc -O3</td>
+              <td class="td-mono td-right td-muted">0 diff</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">b300-global-flood-v2</a></td>
+              <td class="td-mono td-muted">1× B300 (288 GB)</td>
+              <td class="td-mono">204.75 GB FP64 · 223.6M/s</td>
+              <td class="td-mono td-teal">1.52× torch.compile</td>
+              <td class="td-mono td-right td-muted">0 ppb</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">b300-8x-fusion-containment</a></td>
+              <td class="td-mono td-muted">8× B300 (2.3 TB)</td>
+              <td class="td-mono">1.70 TB · 52.4B particles</td>
+              <td class="td-mono td-teal">91.8–100.2% nvcc</td>
+              <td class="td-mono td-right td-muted">0 diff</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-prose">
+        Every row is a frozen point-in-time package under <a href="https://github.com/faberlang/demos">faberlang/demos</a>
+        with pinned <code>.fab</code> source, SHA-256 toolchain receipts, raw <code>--stats-file</code> JSON telemetry,
+        and metered cloud costs.
+      </p>
+    </section>
+
+    <!-- Technical Papers Table -->
+    <section class="sec" aria-labelledby="papers-heading">
+      <div class="sec-head">
+        <h2 id="papers-heading">Technical Papers (proof/papers/)</h2>
+        <a class="sec-note" href="/papers/">All 20+ published &amp; planned papers →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title &amp; Companion Repo</th>
+              <th>Status</th>
+              <th class="td-right">Artifacts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">00</td>
+              <td>
+                <a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">Introducing Faber</a>
+                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                  Living architectural overview · <a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00-introducing-faber</a>
+                </div>
+              </td>
+              <td class="td-mono td-teal">Rev 2</td>
+              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">PDF</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono">01</td>
+              <td>
+                <a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Single-Source GPU Computing from Laptop to 8× B300</a>
+                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                  Empirical GPU scaling vs. CUDA C++, ExLlamaV3 &amp; PyTorch · <a href="https://github.com/faberlang/demos">faberlang/demos</a>
+                </div>
+              </td>
+              <td class="td-mono td-teal">Published</td>
+              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">PDF</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono">03</td>
+              <td>
+                <a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords</a>
+                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                  Front-end semiotics &amp; unambiguous syntax · <a href="https://github.com/faberlang/proof/tree/main/papers/03-lexical-semiotics">proof/papers/03-lexical-semiotics</a>
+                </div>
+              </td>
+              <td class="td-mono td-teal">Published</td>
+              <td class="td-mono td-right"><a href="https://faberlang.github.io/proof/papers/03-lexical-semiotics.pdf">PDF</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono td-faint">02</td>
+              <td>
+                <a href="/papers/#gpu-scaling">Multi-Node GPU Cluster Scaling (16–256 GPUs)</a>
+                <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
+                  Single-source scaling beyond an 8-GPU pod across 16–256 GPUs
+                </div>
+              </td>
+              <td class="td-mono td-faint">In prep</td>
+              <td class="td-mono td-right td-faint">Roadmap</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Public Repositories Table -->
+    <section class="sec" aria-labelledby="repos-heading">
+      <div class="sec-head">
+        <h2 id="repos-heading">Public Repositories &amp; Libraries</h2>
+        <span class="sec-note">Dual-licensed MIT OR Apache-2.0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Role</th>
+              <th class="td-right">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">faber</td>
+              <td class="td-muted">Language frontend, Cranelift &amp; C backends, Norma stdlib, grammar, and 13 reader locales.</td>
+              <td class="td-mono td-right"><a href="https://github.com/faberlang/faber">github</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono">gradus</td>
+              <td class="td-muted">Pure-Faber ML &amp; compile-time autograd library: optimizers, LoRA fine-tuning, 39 quantization formats.</td>
+              <td class="td-mono td-right"><a href="https://github.com/faberlang/gradus">github</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono">proof</td>
+              <td class="td-muted">Technical papers, 10 physics simulations, SmolLM2 inference/training ladders, and cross-target benchmarks.</td>
+              <td class="td-mono td-right"><a href="https://github.com/faberlang/proof">github</a></td>
+            </tr>
+            <tr>
+              <td class="td-mono">demos</td>
+              <td class="td-muted">Frozen, self-contained GPU hardware showcases compiled straight from <code>.fab</code> to PTX with JSON receipts.</td>
+              <td class="td-mono td-right"><a href="https://github.com/faberlang/demos">github</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quiet Technical Dispatch Rail -->
+  <aside class="rail" aria-label="Toolchain and quick links">
+    <div class="rail-block">
+      <h2 class="rail-h">Toolchain</h2>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <strong>faber 1.32.0</strong>
+        <span class="td-mono td-faint">~30 MB · MIT/Apache-2.0</span>
+      </div>
+      <div class="cmd-box">
+        <code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh</code>
+        <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh">Copy</button>
+      </div>
+      <div class="td-muted">
+        Binary embeds its own documentation: <code>faber doc</code>, <code>faber skill</code>, <code>faber explain</code>, <code>faber corpus</code>.
+      </div>
+      <div class="td-mono" style="display:flex;gap:12px;flex-wrap:wrap;padding-top:2px;">
+        <a href="/start/">Install guide</a>
+        <a href="https://github.com/faberlang/releases">Releases</a>
+        <a href="/install.md">/install.md</a>
+      </div>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Domains</h2>
+      <ul class="rail-list">
+        <li>
+          <a href="/compute/"><strong>Compute &amp; GPU Scaling</strong></a>
+          <span class="meta">M1 → 8× B300 pod · Metal, PTX, AMD · Gradus</span>
+        </li>
+        <li>
+          <a href="/papers/"><strong>Technical Papers (00–12)</strong></a>
+          <span class="meta">Categorized PDFs, abstracts &amp; demo data repos</span>
+        </li>
+        <li>
+          <a href="/for-agents/"><strong>Why Coding Agents Use Faber</strong></a>
+          <span class="meta">Closed compiler loop, fail-closed safety &amp; diff review</span>
+        </li>
+        <li>
+          <a href="/language/"><strong>Language, Locales &amp; Interop</strong></a>
+          <span class="meta">13 sealed languages · Rust/C/Go/TS/Swift/Python</span>
+        </li>
+        <li>
+          <a href="/playground/"><strong>WASM Playground</strong></a>
+          <span class="meta">In-browser Faber → WebAssembly execution shell</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Research &amp; Datasets</h2>
+      <ul class="rail-list">
+        <li>
+          <a href="https://huggingface.co/faberlang">Hugging Face Organization</a>
+          <span class="meta">huggingface.co/faberlang · papers &amp; benchmark datasets</span>
+        </li>
+        <li>
+          <a href="https://github.com/faberlang/demos">Frozen Hardware Briefs</a>
+          <span class="meta">Pinned .fab source, JSON receipts &amp; cloud costs</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Machine Surfaces</h2>
+      <div class="td-mono" style="display:flex;flex-direction:column;gap:6px;">
+        <a href="/install.md">/install.md</a>
+        <a href="/llms.txt">/llms.txt</a>
+        <a href="/agents/index.md">/agents/index.md</a>
+        <a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a>
+      </div>
+    </div>
+
+    <div class="rail-block">
+      <h2 class="rail-h">Current Scope</h2>
+      <p style="margin:0;color:var(--faint);line-height:1.55;">
+        <strong style="color:var(--ink);">Proven today:</strong> CPU (Cranelift), Apple Metal, and NVIDIA PTX up to an 8× B300 NVLink pod.<br>
+        <strong style="color:var(--ink);">In active progress:</strong> Multi-node cluster scaling (16–256 GPUs) and AMD GPU emission. Experimental through v1.
+      </p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>Faber programming language · Designed by Ian Zepp · MIT OR Apache-2.0</span>
+    <div class="foot-links">
+      <a href="/papers/">Papers</a>
+      <a href="/compute/">Compute</a>
+      <a href="/for-agents/">For Agents</a>
+      <a href="/start/">Install</a>
+      <a href="/llms.txt">/llms.txt</a>
+      <a href="https://github.com/faberlang">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

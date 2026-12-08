@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WASM Playground — Faber</title>
+<meta name="description" content="In-browser Faber playground wired for direct MIR-to-WebAssembly execution, with locale switching and emitted WAT inspection.">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.dev/playground/">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">←</span>
+      <span>Faber</span>
+      <span class="brand-sub">faberlang.dev</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/language/">Language</a>
+        <a href="/playground/" aria-current="page">Playground</a>
+        <a href="/start/">Start</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-ext" href="https://github.com/faberlang">GitHub</a>
+        <a class="nav-ext" href="https://huggingface.co/faberlang">HF</a>
+      </nav>
+      <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell-wide" id="main">
+  <main class="main-col">
+
+    <section class="intro">
+      <h1>Browser WASM Playground</h1>
+      <p>
+        Edit Faber source on the left, compile via the MIR-to-WebAssembly backend (<code>faber build -t wasm</code>),
+        and inspect execution output or emitted WAT on the right—entirely client-side with zero server execution.
+        Press <code>⌘/Ctrl + Enter</code> to run.
+      </p>
+    </section>
+
+    <!-- Two-Pane WASM Workbench -->
+    <section class="sec" aria-label="Faber WASM Playground">
+      <div class="workbench">
+        <div class="pg-toolbar">
+          <div class="pg-controls">
+            <label for="pg-example" class="td-mono td-faint" style="font-size:12px;">Example</label>
+            <select id="pg-example" class="pg-select">
+              <option value="hello">Hello &amp; Floor Division</option>
+              <option value="tensor">Shaped Tensor Contraction</option>
+              <option value="kernel">GPU Kernel (affine_relu)</option>
+            </select>
+
+            <label for="pg-locale" class="td-mono td-faint" style="font-size:12px;">Locale</label>
+            <select id="pg-locale" class="pg-select">
+              <option value="en">English (en)</option>
+              <option value="zh">简体中文 (zh-Hans)</option>
+              <option value="es">Español (es)</option>
+            </select>
+          </div>
+          <div class="pg-controls">
+            <button id="pg-reset" type="button" class="btn-secondary">Reset</button>
+            <button id="pg-run" type="button" class="btn-primary">Run (WASM)</button>
+          </div>
+        </div>
+
+        <div class="wb-grid">
+          <div class="wb-pane">
+            <div class="wb-bar">
+              <span class="wb-title">main.fab</span>
+              <span class="wb-sub">Editable source</span>
+            </div>
+            <textarea id="pg-editor" class="pg-editor" spellcheck="false" aria-label="Faber source code"></textarea>
+          </div>
+
+          <div class="wb-pane">
+            <div class="wb-bar">
+              <span class="wb-title">Execution Output</span>
+              <div class="wb-tabs" role="tablist" aria-label="Output view">
+                <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-out-mode="stdout">stdout</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-out-mode="wat">Emitted WAT</button>
+              </div>
+            </div>
+            <pre id="pg-output" class="pg-output" aria-live="polite"></pre>
+          </div>
+        </div>
+
+        <div class="wb-foot">
+          <span id="pg-status">Probing WASM runtime…</span>
+          <span>Adapter: <code>/assets/playground-runtime.js</code></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integration Contract for Dropping in the WASM Compiler Bundle -->
+    <section class="sec" aria-labelledby="wiring-heading">
+      <div class="sec-head">
+        <h2 id="wiring-heading">WASM Runtime Integration Contract</h2>
+        <span class="sec-note">Zero backend servers · 100% static GitHub Pages compatible</span>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Asset Path</th>
+              <th>Export / Role</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">/assets/wasm/faber_wasm.js</td>
+              <td class="td-mono">compileAndRun(source, opts)</td>
+              <td class="td-muted">Auto-probed by <code>playground-runtime.js</code> on page load; switches the status indicator to live in-browser WASM execution automatically.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">/assets/wasm/faber_wasm_bg.wasm</td>
+              <td class="td-mono">Radix MIR → WASM frontend</td>
+              <td class="td-muted">Compiles arbitrary user edits to WebAssembly bytecode and instantiates them inside the browser's native <code>WebAssembly.instantiate</code> engine.</td>
+            </tr>
+            <tr>
+              <td class="td-mono">GPU kernels locally</td>
+              <td class="td-mono">faber run --device metal|cuda</td>
+              <td class="td-muted">Browser WASM executes host &amp; CPU-lowered kernels; for Metal MSL and NVIDIA PTX hardware execution, use the <a href="/start/">~30 MB native CLI</a>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>Faber WASM Playground · MIT OR Apache-2.0</span>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/compute/">Compute</a>
+      <a href="/papers/">Papers</a>
+      <a href="/start/">Install</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/playground-runtime.js" defer></script>
+</body>
+</html>

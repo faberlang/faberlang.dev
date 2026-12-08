@@ -1,0 +1,55 @@
+# yield
+
+Yields one value from a generator.
+
+**Term** `yield` · **Section** KEYWORDS
+
+## Syntax
+
+```
+yield <expression>
+```
+
+## What this teaches
+
+- Yield — `yield <expression>` emits one item from a `generator` or `async generator` callable
+- Async values use `let`/`mut … ↢`, `return await`, or `await`; `yield` is not an await form
+
+## Common mistakes
+
+- using `yield` outside a generator body
+
+## Grammar
+
+```
+yieldStmt :← 'cede' expr
+```
+
+## Expected output
+
+```
+[1, 2]
+```
+
+## Backend
+
+```
+Cursor stream materialization smoke.
+```
+
+## Example
+
+```fab
+fn stream() generator → int {
+    yield 1
+    yield 2
+}
+
+main {
+    print stream()
+}
+```
+
+See also: [`cursor`](cursor.md), [`generator`](generator.md), [`async`](async.md).
+
+Fetch list: https://faberlang.dev/agents/index.md

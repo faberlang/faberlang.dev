@@ -1,0 +1,88 @@
+# finite
+
+finite()-style NaN detection on float payloads via the bN field-read gate (exponent 0xFF, fraction ≠ 0).
+
+**Term** `finite` · **Section** CONVERSIONS
+
+## Syntax
+
+```
+x ↦ b32 ↦ u32 field reads: (bits ⇒ 23) ∧ 255 and bits ∧ 8388607
+```
+
+## What this teaches
+
+- NaN detection can read the bit fields — exponent all-ones (0xFF) with a nonzero fraction. IEEE `x ≢ x` also detects NaN.
+- `x ↦ b32 ↦ u32` gives the IEEE binary32 payload for inspection, and the canonical quiet NaN 0x7FC00000 survives the round trip bit-identically through both lanes (see conversion/bits-conversio.fab).
+- ±Inf shares exponent 0xFF with a zero fraction, so the same gate excludes both non-finite classes from finite(). Note: the f16 slot keeps a NaN's sign and payload (0xFE00 stays 0xFE00, no re-canonicalization); this exemplum still pins only the canonical quiet-NaN payload, which round-trips identically on both lanes.
+
+## Common mistakes
+
+- Testing only exponent 0xFF — that class is NaN and ±Inf; the fraction field distinguishes them.
+
+## Expected output
+
+```
+verum
+falsum
+falsum
+falsum
+2143289344
+verum
+```
+
+## Backend
+
+```
+HIR-direct Rust emits to_bits / from_bits. MIR-stepper reinterprets the
+same bits. Field reads are plain integer ⇐/⇒/∧ on the bitcast payload.
+finite() — field-read gate, the dtype.fab-compatible NaN check.
+A value is finite iff its exponent field is not all-ones (0xFF); the
+fraction field (≢ 0) is what separates NaN from ±Inf inside that class.
+```
+
+## Example
+
+```fab
+fn finite(f32 x) → bool {
+    let _ bits ← (x ↦ b32) ↦ u32
+    let _ exponent ← bits ⇒ 23 ∧ 255 ∷ u32
+    let _ omnino ← 255 ∷ u32
+    return exponent ≢ omnino
+}
+
+# nan() — the same field gate narrowed to NaN only (exponent 0xFF, fraction ≠ 0).
+fn nan(f32 x) → bool {
+    let _ bits ← (x ↦ b32) ↦ u32
+    let _ exponent ← bits ⇒ 23 ∧ 255 ∷ u32
+    let _ fraction ← bits ∧ 8388607 ∷ u32
+    let _ omnino ← exponent ≡ 255 ∷ u32
+    let _ non_nihil ← fraction ≢ 0 ∷ u32
+    return omnino and non_nihil
+}
+
+main {
+    # 0x3FC00000 = 1.5f32 — finite.
+    let _ one_and_half ← (1069547520 ∷ u32 ↦ b32) ↦ f32
+
+    # 0x7FC00000 — canonical quiet NaN.
+    let _ quiet_nan ← (2143289344 ∷ u32 ↦ b32) ↦ f32
+
+    # 0x7F800000 — +Inf.
+    let _ infinitas ← (2139095040 ∷ u32 ↦ b32) ↦ f32
+    print finite(one_and_half)
+    print finite(quiet_nan)
+    print finite(infinitas)
+    print nan(quiet_nan)
+
+    # The canonical quiet NaN payload survives the round trip bit-identically
+    # on both lanes (see the header note).
+    let _ back ← (quiet_nan ↦ b32) ↦ u32
+    print back
+    print back ≡ 2143289344 ∷ u32
+}
+```
+
+See also: [`↦`](↦.md), [`float`](float.md), [`fn`](fn.md).
+
+Fetch list: https://faberlang.dev/agents/index.md
