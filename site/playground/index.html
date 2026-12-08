@@ -43,18 +43,19 @@
 <main class="doc" id="main">
 
   <section class="doc-head">
-    <p class="doc-kicker">Client-side MIR → WebAssembly execution</p>
+    <p class="doc-kicker">Coming soon · Client-side MIR → WebAssembly execution</p>
     <h1>Browser WASM Playground</h1>
     <p class="doc-lede">
-      Edit Faber source on the left, compile via the MIR-to-WebAssembly target (<code>faber build -t wasm</code>),
-      and inspect stdout or emitted WAT on the right—entirely client-side with zero backend servers. Press
-      <code>⌘/Ctrl + Enter</code> to execute.
+      In-browser Faber compilation and execution via the MIR-to-WebAssembly backend
+      (<code>faber build -t wasm</code>) is wired into this page and awaiting the published
+      <code>faber_wasm</code> compiler bundle—100% client-side with zero backend servers.
     </p>
   </section>
 
-  <!-- Interactive 2-Pane Full-Width WASM Workbench -->
-  <section class="sec" aria-label="Faber WASM Playground">
-    <div class="pg-shell">
+  <!-- Interactive 2-Pane Full-Width WASM Workbench (Disabled with Coming Soon Overlay) -->
+  <section class="sec" aria-label="Faber WASM Playground preview">
+    <div class="pg-wrap">
+      <div class="pg-shell is-disabled" aria-hidden="true" inert>
       <div class="pg-toolbar">
         <div class="pg-controls">
           <label for="pg-example" class="td-mono td-faint">Example</label>
@@ -99,9 +100,27 @@
       </div>
 
       <div class="code-foot">
-        <span id="pg-status">Probing WASM runtime…</span>
+        <span id="pg-status">WASM bundle pending release</span>
         <span>Adapter: <code>/assets/playground-runtime.js</code></span>
       </div>
+    </div>
+
+    <div class="pg-overlay" role="status">
+      <div class="pg-overlay-card">
+        <p class="doc-kicker">Coming soon · WASM bundle in preparation</p>
+        <h2>In-browser WASM execution is coming soon.</h2>
+        <p>
+          The playground shell and MIR-to-WebAssembly runtime adapter are ready; live browser execution will turn
+          on once the standalone <code>faber_wasm</code> compiler bundle is published. In the meantime, you can
+          install the ~30&nbsp;MB native CLI in seconds to run CPU, Apple Metal, and NVIDIA PTX locally.
+        </p>
+        <div class="pg-overlay-actions">
+          <a href="/start/"><strong>Get Started (CLI) →</strong></a>
+          <a href="/papers/#cross-target">Paper 06-08 (WASM target)</a>
+          <a href="https://github.com/faberlang/demos">Hardware demos</a>
+        </div>
+      </div>
+    </div>
     </div>
   </section>
 

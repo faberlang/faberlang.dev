@@ -786,6 +786,60 @@ table.booktabs td:last-child { padding-right: 8px; }
 }
 .status-dot.warn { background: var(--ochre); }
 
+/* Disabled / Coming Soon overlay for the WASM Playground */
+.pg-wrap { position: relative; }
+.pg-shell.is-disabled {
+  filter: grayscale(0.45);
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+}
+.pg-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.pg-overlay-card {
+  max-width: 520px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: 0 12px 32px rgba(16, 22, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg-overlay-card .doc-kicker { margin: 0; }
+.pg-overlay-card h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.pg-overlay-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pg-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-top: 6px;
+  font: 500 12.5px/1.4 var(--mono);
+}
+
 /* ---------- Running Footer (PDF-style 3-part rule) ---------- */
 .site-foot {
   max-width: var(--max-w);
