@@ -990,6 +990,109 @@ a.btn-secondary {
 }
 .paper-pager .pager-next { margin-left: auto; text-align: right; }
 
+/* ---------- Merch Catalog (/merch/) ---------- */
+.merch-hat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.merch-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+.merch-media {
+  background: #f6f8fa;
+  border-bottom: 1px solid var(--border);
+}
+.merch-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.merch-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.merch-kicker {
+  margin: 0;
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.merch-kicker.labs { color: var(--muted); }
+.merch-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.merch-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.merch-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 12px/1.3 var(--mono);
+}
+.merch-foot a { text-decoration: none; }
+.merch-foot a:hover { text-decoration: underline; }
+
+.merch-tee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.merch-tee-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+.merch-tee-media {
+  background: #f6f8fa;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+.merch-tee-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.merch-tee-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.merch-tee-body .kv-table {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.merch-tee-body .kv-table td {
+  white-space: normal;
+  font-size: 11.5px;
+}
+
 /* ---------- Playground Workbench ---------- */
 .pg-shell {
   border: 1px solid var(--border);
@@ -1167,7 +1270,11 @@ a.btn-secondary {
   .split-60-40,
   .split-60-40:has(.paper-abstract-col),
   .split-50-50,
-  .pg-grid { grid-template-columns: 1fr; gap: 28px; }
+  .pg-grid,
+  .merch-tee-card { grid-template-columns: 1fr; gap: 28px; }
+  .merch-tee-card { gap: 0; }
+  .merch-tee-media { border-right: 0; border-bottom: 1px solid var(--border); }
+  .merch-hat-grid { grid-template-columns: 1fr; }
   .paper-toc { column-count: 1; }
   .pg-pane + .pg-pane { border-left: 0; border-top: 1px solid var(--border); }
 }
