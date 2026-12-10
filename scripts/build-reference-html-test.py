@@ -166,11 +166,20 @@ class SiteGenerationTest(unittest.TestCase):
             self.assertIn('href="/reference/current/legacy/"', landing)
             self.assertIn('href="/reference/current/grammar/#syntactic-productions"', landing)
 
+            # Chapter page structure: numbered outline + unified header
+            ch_html = (root / "reference" / "current" / "guide" / "language-overview" / "index.html").read_text(
+                encoding="utf-8"
+            )
+            self.assertIn('<header class="doc-head ref-page-head">', ch_html)
+            self.assertIn('<ol class="ref-outline-list">', ch_html)
+            self.assertIn('<span class="ref-outline-num">01</span>', ch_html)
+
             # Entry page cross-links grammar & related terms
             trap_html = (root / "reference" / "current" / "trap" / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="/reference/current/grammar/#capta_expr"', trap_html)
             self.assertIn('href="/reference/current/grammar/#block_stmt"', trap_html)
             self.assertIn('href="/reference/current/coalesce-glyph/"', trap_html)
+            self.assertIn('<div class="ref-article">', trap_html)
 
             # Grammar appendix anchors
             grammar_html = (root / "reference" / "current" / "grammar" / "index.html").read_text(encoding="utf-8")
