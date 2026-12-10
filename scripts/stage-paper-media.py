@@ -5,7 +5,7 @@ Reads ``media-manifest.json`` from ``--media-dir`` (downloaded from the reposito
 ``paper-media`` GitHub Release), verifies every asset's SHA-256 digest and byte size,
 copies both canonical filenames (for stable external links/bookmarks) and content-hashed
 filenames (for instant CDN/browser cache busting) into ``<site-dir>/papers/<slug>/``,
-and rewrites matching attribute URLs in ``<site-dir>/papers/**/*.html`` to the hashed
+and rewrites matching attribute URLs across ``<site-dir>/**/*.html`` to the hashed
 filenames.
 """
 
@@ -116,24 +116,22 @@ def stage_paper_media(media_dir: Path, site_dir: Path) -> dict[str, str]:
 
             rewrites[f"/papers/{slug}/{canonical_name}"] = f"/papers/{slug}/{hashed_name}"
 
-    if rewrites:
-        papers_root = site_dir / "papers"
-        if papers_root.is_dir():
-            # Rewrite only exact HTML attribute values (href, src, poster) so prose/BibTeX is untouched.
-            pattern = re.compile(
-                r"""\b(href|src|poster)=(["'])(/papers/[a-z0-9-]+/(?:brief\.pdf|reel\.mp4|reel-poster\.png))\2"""
-            )
+    if rewrites and site_dir.is_dir():
+        # Rewrite only exact HTML attribute values (href, src, poster) so prose/BibTeX is untouched.
+        pattern = re.compile(
+            r"""\b(href|src|poster)=(["'])(/papers/[a-z0-9-]+/(?:brief\.pdf|reel\.mp4|reel-poster\.png))\2"""
+        )
 
-            def _sub(match: re.Match[str]) -> str:
-                attr, quote, url = match.group(1), match.group(2), match.group(3)
-                target = rewrites.get(url, url)
-                return f"{attr}={quote}{target}{quote}"
+        def _sub(match: re.Match[str]) -> str:
+            attr, quote, url = match.group(1), match.group(2), match.group(3)
+            target = rewrites.get(url, url)
+            return f"{attr}={quote}{target}{quote}"
 
-            for html_path in sorted(papers_root.rglob("*.html")):
-                original = html_path.read_text(encoding="utf-8")
-                updated = pattern.sub(_sub, original)
-                if updated != original:
-                    html_path.write_text(updated, encoding="utf-8")
+        for html_path in sorted(site_dir.rglob("*.html")):
+            original = html_path.read_text(encoding="utf-8")
+            updated = pattern.sub(_sub, original)
+            if updated != original:
+                html_path.write_text(updated, encoding="utf-8")
 
     return rewrites
 

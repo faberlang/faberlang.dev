@@ -65,6 +65,13 @@ class StagePaperMediaTests(unittest.TestCase):
             )
             index_path = paper_dir / "index.html"
             index_path.write_text(html, encoding="utf-8")
+            home_path = site_dir / "index.html"
+            home_path.write_text(
+                '<video poster="/papers/00-introducing-faber/reel-poster.png">'
+                '<source src="/papers/00-introducing-faber/reel.mp4" type="video/mp4">'
+                "</video>\n",
+                encoding="utf-8",
+            )
 
             rewrites = MOD.stage_paper_media(media_dir, site_dir)
 
@@ -98,12 +105,16 @@ class StagePaperMediaTests(unittest.TestCase):
                 b"\x89PNG\r\n\x1a\ntest",
             )
 
-            # Attribute URLs rewritten; plain prose untouched.
+            # Attribute URLs rewritten on both paper page and homepage; plain prose untouched.
             updated = index_path.read_text(encoding="utf-8")
             self.assertIn(f'href="/papers/00-introducing-faber/brief-{brief_meta["sha"]}.pdf"', updated)
             self.assertIn(f'poster="/papers/00-introducing-faber/reel-poster-{poster_meta["sha"]}.png"', updated)
             self.assertIn(f'src="/papers/00-introducing-faber/reel-{reel_meta["sha"]}.mp4"', updated)
             self.assertIn("Canonical URL in prose: /papers/00-introducing-faber/brief.pdf", updated)
+
+            updated_home = home_path.read_text(encoding="utf-8")
+            self.assertIn(f'poster="/papers/00-introducing-faber/reel-poster-{poster_meta["sha"]}.png"', updated_home)
+            self.assertIn(f'src="/papers/00-introducing-faber/reel-{reel_meta["sha"]}.mp4"', updated_home)
 
     def test_rejects_corrupt_checksum(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
