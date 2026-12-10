@@ -1,15 +1,26 @@
-fn clamp(int x, int lo, int hi) → int {
-    if x ≺ lo then return lo
-    if x ≻ hi then return hi
-    return x
+class Bounds {
+    let int low
+    let int high
+
+    fn clamp(int value) → int {
+        if value ≺ self.low then return self.low
+        if value ≻ self.high then return self.high
+        return value
+    }
 }
 
-describe "clamp" {
-    test "keeps values in range" {
-        assert clamp(5, 0, 10) ≡ 5
+describe "bounds and list methods" {
+    test "clamps values to the configured range" {
+        let Bounds window ← Bounds { low ← 0, high ← 10 }
+        assert window.clamp(5) ≡ 5
+        assert window.clamp(-3) ≡ 0
+        assert window.clamp(42) ≡ 10
     }
-    test "clamps below and above bounds" {
-        assert clamp(-3, 0, 10) ≡ 0
-        assert clamp(42, 0, 10) ≡ 10
+
+    test "sorts and sums a mutable list" {
+        mut list<int> scores ← [9, 3, 6]
+        scores.append(1)
+        assert scores.length() ≡ 4
+        assert scores.sorted().sum() ≡ 19
     }
 }

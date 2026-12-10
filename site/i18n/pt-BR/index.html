@@ -148,31 +148,32 @@
 locale = <span class="tok-str">"pt-BR"</span>
 
 +++ faber
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"norma:console"</span>
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">seja</span> terminal
 
-<span class="tok-kw">função</span> dividir(<span class="tok-ty">inteiro</span> a, <span class="tok-ty">inteiro</span> b) <span class="tok-op">→</span> <span class="tok-ty">inteiro</span> <span class="tok-op">⇥</span> <span class="tok-ty">texto</span> {
-    <span class="tok-kw">se</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">"divisão por zero"</span>
-    <span class="tok-kw">retorne</span> a / b
+<span class="tok-kw">função</span> dividir(<span class="tok-ty">inteiro</span> dividendo, <span class="tok-ty">inteiro</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">inteiro</span> <span class="tok-op">⇥</span> <span class="tok-ty">texto</span> {
+    <span class="tok-kw">se</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">"divisão por zero"</span>
+    <span class="tok-kw">retorne</span> dividendo / divisor
 }
 
 <span class="tok-kw">principal</span> {
-    <span class="tok-kw">seja</span> <span class="tok-ty">inteiro</span> q <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">inteiro</span> quociente <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">inteiro</span> reserva <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"quociente = § · reserva = § · piso = §\n"</span>(q, reserva, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"quociente = § · reserva = § · piso = §\n"</span>(quociente, reserva, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
 
-    <!-- 02: Testes integrados -->
+    <!-- 02: Classes, métodos localizados e testes integrados -->
     <section class="sec" aria-labelledby="s02">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Testes integrados de primeira classe</h2>
+        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Classes, métodos localizados e testes integrados</h2>
         <span class="sec-meta"><code>faber test</code></span>
       </div>
       <p class="prose">
-        Os testes ficam diretamente ao lado do código com <code>descreva</code>, <code>teste</code> e
-        <code>afirme</code>. O comando <code>faber test</code> compila e executa os testes em milissegundos usando
-        Cranelift JIT, sem nenhum executor externo.
+        Classes, métodos definidos pelo usuário, métodos integrados de coleção (<code>anexe</code>,
+        <code>comprimento</code>, <code>ordenado</code>, <code>soma</code>) e testes ficam todos em português. O
+        comando <code>faber test</code> compila e executa os blocos <code>descreva</code> / <code>teste</code> /
+        <code>afirme</code> em milissegundos com Cranelift JIT.
       </p>
       <div class="code-block">
         <div class="code-head">
@@ -183,20 +184,30 @@ locale = <span class="tok-str">"pt-BR"</span>
 locale = <span class="tok-str">"pt-BR"</span>
 
 +++ faber
-<span class="tok-kw">função</span> limitar(<span class="tok-ty">inteiro</span> x, <span class="tok-ty">inteiro</span> baixo, <span class="tok-ty">inteiro</span> alto) <span class="tok-op">→</span> <span class="tok-ty">inteiro</span> {
-    <span class="tok-kw">se</span> x <span class="tok-op">≺</span> baixo <span class="tok-kw">então</span> <span class="tok-kw">retorne</span> baixo
-    <span class="tok-kw">se</span> x <span class="tok-op">≻</span> alto <span class="tok-kw">então</span> <span class="tok-kw">retorne</span> alto
-    <span class="tok-kw">retorne</span> x
+<span class="tok-kw">classe</span> Limites {
+    <span class="tok-kw">seja</span> <span class="tok-ty">inteiro</span> inferior
+    <span class="tok-kw">seja</span> <span class="tok-ty">inteiro</span> superior
+
+    <span class="tok-kw">função</span> limitar(<span class="tok-ty">inteiro</span> valor) <span class="tok-op">→</span> <span class="tok-ty">inteiro</span> {
+        <span class="tok-kw">se</span> valor <span class="tok-op">≺</span> <span class="tok-kw">próprio</span>.inferior <span class="tok-kw">então</span> <span class="tok-kw">retorne</span> <span class="tok-kw">próprio</span>.inferior
+        <span class="tok-kw">se</span> valor <span class="tok-op">≻</span> <span class="tok-kw">próprio</span>.superior <span class="tok-kw">então</span> <span class="tok-kw">retorne</span> <span class="tok-kw">próprio</span>.superior
+        <span class="tok-kw">retorne</span> valor
+    }
 }
 
-<span class="tok-kw">descreva</span> <span class="tok-str">"limitar"</span> {
-    <span class="tok-kw">teste</span> <span class="tok-str">"mantém valores no intervalo"</span> {
-        <span class="tok-kw">afirme</span> limitar(<span class="tok-num">5</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+<span class="tok-kw">descreva</span> <span class="tok-str">"limites e métodos de lista"</span> {
+    <span class="tok-kw">teste</span> <span class="tok-str">"mantém ou limita valores ao intervalo"</span> {
+        <span class="tok-kw">seja</span> Limites janela <span class="tok-op">←</span> Limites { inferior <span class="tok-op">←</span> <span class="tok-num">0</span>, superior <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">afirme</span> janela.limitar(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">afirme</span> janela.limitar(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">afirme</span> janela.limitar(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
     }
 
-    <span class="tok-kw">teste</span> <span class="tok-str">"limita abaixo e acima dos extremos"</span> {
-        <span class="tok-kw">afirme</span> limitar(-<span class="tok-num">3</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
-        <span class="tok-kw">afirme</span> limitar(<span class="tok-num">42</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+    <span class="tok-kw">teste</span> <span class="tok-str">"ordena e soma uma lista mutável"</span> {
+        <span class="tok-kw">mutável</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">inteiro</span>&gt; pontos <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        pontos.anexe(<span class="tok-num">1</span>)
+        <span class="tok-kw">afirme</span> pontos.comprimento() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">afirme</span> pontos.ordenado().soma() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -222,22 +233,22 @@ locale = <span class="tok-str">"pt-BR"</span>
 locale = <span class="tok-str">"pt-BR"</span>
 
 +++ faber
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"norma:console"</span>
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-op">@</span> <span class="tok-kw">público</span>
-<span class="tok-kw">núcleo</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] vies, <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] res, <span class="tok-ty">f32</span> escala) <span class="tok-op">→</span> <span class="tok-ty">vazio</span> {
-    <span class="tok-kw">para</span> <span class="tok-kw">de</span> x <span class="tok-kw">em</span> [i] <span class="tok-kw">fio</span> lane <span class="tok-kw">seja</span> v {
-        <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> escala * v + vies[i]
-        res[i] <span class="tok-op">←</span> <span class="tok-kw">quando</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">então</span> y <span class="tok-kw">senão</span> <span class="tok-num">0.0</span>
+<span class="tok-kw">núcleo</span> afim_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés, <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado, <span class="tok-ty">f32</span> escala) <span class="tok-op">→</span> <span class="tok-ty">vazio</span> {
+    <span class="tok-kw">para</span> <span class="tok-kw">de</span> entrada <span class="tok-kw">em</span> [índice] <span class="tok-kw">fio</span> lane <span class="tok-kw">seja</span> elem {
+        <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> linear <span class="tok-op">←</span> escala * elem + viés[índice]
+        resultado[índice] <span class="tok-op">←</span> <span class="tok-kw">quando</span> linear <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">então</span> linear <span class="tok-kw">senão</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">principal</span> {
-    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] vies <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] res <span class="tok-op">←</span> <span class="tok-kw">vazio</span>
-    affine_relu(x, vies, <span class="tok-kw">mutável</span> res, <span class="tok-num">2.0</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(res.flatten())
+    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado <span class="tok-op">←</span> <span class="tok-kw">vazio</span>
+    afim_relu(entrada, viés, <span class="tok-kw">mutável</span> resultado, <span class="tok-num">2.0</span>)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(resultado.flatten())
 }</code></pre>
       </div>
     </section>
