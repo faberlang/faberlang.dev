@@ -86,9 +86,9 @@ jobs:
             mkdir -p "$dir"
             gh release download "$tag" --repo faberlang/releases --dir "$dir" \
               --pattern "faber-v*-x86_64-unknown-linux-gnu.tar.gz" \
-              --pattern "faber-v*-x86_64-unknown-linux-gnu.tar.gz.sha256"
-            (cd "$dir" && sha256sum -c ./*.tar.gz.sha256)
-            tar xzf "$dir"/*.tar.gz -C "$dir"
+              --pattern "faber-v*-x86_64-unknown-linux-gnu.tar.gz.sha256" >&2
+            (cd "$dir" && sha256sum -c ./*.tar.gz.sha256) >&2
+            tar xzf "$dir"/*.tar.gz -C "$dir" >&2
             echo "$dir/bin/faber"
           }
 
