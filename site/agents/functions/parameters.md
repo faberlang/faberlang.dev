@@ -20,10 +20,11 @@ main {
 }
 ```
 
-Parameter defaults use `coalesce` (e.g. `int step coalesce 1`) or `optional`
-(e.g. `string tag optional`, which enters the body as `string ∪ none`); `=` or
-`←` in a parameter list is `E0152`. Use `?` as the name hole for an
-intentionally unused parameter (`fn ignore(int ?) → void`).
+Parameter defaults use `coalesce` (or `⁇`, e.g. `int step coalesce 1`, or
+`string ∪ none tag coalesce null` for an omittable nullable parameter;
+`optional` is retired with `E1889`); `=` or `←` in a parameter list is `E0152`.
+Use `?` as the name hole for an intentionally unused parameter
+(`fn ignore(int ?) → void`).
 
 Do not write:
 

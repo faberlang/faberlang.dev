@@ -6,7 +6,7 @@ languages (`en`, `la`, `ar`, `de`, `es`, `fr`, `hi`, `pt-BR`, `ru`, `th-TH`,
 `vi`, `zh-Hans`, `zh-Hant`). One `faber` command checks, runs on the Cranelift
 JIT, tests, formats, and builds Faber packages.
 
-Current release: Faber 1.34.0.
+Current release: Faber 1.35.0.
 
 Follow these steps in order. Each link is the file that owns that step. Fetch
 it when you reach it; do not copy commands or URLs from this page.

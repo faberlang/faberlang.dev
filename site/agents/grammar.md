@@ -11,7 +11,7 @@ These are the forms the other pages check.
 - Branches are `if`, `elif`, and `else`; value conditionals are `when c then a else b` or `c ✓ a ✗ b`; closed-set dispatch is `match`; open-value dispatch is `switch`.
 - Loops are `for from xs let x { }`, `for exclusive n let i { }`, `for inclusive n let i { }`, `for range lo ‥ hi let i { }`, `for ∞ let i { }`, `while cond { }`, and `until cond { }`. Lockstep sources join with `with`; nested clauses join with `,`; loops accept `while`/`until` and `if` guards.
 - Comparisons are `≺`, `≼`, `≻`, `≽`, `≡`, `≢`, `≅`, `≇`, `≈`, `≉`; shaped all-element comparisons are `⊏`, `⊑`, `⊐`, `⊒`; set/range inclusions are `⊂`, `⊆`, `⊃`, `⊇`.
-- Optional types are `T ∪ none`; the missing value is `null`; optional access is `?.` / `!.`; coalescing is `coalesce`.
+- Optional types are `T ∪ none`; the missing value is `null`; optional access is `?` / `!` (`x?field`, `x!field`); coalescing is `coalesce` (`⁇`).
 - Bounded capacities use brackets: `list<T, [N]>`, `list<T, [lo … hi]>`, `string[N]`, `ascii[N]`, `queue<T, [N]>`, `stack<T, [N]>`. Empty collections take `empty` in a typed slot.
 - Numeric widths include `signed[W]` / `unsigned[W]` / `bits[W]` up to 65535 (`i8`..`i512`, `u8`..`u512`, `b8`..`b512`), `float[S, E, M]` (`f16`, `bf16`, `f32`, `f64`), `decimal[W, S]` (`d64`), `complex<T>` (`cf32`, `cf64`, `ⅈ`), `inf`, and ranged `trapping` / `saturating` / `wrapping` cells.
 - A conversion is `↦` (or `↤` into a typed place). A float or decimal to an integer names its rounding: `x ↦ int via floor|ceil|trunc|half_even`.
