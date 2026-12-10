@@ -4,7 +4,13 @@ on:
   push:
     branches: ["main"]
     tags: ["v*"]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      faber_tag:
+        description: "faberlang/releases tag to build /reference/current/ from (default: latest release supporting explain --export, else faber-edge)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -12,27 +18,147 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Check out site
         uses: actions/checkout@v4
 
+      - name: Run reference generator unit tests
+        run: |
+          python3 scripts/build-reference-compendium-test.py
+          python3 scripts/build-reference-html-test.py
+
+      - name: Cache Tectonic bundle and JuliaMono fonts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/Tectonic
+            ~/.cache/faber-reference-fonts
+          key: reference-tex-fonts-v1-${{ runner.os }}
+          restore-keys: |
+            reference-tex-fonts-v1-
+
+      - name: Install Tectonic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/tectonic"
+          mkdir -p "$d"
+          gh release download --repo tectonic-typesetting/tectonic --dir "$d" \
+            --pattern "tectonic-*-x86_64-unknown-linux-gnu.tar.gz"
+          tar xzf "$d"/tectonic-*.tar.gz -C "$d"
+          echo "$d" >> "$GITHUB_PATH"
+          "$d/tectonic" --version
+
+      - name: Ensure JuliaMono TTF fonts
+        run: |
+          set -euo pipefail
+          FONT_DIR="$HOME/.cache/faber-reference-fonts"
+          mkdir -p "$FONT_DIR"
+          if [ ! -f "$FONT_DIR/JuliaMono-Regular.ttf" ]; then
+            tmp_tar="$RUNNER_TEMP/JuliaMono-ttf.tar.gz"
+            curl -fsSL -o "$tmp_tar" "https://github.com/cormullion/juliamono/releases/download/v0.059/JuliaMono-ttf.tar.gz"
+            tar xzf "$tmp_tar" -C "$FONT_DIR" \
+              JuliaMono-Regular.ttf \
+              JuliaMono-Bold.ttf \
+              JuliaMono-RegularItalic.ttf \
+              JuliaMono-BoldItalic.ttf
+          fi
+          echo "FABER_REFERENCE_FONT_DIR=$FONT_DIR" >> "$GITHUB_ENV"
+
+      - name: Download faber binary from faberlang/releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.faber_tag }}
+        run: |
+          set -euo pipefail
+          download_tag() {
+            local tag="$1"
+            local dir="$RUNNER_TEMP/faber-$tag"
+            rm -rf "$dir"
+            mkdir -p "$dir"
+            gh release download "$tag" --repo faberlang/releases --dir "$dir" \
+              --pattern "faber-v*-x86_64-unknown-linux-gnu.tar.gz" \
+              --pattern "faber-v*-x86_64-unknown-linux-gnu.tar.gz.sha256"
+            (cd "$dir" && sha256sum -c ./*.tar.gz.sha256)
+            tar xzf "$dir"/*.tar.gz -C "$dir"
+            echo "$dir/bin/faber"
+          }
+
+          if [ -n "$REQUESTED_TAG" ]; then
+            FABER_BIN="$(download_tag "$REQUESTED_TAG")"
+          else
+            LATEST_TAG="$(gh release list --repo faberlang/releases --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
+            CANDIDATE="$(download_tag "$LATEST_TAG")"
+            if "$CANDIDATE" explain --export >/dev/null 2>&1; then
+              FABER_BIN="$CANDIDATE"
+            else
+              echo "::notice::$LATEST_TAG does not support 'faber explain --export' yet; falling back to faber-edge"
+              FABER_BIN="$(download_tag faber-edge)"
+            fi
+          fi
+          "$FABER_BIN" --version
+          echo "FABER_BIN=$FABER_BIN" >> "$GITHUB_ENV"
+
+      - name: Stage static site and generate /reference/current/ (HTML + PDF)
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/pages-site"
+          rm -rf "$STAGE"
+          cp -R ./site "$STAGE"
+
+          python3 scripts/build-reference-html.py \
+            --faber "$FABER_BIN" \
+            --out "$STAGE" \
+            --sitemap "$STAGE/sitemap.xml"
+
+          python3 scripts/build-reference-compendium.py \
+            --faber "$FABER_BIN" \
+            --out "$STAGE/reference/current/faber-language-reference.pdf" \
+            --font-dir "$FABER_REFERENCE_FONT_DIR"
+
+          ls -lh "$STAGE/reference/current/index.html" "$STAGE/reference/current/faber-language-reference.pdf"
+
+      - name: Validate XML endpoints
+        run: |
+          python3 -c '
+          import os
+          from xml.etree import ElementTree as ET
+          stage = os.environ["RUNNER_TEMP"] + "/pages-site"
+          for name in ("sitemap.xml", "feed.xml"):
+              ET.parse(f"{stage}/{name}")
+          print("XML valid: sitemap.xml, feed.xml")
+          '
+
+      - name: Upload built reference preview artifact (PRs)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-preview
+          path: ${{ runner.temp }}/pages-site/reference
+          retention-days: 7
+
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload static site artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./site
+          path: ${{ runner.temp }}/pages-site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     environment:
       name: github-pages
