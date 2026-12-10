@@ -146,30 +146,31 @@
 locale = <span class="tok-str">"zh-Hans"</span>
 
 +++ faber
-<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
+<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">设</span> 终端
 
-<span class="tok-kw">函数</span> divide(<span class="tok-ty">整数</span> a, <span class="tok-ty">整数</span> b) <span class="tok-op">→</span> <span class="tok-ty">整数</span> <span class="tok-op">⇥</span> <span class="tok-ty">文本</span> {
-    <span class="tok-kw">如果</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">则</span> <span class="tok-kw">抛错</span> <span class="tok-str">"不能除以零"</span>
-    <span class="tok-kw">返回</span> a / b
+<span class="tok-kw">函数</span> 相除(<span class="tok-ty">整数</span> 被除数, <span class="tok-ty">整数</span> 除数) <span class="tok-op">→</span> <span class="tok-ty">整数</span> <span class="tok-op">⇥</span> <span class="tok-ty">文本</span> {
+    <span class="tok-kw">如果</span> 除数 <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">则</span> <span class="tok-kw">抛错</span> <span class="tok-str">"不能除以零"</span>
+    <span class="tok-kw">返回</span> 被除数 / 除数
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"商 = § · 回退 = § · 向下取整 = §\n"</span>(q, fallback, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> 商 <span class="tok-op">←</span> 相除(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> 回退 <span class="tok-op">←</span> 相除(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
+    终端.out <span class="tok-op">⇇</span> <span class="tok-str">"商 = § · 回退 = § · 向下取整 = §\n"</span>(商, 回退, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
 
-    <!-- 02: 内联测试 -->
+    <!-- 02: 类、本地化方法与内联测试 -->
     <section class="sec" aria-labelledby="s02">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> 一等公民内联测试</h2>
+        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> 类、本地化方法与内联测试</h2>
         <span class="sec-meta"><code>faber test</code></span>
       </div>
       <p class="prose">
-        测试通过 <code>验题</code>、<code>测试</code> 与 <code>断言</code> 直接写在实现代码旁边。运行
-        <code>faber test</code> 即可借助 Cranelift JIT 在毫秒级完成编译与执行，无需额外测试框架。
+        类、自定义方法、内置集合方法（<code>追加</code>、<code>长度</code>、<code>已排序</code>、
+        <code>求和</code>）以及 <code>验题</code> / <code>测试</code> / <code>断言</code> 均可完全使用简体中文编写。运行
+        <code>faber test</code> 即可通过 Cranelift JIT 在毫秒级完成编译与执行。
       </p>
       <div class="code-block">
         <div class="code-head">
@@ -180,20 +181,30 @@ locale = <span class="tok-str">"zh-Hans"</span>
 locale = <span class="tok-str">"zh-Hans"</span>
 
 +++ faber
-<span class="tok-kw">函数</span> clamp(<span class="tok-ty">整数</span> x, <span class="tok-ty">整数</span> lo, <span class="tok-ty">整数</span> hi) <span class="tok-op">→</span> <span class="tok-ty">整数</span> {
-    <span class="tok-kw">如果</span> x <span class="tok-op">≺</span> lo <span class="tok-kw">则</span> <span class="tok-kw">返回</span> lo
-    <span class="tok-kw">如果</span> x <span class="tok-op">≻</span> hi <span class="tok-kw">则</span> <span class="tok-kw">返回</span> hi
-    <span class="tok-kw">返回</span> x
+<span class="tok-kw">类</span> 界限 {
+    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> 下限
+    <span class="tok-kw">设</span> <span class="tok-ty">整数</span> 上限
+
+    <span class="tok-kw">函数</span> 限幅(<span class="tok-ty">整数</span> 数值) <span class="tok-op">→</span> <span class="tok-ty">整数</span> {
+        <span class="tok-kw">如果</span> 数值 <span class="tok-op">≺</span> <span class="tok-kw">自身</span>.下限 <span class="tok-kw">则</span> <span class="tok-kw">返回</span> <span class="tok-kw">自身</span>.下限
+        <span class="tok-kw">如果</span> 数值 <span class="tok-op">≻</span> <span class="tok-kw">自身</span>.上限 <span class="tok-kw">则</span> <span class="tok-kw">返回</span> <span class="tok-kw">自身</span>.上限
+        <span class="tok-kw">返回</span> 数值
+    }
 }
 
-<span class="tok-kw">验题</span> <span class="tok-str">"clamp"</span> {
-    <span class="tok-kw">测试</span> <span class="tok-str">"保留范围内的值"</span> {
-        <span class="tok-kw">断言</span> clamp(<span class="tok-num">5</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+<span class="tok-kw">验题</span> <span class="tok-str">"界限与列表方法"</span> {
+    <span class="tok-kw">测试</span> <span class="tok-str">"在上下限之间截断数值"</span> {
+        <span class="tok-kw">设</span> 界限 窗口 <span class="tok-op">←</span> 界限 { 下限 <span class="tok-op">←</span> <span class="tok-num">0</span>, 上限 <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">断言</span> 窗口.限幅(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">断言</span> 窗口.限幅(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">断言</span> 窗口.限幅(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
     }
 
-    <span class="tok-kw">测试</span> <span class="tok-str">"截断超出边界的值"</span> {
-        <span class="tok-kw">断言</span> clamp(-<span class="tok-num">3</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
-        <span class="tok-kw">断言</span> clamp(<span class="tok-num">42</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+    <span class="tok-kw">测试</span> <span class="tok-str">"内置列表方法随语言环境本地化"</span> {
+        <span class="tok-kw">可变</span> <span class="tok-ty">列表</span>&lt;<span class="tok-ty">整数</span>&gt; 分数 <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        分数.追加(<span class="tok-num">1</span>)
+        <span class="tok-kw">断言</span> 分数.长度() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">断言</span> 分数.已排序().求和() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -218,22 +229,22 @@ locale = <span class="tok-str">"zh-Hans"</span>
 locale = <span class="tok-str">"zh-Hans"</span>
 
 +++ faber
-<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
+<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">设</span> 终端
 
 <span class="tok-op">@</span> <span class="tok-kw">公开</span>
-<span class="tok-kw">内核</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
-    <span class="tok-kw">遍历</span> <span class="tok-kw">取自</span> x <span class="tok-kw">在</span> [i] <span class="tok-kw">线程</span> lane <span class="tok-kw">设</span> v {
-        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
-        out[i] <span class="tok-op">←</span> <span class="tok-kw">每当</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">则</span> y <span class="tok-kw">否则</span> <span class="tok-num">0.0</span>
+<span class="tok-kw">内核</span> 仿射激活(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 输入, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 偏置, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 输出, <span class="tok-ty">f32</span> 缩放) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
+    <span class="tok-kw">遍历</span> <span class="tok-kw">取自</span> 输入 <span class="tok-kw">在</span> [索引] <span class="tok-kw">线程</span> lane <span class="tok-kw">设</span> 元素 {
+        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> 线性值 <span class="tok-op">←</span> 缩放 * 元素 + 偏置[索引]
+        输出[索引] <span class="tok-op">←</span> <span class="tok-kw">每当</span> 线性值 <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">则</span> 线性值 <span class="tok-kw">否则</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">空集</span>
-    affine_relu(x, bias, <span class="tok-kw">可变</span> out, <span class="tok-num">2.0</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(out.flatten())
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 输入 <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 偏置 <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 输出 <span class="tok-op">←</span> <span class="tok-kw">空集</span>
+    仿射激活(输入, 偏置, <span class="tok-kw">可变</span> 输出, <span class="tok-num">2.0</span>)
+    终端.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(输出.flatten())
 }</code></pre>
       </div>
     </section>
