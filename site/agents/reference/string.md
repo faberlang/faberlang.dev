@@ -68,4 +68,4 @@ main {
 
 See also: [`block-string`](block-string.md), [`§`](text-hole.md), [`string (type)`](string-type.md), [`char`](char.md), [`list`](list.md), [`set`](set.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

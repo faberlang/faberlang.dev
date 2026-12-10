@@ -81,4 +81,4 @@ main {
 
 See also: [`∨`](bitwise-or.md), [`⊻`](bitwise-xor.md), [`∼`](bitwise-not.md), [`⇐`](bitwise-shl.md), [`⇒`](bitwise-shr.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

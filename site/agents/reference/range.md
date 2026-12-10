@@ -75,4 +75,4 @@ main {
 
 See also: [`‥`](range-operator.md), [`…`](ellipsis.md), [`for`](for.md), [`∈`](element-of.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

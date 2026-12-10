@@ -26,5 +26,5 @@ main {
 
 `≺` is less-than. The type after `→` is the type of every `return`.
 
-Parent: https://faberlang.dev/agents/functions.md
-Next: https://faberlang.dev/agents/functions/borrows.md
+Parent: https://faberlang.org/agents/functions.md
+Next: https://faberlang.org/agents/functions/borrows.md

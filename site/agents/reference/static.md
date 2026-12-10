@@ -82,4 +82,4 @@ main {
 
 See also: [`pure`](pure.md), [`capture`](capture.md), [`readonly`](readonly.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

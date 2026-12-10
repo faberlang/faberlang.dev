@@ -31,7 +31,7 @@ Use `faber doc norma` (`faber doc norma:<module>`) for live standard-library
 APIs, `faber explain <term|type|glyph|code>` for syntax and diagnostics, and
 `faber corpus search <words>` for verified runnable examples.
 
-On the web, fetch https://faberlang.dev/agents/index.md and follow only the
+On the web, fetch https://faberlang.org/agents/index.md and follow only the
 links that page names. Those pages are the writing guide. The programs there
 are English.
 
@@ -61,14 +61,14 @@ a sealed rendering of that core. One source file uses one pack.
 
 ## Programs
 
-- https://faberlang.dev/agents/program.md
-- https://faberlang.dev/agents/functions.md
-- https://faberlang.dev/agents/types.md
-- https://faberlang.dev/agents/errors.md
-- https://faberlang.dev/agents/grammar.md
+- https://faberlang.org/agents/program.md
+- https://faberlang.org/agents/functions.md
+- https://faberlang.org/agents/types.md
+- https://faberlang.org/agents/errors.md
+- https://faberlang.org/agents/grammar.md
 
 ## Related
 
 - skill: `packages`
 - skill: `corpus`
-- https://faberlang.dev/install.md
+- https://faberlang.org/install.md

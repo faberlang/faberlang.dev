@@ -98,4 +98,4 @@ main {
 
 See also: [`case`](case.md), [`default`](default.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

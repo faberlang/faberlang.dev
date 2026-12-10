@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static HTML Language Reference tree for faberlang.dev from a `faber` binary.
+"""Build the static HTML Language Reference tree for faberlang.org from a `faber` binary.
 
 Reads everything live from the supplied binary:
   - `faber --version`
@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-BASE_URL = "https://faberlang.dev"
+BASE_URL = "https://faberlang.org"
 REF_PREFIX = "/reference/current"
 PDF_FILENAME = "faber-language-reference.pdf"
 
@@ -980,7 +980,7 @@ def page_shell(
 
 <footer class="site-foot">
   <div class="site-foot-in">
-    <span>faberlang.dev/reference · MIT OR Apache-2.0</span>
+    <span>faberlang.org/reference · MIT OR Apache-2.0</span>
     <span>Generated from faber {h(version)}</span>
     <div class="foot-links">
       <a href="/">Overview</a>

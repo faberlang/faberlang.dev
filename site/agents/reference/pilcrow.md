@@ -150,4 +150,4 @@ main {
 
 See also: [`format`](format.md), [`string (type)`](string-type.md), [`instant`](instant.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

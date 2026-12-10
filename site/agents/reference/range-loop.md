@@ -66,4 +66,4 @@ main {
 
 See also: [`for`](for.md), [`from`](from.md), [`ref`](ref.md), [`step`](step.md), [`ab pipeline`](list.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

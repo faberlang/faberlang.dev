@@ -80,4 +80,4 @@ main {
 
 See also: [`≡`](eq-eq.md), [`≼`](lt-eq.md), [`≽`](gt-eq.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

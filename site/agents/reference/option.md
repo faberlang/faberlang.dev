@@ -68,4 +68,4 @@ main args args {
 
 See also: [`operand`](operand.md), [`cli`](cli.md), [`command`](command.md), [`global`](global.md), [`coalesce`](coalesce.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

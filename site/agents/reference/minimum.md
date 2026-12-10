@@ -74,4 +74,4 @@ main {
 
 See also: [`⊔`](maximum.md), [`⊓`](minimum.md), [`list`](list.md), [`tensor`](tensor.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -52,4 +52,4 @@ test "fragilis is rejected" flaky 1 {
 }
 ```
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

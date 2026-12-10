@@ -64,4 +64,4 @@ fn atomic_ops(mut atomic<i32> cell, i32 value) → bool {
 
 See also: [`int`](int.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

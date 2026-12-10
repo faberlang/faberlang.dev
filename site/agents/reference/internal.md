@@ -109,4 +109,4 @@ main {
 
 See also: [`class`](class.md), [`private`](private.md), [`internal`](internal.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

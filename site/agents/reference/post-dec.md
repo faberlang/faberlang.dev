@@ -69,4 +69,4 @@ main {
 
 See also: [`↓`](post-dec.md), [`mut`](mut.md), [`←`](assign.md), [`int`](int.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

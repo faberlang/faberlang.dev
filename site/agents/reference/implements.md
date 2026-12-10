@@ -70,4 +70,4 @@ main {
 
 See also: [`class`](class.md), [`interface`](interface.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

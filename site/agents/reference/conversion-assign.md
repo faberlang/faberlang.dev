@@ -88,4 +88,4 @@ main {
 
 See also: [`←`](assign.md), [`↦`](conversion.md), [`⊥`](up-tack.md), [`const`](const.md), [`mut`](mut.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

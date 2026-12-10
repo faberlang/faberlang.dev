@@ -71,4 +71,4 @@ main {
 
 See also: [`line`](line.md), [`write`](write.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -56,4 +56,4 @@ class User {
 
 See also: [`coalesce`](coalesce.md), [`none`](none.md), [`∪`](cup.md), [`fn`](fn.md), [`class`](class.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

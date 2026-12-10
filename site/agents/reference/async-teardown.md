@@ -61,4 +61,4 @@ describe "async hooks" {
 
 See also: [`teardown`](teardown.md), [`async_setup`](async-setup.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

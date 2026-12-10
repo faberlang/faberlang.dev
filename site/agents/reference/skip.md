@@ -55,4 +55,4 @@ test "database connection" skip "blocked" {
 
 See also: [`test`](test.md), [`todo`](todo.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

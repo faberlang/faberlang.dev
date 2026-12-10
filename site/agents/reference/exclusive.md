@@ -73,4 +73,4 @@ main {
 
 See also: [`inclusive`](inclusive.md), [`‥`](range-operator.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

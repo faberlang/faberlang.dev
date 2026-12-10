@@ -74,4 +74,4 @@ main {
 
 See also: [`list`](list.md), [`set`](set.md), [`∷`](ascription.md), [`for`](for.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

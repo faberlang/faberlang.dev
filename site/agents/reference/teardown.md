@@ -61,4 +61,4 @@ describe "hooks" {
 
 See also: [`setup`](setup.md), [`all`](all.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

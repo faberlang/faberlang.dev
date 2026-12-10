@@ -61,4 +61,4 @@ main args args {
 
 See also: [`main`](main.md), [`cli`](cli.md), [`command`](command.md), [`option`](option.md), [`operand`](operand.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -37,10 +37,10 @@ main {
 
 Detail pages:
 
-- https://faberlang.dev/agents/functions/parameters.md — a parameter is `int a`, never `a: int`, with `coalesce` defaults (`⁇`).
-- https://faberlang.dev/agents/functions/returns.md — `return` sends a value; `∴ expr` is the single-expression shorthand; `void` uses a bare `return`.
-- https://faberlang.dev/agents/functions/borrows.md — `ref`, `mut`, `own`, and `copy` sit before the parameter type, plus the three-kind borrow rules.
-- https://faberlang.dev/agents/functions/async.md — `async` before `→`, awaited from `main async` with `↢` or `await`.
-- https://faberlang.dev/agents/functions/entry.md — `main`, `main args`, `main exit`, `kernel`, and `#!` / `fsh` scripts.
+- https://faberlang.org/agents/functions/parameters.md — a parameter is `int a`, never `a: int`, with `coalesce` defaults (`⁇`).
+- https://faberlang.org/agents/functions/returns.md — `return` sends a value; `∴ expr` is the single-expression shorthand; `void` uses a bare `return`.
+- https://faberlang.org/agents/functions/borrows.md — `ref`, `mut`, `own`, and `copy` sit before the parameter type, plus the three-kind borrow rules.
+- https://faberlang.org/agents/functions/async.md — `async` before `→`, awaited from `main async` with `↢` or `await`.
+- https://faberlang.org/agents/functions/entry.md — `main`, `main args`, `main exit`, `kernel`, and `#!` / `fsh` scripts.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -78,4 +78,4 @@ test "doubles" {
 42
 ```
 
-Next: https://faberlang.dev/agents/functions.md
+Next: https://faberlang.org/agents/functions.md

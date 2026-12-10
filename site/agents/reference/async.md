@@ -70,4 +70,4 @@ main async {
 
 See also: [`futura`](async.md), [`promise`](promise.md), [`await`](await.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

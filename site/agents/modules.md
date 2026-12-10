@@ -67,4 +67,4 @@ map, or other structural cell requires an explicit conversion (`↦` or `↤`;
 An import of a library or Norma module that does not exist is `E1739` on every
 target, before any code is emitted.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

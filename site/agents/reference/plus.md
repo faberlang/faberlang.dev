@@ -65,4 +65,4 @@ main {
 
 See also: [`string`](string.md), [`string (type)`](string-type.md), [`§`](text-hole.md), [`↦`](conversion.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -63,4 +63,4 @@ main args args {
 
 See also: [`version`](version.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

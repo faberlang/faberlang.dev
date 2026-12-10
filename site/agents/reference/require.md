@@ -83,4 +83,4 @@ main {
 
 See also: [`assert`](assert.md), [`throw`](throw.md), [`catch`](catch.md), [`⇥`](exit-arrow.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

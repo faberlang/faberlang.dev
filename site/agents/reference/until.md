@@ -113,4 +113,4 @@ main {
 
 See also: [`for`](for.md), [`if`](if.md), [`break`](break.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

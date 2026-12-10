@@ -54,4 +54,4 @@ fn mitte() options Opts → string {
 
 See also: [`args`](args.md), [`call`](call.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

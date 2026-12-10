@@ -82,4 +82,4 @@ main {
 
 See also: [`not`](not.md), [`is`](is.md), [`non est`](non-est.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

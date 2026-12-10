@@ -55,6 +55,6 @@ home and per-library availability.
 - `faber migrate .` — check or apply (`--write`) edition and deprecation rewrites (`faber migrate --list`).
 - `faber explain E0877` — explain any diagnostic code, keyword, type, or glyph.
 
-A second source file is https://faberlang.dev/agents/modules.md.
+A second source file is https://faberlang.org/agents/modules.md.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

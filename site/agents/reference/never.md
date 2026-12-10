@@ -55,4 +55,4 @@ fn fail(string message) → never {
 
 See also: [`panic`](panic.md), [`exit`](exit.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

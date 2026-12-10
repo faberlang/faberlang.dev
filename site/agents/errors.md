@@ -37,8 +37,8 @@ use `assert <cond>` or `panic <message>`, which abort execution immediately.
 
 Detail pages:
 
-- https://faberlang.dev/agents/errors/failable.md — `throw` sends a value on `⇥`.
-- https://faberlang.dev/agents/errors/recovery.md — `do` / `catch`, inline `⊥`, `trap { }`, `panic`, and `assert`.
-- https://faberlang.dev/agents/errors/guards.md — `require` throws when the condition fails; `reject` throws when it holds.
+- https://faberlang.org/agents/errors/failable.md — `throw` sends a value on `⇥`.
+- https://faberlang.org/agents/errors/recovery.md — `do` / `catch`, inline `⊥`, `trap { }`, `panic`, and `assert`.
+- https://faberlang.org/agents/errors/guards.md — `require` throws when the condition fails; `reject` throws when it holds.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

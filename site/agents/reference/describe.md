@@ -69,4 +69,4 @@ describe "arithmetica" {
 
 See also: [`test`](test.md), [`assert`](assert.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

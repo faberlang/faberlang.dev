@@ -28,5 +28,5 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/errors.md
-Next: https://faberlang.dev/agents/errors/recovery.md
+Parent: https://faberlang.org/agents/errors.md
+Next: https://faberlang.org/agents/errors/recovery.md

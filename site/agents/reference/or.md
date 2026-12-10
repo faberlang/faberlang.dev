@@ -148,4 +148,4 @@ main {
 
 See also: [`and`](and.md), [`coalesce`](coalesce.md), [`⊻`](bitwise-xor.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

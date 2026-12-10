@@ -125,4 +125,4 @@ and a plain `return` are refused (`E0847`, `E1035`). `return thread` ends the
 current lane from any depth of the lane body, takes no value (`E1039`), and is
 refused outside a thread loop (`E1038`; lowering is currently pending: `E1037`).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

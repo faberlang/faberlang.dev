@@ -53,4 +53,4 @@ test "tagged case" tag "focus" {
 
 See also: [`only`](only.md), [`timeout`](timeout.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

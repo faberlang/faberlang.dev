@@ -113,4 +113,4 @@ main {
 
 See also: [`trapping<W, lo ‥ hi>`](trapping-w-lo-range-hi.md), [`wrapping<W, lo ‥ hi>`](wrapping-w-lo-range-hi.md), [`‥`](range-operator.md), [`…`](ellipsis.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

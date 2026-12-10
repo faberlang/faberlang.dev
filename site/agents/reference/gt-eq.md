@@ -63,4 +63,4 @@ main {
 
 See also: [`≻`](gt.md), [`≼`](lt-eq.md), [`≺`](lt.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -142,7 +142,7 @@ class SiteGenerationTest(unittest.TestCase):
             sitemap.write_text(
                 '<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                "  <url><loc>https://faberlang.dev/</loc></url>\n"
+                "  <url><loc>https://faberlang.org/</loc></url>\n"
                 "</urlset>\n",
                 encoding="utf-8",
             )
@@ -197,7 +197,7 @@ class SiteGenerationTest(unittest.TestCase):
                 el.text
                 for el in tree.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
             }
-            self.assertIn("https://faberlang.dev/", locs)
+            self.assertIn("https://faberlang.org/", locs)
             for u in urls:
                 self.assertIn(u, locs)
 

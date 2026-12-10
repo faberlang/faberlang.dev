@@ -11,15 +11,15 @@ Current release: Faber 1.35.0.
 Follow these steps in order. Each link is the file that owns that step. Fetch
 it when you reach it; do not copy commands or URLs from this page.
 
-1. Install the CLI: https://faberlang.dev/.well-known/agent-skills/install/SKILL.md
+1. Install the CLI: https://faberlang.org/.well-known/agent-skills/install/SKILL.md
 2. Learn the language (embedded CLI skills + web canon):
    - Run `faber skill list` and `faber skill read faber` (plus `faber-types`,
      `faber-collections`, `faber-packages`, `faber-errors`, `faber-norma`,
      `faber-kernels`, `canonical-faber`).
    - Run `faber doc norma` (`faber doc norma:<module>`) for live stdlib APIs
      and `faber corpus search <words>` for verified runnable examples.
-   - Or read the web canon: https://faberlang.dev/agents/index.md
-3. Scaffold and drive a package: https://faberlang.dev/.well-known/agent-skills/packages/SKILL.md
+   - Or read the web canon: https://faberlang.org/agents/index.md
+3. Scaffold and drive a package: https://faberlang.org/.well-known/agent-skills/packages/SKILL.md
 
 You are done when `faber --version` prints and a hello program passes
 `faber check`.

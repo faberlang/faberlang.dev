@@ -89,4 +89,4 @@ main {
 
 See also: [`char`](char.md), [`string`](string.md), [`↦`](conversion.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

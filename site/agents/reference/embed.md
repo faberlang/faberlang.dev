@@ -79,4 +79,4 @@ main {
 
 See also: [`const`](const.md), [`string (type)`](string-type.md), [`list<b8>`](list-b8.md), [`comptime`](comptime.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -9,7 +9,7 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 
 - you need a working `faber` (and `fsh`) binary on `PATH`
 - you are verifying a release archive or checksum
-- a human gave you https://faberlang.dev/install.md or asked you to install Faber
+- a human gave you https://faberlang.org/install.md or asked you to install Faber
 
 ## Current release
 
@@ -164,11 +164,11 @@ For a real package (manifest, dependencies, `--library-home`), use the
 - **Cranelift JIT vs. MIR interpreter:** Official release binaries execute `faber run`, `faber test`, and `fsh` (`faber shell`) on the **Cranelift JIT (`clif-jit`)** and omit the MIR interpreter. `--device interpreter`, `faber repl`, and `faber -c` require a source build with `--features interpreter`; on release binaries, use `fsh -c` or `fsh -e` for inline snippets.
 - Prefer prebuilts. Building from https://github.com/faberlang/faber (`cargo build --release -p faber`) gives the open-source compiler front end and MIR runner (add `--features interpreter` if you need the interpreter or `repl`). The release binaries also include the Cranelift JIT and target code generators.
 - Write the verify commands as shown. Do not run the archive's contents before the checksum passes.
-- After install, use `faber skill read faber` or fetch https://faberlang.dev/agents/index.md and follow only the links that page names.
+- After install, use `faber skill read faber` or fetch https://faberlang.org/agents/index.md and follow only the links that page names.
 
 ## Related
 
-- https://faberlang.dev/install.md
-- https://faberlang.dev/agents/index.md
+- https://faberlang.org/install.md
+- https://faberlang.org/agents/index.md
 - skill: `language`
 - skill: `packages`

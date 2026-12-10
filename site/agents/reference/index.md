@@ -334,4 +334,4 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - `⤒` → [⊔](maximum.md) — Retired maximum glyph; write ⊔.
 - `⤓` → [⊓](minimum.md) — Retired minimum glyph; write ⊓.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

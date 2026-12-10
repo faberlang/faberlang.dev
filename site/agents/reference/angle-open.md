@@ -90,4 +90,4 @@ main {
 
 See also: [`class`](class.md), [`interface`](interface.md), [`object`](object.md), [`∪`](cup.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

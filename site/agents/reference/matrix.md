@@ -71,4 +71,4 @@ fn add_matrix(mf32[2, 2] left, mf32[2, 2] right) → mf32[2, 2] {
 
 See also: [`tensor`](tensor.md), [`vector`](vector.md), [`f16`](f16.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

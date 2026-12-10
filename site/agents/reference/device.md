@@ -88,4 +88,4 @@ main {
 
 See also: [`do`](do.md), [`catch`](catch.md), [`all`](all.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

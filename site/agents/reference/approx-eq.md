@@ -94,4 +94,4 @@ main {
 
 See also: [`≡`](eq-eq.md), [`≢`](bang-eq.md), [`↦`](conversion.md), [`assert`](assert.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

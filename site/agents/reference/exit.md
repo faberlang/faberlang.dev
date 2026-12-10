@@ -52,4 +52,4 @@ main args args exit 1 {
 
 See also: [`main`](main.md), [`async`](async.md), [`args`](args.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

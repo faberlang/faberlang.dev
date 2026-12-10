@@ -52,4 +52,4 @@ test "timed case" timeout 5 {
 
 See also: [`bench`](bench.md), [`repeat`](repeat.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

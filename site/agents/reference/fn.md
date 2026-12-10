@@ -86,4 +86,4 @@ main {
 
 See also: [`→`](arrow.md), [`⇥`](exit-arrow.md), [`return`](return.md), [`optional`](optional.md), [`rest`](rest.md), [`prae`](prae.md), [`futura`](async.md), [`cursor`](cursor.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -79,4 +79,4 @@ main {
 
 See also: [`print`](print.md), [`debug`](debug.md), [`warn`](warn.md), [`write`](write.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

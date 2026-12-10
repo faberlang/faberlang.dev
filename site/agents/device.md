@@ -129,6 +129,6 @@ one runtime modifier (`batch`, `all`, `device`, or `eligible`); nest blocks to
 combine runtime regions, or add discipline modifiers (`pure`, `readonly`,
 `static`) alongside it.
 
-Parent: https://faberlang.dev/agents/tensors.md
+Parent: https://faberlang.org/agents/tensors.md
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

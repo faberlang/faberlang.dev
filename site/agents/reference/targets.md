@@ -77,4 +77,4 @@ main {
 
 See also: [`manifest`](manifest.md), [`cli`](cli.md), [`∷`](ascription.md), [`↦`](conversion.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

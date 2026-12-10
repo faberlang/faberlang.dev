@@ -75,4 +75,4 @@ main {
 
 See also: [`from`](from.md), [`public`](public.md), [`as`](as.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

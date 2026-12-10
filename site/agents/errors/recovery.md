@@ -54,5 +54,5 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/errors.md
-Next: https://faberlang.dev/agents/errors/guards.md
+Parent: https://faberlang.org/agents/errors.md
+Next: https://faberlang.org/agents/errors/guards.md

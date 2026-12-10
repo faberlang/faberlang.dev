@@ -115,4 +115,4 @@ main {
 
 See also: [`list`](list.md), [`‥`](range-operator.md), [`…`](ellipsis.md), [`trapping<W, lo ‥ hi>`](trapping-w-lo-range-hi.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -1,7 +1,7 @@
 # Entry
 
 `main { … }` is the standard program entry (see
-https://faberlang.dev/agents/program.md). For raw command-line arguments, write
+https://faberlang.org/agents/program.md). For raw command-line arguments, write
 `main args args { … }`: `args` is a `list<string>` where **`args[0]` is the
 first user argument**, not the executable name:
 
@@ -69,6 +69,6 @@ For inline snippets on release binaries, use `fsh -c '<statements>'` or
 
 Device compute entry points are declared with the `kernel` head (marked
 `@ public` when called from host code) rather than `main`; see
-https://faberlang.dev/agents/device.md.
+https://faberlang.org/agents/device.md.
 
-Parent: https://faberlang.dev/agents/functions.md
+Parent: https://faberlang.org/agents/functions.md
