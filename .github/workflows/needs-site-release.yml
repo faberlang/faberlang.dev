@@ -1,0 +1,228 @@
+# Event-driven LLM Site Release workflow (`needs:site-release`).
+#
+# Triggered when `needs:site-release` is applied to an open `site-release` tracking issue
+# (opened after a new `faber-vX.Y.Z` release in `faberlang/releases`, or re-labeled automatically
+# once blocking sub-issues close) or via `workflow_dispatch`.
+#
+# Runs on a self-hosted `faber-lang-review` runner with Shipyard's `run-driver`
+# (`needs:site-release` role):
+#   - Updates release pages, install endpoints, Atom feed, and affected docs against `faber-vX.Y.Z`
+#   - Verifies unit tests, `update-releases.py --check`, reference HTML generation, XML, and hygiene
+#   - Opens a `site-release/vX.Y.Z-*` PR, waits for `build` + `pr-review` (with 1 bounded fix round),
+#     squash-merges to `main`, creates deploy tag `vX.Y.Z`, verifies `deploy-pages.yml` deploys live,
+#     and closes the tracking issue
+#   - If a bug/blocker is found: files high-priority (`priority:p1`, `status:triage`, `status:auto`)
+#     blocking sub-issue(s) attached to the tracking issue and leaves the tracking issue open until
+#     the sub-issue(s) are resolved and `needs:site-release` resumes.
+name: Needs Site Release
+run-name: "Needs Site Release #${{ github.event_name == 'workflow_dispatch' && inputs.issue || github.event.issue.number }}"
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Tracking issue number on faberlang/faberlang.dev
+        required: true
+        type: number
+
+concurrency:
+  group: needs-site-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  site-release:
+    name: Site Release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'needs:site-release' &&
+       github.event.issue.state == 'open' &&
+       github.event.issue.pull_request == null)
+    runs-on: [self-hosted, faber-lang-review]
+    timeout-minutes: 60
+    steps:
+      - name: Validate tracking issue
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUM: ${{ github.event_name == 'workflow_dispatch' && inputs.issue || github.event.issue.number }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          echo "run=false" >> "$GITHUB_OUTPUT"
+          echo "issue=${ISSUE_NUM}" >> "$GITHUB_OUTPUT"
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUM}" > "$RUNNER_TEMP/issue.json"
+          rc=0
+          out=$(python3 - "$RUNNER_TEMP/issue.json" "$EVENT_NAME" <<'PY'
+          import json, os, re, shlex, subprocess, sys
+          iss = json.load(open(sys.argv[1]))
+          ev = sys.argv[2]
+          if iss.get("pull_request") or iss.get("state") != "open":
+              sys.exit(10)
+          labels = {l["name"] for l in (iss.get("labels") or [])}
+          if ev == "issues" and "needs:site-release" not in labels:
+              sys.exit(10)
+          if ev == "workflow_dispatch" and not (labels & {"needs:site-release", "site-release"}):
+              sys.exit(10)
+          assoc = iss.get("author_association") or ""
+          author = (iss.get("user") or {}).get("login") or ""
+          trusted = assoc in ("OWNER", "MEMBER", "COLLABORATOR") or author in (
+              "faber-romanus-agents[bot]",
+              "shipyard-agents[bot]",
+              "github-actions[bot]",
+          )
+          if not trusted and author:
+              r = subprocess.run(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/collaborators/{author}/permission", "-q", ".permission"],
+                  capture_output=True, text=True,
+              )
+              if r.returncode == 0 and r.stdout.strip() in ("admin", "maintain", "write"):
+                  trusted = True
+          if not trusted:
+              print(f"skip: untrusted author {author!r} ({assoc!r})", file=sys.stderr)
+              sys.exit(10)
+          body = iss.get("body") or ""
+          title = iss.get("title") or ""
+          req_tag = ""
+          m = re.search(r"<!--\s*site-release-meta\s+(\{.*?\})\s*-->", body, re.S)
+          if m:
+              try:
+                  meta = json.loads(m.group(1))
+                  tag = str(meta.get("tag") or "").strip()
+                  ver = str(meta.get("version") or "").strip()
+                  if re.fullmatch(r"faber-v\d+\.\d+\.\d+", tag):
+                      req_tag = tag
+                  elif re.fullmatch(r"\d+\.\d+\.\d+", ver):
+                      req_tag = f"faber-v{ver}"
+              except ValueError:
+                  pass
+          if not req_tag:
+              tm = re.search(r"\b(?:faber-)?v(\d+\.\d+\.\d+)\b", title)
+              if tm:
+                  req_tag = f"faber-v{tm.group(1)}"
+          print(f"requested_tag={shlex.quote(req_tag)}")
+          PY
+          ) || rc=$?
+          if [ "$rc" -eq 10 ]; then exit 0; elif [ "$rc" -ne 0 ]; then exit "$rc"; fi
+          eval "$out"
+          echo "requested_tag=${requested_tag}" >> "$GITHUB_OUTPUT"
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Mint repo-scoped App token
+        id: app_token
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.APP_ID || secrets.FABER_APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY || secrets.FABER_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-actions: read
+          permission-contents: write
+          permission-issues: write
+          permission-metadata: read
+          permission-pull-requests: write
+
+      - name: Check out faberlang.dev main
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch Shipyard driver tools
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          shipyard="$RUNNER_TEMP/shipyard-tools"
+          rm -rf "$shipyard" && mkdir -p "$shipyard"
+          GIT_TERMINAL_PROMPT=0 git -C "$shipyard" init -q
+          git -C "$shipyard" config core.hooksPath /dev/null
+          GIT_TERMINAL_PROMPT=0 git -C "$shipyard" fetch -q --depth 1 https://github.com/ianzepp/shipyard.git main
+          git -C "$shipyard" checkout -q FETCH_HEAD
+          echo "RUN_DRIVER=$shipyard/orchestration/scripts/agent/run-driver" >> "$GITHUB_ENV"
+
+      - name: Download target published faber-vX.Y.Z release and prefetch releases JSON
+        id: faber
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ steps.gate.outputs.requested_tag }}
+        run: |
+          set -euo pipefail
+          tag="${REQUESTED_TAG}"
+          if [ -z "$tag" ]; then
+            tag=$(gh api --paginate repos/faberlang/releases/releases \
+              -q '.[] | select((.prerelease | not) and (.draft | not) and (.tag_name | test("^faber-v[0-9]+\\.[0-9]+\\.[0-9]+$"))) | .tag_name' \
+              | sed 's/^faber-v//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1 | sed 's/^/faber-v/')
+          fi
+          [ -n "$tag" ] || { echo "::error::no published faber-vX.Y.Z release found"; exit 1; }
+          ver="${tag#faber-v}"
+          d="$RUNNER_TEMP/faber-release"
+          rm -rf "$d" && mkdir -p "$d"
+          gh release download "$tag" --repo faberlang/releases \
+            --pattern '*aarch64-apple-darwin.tar.gz' \
+            --pattern '*aarch64-apple-darwin.tar.gz.sha256' \
+            --dir "$d"
+          (cd "$d" && shasum -a 256 -c ./*.tar.gz.sha256)
+          tar xzf "$d"/*.tar.gz -C "$d"
+          [ -x "$d/bin/faber" ] || { echo "::error::faber binary missing from ${tag} archive"; exit 1; }
+          echo "Using ${tag}: $("$d/bin/faber" --version 2>&1 | head -n 1)"
+
+          # Dump live GitHub Releases JSON without modifying site/ before the orchestrator runs.
+          releases_json="$RUNNER_TEMP/releases.json"
+          python3 -B scripts/update-releases.py --dump-json "$releases_json" --check || true
+          [ -s "$releases_json" ] || { echo "::error::failed to prefetch releases JSON"; exit 1; }
+          pub_date=$(gh api "repos/faberlang/releases/releases/tags/${tag}" -q '.published_at[0:10]' 2>/dev/null || date -u +%Y-%m-%d)
+
+          {
+            echo "tag=$tag"
+            echo "version=$ver"
+            echo "published=$pub_date"
+            echo "faber=$d/bin/faber"
+            echo "releases_json=$releases_json"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run site release LLM orchestration
+        if: steps.gate.outputs.run == 'true'
+        env:
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ steps.gate.outputs.issue }}
+          FABER_BIN: ${{ steps.faber.outputs.faber }}
+          FABER_TAG: ${{ steps.faber.outputs.tag }}
+          FABER_VERSION: ${{ steps.faber.outputs.version }}
+          FABER_PUBLISHED: ${{ steps.faber.outputs.published }}
+          RELEASES_JSON: ${{ steps.faber.outputs.releases_json }}
+          RUN_DRIVER: ${{ env.RUN_DRIVER }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          GH_READ_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -B .github/site-release/run-site-release
+
+      - name: Failure cleanup (if runner aborted before posting)
+        if: steps.gate.outputs.run == 'true' && (failure() || cancelled())
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token || github.token }}
+          ISSUE_NUM: ${{ steps.gate.outputs.issue }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          has_lbl=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUM}" -q '[.labels[].name] | index("needs:site-release") != null' 2>/dev/null || echo false)
+          if [ "$has_lbl" = "true" ]; then
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUM}/labels/needs%3Asite-release" >/dev/null 2>&1 || true
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUM}/labels" -f "labels[]=needs:human" >/dev/null 2>&1 || true
+            gh issue comment "$ISSUE_NUM" --repo "$GITHUB_REPOSITORY" --body-file - <<EOF
+          <!-- site-release-report status:abort -->
+          ### Site Release — **ERROR**
+
+          Workflow failed or was cancelled before finishing ([run](${RUN_URL})). Removed \`needs:site-release\` and flagged \`needs:human\`.
+          EOF
+          fi

@@ -1,0 +1,896 @@
+#!/usr/bin/env python3
+"""run-site-release: event-driven LLM site release orchestrator for faberlang/faberlang.dev.
+
+Lifecycle (triggered by `needs:site-release` on a `site-release` tracking issue):
+  1. Loads the tracking issue, trusted comments, and sub-issues (failing closed on API errors).
+     If any sub-issue is still open, strips `needs:site-release`, posts a short waiting note,
+     and exits cleanly.
+  2. Runs the LLM via Shipyard's `run-driver` (`needs:site-release` role, all GitHub tokens
+     scrubbed, enforcing `TOML_BUDGET_S` and falling back to secondary candidates on quota hits)
+     to update release pages (`scripts/update-releases.py --from-json`), `site/feed.xml`, and
+     affected docs while honoring `AGENTS.md` invariants.
+  3. Parses the LLM's structured verdict JSON (`ready` | `blocked` | `needs-human`):
+     - `blocked`: creates high-priority (`priority:p1`, `status:triage`, `status:auto`) blocking
+       sub-issue(s), attaches them as GitHub sub-issues of `#ISSUE`, posts a report, strips
+       `needs:site-release`, and leaves `#ISSUE` open.
+     - `needs-human`: posts the summary, strips `needs:site-release`, adds `needs:human`, and
+       leaves `#ISSUE` open.
+     - `ready`: runs deterministic verification gates (XML, unit tests, `update-releases.py --check`,
+       no committed generated reference HTML/PDF, public-repo hygiene). If edits exist, pushes
+       branch `site-release/vX.Y.Z-<run_id>`, opens a PR, waits for `build` + `pr-review` (with 1
+       bounded repair round on failure), squash-merges to `main`, creates tag `vX.Y.Z`, waits for
+       `deploy-pages.yml` to succeed, posts the receipt, strips `needs:site-release`, and closes
+       `#ISSUE`.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import quote
+
+REPO = os.environ.get("REPO", "faberlang/faberlang.dev")
+ISSUE = int(os.environ.get("ISSUE", "0") or "0")
+FABER_BIN = os.environ.get("FABER_BIN", "")
+FABER_TAG = os.environ.get("FABER_TAG", "")
+FABER_VERSION = os.environ.get("FABER_VERSION", "")
+FABER_PUBLISHED = os.environ.get("FABER_PUBLISHED", "")
+RELEASES_JSON = os.environ.get("RELEASES_JSON", "")
+RUN_DRIVER = os.environ.get("RUN_DRIVER", "")
+RUN_ID = os.environ.get("RUN_ID", "")
+RUN_URL = os.environ.get("RUN_URL", "")
+ROLE = os.environ.get("SITE_RELEASE_ROLE", "needs:site-release")
+
+TRIGGER_LABEL = "needs:site-release"
+TRACKER_LABEL = "site-release"
+BLOCKER_LABELS = ["bug", "priority:p1", "status:triage", "status:auto"]
+MAX_BLOCKING_ISSUES = 3
+MAX_FIX_ROUNDS = 1
+DEFAULT_LLM_BUDGET_S = 900
+PR_CHECK_WAIT_S = int(os.environ.get("PR_CHECK_WAIT_S", "720") or "720")
+DEPLOY_WAIT_S = int(os.environ.get("DEPLOY_WAIT_S", "720") or "720")
+POLL_INTERVAL_S = int(os.environ.get("POLL_INTERVAL_S", "15") or "15")
+
+TRUSTED_ASSOC = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
+TRUSTED_BOTS = frozenset({"faber-romanus-agents[bot]", "shipyard-agents[bot]", "github-actions[bot]"})
+
+SCRUB_ENV_KEYS = frozenset({
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "GH_READ_TOKEN",
+    "APP_TOKEN",
+    "GH_FALLBACK_TOKEN",
+    "DISPATCH_TOKEN",
+    "GH_ENTERPRISE_TOKEN",
+    "GITHUB_ENTERPRISE_TOKEN",
+})
+
+PRIVATE_LEAK_RE = re.compile(
+    r"(?:/Users/[^/\s`\"']+|/home/[^/\s`\"']+|/Volumes/[^/\s`\"']+|\b[a-z0-9-]+\.local\b)",
+    re.I,
+)
+PRIVATE_PATH_REDACT_RE = re.compile(
+    r"(?:/Users/[^/\s`]+/|/home/[^/\s`]+/|/Volumes/[^/\s`]+/|\b[a-z0-9-]+\.local\b)",
+    re.I,
+)
+
+_PERM_CACHE: dict[str, bool] = {}
+
+
+def log(msg: str) -> None:
+    print(f"[site-release] {msg}", flush=True)
+
+
+def sanitize_public_text(text: str) -> str:
+    cleaned = PRIVATE_PATH_REDACT_RE.sub("~/", str(text or ""))
+    return cleaned.replace("-->", "--&gt;").strip()
+
+
+def scrubbed_env(extra: dict[str, str] | None = None) -> dict[str, str]:
+    env = {k: v for k, v in os.environ.items() if k not in SCRUB_ENV_KEYS}
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    path_parts = env.get("PATH", "").split(":")
+    for p in ("/opt/homebrew/bin", "/usr/local/bin"):
+        if p not in path_parts:
+            path_parts.insert(0, p)
+    env["PATH"] = ":".join(path_parts)
+    if extra:
+        env.update(extra)
+    return env
+
+
+def gh(*args: str, check: bool = True, timeout: int = 90, input_text: str | None = None, read_only: bool = False) -> str:
+    def _exec(use_read: bool) -> subprocess.CompletedProcess[str]:
+        env = dict(os.environ)
+        if use_read and env.get("GH_READ_TOKEN"):
+            env["GH_TOKEN"] = env["GH_READ_TOKEN"]
+        return subprocess.run(
+            ["gh", *args],
+            input=input_text,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            env=env,
+        )
+
+    use_rt = bool(read_only and os.environ.get("GH_READ_TOKEN"))
+    proc = _exec(use_rt)
+    if proc.returncode != 0 and use_rt and os.environ.get("GH_TOKEN"):
+        err_low = (proc.stderr or proc.stdout).lower()
+        if "http 403" in err_low or "http 401" in err_low or "resource not accessible" in err_low:
+            proc = _exec(False)
+    if proc.returncode != 0:
+        if check:
+            raise RuntimeError(f"gh {' '.join(args[:4])} failed (rc={proc.returncode}): {(proc.stderr or proc.stdout).strip()[:400]}")
+        return ""
+    return proc.stdout
+
+
+def gh_json(*args: str, check: bool = True, timeout: int = 90, input_text: str | None = None, read_only: bool = False):
+    out = gh(*args, check=check, timeout=timeout, input_text=input_text, read_only=read_only)
+    if not out.strip():
+        return None
+    return json.loads(out)
+
+
+def gh_api_write(method: str, path: str, payload: dict | None = None) -> dict | None:
+    args = ["api", "-X", method, path]
+    body = None
+    if payload is not None:
+        args.extend(["--input", "-"])
+        body = json.dumps(payload)
+    out = gh(*args, input_text=body, read_only=False)
+    return json.loads(out) if out.strip() else None
+
+
+def has_write_access(login: str) -> bool:
+    if not login:
+        return False
+    if login in TRUSTED_BOTS:
+        return True
+    if login not in _PERM_CACHE:
+        resp = gh_json("api", f"repos/{REPO}/collaborators/{quote(login, safe='')}/permission", check=False, read_only=False)
+        if not isinstance(resp, dict) or "permission" not in resp:
+            return False
+        _PERM_CACHE[login] = resp.get("permission", "") in ("admin", "maintain", "write")
+    return _PERM_CACHE[login]
+
+
+def is_trusted_author(item: dict) -> bool:
+    if item.get("author_association") in TRUSTED_ASSOC:
+        return True
+    login = (item.get("user") or {}).get("login") or ""
+    return has_write_access(login)
+
+
+def delete_label(issue_num: int, label_name: str) -> None:
+    try:
+        gh("api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_num}/labels/{quote(label_name, safe='')}", check=True)
+    except RuntimeError as exc:
+        low = str(exc).lower()
+        if "http 404" in low or "404 not found" in low or "label does not exist" in low:
+            return
+        raise
+
+
+def add_labels(issue_num: int, labels: list[str]) -> None:
+    if labels:
+        gh_api_write("POST", f"repos/{REPO}/issues/{issue_num}/labels", {"labels": labels})
+
+
+def comment_issue(issue_num: int, body: str) -> None:
+    gh_api_write("POST", f"repos/{REPO}/issues/{issue_num}/comments", {"body": sanitize_public_text(body)})
+
+
+def close_issue(issue_num: int) -> None:
+    gh_api_write("PATCH", f"repos/{REPO}/issues/{issue_num}", {"state": "closed", "state_reason": "completed"})
+
+
+def list_sub_issues(issue_num: int) -> list[dict]:
+    """Fail closed on API errors so open blockers are never silently ignored."""
+    data = gh_json("api", f"repos/{REPO}/issues/{issue_num}/sub_issues?per_page=100", check=True, read_only=True)
+    if not isinstance(data, list):
+        raise RuntimeError(f"unexpected sub_issues response for #{issue_num}")
+    return data
+
+
+def attach_sub_issue(parent_num: int, child_id: int) -> None:
+    gh_api_write("POST", f"repos/{REPO}/issues/{parent_num}/sub_issues", {"sub_issue_id": child_id})
+
+
+def git(*args: str, auth: bool = False, check: bool = True) -> str:
+    env = dict(os.environ)
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    if auth:
+        token = os.environ.get("GH_TOKEN") or ""
+        if token:
+            encoded = base64.b64encode(f"x-access-token:{token}".encode("utf-8")).decode("ascii")
+            env["GIT_CONFIG_COUNT"] = "1"
+            env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
+            env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: basic {encoded}"
+    proc = subprocess.run(["git", *args], capture_output=True, text=True, env=env)
+    if proc.returncode != 0 and check:
+        raise RuntimeError(f"git {' '.join(args[:3])} failed (rc={proc.returncode}): {(proc.stderr or proc.stdout).strip()[:400]}")
+    return proc.stdout
+
+
+def parse_verdict_file(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    outcome = str(data.get("outcome") or "").strip().lower()
+    if outcome not in ("ready", "blocked", "needs-human"):
+        return None
+    summary = str(data.get("summary") or "").strip()
+    raw_blockers = data.get("blocking_issues")
+    blockers: list[dict] = []
+    if isinstance(raw_blockers, list):
+        for item in raw_blockers[:MAX_BLOCKING_ISSUES]:
+            if not isinstance(item, dict):
+                continue
+            title = sanitize_public_text(str(item.get("title") or "").strip())[:180]
+            body = sanitize_public_text(str(item.get("body") or "").strip())
+            if title and body:
+                blockers.append({"title": title, "body": body})
+    return {"outcome": outcome, "summary": summary, "blocking_issues": blockers}
+
+
+def check_public_hygiene(repo_root: Path = Path(".")) -> list[str]:
+    """Verify no committed generated reference files and no local/private leaks in changed files."""
+    errors: list[str] = []
+    status_out = git("status", "--porcelain")
+    for line in status_out.splitlines():
+        if len(line) < 4:
+            continue
+        p = line[3:].strip()
+        if " -> " in p:
+            p = p.split(" -> ", 1)[1].strip()
+        if p.startswith("site/reference/current/"):
+            errors.append(f"forbidden generated reference artifact in working tree: {p}")
+        if "__pycache__/" in p or p.endswith(".pyc"):
+            errors.append(f"forbidden Python bytecode artifact in working tree: {p}")
+
+    diff_text = git("diff", "HEAD", check=False)
+    for line in diff_text.splitlines():
+        if line.startswith("+") and not line.startswith("+++"):
+            m = PRIVATE_LEAK_RE.search(line)
+            if m:
+                errors.append(f"private/local token in diff: {m.group(0)!r}")
+                break
+
+    untracked = git("ls-files", "--others", "--exclude-standard", check=False).splitlines()
+    for rel in untracked:
+        fp = repo_root / rel
+        if not fp.is_file() or fp.stat().st_size > 2_000_000:
+            continue
+        try:
+            text = fp.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        m = PRIVATE_LEAK_RE.search(text)
+        if m:
+            errors.append(f"private/local token in untracked file {rel}: {m.group(0)!r}")
+    return errors
+
+
+def run_deterministic_gates(releases_json: str, faber_bin: str) -> list[str]:
+    """Run local deterministic checks before pushing any site release update."""
+    failures: list[str] = []
+    failures.extend(check_public_hygiene())
+
+    for xml_rel in ("site/sitemap.xml", "site/feed.xml"):
+        p = Path(xml_rel)
+        if not p.is_file():
+            failures.append(f"missing required XML file: {xml_rel}")
+            continue
+        try:
+            ET.parse(p)
+        except ET.ParseError as exc:
+            failures.append(f"invalid XML in {xml_rel}: {exc}")
+
+    env = scrubbed_env()
+    cmds: list[tuple[str, list[str]]] = [
+        ("update-releases --check", ["python3", "-B", "scripts/update-releases.py", "--from-json", releases_json, "--check"]),
+        ("build-reference-html-test", ["python3", "-B", "scripts/build-reference-html-test.py"]),
+        ("build-reference-compendium-test", ["python3", "-B", "scripts/build-reference-compendium-test.py"]),
+    ]
+    for label, cmd in cmds:
+        proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=180)
+        if proc.returncode != 0:
+            detail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-600:]
+            failures.append(f"{label} failed (rc={proc.returncode}): {detail}")
+
+    if faber_bin and Path(faber_bin).is_file():
+        with tempfile.TemporaryDirectory(prefix="site-ref-verify-") as td:
+            stage = Path(td)
+            (stage / "sitemap.xml").write_text(Path("site/sitemap.xml").read_text(encoding="utf-8"), encoding="utf-8")
+            proc = subprocess.run(
+                [
+                    "python3",
+                    "-B",
+                    "scripts/build-reference-html.py",
+                    "--faber",
+                    faber_bin,
+                    "--out",
+                    str(stage),
+                    "--sitemap",
+                    str(stage / "sitemap.xml"),
+                ],
+                capture_output=True,
+                text=True,
+                env=env,
+                timeout=300,
+            )
+            if proc.returncode != 0:
+                detail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-600:]
+                failures.append(f"build-reference-html failed (rc={proc.returncode}): {detail}")
+    return failures
+
+
+def build_llm_prompt(
+    *,
+    issue_title: str,
+    issue_body: str,
+    comments: list[dict],
+    sub_issues: list[dict],
+    verdict_file: str,
+    feedback: str = "",
+) -> str:
+    trusted_comments = [c for c in comments if isinstance(c, dict) and is_trusted_author(c)]
+    comment_snippets = []
+    for c in trusted_comments[-6:]:
+        who = (c.get("user") or {}).get("login") or "unknown"
+        txt = (c.get("body") or "").strip()[:1200]
+        if txt:
+            comment_snippets.append(f"### Comment by `{who}`\n{txt}")
+    sub_snippets = [
+        f"- #{s['number']} ({s.get('state')}): {s.get('title')}"
+        for s in sub_issues
+        if isinstance(s, dict) and is_trusted_author(s)
+    ]
+    sections = [
+        f"You are the automated **Site Release** agent for `{REPO}` (tracking issue `#{ISSUE}`).",
+        "",
+        "## Objective",
+        f"Prepare the public `faberlang.dev` website for **Faber `v{FABER_VERSION}`** (`{FABER_TAG}`, published `{FABER_PUBLISHED}`).",
+        "",
+        "## First: Read `AGENTS.md`",
+        "Read `AGENTS.md` in the repo root and strictly follow every invariant (pinned vs. rolling versions, top nav limit, never committing generated `/reference/current/` HTML/PDF, preserved machine endpoints, public-repo hygiene).",
+        "",
+        "## Inputs Available Locally",
+        f"- Released `faber` binary (`v{FABER_VERSION}`): `{FABER_BIN}`",
+        f"- Prefetched GitHub Releases JSON (use `--from-json`, no network/GH token needed): `{RELEASES_JSON}`",
+        f"- Required output verdict file path: `{verdict_file}`",
+        "",
+        "## Release Update Checklist",
+        f"1. Run `python3 -B scripts/update-releases.py --from-json {RELEASES_JSON}` to update `site/releases/index.html`, `site/start/index.html`, `site/install.md`, `site/llms.txt`, and `site/.well-known/agent-skills/`.",
+        f"2. Update `site/feed.xml` with a clean Atom entry for Faber `v{FABER_VERSION}` (if not already present) and valid `<updated>` timestamp.",
+        f"3. Review the `v{FABER_VERSION}` release notes below and update any affected prose/docs (`site/llms-full.txt`, `site/agents/*`, `site/language/`, etc.) WITHOUT blindly bumping benchmark/paper version citations that `AGENTS.md` says stay pinned.",
+        "4. Verify locally before finishing:",
+        f"   - `python3 -B scripts/update-releases.py --from-json {RELEASES_JSON} --check`",
+        "   - `python3 -B scripts/build-reference-html-test.py` and `python3 -B scripts/build-reference-compendium-test.py`",
+        f"   - Build `/reference/current/` HTML into a temporary directory outside the repo using `{FABER_BIN}` to confirm `faber explain --export` and the reference generator work cleanly.",
+        "   - Validate `site/sitemap.xml` and `site/feed.xml` parse cleanly as XML.",
+        "   - Confirm `git status` contains NO files under `site/reference/current/`, NO `__pycache__/`, and NO local paths/hostnames.",
+        "5. Do NOT run `git commit`, `git push`, `git tag`, or `gh` commands — the outer workflow handles git push, PR creation, CI checks, merge, deploy tagging, and issue updates.",
+        "",
+        "## Tracking Issue Context",
+        f"**Title:** {issue_title}",
+        "",
+        issue_body[:8000],
+    ]
+    if sub_snippets:
+        sections.extend(["", "## Linked Sub-Issues (Previously Resolved / Tracked)", *sub_snippets])
+    if comment_snippets:
+        sections.extend(["", "## Recent Trusted Issue Comments", *comment_snippets])
+    if feedback:
+        sections.extend([
+            "",
+            "## Repair Round Feedback (Fix These Specific Failures)",
+            feedback[:6000],
+        ])
+    sections.extend([
+        "",
+        f"## Required Output: Write `{verdict_file}`",
+        "Before exiting, write valid JSON to that exact path:",
+        "```json",
+        '{',
+        '  "outcome": "ready" | "blocked" | "needs-human",',
+        '  "summary": "1-3 concise public-safe sentences describing the update or blocker",',
+        '  "blocking_issues": [',
+        '    {',
+        '      "title": "Short imperative bug title (only when outcome is blocked)",',
+        '      "body": "Public-safe bug description, reproduction, error output, and done-when criteria"',
+        '    }',
+        '  ]',
+        '}',
+        "```",
+        "- Use `outcome: \"ready\"` when all updates and local checks pass cleanly.",
+        "- Use `outcome: \"blocked\"` ONLY when you discover a real bug in `faberlang.dev` (e.g., broken generator script, broken layout/template, incompatible `faber explain --export` schema) that should be fixed via a high-priority blocking sub-issue before the site release proceeds.",
+        "- Use `outcome: \"needs-human\"` only if a human decision or missing external credential/asset is required.",
+    ])
+    return "\n".join(sections) + "\n"
+
+
+def invoke_llm_pass(prompt_text: str, verdict_file: Path) -> tuple[dict | None, str, str]:
+    """Run LLM via `run-driver`, enforcing `TOML_BUDGET_S` and trying fallback candidates on quota/driver errors.
+
+    Returns `(parsed_verdict, model_label, error_note)`.
+    """
+    if not RUN_DRIVER or not Path(RUN_DRIVER).is_file():
+        raise RuntimeError(f"RUN_DRIVER not found: {RUN_DRIVER!r}")
+    with tempfile.TemporaryDirectory(prefix="site-release-llm-") as td:
+        tdir = Path(td)
+        full_snapshot = tdir / "snapshot.json"
+        prompt_path = tdir / "prompt.md"
+        actions = tdir / "actions.log"
+        final = tdir / "final.md"
+        usage = tdir / "usage.json"
+        prompt_path.write_text(prompt_text, encoding="utf-8")
+
+        env = scrubbed_env({"PI_TIER": ROLE})
+        res = subprocess.run(
+            ["python3", RUN_DRIVER, "--resolve", ROLE, str(full_snapshot)],
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        if res.returncode != 0:
+            raise RuntimeError(f"run-driver --resolve {ROLE} failed: {(res.stderr or res.stdout).strip()[:300]}")
+
+        budget_s = DEFAULT_LLM_BUDGET_S
+        for line in res.stdout.splitlines():
+            if line.startswith("TOML_BUDGET_S="):
+                try:
+                    budget_s = max(60, int(line.split("=", 1)[1].strip("'\"")))
+                except ValueError:
+                    pass
+
+        snap_data = json.loads(full_snapshot.read_text(encoding="utf-8"))
+        candidates = snap_data.get("candidates") or []
+        trusted_flag = bool(snap_data.get("trusted", True))
+        if not candidates:
+            raise RuntimeError(f"run-driver resolved 0 candidates for {ROLE}")
+
+        last_model = ROLE
+        last_err = ""
+        final_err = Path(f"{final}.error")
+        for idx, cand in enumerate(candidates):
+            model_label = f"{cand.get('route', '')}/{cand.get('model', '')}".strip("/") or ROLE
+            last_model = model_label
+            one_snap = tdir / f"snapshot-{idx}.json"
+            one_snap.write_text(json.dumps({"candidates": [cand], "trusted": trusted_flag}), encoding="utf-8")
+            if verdict_file.exists():
+                verdict_file.unlink()
+            if final_err.exists():
+                final_err.unlink()
+            cand_budget = int(cand.get("budget_s") or budget_s)
+            try:
+                proc = subprocess.run(
+                    ["python3", RUN_DRIVER, str(one_snap), str(prompt_path), str(actions), str(final), str(usage)],
+                    text=True,
+                    env=env,
+                    timeout=max(60, cand_budget),
+                )
+                rc = proc.returncode
+            except subprocess.TimeoutExpired:
+                rc = 124
+                last_err = f"{model_label} timed out after {cand_budget}s"
+                log(last_err)
+                continue
+
+            provider_err = final_err.read_text(encoding="utf-8").strip() if final_err.is_file() else ""
+            verdict = parse_verdict_file(verdict_file)
+            log(f"run-driver candidate [{idx + 1}/{len(candidates)}] {model_label} finished (rc={rc}, verdict={'yes' if verdict else 'no'})")
+            if rc == 0 and not provider_err and verdict is not None:
+                return verdict, model_label, ""
+            if provider_err:
+                last_err = f"{model_label}: {provider_err[:240]}"
+                log(f"provider error on {model_label}; trying next candidate if available: {provider_err[:200]}")
+                continue
+            if rc == 0:
+                return None, model_label, "agent exited cleanly without writing verdict JSON"
+            last_err = f"{model_label} exited rc={rc}"
+            # Non-zero exit (e.g. quota/429): try next fallback candidate if available.
+        return parse_verdict_file(verdict_file), last_model, last_err
+
+
+def is_pr_review_check(name: str) -> bool:
+    return name == "pr-review" or name.endswith("/ pr-review")
+
+
+def poll_pr_checks(pr_num: int, head_sha: str, timeout_s: int = PR_CHECK_WAIT_S) -> tuple[bool, str]:
+    """Wait for `build` and `pr-review` check runs on `head_sha`. Returns `(ok, failure_feedback)`."""
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        data = gh_json("api", f"repos/{REPO}/commits/{head_sha}/check-runs?per_page=100", read_only=True) or {}
+        runs = sorted(data.get("check_runs") or [], key=lambda r: int(r.get("id") or 0))
+        build_run = None
+        review_run = None
+        for r in runs:
+            name = r.get("name") or ""
+            if name == "build":
+                build_run = r
+            elif is_pr_review_check(name):
+                review_run = r
+
+        if build_run and review_run:
+            if build_run.get("status") == "completed" and review_run.get("status") == "completed":
+                failures: list[str] = []
+                if build_run.get("conclusion") != "success":
+                    failures.append(
+                        f"CI `build` check failed (conclusion={build_run.get('conclusion')}, url={build_run.get('html_url')})"
+                    )
+                if review_run.get("conclusion") != "success":
+                    reviews = gh_json("api", f"repos/{REPO}/pulls/{pr_num}/reviews?per_page=30", check=False, read_only=True) or []
+                    trusted_reviews = [
+                        rv for rv in reviews
+                        if isinstance(rv, dict) and rv.get("body") and is_trusted_author(rv)
+                    ]
+                    matching = [rv for rv in trusted_reviews if rv.get("commit_id") == head_sha]
+                    chosen = (matching or trusted_reviews)[-1] if (matching or trusted_reviews) else None
+                    latest_body = str(chosen["body"])[:3000] if chosen else "(no trusted review comment found)"
+                    failures.append(
+                        f"`pr-review` failed (conclusion={review_run.get('conclusion')}):\n{latest_body}"
+                    )
+                if not failures:
+                    return True, ""
+                return False, "\n\n".join(failures)
+        time.sleep(POLL_INTERVAL_S)
+    return False, f"Timed out after {timeout_s}s waiting for `build` and `pr-review` checks on {head_sha[:10]}."
+
+
+def wait_for_deploy_pages(sha: str, timeout_s: int = DEPLOY_WAIT_S) -> tuple[bool, str]:
+    """Wait for a non-PR `deploy-pages.yml` run for `sha` to succeed. Returns `(ok, run_url_or_err)`."""
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        data = gh_json(
+            "api",
+            f"repos/{REPO}/actions/workflows/deploy-pages.yml/runs?head_sha={sha}&per_page=20",
+            read_only=True,
+        ) or {}
+        matching = [
+            run for run in (data.get("workflow_runs") or [])
+            if run.get("head_sha") == sha and run.get("event") != "pull_request"
+        ]
+        if matching:
+            for run in matching:
+                if run.get("status") == "completed" and run.get("conclusion") == "success":
+                    return True, str(run.get("html_url") or "")
+            if any(run.get("status") != "completed" for run in matching):
+                time.sleep(POLL_INTERVAL_S)
+                continue
+            summary = ", ".join(f"{r.get('conclusion')} ({r.get('html_url')})" for r in matching)
+            return False, f"deploy-pages.yml did not succeed for {sha[:10]}: {summary}"
+        time.sleep(POLL_INTERVAL_S)
+    return False, f"Timed out after {timeout_s}s waiting for deploy-pages.yml on {sha[:10]}"
+
+
+def ensure_deploy_tag(version: str, sha: str) -> str:
+    """Create `v{version}` tag pointing to `sha`, or verify an existing tag already points to `sha`."""
+    tag = f"v{version}"
+    existing = gh_json("api", f"repos/{REPO}/git/ref/tags/{tag}", check=False, read_only=True)
+    if isinstance(existing, dict):
+        obj = existing.get("object") or {}
+        existing_sha = str(obj.get("sha") or "")
+        if obj.get("type") == "tag" and existing_sha:
+            tag_obj = gh_json("api", f"repos/{REPO}/git/tags/{existing_sha}", check=False, read_only=True) or {}
+            existing_sha = str((tag_obj.get("object") or {}).get("sha") or existing_sha)
+        if existing_sha:
+            if existing_sha != sha:
+                raise RuntimeError(f"deploy tag {tag} already exists at {existing_sha[:10]}, expected {sha[:10]}")
+            return tag
+    gh_api_write("POST", f"repos/{REPO}/git/refs", {"ref": f"refs/tags/{tag}", "sha": sha})
+    log(f"created deploy tag {tag} -> {sha[:10]}")
+    return tag
+
+
+def close_stale_release_prs(version: str, keep_pr: int | None = None) -> None:
+    prefix = f"site-release/v{version}"
+    prs = gh_json("api", f"repos/{REPO}/pulls?state=open&per_page=30", check=False, read_only=True) or []
+    for pr in prs:
+        ref = ((pr.get("head") or {}).get("ref") or "")
+        num = int(pr["number"])
+        if ref.startswith(prefix) and num != keep_pr:
+            gh_api_write("PATCH", f"repos/{REPO}/pulls/{num}", {"state": "closed"})
+            log(f"closed stale PR #{num} ({ref})")
+
+
+def create_blocking_sub_issues(parent_num: int, blockers: list[dict], existing_sub_issues: list[dict]) -> list[int]:
+    existing_titles = {str(s.get("title") or "").strip().lower(): int(s["number"]) for s in existing_sub_issues if s.get("state") == "open"}
+    linked_nums: list[int] = []
+    for item in blockers[:MAX_BLOCKING_ISSUES]:
+        title = item["title"]
+        tl = title.lower()
+        if tl in existing_titles:
+            linked_nums.append(existing_titles[tl])
+            continue
+        body = (
+            f"{item['body']}\n\n"
+            f"_Blocking sub-issue of #{parent_num} (`Faber v{FABER_VERSION}` site release)._"
+        )
+        created = gh_api_write("POST", f"repos/{REPO}/issues", {
+            "title": title,
+            "body": sanitize_public_text(body),
+            "labels": BLOCKER_LABELS,
+        })
+        if isinstance(created, dict) and "id" in created and "number" in created:
+            attach_sub_issue(parent_num, int(created["id"]))
+            linked_nums.append(int(created["number"]))
+            log(f"created and attached blocking sub-issue #{created['number']} to #{parent_num}")
+    return linked_nums
+
+
+def configure_git_identity() -> None:
+    git("config", "user.name", "faber-romanus-agents[bot]")
+    git("config", "user.email", "faber-romanus-agents[bot]@users.noreply.github.com")
+
+
+def commit_and_push_branch(branch: str, commit_msg: str, *, create_branch: bool) -> str:
+    configure_git_identity()
+    if create_branch:
+        git("checkout", "-B", branch)
+    git("add", "-A")
+    git("commit", "-m", commit_msg)
+    sha = git("rev-parse", "HEAD").strip()
+    git("push", "-u", "origin", branch, auth=True)
+    return sha
+
+
+def finish_blocked(summary: str, blocker_nums: list[int], model_label: str) -> int:
+    refs = ", ".join(f"#{n}" for n in blocker_nums)
+    run_link = f" · [run]({RUN_URL})" if RUN_URL else ""
+    body = (
+        f"<!-- site-release-report status:blocked version:{FABER_VERSION} -->\n"
+        f"### Site Release `v{FABER_VERSION}` — **BLOCKED**\n\n"
+        f"{summary or 'Found blocking issue(s) that must be resolved before deploying.'}\n\n"
+        f"**Blocking sub-issue(s):** {refs}\n\n"
+        f"Leaving this tracking issue open; `needs:site-release` will automatically re-trigger once all blocking sub-issues are closed.\n\n"
+        f"_Model: `{model_label}`{run_link}_"
+    )
+    comment_issue(ISSUE, body)
+    delete_label(ISSUE, TRIGGER_LABEL)
+    log(f"marked #{ISSUE} blocked on {refs}")
+    return 0
+
+
+def finish_needs_human(summary: str, model_label: str) -> int:
+    run_link = f" · [run]({RUN_URL})" if RUN_URL else ""
+    body = (
+        f"<!-- site-release-report status:needs-human version:{FABER_VERSION} -->\n"
+        f"### Site Release `v{FABER_VERSION}` — **NEEDS HUMAN**\n\n"
+        f"{summary or 'Site release could not complete automatically and requires operator review.'}\n\n"
+        f"_Model: `{model_label}`{run_link}_"
+    )
+    comment_issue(ISSUE, body)
+    delete_label(ISSUE, TRIGGER_LABEL)
+    add_labels(ISSUE, ["needs:human"])
+    log(f"flagged #{ISSUE} needs:human")
+    return 0
+
+
+def finish_done(summary: str, *, pr_url: str, merge_sha: str, tag: str, deploy_url: str, model_label: str) -> int:
+    run_link = f" · [run]({RUN_URL})" if RUN_URL else ""
+    details = [
+        f"- **Release:** `Faber v{FABER_VERSION}` (`{FABER_TAG}`)",
+        f"- **Commit:** `{merge_sha[:10]}`",
+        f"- **Deploy Tag:** `{tag}`",
+    ]
+    if pr_url:
+        details.append(f"- **PR:** {pr_url}")
+    if deploy_url:
+        details.append(f"- **Pages Deploy:** {deploy_url}")
+    body = (
+        f"<!-- site-release-report status:done version:{FABER_VERSION} sha:{merge_sha} tag:{tag} -->\n"
+        f"### Site Release `v{FABER_VERSION}` — **DEPLOYED**\n\n"
+        f"{summary or f'Updated and deployed faberlang.dev for Faber v{FABER_VERSION}.'}\n\n"
+        + "\n".join(details)
+        + f"\n\n_Model: `{model_label}`{run_link}_"
+    )
+    comment_issue(ISSUE, body)
+    delete_label(ISSUE, TRIGGER_LABEL)
+    close_issue(ISSUE)
+    log(f"completed and closed #{ISSUE} (tag={tag}, sha={merge_sha[:10]})")
+    return 0
+
+
+def main() -> int:
+    if ISSUE <= 0:
+        raise SystemExit("ISSUE must be a positive issue number")
+    if not FABER_VERSION:
+        raise SystemExit("FABER_VERSION is required")
+
+    issue = gh_json("api", f"repos/{REPO}/issues/{ISSUE}", read_only=True)
+    if not isinstance(issue, dict) or issue.get("state") != "open" or "pull_request" in issue:
+        log(f"#{ISSUE} is not an open issue; skipping")
+        return 0
+
+    sub_issues = list_sub_issues(ISSUE)
+    open_subs = [s for s in sub_issues if s.get("state") == "open"]
+    if open_subs:
+        refs = ", ".join(f"#{s['number']}" for s in open_subs)
+        comment_issue(
+            ISSUE,
+            f"<!-- site-release-report status:waiting-blockers version:{FABER_VERSION} -->\n"
+            f"Still waiting on open blocking sub-issue(s): {refs}. Removed `{TRIGGER_LABEL}` until they close.",
+        )
+        delete_label(ISSUE, TRIGGER_LABEL)
+        log(f"#{ISSUE} still blocked by open sub-issues: {refs}")
+        return 0
+
+    comments = gh_json("api", f"repos/{REPO}/issues/{ISSUE}/comments?per_page=50", check=False, read_only=True) or []
+    verdict_file = Path(tempfile.gettempdir()) / f"site-release-verdict-{ISSUE}-{RUN_ID or 'local'}.json"
+
+    prompt = build_llm_prompt(
+        issue_title=str(issue.get("title") or ""),
+        issue_body=str(issue.get("body") or ""),
+        comments=comments if isinstance(comments, list) else [],
+        sub_issues=sub_issues,
+        verdict_file=str(verdict_file),
+    )
+    verdict, model_label, llm_err = invoke_llm_pass(prompt, verdict_file)
+    if verdict is None:
+        detail = f" ({llm_err})" if llm_err else ""
+        return finish_needs_human(
+            f"The site-release agent exited without writing a valid structured verdict JSON{detail}.",
+            model_label,
+        )
+
+    summary = verdict.get("summary") or ""
+
+    if verdict["outcome"] == "blocked":
+        if not verdict["blocking_issues"]:
+            return finish_needs_human(
+                f"Agent reported `blocked` without specifying any blocking sub-issue(s): {summary}",
+                model_label,
+            )
+        blocker_nums = create_blocking_sub_issues(ISSUE, verdict["blocking_issues"], sub_issues)
+        return finish_blocked(summary, blocker_nums, model_label)
+
+    if verdict["outcome"] == "needs-human":
+        return finish_needs_human(summary, model_label)
+
+    # Outcome == "ready": verify deterministic gates (allowing 1 bounded repair round).
+    gate_failures = run_deterministic_gates(RELEASES_JSON, FABER_BIN)
+    fix_round = 0
+    while gate_failures and fix_round < MAX_FIX_ROUNDS:
+        fix_round += 1
+        log(f"local gate failures ({len(gate_failures)}); running fix round {fix_round}/{MAX_FIX_ROUNDS}")
+        repair_prompt = build_llm_prompt(
+            issue_title=str(issue.get("title") or ""),
+            issue_body=str(issue.get("body") or ""),
+            comments=comments if isinstance(comments, list) else [],
+            sub_issues=sub_issues,
+            verdict_file=str(verdict_file),
+            feedback="Deterministic verification gates failed:\n" + "\n".join(f"- {f}" for f in gate_failures),
+        )
+        repair_verdict, model_label, _ = invoke_llm_pass(repair_prompt, verdict_file)
+        if repair_verdict:
+            if repair_verdict.get("summary"):
+                summary = repair_verdict["summary"]
+            if repair_verdict["outcome"] == "blocked" and repair_verdict["blocking_issues"]:
+                blocker_nums = create_blocking_sub_issues(ISSUE, repair_verdict["blocking_issues"], sub_issues)
+                return finish_blocked(summary, blocker_nums, model_label)
+            if repair_verdict["outcome"] == "needs-human":
+                return finish_needs_human(summary, model_label)
+        gate_failures = run_deterministic_gates(RELEASES_JSON, FABER_BIN)
+
+    if gate_failures:
+        return finish_needs_human(
+            "Local verification gates failed after repair round:\n" + "\n".join(f"- {f}" for f in gate_failures),
+            model_label,
+        )
+
+    has_changes = bool(git("status", "--porcelain").strip())
+    pr_url = ""
+    if not has_changes:
+        merge_sha = git("rev-parse", "HEAD").strip()
+        tag = ensure_deploy_tag(FABER_VERSION, merge_sha)
+        ok_deploy, deploy_info = wait_for_deploy_pages(merge_sha)
+        if not ok_deploy:
+            return finish_needs_human(f"Tag `{tag}` verified at `{merge_sha[:10]}` but Pages deploy failed: {deploy_info}", model_label)
+        return finish_done(
+            summary,
+            pr_url="",
+            merge_sha=merge_sha,
+            tag=tag,
+            deploy_url=deploy_info,
+            model_label=model_label,
+        )
+
+    # Changes exist: push branch, open PR, verify CI + PR review (with 1 fix round), squash-merge, tag, verify deploy.
+    branch = f"site-release/v{FABER_VERSION}-{RUN_ID or ISSUE}"
+    head_sha = commit_and_push_branch(branch, f"Release site for Faber v{FABER_VERSION} (#{ISSUE})", create_branch=True)
+    close_stale_release_prs(FABER_VERSION)
+    pr = gh_api_write("POST", f"repos/{REPO}/pulls", {
+        "title": f"chore(release): update site for Faber v{FABER_VERSION}",
+        "head": branch,
+        "base": "main",
+        "body": sanitize_public_text(
+            f"Automated site release update for **Faber `v{FABER_VERSION}`** (`{FABER_TAG}`).\n\n"
+            f"{summary}\n\n"
+            f"Refs #{ISSUE}"
+        ),
+    }) or {}
+    pr_num = int(pr["number"])
+    pr_url = str(pr.get("html_url") or "")
+    log(f"opened PR #{pr_num} ({branch} @ {head_sha[:10]})")
+
+    ok_checks, check_feedback = poll_pr_checks(pr_num, head_sha)
+    if not ok_checks and fix_round < MAX_FIX_ROUNDS:
+        fix_round += 1
+        log(f"PR #{pr_num} checks failed; running repair round {fix_round}/{MAX_FIX_ROUNDS}")
+        repair_prompt = build_llm_prompt(
+            issue_title=str(issue.get("title") or ""),
+            issue_body=str(issue.get("body") or ""),
+            comments=comments if isinstance(comments, list) else [],
+            sub_issues=sub_issues,
+            verdict_file=str(verdict_file),
+            feedback=f"PR #{pr_num} checks failed:\n{check_feedback}",
+        )
+        repair_verdict, model_label, _ = invoke_llm_pass(repair_prompt, verdict_file)
+        if repair_verdict:
+            if repair_verdict.get("summary"):
+                summary = repair_verdict["summary"]
+            if repair_verdict["outcome"] == "blocked" and repair_verdict["blocking_issues"]:
+                gh_api_write("PATCH", f"repos/{REPO}/pulls/{pr_num}", {"state": "closed"})
+                blocker_nums = create_blocking_sub_issues(ISSUE, repair_verdict["blocking_issues"], sub_issues)
+                return finish_blocked(summary, blocker_nums, model_label)
+            if repair_verdict["outcome"] == "needs-human":
+                return finish_needs_human(f"PR #{pr_num}: {summary}", model_label)
+        post_fix_gates = run_deterministic_gates(RELEASES_JSON, FABER_BIN)
+        if post_fix_gates:
+            return finish_needs_human(
+                f"PR #{pr_num} repair failed local verification:\n" + "\n".join(f"- {f}" for f in post_fix_gates),
+                model_label,
+            )
+        if git("status", "--porcelain").strip():
+            head_sha = commit_and_push_branch(branch, f"Address PR #{pr_num} review feedback for Faber v{FABER_VERSION}", create_branch=False)
+            ok_checks, check_feedback = poll_pr_checks(pr_num, head_sha)
+
+    if not ok_checks:
+        return finish_needs_human(f"PR #{pr_num} ({pr_url}) did not pass required checks:\n\n{check_feedback}", model_label)
+
+    merge_resp = gh_api_write("PUT", f"repos/{REPO}/pulls/{pr_num}/merge", {
+        "merge_method": "squash",
+        "sha": head_sha,
+        "commit_title": f"chore(release): update site for Faber v{FABER_VERSION} (#{pr_num})",
+    }) or {}
+    merge_sha = str(merge_resp.get("sha") or "")
+    if not merge_sha:
+        raise RuntimeError(f"squash-merge of PR #{pr_num} returned no merge sha")
+    log(f"squash-merged PR #{pr_num} -> {merge_sha[:10]}")
+    gh("api", "-X", "DELETE", f"repos/{REPO}/git/refs/heads/{quote(branch, safe='/')}", check=False)
+
+    tag = ensure_deploy_tag(FABER_VERSION, merge_sha)
+    ok_deploy, deploy_info = wait_for_deploy_pages(merge_sha)
+    if not ok_deploy:
+        return finish_needs_human(
+            f"PR #{pr_num} merged ({merge_sha[:10]}) and tagged `{tag}`, but Pages deploy did not succeed: {deploy_info}",
+            model_label,
+        )
+    return finish_done(
+        summary,
+        pr_url=pr_url,
+        merge_sha=merge_sha,
+        tag=tag,
+        deploy_url=deploy_info,
+        model_label=model_label,
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())
