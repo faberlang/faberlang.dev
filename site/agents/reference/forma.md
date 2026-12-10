@@ -2,7 +2,7 @@
 
 Captured backtick templates for bound payloads.
 
-**Term** `forma` · **Section** LITERALS
+**Term** `forma` · **Kind** `literal` · **Category** `literal`
 
 ## Syntax
 
@@ -10,25 +10,53 @@ Captured backtick templates for bound payloads.
 `template`(args)
 ```
 
-## What this teaches
+## Model
 
-- backtick template syntax `template`(args) — captures template text and parameters into the builtin `forma` class
-- indexed placeholders `§0` — an indexed hole selects its argument and may repeat with one value
-- templates without holes for static text
+Applying a template to arguments can mean two different things. A string
+literal, `"n=§"(3)`, *renders*: it substitutes the arguments and
+yields a `string`. A backtick template, ``where id = §`(id)`,
+*captures*: it keeps the template and its arguments apart as a pair
+⟨ τ, (v_1, …, v_n) ⟩ of the built-in `forma` type,
+and never builds the joined text. The pair has two fields,
+`template`, which still contains the `§` holes, and
+`params`, the list of bound values. That separation is the point: a
+consumer such as a query runner receives the shape and the values on different
+channels, so a value can never be mistaken for text. Indexed holes stay
+indexed in `template` (`§0`), and a template without holes is
+just static text.
 
-## Common mistakes
+## Recommended Patterns
 
-- Expecting template application to render the string inline — \`...\`(args) captures into a forma class, it does not interpolate into a string.
+  - Use a backtick template for text that a downstream consumer will bind,
+        such as a query, and pass the `forma` on.
+  - Read the pieces with `q.template` and `q.params`.
+  - Use an ordinary `"..."` template whenever you want the finished
+        string.
 
-## Expected output
+## Common Mistakes
 
-```
-Raw template text lines showing preserved § holes.
+  - **Expecting rendered text (`E0900`):**
+        `let string q ← `where id = §`(id)` is refused; the result is a
+        `forma`, not a `string`.
+  - **Miscounting arguments (`E0756`):** the hole count and the
+        argument count must agree.
+  - **Reading a field that is not there (`E0548`):**
+        `forma` has `template` and `params` only;
+        `q.args` is unknown.
+  - **Using an unknown or unfilled label (`E0776`,
+        `E0769`):** a labeled actual must match a named hole.
+
+## Grammar
+
+```ebnf
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let string tenantId ← "tenant-42"
     let string plan ← "pro"
@@ -38,14 +66,14 @@ main {
         where tenant_id = §
           and plan = §
     `(tenantId, plan)
-    print q.template
+    console.out ⇇ "§\n"(q.template)
     let forma indexed ← `where tenant_id = §0 or parent_tenant_id = §0`(tenantId)
-    print indexed.template
+    console.out ⇇ "§\n"(indexed.template)
     let forma bare ← `select 1`
-    print bare.template
+    console.out ⇇ "§\n"(bare.template)
 }
 ```
 
-See also: [`format`](format.md), [`string (type)`](string (type).md).
+See also: [`format`](format.md), [`string (type)`](string-type.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

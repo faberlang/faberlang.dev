@@ -20,7 +20,7 @@ faber_section ::= FABER_MARKER NEWLINE program
 # [005] faber_test_section
 faber_test_section ::= FABER_TEST_MARKER NEWLINE statement*
 # [006] file_section
-file_section ::= stream_section | sexp_ir_section
+file_section ::= stream_section | sexp_ir_section | latex_explain_section | lean_section
 # [007] stream_section
 stream_section ::= STREAM_MARKER NEWLINE STREAM_LINES
 # [008] program
@@ -118,7 +118,7 @@ call_size_arg ::= NATURAL dimension_tail? | IDENTIFIER dimension_tail | spelled_
 # [054] dimension_tail
 dimension_tail ::= ('/' NATURAL)+ (('+' | '-') NATURAL)* | (('+' | '-') NATURAL)+
 # [055] parameter
-parameter ::= 'rest'? 'axis'? type_annotation name_slot 'optional'? ('as' IDENTIFIER)? ('coalesce' expression)?
+parameter ::= 'rest'? 'axis'? type_annotation name_slot ('as' IDENTIFIER)? ('coalesce' expression)?
 # [056] func_modifier
 func_modifier ::= 'args' IDENTIFIER | 'errors' IDENTIFIER | 'exit' (IDENTIFIER | NATURAL) | 'static' | 'readonly' | 'throws' | 'options' IDENTIFIER | 'pure'
 # [057] callable_purity
@@ -196,7 +196,7 @@ faber_diagnostic_target ::= IDENTIFIER ('-' IDENTIFIER)*
 # [093] radix_annotation
 radix_annotation ::= '@' 'radix' radix_directive NEWLINE
 # [094] radix_directive
-radix_directive ::= 'lane' STRING | 'backward' STRING | 'contract' STRING | 'type' IDENTIFIER 'in' concrete_type+
+radix_directive ::= 'lane' STRING | 'backward' STRING | 'contract' STRING | 'type' IDENTIFIER 'mut' concrete_type+
 # [095] ad_annotation
 ad_annotation ::= '@' 'answer' ASCII_STRING NEWLINE
 # [096] nondum_annotation
@@ -434,7 +434,7 @@ inc_dec_stmt ::= place ('↑' | '↓')
 # [212] place
 place ::= call_expr
 # [213] ternary
-ternary ::= aut_expr ('✓' expression '✗' aut_expr)?
+ternary ::= 'when' aut_expr 'then' expression 'else' ternary | aut_expr ('✓' expression '✗' ternary)?
 # [214] aut_expr
 aut_expr ::= et_expr (('or') et_expr)*
 # [215] et_expr
@@ -442,7 +442,7 @@ et_expr ::= equality (('and') equality)*
 # [216] equality
 equality ::= comparison equality_tail*
 # [217] equality_tail
-equality_tail ::= ('≡' | '≢' | '≅' | '≇' | '≈' | '≉') comparison | ('is' | 'not' 'is') type_annotation
+equality_tail ::= ('≡' | '≢' | '≅' | '≇' | '≈' | '≉') comparison | ('⊨' | '⊭') type_annotation
 # [218] comparison
 comparison ::= format_expr (('≺' | '≻' | '≼' | '≽' | '∈' | '∉' | '⊂' | '⊆' | '⊃' | '⊇' | '⊏' | '⊑' | '⊐' | '⊒') format_expr)*
 # [219] format_expr
@@ -464,13 +464,13 @@ additive_expr ::= multiplicative_expr (('+' | '-' | '⊔' | '⊓') multiplicativ
 # [227] multiplicative_expr
 multiplicative_expr ::= vel_expr (('*' | '/' | '÷' | '%' | '⋅' | '×' | '⊗' | '⊙' | '⊘') vel_expr)*
 # [228] vel_expr
-vel_expr ::= unary_expr ('coalesce' 'each'? vel_rhs)*
+vel_expr ::= unary_expr (('coalesce' | '⁇') 'each'? vel_rhs)*
 # [229] vel_rhs
 vel_rhs ::= unary_expr vel_range_tail?
 # [230] vel_range_tail
 vel_range_tail ::= ('‥' | '…') unary_expr ('step' unary_expr)?
 # [231] unary_expr
-unary_expr ::= ('-' | '¬' | 'not' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
 # [232] rounding_expr
 rounding_expr ::= '⌊' expression ('⌋' | '⌉') | '⌈' expression '⌉'
 # [233] gradient_expr
@@ -500,9 +500,9 @@ transpose_suffix ::= '⊺'
 # [245] imaginary_suffix
 imaginary_suffix ::= 'ⅈ'
 # [246] optional_suffix
-optional_suffix ::= '?.' IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
+optional_suffix ::= '?' IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
 # [247] non_null_suffix
-non_null_suffix ::= '!.' IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
+non_null_suffix ::= '!' IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
 # [248] argument_list
 argument_list ::= (argument (',' argument)*)?
 # [249] argument
@@ -534,7 +534,7 @@ json_literal ::= '{' (json_member (',' json_member)*)? '}'
 # [262] json_member
 json_member ::= STRING ':' json_value
 # [263] typed_constructor
-typed_constructor ::= type_annotation '{' field_list? '}' construction_source? | hole_type '{' field_list? '}' construction_source? | type_annotation json_literal | hole_type json_literal | '{' field_list '}' construction_source? | type_annotation '[' array_element_list? ']'
+typed_constructor ::= (type_annotation | hole_type) ('{' field_list? '}' construction_source? | json_literal) | '{' field_list '}' construction_source? | type_annotation '[' array_element_list? ']'
 # [264] field_list
 field_list ::= field_init (',' field_init)*
 # [265] field_init
@@ -598,7 +598,7 @@ sort_direction ::= 'asc' | 'desc' | IDENTIFIER
 # [294] sort_body
 sort_body ::= ('let' | 'mut') IDENTIFIER (block_stmt | '∴' expression)
 # [295] filum_clause
-filum_clause ::= 'thread' ('lane' | 'group')
+filum_clause ::= 'thread' ('lane' | 'group' | 'ordered')
 # [296] capta_expr
 capta_expr ::= 'trap' block_stmt
 # [297] object_pattern
@@ -631,71 +631,85 @@ fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause? ('while' expression)?
 fac_modifier ::= 'all' | 'batch' | 'device' | 'eligible' | 'pure' | 'readonly' | 'static'
 # [311] sexp_ir_section
 sexp_ir_section ::= (SEXP_HIR_MARKER | SEXP_MIR_MARKER | SEXP_KIR_MARKER) NEWLINE SEXP_IR_LINES
-# [312] IDENTIFIER
+# [312] latex_explain_section
+latex_explain_section ::= LATEX_EXPLAIN_MARKER NEWLINE LATEX_EXPLAIN_LINES
+# [313] lean_section
+lean_section ::= (LEAN_MODEL_MARKER | LEAN_PROOF_MARKER) NEWLINE LEAN_LINES
+# [314] IDENTIFIER
 IDENTIFIER ::=
-# [313] MATH_WORD
+# [315] MATH_WORD
 MATH_WORD ::=
-# [314] NUMBER
+# [316] NUMBER
 NUMBER ::=
-# [315] NATURAL
+# [317] NATURAL
 NATURAL ::=
-# [316] STRING
+# [318] STRING
 STRING ::=
-# [317] ASCII_STRING
+# [319] ASCII_STRING
 ASCII_STRING ::=
-# [318] BACKTICK_STRING
+# [320] BACKTICK_STRING
 BACKTICK_STRING ::=
-# [319] OCTETI_STRING
+# [321] OCTETI_STRING
 OCTETI_STRING ::=
-# [320] REGEX_TYPE_WORD
+# [322] REGEX_TYPE_WORD
 REGEX_TYPE_WORD ::=
-# [321] REGEX_BODY
+# [323] REGEX_BODY
 REGEX_BODY ::=
-# [322] NEWLINE
+# [324] NEWLINE
 NEWLINE ::=
-# [323] WIDTH_MARKER
+# [325] WIDTH_MARKER
 WIDTH_MARKER ::=
-# [324] COMPLEX_WIDTH_SUGAR
+# [326] COMPLEX_WIDTH_SUGAR
 COMPLEX_WIDTH_SUGAR ::=
-# [325] LISTA_WIDTH_SUGAR
+# [327] LISTA_WIDTH_SUGAR
 LISTA_WIDTH_SUGAR ::=
-# [326] TENSOR_WIDTH_SUGAR
+# [328] TENSOR_WIDTH_SUGAR
 TENSOR_WIDTH_SUGAR ::=
-# [327] SPARSA_WIDTH_SUGAR
+# [329] SPARSA_WIDTH_SUGAR
 SPARSA_WIDTH_SUGAR ::=
-# [328] VECTOR_WIDTH_SUGAR
+# [330] VECTOR_WIDTH_SUGAR
 VECTOR_WIDTH_SUGAR ::=
-# [329] MATRIX_WIDTH_SUGAR
+# [331] MATRIX_WIDTH_SUGAR
 MATRIX_WIDTH_SUGAR ::=
-# [330] FRONTMATTER_DELIMITER
+# [332] FRONTMATTER_DELIMITER
 FRONTMATTER_DELIMITER ::=
-# [331] TOML_LINES
+# [333] TOML_LINES
 TOML_LINES ::=
-# [332] TOML_MARKER
+# [334] TOML_MARKER
 TOML_MARKER ::=
-# [333] FABER_MARKER
+# [335] FABER_MARKER
 FABER_MARKER ::=
-# [334] FABER_TEST_MARKER
+# [336] FABER_TEST_MARKER
 FABER_TEST_MARKER ::=
-# [335] STREAM_MARKER
+# [337] STREAM_MARKER
 STREAM_MARKER ::=
-# [336] STREAM_LINES
+# [338] STREAM_LINES
 STREAM_LINES ::=
-# [337] SEXP_HIR_MARKER
+# [339] LATEX_EXPLAIN_MARKER
+LATEX_EXPLAIN_MARKER ::=
+# [340] LATEX_EXPLAIN_LINES
+LATEX_EXPLAIN_LINES ::=
+# [341] SEXP_HIR_MARKER
 SEXP_HIR_MARKER ::=
-# [338] SEXP_MIR_MARKER
+# [342] SEXP_MIR_MARKER
 SEXP_MIR_MARKER ::=
-# [339] SEXP_KIR_MARKER
+# [343] SEXP_KIR_MARKER
 SEXP_KIR_MARKER ::=
-# [340] SEXP_IR_LINES
+# [344] SEXP_IR_LINES
 SEXP_IR_LINES ::=
-# [341] ANNOTATION_NAME
+# [345] LEAN_MODEL_MARKER
+LEAN_MODEL_MARKER ::=
+# [346] LEAN_PROOF_MARKER
+LEAN_PROOF_MARKER ::=
+# [347] LEAN_LINES
+LEAN_LINES ::=
+# [348] ANNOTATION_NAME
 ANNOTATION_NAME ::=
-# [342] ANNOTATION_FIELD_NAME
+# [349] ANNOTATION_FIELD_NAME
 ANNOTATION_FIELD_NAME ::=
-# [343] NON_NEWLINE_TOKEN
+# [350] NON_NEWLINE_TOKEN
 NON_NEWLINE_TOKEN ::=
-# [344] NO_NEWLINE
+# [351] NO_NEWLINE
 NO_NEWLINE ::=
 ```
 

@@ -2,7 +2,7 @@
 
 Declares that a type implements one or more `interface` contracts.
 
-**Term** `implements` · **Section** KEYWORDS
+**Term** `implements` · **Kind** `keyword` · **Category** `class`
 
 ## Syntax
 
@@ -10,30 +10,46 @@ Declares that a type implements one or more `interface` contracts.
 class <name> implements <interface-list> <block>
 ```
 
-## What this teaches
+## Model
 
-- Declares that a type implements one or more interface contracts.
-- Related keywords: class, interface
+`implements` is a declared relation between a class C and a contract
+I, written C <: I. It is nominal: nothing is inferred from the shape of
+C. Declaring it obliges the class to provide every method of I at the same
+signature, and the checker verifies that obligation at the class, not at the
+use site. Contracts add behaviour; they do not add inheritance, and a class has
+no parent.
 
-## Common mistakes
+## Recommended Patterns
 
-- Declaring `class implements Implendum` without implementing all required methods — every method signature in the interface must have a body in the class.
+  - List the contract after the class name:
+        `class Civis implements Nominatum { ... }`.
+  - Implement several contracts with commas:
+        `implements A, B`.
+  - Match each method exactly: the same name, parameter types and result
+        type as the interface declares.
+
+## Common Mistakes
+
+  - **Leaving a required method out, or changing its signature
+        (`E0895` / `E0893`):** every signature in the interface
+        must have a matching body in the class.
+  - **Naming a contract that does not exist (`E0528`).**
+  - **Looking for inheritance (`E0329`):**
+        `class C extends B` is not syntax; share behaviour through an
+        interface and composition.
 
 ## Grammar
 
-```
-genusDecl :← 'genus' ident 'implet' ident '{' methodDecl* '}'
-```
-
-## Expected output
-
-```
-implet.expected — Aurelia from implendum plenum().
+```ebnf
+genus_decl ::= 'class' IDENTIFIER generic_params? ('implements' contract_ref ((',' | '∩') contract_ref)*)? '{' genus_member* '}'
+contract_ref ::= IDENTIFIER ('<' type_annotation (',' type_annotation)* '>')?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 interface Nominatum {
     fn plenum() → string
 }
@@ -42,14 +58,13 @@ class Civis implements Nominatum {
     mut string nomen
 
     fn plenum() → string {
-        # satisfies interface requirement
         return "§"(self.nomen)
     }
 }
 
 main {
     let Civis civis ← Civis { nomen = "Aurelia" }
-    print civis.plenum()
+    console.out ⇇ "§\n"(civis.plenum())
 }
 ```
 

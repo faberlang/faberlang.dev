@@ -2,7 +2,7 @@
 
 Built-in ordered list type: literals, indexed access, and the collection method surface.
 
-**Term** `list` · **Section** KEYWORDS · **Also** `array`
+**Term** `list` · **Kind** `keyword` · **Category** `list` · **Also** `array`, `join`, `remove_at`
 
 ## Syntax
 
@@ -10,35 +10,55 @@ Built-in ordered list type: literals, indexed access, and the collection method 
 list<T> | [<element>, …] | xs.append(x) | xs.length() | xs[i] | xs.slice(from, to)
 ```
 
-## What this teaches
+## Model
 
-- list literal syntax — `[elem, ...]` with typed empty collections using `empty`
-- the `spread` operator — splicing one list into another literal
-- basic access: `longitudo()` and indexed reads via `[n]`
-- the full method surface: length() / is_empty()          size queries get(i) / at(i)                 checked element read first() / last()               bounded reads as T ∪ none slice(from, to)                sub-list contains(x) / position(x)      membership queries append(x) / extend(xs)         growth insert(i, x) / swap(i, j)      in-place checked edits remove_first() / remove_last() removal sort() / sorted() / reverse()  ordering filter(f) / map(f) / reduce(f, seed)  bulk transforms find(f) / any(f) / all(f)      predicate queries sum() / join(sep)              reductions
+`list<T>` (Latin `lista<T>`) is a finite sequence: a function
+i ↦ x_i from the positions {0, 1, …, n-1} into T. Order and
+repeated values are part of the value, `length()` is n, and
+`xs[i]` is defined only for 0 ≤ i < n; outside that domain the run
+ends. An unbounded list is an aliasing container: `mut b ← a` shares the
+storage with `a`, while `copy a` makes an independent list. The
+literal `[a, b, c]` builds a list, and `spread` splices another
+list into it.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using empty without an explicit type annotation — empty requires a declared collection type like list<T>.
-- Writing len(xs) or xs.size() — the length method is `xs.length()`
-- Reaching for array indexing on a `set` — a set has no index; use `has(x)`
+  - Give the destination its type: `let list<int> xs ← [1, 2, 3]`,
+        or `let list<int> v ← empty` for an empty list.
+  - Choose the read by what a missing position means: `xs[i]` when
+        the index is known to be valid, `xs.get(i)` for
+        `T ∪ none`, `xs.at(i)` to report on the error channel.
+  - Declare the list `mut` before calling `append`,
+        `insert`, `remove_first` and the other mutators.
+
+## Common Mistakes
+
+  - **Leaving the element type unknown (`E1339`,
+        `E1371`):** `let _ xs ← empty` and
+        `let _ xs ← []` give the compiler nothing to infer from.
+  - **Mutating a `let` list (`E1503`):**
+        `xs.append(3)` needs `mut xs`.
+  - **Using another language's names (`E0547`,
+        `E0535`):** `xs.size()` and `xs.remove_at(0)` are
+        unknown methods, and `xs.length` without parentheses is refused
+        because `length` is a method.
+  - **Reading past the end:** `xs[5]` on a three-element list
+        ends the run; use `get` or `at` when the index is not
+        proven.
 
 ## Grammar
 
-```
-listDecl :← ('varia' | 'sit') 'lista<' type '>' ident '←' expr
-listLit  :← '[' (expr | sparge)* ']'
-```
-
-## Expected output
-
-```
-Scalar longitudo() and indexed accipe only (lista.expected).
+```ebnf
+array_literal ::= '[' array_element_list? ']'
+qualified_type ::= type_head ('.' IDENTIFIER)*
+type_arguments ::= '<' type_argument (',' type_argument)* '>'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let list<int> vacuares ← empty
     let _ numeri ← [1, 2, 3, 4, 5]
@@ -49,23 +69,23 @@ main {
     let list<int> secundum ← [4, 5, 6]
     let _ coniuncta ← [spread primum, spread secundum]
     let _ aucta ← [0, spread primum, 99]
-    print vacuares.length()
-    print numeri.length()
-    print numeri[0]
-    print numeri[4]
-    print nomina.length()
-    print nomina[1]
-    print vexilla[0]
-    print vexilla[2]
-    print matrix.length()
-    print matrix[1][0]
-    print coniuncta.length()
-    print aucta.length()
-    print aucta[0]
-    print aucta[4]
+    console.out ⇇ "§\n"(vacuares.length())
+    console.out ⇇ "§\n"(numeri.length())
+    console.out ⇇ "§\n"(numeri[0])
+    console.out ⇇ "§\n"(numeri[4])
+    console.out ⇇ "§\n"(nomina.length())
+    console.out ⇇ "§\n"(nomina[1])
+    console.out ⇇ "§\n"(vexilla[0])
+    console.out ⇇ "§\n"(vexilla[2])
+    console.out ⇇ "§\n"(matrix.length())
+    console.out ⇇ "§\n"(matrix[1][0])
+    console.out ⇇ "§\n"(coniuncta.length())
+    console.out ⇇ "§\n"(aucta.length())
+    console.out ⇇ "§\n"(aucta[0])
+    console.out ⇇ "§\n"(aucta[4])
 }
 ```
 
-See also: [`map`](map.md), [`set`](set.md), [`∷`](∷.md), [`for`](for.md).
+See also: [`map`](map.md), [`set`](set.md), [`∷`](ascription.md), [`for`](for.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

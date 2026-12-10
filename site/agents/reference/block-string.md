@@ -2,7 +2,7 @@
 
 Block `string` literals with embedded quotes and newlines.
 
-**Term** `block-string` · **Section** TYPES · **Also** `«...»`
+**Term** `block-string` · **Kind** `type` · **Category** `literal` · **Also** `«...»`
 
 ## Syntax
 
@@ -10,39 +10,62 @@ Block `string` literals with embedded quotes and newlines.
 «<text>»
 ```
 
-## What this teaches
+## Model
 
-- block string literals with `«...»` — embed quotes and newlines without escaping
-- multiline content in a single literal value
+A string literal denotes a finite sequence of Unicode scalars, an element of
+∑^{*}, and its delimiters are only quoting. The quoting problem is that
+the delimiter cannot occur unescaped inside the text. The block form
+`«...»` moves the delimiter to a pair that almost never appears in
+prose, so a double quote or an apostrophe is ordinary text and a literal may
+span several lines. It is the same `string` type as `"..."`:
+newlines in the source are newlines in the value, and `\ n`
+and `\ t` still decode. The first `»` closes the
+literal; a literal `»` is written `\ »`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using triple-quote """...""" or ❝...❞ instead of «...» — block strings use guillemets only.
+  - Write quoted prose and embedded code as
+        `«he said "salve"»` instead of escaping.
+  - Use a multi-line block for text that is naturally several lines, and
+        remember the continuation lines keep their own indentation.
+  - Apply a template to the block like any string:
+        `«hello, §»("me")`.
+
+## Common Mistakes
+
+  - **Using triple quotes:** `"""..."""` is three plain
+        literals in a row, an empty string, the text and an empty string. The
+        binding gets the empty string and the other two are discarded
+        expressions (`W0066`).
+  - **Using other quote glyphs (`E0080`):** `❝...❞` is
+        not a delimiter, so the lexer reports an unexpected character.
+  - **Nesting guillemets (`E0080`):** the first `»`
+        closes the literal, and the inner opener or closer that remains is an
+        unexpected character. An unclosed block is `E0067`.
+  - **Escaping a quote inside the block (`E0078`):**
+        `\ "` and `\ '` are unknown
+        escapes there; neither quote needs one.
 
 ## Grammar
 
-```
-blockStringLit :← '«' ... '»'
-```
-
-## Expected output
-
-```
-he said "salve", line one
+```ebnf
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let string quote ← «he said "salve"»
-    print quote
+    console.out ⇇ "§\n"(quote)
     let string multiline ← «line one
 still line one»
-    print multiline.slice(0, 8)
+    console.out ⇇ "§\n"(multiline.slice(0, 8))
 }
 ```
 
-See also: [`string`](string.md), [`string (type)`](string (type).md).
+See also: [`string`](string.md), [`string (type)`](string-type.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

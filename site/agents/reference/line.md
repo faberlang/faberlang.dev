@@ -2,45 +2,59 @@
 
 Reads one line of input.
 
-**Term** `line` · **Section** KEYWORDS
+**Term** `line` · **Kind** `keyword` · **Category** `console`
 
 ## Syntax
 
 ```
-read line
+console.read_line()
 ```
 
-## What this teaches
+## Model
 
-- line-oriented input mode — `read line` reads a single line from stdin
+Standard input read line by line is a sequence of strings; each read takes the
+head and leaves the tail. The expression `read line` (la
+`lege lineam`) and its replacement `console.read_line()` both
+have the type `string ∪ none`: the line without its terminator, or
+`none` once the stream is exhausted, and `none` stays the answer
+on every later read. The `read line` spelling is Faber 1.x
+compatibility syntax and reports `W0064`; the function is the current
+form.
 
-## Common mistakes
+This exemplum does not read: its body prints one fixed line, because the
+harness gives it no input. Reading is shown by the stdin exemplum beside it.
 
-- Confusing line (reads one line without trailing newline) with print (writes diagnostic output with newline).
+## Recommended Patterns
+
+  - Import the console and call `console.read_line()`.
+  - Default the optional at the call site:
+        `console.read_line() coalesce ""`.
+  - Loop until the read is `none` to consume a whole stream.
+
+## Common Mistakes
+
+  - **Storing the line as a plain string (`E0974`):** the read
+        can be `none`; the binding must be `string ∪ none` or
+        defaulted.
+  - **Treating the line as including its terminator:** it does not;
+        add `\ n` yourself when you write it back.
+  - **Confusing a read with a write:** reading is `lineam`;
+        printing to standard output is `print`, and both statements are
+        replaced by `console.out` and `console.err`.
 
 ## Grammar
 
-```
-readMode :← 'lege' 'lineam'
-```
-
-## Expected output
-
-```
-Scalar stdout smoke (see body).
-```
-
-## Backend
-
-```
-Rust/Go/roundtrip whitelist like lege/lege.fab.
+```ebnf
+lege_expr ::= 'read' 'line'?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    print "line exemplum — stdin read deferred in harness"
+    console.out ⇇ "§\n"("lineam exemplum — stdin read deferred in harness")
 }
 ```
 

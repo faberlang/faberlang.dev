@@ -2,7 +2,7 @@
 
 Marks a declaration as module-private (the default tier).
 
-**Term** `private` · **Section** KEYWORDS
+**Term** `private` · **Kind** `keyword` · **Category** `class`
 
 ## Syntax
 
@@ -10,37 +10,53 @@ Marks a declaration as module-private (the default tier).
 @ private <declaration>
 ```
 
-## What this teaches
+## Model
 
-- Module-level visibility — `@ private` (en spelling `@ private`) restricts a declaration to the current module, keeping it out of the importable surface
-- Used as an annotation (`@ private`) on function declarations to control the module boundary; unmarked declarations are module-private by default
+A module exposes only what it marks. The module-private tier is the default for
+top-level declarations: an unmarked function, class or constant belongs to its
+module alone, and `@ private` spells that default out. It states intent
+and changes nothing, so it draws no warning. The importing side checks the same
+fact: a name whose visibility is the module cannot be reached from another
+module.
 
-## Common mistakes
+## Recommended Patterns
 
-- Expecting `@ private` to mean anything beyond module-private — it is an explicit marker for the default tier (accepted, no warning).
+  - Leave helpers unmarked, or write `@ private` where the intent
+        deserves to be explicit.
+  - Mark only the entry points that consumers use
+        (`@ public`); everything else stays private by default.
+  - Hide class state with `@ private` on the member; members, unlike
+        top-level declarations, are public unless marked.
+
+## Common Mistakes
+
+  - **Using a private name from another module
+        (`E0568`):** `lib.hidden()` is refused because
+        `hidden` is module-private; a selective import of it is
+        `E0578`.
+  - **Combining tiers on one declaration (`E1495`):**
+        `@ public` together with `@ private` conflicts.
+  - **Expecting `@ private` to mean more than the default:**
+        it does not add a stronger boundary than the module.
 
 ## Grammar
 
-```
-annotatedDecl :← '@' 'privata' funcDecl
-```
-
-## Expected output
-
-```
-privata
+```ebnf
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ private
 fn privatum() → string {
-    return "private"
+    return "privata"
 }
 
 main {
-    print privatum()
+    console.out ⇇ "§\n"(privatum())
 }
 ```
 

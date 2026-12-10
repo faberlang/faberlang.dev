@@ -2,7 +2,7 @@
 
 Declares a mutable binding.
 
-**Term** `mut` · **Section** KEYWORDS · **Also** `let`, `mutable`
+**Term** `mut` · **Kind** `keyword` · **Category** `binding` · **Also** `let`, `mutable`
 
 ## Syntax
 
@@ -10,59 +10,69 @@ Declares a mutable binding.
 mut <type|_> <pattern> [← <expression>]
 ```
 
-## What this teaches
+## Model
 
-- Mutable bindings — `mut` for values that can be reassigned after declaration
-- Write-once bindings — `let` for values that cannot be reassigned
+A `mut` binding is a mutable cell. Assignment is a state update
+σ' = σ[ x ↦ v ], written `x ← v` and, for the
+increment and decrement statements, `x ↑` and `x ↓`. The cell
+keeps the type it was declared with, so every later store must fit it. A
+scalar binds by copy: `mut int y ← x` gives `y` its own cell, and
+writing `y` never changes `x`.
 
-## Common mistakes
+## Recommended Patterns
 
-- declaring mut when the binding is never reassigned — use let instead (WARN013)
+  - Declare with `mut` only when the value is reassigned, and let
+        the checker infer the type: `mut _ computus ← 0`.
+  - Update with `computus ← computus + 10`, or the statement forms
+        `computus ↑` and `computus ↓`.
+  - Choose `let` for everything that is written once; the mutable
+        binding is the exception.
+
+## Common Mistakes
+
+  - **Declaring `mut` but never reassigning
+        (`W0026`):** the checker suggests `let`.
+  - **Omitting the type slot, or writing `var`
+        (`E0288` / `E0324`):** `mut x ← 5` needs
+        `mut _ x ← 5`, and `var` is not a binding word.
+  - **Storing a value of another type (`E0829`):**
+        `x ← "hello"` into an `int` cell is a mismatch.
+  - **Assigning with `=` (`E0397`):** the only
+        run-time store is `←`.
 
 ## Grammar
 
-```
-bindingStmt :← ('varia' | 'sit') type? ident '←' expr
-```
-
-## Expected output
-
-```
-0, 1, 11, "Salve, Mundus!", 30, "Vale"
+```ebnf
+varia_decl ::= 'mut' type_annotation IDENTIFIER (('←' (value_marker? expression | await_rhs)) | (('↤' | '↞') (assignment | await_rhs) via_clause? inline_default?) | ('↢' expression))?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # --- Mutable bindings with mut ---
-
     mut _ computus ← 0
-    print computus
+    console.out ⇇ "§\n"(computus)
     computus ← 1
-    print computus
+    console.out ⇇ "§\n"(computus)
     computus ← computus + 10
-    print computus
-
-    # --- Write-once bindings: let ---
+    console.out ⇇ "§\n"(computus)
 
     let _ salutatio ← "Salve, Mundus!"
-    print salutatio
+    console.out ⇇ "§\n"(salutatio)
 
-    # let infers the type of each local
     let _ x ← 10
     let _ y ← 20
-    let _ sum ← x + y
-    print sum
-
-    # --- Reassign only mut bindings ---
+    let _ summa ← x + y
+    console.out ⇇ "§\n"(summa)
 
     mut _ nuntius ← "Salve"
     nuntius ← "Vale"
-    print nuntius
+    console.out ⇇ "§\n"(nuntius)
 }
 ```
 
-See also: [`const`](const.md), [`←`](←.md), [`↑`](↑.md).
+See also: [`const`](const.md), [`←`](assign.md), [`↑`](post-inc.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

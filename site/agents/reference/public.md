@@ -2,7 +2,7 @@
 
 Marks an import as re-exported from the current module.
 
-**Term** `public` · **Section** KEYWORDS
+**Term** `public` · **Kind** `keyword` · **Category** `class`
 
 ## Syntax
 
@@ -10,38 +10,53 @@ Marks an import as re-exported from the current module.
 import from <source> public <name>
 ```
 
-## What this teaches
+## Model
 
-- Module export visibility — `@ public` (en spelling `@ public`) exports a declaration from the current module, making it importable by any consumer
-- The opposite of `@ private`; controls the public API surface of a module
-- Unmarked top-level declarations are module-private: only `@ public` / `@ internal` declarations appear in the file's importable surface
+The importable surface of a module is the set of its declarations that are
+marked public: exports(M) = {  d ∈ M  |  vis(d) ≠
+private  }. `@ public` puts a top-level function or class on that
+surface, and an importer sees exactly that set. Unmarked top-level declarations are module-private, so `@ public`
+is the one marker a module needs to share something.
 
-## Common mistakes
+## Recommended Patterns
 
-- Leaving a declaration unmarked and expecting it to be importable — the export surface is `@ public` / `@ internal` only.
+  - Mark the few declarations that consumers call and leave the rest
+        unmarked: `@ public fn publicum() → string`.
+  - Use `@ internal` instead when the declaration should be
+        reachable inside the package only.
+  - Do not mark class members `@ public`; members are public
+        already.
+
+## Common Mistakes
+
+  - **Expecting an unmarked declaration to be importable
+        (`E0568` / `E0578`):** the importer is refused, and a
+        selective import of it names a member the module does not export.
+  - **Marking a member (`W0047`):** `@ public` on a
+        class member is a redundant-annotation warning.
+  - **Combining it with another tier (`E1495`):**
+        `@ public` together with `@ private` on one declaration
+        conflicts.
 
 ## Grammar
 
-```
-annotatedDecl :← '@' 'publica' funcDecl
-```
-
-## Expected output
-
-```
-publica
+```ebnf
+publica ::= 'public'
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ public
 fn publicum() → string {
-    return "public"
+    return "publica"
 }
 
 main {
-    print publicum()
+    console.out ⇇ "§\n"(publicum())
 }
 ```
 

@@ -2,7 +2,7 @@
 
 Repeats a block while a condition remains true.
 
-**Term** `while` · **Section** KEYWORDS
+**Term** `while` · **Kind** `keyword` · **Category** `loop`
 
 ## Syntax
 
@@ -10,47 +10,49 @@ Repeats a block while a condition remains true.
 while <condition> <block|then statement>
 ```
 
-## What this teaches
+## Model
 
-- While loop — `while <condition> { <body> }` repeats a block as long as the condition is true.
-- Loop variable mutation — mutable `mut` bindings allow counter-based loop control.
-- Ascending and descending loops — counting up from 0 or down from N until the condition is false.
+`while c { B }` is guarded repetition: evaluate the Boolean c,
+run B if it holds, and repeat; when c fails the loop is done. The loop
+terminates exactly when some state-changing step in B moves the program to a
+state where c is false. Termination is therefore not guaranteed by the
+construct: it is argued from a quantity (here the counter) that strictly moves
+toward the falsifying value.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `break` or `continue` outside a loop — `continue` needs an enclosing loop (`while`, `for`, `do … while`) in the same function (SEM031); `break` also accepts a plain `do` block (SEM030).
+  - Reserve `while` for loops whose end is a run-time condition.
+        A known span is a range loop, `for exclusive n let i` or
+        `for range a ‥ b let i`, which states the bounds directly.
+  - Run the body at least once with the trailing form
+        `do { ... } while c`.
+  - Declare the loop variable `mut` and change it in the body so
+        the condition can become false.
+
+## Common Mistakes
+
+  - **A non-Boolean condition (`E0877`):**
+        `while n { ... }` is rejected; write the comparison, such as
+        `n ≻ 0`.
+  - **`break` or `continue` outside a loop
+        (`E1509` / `E1510`):** both need an enclosing loop in the
+        same function.
+  - **Forgetting to move the state:** a counter that the body never
+        changes gives a loop that never ends; check that every path through
+        the body moves the condition toward false.
 
 ## Grammar
 
-```
-loopStmt :← 'dum' expr '{' stmt* '}'
-```
-
-## Expected output
-
-```
-dum.expected
-main {
-Ascending counter: mut so the loop variable can mutate
-    mut int computus ← 0
-    while computus ≺ 5 {
-        print computus
-        computus ← computus + 1
-    }
-Descending loop: condition becomes falsum at 0
-    mut int reliquum ← 3
-    while reliquum ≻ 0 {
-        print "reliquum: §"(reliquum)
-        reliquum ← reliquum - 1
-    }
-    print "perfectum!"
-}
+```ebnf
+dum_stmt ::= 'while' expression statement_body cape_clause?
 ```
 
 ## Example
 
 ```fab
-test "while counts up to its condition" {
+import from "norma:console"
+
+test "dum counts up to its condition" {
     mut int computus ← 0
 
     while computus ≺ 5 {
@@ -60,7 +62,7 @@ test "while counts up to its condition" {
     assert computus ≡ 5
 }
 
-test "while counts down to zero" {
+test "dum counts down to zero" {
     mut int reliquum ← 3
 
     while reliquum ≻ 0 {
@@ -68,6 +70,24 @@ test "while counts down to zero" {
     }
 
     assert reliquum ≡ 0
+}
+
+main {
+    mut int computus ← 0
+
+    while computus ≺ 5 {
+        console.out ⇇ "§\n"(computus)
+        computus ← computus + 1
+    }
+
+    mut int reliquum ← 3
+
+    while reliquum ≻ 0 {
+        console.out ⇇ "§\n"("reliquum: §"(reliquum))
+        reliquum ← reliquum - 1
+    }
+
+    console.out ⇇ "§\n"("perfectum!")
 }
 ```
 

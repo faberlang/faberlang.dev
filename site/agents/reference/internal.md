@@ -2,7 +2,7 @@
 
 Member privacy: `@ private` is module-scoped, `@ internal` is package-scoped, and construction literals require every instance field to be visible.
 
-**Term** `internal` · **Section** KEYWORDS
+**Term** `internal` · **Kind** `keyword` · **Category** `class`
 
 ## Syntax
 
@@ -10,80 +10,100 @@ Member privacy: `@ private` is module-scoped, `@ internal` is package-scoped, an
 class <Name> { @ internal <modifier> <type> <field> … }
 ```
 
-## What this teaches
+## Model
 
-- Members are public by default; unmarked fields and methods need no annotation.
-- `@ private` is module-scoped: the class's own methods, same-file constructor functions, and co-located `+++ faber test` sections may read, write, call, construct, and `from`-update it; other modules cannot.
-- `@ internal` is package-scoped: code anywhere in the defining package may access and construct it; other packages cannot.
-- A construction literal `Class { … }` and update `Class { … } from source` are legal only where every instance field of `Class` is visible.
+Visibility is an access scope, and the scopes nest:
+module ⊆ package ⊆ everyone. A
+class member is public unless it is marked `@ private` (the defining
+module) or `@ internal` (the defining package). An access is legal when
+the site making it lies inside the member's scope. A construction literal
+`Class { ... }` and an update `Class { ... } from source`
+touch every field, so they are legal only where every instance field is
+visible.
 
-## Common mistakes
+## Recommended Patterns
 
-- Constructing or `from`-updating an imported class with `@ private` fields from another module — call a public constructor function exported by its defining module instead.
-- Writing `@ public` on a member — members are already public (WARN028).
+  - Keep state `@ private` and expose behaviour through public
+        methods, with a same-file constructor function such as
+        `create` for outside callers.
+  - Use `@ internal` for members that the whole package shares but
+        that must not leave it.
+  - Test the hidden state from a co-located `+++ faber test`
+        section, which sees the same private members as the module.
+
+## Common Mistakes
+
+  - **Reaching a private member from another module
+        (`E1649` / `E1650` / `E1647`):** reading,
+        writing and calling are each refused; from another package an
+        `@ internal` member is refused the same way
+        (`E1643`--`E1646`).
+  - **Constructing a class with a hidden field
+        (`E1648`):** the literal is rejected outside the defining
+        module; export a constructor function instead.
+  - **Writing `@ public` on a member (`W0047`):**
+        members are already public, so the marker is a redundant-annotation
+        warning.
+  - **Mixing tiers on one declaration (`E1495`):**
+        `@ public` together with `@ private` conflicts.
 
 ## Grammar
 
-```
-genus_member :← annotation* (field_decl | functio_method_decl)
-```
-
-## Expected output
-
-```
-12, 2, gradus, 12, 2, copia
+```ebnf
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+genus_member ::= annotation* (genus_field_decl | functio_method_decl) | kernel_decl | nondum_method_decl
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ public
-class Tabula {
+class Table {
     @ private
-    mut int summa
+    mut int total
     @ private
-    mut int numerus
+    mut int count
     @ internal
-    mut string nomen
+    mut string name
 
-    fn adde(int value) → void {
-        self.summa ← self.summa + value
-        self.numerus ← self.numerus + 1
+    fn add(int value) → void {
+        self.total ← self.total + value
+        self.count ← self.count + 1
     }
 
-    fn totum() → int {
-        return self.summa
+    fn sum() → int {
+        return self.total
     }
 
-    fn mensura() → int {
-        return self.numera()
+    fn size() → int {
+        return self.tally()
     }
 
     @ private
-    fn numera() → int {
-        return self.numerus
+    fn tally() → int {
+        return self.count
     }
 }
 
-# Same-file constructor function: legal because `@ private` is module-scoped.
 @ public
-fn crea(string nomen) → Tabula {
-    return Tabula { summa ← 0, numerus ← 0, nomen ← nomen }
+fn create(string name) → Table {
+    return Table { total ← 0, count ← 0, name ← name }
 }
 
 main {
-    mut Tabula t ← crea("gradus")
-    t.adde(4)
-    t.adde(8)
-    print t.totum()
-    print t.mensura()
-    print t.nomen
+    mut Table t ← create("step")
+    t.add(4)
+    t.add(8)
+    console.out ⇇ "§\n"(t.sum())
+    console.out ⇇ "§\n"(t.size())
+    console.out ⇇ "§\n"(t.name)
 
-    # Same-module `from` update is legal because every field is visible here.
-    let Tabula copia ← Tabula { nomen ← "copia" } from t
-    print copia.totum()
-    print copia.mensura()
-    print copia.nomen
+    let Table copied ← Table { name ← "copy" } from t
+    console.out ⇇ "§\n"(copied.sum())
+    console.out ⇇ "§\n"(copied.size())
+    console.out ⇇ "§\n"(copied.name)
 }
 ```
 

@@ -2,7 +2,7 @@
 
 Starts an exhaustive pattern match over a value or values.
 
-**Term** `match` · **Section** KEYWORDS
+**Term** `match` · **Kind** `keyword` · **Category** `branch`
 
 ## Syntax
 
@@ -10,32 +10,50 @@ Starts an exhaustive pattern match over a value or values.
 match <subject> <block>
 ```
 
-## What this teaches
+## Model
 
-- Exhaustive pattern matching — `match <value> { case ... }` matches against all variants of a union (tagged union).
-- Variant destructuring — `case <Variant> let <field>, ...` destructures variant payload fields.
-- Unit variants — variant without payload fields match by name alone.
+A `union` is a tagged sum (coproduct)
+U = V_1 ⊔ … ⊔ V_n, each variant V_i carrying its own
+payload. `match u` is case analysis over that sum: one arm per variant
+V_i, binding the payload fields with `let`. Because the sum is
+closed, the compiler can check that the arms cover every V_i. A
+`match` is a statement, not an expression: each arm acts or returns.
 
-## Common mistakes
+## Recommended Patterns
 
-- Non-exhaustive match — omitting a variant from `match` without a `default` catchall; every union variant must be covered (SEM040).
+  - List every variant explicitly and omit `default`, so adding a
+        variant later makes each `match` fail to compile until it is
+        handled.
+  - Use `match all` to make that rule explicit (it forbids
+        `default`).
+  - Bind payload fields positionally, `case Pulsus let x, y`; a
+        unit variant is written by name alone.
+
+## Common Mistakes
+
+  - **Leaving a variant out (`E1517`):** a `match`
+        that misses a variant and has no `default` is rejected, naming
+        the missing variant.
+  - **Matching values of an open type (`E0869`):**
+        `match` on an `int` with `case 1` is rejected;
+        use `switch`.
+  - **Binding the wrong number of fields (`E1321`):** the
+        `let` list must match the variant's payload.
+  - **Repeating an arm (`E1521`):** a second arm for the same
+        variant is a duplicate pattern.
 
 ## Grammar
 
-```
-discerneStmt :← 'discerne' expr '{' casuClause* '}'
-```
-
-## Expected output
-
-```
-discerne exempla parata
-discretio — tagged union / enum declaration
+```ebnf
+discerne_stmt ::= 'match' 'all'? discriminants '{' casu_variant_clause* ceterum_clause? '}'
+casu_variant_clause ::= 'case' patterns statement_body
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 union Condicio {
     Agens,
     Iners,
@@ -53,7 +71,6 @@ union Nuntius {
     Finis
 }
 
-# Simple case matching on unit variants (no payload)
 fn nomina(Condicio s) → string {
     match s {
         case Agens {
@@ -68,24 +85,22 @@ fn nomina(Condicio s) → string {
     }
 }
 
-# case with let bindings destructures variant fields
 fn tracta(Nuntius e) → none {
     match e {
         case Pulsus let x, y {
-            print "pulsus: § §"(x, y)
+            console.out ⇇ "§\n"("pulsus: § §"(x, y))
         }
         case Clavis let clavis {
-            print "clavis: §"(clavis)
+            console.out ⇇ "§\n"("clavis: §"(clavis))
         }
         case Finis {
-            print "finis"
+            console.out ⇇ "§\n"("finis")
         }
     }
 }
 
 main {
-    # nomina/tracta are defined for downstream exempla; smoke check only
-    print "match exempla parata"
+    console.out ⇇ "§\n"("discerne exempla parata")
 }
 ```
 

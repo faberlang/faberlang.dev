@@ -2,7 +2,7 @@
 
 Declares a tagged union with variant payloads.
 
-**Term** `union` · **Section** KEYWORDS · **Also** `sum type`
+**Term** `union` · **Kind** `keyword` · **Category** `variant` · **Also** `sum type`
 
 ## Syntax
 
@@ -10,33 +10,61 @@ Declares a tagged union with variant payloads.
 union <name> [<type-params>] <block>
 ```
 
-## What this teaches
+## Model
 
-- Tagged union declaration — `union <name> { <Variant> { fields }, ... }` declares a sum type with named variants.
-- Payload variants — variants can carry named fields (like structs) or be unit variants with no payload.
-- Multiple field variants — a variant can have many fields of different types.
+A `union` is a tagged sum (coproduct) of its variants:
 
-## Common mistakes
+```text
 
-- Confusing `union` with `class` — `union` is a tagged union with variants, not a record with fixed fields; use `match` (not field access) to unpack values.
+  S  =  V_1(T_1)  ⊔  ⋅s  ⊔  V_n(T_n),
+
+```
+
+where each variant is a name with a product of named payload fields, and a
+unit variant has the empty product. A value carries exactly one tag, and the
+tag is the only way to know which fields exist. This is the dual of a
+`class`, which is a product: a class has all its fields at once, a union
+has the fields of one variant at a time. Consuming a union is case analysis,
+so `match` must cover every variant.
+
+## Recommended Patterns
+
+  - Separate variants with commas and write payload fields one per line
+        without commas; a unit variant is a bare name, like `Finis`.
+  - Build values with `variant Name { field ← value }` and take
+        them apart with an exhaustive `match` that binds the payload:
+        `case Pulsus let x, y`.
+  - Parameterize a union over a type when the payload varies:
+        \texttt{union Opt<T> { Some { T value }, Nada }}.
+
+## Common Mistakes
+
+  - **Reading a payload field straight off the union
+        (`E0545`):** `s.x` is rejected because `x` is not
+        common to every variant; match first.
+  - **A match that misses a variant, or names a stranger
+        (`E1517` / `E0867`):** every variant must be covered, and
+        every arm must name a variant of the union.
+  - **Binding the wrong number of payload fields
+        (`E1321`):** `case A { }` against a payload variant
+        is an arity mismatch.
+  - **Reusing a variant name (`E0559` / `E0514`):**
+        within one union it is a duplicate, and across unions in scope the bare
+        name is ambiguous.
 
 ## Grammar
 
-```
-discretioDecl :← 'discretio' ident '{' variantDecl* '}'
-variant     :← ident ('{' fieldDecl (',' fieldDecl)* '}')?
-```
-
-## Expected output
-
-```
-discretiones paratae
-Discretio with payload variants
+```ebnf
+discretio_decl ::= 'union' IDENTIFIER generic_params? '{' union_fields? variant (',' variant)* '}'
+variant ::= annotation* IDENTIFIER ('{' variant_fields '}')?
+variant_fields ::= (type_annotation IDENTIFIER)*
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 union Exitus {
     Bonum {
         string nuntius
@@ -46,8 +74,6 @@ union Exitus {
     }
 }
 
-# Discretio with mixed unit and payload variants
-# (Finis is a unit variant — no payload fields)
 union Actum {
     Pulsus {
         int x
@@ -59,7 +85,6 @@ union Actum {
     Finis
 }
 
-# Discretio with many fields per variant
 union Figura {
     Rectum {
         int x
@@ -79,7 +104,7 @@ union Figura {
 }
 
 main {
-    print "discretiones paratae"
+    console.out ⇇ "§\n"("discretiones paratae")
 }
 ```
 

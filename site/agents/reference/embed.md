@@ -2,7 +2,7 @@
 
 Embeds a package file into a module constant at build time.
 
-**Term** `embed` · **Section** KEYWORDS
+**Term** `embed` · **Kind** `keyword` · **Category** `comptime`
 
 ## Syntax
 
@@ -10,35 +10,53 @@ Embeds a package file into a module constant at build time.
 const <type> <name> = embed "<path>"
 ```
 
-## What this teaches
+## Model
 
-- Build-time embed — `const T X = embed "path"` reads a file while compiling; the program carries its contents as a literal.
-- One keyword, two results — the declared type decides: `string` requires valid UTF-8, `list<b8>` takes the raw bytes.
-- Package-relative paths — resolved against the package root (the nearest `faber.toml`), or this file's directory when there is none.
+`embed "path"` (Latin `insere`) reads a file while the program is
+being compiled and replaces itself with the file's contents as a literal. The
+program is then a function of the source tree and nothing is read when it runs:
+the constant is c = contents(p) evaluated once, at build time. One
+word has two results, chosen by the declared type: `string` requires
+valid UTF-8, and `list<b8>` takes the raw bytes. A relative path is
+resolved against the package root (the nearest `faber.toml`), or the
+directory of this file when there is no package. `embed` is contextual:
+only directly before a string literal is it the embed, so the example can still
+declare and call a function named `embed`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using an absolute path or `..` to reach outside the package — both are compile errors (SEM061).
-- Declaring `string` for a binary file — invalid UTF-8 is a compile error; declare `list<b8>`.
-- Expecting a runtime read — changing the file needs a rebuild; for run-time I/O use a `call` route.
+  - Bind the file to a typed constant,
+        `const string NAME = embed "file.txt"`, and use the constant.
+  - Use `const list<b8> NAME = embed "file.bin"` for binary data.
+  - The same form is a legal class field default.
+
+## Common Mistakes
+
+  - **Reaching outside the package (`E1638`,
+        `E1639`):** an absolute path, or a `..` that climbs above
+        the package root, is refused; a missing file is `E1633`.
+  - **Declaring `string` for binary data
+        (`E1635`):** invalid UTF-8 is refused; declare
+        `list<b8>`. Any other declared type is `E1640`, and a
+        hole `_` that gives no slot is `E1641`.
+  - **Embedding anywhere but a constant (`E1637`):**
+        `let string a ← embed "f.txt"` is refused; read the file into a
+        `const` first.
+  - **Expecting a run-time read:** changing the file needs a rebuild;
+        for I/O while running, use a `call` route.
 
 ## Grammar
 
-```
-fixum_decl  :← 'fixum' type_annotation IDENTIFIER '=' const_init
-const_init  :← insere_expr | expression
-insere_expr :← 'insere' STRING
-```
-
-## Expected output
-
-```
-insere.expected — the embedded text, its length, and the byte count.
+```ebnf
+insere_expr ::= 'embed' STRING
+const_init ::= insere_expr | expression
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 const string NUNTIUS = embed "nuntius.txt"
 
 const list<b8> SIGNUM = embed "signum.bin"
@@ -47,20 +65,18 @@ class Tabula {
     const string TITULUS = embed "nuntius.txt"
 }
 
-# `embed` is contextual: directly before a string literal it is the embed; any
-# other use of the name, like this call, is an ordinary identifier.
 fn embed(int n) → int {
     return n * 2
 }
 
 main {
-    print NUNTIUS
-    print NUNTIUS.length()
-    print SIGNUM.length()
-    print embed(21)
+    console.out ⇇ "§\n"(NUNTIUS)
+    console.out ⇇ "§\n"(NUNTIUS.length())
+    console.out ⇇ "§\n"(SIGNUM.length())
+    console.out ⇇ "§\n"(embed(21))
 }
 ```
 
-See also: [`const`](const.md), [`string (type)`](string (type).md), [`list<b8>`](list<b8>.md), [`comptime`](comptime.md).
+See also: [`const`](const.md), [`string (type)`](string-type.md), [`list<b8>`](list-b8.md), [`comptime`](comptime.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

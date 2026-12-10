@@ -2,7 +2,7 @@
 
 Registers a before-each test hook.
 
-**Term** `setup` · **Section** KEYWORDS
+**Term** `setup` · **Kind** `keyword` · **Category** `testing`
 
 ## Syntax
 
@@ -10,39 +10,50 @@ Registers a before-each test hook.
 setup <block>
 ```
 
-## What this teaches
+## Model
 
-- Testing setup hooks — `setup` registers a block that runs before each test case (`test`) in the suite, ensuring shared state or side effects are prepared
-- Works with `teardown` (after-each) for paired setup/teardown
+A case with a before-each hook s and an after-each hook t runs as
+s ;\ c ;\ t. `setup` supplies the prefix s: it runs before each case
+of the `describe` that holds it, so every case starts from the same
+prepared state without repeating the preparation. Each case runs in its own
+process, so what a hook builds is rebuilt per case, not shared between them.
+A plain `setup` serves only the suite's own cases; `setup all`
+also reaches nested suites. Hook output is shown with
+`faber test --nocapture`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Confusing `setup` (setup) with `teardown` (teardown) — they run at opposite ends of each test.
+  - Keep one `setup` per suite for the preconditions shared by its
+        cases, and leave the assertions to the cases.
+  - Use `setup all` in an outer suite when nested suites need the
+        same preparation.
+  - Pair it with `teardown` when the preparation has effects that
+        must be undone.
+
+## Common Mistakes
+
+  - **Expecting it to run once per suite:** it runs before every
+        case, `all` or not.
+  - **Expecting an outer plain `setup` to reach nested
+        suites:** it does not; only `setup all` does.
+  - **Putting other statements in the suite (`E0250`):** a
+        suite body holds hooks, `test` cases and nested
+        `describe` blocks only.
 
 ## Grammar
 
-```
-hookDecl :← 'praepara' block
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only test hook (whitelist: praepara/praepara.fab).
+```ebnf
+praepara_block ::= ('setup' | 'async_setup' | 'teardown' | 'async_teardown') 'all'? 'async'? block_stmt
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 describe "hooks" {
     setup {
-        print "before each"
+        console.out ⇇ "§\n"("before each")
     }
     test "sample" {
         assert true

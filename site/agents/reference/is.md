@@ -2,42 +2,77 @@
 
 Tests whether a value's runtime type is a given type.
 
-**Term** `is` · **Section** KEYWORDS
+**Term** `is` · **Kind** `keyword` · **Category** `logic`
 
 ## Syntax
 
 ```
-<expression> is <type>
+<expression> ⊨ <type>
 ```
 
-## What this teaches
+## Model
 
-- Type checking — `<expr> is <type>` tests a value's runtime variant tag without extraction.
-- Null checking — `<expr> is none` (la `is none`) tests the none type; the null value is `null` (la `null`).
-- Negation — `<expr> not is <type>` negates the type check.
-- Chaining — `is` composes with `and` and parenthesized expressions.
+`x ⊨ T` reads "x satisfies the type T": it asks whether the
+value held in x inhabits T. A union `A ∪ B` is a tagged sum, a
+coproduct, and each value carries the tag of the summand it was injected
+through; the test reads that tag without extracting the payload. The right
+operand is a type, never a value, so the relation is
 
-## Common mistakes
+```text
 
-- Using `is` to compare values — its right-hand side is always a type; use `≡` (or `≢`) for value comparison: `<expr> ≡ true`, `<expr> ≡ false`.
+  `⊨`  :  Value × Type → B,
+     `x ⊭ T`  =  ¬ (`x ⊨ T`).
+
+```
+
+The null test is the same relation at the unit type, `x ⊨ none`. The
+relation sits in the equality tier of the grammar, so it joins with
+`and` like any comparison. It is a glyph, not a word, because it is a
+pure value operator: it never decides whether another operand runs. After
+`if x ⊨ T { ... }` the name `x` is narrowed to `T` in
+the branch, and after `if x ⊭ none` an optional is non-null.
+
+The old words `is` (la `est`) and `not is` (la
+`non est`) are retired in favour of `⊨` and `⊭`. A
+`value` or `any` holding a list remembers only that it is a list:
+element types are erased, so `xs ⊨ list<string>` is true of a boxed list
+of integers too.
+
+## Recommended Patterns
+
+  - Test for absence with `x ⊨ none` and for presence with
+        `x ⊭ none`; the null value itself is `null`.
+  - Dispatch on a dynamic value with `if v ⊨ int { ... }` and read
+        the narrowed name inside the branch.
+  - Compare values with the equality family (`≡`, `≢`), as in
+        `enabled ≡ true`, never with `⊨`.
+
+## Common Mistakes
+
+  - **Writing the retired word (`E1886`):**
+        `x is int` and `x not is int` are refused; the
+        diagnostic names `⊨` and `⊭`.
+  - **Putting a value on the right (`E0420`):**
+        `x ⊨ 3` tests types; use `x ≡ 3` for a value.
+  - **Putting a type on the right of an equality (`E0505`):**
+        `x ≡ int` is not a comparison, because a type name alone is not
+        a value.
+  - **Expecting element types to be tested:** for a boxed list the
+        test checks the list shape only.
 
 ## Grammar
 
-```
-typeCheckExpr :← expr 'est' type
-```
-
-## Expected output
-
-```
-est.expected
+```ebnf
+equality_tail ::= ('≡' | '≢' | '≅' | '≇' | '≈' | '≉') comparison | ('⊨' | '⊭') type_annotation
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn explora(any x) → string {
-    if x is none then return "nihil est"
+    if x ⊨ none then return "nihil est"
 
     return "aliud est"
 }
@@ -51,57 +86,44 @@ fn explora_bivalens(bool x) → string {
 }
 
 main {
-    # Null checking with est
     let int ∪ none forsitan ← null
-    let _ nihil_est ← forsitan is none
-    print nihil_est
+    let _ nihil_est ← forsitan ⊨ none
+    console.out ⇇ "§\n"(nihil_est)
 
-    # Boolean true comparison with ≡
     let _ enabled ← true
     let _ verum_est ← enabled ≡ true
-    print verum_est
+    console.out ⇇ "§\n"(verum_est)
 
-    # Boolean false comparison with ≡
     let _ disabled ← false
     let _ falsum_est ← disabled ≡ false
-    print falsum_est
+    console.out ⇇ "§\n"(falsum_est)
 
-    # Chained with logical operators
     let string ∪ none nomen ← null
-    let _ defectum_debet ← nomen is none and enabled ≡ true
-    print defectum_debet
+    let _ defectum_debet ← nomen ⊨ none and enabled ≡ true
+    console.out ⇇ "§\n"(defectum_debet)
 
-    # Parenthesized for clarity
-    let _ utraque_nihil ← forsitan is none and nomen is none
-    print utraque_nihil
+    let _ utraque_nihil ← forsitan ⊨ none and nomen ⊨ none
+    console.out ⇇ "§\n"(utraque_nihil)
 
-    # Dynamic ignotum dispatch for nihil and exact boolean checks on bivalens
-    print explora(null)
-    print explora_bivalens(true)
-    print explora(42)
-
-    # --- Variant checks against concrete types ---
-    #
-    # `est <type>` tests a valor's runtime variant tag directly, without
-    # attempting extraction. The inner type parameters of lista/tabula are
-    # not checked (width and element types are erased at Valor boxing time
-    # by design — see docs/factory/est-variant-check/goal.md).
+    console.out ⇇ "§\n"(explora(null))
+    console.out ⇇ "§\n"(explora_bivalens(true))
+    console.out ⇇ "§\n"(explora(42))
 
     let value name ← "faber" ↦ value
     let value quantitas ← 42 ↦ value
     let value notae ← ["a", "b"] ↦ value
     let value active ← true ↦ value
     let value proportio ← 1.5 ↦ value
-    assert name is string
-    assert quantitas is int
-    assert notae is list<value>
-    assert active is bool
-    assert proportio is float
-    assert quantitas not is string
-    assert name not is int
+    assert name ⊨ string
+    assert quantitas ⊨ int
+    assert notae ⊨ list<value>
+    assert active ⊨ bool
+    assert proportio ⊨ float
+    assert quantitas ⊭ string
+    assert name ⊭ int
 }
 ```
 
-See also: [`is not`](non est.md), [`≡`](≡.md).
+See also: [`non est`](non-est.md), [`≡`](eq-eq.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

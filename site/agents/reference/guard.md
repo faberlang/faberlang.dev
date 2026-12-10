@@ -2,7 +2,7 @@
 
 Groups early-exit guard checks before the main body of a function.
 
-**Term** `guard` · **Section** KEYWORDS
+**Term** `guard` · **Kind** `keyword` · **Category** `branch`
 
 ## Syntax
 
@@ -10,31 +10,51 @@ Groups early-exit guard checks before the main body of a function.
 guard <block>
 ```
 
-## What this teaches
+## Model
 
-- Guard blocks — `guard { if <conditio> { <exit> } }` groups early-exit checks before a function's main logic.
-- Separation of concerns — guard blocks keep preconditions clearly separated from the main body.
-- Multiple guards — multiple `if` conditions in one guard block, each with its own exit path.
+`guard` groups precondition clauses in front of the main work. Each
+clause is an ordinary `if c_i { B_i }`, tried in order, with no
+`else`. When every body leaves the block (`return`,
+`continue`, `break`), control only reaches the code after the
+guard when ¬ c_1 ∧ ¬ c_2 ∧ … ∧ ¬ c_n holds, so
+the rest of the function can be read under that conjunction as its
+precondition.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `guard` outside a function — guard blocks are only valid inside fn bodies.
+  - Put the rejecting cases first in `guard { ... }` and the
+        main logic after it, unindented, so the happy path is one straight
+        line.
+  - Let each clause exit: `return` a fallback value, or
+        `continue` / `break` when the guard sits inside a loop.
+  - Use a plain `if c then return x` for a single check; reach for
+        `guard` when several checks belong together.
+
+## Common Mistakes
+
+  - **Anything but `if` clauses in the block
+        (`E0143`):** the body of `guard` is a list of `if`
+        clauses, so a bare statement, or an `else` after a clause, is a
+        parse error.
+  - **Assuming the clause body exits:** the compiler does not
+        require it, so a clause that only assigns lets control fall to the
+        code below.
+  - **Returning the wrong type from a clause (`E1040`):**
+        each `return` is checked against the function signature like
+        any other.
 
 ## Grammar
 
-```
-custodiStmt :← 'custodi' '{' stmt* '}'
-```
-
-## Expected output
-
-```
-Division, clamping, and range-validation scalar results.
+```ebnf
+custodi_stmt ::= 'guard' '{' si_guard_clause+ '}'
+si_guard_clause ::= 'if' expression statement_body
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn divide(int a, int b) → int {
     guard {
         if b ≡ 0 {
@@ -55,7 +75,6 @@ fn tracta(int x) → int {
         }
     }
 
-    # Main logic, clearly separated from guard
     return x * 2
 }
 
@@ -73,17 +92,15 @@ fn stringe(int value, int minimum, int maximum) → int {
 }
 
 main {
-    # Guard returns 0 instead of dividing by zero
-    print divide(10, 2)
-    print divide(10, 0)
+    console.out ⇇ "§\n"(divide(10, 2))
+    console.out ⇇ "§\n"(divide(10, 0))
 
-    # Out-of-range inputs short-circuit to -1
-    print tracta(50)
-    print tracta(-10)
-    print tracta(150)
-    print stringe(5, 0, 10)
-    print stringe(-5, 0, 10)
-    print stringe(15, 0, 10)
+    console.out ⇇ "§\n"(tracta(50))
+    console.out ⇇ "§\n"(tracta(-10))
+    console.out ⇇ "§\n"(tracta(150))
+    console.out ⇇ "§\n"(stringe(5, 0, 10))
+    console.out ⇇ "§\n"(stringe(-5, 0, 10))
+    console.out ⇇ "§\n"(stringe(15, 0, 10))
 }
 ```
 

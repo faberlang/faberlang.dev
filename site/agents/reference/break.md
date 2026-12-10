@@ -2,7 +2,7 @@
 
 Breaks out of the innermost loop.
 
-**Term** `break` · **Section** KEYWORDS
+**Term** `break` · **Kind** `keyword` · **Category** `jump`
 
 ## Syntax
 
@@ -10,48 +10,62 @@ Breaks out of the innermost loop.
 break
 ```
 
-## What this teaches
+## Model
 
-- Loop control flow — `break` exits the innermost `while` or `for` loop immediately
-- In nested loops, only the innermost loop is broken; outer loops continue executing
+`break` leaves the innermost breakable construct at once: a loop, or a
+`do` block. Execution resumes after that construct, and the statements
+after the `break` in the body are skipped. In nested loops only the
+inner one ends and the outer one carries on. A `switch` or
+`match` is not breakable, so a `break` written in one of their
+arms leaves the loop around it.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `break` outside a breakable block — `while`, `for`, `do`, `send`, or `receive` (SEM030).
+  - Leave a search loop on the first hit with
+        `if found { break }`.
+  - Prefer a head guard, `for from xs let x until stop(x)`, when
+        the exit rule is a plain predicate.
+  - Use `break` inside `do { ... }` to skip the rest of a
+        block that is not a loop.
+
+## Common Mistakes
+
+  - **Using it outside a breakable block (`E1509`):** it
+        needs an enclosing loop or `do` block.
+  - **Expecting it to leave an outer loop:** it takes no label.
+        `break outer` is `break` followed by the name
+        `outer`, which is an unknown identifier (`E0510`).
+  - **Using it in a reduction body (`E1509`):** a reduction
+        is not a loop; it ends with `return` (or `stop` in a
+        carried reduction).
 
 ## Grammar
 
-```
-breakStmt :← 'rumpe'
-```
-
-## Expected output
-
-```
-0–4 (stops before 5), then nested pairs until interior hits 2.
+```ebnf
+rumpe_stmt ::= 'break'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # Break when reaching 5
     for exclusive 10 let i {
         if i ≡ 5 {
             break
         }
 
-        print i
+        console.out ⇇ "§\n"(i)
     }
 
-    # Break in nested loop
     for exclusive 3 let exterior {
         for exclusive 10 let interior {
             if interior ≡ 2 {
                 break
             }
 
-            print "exterior←§, interior←§"(exterior, interior)
+            console.out ⇇ "§\n"("exterior←§, interior←§"(exterior, interior))
         }
     }
 }

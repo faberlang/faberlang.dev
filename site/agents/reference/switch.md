@@ -2,7 +2,7 @@
 
 Starts a value-based branch statement.
 
-**Term** `switch` · **Section** KEYWORDS · **Also** `choose`
+**Term** `switch` · **Kind** `keyword` · **Category** `branch` · **Also** `choose`
 
 ## Syntax
 
@@ -10,73 +10,87 @@ Starts a value-based branch statement.
 switch <expression> <block>
 ```
 
-## What this teaches
+## Model
 
-- Value-based branching — `switch <expr> { case <value> { ... } }` dispatches on a value (switch/choose pattern).
-- Multiple types — `switch` works with string, int, and other comparable types.
-- Multi-statement cases — each `case` block can have multiple statements.
+`switch v` is dispatch by equality over an open set of values: it
+compares v with the listed constants in order and runs the block of the
+first equal one, v = k_i ⇒ B_i. The constants form a finite map,
+`default` is the total completion, and without `default` an
+unlisted value runs nothing. Unlike `match`, nothing is assumed about
+the set of possible values.
 
-## Common mistakes
+## Recommended Patterns
 
-- Non-exhaustive `switch` without `default` — unmatched values silently produce no output; use `default` for a default branch or cover all possible values.
+  - Replace a ladder of `if x ≡ k` tests on one discriminant with
+        \texttt{switch x { case k { ... } }}.
+  - List alternatives in one arm, `case 404, 410 { ... }`.
+  - Switch on text or numbers, and add `default` when every value
+        needs an outcome.
+
+## Common Mistakes
+
+  - **Repeating a case value (`E1519`):** the later arm could
+        never run.
+  - **A case of another type (`E0977`):** the case values
+        must have the scrutinee's type.
+  - **Using `switch` for several fields:** it has one
+        discriminant; tests over different fields stay as `if`.
+  - **Expecting `break` to end the arm:** arms do not fall
+        through, and a `break` inside one leaves the enclosing loop
+        (`E1509` when there is none).
 
 ## Grammar
 
-```
-eligeStmt :← 'elige' expr '{' casuClause* '}'
-```
-
-## Expected output
-
-```
-elige.expected
+```ebnf
+elige_stmt ::= 'switch' expression '{' casu_elige_clause* ceterum_clause? '}' cape_clause?
+casu_elige_clause ::= 'case' expression (',' expression)* statement_body
+ceterum_clause ::= 'default' statement_body
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # Text matching
     let string condicio ← "agens"
 
     switch condicio {
         case "pendens" {
-            print "exspectat..."
+            console.out ⇇ "§\n"("exspectat...")
         }
         case "agens" {
-            print "currit"
+            console.out ⇇ "§\n"("currit")
         }
         case "perfectum" {
-            print "perfectum"
+            console.out ⇇ "§\n"("perfectum")
         }
     }
 
-    # Numerus matching
     let int codex ← 200
 
     switch codex {
         case 200 {
-            print "Recte"
+            console.out ⇇ "§\n"("Recte")
         }
         case 404 {
-            print "not inventum"
+            console.out ⇇ "§\n"("non inventum")
         }
         case 500 {
-            print "error ministri"
+            console.out ⇇ "§\n"("error ministri")
         }
     }
 
-    # Multiple statements per case
     let string modus ← "opera"
 
     switch modus {
         case "labor" {
-            print "modus laboris"
-            print "words multa"
+            console.out ⇇ "§\n"("modus laboris")
+            console.out ⇇ "§\n"("verba multa")
         }
         case "opera" {
-            print "modus operis"
-            print "opera parata"
+            console.out ⇇ "§\n"("modus operis")
+            console.out ⇇ "§\n"("opera parata")
         }
     }
 }

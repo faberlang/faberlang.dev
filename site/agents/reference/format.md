@@ -2,7 +2,7 @@
 
 Creates a formatted string with `§` placeholders.
 
-**Term** `format` · **Section** KEYWORDS
+**Term** `format` · **Kind** `keyword` · **Category** `format`
 
 ## Syntax
 
@@ -10,45 +10,69 @@ Creates a formatted string with `§` placeholders.
 "<template>"(<args>...)
 ```
 
-## What this teaches
+## Model
 
-- String template interpolation — `"template § and §"(arg1, arg2)` replaces `§` placeholders with positional arguments
-- Templates can contain any expression as an argument, not just variables
+A template with n holes is a function of n arguments into `string`:
 
-## Common mistakes
+```text
 
-- Confusing `format` (template desugaring into function calls) with bare `§` interpolation outside of the template syntax.
+  `"a § b §"`  :  V × V → `string`,
+
+```
+
+and applying it, `"Salve, §!"(nomen)`, renders each hole with the
+display of its argument. The application is the one explicit form of the
+operation; the word form `format("...", args)` (la `scriptum`) is
+the same call, and `"..."(args)` lowers to it. Faber has no string
+interpolation and `+` joins only strings, so a value enters text only
+through a hole. The template must be a literal, which lets the compiler count
+its holes against the arguments.
+
+## Recommended Patterns
+
+  - Build text with a template instead of joining pieces:
+        `"§ habet annos §"(nomen, aetas)`.
+  - Pass any expression as an argument, not just a name:
+        `"10 + 20 ← §"(10 + 20)`.
+  - Bind the rendered text with a `string` annotation when it is
+        reused, as in `let string salutatio ← "Salve, §!"(nomen)`.
+
+## Common Mistakes
+
+  - **Giving the wrong number of arguments (`E0756`):**
+        `"§ §"(x)` has two holes and one argument.
+  - **Applying a variable as the template (`E1314`,
+        `E0149`):** `t(1)` calls a string, and
+        `format(t, 1)` needs a string literal.
+  - **Expecting interpolation or concatenation:** `"x={x}"`
+        is plain text, and `"a" + 1` is refused (`E1260`).
+  - **Escaping a hole (`E0078`):** `\ §` is
+        an unknown escape; there is no way to write a literal hole, but a
+        `§` passed as an argument prints as text.
 
 ## Grammar
 
-```
-templateExpr :← stringLit '(' exprList ')'
-```
-
-## Expected output
-
-```
-Salve greeting, persona notice, and computed summa string.
+```ebnf
+scriptum_expr ::= 'format' '(' STRING (',' expression)* ')'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    let string name ← "Marcus"
+    let string nomen ← "Marcus"
     let int aetas ← 30
 
-    # One slot
-    let string salutatio ← "Salve, §!"(name)
-    print salutatio
+    let string salutatio ← "Salve, §!"(nomen)
+    console.out ⇇ "§\n"(salutatio)
 
-    # Multiple slots
-    let string notitia ← "§ habet annos §"(name, aetas)
-    print notitia
+    let string notitia ← "§ habet annos §"(nomen, aetas)
+    console.out ⇇ "§\n"(notitia)
 
-    # With an expression
-    let string sum ← "10 + 20 ← §"(10 + 20)
-    print sum
+    let string summa ← "10 + 20 ← §"(10 + 20)
+    console.out ⇇ "§\n"(summa)
 }
 ```
 

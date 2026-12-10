@@ -37,7 +37,7 @@ main {
 
 Detail pages:
 
-- https://faberlang.dev/agents/functions/parameters.md — a parameter is `int a`, never `a: int`, with `optional` and `coalesce` defaults.
+- https://faberlang.dev/agents/functions/parameters.md — a parameter is `int a`, never `a: int`, with `coalesce` defaults (`⁇`).
 - https://faberlang.dev/agents/functions/returns.md — `return` sends a value; `∴ expr` is the single-expression shorthand; `void` uses a bare `return`.
 - https://faberlang.dev/agents/functions/borrows.md — `ref`, `mut`, `own`, and `copy` sit before the parameter type, plus the three-kind borrow rules.
 - https://faberlang.dev/agents/functions/async.md — `async` before `→`, awaited from `main async` with `↢` or `await`.

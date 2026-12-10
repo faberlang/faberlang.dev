@@ -2,7 +2,7 @@
 
 Built-in string type: quoted literals, template application, and the text method surface.
 
-**Term** `string` · **Section** TYPES · **Also** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`
+**Term** `string` · **Kind** `type` · **Category** `literal` · **Also** `"..."`, `len`, `size`, `upper`, `uppercase`, `toUpper`, `to_upper`, `concat`, `text`, `trim`, `to_string`, `substring`, `splitn`
 
 ## Syntax
 
@@ -10,48 +10,62 @@ Built-in string type: quoted literals, template application, and the text method
 "<text>" | "<text>"(<argument>, …) | s.length() | s.uppercase() | s.split(sep) | s[i]
 ```
 
-## What this teaches
+## Model
 
-- double-quoted string literals `"..."` — the standard string syntax
-- template application with `§` placeholders — `"Salve, §!"(name)`
-- query methods — `s.length()`, `s.is_empty()`, `s.contains(x)`, `s.starts_with(p)`, `s.ends_with(p)`, `s.slice(from, to)`
-- transform methods — `s.uppercase()`, `s.lowercase()`, `s.trim()`, `s.replace(from, to)`; they return an unbounded string
-- split and join — `s.split(sep)` returns a list of strings; `xs.join(sep)` joins a `list<string>`
-- indexing and conversion — `s[i]` reads one scalar position and `↦ int` parses digits; `↦ string` converts a number or char
-- concatenation and formatting — `a + b` joins two strings, and `"<§>"(x)` applies a template
-- a char is one scalar — `c.upper()` on a char is the boolean predicate; `s.uppercase()` is the text transform
+A `string` is a finite sequence of Unicode scalars, an element of
+∑^{*}, and `+` is concatenation, the monoid operation with the
+empty string as identity. A literal `"..."` writes one element.
+Template application `"Salve, §!"(name)` is a function from arguments to
+a string, and it is how values enter text: the language has no interpolation, so
+`"hi {name}"` is just those characters. Reading is positional and
+partial: `s[i]` yields the scalar at index i and traps when
+out of range, and `s.slice(a, b)` yields the half-open window
+[a, b) and is failable unless 0 ≤ a ≤ b ≤ |s| is proven.
 
-## Common mistakes
+## Recommended Patterns
 
-- Applying template § to ascii or list<b8> literals — template application works only on string ("...") string literals.
-- Writing len(x), x.len(), or x.size() — runtime element counts use the method `s.length()` on string, list, map, and set (`size` is the compile-time generic/shape parameter keyword, as in `fn f<size N>`)
-- Writing `upper()` for the text transform — that glyph is the char predicate; text uses `s.uppercase()`
+  - Format with a template, `"n=§"(n)`, rather than joining pieces
+        with `+`.
+  - Ask questions with methods: `s.length()`, `s.contains(x)`,
+        `s.starts_with(p)`; transform with `s.uppercase()`,
+        `s.trim()`, `s.replace(a, b)`.
+  - Guard a slice with the length, or give it a fallback:
+        `s.slice(1, 4) ⊥ ""`.
+
+## Common Mistakes
+
+  - **Reaching for another language's length (`E0510`,
+        `E0547`, `E0535`):** `len(s)` is an unknown name,
+        `s.len()` an unknown method, and `s.length` without
+        parentheses reads a method as a field. Write `s.length()`.
+  - **Adding a number to a string (`E1260`):**
+        `"n=" + 1`; `+` joins strings only.
+  - **Using the character predicate on text (`E0547`):**
+        `s.upper()` does not exist; on a `char` `upper()`
+        is a boolean test, and the text transform is `s.uppercase()`.
+  - **Miscounting template arguments (`E0756`):** the number
+        of `§` holes must match the number of arguments.
 
 ## Grammar
 
-```
-stringLit :← '"' ... '"'
-templateApp :← stringLit '(' expr (',' expr)* ')'
-```
-
-## Expected output
-
-```
-Salve, Salve, Mundus!
+```ebnf
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let string greeting ← "Salve"
-    print greeting
-    let string name ← "Mundus"
-    let string message ← "Salve, §!"(name)
-    print message
+    console.out ⇇ "§\n"(greeting)
+    let string nomen ← "Mundus"
+    let string message ← "Salve, §!"(nomen)
+    console.out ⇇ "§\n"(message)
 }
 ```
 
-See also: [`block-string`](block-string.md), [`§`](§.md), [`string (type)`](string (type).md), [`char`](char.md), [`list`](list.md), [`set`](set.md).
+See also: [`block-string`](block-string.md), [`§`](text-hole.md), [`string (type)`](string-type.md), [`char`](char.md), [`list`](list.md), [`set`](set.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

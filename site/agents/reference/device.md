@@ -2,7 +2,7 @@
 
 A checked device region: `do device { … } catch e { … }` holds kernel launches that stay on the device, with one fault report at the block exit.
 
-**Term** `device` · **Section** KEYWORDS · **Also** `fac machina`
+**Term** `device` · **Kind** `keyword` · **Category** `kernel` · **Also** `fac machina`
 
 ## Syntax
 
@@ -10,21 +10,56 @@ A checked device region: `do device { … } catch e { … }` holds kernel launch
 do device <block> catch <name> <block>
 ```
 
-## What this teaches
+## Model
 
-- `device` between `do` and the block (la `do device`) marks a region whose body is checked as device-resident: kernel launches, `for range` bounds and `if` conditions over captured scalars, `mut` scalar state, and nothing else
-- the region is checked in place by `faber check`; `faber check --device` prints its binding list and its launch and host-sync counts
-- a fault inside the block runs to the block exit and is reported once to the `catch` handler, exactly as `do all`
-- V0 lowers a region exactly as `do all`: same launches, same bytes
+`do device { ... } catch e { ... }` (Latin `fac machina`) is a
+region whose body is checked as device-resident: it may launch kernels, loop
+and branch on values already known on the host, and keep `mut` scalar
+state, and nothing else. Restricting the body to launches and host-known
+control flow is what lets the compiler keep the data on the device from one
+launch to the next. The optional `catch` handler is part of the block's
+syntax, as for `do`, and the handler itself runs outside the region, so
+it may print.
 
-## Common mistakes
+The region is checked in place by `faber check`, before any code is
+generated, and it runs on both the CPU device and Metal.
 
-- printing, calling a host function, or building a tensor in the block — each is a named diagnostic (see region-reject)
-- reading a device value to decide control flow — the region refuses it by name until device loop control exists
+## Recommended Patterns
+
+  - Allocate tensors before the block, launch kernels inside it, and read
+        or print the results after it.
+  - Drive the block with host-known values: `for exclusive 8 let k`
+        bounds and `if k % 2 ≡ 0` guards over captured scalars.
+  - Put parallel work in a kernel called from the block, never in a lane
+        loop written in the block itself.
+
+## Common Mistakes
+
+  - **Host work in the region (`E0678`, `E0677`):**
+        printing and other host effects, and calls to a function that is not a
+        kernel, are refused.
+  - **Building things in the region (`E0688`,
+        `E0690`):** allocating a tensor or writing a lane loop of your
+        own is refused.
+  - **Steering host control by a device value (`E0689`,
+        `E0674`):** an `if` on a value just computed by a kernel
+        is refused, and so is a `break` that leaves the region.
+  - **Nesting or stacking (`E0622`, `E0363`):** a
+        region inside a region is refused, and `do all device` has two
+        runtime words.
+
+## Grammar
+
+```ebnf
+fac_modifier ::= 'all' | 'batch' | 'device' | 'eligible' | 'pure' | 'readonly' | 'static'
+fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause? ('while' expression)?
+```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ public
 kernel bump(tensor<f32, [4]> dom, mut tensor<f32, [4]> t, i32 step) → void {
     for from dom at [i] thread lane let v {
@@ -46,7 +81,7 @@ main {
         }
     }
     catch err {
-        print err
+        console.out ⇇ "§\n"(err)
     }
 }
 ```

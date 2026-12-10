@@ -2,7 +2,7 @@
 
 Require a condition or throw a recoverable error.
 
-**Term** `require` · **Section** KEYWORDS
+**Term** `require` · **Kind** `keyword` · **Category** `error`
 
 ## Syntax
 
@@ -10,27 +10,40 @@ Require a condition or throw a recoverable error.
 require <expression> throw <expression>
 ```
 
-## What this teaches
+## Model
 
-- Recoverable guard — `require <condition> throw <error>` throws into the function's ⇥ channel when the condition is false (en surface of `require`)
-- Twin of `assert` — `assert` is fatal; `require` is catchable by `catch`
-- Typed payload — the false-path expression is a `variant` with `causa`, the same shape used at constructor guard ladders
+`require c throw e` states a precondition as a recoverable check: if
+the condition c holds the function continues, and if it fails the function
+leaves by its checked error exit with e ∈ T. It is the recoverable twin of
+`assert`: a failed `assert` is fatal, a failed `require`
+is an error value a caller can handle. It needs the error channel
+`⇥ E`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `require` in a function without `⇥ E` — SEM010 `iace_requires_alternate_exit`, same as `throw`
-- Treating `require` as a test-capability gate — it is a statement, not a named fixture on `test`
+  - Open a failable function with its `require` lines, then do the
+        work under those conditions.
+  - Throw a typed variant, `throw variant Invalid { causa ← ... }`,
+        over a `union` error type so callers can match it.
+  - Use `reject` when the failing case is easier to say than its
+        negation.
+
+## Common Mistakes
+
+  - **Using it without `⇥` (`E0889`):** like
+        `throw`, it needs an enclosing function with an error channel.
+  - **Omitting `throw` (`E0237`):**
+        `require c` alone is not a statement; the thrown value follows
+        `throw`.
+  - **A non-Boolean condition (`E1112`):**
+        `require x throw ...` over an `int` needs a comparison.
+  - **Using it where a fatal check is meant:** use `assert`
+        for conditions that no caller should handle.
 
 ## Grammar
 
-```
-requiritStmt :← 'requirit' expr 'iace' expr
-```
-
-## Expected output
-
-```
-empty — success-path main only (requirit.expected)
+```ebnf
+requirit_stmt ::= 'require' expression 'throw' expression
 ```
 
 ## Example
@@ -54,7 +67,6 @@ test "false path is recoverable" {
         assert false panic "false path must throw"
     }
     catch err {
-        # recovered — require entered ⇥ and catch intercepted it
     }
 }
 
@@ -69,6 +81,6 @@ main {
 }
 ```
 
-See also: [`assert`](assert.md), [`throw`](throw.md), [`catch`](catch.md), [`⇥`](⇥.md).
+See also: [`assert`](assert.md), [`throw`](throw.md), [`catch`](catch.md), [`⇥`](exit-arrow.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

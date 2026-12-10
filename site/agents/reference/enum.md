@@ -2,7 +2,7 @@
 
 Declares an enumeration.
 
-**Term** `enum` · **Section** KEYWORDS
+**Term** `enum` · **Kind** `keyword` · **Category** `variant`
 
 ## Syntax
 
@@ -10,32 +10,50 @@ Declares an enumeration.
 enum <name> <block>
 ```
 
-## What this teaches
+## Model
 
-- Enumeration declaration — `enum <Name> { member, ... }` declares a set of ordered, named constants.
-- Discriminant values — Members can have explicit numeric values with `= <number>`.
-- Pattern matching — `switch` with `case` branches selects on enum variants.
+An `enum` is a finite set of named constants,
+E = {  m_1, …, m_n  }, each with a discriminant in
+Z: the declaration order by default, or the number written after
+`=`. The members carry no data, which separates an enum from a
+`union`, whose variants carry payloads. Members compare by
+discriminant, and `c ↦ int` yields it. The reverse, `n ↦ E`,
+needs the conversion as well; an enum is never an `int` implicitly.
 
-## Common mistakes
+## Recommended Patterns
 
-- Confusing enum (enum with named constants) with union (tagged union with payloads) — enum members carry no data.
+  - Name members for what they mean and read them through the enum:
+        `Color.rubrum`.
+  - Select on an enum with `switch` or `match` and cover
+        every member; add `default` only when an open fallback is real.
+  - Write explicit discriminants, `pendens = 0`, when the numbers
+        are part of a format.
+
+## Common Mistakes
+
+  - **Naming a member that does not exist (`E0512`):**
+        `Color.blue` is an unknown member.
+  - **Leaving a member uncovered (`E1517`):** a
+        `switch` or `match` over an enum without
+        `default` must list every member.
+  - **Mixing an enum with an integer (`E0877`):**
+        `let int n ← c` needs `c ↦ int`.
+  - **Expecting a payload on a member:** members hold no fields; use
+        a `union` when they must. A repeated member name is
+        `E0559`.
 
 ## Grammar
 
-```
-ordoDecl :← 'ordo' ident '{' ordoMember (',' ordoMember)* '}'
-```
-
-## Expected output
-
-```
-rubrum
-actum
+```ebnf
+ordo_decl ::= 'enum' IDENTIFIER '{' enum_member (',' enum_member)* '}'
+enum_member ::= annotation* IDENTIFIER ('=' ('-'? NUMBER | STRING))?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 enum Color {
     rubrum,
     viridis,
@@ -49,33 +67,30 @@ enum Condicio {
 }
 
 main {
-    # Using enum values: members are qualified by their enum name
     let Color color ← Color.rubrum
     let Condicio condicio ← Condicio.actum
 
-    # Select by enum
     switch color {
         case Color.rubrum {
-            print "rubrum"
+            console.out ⇇ "§\n"("rubrum")
         }
         case Color.viridis {
-            print "viridis"
+            console.out ⇇ "§\n"("viridis")
         }
         case Color.caeruleum {
-            print "caeruleum"
+            console.out ⇇ "§\n"("caeruleum")
         }
     }
 
-    # Select by enum with numeric values
     switch condicio {
         case Condicio.pendens {
-            print "pendens"
+            console.out ⇇ "§\n"("pendens")
         }
         case Condicio.actum {
-            print "actum"
+            console.out ⇇ "§\n"("actum")
         }
         case Condicio.finitum {
-            print "finitum"
+            console.out ⇇ "§\n"("finitum")
         }
     }
 }

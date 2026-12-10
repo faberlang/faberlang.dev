@@ -1,52 +1,76 @@
 # false
 
-Represents the false boolean value and can prefix a falsity check.
+Represents the false boolean value.
 
-**Term** `false` · **Section** KEYWORDS
+**Term** `false` · **Kind** `keyword` · **Category** `logic`
 
 ## Syntax
 
 ```
-false [<expression>]
+false
 ```
 
-## What this teaches
+## Model
 
-- Represents the false boolean value and can prefix a falsity check.
-- Related keywords: true, none
+The type `bool` has exactly two values, the carrier of the two-element
+Boolean algebra B = {0, 1}. `false` (la `falsum`) is
+the element 0: the identity of `or`, the absorbing element of
+`and`, and the complement of `true`, so
+`¬ true ≡ false`. It is a literal, a value, and there is no truthiness:
+a condition must already be a `bool`, and no number, text or absent
+value stands in for `false`. Printed words follow the code locale, so an
+English file prints `false` and a Latin one `falsum`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Confusing `false` with `none` (la `none`) — `false` is a bool literal (false); `none` is the absent-member type, and its value is `null` (`null`).
+  - Initialize a flag with the literal:
+        `let bool inactive ← false`.
+  - Assert falsity with `assert ¬ inactive`, or compare with
+        `≡ false` when the comparison itself is the point.
+  - Keep absence separate from falsity: an optional flag is
+        `bool ∪ none`, tested with `⊨ none`.
+
+## Common Mistakes
+
+  - **Confusing `false` with `none`
+        (`E0409`):** `false` is a `bool` value;
+        `none` names the absent-member type, and the null value is
+        `null`.
+  - **Using a number as a flag (`E0900`):**
+        `let bool b ← 0` is refused, and `if 0 { ... }` is a
+        type mismatch (`E0877`).
+  - **Writing `false` as a prefix predicate
+        (`E0238`):** `false x` is retired; compare with
+        `x ≡ false`.
+  - **Using `==` or `!` (`E0381`,
+        `E1851`):** equality is `≡` and logical NOT is
+        `¬`.
 
 ## Grammar
 
-```
-literal :← 'falsum'
-```
-
-## Expected output
-
-```
-Scalar stdout smoke (see body).
-main {
-    let bool inactive ← false
-    print inactive
-}
+```ebnf
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
 
 ```fab
-test "false is the false literal" {
+import from "norma:console"
+
+test "falsum is the false literal" {
     let bool inactive ← false
     assert inactive ≡ false
-    assert not inactive
+    assert ¬ inactive
 }
 
-test "false contrasts with true" {
+test "falsum contrasts with verum" {
     assert false ≢ true
     assert false ≡ false
+}
+
+main {
+    let bool inactive ← false
+    console.out ⇇ "§\n"(inactive)
 }
 ```
 

@@ -2,7 +2,7 @@
 
 Attaches a test tag string.
 
-**Term** `tag` · **Section** KEYWORDS
+**Term** `tag` · **Kind** `keyword` · **Category** `testing`
 
 ## Syntax
 
@@ -10,31 +10,37 @@ Attaches a test tag string.
 tag <string>
 ```
 
-## What this teaches
+## Model
 
-- Test tagging — using `tag` to attach metadata strings to `test` blocks
-- Test filtering — tags enable selective test execution by category
+A tag is a label, and a set of labels induces subsets of the suite:
+S_t = {  c  |  t ∈ tags(c)  }.
+`tag "name"` adds one to a case, a case may carry several, and a tag on
+a `describe` is inherited by every case in it. A tag does not change
+what the body does or how the case is judged; it only makes the case
+selectable, with `faber test file --tag name`.
 
-## Common mistakes
+## Recommended Patterns
 
-- attaching duplicate tags or using tag on a non-probandum block
+  - Tag by category, such as `"math"` or `"slow"`, and run a
+        category with `--tag`.
+  - Put the tag on the `describe` when the whole suite belongs to
+        the category.
+  - Stack tags when one case belongs to several categories:
+        `tag "a" tag "b"`.
+
+## Common Mistakes
+
+  - **Giving something other than a string (`E0149`):**
+        `tag 5` is refused.
+  - **Expecting a partial match:** `--tag` compares the whole
+        tag text, so `--tag mat` does not select `"math"`.
+  - **Expecting a tag to change the run by itself:** without
+        `--tag` the case runs like any other.
 
 ## Grammar
 
-```
-testModifier :← 'tag' stringLit
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only test modifier (whitelist: tag/tag.fab).
+```ebnf
+proba_modifier ::= 'expect_failure' | 'skip' STRING | 'todo' STRING | 'only' | 'tag' STRING | 'timeout' NATURAL | 'bench' | 'repeat' NATURAL | 'flaky' NATURAL | 'only_in' STRING
 ```
 
 ## Example

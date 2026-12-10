@@ -2,7 +2,7 @@
 
 Marks a test hook as applying to every case.
 
-**Term** `all` · **Section** KEYWORDS
+**Term** `all` · **Kind** `keyword` · **Category** `testing`
 
 ## Syntax
 
@@ -10,37 +10,51 @@ Marks a test hook as applying to every case.
 all
 ```
 
-## What this teaches
+## Model
 
-- Exhaustive matching — `match all` requires every variant of an `union` to have a `case` branch.
-- Safety guarantee — The compiler rejects incomplete matches, eliminating forgotten variant bugs.
+`all` is a universal quantifier. On a `match` it demands
+∀ v ∈ V: the arms must list every variant V_i of the union
+U = V_1 ⊔ … ⊔ V_n and may not fall back on a catch-all, so the
+analysis is closed-world by construction. On a test hook, as in `setup all { ... }`, the same word widens
+the hook's reach: it also applies to every nested suite.
+This exemplum uses the `match` form, with one arm for each variant of
+`Condicio`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using default with match all — all forbids catchall arms; list every variant explicitly.
+  - Write `match all` over a union whose variants should stay in
+        step with the code, so adding a variant breaks every such match until
+        it is handled.
+  - Put shared preparation in the outer suite as `setup all` when
+        nested suites need it too; a plain `setup` serves only the
+        suite's own cases.
+
+## Common Mistakes
+
+  - **Adding a `default` arm (`E1524`):**
+        `all` forbids catch-all arms; list every variant instead.
+  - **Leaving a variant out (`E1517`):** the match is
+        non-exhaustive and the error names the missing variant.
+  - **Expecting `setup all` to run once:** it runs before
+        every case that it covers, not once per suite.
 
 ## Grammar
 
-```
-matchStmt :← 'discerne' 'omnia' expr '{' casuClause* '}'
-```
-
-## Expected output
-
-```
-none — stdout not pinned for this exemplum.
+```ebnf
+discerne_stmt ::= 'match' 'all'? discriminants '{' casu_variant_clause* ceterum_clause? '}'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 union Condicio {
     Activa,
     Quietus
 }
 
 fn narra(Condicio condicio) → string {
-    # every variant must have a case
     match all condicio {
         case Activa {
             return "activa"
@@ -53,7 +67,7 @@ fn narra(Condicio condicio) → string {
 
 main {
     let Condicio condicio ← variant Activa
-    print narra(condicio)
+    console.out ⇇ "§\n"(narra(condicio))
 }
 ```
 
