@@ -974,7 +974,7 @@ def page_shell(
 {SUBBAR_HTML}
 </header>
 
-<main class="doc" id="main">
+<main class="doc ref-doc" id="main">
 {body_html}
 </main>
 
@@ -1110,16 +1110,17 @@ def render_landing_page(
     # Part I TOC rows
     part1_items = []
     for num, ch in enumerate(chapters_meta, 1):
+        h2s = [(aid, stitle) for lvl, aid, stitle in ch["headings"] if lvl == 2]
         sec_links = "".join(
-            f'<a href="{REF_PREFIX}/guide/{h(ch["slug"])}/#{h(aid)}">{h(stitle)}</a>'
-            for lvl, aid, stitle in ch["headings"]
-            if lvl == 2
+            f'<li><a href="{REF_PREFIX}/guide/{h(ch["slug"])}/#{h(aid)}">'
+            f'<span class="ref-sub-num">{idx:02d}</span><span>{h(stitle)}</span></a></li>'
+            for idx, (aid, stitle) in enumerate(h2s, 1)
         )
-        sec_row = f'<div class="ref-toc-sublinks">{sec_links}</div>' if sec_links else ""
+        sec_row = f'<ol class="ref-toc-sublinks">{sec_links}</ol>' if sec_links else ""
         part1_items.append(
             f'      <li class="ref-toc-chapter">\n'
             f'        <div class="ref-toc-chapter-head">\n'
-            f'          <span class="ref-toc-num">{num:02d}</span>\n'
+            f'          <span class="ref-toc-num">Ch {num:02d}</span>\n'
             f'          <a class="ref-toc-title" href="{REF_PREFIX}/guide/{h(ch["slug"])}/">{h(ch["title"])}</a>\n'
             f'        </div>\n'
             f'        <p class="ref-toc-desc">{h(ch["summary"])}</p>\n'
@@ -1164,8 +1165,10 @@ def render_landing_page(
             f'        <h3><a href="{REF_PREFIX}/legacy/">Legacy Spellings</a></h3>\n'
             f'        <span class="ref-kind-count">{len(redirects)} redirects</span>\n'
             f'      </div>\n'
-            f'      <p class="ref-toc-desc">Retired spellings and glyphs with direct pointers to their canonical replacements. '
+            f'      <div class="ref-toc-legacy-body">\n'
+            f'        <p class="ref-toc-desc">Retired spellings and glyphs with direct pointers to their canonical replacements. '
             f'<a href="{REF_PREFIX}/legacy/">Open full legacy redirect table →</a></p>\n'
+            f'      </div>\n'
             f'    </div>'
         )
 
@@ -1209,7 +1212,7 @@ def render_landing_page(
     <div id="ref-search-results" class="ref-search-results" hidden></div>
   </section>
 
-  <section class="sec" id="part-1">
+  <section class="sec ref-part" id="part-1">
     <div class="sec-title-row">
       <h2 class="sec-h"><span class="sec-num">Part I</span> Language Guide</h2>
       <span class="sec-meta">{len(chapters_meta)} narrative chapters</span>
@@ -1219,16 +1222,18 @@ def render_landing_page(
     </ol>
   </section>
 
-  <section class="sec" id="part-2">
+  <section class="sec ref-part" id="part-2">
     <div class="sec-title-row">
       <h2 class="sec-h"><span class="sec-num">Part II</span> Construct Reference</h2>
       <span class="sec-meta">{len(entries)} canonical entries</span>
     </div>
     <nav class="ref-kind-jump" aria-label="Construct kinds">{kind_jump}</nav>
+    <div class="ref-kind-stack">
 {chr(10).join(part2_sections)}
+    </div>
   </section>
 
-  <section class="sec" id="part-3">
+  <section class="sec ref-part" id="part-3">
     <div class="sec-title-row">
       <h2 class="sec-h"><span class="sec-num">Part III</span> Formal Grammar</h2>
       <span class="sec-meta">{len(grammar)} productions</span>
@@ -1262,6 +1267,7 @@ def render_landing_page(
 def render_chapter_page(
     *,
     num: int,
+    total_chapters: int,
     chapter: dict,
     prev_ch: dict | None,
     next_ch: dict | None,
@@ -1270,8 +1276,16 @@ def render_chapter_page(
     h2s = [(aid, stitle) for lvl, aid, stitle in chapter["headings"] if lvl == 2]
     outline = ""
     if h2s:
-        links = "".join(f'<li><a href="#{h(aid)}">{h(stitle)}</a></li>' for aid, stitle in h2s)
-        outline = f'<nav class="ref-outline" aria-label="On this page"><span>On this page</span><ul>{links}</ul></nav>'
+        links = "".join(
+            f'<li><a href="#{h(aid)}"><span class="ref-outline-num">{idx:02d}</span><span>{h(stitle)}</span></a></li>'
+            for idx, (aid, stitle) in enumerate(h2s, 1)
+        )
+        outline = (
+            '<nav class="ref-outline" aria-label="On this page">'
+            '<div class="ref-outline-head">On this page</div>'
+            f'<ol class="ref-outline-list">{links}</ol>'
+            "</nav>"
+        )
 
     prev_link = (
         f'<a class="ref-pager-prev" href="{REF_PREFIX}/guide/{h(prev_ch["slug"])}/">← {h(prev_ch["title"])}</a>'
@@ -1285,18 +1299,15 @@ def render_chapter_page(
     )
 
     body = f"""\
-  <nav class="ref-crumbs" aria-label="Breadcrumb">
-    <a href="{REF_PREFIX}/">Reference</a>
-    <span aria-hidden="true">/</span>
-    <a href="{REF_PREFIX}/#part-1">Part I · Language Guide</a>
-    <span aria-hidden="true">/</span>
-    <span>Chapter {num}</span>
-  </nav>
-
-  <section class="doc-head">
-    <p class="doc-kicker">Part I · Language Guide · Chapter {num}</p>
+  <header class="doc-head ref-page-head">
+    <nav class="ref-crumbs" aria-label="Breadcrumb">
+      <a href="{REF_PREFIX}/">Reference</a>
+      <span aria-hidden="true">/</span>
+      <a href="{REF_PREFIX}/#part-1">Part I · Language Guide</a>
+    </nav>
+    <p class="doc-kicker">Chapter {num} of {total_chapters}</p>
     <h1>{h(chapter["title"])}</h1>
-  </section>
+  </header>
 
   {outline}
 
@@ -1361,10 +1372,11 @@ def render_entry_page(
 
     if entry.get("explain_latex"):
         sections.append(
-            '<section class="sec ref-entry-sec ref-article">\n'
+            '<section class="sec ref-entry-sec">\n'
             '  <h2 class="sec-h">Explanation</h2>\n'
+            '  <div class="ref-article">\n'
             + latex_explain_to_html(entry["explain_latex"])
-            + "\n</section>"
+            + "\n  </div>\n</section>"
         )
 
     if entry.get("body"):
@@ -1409,21 +1421,19 @@ def render_entry_page(
     summary_html = f'<p class="doc-lede">{inline_md_to_html(entry["summary"])}</p>' if entry.get("summary") else ""
 
     body = f"""\
-  <nav class="ref-crumbs" aria-label="Breadcrumb">
-    <a href="{REF_PREFIX}/">Reference</a>
-    <span aria-hidden="true">/</span>
-    <a href="{REF_PREFIX}/#{k_anchor}">{h(k_title)}</a>
-    <span aria-hidden="true">/</span>
-    <span>{h(c_title)}</span>
-  </nav>
-
-  <section class="doc-head">
+  <header class="doc-head ref-page-head">
+    <nav class="ref-crumbs" aria-label="Breadcrumb">
+      <a href="{REF_PREFIX}/">Reference</a>
+      <span aria-hidden="true">/</span>
+      <a href="{REF_PREFIX}/#part-2">Part II · Construct Reference</a>
+      <span aria-hidden="true">/</span>
+      <a href="{REF_PREFIX}/#{k_anchor}">{h(k_title)}</a>
+    </nav>
     <p class="doc-kicker">{h(entry["kind"])} · {h(c_title)}</p>
     <h1><code class="ref-entry-term">{h(term)}</code></h1>
     {summary_html}
-  </section>
-
-  {meta_block}
+    {meta_block}
+  </header>
 
 {chr(10).join(sections)}
 
@@ -1459,21 +1469,18 @@ def render_legacy_page(*, redirects: list[dict], index: Index, version: str) -> 
             f'<td>{inline_md_to_html(row.get("summary", ""))}</td></tr>'
         )
     body = f"""\
-  <nav class="ref-crumbs" aria-label="Breadcrumb">
-    <a href="{REF_PREFIX}/">Reference</a>
-    <span aria-hidden="true">/</span>
-    <a href="{REF_PREFIX}/#part-2">Part II · Construct Reference</a>
-    <span aria-hidden="true">/</span>
-    <span>Legacy Spellings</span>
-  </nav>
-
-  <section class="doc-head">
-    <p class="doc-kicker">Part II · Construct Reference</p>
+  <header class="doc-head ref-page-head">
+    <nav class="ref-crumbs" aria-label="Breadcrumb">
+      <a href="{REF_PREFIX}/">Reference</a>
+      <span aria-hidden="true">/</span>
+      <a href="{REF_PREFIX}/#part-2">Part II · Construct Reference</a>
+    </nav>
+    <p class="doc-kicker">{len(redirects)} retired spellings</p>
     <h1>Legacy Spellings</h1>
     <p class="doc-lede">
       Retired keywords, glyphs, and spellings from earlier Faber versions, paired with their canonical replacements.
     </p>
-  </section>
+  </header>
 
   <section class="sec">
     <div class="table-wrap">
@@ -1525,20 +1532,19 @@ def render_grammar_page(*, productions: list[dict], locale: str, version: str) -
         )
 
     body = f"""\
-  <nav class="ref-crumbs" aria-label="Breadcrumb">
-    <a href="{REF_PREFIX}/">Reference</a>
-    <span aria-hidden="true">/</span>
-    <span>Part III · Formal Grammar</span>
-  </nav>
-
-  <section class="doc-head">
-    <p class="doc-kicker">Part III · Formal Grammar · locale {h(locale)}</p>
+  <header class="doc-head ref-page-head">
+    <nav class="ref-crumbs" aria-label="Breadcrumb">
+      <a href="{REF_PREFIX}/">Reference</a>
+      <span aria-hidden="true">/</span>
+      <a href="{REF_PREFIX}/#part-3">Part III · Formal Grammar</a>
+    </nav>
+    <p class="doc-kicker">Locale {h(locale)} · {len(productions)} productions</p>
     <h1>Grammar Appendix</h1>
     <p class="doc-lede">
       Every production of the Faber reader grammar projected into the <code>{h(locale)}</code> locale.
       Click any non-terminal on a right-hand side to jump to its definition.
     </p>
-  </section>
+  </header>
 
 {chr(10).join(sec_blocks)}
 
@@ -1704,7 +1710,14 @@ def generate_site(
         next_ch = chapters_meta[idx + 1] if idx + 1 < len(chapters_meta) else None
         write_page(
             current / "guide" / ch["slug"] / "index.html",
-            render_chapter_page(num=idx + 1, chapter=ch, prev_ch=prev_ch, next_ch=next_ch, version=version),
+            render_chapter_page(
+                num=idx + 1,
+                total_chapters=len(chapters_meta),
+                chapter=ch,
+                prev_ch=prev_ch,
+                next_ch=next_ch,
+                version=version,
+            ),
         )
         urls.append(f"{BASE_URL}{REF_PREFIX}/guide/{ch['slug']}/")
 
