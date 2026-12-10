@@ -1,0 +1,12 @@
+import from "norma:console"
+
+fn divide(int a, int b) → int ⇥ string {
+    if b ≡ 0 then throw "division by zero"
+    return a / b
+}
+
+main {
+    let int q ← divide(10, 2) ⊥ 0
+    let int fallback ← divide(10, 0) ⊥ -1
+    console.out ⇇ "quotient = § · fallback = § · floor = §\n"(q, fallback, -7 / 2)
+}

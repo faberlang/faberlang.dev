@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Language, Locales &amp; Interop — Faber</title>
-<meta name="description" content="Faber language design: type-first syntax, mathematical glyphs, destination-owned exact numerics, 13 sealed human reader locales over one canonical AST, and host-language interop across Rust, C, Go, TypeScript, Swift, Python, and WebAssembly.">
+<title>Language Overview — Faber</title>
+<meta name="description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, thirteen sealed reader locales, and host-language interop.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 <link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Language, Locales &amp; Interop — Faber">
-<meta property="og:description" content="Faber language design: type-first syntax, mathematical glyphs, destination-owned exact numerics, 13 sealed human reader locales over one canonical AST, and host-language interop across Rust, C, Go, TypeScript, Swift, Python, and WebAssembly.">
+<meta property="og:title" content="Language Overview — Faber">
+<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, thirteen sealed reader locales, and host-language interop.">
 <meta property="og:url" content="https://faberlang.org/language/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -33,16 +33,17 @@
       <span class="brand-mark" aria-hidden="true">↦</span>
       <span>Faber</span>
       <span class="brand-div" aria-hidden="true"></span>
-      <span class="brand-sub">Language &amp; interop</span>
+      <span class="brand-sub">Language overview</span>
     </a>
     <div class="nav-wrap">
       <nav class="topnav" aria-label="Primary">
-        <a href="/">Overview</a>
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/" aria-current="page">Language</a>
         <a href="/compute/">Compute</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
         <a href="/for-agents/">For Agents</a>
-        <a href="/language/" aria-current="page">Language</a>
+        <a href="/i18n/">i18n</a>
         <a href="/start/">Get Started</a>
       </nav>
       <div class="nav-controls">
@@ -86,19 +87,124 @@
 <main class="doc" id="main">
 
   <section class="doc-head">
-    <p class="doc-kicker">Grammar, semiotics, locales &amp; host targets</p>
-    <h1>Type-first syntax, thirteen sealed locales &amp; host interop.</h1>
+    <p class="doc-kicker">Language overview, architecture &amp; interop</p>
+    <h1>Type-first syntax, four purpose-built IRs &amp; host interop.</h1>
     <p class="doc-lede">
-      Faber is a statically typed systems language defined by one 346-production EBNF grammar. Every file lowers
-      through one canonical AST, so teams can read and write identical code in thirteen languages, execute natively
-      via Cranelift, or emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly packages.
+      Faber is a statically typed systems and GPU language defined by one 346-production EBNF grammar. Every file
+      lowers through one canonical AST, so teams can read and write identical code in thirteen languages, execute
+      natively via Cranelift, Apple Metal, or NVIDIA PTX, or emit Rust, C, Go, TypeScript, Swift, Python, and
+      WebAssembly packages.
     </p>
   </section>
 
-  <!-- 01: Core Syntax & Inline Tests -->
+  <!-- 01: Overview & Compilation Topology -->
   <section class="sec" aria-labelledby="l01">
+    <div class="split-60-40">
+      <div>
+        <h2 class="sec-h" id="l01"><span class="sec-num">01</span> Overview &amp; architecture</h2>
+        <p class="prose" style="margin-top:12px;">
+          Portable GPU code usually splits across separate languages, host build systems, and distributed
+          communication libraries. Faber keeps numerical code separate from device layout: the same
+          <code>.fab</code> file runs locally on CPU or Apple Metal and partitions across an 8-GPU NVIDIA node
+          with <code>--device cuda --partitions 8</code>.
+        </p>
+        <p class="prose">
+          The compiler targets both agent authoring and human review. A 346-rule EBNF grammar keeps parsing
+          regular, explicit numeric conversions avoid C integer undefined behavior, and the installed CLI bundles
+          its own guides, 46 standard-library module docs, error explanations, and 593 runnable examples for
+          offline lookup.
+        </p>
+        <p class="prose">
+          Syntax uses mathematical symbols (<code>←</code>, <code>→</code>, <code>⇥</code>, <code>≡</code>,
+          <code>⊥</code>, <code>§</code>) with no ASCII operator aliases. The assumption is direct: coding agents
+          write the source and humans read the diffs, with <code>faber explain &lt;glyph&gt;</code> documenting every
+          sign. Thirteen reader languages share one canonical AST (<a href="/i18n/">explore localized pages</a>), and
+          optional backends emit Rust, C, Go, TypeScript, Swift, Python, or WebAssembly.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="kv-head">Toolchain and provenance</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>Evaluated build</th><td>faber 1.33.0 (<a href="/releases/">releases</a>)</td></tr>
+            <tr><th>Download</th><td>45 MiB macOS · 52 MiB Linux</td></tr>
+            <tr><th>Platforms</th><td>macOS arm64 · Linux x64</td></tr>
+            <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT</td></tr>
+            <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×)</td></tr>
+            <tr><th>In progress</th><td>16–256 GPUs · AMD</td></tr>
+            <tr><th>Host targets</th><td>Rust · C · Go · TS · Swift · Py · WASM</td></tr>
+            <tr><th>Locales</th><td>13 reader languages (<a href="/i18n/">/i18n/</a>)</td></tr>
+            <tr><th>License</th><td>MIT OR Apache-2.0</td></tr>
+            <tr><th>Install</th><td><a href="/start/">Get Started</a></td></tr>
+            <tr><th>Datasets</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Figure 1: Four-IR & Multi-Hardware Topology -->
+    <figure class="figure" style="margin-top:8px;">
+      <p class="sec-sub">Single-source compilation topology</p>
+      <div class="figure-frame">
+        <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Single .fab source lowering through HIR, AIR, MIR, and KIR to native CPU, Apple Metal, 8x NVIDIA B300, and host packages">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--faint)"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Source -->
+          <rect x="6" y="34" width="206" height="108" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="109" y="62" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Single .fab Source</text>
+          <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">13 reader languages</text>
+          <text x="109" y="106" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">en · zh-Hans · es · ar · la…</text>
+          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">346-rule EBNF grammar</text>
+
+          <line x1="212" y1="88" x2="254" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+          <!-- Box 2: Four-IR Spine -->
+          <rect x="260" y="12" width="380" height="152" rx="4" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1.2"/>
+          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Radix Four-IR Compiler</text>
+
+          <rect x="278" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="360" y="67" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">HIR</text>
+          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Canonical AST · host codegen</text>
+
+          <rect x="458" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.1"/>
+          <text x="540" y="67" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">AIR</text>
+          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Shaped tensors · compile AD</text>
+
+          <rect x="278" y="104" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="360" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
+          <text x="360" y="139" text-anchor="middle" fill="var(--faint)" font-size="10.5">Checked IR · Cranelift · WASM</text>
+
+          <rect x="458" y="104" width="164" height="44" rx="3" fill="var(--tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="540" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
+          <text x="540" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Metal MSL · PTX · AMD (WIP)</text>
+
+          <line x1="640" y1="88" x2="682" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
+
+          <!-- Box 3: Execution Targets -->
+          <rect x="688" y="20" width="206" height="136" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <text x="791" y="46" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Execution &amp; Interop</text>
+          <text x="791" y="72" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">M1/M5 Metal · 1×–8× B300</text>
+          <text x="791" y="92" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">92.3% exec / 101.2% kernel</text>
+          <line x1="712" y1="106" x2="870" y2="106" stroke="var(--border)" stroke-width="1"/>
+          <text x="791" y="124" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">Cranelift native · WASM</text>
+          <text x="791" y="142" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">Rust · C · Go · TS · Swift · Py</text>
+        </svg>
+      </div>
+      <figcaption>
+        <strong>Figure 1.</strong> Compilation path from any reader language through HIR, AIR, MIR, and KIR to
+        Apple Metal, NVIDIA PTX, native Cranelift executables, WebAssembly, or host-language modules.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- 02: Core Syntax & Inline Tests -->
+  <section class="sec" aria-labelledby="l02">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l01"><span class="sec-num">01</span> Type-first declarations, error channels &amp; exact math</h2>
+      <h2 class="sec-h" id="l02"><span class="sec-num">02</span> Type-first declarations, error channels &amp; exact math</h2>
       <a class="sec-meta" href="/start/">Install &amp; run locally →</a>
     </div>
 
@@ -141,10 +247,193 @@
     </div>
   </section>
 
-  <!-- 02: Core Language Laws -->
-  <section class="sec" aria-labelledby="l02">
+  <!-- 03: Single-Source Kernel, Locales & Emitted Targets -->
+  <section class="sec" aria-labelledby="l03">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l02"><span class="sec-num">02</span> Core language laws</h2>
+      <h2 class="sec-h" id="l03"><span class="sec-num">03</span> Single-source kernel, locales &amp; emitted targets</h2>
+      <a class="sec-meta" href="/i18n/">Full localized showcase (/i18n/) →</a>
+    </div>
+    <p class="prose">
+      Below is a complete, runnable program (<code>faber run --device cpu</code> prints <code>[0.0, 0.5, 5.0, 0.0]</code>).
+      Each locale tab is exact output from <code>faber convert</code>. The lower tabs show excerpts emitted by
+      <code>faber 1.33.0</code> for PTX, Metal, and Rust.
+    </p>
+
+    <div class="code-stack">
+      <!-- Top Block: Complete Runnable Faber Source -->
+      <div class="code-block" data-tab-group>
+        <div class="code-head">
+          <span class="code-title"><code>affine_relu.fab</code> (complete runnable file)</span>
+          <div class="code-right">
+            <span class="code-caption" data-cmd-target>English surface (en)</span>
+            <div class="tab-strip" role="tablist" aria-label="Reader locale">
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="loc-en" data-cmd-note="English surface (en)">English</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="faber convert --to zh-Hans">中文</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-es" data-cmd-note="faber convert --to es">Español</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-la" data-cmd-note="faber convert --to la">Latina</button>
+            </div>
+          </div>
+        </div>
+
+<pre class="code-pre" data-tab-panel="loc-en"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">public</span>
+<span class="tok-kw">kernel</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
+    <span class="tok-kw">for</span> <span class="tok-kw">from</span> x <span class="tok-kw">at</span> [i] <span class="tok-kw">thread</span> <span class="tok-kw">lane</span> <span class="tok-kw">let</span> v {
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">when</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">then</span> y <span class="tok-kw">else</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">empty</span>
+    affine_relu(x, bias, <span class="tok-kw">mut</span> out, <span class="tok-num">2.0</span>)
+    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-zh" hidden><code>+++ toml
+locale = <span class="tok-str">"zh-Hans"</span>
+
++++ faber
+<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">公开</span>
+<span class="tok-kw">内核</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
+    <span class="tok-kw">遍历</span> <span class="tok-kw">取自</span> x <span class="tok-kw">在</span> [i] <span class="tok-kw">线程</span> lane <span class="tok-kw">设</span> v {
+        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">每当</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">则</span> y <span class="tok-kw">否则</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">入口</span> {
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">空集</span>
+    affine_relu(x, bias, <span class="tok-kw">可变</span> out, <span class="tok-num">2.0</span>)
+    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-es" hidden><code>+++ toml
+locale = <span class="tok-str">"es"</span>
+
++++ faber
+<span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">núcleo</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacío</span> {
+    <span class="tok-kw">iterar</span> <span class="tok-kw">desde</span> x <span class="tok-kw">en</span> [i] <span class="tok-kw">hilo</span> lane <span class="tok-kw">sea</span> v {
+        <span class="tok-kw">sea</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">cuando</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">entonces</span> y <span class="tok-kw">sino</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">inicio</span> {
+    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacía</span>
+    affine_relu(x, bias, <span class="tok-kw">mutable</span> out, <span class="tok-num">2.0</span>)
+    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="loc-la" hidden><code>+++ toml
+locale = <span class="tok-str">"la"</span>
+
++++ faber
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"norma:console"</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">nucleum</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
+    <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> x <span class="tok-kw">apud</span> [i] <span class="tok-kw">filum</span> lane <span class="tok-kw">sit</span> v {
+        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        out[i] <span class="tok-op">←</span> <span class="tok-kw">ubi</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">ergo</span> y <span class="tok-kw">secus</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">incipit</span> {
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacua</span>
+    affine_relu(x, bias, <span class="tok-kw">varia</span> out, <span class="tok-num">2.0</span>)
+    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+}</code></pre>
+      </div>
+
+      <!-- Bottom Block: Real Compiler Excerpts -->
+      <div class="code-block secondary" data-tab-group>
+        <div class="code-head">
+          <span class="code-title">Emitted target output (excerpts from <code>faber 1.33.0</code>)</span>
+          <div class="code-right">
+            <span class="code-caption" data-cmd-target>$ faber emit --target ptx-text affine_relu.fab</span>
+            <div class="tab-strip" role="tablist" aria-label="Target backend">
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target ptx-text affine_relu.fab">NVIDIA PTX</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal-text affine_relu.fab">Apple Metal (MSL)</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-rust" data-cmd-note="$ faber emit --target rust affine_relu.fab">Rust</button>
+            </div>
+          </div>
+        </div>
+
+<pre class="code-pre" data-tab-panel="tgt-ptx"><code><span class="tok-cm">// Excerpt from `faber emit --target ptx-text affine_relu.fab` (register decls &amp; lane setup omitted)</span>
+<span class="tok-kw">.version</span> <span class="tok-num">7.8</span>
+<span class="tok-kw">.target</span> sm_80
+<span class="tok-kw">.visible .entry</span> kir_k0(
+    <span class="tok-ty">.param .u64</span> kir_k0_p0, <span class="tok-ty">.param .u64</span> kir_k0_p1,
+    <span class="tok-ty">.param .u64</span> kir_k0_p2, <span class="tok-ty">.param .align 8 .b8</span> kir_k0_p3_constants[<span class="tok-num">8</span>]
+) {
+    <span class="tok-cm">// ... lane index &amp; bounds check (kir_global_lane_x &gt;= 4) ...</span>
+$L__BB2:
+    <span class="tok-kw">ld.global.f32</span>  %f5, [%rd15];
+    <span class="tok-kw">mul.f32</span>        %f6, %f1, %f2;
+    <span class="tok-kw">ld.global.f32</span>  %f7, [%rd16];
+    <span class="tok-kw">add.f32</span>        %f8, %f6, %f7;
+    <span class="tok-kw">setp.gt.f32</span>    %p2, %f3, %f9;
+    @!%p2 <span class="tok-kw">bra</span>      $L__BB4;
+    <span class="tok-kw">st.global.f32</span>  [%rd17], %f3;
+    <span class="tok-kw">ret</span>;
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="tgt-metal" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target metal-text affine_relu.fab`</span>
+<span class="tok-kw">#include</span> <span class="tok-str">&lt;metal_stdlib&gt;</span>
+<span class="tok-kw">using namespace</span> metal;
+
+<span class="tok-kw">kernel void</span> kir_k0(
+    <span class="tok-ty">device const float*</span> b_b0 [[buffer(<span class="tok-num">0</span>)]],
+    <span class="tok-ty">device const float*</span> b_b1 [[buffer(<span class="tok-num">1</span>)]],
+    <span class="tok-ty">device float*</span>       b_b2 [[buffer(<span class="tok-num">2</span>)]],
+    <span class="tok-ty">constant uint2*</span>     k_stage [[buffer(<span class="tok-num">3</span>)]],
+    <span class="tok-ty">uint3</span> kir_tid [[thread_position_in_threadgroup]],
+    <span class="tok-ty">uint3</span> kir_gid [[threadgroup_position_in_grid]],
+    <span class="tok-ty">uint3</span> kir_gsz [[threads_per_threadgroup]]) {
+    <span class="tok-ty">const ulong</span> kir_global_lane_x = (<span class="tok-ty">ulong</span>)kir_gid.x * (<span class="tok-ty">ulong</span>)kir_gsz.x + (<span class="tok-ty">ulong</span>)kir_tid.x;
+    <span class="tok-ty">const float</span> kir_stage_scalar_0 = (*(<span class="tok-ty">constant float*</span>)((<span class="tok-ty">constant uchar*</span>)k_stage + <span class="tok-num">0</span>));
+    <span class="tok-kw">if</span> (kir_global_lane_x &gt;= <span class="tok-num">4ul</span>) { <span class="tok-kw">return</span>; }
+    <span class="tok-ty">const float</span> v12 = (kir_stage_scalar_0 * b_b0[kir_global_lane_x]) + b_b1[kir_global_lane_x];
+    b_b2[kir_global_lane_x] = (v12 &gt; <span class="tok-num">0.0f</span>) ? v12 : <span class="tok-num">0.0f</span>;
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="tgt-rust" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target rust affine_relu.fab` (module boilerplate omitted)</span>
+<span class="tok-kw">fn</span> affine_relu(
+    p_x: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
+    p_bias: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
+    p_out: &amp;<span class="tok-kw">mut</span> faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
+    p_scale: <span class="tok-ty">f32</span>,
+) {
+    <span class="tok-kw">let</span> t0 = (*p_x).clone();
+    <span class="tok-kw">for</span> l_i <span class="tok-kw">in</span> <span class="tok-num">0i32</span>..<span class="tok-num">4</span> {
+        <span class="tok-kw">let</span> l_v = t0.index_get(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)]);
+        <span class="tok-kw">let</span> l_y: <span class="tok-ty">f32</span> = p_scale * l_v + (*p_bias).index_get(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)]);
+        (*p_out).index_set(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)], <span class="tok-kw">if</span> (l_y <span class="tok-kw">as</span> <span class="tok-ty">f64</span>) &gt; <span class="tok-num">0.0</span> { l_y } <span class="tok-kw">else</span> { <span class="tok-num">0.0</span> });
+    }
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: Core Language Laws -->
+  <section class="sec" aria-labelledby="l04">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="l04"><span class="sec-num">04</span> Core language laws</h2>
       <a class="sec-meta" href="/papers/03-lexical-semiotics/">Paper 03: Lexical Semiotics →</a>
     </div>
     <p class="prose">
@@ -192,16 +481,17 @@
     </div>
   </section>
 
-  <!-- 03: 13 Sealed Reader Locales -->
-  <section class="sec" aria-labelledby="l03">
+  <!-- 05: 13 Sealed Reader Locales -->
+  <section class="sec" aria-labelledby="l05">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l03"><span class="sec-num">03</span> Thirteen sealed reader locales</h2>
-      <a class="sec-meta" href="/papers/04-sealed-locales/">Paper 04: Sealed Locales →</a>
+      <h2 class="sec-h" id="l05"><span class="sec-num">05</span> Thirteen sealed reader locales</h2>
+      <a class="sec-meta" href="/i18n/">Browse localized pages (/i18n/) →</a>
     </div>
     <p class="prose">
       Every file declares one sealed locale pack over the same canonical Latin-keyed AST. Keywords, built-in types,
-      and compiler diagnostics render natively—allowing a Chinese GPU engineer or Spanish systems developer to
-      work in their native language with zero semantic drift.
+      and compiler diagnostics render natively—allowing a Chinese GPU engineer or Brazilian systems developer to
+      work in their native language with zero semantic drift. Visit <a href="/i18n/">/i18n/</a> for native-language
+      introductory pages and localized code examples, or read <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.
     </p>
     <div class="table-wrap">
       <table class="booktabs">
@@ -228,10 +518,10 @@
     </div>
   </section>
 
-  <!-- 04: Host-Language Interop -->
-  <section class="sec" aria-labelledby="l04">
+  <!-- 06: Host-Language Interop -->
+  <section class="sec" aria-labelledby="l06">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l04"><span class="sec-num">04</span> Native by default, host interop when needed</h2>
+      <h2 class="sec-h" id="l06"><span class="sec-num">06</span> Native by default, host interop when needed</h2>
       <a class="sec-meta" href="/papers/#cross-target">Paper 06-XX target series →</a>
     </div>
     <p class="prose">
@@ -297,9 +587,10 @@
     <span>faberlang.org/language · MIT OR Apache-2.0</span>
     <span>faber 1.33.0</span>
     <div class="foot-links">
-      <a href="/">Overview</a>
+      <a href="/">Home</a>
       <a href="/compute/">Compute</a>
       <a href="/papers/">Papers</a>
+      <a href="/i18n/">i18n</a>
       <a href="/start/">Get Started</a>
       <a href="/about/">About</a>
       <a href="/feed.xml">Feed</a>

@@ -1,0 +1,15 @@
+fn clamp(int x, int lo, int hi) → int {
+    if x ≺ lo then return lo
+    if x ≻ hi then return hi
+    return x
+}
+
+describe "clamp" {
+    test "keeps values in range" {
+        assert clamp(5, 0, 10) ≡ 5
+    }
+    test "clamps below and above bounds" {
+        assert clamp(-3, 0, 10) ≡ 0
+        assert clamp(42, 0, 10) ≡ 10
+    }
+}
