@@ -2,7 +2,7 @@
 
 Starts a conditional branch that runs when its condition is true.
 
-**Term** `if` · **Section** KEYWORDS
+**Term** `if` · **Kind** `keyword` · **Category** `branch`
 
 ## Syntax
 
@@ -10,48 +10,49 @@ Starts a conditional branch that runs when its condition is true.
 if <condition> <block>
 ```
 
-## What this teaches
+## Model
 
-- Basic conditional execution — `if <condition> { body }` runs the body only when the condition evaluates to `true`
-- Multiple independent `if` blocks can be chained; each evaluates its own condition independently
+`if c { B }` is guarded execution: it evaluates the Boolean c and
+runs B only when c holds. Otherwise the statement is the identity and
+leaves the state unchanged. The condition must be a Boolean value; there is no
+truthiness conversion from numbers or text. Written next to each other, two
+`if` statements are independent: each tests its own condition.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using a non-`bool` expression as the `if` condition (SEM011), or using a statement rather than an expression after `∴` (use `then` for a full statement).
+  - Write the condition bare, `if x ≻ 5 { ... }`, with a block
+        or `then` body, and no parentheses.
+  - Use `if c then return x` for a one-line guard, and
+        `if c ∴ x` for a guard that returns a value.
+  - Chain mutually exclusive cases with `elif` / `else`
+        rather than a series of separate `if`.
+
+## Common Mistakes
+
+  - **A non-Boolean condition (`E0877`):**
+        `if x { ... }` over an `int` is rejected; compare it
+        with `≢ 0`.
+  - **Using `==` (`E0381`):** equality is
+        `≡`, and inequality is `≢`.
+  - **A condition without its body (`E0366`):**
+        `if c return` needs a `{ ... }` block or
+        `then`.
+  - **Writing `else if` (`E0243`):** the spelling is
+        `elif`.
 
 ## Grammar
 
-```
-ifStmt :← 'si' expr block
-```
-
-## Expected output
-
-```
-x maior quam 5, Adult, Can vote (si.expected).
-main {
-Simple truthy branch — only the first condition matches
-    let int x ← 10
-    if x ≻ 5 {
-        print "x maior quam 5"
-    }
-    if x ≻ 20 {
-skipped: 10 ≯ 20
-        print "x maior quam 20"
-    }
-Block body: multiple statements run together when condition holds
-    let int aetas ← 25
-    if aetas ≽ 18 {
-        print "Adult"
-        print "Can vote"
-    }
-}
+```ebnf
+si_stmt ::= 'if' si_tail
+si_tail ::= expression arm ('elif' si_tail | secus_clause)?
 ```
 
 ## Example
 
 ```fab
-test "if runs its body on a true condition" {
+import from "norma:console"
+
+test "si runs its body on a verum condition" {
     let int x ← 10
     mut bool maior ← false
 
@@ -62,7 +63,7 @@ test "if runs its body on a true condition" {
     assert maior
 }
 
-test "if skips its body on a false condition" {
+test "si skips its body on a falsum condition" {
     let int x ← 10
     mut bool maior ← false
 
@@ -70,10 +71,10 @@ test "if skips its body on a false condition" {
         maior ← true
     }
 
-    assert not maior
+    assert ¬ maior
 }
 
-test "if block body runs every statement" {
+test "si block body runs every statement" {
     let int aetas ← 25
     mut int gradus ← 0
 
@@ -83,6 +84,25 @@ test "if block body runs every statement" {
     }
 
     assert gradus ≡ 2
+}
+
+main {
+    let int x ← 10
+
+    if x ≻ 5 {
+        console.out ⇇ "§\n"("x maior quam 5")
+    }
+
+    if x ≻ 20 {
+        console.out ⇇ "§\n"("x maior quam 20")
+    }
+
+    let int aetas ← 25
+
+    if aetas ≽ 18 {
+        console.out ⇇ "§\n"("Adult")
+        console.out ⇇ "§\n"("Can vote")
+    }
 }
 ```
 

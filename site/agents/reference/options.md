@@ -2,7 +2,7 @@
 
 Binds CLI options metadata to a function declaration.
 
-**Term** `options` · **Section** KEYWORDS
+**Term** `options` · **Kind** `keyword` · **Category** `function`
 
 ## Syntax
 
@@ -10,31 +10,38 @@ Binds CLI options metadata to a function declaration.
 fn <name>(...) options <ident> → <type>
 ```
 
-## What this teaches
+## Model
 
-- Options bundle — The `options <ident> → <type>` syntax attaches a CLI options struct to a function.
-- Declaration syntax — Options are declared as a modifier on the function signature, after the parameter list.
+`options NAME` is a legacy function modifier. It does not attach a
+command-line options type; it introduces a local. `NAME` is a fresh
+writable binding of type `unknown`, so in the example `options
+Opts` binds a local called `Opts` and no type of that name has to
+exist. Command-line options are declared on the entry with
+`@ option` annotations and read from the `main args` record.
 
-## Common mistakes
+## Recommended Patterns
 
-- Duplicate flag definitions in options — each short and long flag must be unique within the CLI surface.
+  - Declare each option on the entry,
+        `@ option { binding = verbose, short = "v", long = "verbose",
+        type = bool }`, and read `args.verbose`.
+  - Treat `options NAME` as historical: it remains for syntax
+        coverage and old code, and new code does not need it.
+
+## Common Mistakes
+
+  - **Reading the word after `options` as a type
+        (`W0023`):** it is a name, and the checker warns that an
+        explicit `unknown` annotation disables precise checking.
+  - **Using the local as a typed value (`E0900`):**
+        `let int x ← o` fails because `o` is `unknown`.
+  - **Repeating a flag on the real CLI surface
+        (`E0796`):** each short flag, like each long flag and binding,
+        can be declared once.
 
 ## Grammar
 
-```
-funcModifier :← ')' 'optiones' ident '→' type
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only CLI binding (whitelist: optiones/optiones.fab).
+```ebnf
+func_modifier ::= 'args' IDENTIFIER | 'errors' IDENTIFIER | 'exit' (IDENTIFIER | NATURAL) | 'static' | 'readonly' | 'throws' | 'options' IDENTIFIER | 'pure'
 ```
 
 ## Example

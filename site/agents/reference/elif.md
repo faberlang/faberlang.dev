@@ -1,8 +1,8 @@
 # elif
 
-Adds an else-if branch after a previous if branch.
+Adds an else-if branch after a previous si branch.
 
-**Term** `elif` · **Section** KEYWORDS · **Also** `else if`
+**Term** `elif` · **Kind** `keyword` · **Category** `branch` · **Also** `else if`
 
 ## Syntax
 
@@ -10,47 +10,56 @@ Adds an else-if branch after a previous if branch.
 elif <condition> <block>
 ```
 
-## What this teaches
+## Model
 
-- Standalone else-if — `elif` provides an intermediate conditional branch evaluated only when the preceding `if` condition was `false`
-- Chains: `if { } elif { } else { }` for multi-way branching
+`elif` extends a conditional by one more guarded case. The chain
+`if c1 { A } elif c2 { B } else { C }` is the nested conditional
+\texttt{if c1 { A } else { if c2 { B } else { C } }}. The cases are
+tried in order, the first condition that holds selects its block, and later
+conditions are not evaluated. Each `elif` therefore runs under the
+failure of all conditions before it.
 
-## Common mistakes
+## Recommended Patterns
 
-- Writing `else if` instead of the canonical `elif` for else-if branches.
+  - Order the conditions from the most specific to the most general, since
+        the first match wins.
+  - Close the chain with `else` so every case is covered.
+  - Switch to `switch` when every condition is an equality test on
+        the same value.
+
+## Common Mistakes
+
+  - **Writing `else if` (`E0243`):** the arm is spelled
+        `elif`.
+  - **Repeating `if` after it (`E0366`):**
+        `elif if c { }` is rejected; `elif` takes its
+        condition directly.
+  - **Overlapping conditions in the wrong order:** an earlier broad
+        condition hides a later narrow one, so check the order by reading the
+        chain top to bottom.
 
 ## Grammar
 
-```
-elseIfClause :← 'sin' expr block
-```
-
-## Expected output
-
-```
-Scalar stdout smoke (see body).
-```
-
-## Backend
-
-```
-Cross-ref: si/sin.fab.
+```ebnf
+si_tail ::= expression arm ('elif' si_tail | secus_clause)?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let int score ← 85
 
     if score ≽ 90 {
-        print "excellent"
+        console.out ⇇ "§\n"("excellent")
     }
     elif score ≽ 80 {
-        print "good"
+        console.out ⇇ "§\n"("good")
     }
     else {
-        print "needs work"
+        console.out ⇇ "§\n"("needs work")
     }
 }
 ```

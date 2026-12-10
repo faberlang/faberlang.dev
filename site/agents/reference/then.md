@@ -2,7 +2,7 @@
 
 Introduces a compact statement consequent.
 
-**Term** `then` · **Section** OPERATORS · **Also** `ergo`, `therefore`
+**Term** `then` · **Kind** `operator` · **Category** `branch` · **Also** `ergo`, `therefore`
 
 ## Syntax
 
@@ -10,67 +10,81 @@ Introduces a compact statement consequent.
 <head> then <statement>
 ```
 
-## What this teaches
+## Model
 
-- Inline conditionals — `then` replaces a single-statement block body on `if` and `else` branches
-- `if <cond> then <stmt> else then <stmt>` forms a two-way one-liner without braces
+`then` (la `ergo`) is the compact consequent. A head such as
+`if`, `else` or a loop takes either a block or
+`then` followed by one statement, and the two are interchangeable:
+`if c then s` and `if c { s }` denote the same program. The
+condition of an `if` is a Boolean expression. The code below uses the block spelling throughout; each of those
+bodies is a single statement and could be written with `then`.
 
-## Common mistakes
+## Recommended Patterns
 
-- TODO: chaining multiple statements after `then` (it accepts only one statement)
+  - Keep a one-statement consequent on the head line with
+        `if x ≻ 5 then console.out ⇇ "big\ n"`, and open a
+        block as soon as a second statement appears.
+  - Read a two-way choice as head, consequent, `else` consequent;
+        the Boolean may be a bare variable, as in `if valet { ... }`.
+  - For a value rather than an effect, use
+        `when c then a else b` instead.
+
+## Common Mistakes
+
+  - **Putting several statements after `then`:** the head
+        owns only the first, so the others always run; no diagnostic fires.
+  - **Omitting both the block and `then`
+        (`E0366`):** a condition needs `{ ... }` or a
+        `then` body.
+  - **Using a non-Boolean condition:** a list of Booleans (the result
+        of a lifted comparison) is not a truth value (`E1092`); reduce
+        it first.
 
 ## Grammar
 
-```
-ifStmt :← 'si' expr 'ergo' stmt ('secus' 'ergo' stmt)?
-```
-
-## Expected output
-
-```
-Validation and grading lines for sample x, aetas, and puncta values.
+```ebnf
+ergo_joint ::= 'then'
+statement_body ::= block_stmt | ergo_joint statement | '∴' expression
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # then replaces a one-statement block body
     let _ x ← 10
 
     if x ≻ 5 {
-        print "x magnum est"
+        console.out ⇇ "§\n"("x magnum est")
     }
 
-    # else then pairs else with a single consequent
     let _ aetas ← 25
 
     if aetas ≽ 18 {
-        print "adultus"
+        console.out ⇇ "§\n"("adultus")
     }
     else {
-        print "minor"
+        console.out ⇇ "§\n"("minor")
     }
 
-    # Two-way one-liner (85 < 90 → "not A")
     let _ puncta ← 85
 
     if puncta ≽ 90 {
-        print "A"
+        console.out ⇇ "§\n"("A")
     }
     else {
-        print "not A"
+        console.out ⇇ "§\n"("non A")
     }
 
-    # bool condition used directly
     let _ valet ← true
 
     if valet {
-        print "Recte"
+        console.out ⇇ "§\n"("Recte")
     }
 }
 ```
 
-See also: [`if`](if.md), [`while`](while.md), [`lambda`](lambda.md), [`return`](return.md), [`pass`](pass.md), [`then`](then.md).
+See also: [`if`](if.md), [`for`](for.md), [`lambda`](lambda.md), [`return`](return.md), [`pass`](pass.md), [`then`](then.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

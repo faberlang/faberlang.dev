@@ -2,7 +2,7 @@
 
 Marks an explicit no-op statement.
 
-**Term** `pass` · **Section** KEYWORDS · **Also** `silent noop`
+**Term** `pass` · **Kind** `keyword` · **Category** `jump` · **Also** `silent noop`
 
 ## Syntax
 
@@ -10,52 +10,60 @@ Marks an explicit no-op statement.
 pass
 ```
 
-## What this teaches
+## Model
 
-- Explicit no-op — `pass` as a deliberate empty statement, especially in control flow
-- Musical rest metaphor — `pass` signals intentional absence of action
+`pass` is the no-op statement, the unit of sequencing:
+s  ;  skip = skip  ;  s = s. It changes no state and
+produces no value. It is for the place where the grammar wants a statement
+and the intent is to do nothing, so the emptiness is written down, as a
+musical rest is written down.
 
-## Common mistakes
+## Recommended Patterns
 
-- using pass where logic is expected, which hides missing code; pass is also outside the v1 AIR pure subset
+  - Mark a deliberate empty arm, `else { pass }`, or the short
+        form `if c then pass`, so a reader knows nothing was forgotten.
+  - Delete the arm entirely when it only holds `pass` and no one
+        needs to read the empty case.
+
+## Common Mistakes
+
+  - **Using `pass` as a stub in a function that must return
+        (`E1512`):** a path that ends in `pass` gives no result,
+        so the function is rejected for a path without a return.
+  - **Using it as a value:** `pass` is a statement, so
+        `let x ← pass` is an unknown identifier (`E0510`).
+  - **Using it in an AIR-lane function (`E1624`):**
+        `pass` is outside the v1 AIR subset.
 
 ## Grammar
 
-```
-noopStmt :← 'tacet'
-```
-
-## Expected output
-
-```
-cond verum, finis (tacet.expected).
+```ebnf
+tacet_stmt ::= 'pass'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn maybeNota(bool cond) → void {
     if cond {
-        print "cond true"
+        console.out ⇇ "§\n"("cond verum")
     }
     else {
-        # deliberate no-op in else branch
         pass
     }
 }
 
 main {
-    # prints
     maybeNota(true)
-    # pass — no output
     maybeNota(false)
 
-    # condition false, so pass never runs
     if false {
         pass
     }
 
-    print "finis"
+    console.out ⇇ "§\n"("finis")
 }
 ```
 

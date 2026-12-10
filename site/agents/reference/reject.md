@@ -2,7 +2,7 @@
 
 Reject a condition or throw a recoverable error.
 
-**Term** `reject` · **Section** KEYWORDS
+**Term** `reject` · **Kind** `keyword` · **Category** `error`
 
 ## Syntax
 
@@ -10,27 +10,40 @@ Reject a condition or throw a recoverable error.
 reject <expression> throw <expression>
 ```
 
-## What this teaches
+## Model
 
-- Reject guard — `reject <condition> throw <error>` throws into the function's ⇥ channel when the condition is true (en surface of `reject`)
-- Boolean opposite of `require` — `require not (p) throw e` becomes `reject p throw e`; no hand-rolled negation
-- Typed payload — the true-path expression is a `variant`, the same shape used at constructor guard ladders
+`reject c throw e` is the negative form of a precondition: if the
+condition c holds, the function leaves by its checked error exit with
+e ∈ T, and otherwise it continues. It is the contrapositive of
+`require`: `reject c throw e` is
+`require ¬c throw e`, which lowers to `if c { throw e }`. Both
+need the error channel `⇥ E` of the function.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `reject` in a function without `⇥ E` — SEM010 `iace_requires_alternate_exit`, same as `throw`
-- Reading `reject` as `require` — it fails when the condition HOLDS
+  - Name the failing condition directly,
+        `reject value ≺ 0 throw ...`, instead of negating a
+        `require`.
+  - Throw a typed variant of the function's error union,
+        `throw variant Invalid { causa ← "..." }`, so callers can
+        match on it.
+  - Use it at the top of a function, as a precondition ladder.
+
+## Common Mistakes
+
+  - **Using it without `⇥` (`E0889`):** like
+        `throw`, it needs an enclosing function with an error channel.
+  - **Reading it as `require`:** `reject` fails when
+        the condition holds.
+  - **Leaving out the `throw` part (`E0235`):**
+        `reject c` must be followed by `throw` and a value.
+  - **A payload of the wrong type (`E0890`):** the thrown
+        value must match the declared `⇥ E`.
 
 ## Grammar
 
-```
-reiceStmt :← 'reice' expr 'iace' expr
-```
-
-## Expected output
-
-```
-empty — success-path main only (reice.expected)
+```ebnf
+reice_stmt ::= 'reject' expression 'throw' expression
 ```
 
 ## Example
@@ -54,7 +67,6 @@ test "true path is recoverable" {
         assert false panic "true path must throw"
     }
     catch err {
-        # recovered — reject entered ⇥ and catch intercepted it
     }
 }
 
@@ -69,6 +81,6 @@ main {
 }
 ```
 
-See also: [`require`](require.md), [`assert`](assert.md), [`throw`](throw.md), [`catch`](catch.md), [`⇥`](⇥.md).
+See also: [`require`](require.md), [`assert`](assert.md), [`throw`](throw.md), [`catch`](catch.md), [`⇥`](exit-arrow.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

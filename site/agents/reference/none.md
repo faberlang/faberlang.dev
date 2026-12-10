@@ -2,7 +2,7 @@
 
 The absent-member type: `none` is the type, `null` is its value.
 
-**Term** `none` · **Section** TYPES
+**Term** `none` · **Kind** `type` · **Category** `logic`
 
 ## Syntax
 
@@ -10,37 +10,55 @@ The absent-member type: `none` is the type, `null` is its value.
 T ∪ none | null
 ```
 
-## What this teaches
+## Model
 
-- the type — `none` (la `none`) is the absent member of a nullable union `T ∪ none` (la `T ∪ none`)
-- the value — `null` (la `null`) is the null value; `none` is never a value (SEM001 name_not_value)
-- the check — `x is none` (la `is none`) tests the none type; `is` with the `null` value literal is refused (PARSE040 est_value_literal_names_equality)
+`none` (Latin `nihil`) is the type with exactly one inhabitant,
+and `null` (Latin `nulla`) is that inhabitant. In a nullable union
+T ⊔ 1, written `T ∪ none`, the unit type is the
+*absent* summand. The two words live in different worlds: `none`
+appears where a type is expected and is never a value, and `null`
+appears where a value is expected and is never a type. A variable can be of type
+`none` itself, as in `let none nothing ← null`, which prints as
+`none`. The test `x ⊨ none` checks the type, and a value literal
+cannot stand on the right of `⊨`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Putting the null value literal in a type position — PARSE040 null_value_in_type_position; the nullable union is `T ∪ none`.
+  - Write the nullable type as `T ∪ none` and the value as
+        `null`.
+  - Test the type with `⊨ none` and `⊭ none`.
+  - Write `none` only in type positions.
+
+## Common Mistakes
+
+  - **Using `none` as a value (`E0409`):**
+        `let int ∪ none a ← none`; the value is `null`.
+  - **Using `null` as a type (`E0427`):**
+        `int ∪ null`; the union is `T ∪ none`.
+  - **Testing against the value (`E0420`):**
+        `x ⊨ null` tests types, and `null` is a value; compare
+        a value with `x ≡ null`, or test the type with
+        `x ⊨ none`.
+  - **Using the `?` suffix (`E0428`):** `int?` is
+        replaced by `int ∪ none`.
 
 ## Grammar
 
-```
-literal :← 'null'
-```
-
-## Expected output
-
-```
-Scalar stdout smoke (see body).
+```ebnf
+base_type ::= hole_type | function_type | param_int_type | param_float_type | param_decimal_type | param_bits_type | bounded_text_type | width_type_sugar | ratio_type | failable_promissum_type | qualified_type type_arguments?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let none nothing ← null
-    print nothing
+    console.out ⇇ "§\n"(nothing)
 }
 ```
 
-See also: [`∪`](∪.md), [`optional`](optional.md), [`null`](null.md).
+See also: [`∪`](cup.md), [`optional`](optional.md), [`null`](null.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

@@ -2,7 +2,7 @@
 
 Binds command-line arguments for an entry point.
 
-**Term** `args` · **Section** KEYWORDS
+**Term** `args` · **Kind** `keyword` · **Category** `function` · **Also** `main args`
 
 ## Syntax
 
@@ -10,38 +10,51 @@ Binds command-line arguments for an entry point.
 main args <name> <block> | fn <name>() args <name> <block>
 ```
 
-## What this teaches
+## Model
 
-- CLI entry binding — `main args <name>` declares a program entry that receives command-line arguments
-- Annotation-driven CLI — `@ cli`, `@ description`, and `main args` work together to define a structured CLI interface
+A command-line program is a function from its parsed arguments to an exit
+status. `main args name` binds `name` to a record whose fields
+are the bindings declared by the annotations above the entry
+(`@ option`, `@ operand`): the annotations are the schema and the
+record is its parsed value. The example declares no option or operand, so
+its record has no fields.
 
-## Common mistakes
+## Recommended Patterns
 
-- attaching `@ cli` to a `fn` instead of a `main` (SEM009), or forgetting to annotate with `@ cli` before `main args`
+  - Declare the interface with annotations above the entry and read each
+        binding as a field: `@ operand { type = int, binding = code
+        }` is read as `args.code`.
+  - The name after `args` is an ordinary binding; `args` and
+        `argv` are both common.
+  - Pair it with `exit` when a parsed value decides the status:
+        `main args args exit args.code`.
+
+## Common Mistakes
+
+  - **Putting `@ cli` on the wrong thing (`E0787` /
+        `E0808`):** `@ cli` annotates only the `main`
+        entry, and that entry must be spelled `main args name`, not
+        plain `main`.
+  - **Declaring two CLI entries (`E0791`):** a program has one
+        `@ cli` entry.
+  - **Repeating a binding or a flag (`E0790` /
+        `E0796`):** every option and operand needs its own binding, and
+        each short flag can be used once.
+  - **Reading a binding nothing declared (`E0511`):**
+        `args.missing` is an unknown record field.
 
 ## Grammar
 
-```
-entryDecl :← 'incipit' 'argumenta' ident block
-```
-
-## Expected output
-
-```
-none — the runner executes the entry and prints nothing; empty golden.
-```
-
-## Backend
-
-```
-declaration-only CLI entry (whitelist: argumenta/argumenta.fab).
+```ebnf
+entry_header ::= ('args' IDENTIFIER)? 'async'? ('exit' expression)?
+incipit_stmt ::= 'main' entry_header block_stmt
 ```
 
 ## Example
 
 ```fab
 @ cli { name = "argumenta-smoke" }
-@ description "args exemplum"
+@ description "argumenta exemplum"
 main args args {
 }
 ```

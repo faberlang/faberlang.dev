@@ -1,59 +1,78 @@
 # write
 
-Writes a value to standard output.
+Deprecated output form and its console replacement.
 
-**Term** `write` · **Section** KEYWORDS
+**Term** `write` · **Kind** `keyword` · **Category** `console`
 
 ## Syntax
 
 ```
-write <expression>
+console.out ⇇ <formatted text>
 ```
 
-## What this teaches
+## Model
 
-- Standard output — `write` sends values to stdout, the primary output channel.
-- Expression evaluation — Any expression can be passed, including variables and literals.
+Writing to standard output appends text to an append-only stream.
+`write x` (la `scribe`) is the old statement that does it
+*without* a newline, where `print x` adds one; it is Faber 1.x
+compatibility syntax and reports `W0064`. The replacement formats the
+value in the file and appends it to the output sink with the into operator, and
+the template decides the line ending:
 
-## Common mistakes
+```text
 
-- Confusing write (stdout without trailing newline) with print (diagnostic output with trailing newline).
+  `console.out ⇇ "§\ n"(x)`
+   appends  show(x) ++ `"\ n"`.
+
+```
+
+The exemplum writes one line per statement: a literal, a variable, labelled
+values, an arithmetic expression and two values in one template.
+
+## Recommended Patterns
+
+  - End a line by putting `\ n` in the template, and
+        omit it to build a line in several writes.
+  - Put several values in one template,
+        `"coordinata: § §"(x, y)`, instead of several statements.
+  - Pass an expression as an argument, `"summa: §"(x + y)`; the
+        hole renders any value.
+
+## Common Mistakes
+
+  - **Appending a bare value (`E1058`):**
+        `console.out ⇇ x` is refused for a non-string; format it first.
+  - **Counting holes wrong (`E0756`):**
+        `"§ §"(x)` has two holes and one argument.
+  - **Expecting a newline for free:** the sink writes exactly the
+        string it receives.
 
 ## Grammar
 
-```
-outputStmt :← 'nota' expr (',' expr)*
-```
-
-## Expected output
-
-```
-nota.expected — greeting, variable, formatted strings, sum, coordinates.
+```ebnf
+nota_stmt ::= ('print' | 'debug' | 'warn' | 'write') expression (',' expression)*
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # Simple string output
-    print "Salve, Munde!"
+    console.out ⇇ "§\n"("Salve, Munde!")
 
-    # Variable output
-    let string name ← "Marcus"
-    print name
+    let string nomen ← "Marcus"
+    console.out ⇇ "§\n"(nomen)
 
-    # Multiple arguments
     let int aetas ← 30
-    print "name: §"(name)
-    print "aetas: §"(aetas)
+    console.out ⇇ "§\n"("nomen: §"(nomen))
+    console.out ⇇ "§\n"("aetas: §"(aetas))
 
-    # Expressions
     let int x ← 10
     let int y ← 20
-    print "sum: §"(x + y)
+    console.out ⇇ "§\n"("summa: §"(x + y))
 
-    # Multiple values in one statement
-    print "coordinata: § §"(x, y)
+    console.out ⇇ "§\n"("coordinata: § §"(x, y))
 }
 ```
 

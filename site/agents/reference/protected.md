@@ -2,7 +2,7 @@
 
 Reserved visibility annotation rejected by semantic analysis.
 
-**Term** `protected` · **Section** KEYWORDS
+**Term** `protected` · **Kind** `keyword` · **Category** `class`
 
 ## Syntax
 
@@ -10,37 +10,50 @@ Reserved visibility annotation rejected by semantic analysis.
 @ protected
 ```
 
-## What this teaches
+## Model
 
-- Reserved keyword — `@ protected` is syntactically valid but semantically rejected; it has no active visibility meaning
-- This demonstrates how Faber reserves syntax for future use without committing to semantics
+The visibility tiers are the chain
+module ⊆ package ⊆ everyone, spelled
+`@ private`, `@ internal` and `@ public`. A
+`protected` tier would mean access for subclasses, and Faber classes have
+no inheritance, so there is nothing for it to name. The word is reserved: it
+parses as an annotation and is refused with a diagnostic of its own. This
+exemplum is a rejection test and is expected to fail.
 
-## Common mistakes
+## Recommended Patterns
 
-- Expecting `@ protected` to provide access control — it is reserved and rejected at compile time (SEM018).
+  - Choose among the three live tiers; use `@ internal` for access
+        that spans the package but not beyond it.
+  - Share behaviour between types with an interface and with composition,
+        not through a parent class.
+
+## Common Mistakes
+
+  - **Writing `@ protected` (`E1483`):** the
+        annotation is reserved and has no active visibility meaning.
+  - **Expecting subclass access:** there are no subclasses to grant
+        it to.
+  - **Stacking visibility words (`E1495`):** one declaration
+        takes one tier.
 
 ## Grammar
 
-```
-annotatedDecl :← '@' 'protecta' funcDecl
-```
-
-## Expected error
-
-```
-`@ protected` is reserved and has no active visibility meaning
+```ebnf
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ protected
 fn protectum() → string {
-    return "protected"
+    return "protecta"
 }
 
 main {
-    print protectum()
+    console.out ⇇ "§\n"(protectum())
 }
 ```
 

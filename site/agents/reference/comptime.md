@@ -2,7 +2,7 @@
 
 Computes a module constant's value at build time.
 
-**Term** `comptime` · **Section** KEYWORDS
+**Term** `comptime` · **Kind** `keyword` · **Category** `comptime`
 
 ## Syntax
 
@@ -10,35 +10,58 @@ Computes a module constant's value at build time.
 const <type> <name> = comptime { … return <value> }
 ```
 
-## What this teaches
+## Model
 
-- A `comptime { … }` body is the initializer of a module constant. It runs once, during the build, and `return`s the value; the program only ever sees the finished literal.
-- The body is ordinary Faber: loops, `if`, locals, collections, class values, and calls to pure functions.
-- Module constants may read other module constants; the build evaluates them in dependency order.
+`comptime { ... }` (Latin `praefixum`) is staging: a block that
+is evaluated once, while the program is built, and replaced by the value it
+`return`s. A module constant defined by it is the literal
+c = eval(body), so the running program never executes the
+body. The body is ordinary Faber with loops, `if`, locals, collections,
+class values and calls to pure functions. Constants may read other constants;
+the build evaluates them in dependency order, so a constant may even be
+declared before the one it uses.
 
-## Common mistakes
+The build is a restricted machine. It runs no input or output, no `call`,
+and no `async` code, it cannot read the locals of an enclosing function,
+and a body that does not finish within its time limit is stopped.
 
-- Using `comptime` outside a constant initializer — it is legal only as the whole initializer of `const T NAME = comptime { … }` (module level or block level) or of a class field default.
-- The retired `comptime(expr)` form — a plain expression needs no marker: `const int N = 4 * 1024` already folds at compile time.
-- Reaching I/O, `call`, or async code — the build rejects the constant and names the call chain that got there.
+## Recommended Patterns
+
+  - Use `const T NAME = comptime { ... return v }` for tables and
+        derived constants that would otherwise be rebuilt on every run.
+  - Keep the helpers the body calls small, pure functions in the same
+        module.
+  - Fold a plain constant from a build-time one with an ordinary
+        `=`, as in `const int DUPLEX = SUMMA * 2`.
+
+## Common Mistakes
+
+  - **Using it outside a constant initializer (`E1657`):**
+        `let int x ← comptime { ... }` is refused; it is legal only
+        as the initializer of a `const`, at module or block level, or
+        of a class field default.
+  - **Writing the retired call form (`E0407`):**
+        `comptime(4 * 1024)` is refused, and a plain expression needs
+        no marker at all.
+  - **Reaching I/O, `call` or an enclosing local
+        (`E1654`, `E1655`, `E1652`):** the build rejects
+        the constant and names the chain that got there.
+  - **Calling a function in a plain constant (`E1632`):**
+        `const int M = 3 + side()` is not a compile-time constant;
+        use `comptime`.
 
 ## Grammar
 
-```
-fixum_decl     :← 'fixum' type_annotation IDENTIFIER '=' const_init
-const_init     :← expression
-praefixum_expr :← 'praefixum' block_stmt
-```
-
-## Expected output
-
-```
-praefixum.expected — the values computed at build time.
+```ebnf
+praefixum_expr ::= 'comptime' block_stmt
+const_init ::= insere_expr | expression
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 class Punctum {
     let int x
     let int y
@@ -48,7 +71,6 @@ fn quadratum(int n) → int {
     return n * n
 }
 
-# A loop that calls a pure function.
 const int SUMMA_QUADRATORUM = comptime {
     mut int total ← 0
 
@@ -59,7 +81,6 @@ const int SUMMA_QUADRATORUM = comptime {
     return total
 }
 
-# A collection built at build time.
 const list<int> PRIMI = comptime {
     mut list<int> found ← empty
 
@@ -80,7 +101,6 @@ const list<int> PRIMI = comptime {
     return found
 }
 
-# Text and a class value.
 const string LINEA = comptime {
     mut string stripe ← ""
 
@@ -95,16 +115,15 @@ const Punctum ORIGO = comptime {
     return Punctum { x = SUMMA_QUADRATORUM % 10, y = -3 }
 }
 
-# A plain module constant reading a build-time one folds after it.
 const int DUPLEX = SUMMA_QUADRATORUM * 2
 
 main {
-    print SUMMA_QUADRATORUM
-    print PRIMI
-    print LINEA
-    print ORIGO.x
-    print ORIGO.y
-    print DUPLEX
+    console.out ⇇ "§\n"( SUMMA_QUADRATORUM)
+    console.out ⇇ "§\n"( PRIMI)
+    console.out ⇇ "§\n"( LINEA)
+    console.out ⇇ "§\n"( ORIGO.x)
+    console.out ⇇ "§\n"( ORIGO.y)
+    console.out ⇇ "§\n"( DUPLEX)
 }
 ```
 

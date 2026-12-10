@@ -2,7 +2,7 @@
 
 Null literal and nullable union bindings.
 
-**Term** `null` · **Section** LITERALS
+**Term** `null` · **Kind** `literal` · **Category** `literal`
 
 ## Syntax
 
@@ -10,51 +10,65 @@ Null literal and nullable union bindings.
 none
 ```
 
-## What this teaches
+## Model
 
-- the `null` value (la `null`) — the sole value of the `none` type (la `none`)
-- nullable union types with `∪` — `T ∪ none` (la `T ∪ none`) for values that may be absent
-- null checks with `is none` and `not is none` (la `is none` / `not is none`)
+`null` is the one value of the type `none`, a unit type with a
+single inhabitant. A type that may be absent is the sum
+T ⊔ {`null`}, written `T ∪ none`. The test
+`x ⊨ none` asks which side of the sum a value is on, and
+`x ⊭ none` is its negation; after `if x ≢ null` the branch knows
+the value is present. `x coalesce d` supplies a default for the absent
+side. The two names are never interchangeable: `none` is the type and
+`null` is the value.
 
-## Common mistakes
+## Recommended Patterns
 
-- Storing `null` without declaring the type as `T ∪ none` — the null value requires a nullable union type.
+  - Declare an optional value with its union:
+        `let int ∪ none absent ← null`.
+  - Test with `⊨ none` and `⊭ none`, or narrow with
+        `≢ null` and use the value in the branch.
+  - Supply a default with `x coalesce 7`.
+
+## Common Mistakes
+
+  - **Storing `null` in a plain type (`E0877`):**
+        `let int a ← null` needs `int ∪ none`.
+  - **Putting the wrong name in the wrong place (`E0409`,
+        `E0420`):** `none` is not a value, and `x ⊨ null`
+        tests a type against a value.
+  - **Using other nullable spellings (`E0428`,
+        `E0427`):** `int?` and `int ∪ null` are refused.
+  - **Using an optional without a check (`E0539`,
+        `E0974`):** `p.x` on a nullable `p`, or storing an
+        `int ∪ none` into an `int`.
+  - **Writing the retired tests (`E1886`, `E1885`):**
+        `is none` and prefix `not` are gone; use `⊨` and
+        `⊭`.
 
 ## Grammar
 
-```
-literal :← 'null'
-unionType :← type '∪' 'none'
-```
-
-## Expected output
-
-```
-nihil, verum, 42
-```
-
-## Backend
-
-```
-Cross-ref nihil/nihil.fab.
+```ebnf
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn maybe() → int ∪ none {
     return 42
 }
 
 main {
     let int ∪ none absent ← null
-    print absent
-    let bool nihilne ← absent is none
-    print nihilne
-    print maybe() not is none
+    console.out ⇇ "§\n"(absent)
+    let bool nihilne ← absent ⊨ none
+    console.out ⇇ "§\n"(nihilne)
+    console.out ⇇ "§\n"(maybe() ⊭ none)
 }
 ```
 
-See also: [`∪`](∪.md), [`optional`](optional.md), [`none`](none.md).
+See also: [`∪`](cup.md), [`optional`](optional.md), [`none`](none.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

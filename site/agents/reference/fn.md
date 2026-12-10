@@ -2,7 +2,7 @@
 
 Declares a named function or method.
 
-**Term** `fn` · **Section** KEYWORDS · **Also** `function`
+**Term** `fn` · **Kind** `keyword` · **Category** `function` · **Also** `function`
 
 ## Syntax
 
@@ -10,46 +10,67 @@ Declares a named function or method.
 fn <name>(<params>) [modifiers] [→ <type>] [⇥ <error-type>] <block>
 ```
 
-## What this teaches
+## Model
 
-- Declares a named function or method.
-- Related keywords: →, ⇥, return, optional, rest, prae, future, cursor
+A function is a map f : A_1 × ⋅s × A_n → R from its
+parameters to its result, written type first:
+`fn duplica(int n) → int`. A second exit adds an error channel,
+f : A → R ⊎ E, spelled `⇥ E`. The signature is the whole
+contract: every call is checked against its arity and argument types, and the
+body against its result type. Functions are declared at the top level of a
+module; the program starts in `main`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Omitting the `→ T` return type annotation — if a function uses `return`, the return type must be declared; `return` outside a function body is also an error (SEM032).
+  - Write parameters type first and give the result after `→`; an
+        effect-only function states `→ void` or omits the arrow.
+  - Return with `return`, and report failure on the second exit with
+        `⇥ E` instead of encoding it in the result.
+  - Keep functions small and name them for what they compute; call them
+        from `main`.
+
+## Common Mistakes
+
+  - **Carrying over another language's signature
+        (`E0327` / `E1867`):** `fn f(int a) -> int { }`
+        leaves the function without a body, and `a: int` puts the type
+        after the name.
+  - **A result that does not match (`E1513` /
+        `E1040` / `E1512`):** returning a value from a function
+        with no `→ T`, returning the wrong type, or leaving a path with
+        no `return`.
+  - **A call that does not match (`E1323` /
+        `E0825`):** the wrong number of arguments, or an argument of the
+        wrong type.
+  - **Redeclaring a name (`E0559`):** there is no overloading
+        by parameter type; two functions cannot share a name.
 
 ## Grammar
 
-```
-funcDecl :← 'functio' ident '(' paramList ')' ('→' type)? block
-```
-
-## Expected output
-
-```
-functio.expected — four diagnostics (greetings, name, integer).
-Function with no parameters, no return
+```ebnf
+functio_decl ::= 'fn' IDENTIFIER generic_params? '(' param_list ')' func_modifier* callable_posture? return_clause? alternate_exit_clause? statement_body
+param_list ::= (parameter (',' parameter)*)?
+parameter ::= 'rest'? 'axis'? type_annotation name_slot ('as' IDENTIFIER)? ('coalesce' expression)?
+return_clause ::= '→' type_annotation
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn saluta() → void {
-    print "Salve, Mundus!"
+    console.out ⇇ "§\n"("Salve, Mundus!")
 }
 
-# Function with parameter, no explicit return type
-fn dic(string word) → void {
-    print word
+fn dic(string verbum) → void {
+    console.out ⇇ "§\n"(verbum)
 }
 
-# Function with return type
-fn name() → string {
+fn nomen() → string {
     return "Marcus Aurelius"
 }
 
-# Function with parameter and return type
 fn duplica(int n) → int {
     return n * 2
 }
@@ -57,12 +78,12 @@ fn duplica(int n) → int {
 main {
     saluta()
     dic("Bonum diem!")
-    let string rex ← name()
-    print rex
-    print duplica(21)
+    let string rex ← nomen()
+    console.out ⇇ "§\n"(rex)
+    console.out ⇇ "§\n"(duplica(21))
 }
 ```
 
-See also: [`→`](→.md), [`⇥`](⇥.md), [`return`](return.md), [`optional`](optional.md), [`rest`](rest.md), [`prae`](prae.md), `future`, [`cursor`](cursor.md).
+See also: [`→`](arrow.md), [`⇥`](exit-arrow.md), [`return`](return.md), [`optional`](optional.md), [`rest`](rest.md), [`prae`](prae.md), [`futura`](async.md), [`cursor`](cursor.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

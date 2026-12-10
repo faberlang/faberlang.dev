@@ -2,7 +2,7 @@
 
 Starts the default branch of a `switch` or `match` statement.
 
-**Term** `default` · **Section** KEYWORDS
+**Term** `default` · **Kind** `keyword` · **Category** `branch`
 
 ## Syntax
 
@@ -10,45 +10,55 @@ Starts the default branch of a `switch` or `match` statement.
 default <block>
 ```
 
-## What this teaches
+## Model
 
-- Default arm — `default <block>` is the catch-all branch in a `switch` or `match` match expression
-- Fallback handling — when no `case` pattern matches, execution falls through to the `default` block
+`default` completes the partial map of a `switch` or
+`match` to a total one: it takes exactly the scrutinee values that no
+`case` above it covers, V ∖ (k_1 ∪ … ∪ k_n). It is
+the last arm, so it can never shadow a `case`. A `switch`
+without it simply does nothing for an unlisted value.
 
-## Common mistakes
+## Recommended Patterns
 
-- using `default` with `match all` — `all` forbids catchall arms and requires listing every variant explicitly (SEM044)
+  - End an open-value `switch` with `default` so an
+        unexpected value has a stated outcome.
+  - In a `match` over a union, list the variants and omit
+        `default`; the compiler then reports a variant you forgot.
+  - Use `match all` when the arms must stay exhaustive as the
+        union grows.
+
+## Common Mistakes
+
+  - **`default` in `match all` (`E1524`):**
+        `all` forbids catch-all arms and requires every variant to be
+        listed.
+  - **A `case` after `default`
+        (`E0133` / `E0129`):** `default` closes the
+        block; the arms after it are a parse error in `switch` and
+        `match` respectively.
+  - **A `match` that misses a variant (`E1517`):**
+        without `default`, every variant must be covered.
 
 ## Grammar
 
-```
-defaultClause :← 'ceterum' block
-```
-
-## Expected output
-
-```
-Scalar stdout smoke (see body).
-```
-
-## Backend
-
-```
-Cross-ref: elige/ceterum.fab.
+```ebnf
+ceterum_clause ::= 'default' statement_body
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let _ tag ← "z"
 
     switch tag {
         case "a" {
-            print "a"
+            console.out ⇇ "§\n"("a")
         }
         default {
-            print "default"
+            console.out ⇇ "§\n"("default")
         }
     }
 }

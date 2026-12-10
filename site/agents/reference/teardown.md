@@ -2,7 +2,7 @@
 
 Registers an after-each test hook.
 
-**Term** `teardown` · **Section** KEYWORDS
+**Term** `teardown` · **Kind** `keyword` · **Category** `testing`
 
 ## Syntax
 
@@ -10,39 +10,48 @@ Registers an after-each test hook.
 teardown <block>
 ```
 
-## What this teaches
+## Model
 
-- Test hooks — `teardown` registers cleanup logic that runs after every test case in a `describe` block.
-- Teardown guarantee — The hook runs regardless of whether the test passes or fails.
+A case with a before-each hook s and an after-each hook t runs as
+s ;\ c ;\ t. `teardown` supplies the suffix t: it runs after each
+case of the suite that holds it, to undo what the case or its
+`setup` left behind. Each case runs in its own process, so a hook's
+effects are rebuilt per case, not shared. The hook runs after a body that
+completes; after a failed assertion, which aborts the case, it does not run.
+Hook output is shown with `faber test --nocapture`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Confusing `teardown` (teardown) with `setup` (setup) — they run at opposite ends of each test.
+  - Pair each `teardown` with the `setup` that creates the
+        state it removes, inside the same `describe`.
+  - Use `teardown all` when nested suites need the same cleanup.
+  - Do not rely on it to clean up after failures: make the matching
+        `setup` start from a clean state instead.
+
+## Common Mistakes
+
+  - **Expecting it to run after a failing case:** a failed assertion
+        aborts the case and the hook is skipped.
+  - **Mixing it up with `setup`:** they sit at opposite ends
+        of each case.
+  - **Putting other statements in the suite (`E0250`):** a
+        suite body holds hooks, `test` cases and nested
+        `describe` blocks only.
 
 ## Grammar
 
-```
-hookDecl :← 'postpara' block
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only test hook (whitelist: postpara/postpara.fab).
+```ebnf
+praepara_block ::= ('setup' | 'async_setup' | 'teardown' | 'async_teardown') 'all'? 'async'? block_stmt
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 describe "hooks" {
     teardown {
-        print "after each"
+        console.out ⇇ "§\n"("after each")
     }
     test "sample" {
         assert true

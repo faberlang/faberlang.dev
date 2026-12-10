@@ -1,56 +1,91 @@
-# Bits
+# bits
 
-The Bits `conversion` hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
+A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
 
-**Term** `Bits` · **Section** CONVERSIONS · **Also** `Bits hint`
+**Term** `bits` · **Kind** `concept` · **Category** `generic`
 
 ## Syntax
 
 ```
-u16|u32|u64 ↦ b16|b32|b64 ↦ f16|bf16|f32|f64 and f16|bf16|f32|f64 ↦ b16|b32|b64 ↦ u16|u32|u64
+fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64
 ```
 
-## What this teaches
+## Model
 
-- The rule, once — from a number, `↦` converts the value; from bits, `↦` to a same-width type reads those bits as that type
-- A number holding a pattern says so in one step — `u16 ↦ b16 ↦ f16`; a float to its pattern is `x ↦ b16` (b32, b64 by width)
-- Exact pairs only — b16 pairs with f16 and bf16, b32 with f32, b64 with f64; any other width pairing rejects at the semantic gate with `bits_conversion_width_mismatch`
-- bf16 is not f16 — bf16 is the top half of an f32 value, not an f16 representation, so bf16↔f16 remains an ordinary value conversion
-- Both directions — integer↦pattern↦float and float↦pattern↦integer are admitted symmetrically
+A raw-bits value is an element of {0,1}^W: a word of W positions with no
+numeric meaning. `bits B` declares a type parameter B that ranges over
+the fixed-width members of that family, the witnesses `b8`,
+`b16`, `b32` and `b64`:
 
-## Common mistakes
+```text
 
-- `via Bits` — retired; it is `conversio_via_bits_retired` and its help names the `↦ bN` replacement
-- cross-width pairing — `n ↦ b16 ↦ f32` from u16 rejects (bits_conversion_width_mismatch)
+  `keep`⟨ B⟩ : B → B,
+     B ∈ {`b8`,  `b16`,  `b32`,  `b64`}.
+
+```
+
+Because every witness is the same kind of thing, a generic body may use only
+what every bit word offers: copy it, pass it on, and combine it with bitwise
+operators such as `∧`. Bit words are not integers, so `+` on a
+`B` is refused. A default (`= b32`) must itself be one of the
+witnesses.
+
+The word `bits` claims the marker slot only when a parameter name
+follows it. `fn named<bits>(bits value)` declares an ordinary type
+parameter that happens to be called `bits`, which is why
+`named(4)` accepts a plain integer.
+
+## Recommended Patterns
+
+  - Constrain a generic that only moves or masks raw words with
+        `fn keep<bits B = b32>(B value) → B`.
+  - Make a witness by crossing from a number of the same width:
+        `(255 ↦ u8) ↦ b8`, `(1 ↦ u64) ↦ b64`.
+  - Pin the width at the call when no argument decides it, as in
+        `keep<b16>((513 ↦ u16) ↦ b16)`.
+
+## Common Mistakes
+
+  - **Passing a number (`E1110`):** `keep(n)` with an
+        `int`, or the literal `keep(4)`, makes `int` the
+        witness, and a number type is not a raw-bits width. Convert with
+        `↦` first.
+  - **A default that is not a bit width (`E1109`):**
+        `<bits B = int>`.
+  - **Arithmetic on the parameter (`E1107`):**
+        `value + value` reports that bits have no arithmetic; use a
+        bitwise operator, or convert to a number of the same width.
+  - **Reading `<bits>` as a constraint:** with no name after
+        the word it is just a type parameter called `bits`, so nothing
+        limits it to bit words.
+
+## Grammar
+
+```ebnf
+bits_param ::= 'bits' IDENTIFIER generic_type_default?
+```
 
 ## Example
 
 ```fab
-+++ toml
-locale = "la"
-+++ faber
-fn in_f16(u16 n) → f16 {
-    return (n ↦ b16) ↦ f16
+import from "norma:console"
+
+fn keep<bits B = b32>(B value) → B {
+    return value
 }
 
-fn ex_bf16(bf16 x) → u16 {
-    return (x ↦ b16) ↦ u16
-}
-
-fn in_f32(u32 n) → f32 {
-    return (n ↦ b32) ↦ f32
-}
-
-fn ex_f64(f64 x) → u64 {
-    return (x ↦ b64) ↦ u64
+fn named<bits>(bits value) → bits {
+    return value
 }
 
 main {
-    let u32 n ← 1065353216
-    print in_f32(n)
+    let b8 small ← (255 ↦ u8) ↦ b8
+    let b64 wide ← (1 ↦ u64) ↦ b64
+    console.out ⇇ "§\n"(keep(small))
+    console.out ⇇ "§\n"(keep(wide))
+    console.out ⇇ "§\n"(keep<b16>((513 ↦ u16) ↦ b16))
+    console.out ⇇ "§\n"(named(4))
 }
 ```
-
-See also: [`↦`](↦.md), [`float`](float.md), [`list<b8>`](list<b8>.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

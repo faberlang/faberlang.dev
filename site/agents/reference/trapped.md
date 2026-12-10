@@ -2,7 +2,7 @@
 
 The result of a capture boundary: trap { ... } reifies the error channel into a value read by match.
 
-**Term** `trapped` · **Section** TYPES
+**Term** `trapped` · **Kind** `type` · **Category** `error` · **Also** `fault`, `error`, `result`
 
 ## Syntax
 
@@ -10,22 +10,67 @@ The result of a capture boundary: trap { ... } reifies the error channel into a 
 trapped<R, T>
 ```
 
-## What this teaches
+## Model
 
-- trap { ... } runs its block and reifies the ⇥ error channel into a value instead of propagating it; the block's trailing expression is the success.
-- Ruled shape (error model 2026-10-13, grammar/EBNF.md): the result is trapped<R, T>, variants returned { value: R } and thrown { error: T }, read with an ordinary match.
-- R and T are separate slots, so a string success with a string error is legal — the variants carry the discrimination, not the types.
-- trap catches only the ⇥ channel — panic stays fatal.
+A failable computation has two disjoint exit channels: normal return
+(→ R) and the checked error channel (`⇥ T`). Unchecked failure
+(`panic` / `assert`) sits outside this model and is never
+captured by `trap`.
 
-## Common mistakes
+The capture boundary `trap { ... }` evaluates its block and reifies
+the dual-channel exit into a single tagged sum (coproduct) value, where the
+block's trailing expression supplies R:
 
-- Expecting trap to catch panic or assert — it never does.
-- Matching the member types (case int / case string) — the result is the tagged trapped<R, T>, so the arms name the variants returned and thrown.
-- Confusing trap with catch — catch is the statement-level handler that binds the payload; trap is the expression that yields the value.
+```text
+
+  (→ R  |  `⇥`\ T)  ⇝ 
+  trapped⟨ R, T ⟩
+   =  returned(R)  ⊔  thrown(T).
+
+```
+
+Because the sum is tagged rather than an untagged type union, R = T is
+legal (for example, `trapped<string, string>`): discrimination is
+carried by the variant tags `returned` and `thrown`, read with
+`match`.
+
+## Recommended Patterns
+
+  - Declare failable functions with `→ R ⇥ T` instead of returning a
+        wrapper type; standard-library fault types (such as `IoFault`)
+        live in `norma:fault` (`faber doc norma:fault`).
+  - Choose the lightest handler for the call site: `call() ⊥ default`
+        for an inline fallback, `do { ... } catch err { ... }` for
+        statement-level recovery, or `trap { ... }` when the two exits
+        must be stored, returned, or inspected as a value.
+  - Destructure `trapped<R, T>` exhaustively with
+        `match` over `case returned let v` and
+        `case thrown let e`.
+
+## Common Mistakes
+
+  - **Matching payload types instead of variant tags (`E0870`):**
+        writing `case int` / `case string` fails because
+        `trapped<R, T>` is a tagged sum; arm heads must name
+        `returned` and `thrown`.
+  - **Expecting `trap` to catch `panic` or `assert`:**
+        `trap` intercepts only the checked `⇥` channel; panics
+        remain fatal.
+  - **Leaving a failable call unhandled outside `trap` (`E1137`):**
+        every `⇥` call outside a `trap` / `do`/`catch`
+        boundary requires `⊥ default` or an enclosing `⇥ E` channel.
+
+## Grammar
+
+```ebnf
+capta_expr ::= 'trap' block_stmt
+```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn half(int n) → int ⇥ string {
     if n % 2 ≢ 0 {
         throw "odd"
@@ -34,23 +79,21 @@ fn half(int n) → int ⇥ string {
     return n / 2
 }
 
-# R ≡ T: legal, because the slots are separate and the variants tell them apart.
 fn twin() → string ⇥ string {
     return "value"
 }
 
 main {
-    # trap { ... } turns the failable call's two exits into one value.
     let _ missed ← trap {
         half(7)
     }
 
     match missed {
         case returned let value {
-            print "returned §"(value)
+            console.out ⇇ "§\n"("returned §"(value))
         }
         case thrown let err {
-            print "thrown §"(err)
+            console.out ⇇ "§\n"("thrown §"(err))
         }
     }
 
@@ -60,24 +103,23 @@ main {
 
     match made {
         case returned let value {
-            print "returned §"(value)
+            console.out ⇇ "§\n"("returned §"(value))
         }
         case thrown let err {
-            print "thrown §"(err)
+            console.out ⇇ "§\n"("thrown §"(err))
         }
     }
 
-    # A string success with a string error: legal, the arms still discriminate.
     let _ twinned ← trap {
         twin()
     }
 
     match twinned {
         case returned let value {
-            print "twin returned §"(value)
+            console.out ⇇ "§\n"("twin returned §"(value))
         }
         case thrown let error {
-            print "twin thrown §"(error)
+            console.out ⇇ "§\n"("twin thrown §"(error))
         }
     }
 }

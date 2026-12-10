@@ -2,7 +2,7 @@
 
 Attaches a version string to a CLI root.
 
-**Term** `version` · **Section** ANNOTATIONS
+**Term** `version` · **Kind** `annotation` · **Category** `cli`
 
 ## Syntax
 
@@ -10,31 +10,36 @@ Attaches a version string to a CLI root.
 @ version <string>
 ```
 
-## What this teaches
+## Model
 
-- the `@version` annotation — attaches a semantic version string to a CLI application
-- combining with `@cli` and `@description` for complete CLI metadata
+A command-line program has an identity beyond its behaviour, and its version
+string is part of it: version : CLI → string.
+`@ version "0.1.0"` sets that value. It is read from the root
+`@ cli` entry only, and a program that carries it gets a
+`--version` flag in its usage text. The body below is empty: the
+annotation is metadata about the program, not code in it.
 
-## Common mistakes
+## Recommended Patterns
 
-- Applying @ version without @ cli — @ version only has meaning when attached to a CLI main.
+  - Stack it with `@ cli` and `@ description` above
+        `main args args`, so one block describes the tool.
+  - Keep the string in step with the package version.
+
+## Common Mistakes
+
+  - **Attaching it to something other than the `@ cli`
+        entry:** the compiler accepts it on a command function, but only the
+        root entry's version is read, so it has no effect there.
+  - **Expecting `--version` without it:** a program with no
+        `@ version` lists no such flag in its usage.
+  - **Writing `@ cli` on a plain `main`
+        (`E0808`):** the entry must bind its arguments, as in
+        `main args args`.
 
 ## Grammar
 
-```
-annotation :← '@' 'version' stringLit
-```
-
-## Expected output
-
-```
-none — the runner executes the entry and prints nothing; empty golden.
-```
-
-## Backend
-
-```
-declaration-only CLI metadata (whitelist: meta/versio.fab).
+```ebnf
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
 ```
 
 ## Example

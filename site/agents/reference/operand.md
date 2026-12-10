@@ -2,7 +2,7 @@
 
 Declares a CLI operand annotation.
 
-**Term** `operand` · **Section** KEYWORDS
+**Term** `operand` · **Kind** `keyword` · **Category** `cli`
 
 ## Syntax
 
@@ -10,32 +10,51 @@ Declares a CLI operand annotation.
 @ operand [rest] <type> <binding> [description "..."] [global] [coalesce <default>]
 ```
 
-## What this teaches
+## Model
 
-- CLI operands — `@operand` declares positional arguments for CLI subcommands.
-- Binding and description — Each operand specifies a type, binding name, and description.
-- Variadic operands — The `rest` keyword marks an operand that consumes remaining arguments.
+The positional part of a command line is an ordered tuple: operand i is the
+i-th argument that is not an option. `@ operand { ... }` declares
+one component of that tuple with a `binding` (the field name the entry
+reads from its `args` record), a `type`, and optionally a
+`description`, a `coalesce` default, and `rest = true`.
+A `rest` operand is the tail of the tuple: it collects every remaining
+argument into a list, so it must be the last operand and there can be only one.
+Without a default an operand is required. The exemplum declares an
+`input` operand and a `files` rest operand; its body is empty
+and the case only checks the program.
 
-## Common mistakes
+## Recommended Patterns
 
-- Duplicate operand bindings or type mismatches — each operand name must be unique and match its declared type.
+  - Declare operands in the order the user types them, a required one
+        first: `@ operand { type = string, binding = input,
+        description = "Input path" }`.
+  - Collect a variable tail with one final
+        `@ operand { rest = true, type = list<string>, binding = files
+        }`.
+  - Give an optional operand a default with
+        `coalesce = "x"`, and read it as `args.input`.
+
+## Common Mistakes
+
+  - **Declaring an operand after the rest operand
+        (`E0812`, `E0814`):** the rest operand must be final, and
+        a second one is `E0795`.
+  - **Reusing a binding (`E0790`):** each operand and option
+        needs its own name, across both kinds.
+  - **Leaving out a required field (`E0807`):** `binding`
+        and `type` must be set.
+  - **Writing the Latin field names in an English file
+        (`E0355`, `E1834`):** `@ operandus` and
+        `ceteri = verum` belong to the Latin reader; English spells
+        them `@ operand` and `rest = true`.
+  - **Omitting a required operand when running:** `faber run`
+        refuses the run (`E1742`).
 
 ## Grammar
 
-```
-annotation :← '@' 'operandus' operandSpec
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only CLI metadata (whitelist: operandus/operandus.fab).
+```ebnf
+braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
+annotation_field ::= ANNOTATION_FIELD_NAME '=' (expression | concrete_type)
 ```
 
 ## Example

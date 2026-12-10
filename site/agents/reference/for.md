@@ -2,7 +2,7 @@
 
 Starts a for-each iteration statement.
 
-**Term** `for` · **Section** KEYWORDS · **Also** `iterate`
+**Term** `for` · **Kind** `keyword` · **Category** `loop` · **Also** `iterate`
 
 ## Syntax
 
@@ -10,47 +10,54 @@ Starts a for-each iteration statement.
 for <mode> <expression> <binding> <block>
 ```
 
-## What this teaches
+## Model
 
-- for-each iteration using stream functions — consumes values yielded via `yield` from `generator` and `async generator` functions
-- sync and async stream modes — `generator` and `async generator` function signatures
+A `generator` function denotes a lazy sequence
+⟨ y_0, y_1, … ⟩ rather than one value: each `yield`
+contributes the next term. `for from g() let n { ... }` consumes that
+sequence in order, one term per iteration, and ends when the sequence does. The
+posture `async generator` yields the same kind of sequence
+asynchronously and is consumed from an async body such as
+`main async`.
 
-## Common mistakes
+## Recommended Patterns
 
-- Forgetting that stream functions must use `generator` or `async generator` and yield values with `yield`.
+  - Declare the producer as
+        `fn name(params) generator → T` and write one
+        `yield` per term.
+  - Consume it directly with `for from name(args) let v`; collect
+        explicitly when a list is needed, either by appending in the loop or
+        with `gen() ↦ list<T>`.
+  - Use `async generator` only when the producer awaits.
+
+## Common Mistakes
+
+  - **Assigning a stream to a list (`E0877`):**
+        `let list<int> xs ← gen()` is a type mismatch, because a
+        generator call is an iterator, not a list.
+  - **`yield` outside a generator (`E0850`):** a plain
+        function returns its value with `return`.
+  - **Yielding the wrong type (`E0877`):** every
+        `yield` must produce the declared element type.
 
 ## Grammar
 
-```
-forInStmt  :← 'itera' 'ex' callExpr 'sit' ident block
-cursorDecl :← funcDecl 'fiunt' | funcDecl 'fiet' 'fiunt'
-```
-
-## Expected output
-
-```
-Sync cursor values and collected lista of doubled results.
-```
-
-## Backend
-
-```
-Rust lowers `async generator` through the async-cursor carrier. Go lowers both
-`generator` and `async generator` as lazy range-over-func iterators; awaits in an `async generator`
-producer are emitted synchronously.
-Multi-value sync stream function that yields values via cede
+```ebnf
+itera_stmt ::= 'for' (itera_clause (',' itera_clause)* | 'ref' expression) apud_clause? filum_clause? (('mut' | 'let') itera_binding)? (('while' | 'until') expression)? ('if' expression)? statement_body cape_clause?
+cede_stmt ::= 'yield' ('await' expression | expression)
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 fn grena(int n) generator → int {
     for exclusive n let i {
         yield i
     }
 }
 
-# Multi-value async stream function that yields values via yield
 fn grena_futurum(int n) async generator → int {
     for exclusive n let i {
         yield i
@@ -58,30 +65,28 @@ fn grena_futurum(int n) async generator → int {
 }
 
 main async {
-    # Direct consumption of cursor yield stream
-    print "Sync cursor iteration:"
+    console.out ⇇ "§\n"("Sync cursor iteration:")
 
     for from grena(3) let n {
-        print "  int: §"(n)
+        console.out ⇇ "§\n"("  numerus: §"(n))
     }
 
-    # Collect all results from cursor function
     mut list<int> effecta ← []
 
     for from grena(5) let n {
         effecta.append(n * 2)
     }
 
-    print "Sync collected:"
-    print effecta
-    print "Async cursor iteration:"
+    console.out ⇇ "§\n"("Sync collected:")
+    console.out ⇇ "§\n"(effecta)
+    console.out ⇇ "§\n"("Async cursor iteration:")
 
     for from grena_futurum(3) let n {
-        print "  async int: §"(n)
+        console.out ⇇ "§\n"("  async numerus: §"(n))
     }
 }
 ```
 
-See also: [`from`](from.md), [`ref`](ref.md), [`range (loop)`](range (loop).md).
+See also: [`from`](from.md), [`ref`](ref.md), [`range (loop)`](range-loop.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

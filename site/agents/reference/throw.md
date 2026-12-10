@@ -2,7 +2,7 @@
 
 Throws a recoverable error.
 
-**Term** `throw` · **Section** KEYWORDS
+**Term** `throw` · **Kind** `keyword` · **Category** `error`
 
 ## Syntax
 
@@ -10,57 +10,65 @@ Throws a recoverable error.
 throw <expression>
 ```
 
-## What this teaches
+## Model
 
-- Throws a recoverable error.
-- Related keywords: ⇥, catch, panic, return
+A failable function has two disjoint exit channels, a normal return
+(→ R) and a checked error exit (`⇥ T`). `throw e` takes the
+second one: it abandons the current computation and delivers e ∈ T to the
+nearest handler, either an enclosing `do` / `catch` or the
+caller through the function's `⇥ T`. It is a recoverable exit and
+distinct from `panic`, which is fatal.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `throw` without a `⇥` on the enclosing function or a `do { ... } catch err { ... }` wrapper — `throw` requires an error-handling context (SEM010).
+  - Declare the channel in the signature, `fn f(...) → R ⇥ E`,
+        and use a `union` of variants for `E` when callers must
+        tell failures apart.
+  - Throw a typed variant (`throw variant Invalid { ... }`)
+        rather than a bare string on public operations.
+  - Use `require` / `reject` for parameter checks; keep
+        `throw` for failures found mid-way.
+
+## Common Mistakes
+
+  - **Throwing without a channel (`E0889`):** `throw`
+        needs an enclosing `do` / `catch` or a function with a
+        `⇥` type.
+  - **Throwing the wrong type (`E0890`):** the thrown value
+        must match the declared `⇥ T`.
+  - **Calling a failable function unhandled (`E1137`):**
+        the caller must catch, use `⊥ default`, or declare its own
+        `⇥ E`.
 
 ## Grammar
 
-```
-throwStmt :← 'iace' expr
-facStmt   :← 'fac' block catchClause?
-```
-
-## Expected output
-
-```
-Caught error messages from fac/cape recovery paths.
-```
-
-## Backend
-
-```
-Rust/Go lowering does not emit iace/cape yet — compile-only smoke.
+```ebnf
+iace_stmt ::= iace_expr | iace_guarded_expr
+iace_expr ::= ('throw' | 'panic') expression
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # Bare throw with string payload
     do {
         throw "Something went wrong"
     }
     catch err {
-        print "Caught:", err
+        console.out ⇇ "§ §\n"("Caught:", err)
     }
 
-    # throw with interpolated message
     let int code ← 404
 
     do {
         throw "Error code: §"(code)
     }
     catch err {
-        print "Caught:", err
+        console.out ⇇ "§ §\n"("Caught:", err)
     }
 
-    # Conditional throw inside do — validation guard
     let int value ← -5
 
     do {
@@ -68,14 +76,14 @@ main {
             throw "Value must be non-negative"
         }
 
-        print "Value is valid"
+        console.out ⇇ "§\n"("Value is valid")
     }
     catch err {
-        print "Validation failed:", err
+        console.out ⇇ "§ §\n"("Validation failed:", err)
     }
 }
 ```
 
-See also: [`⇥`](⇥.md), [`catch`](catch.md), [`panic`](panic.md), [`return`](return.md).
+See also: [`⇥`](exit-arrow.md), [`catch`](catch.md), [`panic`](panic.md), [`return`](return.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

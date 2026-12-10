@@ -2,7 +2,7 @@
 
 Imports names from another module or package source, including the `norma:*` stdlib.
 
-**Term** `import` · **Section** KEYWORDS · **Also** `fs`, `read_file`, `norma`, `console`, `process`
+**Term** `import` · **Kind** `keyword` · **Category** `package` · **Also** `fs`, `read_file`, `norma`, `console`, `process`
 
 ## Syntax
 
@@ -10,42 +10,66 @@ Imports names from another module or package source, including the `norma:*` std
 import from <source> [public] [let <name> | let { <member> [as <alias>], … }]
 ```
 
-## What this teaches
+## Model
 
-- Imports names from another module or package source.
-- Related keywords: from, public, as
-- Stdlib pointer — `faber doc norma` lists the Norma modules and `faber doc norma:fs` documents one; import one with `import from "norma:fs"`
-- Common Norma modules — `norma:fs` (`read_file<T>`), `norma:console` (`print`), `norma:process` (`argv`), `norma:json`, `norma:text`
+A module is a record of the names it exports, and `import` is the
+operation that brings part of that record into scope. A file's top-level
+declarations are private unless marked `@ public`, so an import can only
+reach the exported fields; the importer names what it takes and nothing else
+leaks. The source string says where the record comes from:
+`"norma:console"` is the standard library embedded in the compiler,
+`"./auxilium"` is a sibling module relative to the importing file, and
+`"provider:module"` is a module of a library package.
 
-## Common mistakes
+`import from "./auxilium"` binds the whole module under its default
+name, the file name, so `auxilium.saluta("Marcus")` reads the exported
+function `saluta`. `let name` chooses another binding name, and
+`let { a, b as c }` binds members directly (the selective form has its
+own exemplum).
 
-- Missing the `from` source in the import record — an import record requires a `from` source path.
-- Looking for `fs`, `read_file`, `norma`, `console` or `process` as language terms — they are stdlib modules and functions: run `faber doc norma` (or `faber doc norma:<module>`) and import from `norma:*`
+## Recommended Patterns
+
+  - Import the console with `import from "norma:console"` and write
+        through `console.out`; the `print` statement this
+        exemplum uses is deprecated (`W0064`).
+  - Mark what other files may use `@ public`; keep the rest private
+        and the compiler will report an unused private function.
+  - Find standard-library modules with `faber doc norma` and read one
+        with `faber doc norma:console`. Module names are English in every
+        locale.
+
+## Common Mistakes
+
+  - **Reaching for a member that is not exported
+        (`E0568`, `E0538`, `E0578`):** a private member
+        through a namespace is `E0568`, a name the module does not have
+        is `E0538`, and either one in a selective import is
+        `E0578`.
+  - **Using a Latin module name (`E1739`):**
+        `norma:solum` is not a module; the name is `norma:fs`.
+        `norma:math` is retired (`E1873`); scalar math is in the
+        language.
+  - **Using the old wildcard** `* as name`: it is retired
+        (`W0059`); write `import from "..." let name`.
+  - **Treating `fs`, `read_file`, `console` or
+        `process` as language terms:** they are standard-library modules
+        and functions, imported from `norma:*`.
 
 ## Grammar
 
-```
-importa ex "<path>" sit <name>
-importa ex "<path>" publica sit <name> (re-export)
-Requires module layout: importa/importa.fab imports from importa/auxilium.fab.
-Harness compiles single files in isolation — sibling resolution needs package
-or module mode (faber check --package), not bare single-file emit.
-```
-
-## Expected output
-
-```
-"Salve, Marcus!" on successful link.
-BACKEND: Rust/Go e2e whitelist — single-file compile cannot resolve sibling.
+```ebnf
+importa_sugar ::= 'import' 'from' STRING publica? (named_import | wildcard_import | selective_import)? | 'import' import_target STRING publica? (named_import | wildcard_import | selective_import)?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 import from "./auxilium"
 
 main {
-    print auxilium.saluta("Marcus")
+    console.out ⇇ "§\n"( auxilium.saluta("Marcus"))
 }
 ```
 

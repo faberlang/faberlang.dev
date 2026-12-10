@@ -2,7 +2,7 @@
 
 Built-in range type: exclusive `‥`, inclusive `…`, stepped ranges, printing and iteration.
 
-**Term** `range` · **Section** TYPES
+**Term** `range` · **Kind** `type` · **Category** `range`
 
 ## Syntax
 
@@ -10,34 +10,69 @@ Built-in range type: exclusive `‥`, inclusive `…`, stepped ranges, printing 
 range<T> | <a> ‥ <b> | <a> … <b> | <a> … <b> step <n>
 ```
 
-## What this teaches
+## Model
 
-- `print r` on a `range<int>` shows the range as it was written, bounds and glyph
-- The exclusive glyph `‥` and the inclusive glyph `…` print differently, so two ranges with the same bounds differ in their output
-- A stepped range prints its step after `step`: `0…9 step 3` prints as `0…9 step 3`
-- Usage — iterate with a `for` statement over the range (`for range r let i`, see `faber explain for`), test membership with `n ∈ r`, and index a list with `xs[r]`
+A range is an interval of an ordered set with its bounds and its glyph kept in
+the value. The exclusive glyph `‥` is the half-open interval
+[a, b), the inclusive glyph `…` is the closed interval [a, b], and
+`3 ‥ 3` is empty. A range prints as it was written, `2‥5` or
+`2…5`, so two ranges with equal bounds but different glyphs print
+differently; a stepped range prints its step after `per`, as in
+`0…9 per 3`, and its type carries the step, `range<int, 3>`. A
+range is a value, not a list, and printing it does not enumerate it. Use it
+three ways: iterate with `for range r let i`, test membership with
+`n ∈ r`, and slice a list with `xs[r]`. `r.length()` is the
+number of members. A stored `range<int>` must ascend: a descending value
+such as `5 ‥ 2` stops the program with the monotonic-bounds error,
+while `for range 5 ‥ 2` walks downward.
 
-## Common mistakes
+## Recommended Patterns
 
-- Expecting `print r` to list the members: iterate with `for range r let i` for that
-- Expecting the inclusive and exclusive forms to print alike: the glyph is part of the value
-- Calling `r.length()` on a range — it is not a collection; iterate it or use `∈`
+  - Name the interval once and reuse it for loop, membership and slicing.
+  - Choose `‥` for an exclusive end and `…` for an inclusive
+        one.
+  - Declare a stepped range with its step in the type,
+        `let range<int, 3> r ← 0 … 9 step 3`.
+
+## Common Mistakes
+
+  - **Writing ASCII dots (`E0141`):** `0..5` and
+        `0...5` lex as member access; the glyphs are `‥` and
+        `…`.
+  - **Storing a stepped range in a plain range type
+        (`E0877`):** `let range<int> r ← 0 … 9 step 3`; the type
+        needs its step.
+  - **Indexing a range (`E1169`):** `r[0]` is refused; a
+        range is iterated or tested with `∈`, not indexed.
+  - **Expecting `print r` to list the members:** it prints the
+        interval as written; iterate for the members.
+
+## Grammar
+
+```ebnf
+range_expr ::= additive_expr range_tail?
+range_tail ::= ('‥' | '…') additive_expr ('step' additive_expr)?
+range_glyph ::= '‥' | '…'
+range_argument ::= range_bound range_glyph range_bound
+```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let range<int> exclusive ← 2 ‥ 5
     let range<int> inclusive ← 2 … 5
-    print exclusive
-    print inclusive
+    console.out ⇇ "§\n"(exclusive)
+    console.out ⇇ "§\n"(inclusive)
     let range<int> empty_run ← 3 ‥ 3
-    print empty_run
+    console.out ⇇ "§\n"(empty_run)
     let range<int, 3> stepped ← 0 … 9 step 3
-    print stepped
+    console.out ⇇ "§\n"(stepped)
 }
 ```
 
-See also: [`‥`](‥.md), [`…`](….md), [`for`](for.md), [`∈`](∈.md).
+See also: [`‥`](range-operator.md), [`…`](ellipsis.md), [`for`](for.md), [`∈`](element-of.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

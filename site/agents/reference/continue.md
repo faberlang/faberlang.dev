@@ -2,7 +2,7 @@
 
 Continues with the next loop iteration.
 
-**Term** `continue` · **Section** KEYWORDS
+**Term** `continue` · **Kind** `keyword` · **Category** `jump`
 
 ## Syntax
 
@@ -10,48 +10,62 @@ Continues with the next loop iteration.
 continue
 ```
 
-## What this teaches
+## Model
 
-- Loop control — `continue` skips the rest of the current iteration and proceeds to the next.
-- Nested loops — In nested loops, `continue` applies to the innermost loop.
+`continue` ends the current iteration of the innermost loop and resumes
+at the loop's next step: the next element of a `for`, the next test of
+a `while`. It is a jump to the loop head, so the statements after it in
+the body are skipped. It takes no label and always refers to the nearest
+enclosing loop.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `continue` outside a loop — `continue` is only valid inside `while` or `for` (SEM031).
+  - Skip unwanted items at the top of the body,
+        `if i % 2 ≡ 0 { continue }`, so the rest stays unindented.
+  - Prefer a filter in the head, `for from xs let x if keep(x)`,
+        when the skip rule is a plain predicate.
+  - Group several rejection tests in a `guard { ... }` whose
+        clauses each `continue`.
+
+## Common Mistakes
+
+  - **Using `continue` outside a loop (`E1510`):**
+        a plain `do` block or an `if` in `main` is not a
+        loop.
+  - **Expecting it to continue an outer loop:** in nested loops it
+        applies to the innermost one. A trailing name is not a label:
+        `continue i` is `continue` followed by an unreachable
+        statement (`W0016`).
+  - **Using it in a reduction body (`E1510`):** a reduction
+        is not a loop, so `continue` has nothing to continue.
 
 ## Grammar
 
-```
-continueStmt :← 'perge'
-```
-
-## Expected output
-
-```
-Odd integers 1–9, then nested pairs skipping interior == 3.
+```ebnf
+perge_stmt ::= 'continue'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
-    # Skip even numbers
     for range 1 … 10 let i {
         if i % 2 ≡ 0 {
             continue
         }
 
-        print i
+        console.out ⇇ "§\n"(i)
     }
 
-    # Continue in nested loop
     for exclusive 3 let exterior {
         for range 1 … 5 let interior {
             if interior ≡ 3 {
                 continue
             }
 
-            print "exterior←§, interior←§"(exterior, interior)
+            console.out ⇇ "§\n"("exterior←§, interior←§"(exterior, interior))
         }
     }
 }

@@ -2,7 +2,7 @@
 
 Refers to the current instance inside a method.
 
-**Term** `self` · **Section** KEYWORDS · **Also** `this`
+**Term** `self` · **Kind** `keyword` · **Category** `class` · **Also** `this`
 
 ## Syntax
 
@@ -10,42 +10,59 @@ Refers to the current instance inside a method.
 self.<member>
 ```
 
-## What this teaches
+## Model
 
-- Self-reference — `self.<member>` accesses the current instance's fields and methods inside a class method.
-- Method definition — functions defined inside a class block receive the instance as `self`.
+A method is a function whose first argument is the instance,
+m : C × A → R. `self` names that receiver, so
+`self.titulus` is the projection \pi_{titulus}(c) on the
+instance the method was called on. The receiver is the only way in: a field is
+never in scope by its bare name inside a method.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `self` outside a class method — `self` is only valid inside methods defined on a class (SEM008).
+  - Reach every field and sibling method through `self`:
+        `self.titulus`, `self.numera()`.
+  - Change state only through `mut` fields, and call such a method
+        on a `mut` value: `self.n ← self.n + 1`.
+  - Construct outside the method with a literal,
+        `Capsa { titulus ← "prima" }`, then call methods on the
+        result.
+
+## Common Mistakes
+
+  - **Using `self` outside a method (`E0615`):** there
+        is no receiver in a free function.
+  - **Writing `this`, or a bare field name
+        (`E0510`):** both are unknown identifiers; the receiver is
+        `self`.
+  - **Writing a `let` field through `self`
+        (`E1500`):** only `mut` fields can be reassigned.
+  - **Calling a mutating method on a `let` value
+        (`E1503`):** declare the receiver `mut`.
 
 ## Grammar
 
-```
-memberExpr inside genus method :← 'ego' '.' ident
-```
-
-## Expected output
-
-```
-capsa: prima
+```ebnf
+primary ::= IDENTIFIER | literal | regex_literal | 'self' | array_literal | json_literal | typed_constructor | iuncta_expr | ad_expr | clausura_expr | praefixum_expr | scriptum_expr | lege_expr | reducta_expr | carried_reducta_expr | mapa_expr | scan_expr | sort_expr | capta_expr | '(' expression ')'
+functio_method_decl ::= 'fn' IDENTIFIER generic_params? '(' param_list ')' func_modifier* callable_posture? return_clause? alternate_exit_clause? statement_body
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 class Capsa {
     mut string titulus
 
     fn narra() → string {
-        # ego = the receiver instance
         return "capsa: " + self.titulus
     }
 }
 
 main {
-    let Capsa capsa ← Capsa { titulus ← "first" }
-    print capsa.narra()
+    let Capsa capsa ← Capsa { titulus ← "prima" }
+    console.out ⇇ "§\n"(capsa.narra())
 }
 ```
 

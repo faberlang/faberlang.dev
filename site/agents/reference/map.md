@@ -2,7 +2,7 @@
 
 Built-in key/value map type: literals, bracket access, and the map method surface.
 
-**Term** `map` · **Section** KEYWORDS · **Also** `dictionary`
+**Term** `map` · **Kind** `keyword` · **Category** `map` · **Also** `dictionary`, `delete`, `get`
 
 ## Syntax
 
@@ -10,49 +10,68 @@ Built-in key/value map type: literals, bracket access, and the map method surfac
 map<K, V> | m[k] | m.get(k) | m.put(k, v) | m.keys() | m.values() | m.length()
 ```
 
-## What this teaches
+## Model
 
-- Map declaration — `map<K,V>` with bracket syntax for keyed access
-- Map literals — empty map via `empty`, then populating with index assignment
-- the full method surface: length() / is_empty()          size queries get(k)                         value as V ∪ none put(k, v)                      insert or replace has(k)                         key membership delete(k)                      remove a key keys() / values()              key and value lists
-- indexing — `m[k]` reads and `m[k] ← v` stores; a missing key on read is a trap, so use `get(k)` when the key may be absent
+`map<K, V>` (Latin `tabula<K, V>`) is a finite partial function
+K ⇀ V. The bracket read `m[k]` is defined only on keys
+that are present, and ends the run for a missing key. `m.get(k)` makes
+the function total by lifting it to V ∪ `none`, which a
+`coalesce` default then closes. The stored key order is unspecified:
+never print a whole map and expect a stable order, and sort the keys when the
+output must be stable.
 
-## Common mistakes
+## Recommended Patterns
 
-- using bracket syntax with a key type that doesn't match the map declaration, or inserting duplicate keys
-- Writing len(m) or m.size() — the length method is `m.length()`
-- Expecting `m[k]` to return none — a missing key traps; `m.get(k)` is the optional read
+  - Declare it with its types, `mut map<string, int> m ← empty`, and
+        store with `m[k] ← v` (or `put`).
+  - Read a possibly missing key with `m.get(k) coalesce 0`; test with
+        `has(k)`, remove with `delete(k)`.
+  - Walk entries with `for from m at [key] let value`, and take
+        `keys()` or `values()` when a list is wanted.
+
+## Common Mistakes
+
+  - **Putting `coalesce` on a bracket read (`E1870`):**
+        `m["a"] coalesce 0` is refused, because the bracket read traps
+        rather than returning `none`; use `m.get("a") coalesce 0`.
+  - **Using the wrong key or value type (`E0950`,
+        `E0829`):** `m[1] ← 2` on a `map<string, int>` and
+        `m["a"] ← "x"` are both refused.
+  - **Storing into a `let` map (`E1502`):** declare the
+        map `mut`.
+  - **Adding a key while walking the map (`E1192`):** a store
+        that could grow the map inside its own loop is refused.
+  - **Calling `contains` or `size()`
+        (`E0547`):** the methods are `has(k)` and
+        `length()`.
 
 ## Grammar
 
-```
-mapDecl :← 'varia' 'tabula<' type ',' type '>' ident '←' expr
-mapAcc  :← expr '[' expr ']'
-```
-
-## Expected output
-
-```
-longitudo() plus keyed lookups for alpha/beta/gamma (tabula.expected).
+```ebnf
+qualified_type ::= type_head ('.' IDENTIFIER)*
+type_arguments ::= '<' type_argument (',' type_argument)* '>'
+member_suffix ::= '.' IDENTIFIER | '[' expression ']'
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     mut map<string, int> puncta ← empty
     puncta["alpha"] ← 1
     puncta["beta"] ← 2
     puncta["gamma"] ← 3
-    print puncta.length()
-    print puncta["alpha"]
-    print puncta["beta"]
-    print puncta["gamma"]
+    console.out ⇇ "§\n"(puncta.length())
+    console.out ⇇ "§\n"(puncta["alpha"])
+    console.out ⇇ "§\n"(puncta["beta"])
+    console.out ⇇ "§\n"(puncta["gamma"])
     let int ∪ none absens ← puncta.get("missing")
-    print absens
+    console.out ⇇ "§\n"(absens)
 }
 ```
 
-See also: [`list`](list.md), [`set`](set.md), [`∷`](∷.md), [`for`](for.md).
+See also: [`list`](list.md), [`set`](set.md), [`∷`](ascription.md), [`for`](for.md).
 
 Fetch list: https://faberlang.dev/agents/index.md

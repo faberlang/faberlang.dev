@@ -2,7 +2,7 @@
 
 Callable posture for synchronous stream (generator) functions.
 
-**Term** `generator` · **Section** KEYWORDS
+**Term** `generator` · **Kind** `keyword` · **Category** `async`
 
 ## Syntax
 
@@ -10,41 +10,58 @@ Callable posture for synchronous stream (generator) functions.
 fn name(…) generator → T
 ```
 
-## What this teaches
+## Model
 
-- Preferred stream posture: `generator → T` yields `T` items.
-- Yield with statement-initial `yield value` inside the body.
+`generator` (Latin `fiunt`) is the callable posture for a
+function whose result is a sequence: `generator → T` declares a producer
+of T values and the body gives them one at a time with `yield v`. It
+follows the parameter list and precedes `→`. Combined as
+`async generator` the sequence is asynchronous, and each item may
+itself be awaited before it is produced. The call returns an
+`iterator<T>`, the reading end of the sequence.
 
-## Common mistakes
+## Recommended Patterns
 
-- Use the `generator` posture word instead of the retired `@ iterator` annotation.
+  - Write `fn f() generator → T { yield a yield b }` and read it
+        with `for from f() let x`.
+  - Use `async generator → T` with `yield await g()` for a
+        stream whose items need a promise.
+  - State the element type once, in the return clause; every
+        `yield` must match it.
+
+## Common Mistakes
+
+  - **Using the retired annotation (`E0293`):**
+        `@ cursor` on a function is refused; write `generator`
+        after the parameters.
+  - **Yielding outside a stream body (`E0850`):**
+        `yield` is valid only inside `generator` or
+        `async generator`.
+  - **Reversing the words (`E0289`):** the asynchronous
+        stream is `async generator`; `generator async` is
+        refused.
+  - **Yielding the wrong type (`E0877`):**
+        `yield "a"` in a `generator → int` body.
 
 ## Grammar
 
-```
-callablePosture :← 'fiunt'
-yieldStmt :← 'cede' expr
-```
-
-## Expected output
-
-```
-[1, 2]
+```ebnf
+callable_posture ::= ('async' 'generator'?) | 'generator'
+cede_stmt ::= 'yield' ('await' expression | expression)
 ```
 
 ## Example
 
 ```fab
-+++ toml
-locale = "la"
-+++ faber
+import from "norma:console"
+
 fn stream() generator → int {
     yield 1
     yield 2
 }
 
 main {
-    print stream()
+    console.out ⇇ "§\n"(stream())
 }
 ```
 

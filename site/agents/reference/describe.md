@@ -2,7 +2,7 @@
 
 Groups related test cases into a named suite.
 
-**Term** `describe` · **Section** KEYWORDS · **Also** `suite`
+**Term** `describe` · **Kind** `keyword` · **Category** `testing` · **Also** `suite`
 
 ## Syntax
 
@@ -10,28 +10,40 @@ Groups related test cases into a named suite.
 describe <name> [modifiers] <block>
 ```
 
-## What this teaches
+## Model
 
-- Test suite grouping — `describe` organizes related `test` test cases under a descriptive name
-- Suites can be nested to create hierarchical test organization
+A suite is a named node in a tree whose leaves are test cases:
+S = (name, hooks, cases, suites).
+`describe "name" { ... }` builds a node, and suites nest, so a case
+is reported by its path, here `arithmetica/implicata/comparatio`. A
+modifier on the suite reaches every case beneath it: a `tag` selects
+them all, a `skip` skips them all. The body of a suite holds hooks,
+`test` cases and nested `describe` blocks, nothing else.
 
-## Common mistakes
+## Recommended Patterns
 
-- Placing `test` outside a `describe` suite, or forgetting a `tag` modifier on the test case.
+  - Group cases by the feature they exercise, and nest a suite for a
+        sub-area, as the `implicata` suite does.
+  - Hang shared preparation on the suite with `setup` and
+        `teardown`, instead of repeating it in each case.
+  - Run part of a tree by its path:
+        `faber test file arithmetica/implicata`.
+
+## Common Mistakes
+
+  - **Putting other statements in the suite (`E0250`):**
+        `let int y ← 1` between cases is refused; hooks, cases and
+        nested suites only.
+  - **Naming the suite with an identifier (`E0149`):**
+        `describe foo { ... }` is refused; the name is a string
+        literal.
+  - **Assuming a case must sit in a suite:** a top-level `test`
+        is valid, so a suite is optional structure.
 
 ## Grammar
 
-```
-probandumDecl :← 'probandum' stringLit block
-probaDecl     :← 'proba' stringLit block
-```
-
-## Expected output
-
-```
-No stdout — adfirma cases produce no nota output when run as tests.
-BACKEND: No incipit block — test-runner surface; exempla e2e whitelists as
-declaration-only (whitelist: probandum/probandum.fab).
+```ebnf
+probandum_decl ::= 'describe' STRING proba_modifier* '{' probandum_body '}'
 ```
 
 ## Example

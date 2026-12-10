@@ -2,7 +2,7 @@
 
 Defines a single test case and its modifiers.
 
-**Term** `test` · **Section** KEYWORDS · **Also** `it`
+**Term** `test` · **Kind** `keyword` · **Category** `testing` · **Also** `it`
 
 ## Syntax
 
@@ -10,32 +10,41 @@ Defines a single test case and its modifiers.
 test <name> [modifiers] <block>
 ```
 
-## What this teaches
+## Model
 
-- Individual test cases — `test` declares one test with a descriptive name and optional modifiers
-- Tests live inside `describe` suites and contain `assert` assertions
-- Expected failure — `expect_failure` passes when the body fails in a way the test runner captures (for example, a failed assertion or runtime fault); clean completion, timeouts, step-budget exhaustion and blocked outcomes do not satisfy it
+A test case is a named proposition about the program:
+pass(c) ⇔ the body completes without a failed assertion. Each
+case runs in its own process, so one case cannot disturb another.
+`test "name" modifiers { ... }` declares it at the top level of a
+file or inside a `describe`. Modifiers shape how the runner treats the
+case without changing its body: `tag`, `skip`, `todo`,
+`only`, `only_in`, `timeout` and `repeat`. With
+`expect_failure` the verdict is inverted: the case passes when the body
+fails, and a body that completes cleanly is reported as a failure.
 
-## Common mistakes
+## Recommended Patterns
 
-- Using `assert` outside a `test`/`describe` test block — `assert` is deprecated in production code (WARN006).
+  - Test one behaviour per case and say it in the name:
+        `test "arithmetic passes" tag "math" { assert 1 + 1 ≡ 2 }`.
+  - A case needs no suite; reach for `describe` only to share hooks
+        or a modifier.
+  - Select cases with `faber test file filter`, or by tag with
+        `faber test file --tag math`.
+
+## Common Mistakes
+
+  - **Writing the name as an identifier (`E0149`):**
+        `test a { ... }` is refused; the name is a string literal.
+  - **Giving `tag` something other than a string
+        (`E0149`):** `tag 5` is refused.
+  - **Putting `expect_failure` on a case that passes:** it
+        fails with *expected the test body to fail*.
 
 ## Grammar
 
-```
-testDecl :← 'proba' stringLit block
-```
-
-## Expected output
-
-```
-No incipit — declaration or test-runner surface only.
-```
-
-## Backend
-
-```
-declaration-only test case (whitelist: proba/proba.fab). Cross-ref: probandum/probandum.fab.
+```ebnf
+proba_stmt ::= 'test' STRING proba_modifier* block_stmt
+proba_modifier ::= 'expect_failure' | 'skip' STRING | 'todo' STRING | 'only' | 'tag' STRING | 'timeout' NATURAL | 'bench' | 'repeat' NATURAL | 'flaky' NATURAL | 'only_in' STRING
 ```
 
 ## Example

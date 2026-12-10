@@ -2,52 +2,70 @@
 
 Reads input from the active input stream.
 
-**Term** `read` · **Section** KEYWORDS
+**Term** `read` · **Kind** `keyword` · **Category** `console`
 
 ## Syntax
 
 ```
-read [line]
+read
 ```
 
-## What this teaches
+## Model
 
-- stdin input with `read` — `read` returns all of stdin to end of input, here the one line of the sibling lege.stdin fixture
-- the `↦ regex` conversion — compiling a string pattern into a regex value
+Standard input is a finite stream of text that is consumed as it is read.
+`read` (la `lege`) is an expression that drains what is left of
+that stream and returns it as one string, newlines included:
 
-## Common mistakes
+```text
 
-- Not checking `is none` before using the value — `read` may return `null` at end of input.
+  `read` : Stream → `string` ∪ `none`.
+
+```
+
+At end of input there is nothing left to return, so the result is
+`none`, the absent member of the union; a second `read` after
+the first is therefore `none`. The exemplum feeds one line from its
+stdin section and prints the compiled pattern and then that text; the text
+keeps its own final newline, so the template's `\ n` leaves
+a blank line after it.
+
+## Recommended Patterns
+
+  - Bind the result as `string ∪ none` and narrow it with
+        `if input ⊭ none` or default it with `coalesce ""`.
+  - Read line by line with `console.read_line()` when the input is
+        a stream of records; use `read` only to take everything at once.
+  - Compile a pattern from text with `"..." ↦ regex`; the conversion
+        is failable, so inside a function it needs a `⊥` default, a
+        `do`/`catch` or a `⇥` channel (`E1138`).
+
+## Common Mistakes
+
+  - **Storing the result as a plain string (`E0974`):**
+        `let string a ← read` can be `none`; declare
+        `string ∪ none` or give a `coalesce` default.
+  - **Using the value without a null check (`E0539`):**
+        `input.length()` on `string ∪ none` needs `?`,
+        `!` or a prior `⊭ none` test.
+  - **Expecting a trailing newline to be stripped:** `read`
+        returns the input exactly as it is.
 
 ## Grammar
 
-```
-conversio :← stringLit '↦' 'regex'
-readExpr :← 'lege'
-```
-
-## Expected output
-
-```
-lege.expected — the compiled regex pattern, then the fixture text. The text
-keeps its own final newline, so `print` leaves a blank line after it.
-```
-
-## Backend
-
-```
-Targets read the fixture through the case manifest's `stdin` field; the
-outcomes row of each target pins how it handles a whole-stream read.
+```ebnf
+lege_expr ::= 'read' 'line'?
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 main {
     let regex pattern ← "(?i)\\d+" ↦ regex
-    print pattern
+    console.out ⇇ "§\n"(pattern)
     let string ∪ none input ← read
-    print input
+    console.out ⇇ "§\n"(input)
 }
 ```
 

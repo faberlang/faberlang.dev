@@ -2,7 +2,7 @@
 
 CLI root with options, operands, subcommands, and module mounts.
 
-**Term** `command` · **Section** ANNOTATIONS
+**Term** `command` · **Kind** `annotation` · **Category** `cli`
 
 ## Syntax
 
@@ -10,61 +10,86 @@ CLI root with options, operands, subcommands, and module mounts.
 @ cli <name>
 ```
 
-## What this teaches
+## Model
 
-- Full CLI framework — `@ cli`, `@ version`, `@ description`, `@ option`, `@ operand`, `@ command`, and `@ alias` compose a complete CLI application definition
-- Subcommands — `@ command "greet"` declares a subcommand with its own options and operands
-- Module mounting — `@ commands` imports command modules from packages
+A command-line program is a parser argv → args followed
+by a body. The annotations declare the parser. `@ cli { name = ... }`
+on a `main args args` entry names the program; each `@ option`
+adds a named flag, each `@ operand` a positional value, and
+`@ command` on a function adds a subcommand that `@ alias` can
+give a short name. The body never sees raw text: it reads a typed record,
+`args.verbose` or `args.nomen`, whose fields come from the
+`binding` names. An option marked `global = true` on the root is
+visible in every command. The compiler checks the whole surface at once, so a
+duplicate name or a misplaced annotation is a compile error, not a usage
+surprise found later by a user.
 
-## Common mistakes
+Each annotation stack binds to the declaration directly below it, which is why
+the command functions come first in this file and the root `@ cli`
+entry last.
 
-- attaching `@ cli` to a `fn` instead of an `main` (SEM009), or reusing duplicate CLI flags or binding names within the same CLI surface
+## Recommended Patterns
+
+  - For a one-command tool, stack `@ cli`, `@ version`,
+        `@ description` and the `@ option` lines above
+        `main args args`.
+  - For subcommands, write one `fn name() args args → void` per
+        command with its `@ command`, optional `@ alias` and
+        `@ operand` lines, then the root entry with an empty body.
+  - Declare a flag shared by every command once, on the root, with
+        `global = true`, and read it as `args.verbose`.
+
+## Common Mistakes
+
+  - **Putting `@ cli` on a function (`E0787`):** it may
+        annotate only a `main` entry point. Writing it above a
+        `@ command` function attaches it there.
+  - **Skipping the `args` record (`E0789`,
+        `E0808`):** a command that takes ordinary parameters is refused,
+        and so is a `@ cli` entry written as plain `main`
+        without `args <name>`.
+  - **Reusing a name:** a duplicate binding is `E0790`, a
+        long flag `E0794`, a short flag `E0796`, a command
+        `E0793` and an alias `E0792`.
+  - **Giving the root of a subcommand program a body
+        (`E0816`):** with commands declared, the root entry must be
+        empty.
 
 ## Grammar
 
-```
-cliDecl :← '@' 'cli' stringLit
-  incipit argumenta args { ... }
-```
-
-## Expected output
-
-```
-Requires CLI flags/args at run time; no fixed stdout contract.
-```
-
-## Backend
-
-```
-Rust runtime whitelist (missing operand 'nomen'); Go compile whitelist.
-  Cross-ref optio/, operandus/, descriptio/, ubique/, argumenta/ keyword dirs.
-@ cli { name = "exemplum" }
-@ version "0.1.0"
-@ description "Faber CLI framework smoke exemplum"
-@ option { binding = verbose, short = "v", long = "verbose", type = bool, description = "Enable verbose output", global = true }
-main args args {
-}
+```ebnf
+braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
+annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
 ```
 
 ## Example
 
 ```fab
+import from "norma:console"
+
 @ command { name = "greet" }
 @ alias "g"
 @ description "Greet by name"
-@ operand { type = string, binding = name, description = "Name to greet" }
+@ operand { type = string, binding = nomen, description = "Name to greet" }
 fn greet() args args → void {
     if args.verbose {
-        print "verbose"
+        console.out ⇇ "§\n"("verbose")
     }
 
-    print "Salve, §!"(args.nomen)
+    console.out ⇇ "§\n"("Salve, §!"(args.nomen))
 }
 
 @ command { name = "version" }
 @ alias "v"
 fn version() → void {
-    print "exemplum v0.1.0"
+    console.out ⇇ "§\n"("exemplum v0.1.0")
+}
+
+@ cli { name = "exemplum" }
+@ version "0.1.0"
+@ description "Faber CLI framework smoke exemplum"
+@ option { binding = verbose, short = "v", long = "verbose", type = bool, description = "Enable verbose output", global = true }
+main args args {
 }
 ```
 
