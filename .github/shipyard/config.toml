@@ -1,0 +1,21 @@
+[repo]
+archetypes = ["docs"]
+branch_prefix = "agent"
+trusted_bots = ["github-actions[bot]", "shipyard-agents[bot]", "faber-romanus-agents[bot]"]
+required_checks = ["build", "pr-review"]
+skip_labels = [
+  "language",
+  "epic",
+  "other-repo",
+  "status:releasing",
+  "needs:ceo",
+  "ceo-report",
+  "cto-report",
+  "needs:mentat",
+  "mentat-report",
+  "needs:release",
+  "release",
+  "needs:compact",
+  "needs:site-release",
+  "site-release",
+]
