@@ -86,4 +86,4 @@ main {
 
 See also: [`⇥`](exit-arrow.md), [`catch`](catch.md), [`panic`](panic.md), [`return`](return.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -32,4 +32,4 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/errors.md
+Parent: https://faberlang.org/agents/errors.md

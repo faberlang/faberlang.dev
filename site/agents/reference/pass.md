@@ -69,4 +69,4 @@ main {
 
 See also: [`then`](then.md), [`return`](return.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

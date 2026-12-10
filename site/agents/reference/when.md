@@ -93,4 +93,4 @@ main {
 
 See also: [`if`](if.md), [`elif`](elif.md), [`match`](match.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -68,4 +68,4 @@ main {
 
 See also: [`generator`](generator.md), [`async`](async.md), [`yield`](yield.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

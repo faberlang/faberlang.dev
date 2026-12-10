@@ -83,4 +83,4 @@ main {
 
 See also: [`class`](class.md), [`rest`](rest.md), [`tuple`](tuple.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -70,4 +70,4 @@ main {
 
 See also: [`float`](float.md), [`int`](int.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -520,4 +520,4 @@ Latin has no `[intrinsics]` section, so the Latin column carries each intrinsic'
 - `argsort` in `intrinsics`: missing from `ar`, `de`, `es`, `fr`, `hi`, `pt-BR`, `ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`.
 - `topk` in `intrinsics`: missing from `ar`, `de`, `es`, `fr`, `hi`, `pt-BR`, `ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

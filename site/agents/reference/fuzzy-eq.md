@@ -111,4 +111,4 @@ main {
 
 See also: [`≡`](eq-eq.md), [`≅`](approx-eq.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

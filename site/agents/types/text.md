@@ -41,4 +41,4 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/types.md
+Parent: https://faberlang.org/agents/types.md

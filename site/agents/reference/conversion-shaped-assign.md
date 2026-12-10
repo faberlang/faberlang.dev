@@ -82,4 +82,4 @@ main {
 
 See also: [`=`](equals.md), [`const`](const.md), [`mut`](mut.md), [`↑`](post-inc.md), [`↓`](post-dec.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

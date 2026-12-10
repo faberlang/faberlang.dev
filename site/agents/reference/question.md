@@ -89,4 +89,4 @@ main {
 
 See also: [`?`](question.md), [`?[`](question-bracket.md), [`?(`](question-paren.md), [`coalesce`](coalesce.md), [`optional`](optional.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

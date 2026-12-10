@@ -78,4 +78,4 @@ main {
 
 See also: [`tensor`](tensor.md), [`vector`](vector.md), [`matrix`](matrix.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

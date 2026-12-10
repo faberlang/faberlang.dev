@@ -92,4 +92,4 @@ main {
 
 See also: [`targets`](targets.md), [`cli`](cli.md), [`main`](main.md), [`test`](test.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

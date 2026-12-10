@@ -79,4 +79,4 @@ main {
 
 See also: [`for`](for.md), [`catch`](catch.md), [`lambda`](lambda.md), [`continue`](continue.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

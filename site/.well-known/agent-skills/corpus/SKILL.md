@@ -14,7 +14,7 @@ description: "Search embedded corpus examples with faber corpus search and look 
 ## Write first
 
 Start with the embedded CLI skills (`faber skill list`, `faber skill read faber`)
-or the web writing guide at https://faberlang.dev/agents/index.md. Use the
+or the web writing guide at https://faberlang.org/agents/index.md. Use the
 corpus and keyword catalog after that, as verified lookup references.
 
 ## CLI lookup (preferred)
@@ -33,24 +33,24 @@ faber doc norma                      # list Norma stdlib modules (`faber doc nor
 
 | Surface | URL |
 |---|---|
-| Writing guide | https://faberlang.dev/agents/index.md |
-| Keyword catalog | https://faberlang.dev/llms-full.txt |
-| One term page the catalog names | https://faberlang.dev/agents/reference/fn.md |
+| Writing guide | https://faberlang.org/agents/index.md |
+| Keyword catalog | https://faberlang.org/llms-full.txt |
+| One term page the catalog names | https://faberlang.org/agents/reference/fn.md |
 | CLI corpus lookup | `faber corpus search <words>` |
 
 ## How to look up a construct on the web
 
-1. Read https://faberlang.dev/llms-full.txt.
+1. Read https://faberlang.org/llms-full.txt.
 2. Use the English reader spelling the catalog entry names.
 3. Open the page URL in that entry.
 4. Each term page carries its verified source program. Real-world benchmarks,
    simulations, and end-to-end workloads live in the public `Proof` and `Demos`
    repositories.
 
-The catalog record for `fn` names https://faberlang.dev/agents/reference/fn.md (or run `faber explain fn`).
+The catalog record for `fn` names https://faberlang.org/agents/reference/fn.md (or run `faber explain fn`).
 
 ## Related
 
 - skill: `language`
 - skill: `packages`
-- https://faberlang.dev/agents/grammar.md
+- https://faberlang.org/agents/grammar.md

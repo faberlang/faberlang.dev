@@ -46,4 +46,4 @@ Sibling Faber libraries resolve via `--library-home <DIR>` (or
 Real-world benchmarks, simulations, and end-to-end applications live in the
 public **Proof** and **Demos** repositories.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

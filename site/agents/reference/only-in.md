@@ -54,4 +54,4 @@ test "ci only" only_in "ci" {
 }
 ```
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

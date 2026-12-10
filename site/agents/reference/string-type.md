@@ -70,4 +70,4 @@ main {
 
 See also: [`string`](string.md), [`format`](format.md), [`↦`](conversion.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -52,5 +52,5 @@ main {
 
 This prints `true false`.
 
-Parent: https://faberlang.dev/agents/types.md
-Next: https://faberlang.dev/agents/types/text.md
+Parent: https://faberlang.org/agents/types.md
+Next: https://faberlang.org/agents/types/text.md

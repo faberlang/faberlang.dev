@@ -61,4 +61,4 @@ main {
 
 See also: [`throw`](throw.md), [`catch`](catch.md), [`⇥`](exit-arrow.md), [`errors`](errors.md), [`readonly`](readonly.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -83,4 +83,4 @@ main {
 
 See also: [`‥`](range-operator.md), [`…`](ellipsis.md), [`exclusive`](exclusive.md), [`inclusive`](inclusive.md), [`∈`](element-of.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

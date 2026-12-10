@@ -69,4 +69,4 @@ main {
 
 See also: [`∴`](therefore.md), [`fn`](fn.md), [`do`](do.md), [`catch`](catch.md), [`yield`](yield.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

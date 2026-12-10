@@ -93,4 +93,4 @@ main {
 
 See also: [`list`](list.md), [`rest`](rest.md), [`∪`](cup.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

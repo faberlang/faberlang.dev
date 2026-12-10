@@ -56,4 +56,4 @@ fn bad<page P>(ref P x) → words[32] {
 }
 ```
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

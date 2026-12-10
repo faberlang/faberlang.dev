@@ -94,5 +94,5 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/functions.md
-Next: https://faberlang.dev/agents/functions/async.md
+Parent: https://faberlang.org/agents/functions.md
+Next: https://faberlang.org/agents/functions/async.md

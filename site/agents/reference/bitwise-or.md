@@ -72,4 +72,4 @@ main {
 
 See also: [`∧`](bitwise-and.md), [`⊻`](bitwise-xor.md), [`∼`](bitwise-not.md), [`and`](and.md), [`or`](or.md), [`coalesce`](coalesce.md), [`non est`](non-est.md), [`is`](is.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

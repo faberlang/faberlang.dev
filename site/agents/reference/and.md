@@ -76,4 +76,4 @@ main {
 
 See also: [`or`](or.md), [`not`](not.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

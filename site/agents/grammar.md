@@ -64,6 +64,6 @@ main {
 
 Detail pages:
 
-- https://faberlang.dev/agents/grammar/productions.md — every grammar rule, in EBNF, for tools that need the formal grammar.
+- https://faberlang.org/agents/grammar/productions.md — every grammar rule, in EBNF, for tools that need the formal grammar.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

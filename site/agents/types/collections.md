@@ -137,5 +137,5 @@ main {
 Write English type names (`range`, `sparse`, `set`, `list`), not Latin spellings
 (`intervallum`, `sparsa`, `copia`, `lista`), in an English file (`E0438`).
 
-Parent: https://faberlang.dev/agents/types.md
-Next: https://faberlang.dev/agents/types/conversions.md
+Parent: https://faberlang.org/agents/types.md
+Next: https://faberlang.org/agents/types/conversions.md

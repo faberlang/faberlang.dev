@@ -62,4 +62,4 @@ main {
 
 See also: [`if`](if.md), [`elif`](elif.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

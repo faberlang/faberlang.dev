@@ -87,4 +87,4 @@ main {
 
 See also: [`if`](if.md), [`for`](for.md), [`lambda`](lambda.md), [`return`](return.md), [`pass`](pass.md), [`then`](then.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -53,4 +53,4 @@ test "focus me" only {
 
 See also: [`skip`](skip.md), [`todo`](todo.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -82,4 +82,4 @@ main {
 
 See also: [`true`](true.md), [`false`](false.md), [`fn`](fn.md), [`∷`](ascription.md), [`void`](void.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

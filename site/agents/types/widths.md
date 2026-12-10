@@ -64,5 +64,5 @@ main {
 }
 ```
 
-Parent: https://faberlang.dev/agents/types.md
-Next: https://faberlang.dev/agents/types/null.md
+Parent: https://faberlang.org/agents/types.md
+Next: https://faberlang.org/agents/types/null.md

@@ -29,5 +29,5 @@ main {
 
 Do not write `i32?` or `x ?? 42`.
 
-Parent: https://faberlang.dev/agents/types.md
-Next: https://faberlang.dev/agents/types/collections.md
+Parent: https://faberlang.org/agents/types.md
+Next: https://faberlang.org/agents/types/collections.md

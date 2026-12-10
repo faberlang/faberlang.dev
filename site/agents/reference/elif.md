@@ -66,4 +66,4 @@ main {
 
 See also: [`if`](if.md), [`else`](else.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

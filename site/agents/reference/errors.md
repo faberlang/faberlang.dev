@@ -58,4 +58,4 @@ fn parse(string raw) errors string → int {
 
 See also: [`⇥`](exit-arrow.md), [`catch`](catch.md), [`throw`](throw.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

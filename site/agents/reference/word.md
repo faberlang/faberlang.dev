@@ -56,4 +56,4 @@ fn bad<word W>(W a) → W {
 }
 ```
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

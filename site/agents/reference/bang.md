@@ -66,4 +66,4 @@ main {
 
 See also: [`!`](bang.md), [`![`](bang-bracket.md), [`!(`](bang-paren.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

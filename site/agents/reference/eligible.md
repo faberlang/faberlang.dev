@@ -102,4 +102,4 @@ main {
 
 See also: [`do`](do.md), [`catch`](catch.md), [`all`](all.md), [`device`](device.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

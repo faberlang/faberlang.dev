@@ -101,4 +101,4 @@ main {
 
 See also: [`saturating<W, lo ‥ hi>`](saturating-w-lo-range-hi.md), [`trapping<W, lo ‥ hi>`](trapping-w-lo-range-hi.md), [`‥`](range-operator.md), [`…`](ellipsis.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

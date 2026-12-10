@@ -124,6 +124,6 @@ its rank, type, batch, weight, and alias checks. Cached attention accepts
 runtime cursor and scale arguments, including basic arithmetic scales in fused
 kernels; cursor types are checked.
 
-Next: https://faberlang.dev/agents/device.md
+Next: https://faberlang.org/agents/device.md
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -91,4 +91,4 @@ main args args {
 
 See also: [`⇇`](transfer.md), `transfer`.
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

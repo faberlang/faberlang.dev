@@ -56,4 +56,4 @@ test "async file operations" todo "needs async support" {
 
 See also: [`test`](test.md), [`skip`](skip.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -82,4 +82,4 @@ fn primum<T>(list<T> res) → T ∪ none {
 
 See also: [`type`](type.md), [`fn`](fn.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

@@ -5,8 +5,8 @@ English reader spellings. Rule names and UPPERCASE lexical terminals are the
 stable Latin identities. The compiler's own grammar is the authority; this page
 is generated from it. Grammar examples are fragments, not standalone programs.
 For the short forms the other pages use, read
-https://faberlang.dev/agents/grammar.md. The human language overview is
-https://faberlang.dev/language/.
+https://faberlang.org/agents/grammar.md. The human language overview is
+https://faberlang.org/language/.
 
 ```ebnf
 # [001] fab_file
@@ -713,4 +713,4 @@ NON_NEWLINE_TOKEN ::=
 NO_NEWLINE ::=
 ```
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

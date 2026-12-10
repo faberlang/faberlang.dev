@@ -76,4 +76,4 @@ main {
 
 See also: [`timeout`](timeout.md), [`first`](first.md), [`take_last`](take-last.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

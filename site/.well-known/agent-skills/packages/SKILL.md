@@ -51,7 +51,7 @@ Codes are stable search handles (`E####`, `W####`, `I####`):
 `faber explain <CODE>` prints the entry.
 
 One file uses one reader locale (thirteen locales are supported; untagged files
-default to `en`). See https://faberlang.dev/agents/locales.md before writing
+default to `en`). See https://faberlang.org/agents/locales.md before writing
 any other.
 
 ## Layout
@@ -102,10 +102,10 @@ in `faber.toml`), where `<DIR>` is the parent directory containing `<lib>/src`.
 
 ## Docs
 
-- https://faberlang.dev/agents/packages.md
-- https://faberlang.dev/agents/program.md
-- https://faberlang.dev/agents/modules.md
-- https://faberlang.dev/agents/check.md
+- https://faberlang.org/agents/packages.md
+- https://faberlang.org/agents/program.md
+- https://faberlang.org/agents/modules.md
+- https://faberlang.org/agents/check.md
 
 ## Related
 

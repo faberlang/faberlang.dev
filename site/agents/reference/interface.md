@@ -82,4 +82,4 @@ main {
 
 See also: [`class`](class.md), [`implements`](implements.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

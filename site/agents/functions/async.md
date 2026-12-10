@@ -40,5 +40,5 @@ main async {
 }
 ```
 
-Parent: https://faberlang.dev/agents/functions.md
-Next: https://faberlang.dev/agents/functions/entry.md
+Parent: https://faberlang.org/agents/functions.md
+Next: https://faberlang.org/agents/functions/entry.md

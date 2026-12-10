@@ -85,4 +85,4 @@ main {
 
 See also: [`trapping<W, lo ‥ hi>`](trapping-w-lo-range-hi.md), [`wrapping<W, lo ‥ hi>`](wrapping-w-lo-range-hi.md), [`saturating<W, lo ‥ hi>`](saturating-w-lo-range-hi.md), [`comptime`](comptime.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

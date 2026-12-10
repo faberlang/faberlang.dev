@@ -132,4 +132,4 @@ main {
 
 See also: [`⊔`](maximum.md), [`⊓`](minimum.md), [`≺`](lt.md), [`tensor`](tensor.md), [`vector`](vector.md), [`matrix`](matrix.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

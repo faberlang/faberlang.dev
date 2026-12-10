@@ -110,4 +110,4 @@ main {
 
 See also: [`enum`](enum.md), [`match`](match.md), [`variant`](variant.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

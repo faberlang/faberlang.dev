@@ -78,4 +78,4 @@ kernel column_dot(tensor<f32, [33]> a, mut tensor<f32, [1]> out) → void {
 
 See also: [`sum`](sum.md), [`thread`](thread.md), [`tensor`](tensor.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

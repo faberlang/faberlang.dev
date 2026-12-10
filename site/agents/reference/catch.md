@@ -78,4 +78,4 @@ main {
 
 See also: [`do`](do.md), [`throw`](throw.md), [`⇥`](exit-arrow.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

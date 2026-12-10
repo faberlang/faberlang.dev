@@ -126,4 +126,4 @@ main {
 
 See also: [`non est`](non-est.md), [`≡`](eq-eq.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

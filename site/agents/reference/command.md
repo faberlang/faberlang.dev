@@ -95,4 +95,4 @@ main args args {
 
 See also: [`command`](command.md), [`commands`](commands.md), [`option`](option.md), [`operand`](operand.md), [`args`](args.md), [`description`](description.md), [`global`](global.md), [`version`](version.md), [`alias`](alias.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md

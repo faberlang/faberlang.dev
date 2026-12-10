@@ -75,4 +75,4 @@ main async {
 
 See also: [`let`](let.md), [`mut`](mut.md), [`await`](await.md), [`async`](async.md), [`promise`](promise.md).
 
-Fetch list: https://faberlang.dev/agents/index.md
+Fetch list: https://faberlang.org/agents/index.md
