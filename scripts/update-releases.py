@@ -618,7 +618,7 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
             s,
         )
         s = re.sub(
-            r"(<span>faberlang\.dev/start · MIT OR Apache-2\.0</span>\n    <span>faber )\d+\.\d+\.\d+(</span>)",
+            r"(<span>faberlang\.org/start · MIT OR Apache-2\.0</span>\n    <span>faber )\d+\.\d+\.\d+(</span>)",
             rf"\g<1>{latest_ver}\g<2>",
             s,
         )
