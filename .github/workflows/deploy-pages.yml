@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 scripts/build-reference-compendium-test.py
           python3 scripts/build-reference-html-test.py
+          python3 scripts/stage-paper-media-test.py
           python3 -m unittest discover -s .github/site-release -p '*_test.py' -v
 
       - name: Cache Tectonic bundle and JuliaMono fonts
@@ -108,12 +109,28 @@ jobs:
           "$FABER_BIN" --version
           echo "FABER_BIN=$FABER_BIN" >> "$GITHUB_ENV"
 
-      - name: Stage static site and generate /reference/current/ (HTML + PDF)
+      - name: Download paper media from paper-media release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          MEDIA_DIR="$RUNNER_TEMP/paper-media"
+          rm -rf "$MEDIA_DIR"
+          mkdir -p "$MEDIA_DIR"
+          gh release download paper-media --repo "${{ github.repository }}" --dir "$MEDIA_DIR"
+          ls -lh "$MEDIA_DIR"
+          echo "PAPER_MEDIA_DIR=$MEDIA_DIR" >> "$GITHUB_ENV"
+
+      - name: Stage static site, paper media, and /reference/current/ (HTML + PDF)
         run: |
           set -euo pipefail
           STAGE="$RUNNER_TEMP/pages-site"
           rm -rf "$STAGE"
           cp -R ./site "$STAGE"
+
+          python3 scripts/stage-paper-media.py \
+            --media-dir "$PAPER_MEDIA_DIR" \
+            --site-dir "$STAGE"
 
           python3 scripts/build-reference-html.py \
             --faber "$FABER_BIN" \
