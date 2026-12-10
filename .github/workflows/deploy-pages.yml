@@ -38,6 +38,8 @@ jobs:
           python3 scripts/stage-paper-media-test.py
           python3 scripts/build-sitemap-lastmod-test.py
           python3 scripts/notify-indexnow-test.py
+          python3 scripts/sync-i18n-test.py
+          python3 scripts/sync-i18n.py --check
           python3 -m unittest discover -s .github/site-release -p '*_test.py' -v
 
       - name: Cache Tectonic bundle and JuliaMono fonts

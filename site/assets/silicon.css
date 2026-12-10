@@ -222,6 +222,30 @@ textarea:focus-visible {
   font-weight: 600;
   border-bottom-color: var(--accent);
 }
+.topnav-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1;
+}
+.topnav-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex: 0 0 auto;
+}
+.topnav-home-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .subbar {
   position: absolute;
   top: 100%;
@@ -1536,6 +1560,15 @@ a.btn-secondary {
     gap: 10px 16px;
   }
   .topbar.nav-open .topnav { display: flex; }
+  .topbar.nav-open .topnav-home-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
   .brand-div, .brand-sub { display: none; }
 }
 @media (max-width: 600px) {
@@ -2088,4 +2121,147 @@ table.booktabs tbody:first-child tr:first-child {
   .ref-search-sum { white-space: normal; }
   .ref-pager { grid-template-columns: 1fr; text-align: left; }
   .ref-pager-next { text-align: left; }
+}
+
+/* ---------- Home Landing Actions ---------- */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- Internationalization (/i18n/) ---------- */
+.i18n-switcher {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.i18n-switcher-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.i18n-switcher-title {
+  margin: 0;
+  font: 600 11.5px/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.i18n-switcher-meta {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--muted);
+}
+.i18n-switcher-meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.i18n-switcher-meta a:hover { text-decoration: underline; }
+.i18n-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+  gap: 8px;
+}
+.i18n-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+a.i18n-tile:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+a.i18n-tile[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.i18n-tile.i18n-pending {
+  background: var(--surface);
+  border-style: dashed;
+  color: var(--faint);
+  cursor: default;
+}
+.i18n-flag {
+  font-size: 16px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.i18n-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.i18n-code-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.i18n-code {
+  font: 600 11.5px/1.1 var(--mono);
+  color: var(--accent);
+}
+.i18n-pending .i18n-code {
+  color: var(--faint);
+}
+.i18n-soon {
+  font: 500 9.5px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.i18n-name {
+  font: 500 12.5px/1.2 var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.i18n-pending .i18n-name {
+  color: var(--muted);
+}
+
+.i18n-localized {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.i18n-localized[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+.i18n-localized[dir="rtl"] .code-pre,
+.i18n-localized[dir="rtl"] .cmd-block,
+.i18n-localized[dir="rtl"] code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+.i18n-localized[dir="rtl"] .code-head {
+  direction: rtl;
+}
+
+@media (max-width: 600px) {
+  .i18n-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
