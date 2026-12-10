@@ -19,7 +19,7 @@ run-name: "Needs Site Release #${{ github.event_name == 'workflow_dispatch' && i
 
 on:
   issues:
-    types: [labeled]
+    types: [labeled, closed]
   workflow_dispatch:
     inputs:
       issue:
@@ -37,11 +37,83 @@ permissions:
   pull-requests: read
 
 jobs:
+  resume-parent:
+    name: Resume Parent Site Release
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.action == 'closed' &&
+      github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check whether closed issue unblocks a site-release parent
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOSED_NUM: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          echo "resume=false" >> "$GITHUB_OUTPUT"
+          parent_json=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${CLOSED_NUM}/parent" 2>/dev/null || true)
+          [ -n "$parent_json" ] || exit 0
+          parent_num=$(python3 - "$parent_json" <<'PY'
+          import json, sys
+          p = json.loads(sys.argv[1])
+          if not isinstance(p, dict) or p.get("state") != "open" or "pull_request" in p:
+              sys.exit(0)
+          labels = {l["name"] for l in (p.get("labels") or [])}
+          if "site-release" not in labels:
+              sys.exit(0)
+          if labels & {"needs:site-release", "needs:human", "status:parked"}:
+              sys.exit(0)
+          print(p["number"])
+          PY
+          )
+          [ -n "$parent_num" ] || exit 0
+          subs_json=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${parent_num}/sub_issues?per_page=100")
+          open_count=$(python3 - "$subs_json" <<'PY'
+          import json, sys
+          subs = json.loads(sys.argv[1])
+          print(sum(1 for s in subs if isinstance(s, dict) and s.get("state") == "open"))
+          PY
+          )
+          if [ "$open_count" -eq 0 ]; then
+            echo "resume=true" >> "$GITHUB_OUTPUT"
+            echo "parent=${parent_num}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint repo-scoped App token
+        id: app_token
+        if: steps.check.outputs.resume == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.APP_ID || secrets.FABER_APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY || secrets.FABER_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-issues: write
+          permission-metadata: read
+
+      - name: Re-apply needs:site-release on unblocked parent
+        if: steps.check.outputs.resume == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          PARENT_NUM: ${{ steps.check.outputs.parent }}
+          CLOSED_NUM: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PARENT_NUM}/comments" \
+            -f body="Blocking sub-issue #${CLOSED_NUM} closed and no open blockers remain. Re-applying \`needs:site-release\` to resume the site release." >/dev/null
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PARENT_NUM}/labels" \
+            -f "labels[]=needs:site-release" >/dev/null
+
   site-release:
     name: Site Release
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.label.name == 'needs:site-release' &&
+      (github.event_name == 'issues' &&
+       github.event.action == 'labeled' &&
+       github.event.label.name == 'needs:site-release' &&
        github.event.issue.state == 'open' &&
        github.event.issue.pull_request == null)
     runs-on: [self-hosted, faber-lang-review]

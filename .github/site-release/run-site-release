@@ -830,9 +830,10 @@ def main() -> int:
     log(f"opened PR #{pr_num} ({branch} @ {head_sha[:10]})")
 
     ok_checks, check_feedback = poll_pr_checks(pr_num, head_sha)
-    if not ok_checks and fix_round < MAX_FIX_ROUNDS:
-        fix_round += 1
-        log(f"PR #{pr_num} checks failed; running repair round {fix_round}/{MAX_FIX_ROUNDS}")
+    pr_fix_round = 0
+    if not ok_checks and pr_fix_round < MAX_FIX_ROUNDS:
+        pr_fix_round += 1
+        log(f"PR #{pr_num} checks failed; running repair round {pr_fix_round}/{MAX_FIX_ROUNDS}")
         repair_prompt = build_llm_prompt(
             issue_title=str(issue.get("title") or ""),
             issue_body=str(issue.get("body") or ""),

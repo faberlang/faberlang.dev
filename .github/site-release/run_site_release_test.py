@@ -183,9 +183,47 @@ class RunSiteReleaseTest(unittest.TestCase):
             rc = MOD.main()
         self.assertEqual(rc, 0)
         self.assertEqual(closed, [80])
-        # Branch deletion preserves literal `/` in `site-release/v1.35.0-12345`.
+        # Verify branch deletion preserves literal `/` and summary survived.
         self.assertIn(("api", "-X", "DELETE", f"repos/{MOD.REPO}/git/refs/heads/site-release/v1.35.0-12345"), gh_calls)
         self.assertIn("Updated site for Faber v1.35.0.", writes[-1][2]["body"])
+
+    def test_main_pr_repair_round_still_runs_after_local_gate_repair_round(self) -> None:
+        issue = {"number": 80, "state": "open", "title": "Release site for Faber v1.35.0", "body": ""}
+        writes: list[tuple[str, str, dict | None]] = []
+        closed: list[int] = []
+
+        def fake_write(method: str, path: str, payload: dict | None = None):
+            writes.append((method, path, payload))
+            if method == "POST" and path.endswith("/pulls"):
+                return {"number": 83, "html_url": "https://github.com/faberlang/faberlang.dev/pull/83"}
+            if method == "PUT" and path.endswith("/pulls/83/merge"):
+                return {"sha": "cafebabe00112233445566778899aabbccddeeff"}
+            return {}
+
+        ready = {"outcome": "ready", "summary": "Updated site for Faber v1.35.0.", "blocking_issues": []}
+        with (
+            mock.patch.object(MOD, "ISSUE", 80),
+            mock.patch.object(MOD, "FABER_VERSION", "1.35.0"),
+            mock.patch.object(MOD, "FABER_TAG", "faber-v1.35.0"),
+            mock.patch.object(MOD, "RUN_ID", "99999"),
+            mock.patch.object(MOD, "gh_json", side_effect=[issue, [], [], None]),
+            mock.patch.object(MOD, "list_sub_issues", return_value=[]),
+            # 1) initial pass, 2) local-gate repair pass, 3) PR-check repair pass
+            mock.patch.object(MOD, "invoke_llm_pass", side_effect=[(ready, "m1", ""), (ready, "m1", ""), (ready, "m1", "")]) as m_llm,
+            mock.patch.object(MOD, "run_deterministic_gates", side_effect=[["xml invalid"], [], []]),
+            mock.patch.object(MOD, "git", return_value=" M site/feed.xml\n"),
+            mock.patch.object(MOD, "commit_and_push_branch", return_value="2222333344445555666677778888999900001111"),
+            mock.patch.object(MOD, "poll_pr_checks", side_effect=[(False, "pr-review nit"), (True, "")]),
+            mock.patch.object(MOD, "wait_for_deploy_pages", return_value=(True, "https://example.invalid/deploy/2")),
+            mock.patch.object(MOD, "gh_api_write", side_effect=fake_write),
+            mock.patch.object(MOD, "gh", return_value=""),
+            mock.patch.object(MOD, "delete_label"),
+            mock.patch.object(MOD, "close_issue", side_effect=lambda n: closed.append(n)),
+        ):
+            rc = MOD.main()
+        self.assertEqual(rc, 0)
+        self.assertEqual(m_llm.call_count, 3)
+        self.assertEqual(closed, [80])
 
     def test_wait_for_deploy_pages_ignores_cancelled_twin_when_other_run_succeeds(self) -> None:
         sha = "abcd" * 10
