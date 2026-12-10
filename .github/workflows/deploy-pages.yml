@@ -28,12 +28,16 @@ jobs:
     steps:
       - name: Check out site
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Run unit tests
         run: |
           python3 scripts/build-reference-compendium-test.py
           python3 scripts/build-reference-html-test.py
           python3 scripts/stage-paper-media-test.py
+          python3 scripts/build-sitemap-lastmod-test.py
+          python3 scripts/notify-indexnow-test.py
           python3 -m unittest discover -s .github/site-release -p '*_test.py' -v
 
       - name: Cache Tectonic bundle and JuliaMono fonts
@@ -137,6 +141,9 @@ jobs:
             --out "$STAGE" \
             --sitemap "$STAGE/sitemap.xml"
 
+          python3 scripts/build-sitemap-lastmod.py \
+            --sitemap "$STAGE/sitemap.xml"
+
           python3 scripts/build-reference-compendium.py \
             --faber "$FABER_BIN" \
             --out "$STAGE/reference/current/faber-language-reference.pdf" \
@@ -186,3 +193,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check out IndexNow notifier
+        uses: actions/checkout@v4
+
+      - name: Notify IndexNow search engines
+        continue-on-error: true
+        run: |
+          python3 scripts/notify-indexnow.py \
+            --host faberlang.org \
+            --key f4b371a9c0e24d8691e5b2c7a8d40f31 \
+            --sitemap-url https://faberlang.org/sitemap.xml
