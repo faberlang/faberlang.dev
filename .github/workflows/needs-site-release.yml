@@ -145,6 +145,7 @@ jobs:
           assoc = iss.get("author_association") or ""
           author = (iss.get("user") or {}).get("login") or ""
           trusted = assoc in ("OWNER", "MEMBER", "COLLABORATOR") or author in (
+              "faber-agents[bot]",
               "faber-romanus-agents[bot]",
               "shipyard-agents[bot]",
               "github-actions[bot]",
