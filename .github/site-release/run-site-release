@@ -16,7 +16,8 @@ Lifecycle (triggered by `needs:site-release` on a `site-release` tracking issue)
      - `needs-human`: posts the summary, strips `needs:site-release`, adds `needs:human`, and
        leaves `#ISSUE` open.
      - `ready`: runs deterministic verification gates (XML, unit tests, `update-releases.py --check`,
-       no committed generated reference HTML/PDF, public-repo hygiene). If edits exist, pushes
+       `/i18n/` snippet verification against the released binary, no committed generated reference
+       HTML/PDF, public-repo hygiene). If edits exist, pushes
        branch `site-release/vX.Y.Z-<run_id>`, opens a PR, waits for `build` + `pr-review` (with 1
        bounded repair round on failure), squash-merges to `main`, creates tag `vX.Y.Z`, waits for
        `deploy-pages.yml` to succeed, posts the receipt, strips `needs:site-release`, and closes
@@ -314,6 +315,17 @@ def run_deterministic_gates(releases_json: str, faber_bin: str) -> list[str]:
             failures.append(f"{label} failed (rc={proc.returncode}): {detail}")
 
     if faber_bin and Path(faber_bin).is_file():
+        proc = subprocess.run(
+            ["python3", "-B", "scripts/verify-i18n-code.py", "--faber", faber_bin],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=300,
+        )
+        if proc.returncode != 0:
+            detail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-600:]
+            failures.append(f"verify-i18n-code failed (rc={proc.returncode}): {detail}")
+
         with tempfile.TemporaryDirectory(prefix="site-ref-verify-") as td:
             stage = Path(td)
             (stage / "sitemap.xml").write_text(Path("site/sitemap.xml").read_text(encoding="utf-8"), encoding="utf-8")
@@ -383,6 +395,7 @@ def build_llm_prompt(
         f"   - `python3 -B scripts/update-releases.py --from-json {RELEASES_JSON} --check`",
         "   - `python3 -B scripts/build-reference-html-test.py` and `python3 -B scripts/build-reference-compendium-test.py`",
         f"   - Build `/reference/current/` HTML into a temporary directory outside the repo using `{FABER_BIN}` to confirm `faber explain --export` and the reference generator work cleanly.",
+        f"   - Run `python3 -B scripts/verify-i18n-code.py --faber {FABER_BIN}` to check/run/test every `scripts/i18n-examples/*.fab` and every Faber block on the live `/i18n/` pages against `{FABER_TAG}`; if a snippet drifted, regenerate it with `faber convert --to <locale>`, re-localize user-defined identifiers, and update the page.",
         "   - Validate `site/sitemap.xml` and `site/feed.xml` parse cleanly as XML.",
         "   - Confirm `git status` contains NO files under `site/reference/current/`, NO `__pycache__/`, and NO local paths/hostnames.",
         "5. Do NOT run `git commit`, `git push`, `git tag`, or `gh` commands — the outer workflow handles git push, PR creation, CI checks, merge, deploy tagging, and issue updates.",
