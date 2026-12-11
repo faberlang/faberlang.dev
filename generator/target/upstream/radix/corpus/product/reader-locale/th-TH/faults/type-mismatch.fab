@@ -1,9 +1,0 @@
-+++ toml
-locale = "th-TH"
-
-+++ faber
-# Fault: text literal bound to a number-typed constant (SEM010).
-เริ่ม {
-  กำหนด จำนวน ผิดชนิด ← "ข้อความ"
-  บันทึก ผิดชนิด
-}

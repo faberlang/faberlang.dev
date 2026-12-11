@@ -1,9 +1,0 @@
-import from "norma:console"
-
-main {
-    let _ nomen ← "Marcus"
-    let _ numeri ← [1, 2, 3]
-    let int ? ← 99
-    let tf32[3] vec ↤ [1.0, 2.0, 3.0]
-    console.print("§ § §"(nomen, numeri.length(), vec[2]))
-}

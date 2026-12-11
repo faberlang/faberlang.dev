@@ -1,7 +1,0 @@
-import from "norma:console"
-
-main {
-    let int n ← -4
-    let string signum ← when n ≺ 0 then "negative" else "non-negative"
-    console.print(signum)
-}

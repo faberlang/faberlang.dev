@@ -1,9 +1,0 @@
-+++ toml
-locale = "pt-BR"
-
-+++ faber
-# Fault: fullwidth digit in a numeric literal (LEX004 unexpected_character).
-principal {
-  seja inteiro quantidade ← ７
-  imprima quantidade
-}

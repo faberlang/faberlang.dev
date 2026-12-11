@@ -1,9 +1,0 @@
-+++ toml
-locale = "ar"
-
-+++ faber
-# Fault: text literal bound to a number-typed constant (SEM010).
-بداية {
-  ليكن عدد رقم_خاطئ ← "نص"
-  اعرض رقم_خاطئ
-}
