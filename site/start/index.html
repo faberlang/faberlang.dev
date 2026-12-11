@@ -104,19 +104,19 @@
       <a class="sec-meta" href="/releases/">All releases &amp; changelogs →</a>
     </div>
 
-    <div class="code-block" data-tab-group>
-      <div class="code-head">
-        <span class="code-title">Install <code>faber 1.35.0</code></span>
-        <div class="code-right">
-          <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>
-          <div class="tab-strip" role="tablist" aria-label="Install method">
-            <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-sh" data-cmd-note="Downloads, verifies SHA-256, installs into ~/.faber/bin">Shell script</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-brew" data-cmd-note="Homebrew tap for macOS arm64 &amp; Linux x64">Homebrew</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>
-            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-agent" data-cmd-note="Tested autonomous install for Claude, Codex, or Gemini">Coding Agent</button>
+    <div class="code-stack">
+      <div class="code-block" data-tab-group>
+        <div class="code-head">
+          <span class="code-title">Install <code>faber 1.35.0</code></span>
+          <div class="code-right">
+            <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>
+            <div class="tab-strip" role="tablist" aria-label="Install method">
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-sh" data-cmd-note="Downloads, verifies SHA-256, installs into ~/.faber/bin">Shell script</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-brew" data-cmd-note="Homebrew tap for macOS arm64 &amp; Linux x64">Homebrew</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>
+            </div>
           </div>
         </div>
-      </div>
 
 <pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/9d71181be98b8bc0e29684611c9721f9c429c18e/install.sh \
   | sh -s -- --version 1.35.0
@@ -134,9 +134,32 @@ uvx faberlang --version
 
 <span class="tok-cm"># Cargo binstall</span>
 cargo binstall faber</code></pre>
+      </div>
 
-<pre class="code-pre" data-tab-panel="inst-agent" hidden><code><span class="tok-cm"># Paste this into Claude, Codex, or Gemini:</span>
-Read https://faberlang.org/install.md and install Faber, then check and run a hello program.</code></pre>
+      <div class="code-block secondary">
+        <div class="code-head">
+          <span class="code-title">Or give this prompt to your coding agent</span>
+          <div class="code-right">
+            <span class="code-caption">Self-guided install via <a href="/install.md">/install.md</a> · <a href="/for-agents/">For Coding Agents</a></span>
+            <button type="button" class="copy-btn" data-copy="Read https://faberlang.org/install.md and install the Faber CLI (faber) on this machine.
+Do not guess syntax: the binary carries its own documentation.
+  faber skill list                     embedded guides (faber skill read &lt;name&gt;)
+  faber doc norma                      live standard-library signatures (faber doc norma:&lt;module&gt;)
+  faber corpus search &lt;words&gt;          verified runnable examples
+  faber explain &lt;term|glyph|E####&gt;     grammar rules, operator laws, diagnostic manuals
+Then verify the installation: write hello.fab that imports from norma:console and prints one line,
+run faber check hello.fab and faber run hello.fab, and report the exact output.">Copy prompt</button>
+          </div>
+        </div>
+<pre class="code-pre" id="agent-prompt"><code>Read https://faberlang.org/install.md and install the Faber CLI (faber) on this machine.
+Do not guess syntax: the binary carries its own documentation.
+  faber skill list                     embedded guides (faber skill read &lt;name&gt;)
+  faber doc norma                      live standard-library signatures (faber doc norma:&lt;module&gt;)
+  faber corpus search &lt;words&gt;          verified runnable examples
+  faber explain &lt;term|glyph|E####&gt;     grammar rules, operator laws, diagnostic manuals
+Then verify the installation: write hello.fab that imports from norma:console and prints one line,
+run faber check hello.fab and faber run hello.fab, and report the exact output.</code></pre>
+      </div>
     </div>
   </section>
 
