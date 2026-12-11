@@ -12,6 +12,10 @@ kernel scale(tf32[4] a, f32 k) relaxed → tf32[4] {
 }
 ```
 
+This snippet is an illustrative kernel fragment only — it has no `main` entry
+point and cannot run standalone (use `faber check` on it, or call it from a
+`main` block as in the runnable examples below).
+
 Legacy `@ kernel` above an `fn` stays accepted; `faber format` keeps whichever
 head it finds, and `faber migrate --id normalize-kernel-heads` rewrites it to
 the `kernel` head. Combining both on one declaration is `E0349`. Write `kernel`
@@ -56,7 +60,7 @@ main {
 `do batch { … }` (legacy alias `do all`) runs its kernel launches under
 deferred fault delivery. A kernel declaring `⇥ string` can fail on many lanes
 at once, and the handler receives the lowest lane's error once when the block
-exits:
+exits (save as `batch.fab`):
 
 ```faber locale=en
 import from "norma:console"
@@ -85,12 +89,16 @@ main {
 }
 ```
 
-`faber run --device cpu` prints `negative lane` once, then `done`.
+```sh
+faber run --device cpu batch.fab
+```
+
+Running on CPU prints `negative lane` once, then `done`.
 
 `do device { … } catch err { … }` adds a device-residency check to `do batch`:
 host calls, host I/O, inner tensor allocations, conditions reading device
 values, inline lane loops, escaping control flow, and nested `do device` blocks
-are each refused by name.
+are each refused by name (save as `device-region.fab`):
 
 ```faber locale=en
 import from "norma:console"
@@ -117,8 +125,13 @@ main {
 }
 ```
 
-`faber check --device cpu` (or `metal`, `cuda`, `amd`) builds the device image
-without running it and reports region placement diagnostics (`I0001`–`I0007`).
+```sh
+faber run --device cpu device-region.fab
+```
+
+`faber check --device cpu device-region.fab` (or `metal`, `cuda`, `amd`) builds
+the device image without running it and reports region placement diagnostics
+(`I0001`–`I0007`).
 Device inspection can lower kernels without runtime operands; check advice
 reports lane units that cannot be placed. Host-loop kernel calls use separate
 launches bound to their actual buffers, including setup and finalization calls.

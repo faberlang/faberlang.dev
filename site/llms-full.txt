@@ -3397,7 +3397,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - `===` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Legacy equality spelling; use ≡ in Faber source.
 - `>=` → `≽` (`https://faberlang.org/agents/reference/gt-eq.md`) — Legacy greater-than-or-equal spelling; use ≽ in Faber source.
 - `ab pipeline` → `list` (`https://faberlang.org/agents/reference/list.md`) — Retired collection pipeline syntax; use ordinary collection methods and closures.
-- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (PARSE010 future_annotation_retired).
+- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (`E0297`).
 - `negativum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value < 0.
 - `nonnihil` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).
 - `nonnulla` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).

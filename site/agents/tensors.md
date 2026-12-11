@@ -91,7 +91,7 @@ main {
 with `thread lane`. Ordered loops require a combine; ordered collectives are
 refused until their execution schedule is available. Shifted stencil views
 declare their boundary rule with
-`.edge<clamp>()`, `.edge<reflect>()`, or `.edge<wrap>()`:
+`.edge<clamp>()`, `.edge<reflect>()`, or `.edge<wrap>()` (save as `scan.fab`):
 
 ```faber locale=en
 import from "norma:console"
@@ -113,6 +113,12 @@ main {
     let tf32[3] clamped ← base.shift([1]).edge<clamp>()
     console.print("§ § §"(per_bucket(weights, rows), running(xs), clamped.flatten()))
 }
+```
+
+Run on CPU (pass `--device cpu` on hosts without a supported GPU):
+
+```sh
+faber run --device cpu scan.fab
 ```
 
 Static-axis gathers and ordered scatters lower to device plans; scatter-add

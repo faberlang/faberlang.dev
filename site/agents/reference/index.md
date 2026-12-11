@@ -320,7 +320,7 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - `===` → [≡](eq-eq.md) — Legacy equality spelling; use ≡ in Faber source.
 - `>=` → [≽](gt-eq.md) — Legacy greater-than-or-equal spelling; use ≽ in Faber source.
 - `ab pipeline` → [list](list.md) — Retired collection pipeline syntax; use ordinary collection methods and closures.
-- `futura` → [async](async.md) — Retired async posture annotation; write `async` after the function parameters (PARSE010 future_annotation_retired).
+- `futura` → [async](async.md) — Retired async posture annotation; write `async` after the function parameters (`E0297`).
 - `negativum` → [≡](eq-eq.md) — Retired prefix predicate; use value < 0.
 - `nonnihil` → [≢](bang-eq.md) — Retired prefix predicate; use value ≢ `null` (D23.4).
 - `nonnulla` → [≢](bang-eq.md) — Retired prefix predicate; use value ≢ `null` (D23.4).
