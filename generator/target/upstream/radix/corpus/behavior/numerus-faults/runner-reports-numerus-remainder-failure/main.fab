@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_reports_numerus_remainder_failure"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer division failed"
+
++++ faber
+incipit {
+    nota 10 % 0
+}

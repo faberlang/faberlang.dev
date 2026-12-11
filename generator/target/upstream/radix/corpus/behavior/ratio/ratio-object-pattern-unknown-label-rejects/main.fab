@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ratio_test.rs::ratio_object_pattern_unknown_label_rejects"
+locale = "la"
+diagnostics = ["SEM001:unknown_record_field"]
+
++++ faber
+incipit {
+    sit ratio<g: f32> r ← ratio<g: f32> { g = 1.0 }
+    sit { nope } ← r
+    nota nope
+}

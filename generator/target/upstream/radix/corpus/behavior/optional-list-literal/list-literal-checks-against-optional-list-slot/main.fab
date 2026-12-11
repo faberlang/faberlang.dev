@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/optional_list_literal_test.rs::list_literal_checks_against_optional_list_slot"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit lista<numerus> ∪ nihil a ← [1, 2]
+    varia lista<numerus> ∪ nihil b ← nulla
+    b ← [3]
+    nota a
+    nota b
+}

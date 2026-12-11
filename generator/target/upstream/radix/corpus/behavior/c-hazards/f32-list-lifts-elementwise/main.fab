@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-hir-c/src/float32_test.rs::a_binary32_list_lift_uses_the_runner_promoted_display"
+locale = "en"
+
++++ faber
+main {
+    let list<f32> xs ← [0.5, 1.5]
+    print xs
+    print xs + xs
+}
+
++++ text stdout
+[0.5, 1.5]
+[1.0, 3.0]

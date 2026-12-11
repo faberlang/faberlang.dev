@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/mir/bounded_cord_methods_test.rs::bounded_cord_ascii_ends_with_widens_to_textus"
+locale = "la"
+
++++ faber
+incipit {
+    sit ascii<magnitudo 8> a ← 'abc'
+    nota a.finis("bc")
+}
+
++++ text stdout
+verum

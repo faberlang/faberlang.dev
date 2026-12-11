@@ -1,0 +1,23 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let list<i64> src ← [1, 2, 3]
+    mut list<i64> dst ← [9, 9, 9, 9]
+
+    for from src at [i] thread lane let v {
+        dst[i] ← v + 1
+    }
+
+    print dst[0]
+    print dst[1]
+    print dst[2]
+    print dst[3]
+}
+
++++ text stdout
+2
+3
+4
+9

@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_serve_test.rs::plain_handler_answers_one_item"
+locale = "la"
+
++++ faber
+@ ad 'salutatio:saluta'
+functio saluta(textus nomen) → textus {
+    redde "salve, " + nomen
+}
+
+incipit {
+    nota ad 'salutatio:saluta' ("munde") ↦ textus
+}
+
++++ text stdout
+salve, munde

@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/duplicability_test.rs::generic_copy_parameter_with_an_ordinary_argument_is_accepted"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio gemina<T>(exemplum T x) → numerus {
+    varia T y ← x
+    redde 1
+}
+
+incipit {
+    varia lista<numerus> xs ← [1, 2]
+    nota gemina(exemplum xs)
+}

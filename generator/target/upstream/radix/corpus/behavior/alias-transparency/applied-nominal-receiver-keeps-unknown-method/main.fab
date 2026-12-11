@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/alias_transparency_test.rs::applied_nominal_receiver_keeps_unknown_method"
+locale = "la"
+diagnostics = ["SEM004:unknown_method"]
+
++++ faber
+genus Capsula<magnitudo N> {
+    varia vector<f32, magnitudo N> lanes
+}
+
+functio probe(Capsula<3> c) → f32 {
+    redde c.addita(c)
+}

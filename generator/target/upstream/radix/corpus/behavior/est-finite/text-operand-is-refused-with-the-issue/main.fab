@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/est_finite_test.rs::text_operand_is_refused_with_the_issue"
+locale = "la"
+diagnostics = ["SEM011:est_finite_requires_float"]
+
++++ faber
+functio malus(textus valor) → bivalens {
+    redde valor est finitus
+}
+
+incipit {
+    tacet
+}

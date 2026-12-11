@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/lower/template_holes_test.rs::unknown_label_at_call_site_is_rejected"
+locale = "la"
+diagnostics = ["SEM008:unknown_template_hole_label"]
+
++++ faber
+incipit {
+    sit textus out ← "§{greet} world"(other: "salve")
+    nota out
+}

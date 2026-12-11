@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/lower/template_holes_test.rs::gap_in_numbered_holes_is_rejected"
+locale = "la"
+diagnostics = ["SEM008:template_hole_index_gap"]
+
++++ faber
+incipit {
+    sit textus out ← "§0 and §2"("a", "b")
+    nota out
+}

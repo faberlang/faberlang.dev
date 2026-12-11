@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-module/src/mir/decimal_constant_join_test.rs::ordering_takes_the_decimal_constant"
+locale = "la"
+
++++ faber
+incipit {
+    varia d64 d ← 4.2
+    nota d ≺ 0.1
+    nota d ≻ 4.19
+    nota d ≼ 4.2
+    nota d ≽ 5
+}
+
++++ text stdout
+falsum
+verum
+verum
+falsum

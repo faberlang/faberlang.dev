@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck_test.rs::tuple_variable_index_rejected"
+locale = "la"
+diagnostics = ["SEM011:tuple_index_must_be_constant"]
+
++++ faber
+functio bad(numerus i, iuncta<f32, f32> pair) → f32 {
+    redde pair[i]
+}

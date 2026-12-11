@@ -1,0 +1,15 @@
++++ toml
+origin = "issue 3910"
+locale = "en"
+diagnostics = ["SEM008:complex_component_not_binary_float"]
+
++++ faber
+fn make_complex<T>(T x) → complex<T> {
+    return complex<T>(x, x)
+}
+
+main {
+    let i32 n ← 1
+    let _ z ← make_complex(n)
+    print z
+}

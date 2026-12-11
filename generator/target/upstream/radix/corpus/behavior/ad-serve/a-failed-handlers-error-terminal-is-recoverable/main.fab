@@ -1,0 +1,24 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_serve_test.rs::failed_handler_error_terminal_is_recoverable"
+locale = "la"
+
++++ faber
+# A failed handler sends an `error` terminal: materialization recovers with
+# `⊥` and yields the fallback.
+@ ad 'numeri:divide'
+functio divide(numerus x) → numerus ⇥ textus {
+    si x ≡ 0 {
+        iace "nulla"
+    }
+
+    redde 10 / x
+}
+
+incipit {
+    nota ad 'numeri:divide' (2) ↦ numerus
+    nota ad 'numeri:divide' (0) ↦ numerus ⊥ (-1)
+}
+
++++ text stdout
+5
+-1

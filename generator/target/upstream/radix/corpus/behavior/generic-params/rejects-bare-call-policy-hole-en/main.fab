@@ -1,0 +1,7 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM008:policy_hole_requires_via"]
+
++++ faber
+fn tag<via V>(int x) → int { return x }
+main { let int y ← tag<_>(7) }

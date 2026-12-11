@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/tensor_lift_test.rs::a_constant_beyond_the_element_widens_the_join"
+locale = "la"
+
++++ faber
+incipit {
+    sit tensor<u8, [3]> a ← [200, 1, 100] ↦ tensor<u8, [3]>
+    sit tensor<u16, [3]> r ← a + 300
+    nota r.flatten()
+}
+
++++ text stdout
+[500, 301, 400]

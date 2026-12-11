@@ -1,0 +1,25 @@
++++ toml
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+import from "./consts" let { NEGATIVE_ZERO, HALF, HUGE, SMALL }
+
+main {
+    print NEGATIVE_ZERO
+    print HALF
+    print HUGE ≻ 1.0e308
+    print SMALL
+    print SMALL + SMALL
+    print 1.0 ÷ NEGATIVE_ZERO
+}
+
++++ text stdout
+-0.0
+0.5
+true
+0.25
+0.5
+-inf

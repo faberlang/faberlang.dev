@@ -1,0 +1,35 @@
++++ toml
+origin = "crates/radix-hir-c/src/package_test.rs"
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+# Package linkage on the C leaf: an imported function is declared extern and
+# called by its exported symbol, a private function that shares the imported
+# function's C spelling must stay a distinct local, and a unit that uses no
+# runtime helpers of its own still links against the package-wide arena.
+
+import from "./maths"
+
+fn double_it(int x) → int {
+    return x + 1000
+}
+
+fn local_total(int x) → int {
+    return double_it(x) + maths.double_it(x)
+}
+
+main {
+    print maths.double_it(21)
+    print double_it(21)
+    print local_total(1)
+    print maths.describe(7)
+}
+
++++ text stdout
+42
+1021
+1003
+n:14

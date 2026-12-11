@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-module/src/mir/membership_test.rs::range_operands_evaluate_left_to_right_and_once"
+locale = "la"
+
++++ faber
+# The left operand prints before the bounds, and each side effect fires
+# exactly once.
+functio tick(numerus v) → numerus {
+    nota v
+    redde v
+}
+
+incipit {
+    si tick(5) ∈ tick(0) ‥ tick(10) {
+        nota "hit"
+    }
+}
+
++++ text stdout
+5
+0
+10
+hit

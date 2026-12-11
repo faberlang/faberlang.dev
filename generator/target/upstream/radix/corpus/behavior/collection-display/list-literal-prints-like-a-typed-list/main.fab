@@ -1,0 +1,16 @@
++++ toml
+locale = "en"
+
++++ faber
+# A list literal printed directly has its element type, so its text prints
+# quoted exactly as a typed `list<string>` does.
+main {
+    print ["a"]
+    print "x §"(["a", "b"])
+    print ["a"], [1]
+}
+
++++ text stdout
+["a"]
+x ["a", "b"]
+["a"] [1]

@@ -1,0 +1,26 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit = 0
+check_only = false
+
++++ faber
+fn roundtrip_up<unsigned U>(U a) → U {
+    return (a + 100) - 100
+}
+
+fn roundtrip_down<unsigned U>(U a) → U {
+    return (a - 100) + 100
+}
+
+main {
+    let u64 max ← 18446744073709551615
+    let u64 zero ← 0
+    print roundtrip_up(max)
+    print roundtrip_down(zero)
+}
+
++++ text stdout
+18446744073709551615
+0

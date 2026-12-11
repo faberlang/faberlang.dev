@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/itera_binder_mutability_test.rs::itera_nested_range_clause_is_named_until_nested_lowering_is_added"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio f() → vacuum {
+    itera ante 2 varia i {
+        itera ante 3 varia j {
+            nota i
+        }
+    }
+}

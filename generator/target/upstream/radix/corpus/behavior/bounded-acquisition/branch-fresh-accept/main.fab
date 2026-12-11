@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let list<int, size 4> b ← true ✓ [1] ✗ [2]
+    print b[0]
+}

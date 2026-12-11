@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM067:explicit_value_needs_marker"]
+
++++ faber
+main {
+    let string<size 8> source ← "ab" ↦ string<size 8>
+    mut string<size 8> destination ← "x" ↦ string<size 8>
+    destination ← source
+    print destination
+}

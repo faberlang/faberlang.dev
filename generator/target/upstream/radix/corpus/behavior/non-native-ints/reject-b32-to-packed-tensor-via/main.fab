@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_via_clause_not_allowed"]
+
+[case.expect]
+check_only = true
+
++++ faber
+fn bad(list<b32> words) → tensor<u6, [2, 8]> ⇥ string {
+    return words ↦ tensor<u6, [2, 8]> via le
+}

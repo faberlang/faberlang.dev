@@ -1,0 +1,13 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_conversion_width_mismatch"]
+
++++ faber
+fn bad<word W>(W x) → u32 {
+    return x ↦ u32
+}
+
+main {
+    let w2 w ← (1 ↦ u64) ↦ w2 via le
+    print bad(w)
+}

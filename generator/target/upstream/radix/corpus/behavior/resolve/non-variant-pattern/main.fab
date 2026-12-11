@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::reports_non_variant_pattern"
+locale = "la"
+diagnostics = ["SEM001:name_not_variant"]
+
++++ faber
+ordo MyEnum { Red }
+ functio NotAVariant() → vacuum {}
+ incipit { sit numerus subject ← 1
+ discerne subject { casu MyEnum.NotAVariant {} } }

@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/regex_literal_check_test.rs::inferred_regex_context_free_is_named_error"
+locale = "la"
+diagnostics = ["SEM016:inferred_constructor_no_expected_type"]
+
++++ faber
+incipit { nota _ /a/ }

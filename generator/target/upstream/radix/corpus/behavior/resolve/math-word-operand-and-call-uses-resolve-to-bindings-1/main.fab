@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::math_word_operand_and_call_uses_resolve_to_bindings"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit numerus exponentia ← 130
+
+    si exponentia ≡ 0 {
+        nota exponentia
+    }
+
+    nota exponentia - 127
+}

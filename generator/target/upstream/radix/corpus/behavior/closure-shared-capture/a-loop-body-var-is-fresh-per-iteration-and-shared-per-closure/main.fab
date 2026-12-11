@@ -1,0 +1,32 @@
++++ toml
+origin = "crates/radix-module/src/driver/closure_shared_capture_test.rs::loop_body_var_captured_and_mutated_is_fresh_per_iteration"
+locale = "en"
+
++++ faber
+main {
+    mut list<() → int> fs ← empty
+
+    for exclusive 3 let i {
+        mut int acc ← i
+        fs.append(() → int ∴ do {
+            acc ← acc + 100
+            return acc
+        })
+    }
+
+    for from fs let f {
+        print f()
+    }
+
+    for from fs let f {
+        print f()
+    }
+}
+
++++ text stdout
+100
+101
+102
+200
+201
+202

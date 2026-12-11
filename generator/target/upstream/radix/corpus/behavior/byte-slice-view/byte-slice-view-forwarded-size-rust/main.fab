@@ -1,0 +1,36 @@
++++ toml
+locale = "en"
+
+[build]
+target = "rust"
+
++++ faber
+fn first<size N>(list<b8, size N> raw, int off) → u8 ⇥ string {
+    let ref list<b8, size N> view ← raw.slice<size N>(off)
+    return view[0] ↦ u8
+}
+
+main {
+    let list<b8, size 2> raw ← |2a 30| ↦ list<b8, size 2>
+
+    do {
+        print first<size 2>(raw, 0)
+    }
+    catch err {
+        print "unexpected"
+    }
+
+    do {
+        print first<size 2>(raw, -1)
+    }
+    catch err {
+        print "out-of-bounds"
+    }
+
+    print raw[1] ↦ u8
+}
+
++++ text stdout
+42
+out-of-bounds
+48

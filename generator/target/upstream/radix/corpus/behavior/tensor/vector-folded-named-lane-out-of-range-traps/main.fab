@@ -1,0 +1,13 @@
++++ toml
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "array index out of bounds"
+
++++ faber
+incipit {
+    sit vector<f32, magnitudo 3> v ← [1.0, 2.0, 3.0] ↦ vector<f32, magnitudo 3>
+    sit numerus k ← 3
+    nota v[k]
+}

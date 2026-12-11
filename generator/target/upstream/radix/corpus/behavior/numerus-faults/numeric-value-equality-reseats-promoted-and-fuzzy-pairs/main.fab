@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::numeric_value_equality_reseats_promoted_and_fuzzy_pairs"
+locale = "la"
+
++++ faber
+incipit {
+    nota 1 ≅ 1.0
+    nota 42.145 ≅ 42.0
+    nota 1 ≇ 2
+    nota 42.0 ≈ 42.00000001
+    nota 42.145 ≈ 42.0
+    sit f32 f32a ← 1.00000001 ∷ f32
+    sit f32 f32b ← 1.0 ∷ f32
+    nota f32a ≈ f32b
+}
+
++++ text stdout
+verum
+falsum
+verum
+verum
+falsum
+verum

@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/map_size_guard_test.rs::update_only_bracket_store_loop_runs_to_completion"
+locale = "en"
+
++++ faber
+main {
+    mut map<string, int> m ← { "a": 1, "b": 2 }
+
+    for from m at [k] let v {
+        m[k] ← v * 10
+    }
+
+    print m["a"]
+    print m["b"]
+}
+
++++ text stdout
+10
+20

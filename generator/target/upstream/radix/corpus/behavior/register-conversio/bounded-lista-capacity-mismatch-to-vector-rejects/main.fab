@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/register_conversio_test.rs::bounded_lista_capacity_mismatch_to_vector_rejects"
+locale = "la"
+diagnostics = ["SEM016:lista_to_vector_literal_width"]
+
++++ faber
+functio mat(lista<u32, magnitudo 8> xs) → vector<u32, magnitudo 4> {
+    redde xs ↦ vector<u32, magnitudo 4>
+}

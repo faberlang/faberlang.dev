@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::textus_to_sized_numerus_at_upper_boundary"
+locale = "la"
+
++++ faber
+incipit {
+    sit u8 v ← "255" ↦ u8
+    nota v
+}
+
++++ text stdout
+255

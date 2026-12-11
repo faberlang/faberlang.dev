@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::empty_list_literal_runs_in_a_bounded_cell"
+locale = "la"
+
++++ faber
+incipit {
+    varia lista<fractus, magnitudo 4> xs ← []
+    nota xs
+    nota xs.longitudo()
+}
+
++++ text stdout
+[]
+0

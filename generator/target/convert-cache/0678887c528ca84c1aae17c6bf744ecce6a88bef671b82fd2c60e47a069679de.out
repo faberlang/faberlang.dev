@@ -1,0 +1,8 @@
+main {
+    let list<string> nomina ← ["Alia", "Brunus"]
+    let list<int> aetates ← [34, 27]
+
+    for from nomina with aetates at [i] let nomen with aetas {
+        print i, nomen, aetas
+    }
+}

@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/empty_dense_test.rs::empty_rank_zero_tensor_keeps_its_single_default_slot"
+locale = "en"
+
++++ faber
+# A rank-zero tensor from `empty` keeps its single default slot: an empty
+# shape and a printable scalar cell.
+main {
+    let tensor<f32, []> x ← empty
+    print x.shape().length()
+    print x
+}
+
++++ text stdout
+0
+[]

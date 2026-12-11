@@ -1,0 +1,19 @@
++++ toml
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+typus A = w32
+typus B = verba<magnitudo 4>
+typus C = p1
+typus D = paginae<magnitudo 2>
+typus Alias<verbum W = w8> = W
+genus Box<verbum W = verba<magnitudo 4>> { varia W value }
+implendum Contract<verbum W = w4> { functio get() → W }
+discretio Choice<pagina P = p1> { First { P value } }
+schema S {
+    columna w4 id
+    columna paginae<magnitudo 2> block
+}

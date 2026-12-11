@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_traps_a_vector_lane_only_at_the_element_store"
+locale = "la"
+
++++ faber
+incipit {
+    sit vector<u8, magnitudo 2> low ← [0, 1] ↦ vector<u8, magnitudo 2>
+    nota low - 1
+}
+
++++ text stdout
+
+[-1, 0]

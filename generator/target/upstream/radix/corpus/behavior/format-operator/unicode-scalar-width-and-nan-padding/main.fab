@@ -1,0 +1,27 @@
++++ toml
+locale = "en"
+
++++ faber
+# Width and precision count Unicode scalars, not bytes; a NaN pads like text.
+main {
+    let string word ← "héllo"
+    print word ¶ "*^9.3"
+    print "añb" ¶ ">6"
+    print "añb" ¶ "<6", "|"
+    print "日本語" ¶ "-^7"
+    let float nan_value ← 0.0 ÷ 0.0
+    print nan_value ¶ "<6", "|"
+    print nan_value ¶ "*^7"
+    print nan_value ¶ ">5"
+    print 3.14159 ¶ ">8.2"
+}
+
++++ text stdout
+***hél***
+   añb
+añb    |
+--日本語--
+NaN    |
+**NaN**
+  NaN
+    3.14

@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/mutability_mut_test.rs::mut_local_then_write_source_is_sem052"
+locale = "la"
+diagnostics = ["SEM052:write_while_borrowed"]
+
++++ faber
+
+incipit {
+    varia lista<numerus> a ← [1, 2, 3]
+    varia in lista<numerus> b ← a
+    a.appende(4)
+    nota b.longitudo()
+}

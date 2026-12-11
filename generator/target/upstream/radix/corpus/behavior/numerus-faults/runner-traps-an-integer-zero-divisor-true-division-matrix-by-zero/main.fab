@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_traps_an_integer_zero_divisor_in_a_register_true_division"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer division failed"
+
++++ faber
+incipit {
+    sit matrix<i32, [2, 2]> m ← [[1, 2], [3, 4]] ↦ matrix<i32, [2, 2]>
+    nota m ÷ 0
+}

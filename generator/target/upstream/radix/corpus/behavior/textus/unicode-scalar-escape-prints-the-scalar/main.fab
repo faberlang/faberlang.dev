@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/textus_unicode_escape_test.rs::unicode_scalar_escape_prints_the_scalar"
+locale = "la"
+
++++ faber
+# The `\u{H…}` text escape decodes on the runner exactly as it does for the
+# typechecker, through the one lexer decoder.
+incipit {
+    nota "\u{41}"
+    nota "a\u{e9}b"
+}
+
++++ text stdout
+A
+aéb

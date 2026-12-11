@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/lower/template_holes_test.rs::scriptum_keyword_is_not_arity_checked"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit textus out ← scriptum("§ §", "x")
+    nota out
+}

@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::mir_modular_word_runner_runs_explicit_conversion_in_both_directions"
+locale = "la"
+
++++ faber
+typus Verbum = modulus<u32>
+
+incipit {
+    sit u32 checked ← 4294967295
+    sit modulus<u32> word ← checked ↦ modulus<u32>
+    sit u32 roundTrip ← word ↦ u32
+    sit Verbum aliased ← checked ↦ Verbum
+    sit modulus<u32> next ← word + 1
+    sit Verbum wrapped ← aliased + 1
+    nota next
+    nota roundTrip
+    nota wrapped
+}
+
++++ text stdout
+0
+4294967295
+0

@@ -1,0 +1,24 @@
++++ toml
+locale = "en"
+
++++ faber
+# A compositional bound that lands negative still evaluates every operand
+# once at entry and yields the operator's identity: the reduction is empty.
+fn left() → int {
+    print "left"
+    return -3
+}
+
+fn right() → int {
+    print "right"
+    return 0
+}
+
+main {
+    print reduce via sum exclusive (left() + right())
+}
+
++++ text stdout
+left
+right
+0

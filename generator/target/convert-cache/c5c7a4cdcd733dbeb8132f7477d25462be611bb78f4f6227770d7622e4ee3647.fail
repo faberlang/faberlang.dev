@@ -1,0 +1,33 @@
+error[PARSE001:modifier_liber_retired] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+span: 403..408
+source: ⁨    sit (numerus) liber → numerus f ← (numerus x) liber → numerus ∴ adde_unum(x)⁩
+message: `liber` abolitum est; clausurae et typi functionum nunc per defaltam sine captura sunt
+help: remove `liber`; adde `captura` solum in clausuris et typis functionum quae ligamina externa capiunt
+
+warning[WARN003:unused_function] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+span: 270..289
+source: ⁨functio adde_unum(numerus x) purus → numerus {⁩
+message: unused function
+help: remove the function or mark it as used
+
+warning[WARN003:unused_function] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+span: 355..373
+source: ⁨functio applica((numerus) → numerus f, numerus v) → numerus {⁩
+message: unused function
+help: remove the function or mark it as used
+
+warning[LOCALE002] tool /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+phase: tool
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab
+span: 403..408
+source: ⁨    sit (numerus) liber → numerus f ← (numerus x) liber → numerus ∴ adde_unum(x)⁩
+message: reader locale 'la' saw keyword-like spelling 'liber'
+help: use 'faber' if you meant that keyword; 'liber' is a valid name as written
+explain: faber explain PARSE001.modifier_liber_retired
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fkmaef__/fence.fab as locale 'la' and emitting locale 'en'

@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/driver/partial_hole_test.rs::partial_hole_tuple_runs_on_the_mir_runner"
+locale = "en"
+
++++ faber
+main {
+    let tuple<_, string> t ← tuple<_, string> [1, "x"]
+    print t[1]
+}
+
++++ text stdout
+x

@@ -1,0 +1,14 @@
+class Point {
+    let int x
+    let int y
+}
+
+main {
+    # Runtime: ← attaches a value to a name at execution time
+    mut int count ← 0
+    mut string label ← "ready"
+    count ← count + 1
+
+    # Structural: = defines field values inside a type literal
+    let _ p ← Point { x ← 10, y ← 20 }
+}

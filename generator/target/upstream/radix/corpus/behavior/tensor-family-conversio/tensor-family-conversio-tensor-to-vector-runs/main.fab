@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/convert_test.rs::tensor_family_conversion_tensor_to_vector_accepts"
+locale = "en"
+
++++ faber
+main {
+    let list<f32> flat ← [1.0, 2.0, 3.0]
+    let tf32[3] t ← flat ↦ tensor<f32, [3]>
+    let vector<f32, size 3> v ← t ↦ vector<f32, size 3>
+    print v[1]
+}
+
++++ text stdout
+2.0

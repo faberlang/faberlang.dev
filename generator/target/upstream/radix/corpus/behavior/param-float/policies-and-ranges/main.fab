@@ -1,0 +1,58 @@
++++ toml
+origin = "issue 3904 / 4017"
+locale = "en"
+
++++ faber
+main {
+    # Saturating UE8M0 clamps zero and negative to min positive (2^-127) and overflow to 2^127
+    let saturating<float[0, 8, 0]> lo ← 0.0
+    let saturating<float[0, 8, 0]> neg ← -5.0
+    let saturating<float[0, 8, 0]> ok ← 8.0
+    let b8 lo_bits ← lo ↦ float[0, 8, 0] ↦ b8
+    let b8 neg_bits ← neg ↦ float[0, 8, 0] ↦ b8
+    print lo_bits ↦ u8
+    print neg_bits ↦ u8
+    print ok
+
+    # Ranged trapping signed exponent-only float with 0 as range bound
+    let trapping<float[8, 0], 0 … 128> pos ← 64.0
+    print pos
+
+    # Ranged saturating FP8 E4M3
+    let saturating<float[4, 3], -4.0 … 4.0> clamped_hi ← 10.0
+    let saturating<float[4, 3], -4.0 … 4.0> clamped_lo ← -10.0
+    print clamped_hi
+    print clamped_lo
+
+    # Ranged f16 and bf16
+    let saturating<f16, 0.0 … 2.0> h ← 5.0
+    let saturating<bf16, -2.0 … 2.0> b ← -9.0
+    print h
+    print b
+
+    # Exponent-only float[0, 1, 0] domain limits apply before rounding
+    let f64 x_in ← 0.625
+    let f64 x_hi ← 1.25
+    let float[0, 1, 0] in_val ← x_in ↦ float[0, 1, 0]
+    let float[0, 1, 0] hi_val ← x_hi ↦ float[0, 1, 0]
+    let trapping<float[0, 1, 0]> trap_ok ← x_in ↦ trapping<float[0, 1, 0]>
+    let saturating<float[0, 1, 0]> sat_hi ← x_hi ↦ saturating<float[0, 1, 0]>
+    print in_val
+    print hi_val ≢ hi_val
+    print trap_ok
+    print sat_hi
+}
+
++++ text stdout
+0
+0
+8.0
+64.0
+4.0
+-4.0
+2.0
+-2.0
+1.0
+true
+1.0
+1.0

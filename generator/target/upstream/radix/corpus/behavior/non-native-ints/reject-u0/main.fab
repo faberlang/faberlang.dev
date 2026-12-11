@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM011:int_bit_width_out_of_range"]
+
+[case.expect]
+check_only = true
+
++++ faber
+fn bad(u0 x) → i32 {
+    return 0
+}

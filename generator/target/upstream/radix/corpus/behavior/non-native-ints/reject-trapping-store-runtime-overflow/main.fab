@@ -1,0 +1,15 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "does not fit in `trapping<u6, 0‥10>`"
+
++++ faber
+# A run-time value outside a trapping cell's exact range is a named
+# implicit-store error, not the recoverable conversion channel (#2666).
+main {
+    let inf v ← 11
+    let trapping<u6, 0‥10> bad ← v
+    print bad
+}

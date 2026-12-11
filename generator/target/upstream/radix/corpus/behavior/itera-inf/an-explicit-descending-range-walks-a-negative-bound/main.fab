@@ -1,0 +1,18 @@
++++ toml
+locale = "en"
+
++++ faber
+# The explicit two-bound form counts down when the start exceeds the end,
+# so a negative runtime end still walks: 0 ‥ -3 yields 0, -1, -2.
+main {
+    let inf z ← 0 - 3
+
+    for range 0 ‥ z let q {
+        print q
+    }
+}
+
++++ text stdout
+0
+-1
+-2

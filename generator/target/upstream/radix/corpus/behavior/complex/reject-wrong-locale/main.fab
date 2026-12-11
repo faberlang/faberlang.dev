@@ -1,0 +1,10 @@
++++ toml
+origin = "issue 3910"
+locale = "en"
+diagnostics = ["PARSE040:wrong_locale_type"]
+
++++ faber
+main {
+    let complexus<f32> z ← cf32(1.0, 2.0)
+    print z
+}

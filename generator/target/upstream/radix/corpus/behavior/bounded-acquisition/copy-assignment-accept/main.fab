@@ -1,0 +1,14 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let list<int, size 4> a ← [1]
+    mut list<int, size 4> b ← [2]
+    b ← copy a
+    b ← [3]
+    print b[0]
+}

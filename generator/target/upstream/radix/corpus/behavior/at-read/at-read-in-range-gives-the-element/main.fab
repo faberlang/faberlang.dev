@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::at_read_in_range_gives_the_element"
+locale = "la"
+
++++ faber
+incipit {
+    sit lista<numerus> xs ← [10, 20, 30]
+    sit tabula<textus, numerus> m ← { "a": 7 }
+    sit textus s ← "héj"
+    nota xs.apud(1) ⊥ 0
+    nota m.apud("a") ⊥ 0
+    nota s.apud(1) ⊥ "?"
+}
+
++++ text stdout
+20
+7
+é

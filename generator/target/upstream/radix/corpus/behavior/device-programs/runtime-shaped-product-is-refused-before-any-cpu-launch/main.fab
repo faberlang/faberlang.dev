@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/faber/src/commands/run_stats_test.rs::cpu_kir_only_refusal_writes_no_stats_artifact"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = [
+    "E_DEVICE_UNSUPPORTED",
+    "launches only through KIR",
+    "a run-time shaped matrix product",
+]
+
++++ faber
+@ public
+kernel project<size N, size K>(tf32[N, K] w, tf32[K] x, mut tf32[N] y) → void {
+    y ⇇ w ⋅ x
+}
+
+main {
+    mut tf32[9, 7] w ← empty
+    let tf32[7] x ← empty
+    mut tf32[9] y ← empty
+    project(w, x, mut y)
+    print 0
+}

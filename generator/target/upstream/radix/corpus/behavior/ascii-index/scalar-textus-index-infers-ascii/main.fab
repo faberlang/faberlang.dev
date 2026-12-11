@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_index_test.rs::scalar_textus_index_infers_ascii"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit textus s ← "ab"
+    sit ascii<magnitudo 1> c ← exemplum s[0]
+    nota c
+}

@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/access_operand_test.rs::textus_index_rejects_non_numeric_index_with_structured_issue_arg"
+locale = "la"
+diagnostics = ["SEM011:textus_index_must_be_numerus_or_range"]
+
++++ faber
+incipit {
+  sit textus value ← "abc"
+  nota value["x"]
+}

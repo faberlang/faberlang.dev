@@ -1,0 +1,24 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::arm_not_member_leaves_members_wildcard_and_default_valid-3"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+# `discerne omnia` accepts complete explicit coverage of the closed enum set.
+ordo Color {
+    Rubrum,
+    Viridis
+}
+
+functio f(Color c) → vacuum {
+    discerne omnia c {
+        casu Rubrum {
+            nota 1
+        }
+        casu Viridis {
+            nota 2
+        }
+    }
+}

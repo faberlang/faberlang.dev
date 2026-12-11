@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/radix-module/src/mir/exact_integer_test.rs::in_place_twin_evaluates_an_effectful_place_once"
+locale = "la"
+
++++ faber
+functio idx(numerus n) → numerus {
+    nota "idx"
+    redde n
+}
+
+incipit {
+    varia _ xs ← [10, 20, 30] ∷ lista<i32>
+
+    xs[idx(1)].adde(1)
+
+    nota xs[1]
+}
+
++++ text stdout
+idx
+21

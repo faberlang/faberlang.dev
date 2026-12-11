@@ -1,0 +1,29 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/stream_materialize_dispatch_test.rs::stream_materialize_handled_result_carries_frame_error_message"
+locale = "la"
+
++++ faber
+# A route whose frame fails hands its error to the handler instead of a value:
+# the handler sees the failure kind and the path the frame names. The
+# successful route before it materializes into a number.
+incipit {
+    sit textus tmp ← ad 'solum:temporarium' ↦ textus
+    sit textus p ← ad 'solum:iunge' ([tmp, "route-materialize-handled.bin"]) ↦ textus
+    sit vacuum w ← ad 'solum:conde' ([p, "abcd"]) ↦ vacuum
+    nota ad 'solum:mensura' (p) ↦ numerus
+    sit vacuum d ← ad 'solum:dele' (p) ↦ vacuum
+
+    fac {
+        nota ad 'solum:mensura' ("/definitely/not/here") ↦ numerus
+        nota "not reached"
+    }
+    cape err {
+        nota "caught"
+        nota err
+    }
+}
+
++++ text stdout
+4
+caught
+{"kind": NotFound, "path": /definitely/not/here}

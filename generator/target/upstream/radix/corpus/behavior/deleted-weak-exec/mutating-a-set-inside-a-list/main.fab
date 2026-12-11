@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/index_place_emit_test.rs::mutating_a_set_inside_a_list_borrows_the_stored_carrier"
+locale = "en"
+
++++ faber
+# A set stored in a list is mutated in place through the list element.
+main {
+    mut set<int> values ← [1]
+    mut list<set<int>> lists ← [values]
+    lists[0].add(5)
+    print lists[0].has(5)
+    print lists[0].has(1)
+    print lists[0].has(2)
+}
+
++++ text stdout
+true
+true
+false

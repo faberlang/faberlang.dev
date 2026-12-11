@@ -1,0 +1,44 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_runs_bare_whole_alias_arm_on_payload_variant"
+locale = "en"
+
++++ faber
+union Ev {
+    Hit {
+        int vis
+    },
+    Quiet
+}
+
+fn describe(Ev e) → int {
+    match e {
+        case Hit as whole {
+            return 1
+        }
+        case Quiet {
+            return 0
+        }
+    }
+}
+
+fn decompose(Ev e) → int {
+    match e {
+        case Hit let vis {
+            return vis
+        }
+        case Quiet {
+            return 0
+        }
+    }
+}
+
+main {
+    print describe(variant Hit { vis = 3 } ∷ Ev)
+    print decompose(variant Hit { vis = 4 } ∷ Ev)
+    print describe(variant Quiet ∷ Ev)
+}
+
++++ text stdout
+1
+4
+0

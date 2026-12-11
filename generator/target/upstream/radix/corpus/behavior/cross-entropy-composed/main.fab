@@ -1,0 +1,39 @@
++++ toml
+origin = "issue 3856: composed cross-entropy scalar consumer"
+locale = "en"
+
++++ faber
+# Cross-entropy's scalar output is consumed by a scalar multiply. The call
+# drives the device path; the host-side epsilon formula is the independent
+# forward oracle.
+@ kernel
+@ public
+fn scaled_cross_entropy(tf32[2, 2] logits, tf32[2, 2] targets) → f32 {
+    return logits.cross_entropy(targets) * 2.0
+}
+
+main {
+    mut tensor<f32, [2, 2]> logits ← tf32[2, 2] {}
+    mut tensor<f32, [2, 2]> targets ← tf32[2, 2] {}
+    logits[[0, 0]] ← 1.0
+    logits[[0, 1]] ← 0.0
+    logits[[1, 0]] ← 0.0
+    logits[[1, 1]] ← 1.0
+    targets[[0, 0]] ← 1.0
+    targets[[0, 1]] ← 0.0
+    targets[[1, 0]] ← 0.0
+    targets[[1, 1]] ← 1.0
+
+    let f32 got ← scaled_cross_entropy(logits, targets)
+    let f64 probability ← 1.0 / (1.0 + (-1.0).exp())
+    let f64 expected ← -2.0 * (probability + 0.0000001).ln()
+
+    if ((got ↦ f64) - expected).abs() ≻ 0.00001 {
+        print "wrong"
+    } else {
+        print "ok"
+    }
+}
+
++++ text stdout
+ok

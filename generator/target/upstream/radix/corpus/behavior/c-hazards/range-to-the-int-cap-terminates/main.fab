@@ -1,0 +1,26 @@
++++ toml
+origin = "crates/radix-hir-c/src/range_test.rs::an_inclusive_walk_to_the_cap_uses_the_checked_native_counter"
+locale = "en"
+
++++ faber
+main {
+    mut int visits ← 0
+
+    for range 9223372036854775805 … 9223372036854775807 let i {
+        visits ← visits + 1
+    }
+
+    print visits
+
+    for inclusive 9223372036854775807 let i {
+        if i ≡ 3 {
+            break
+        }
+    }
+
+    print "done"
+}
+
++++ text stdout
+3
+done

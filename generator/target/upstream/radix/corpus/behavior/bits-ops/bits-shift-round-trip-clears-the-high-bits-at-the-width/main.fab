@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/bits_ops_test.rs::bits_shift_round_trip_clears_the_high_bits_at_the_width"
+locale = "la"
+
++++ faber
+incipit {
+    sit b8 a ← 171
+    sit b8 t ← a ⇐ 4 ⇒ 4
+    nota t
+}
+
++++ text stdout
+0x0b

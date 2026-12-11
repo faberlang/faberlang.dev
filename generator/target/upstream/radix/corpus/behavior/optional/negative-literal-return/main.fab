@@ -1,0 +1,20 @@
++++ toml
+locale = "en"
+
++++ faber
+fn pick() → int ∪ none {
+    return -3
+}
+
+fn missing() → int ∪ none {
+    return null
+}
+
+main {
+    print pick()!.abs()
+    print missing() coalesce 7
+}
+
++++ text stdout
+3
+7

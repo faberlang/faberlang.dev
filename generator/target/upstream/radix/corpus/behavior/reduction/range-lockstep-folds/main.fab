@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM008:reducta_lockstep_unsupported"]
+
+[build]
+target = "clif"
+
++++ faber
+main {
+    print reduce via sum from 1 … 3 and 10 … 12 let i and j { return i + j }
+}

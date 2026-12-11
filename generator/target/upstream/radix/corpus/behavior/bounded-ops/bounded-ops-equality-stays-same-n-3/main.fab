@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/bounded_ops_test.rs::bounded_ops_equality_stays_same_n"
+locale = "la"
+diagnostics = ["SEM010:equality_exact_types_required"]
+
++++ faber
+functio same(ascii<magnitudo 8> a, ascii<magnitudo 4> b) → bivalens {
+    redde a ≡ b
+}
+
+incipit {
+    nota 0
+}

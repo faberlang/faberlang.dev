@@ -1,0 +1,34 @@
++++ toml
+origin = "crates/radix-hir-ts/src/module_test.rs::imported_result_namespace_does_not_collide_with_a_user_binding"
+locale = "en"
+
++++ faber
+# A failable function next to user names `result` and `error`: the target's
+# runtime result type must not collide with the user's own bindings.
+fn result(int n) → int ⇥ string {
+    if n ≺ 0 {
+        throw "negative §"(n)
+    }
+
+    return n * 2
+}
+
+fn call_it(int n) → int ⇥ string {
+    return result(n)
+}
+
+main {
+    do {
+        let int result ← call_it(4)
+        print result
+        let int error ← call_it(-1)
+        print error
+    }
+    catch e {
+        print "caught §"(e)
+    }
+}
+
++++ text stdout
+8
+caught negative -1

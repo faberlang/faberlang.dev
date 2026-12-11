@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/mutating_intrinsic_test.rs::fixum_list_value_returning_twin_stays_accepted"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit lista<numerus> xs ← [3, 1, 2]
+    nota xs.addita(4)
+}

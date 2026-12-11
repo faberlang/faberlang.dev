@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/bounded_textus_run_test.rs::recovery_supplies_the_fallback_on_overflow"
+locale = "en"
+
++++ faber
+main {
+    let string raw ← "abcdef"
+    let string<size 4> a ← raw ↦ string<size 4> ⊥ ("fall" ↦ string<size 4>)
+    print a ↦ string
+}
+
++++ text stdout
+fall

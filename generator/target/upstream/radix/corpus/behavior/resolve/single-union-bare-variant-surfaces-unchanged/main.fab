@@ -1,0 +1,37 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::single_union_bare_variant_surfaces_unchanged"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+# Bare variant use in construction, `discerne` arms, and expression position resolves for one union.
+discretio Nodus {
+    Groupus {
+        lista<numerus> filii
+    },
+    Tessera {
+        numerus geometria
+    }
+}
+
+functio make(numerus g) → Nodus {
+    redde finge Tessera { geometria = g } ∷ Nodus
+}
+
+functio read(Nodus n) → numerus {
+    discerne n {
+        casu Tessera sit geometria {
+            redde geometria
+        }
+        casu Groupus sit filii {
+            redde 0
+        }
+    }
+}
+
+incipit {
+    sit Nodus n ← make(7)
+    nota read(n)
+}

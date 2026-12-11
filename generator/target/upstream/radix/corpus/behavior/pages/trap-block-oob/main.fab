@@ -1,0 +1,18 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+
++++ faber
+main {
+    mut list<b32> words ← []
+
+    for exclusive 1024 let i {
+        words.append(0x00000000_b32)
+    }
+
+    let p1 p ← words ↦ p1
+    mut int idx ← 32
+    print p[idx][0]
+}

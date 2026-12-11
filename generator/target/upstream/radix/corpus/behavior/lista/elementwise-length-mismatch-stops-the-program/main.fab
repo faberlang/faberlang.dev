@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/lista_lift_test.rs::unbounded_list_length_mismatch_stays_a_hard_runner_error"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "list add length mismatch"
+
++++ faber
+# Pairing two lists of different live lengths is a hard run-time error; no
+# short result is produced.
+incipit {
+    sit lista<numerus> a ← [1, 2]
+    sit lista<numerus> b ← [3]
+    sit lista<numerus> c ← a + b
+    nota c
+}
+
++++ text stdout

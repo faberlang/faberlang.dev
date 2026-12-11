@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/inf_type_test.rs::inf_compares_and_is_still_an_ordinary_identifier"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio minor(inf a, inf b) → bivalens {
+    redde a ≺ b
+}
+
+incipit {
+    sit numerus inf ← 3
+    nota inf
+}

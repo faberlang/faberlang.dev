@@ -1,0 +1,43 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/est_finite_test.rs::la_finitus_and_non_finitus_accept_f32_and_f64"
+locale = "la"
+
++++ faber
+# `est finitus` and `non est finitus` are the Latin spellings of the float
+# value-class tests; NaN and both infinities are not finite, zero and a normal
+# value are.
+functio finita64(f64 valor) → bivalens { redde valor est finitus }
+functio infinita64(f64 valor) → bivalens { redde valor non est finitus }
+functio finita32(f32 valor) → bivalens { redde valor est finitus }
+functio infinita32(f32 valor) → bivalens { redde valor non est finitus }
+
+incipit {
+    sit f64 quiet64 ← nonnumerus
+    sit f32 quiet32 ← nonnumerus
+    nota finita64(quiet64)
+    nota infinita64(quiet64)
+    nota finita64(∞)
+    nota infinita64(-∞)
+    nota finita64(0.0)
+    nota infinita64(2.5)
+    nota finita32(quiet32)
+    nota infinita32(quiet32)
+    nota finita32(-∞)
+    nota infinita32(∞)
+    nota finita32(0.0)
+    nota infinita32(2.5)
+}
+
++++ text stdout
+falsum
+verum
+falsum
+verum
+verum
+falsum
+falsum
+verum
+falsum
+verum
+verum
+falsum

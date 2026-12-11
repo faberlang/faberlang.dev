@@ -1,0 +1,73 @@
+error[PARSE001:itera_binder_introducer_required] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 590..594
+source: ⁨    itera ab 0 ante 3 sit i {⁩
+message: ligamen `itera` vel `reducta` a `sit` aut `varia` incipere debet
+help: Scribe `sit nomen` aut `varia nomen`, vel ligamen omnino omitte ut valores praetermittas.
+
+error[PARSE001:item_list_missing_separator] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 618..619
+source: ⁨        nota i⁩
+message: items in a list must be separated; a separator is missing before this item
+help: put a comma between items (`cum` between patterns)
+
+error[PARSE001:itera_binder_introducer_required] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 738..743
+source: ⁨    itera ab 0 usque 3 sit i {⁩
+message: ligamen `itera` vel `reducta` a `sit` aut `varia` incipere debet
+help: Scribe `sit nomen` aut `varia nomen`, vel ligamen omnino omitte ut valores praetermittas.
+
+error[PARSE001:item_list_missing_separator] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 767..768
+source: ⁨        nota i⁩
+message: items in a list must be separated; a separator is missing before this item
+help: put a comma between items (`cum` between patterns)
+
+error[PARSE030:expected_expression] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 826..827
+source: ⁨}⁩
+message: expected expression
+help: provide a valid expression in this position
+
+error[PARSE060:invalid_comment_placement] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 537..574
+source: ⁨    # verbum et signum congruunt: 0, 1, 2⁩
+message: comment is not in a legal attachment position
+help: place comments before a statement, declaration, or member; or immediately before a block's closing '}' or end of file
+
+error[PARSE060:invalid_comment_placement] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 682..722
+source: ⁨    # verbum et signum congruunt: 0, 1, 2, 3⁩
+message: comment is not in a legal attachment position
+help: place comments before a statement, declaration, or member; or immediately before a block's closing '}' or end of file
+
+info[WARN041:io_form_deprecated] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 664..670
+source: ⁨        nota i⁩
+message: haec forma introitus vel exitus obsoleta est
+help: adhibe `console.out`, `console.err`, aut `console.read_line()` pro hac forma
+
+info[WARN041:io_form_deprecated] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab
+span: 813..819
+source: ⁨        nota i⁩
+message: haec forma introitus vel exitus obsoleta est
+help: adhibe `console.out`, `console.err`, aut `console.read_line()` pro hac forma
+explain: faber explain PARSE001.itera_binder_introducer_required
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-2csiij4h/fence.fab as locale 'la' and emitting locale 'en'

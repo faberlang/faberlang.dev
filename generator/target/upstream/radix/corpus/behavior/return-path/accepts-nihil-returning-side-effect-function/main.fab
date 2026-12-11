@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/return_path_test.rs::accepts_nihil_returning_side_effect_function"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+discretio Nuntius {
+    Pulsus {
+        numerus x
+    },
+    Finis
+}
+
+functio tracta(Nuntius e) → nihil {
+    discerne e {
+        casu Pulsus sit x {
+            nota x
+        }
+        casu Finis {
+            nota 0
+        }
+    }
+}

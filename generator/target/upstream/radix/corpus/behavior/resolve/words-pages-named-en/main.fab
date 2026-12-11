@@ -1,0 +1,20 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+const size COUNT = 4
+type A = w1
+type B = words<size COUNT>
+type C = p32
+type D = pages<size 2>
+type Alias<word W = w8> = W
+class Box<word W = words<size 4>> { let W value }
+interface Contract<word W = w4> { fn get() → W }
+union Choice<page P = p1> { First { P value } }
+schema S {
+    column w4 id
+    column pages<size 2> block
+}

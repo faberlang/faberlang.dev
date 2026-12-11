@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/lista_operator_test.rs::numeric_list_capacity_is_part_of_the_type_for_every_pairing_form"
+locale = "la"
+diagnostics = ["SEM011:lista_capacity_mismatch"]
+
++++ faber
+functio hadamard(lista<numerus, magnitudo 4> a, lista<numerus, magnitudo 8> b) → lista<numerus, magnitudo 4> {
+    redde a ⊙ b
+}

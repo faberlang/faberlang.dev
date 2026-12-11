@@ -1,0 +1,9 @@
++++ toml
+locale = "la"
+diagnostics = ["SEM008:radix_typus_bounded_param"]
+
++++ faber
+@ radix typus I in i32 i64
+functio keep<signatus I>(I value) → I {
+    redde value
+}

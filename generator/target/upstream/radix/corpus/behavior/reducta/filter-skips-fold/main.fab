@@ -1,0 +1,19 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    print reduce via sum exclusive 5 let k if k ≻ 2 { return k }
+    print reduce via sum from 4 … 0 let k if k ≺ 2 { return k }
+    print reduce via first inclusive 4 let k if k ≻ 1 { return k ≻ 2 }
+    print reduce via count inclusive 4 let k if k ≻ 1 { return k ≺ 4 }
+    let tensor<int, [4]> values ← [1, 2, 3, 4] ↦ tensor<int, [4]>
+    print reduce via sum from values let x if x ≻ 2 { return x }
+}
+
++++ text stdout
+7
+1
+3
+2
+7

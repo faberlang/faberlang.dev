@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/ref_local_test.rs::a_matrix_ref_local_is_refused"
+locale = "en"
+diagnostics = ["SEM008:scalar_access_marker"]
+
++++ faber
+main {
+    let mf32[2, 2] a ← [[1.0, 2.0], [3.0, 4.0]] ↦ mf32[2, 2]
+    ref mf32[2, 2] b ← a
+    print b[[0, 0]]
+}

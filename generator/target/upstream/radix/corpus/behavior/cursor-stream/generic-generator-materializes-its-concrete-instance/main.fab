@@ -1,0 +1,29 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::cede_cursor_tests::generic_generator_runs_on_the_runner"
+locale = "la"
+
++++ faber
+# A generic generator call materializes its concrete instance: the cursor
+# yields the monomorphized arguments in order, interleaved with the body's
+# own notes.
+functio paria<T>(T a, T b) fiunt → T {
+    nota "produco a"
+    cede a
+    nota "produco b"
+    cede b
+}
+
+incipit {
+    nota "ante"
+
+    itera ex paria(7, 8) sit n {
+        nota "consumo §"(n)
+    }
+}
+
++++ text stdout
+ante
+produco a
+consumo 7
+produco b
+consumo 8

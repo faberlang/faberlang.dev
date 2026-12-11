@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/record_anon_test.rs::bare_literal_without_cell_is_a_record"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let _ p ← { g = 1.0, w = 2 }
+    print p.g
+    let int n ← p.w
+    print n
+}

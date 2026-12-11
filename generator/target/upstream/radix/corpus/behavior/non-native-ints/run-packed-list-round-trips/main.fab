@@ -1,0 +1,37 @@
++++ toml
+locale = "en"
+
+[build]
+target = "rust"
+
++++ faber
+main {
+    mut tensor<u6, [2, 8]> t ← tu6[2, 8] {}
+    t[[0, 1]] ← 42
+    t[[1, 7]] ← 63
+    let list<u6> xs ← t ↦ list<u6>
+    print xs
+    let list<b32> words ← t ↦ list<b32>
+    print words
+    let tensor<u6, [2, 8]> back ← words ↦ tensor<u6, [2, 8]>
+    print back[[0, 1]]
+    print back[[1, 7]]
+    let list<b8> bytes_le ← t ↦ list<b8> via le
+    let tensor<u6, [2, 8]> from_le ← bytes_le ↦ tensor<u6, [2, 8]> via le
+    print from_le[[0, 1]]
+    print from_le[[1, 7]]
+    let list<b8> bytes_be ← t ↦ list<b8> via be
+    let tensor<u6, [2, 8]> from_be ← bytes_be ↦ tensor<u6, [2, 8]> via be
+    print from_be[[0, 1]]
+    print from_be[[1, 7]]
+}
+
++++ text stdout
+[0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63]
+[0x00000a80, 0x00000000, 0x00000000, 0x0000fc00]
+42
+63
+42
+63
+42
+63

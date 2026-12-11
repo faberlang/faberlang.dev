@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_minus_test.rs::tensor_minus_non_numeric_element_rejects"
+locale = "la"
+diagnostics = ["SEM011:tensor_arithmetic_numeric_element_required"]
+
++++ faber
+incipit {
+  sit tensor<textus, [2]> a ← vacua
+  sit tensor<textus, [2]> b ← vacua
+  sit tensor<textus, [2]> c ← a - b
+  nota c.longitudo()
+}

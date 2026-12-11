@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::tensor_shape_literal_index_past_the_rank_rejects"
+locale = "la"
+diagnostics = ["SEM011:index_provably_out_of_bounds"]
+
++++ faber
+incipit {
+  sit tf32[2, 3] grid ← vacua
+  sit _ bad ← grid.shape()[5]
+  nota bad
+}

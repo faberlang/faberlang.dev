@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/exact_integer_test.rs::shifts_are_unmasked"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer overflow"
+
++++ faber
+# 1 ⇐ 64 is 2^64, outside the exact range [-2^63, 2^64 - 1].
+incipit {
+    varia u8 a ← 1
+    varia u8 n ← 64
+    nota "a"
+    nota a ⇐ n
+}
+
++++ text stdout
+a

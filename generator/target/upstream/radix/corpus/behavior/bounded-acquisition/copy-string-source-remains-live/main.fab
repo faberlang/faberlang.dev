@@ -1,0 +1,16 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let string<size 8> source ← "ab" ↦ string<size 8>
+    let string<size 8> snapshot ← copy source
+    print source ≡ snapshot
+    print source
+    print snapshot
+}
+
++++ text stdout
+true
+ab
+ab

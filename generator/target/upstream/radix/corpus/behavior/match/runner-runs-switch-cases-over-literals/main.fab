@@ -1,0 +1,37 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_runs_switch_cases_over_literals"
+locale = "en"
+
++++ faber
+fn g(int x) → int {
+    switch x {
+        case -1 {
+            return 7
+        }
+        case 2 {
+            return 7
+        }
+        case 3 {
+            return 7
+        }
+        case 5 {
+            return 8
+        }
+        default {
+            return 0
+        }
+    }
+}
+
+main {
+    print g(-1)
+    print g(3)
+    print g(5)
+    print g(9)
+}
+
++++ text stdout
+7
+7
+8
+0

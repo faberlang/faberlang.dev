@@ -1,0 +1,34 @@
++++ toml
+origin = "crates/radix-module/src/mir/queue_stack_test.rs::queue_iteration_is_fifo_and_stack_iteration_is_top_first_lifo"
+locale = "la"
+
++++ faber
+# Queue iteration follows insertion order (FIFO); stack iteration follows
+# removal order (top-first LIFO).
+incipit {
+    varia queue<numerus> q ← vacua
+    q.appende(1)
+    q.appende(2)
+    q.appende(3)
+
+    itera ex q sit item {
+        nota item
+    }
+
+    varia stack<numerus> s ← vacua
+    s.appende(1)
+    s.appende(2)
+    s.appende(3)
+
+    itera ex s sit item {
+        nota item
+    }
+}
+
++++ text stdout
+1
+2
+3
+3
+2
+1

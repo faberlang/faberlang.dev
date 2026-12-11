@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/range_step_test.rs::varia_range_binder_copy_survives_a_step_and_perge"
+locale = "en"
+
++++ faber
+main {
+    for range 10 ‥ 0 step 3 let mut i {
+        i ← i + 100
+        print i
+    }
+}
+
++++ text stdout
+110
+107
+104
+101

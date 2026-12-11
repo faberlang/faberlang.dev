@@ -1,0 +1,23 @@
++++ toml
+locale = "en"
+
++++ faber
+# Moving the original after a deep copy must not reconnect either level of
+# the copied buffer to the moved value.
+main {
+    mut list<list<int, size 2>, size 2> source ← [[1, 2], [3, 4]]
+    mut list<list<int, size 2>, size 2> copied ← copy source
+    mut list<list<int, size 2>, size 2> moved ← own source
+    moved[0][0] ← 9
+    copied[1][1] ← 8
+    print moved[0][0]
+    print moved[1][1]
+    print copied[0][0]
+    print copied[1][1]
+}
+
++++ text stdout
+9
+4
+1
+8

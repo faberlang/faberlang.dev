@@ -1,0 +1,31 @@
++++ toml
+origin = "crates/radix-hir-c/src/conversio_test.rs::decimal_store_recovery_effect_is_sequenced_with_its_sibling"
+locale = "en"
+
++++ faber
+fn backup() → d64 {
+    print "recovery"
+    return -1.0
+}
+
+fn sibling() → d64 {
+    print "sibling"
+    return 2.0
+}
+
+fn combine(d64 left, d64 right) → d64 {
+    return left + right
+}
+
+main {
+    let d64 top ← 1.0
+    print combine((top + 1.0) ↦ d64 ⊥ backup(), sibling())
+    print combine("x" ↦ d64 ⊥ backup(), sibling())
+}
+
++++ text stdout
+sibling
+4
+recovery
+sibling
+1

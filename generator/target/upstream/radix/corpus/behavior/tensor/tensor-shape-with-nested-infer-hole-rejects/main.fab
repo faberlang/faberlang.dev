@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::tensor_shape_with_nested_infer_hole_rejects"
+locale = "la"
+diagnostics = ["SEM014:cannot_infer_tensor_shape"]
+
++++ faber
+incipit {
+  sit tensor<textus, [_, 3]> grid ← vacua
+  nota grid.longitudo()
+}

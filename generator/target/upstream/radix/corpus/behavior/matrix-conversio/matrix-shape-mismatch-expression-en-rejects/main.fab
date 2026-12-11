@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:matrix_conversion_shape_mismatch"]
+
++++ faber
+fn convert(matrix<i32, [2, 2]> a) → matrix<f32, [2, 3]> {
+    return a ↦ matrix<f32, [2, 3]>
+}

@@ -1,0 +1,13 @@
++++ toml
+locale = "en"
+
++++ faber
+@ public
+fn report(string line) → void {
+    print line
+}
+
+@ public
+fn announce() → void {
+    print "announced"
+}

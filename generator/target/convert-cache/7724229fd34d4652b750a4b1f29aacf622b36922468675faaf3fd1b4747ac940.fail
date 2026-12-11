@@ -1,0 +1,49 @@
+error[SEM016:json_genus_conversion_requires_json_annotation] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 147..185
+source: ⁨sit json data ← ad 'solum:lege' ("data.json") ↦ json⁩
+message: json/genus conversion requires the genus to be marked `@ json`
+help: add `@ json` to the genus or convert through `valor` explicitly
+
+error[SEM011:failable_conversio_requires_handler] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 147..185
+source: ⁨sit json data ← ad 'solum:lege' ("data.json") ↦ json⁩
+message: failable conversion from sermo to json requires a '⊥' default, a ⇥ declaring context, a local handler, or a capta trap
+help: add a '⊥' default, handle it with fac/cape or capta, or declare a function ⇥; the incipit body is exempt
+
+error[SEM010:expression_type_mismatch] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 147..185
+source: ⁨sit json data ← ad 'solum:lege' ("data.json") ↦ json⁩
+message: expression type mismatch
+help: make the expression type match the expected type
+
+error[SEM010:constant_annotation_mismatch] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 147..185
+source: ⁨sit json data ← ad 'solum:lege' ("data.json") ↦ json⁩
+message: constant value does not match annotation
+help: make the expression type match the expected type
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 40..102
+source: ⁨sit textus body ← ad 'solum:lege' ("config.toml") ↦ textus⁩
+message: top-level `body`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab
+span: 129..185
+source: ⁨sit json data ← ad 'solum:lege' ("data.json") ↦ json⁩
+message: top-level `data`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+explain: faber explain SEM016.json_genus_conversion_requires_json_annotation
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-jo1w1ua5/fence.fab as locale 'la' and emitting locale 'en'

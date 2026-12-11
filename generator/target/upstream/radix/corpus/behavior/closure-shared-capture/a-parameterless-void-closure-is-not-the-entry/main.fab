@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/driver/closure_shared_capture_test.rs::param_less_void_closure_is_not_the_entry"
+locale = "en"
+
++++ faber
+main {
+    let () → void hello ← () → void ∴ do {
+        print "inner"
+    }
+    print "outer"
+    hello()
+}
+
++++ text stdout
+outer
+inner

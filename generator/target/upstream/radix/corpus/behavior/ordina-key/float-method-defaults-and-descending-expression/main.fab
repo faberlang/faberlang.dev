@@ -1,0 +1,39 @@
++++ toml
+locale = "en"
+
++++ faber
+# Float ordering and stable ties must survive the policy-method implementation.
+class Sample {
+    mut string name
+    mut float key
+}
+
+fn names(list<Sample> samples) → list<string> {
+    return samples.map(Sample sample ∴ sample.name)
+}
+
+main {
+    mut list<Sample> samples ← [Sample { name = "a", key = 2.5 }, Sample { name = "b", key = -1.5 }, Sample { name = "c", key = 2.5 }, Sample { name = "d", key = -1.5 }]
+    let list<Sample> descending ← sort via desc from samples let sample {
+        return sample.key
+    }
+    print names(descending)
+    print names(samples)
+    samples.sort(Sample sample ∴ sample.key)
+    print names(samples)
+
+    mut list<float> values ← [2.5, -1.5, 0.5]
+    let list<float> copy ← values.sorted()
+    print copy
+    print values
+    values.sort()
+    print values
+}
+
++++ text stdout
+["a", "c", "b", "d"]
+["a", "b", "c", "d"]
+["b", "d", "a", "c"]
+[-1.5, 0.5, 2.5]
+[2.5, -1.5, 0.5]
+[-1.5, 0.5, 2.5]

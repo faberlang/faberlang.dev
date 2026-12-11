@@ -1,0 +1,35 @@
++++ toml
+origin = "crates/faber/src/construction_source_run_test.rs::overrides_evaluate_before_the_single_source_evaluation"
+locale = "en"
+
++++ faber
+class Punctum {
+    let int x
+    mut int y
+    let list<int> gradus
+}
+
+class Mutabile {
+    mut int n
+    mut list<int> gradus
+}
+
+fn fons() → Punctum {
+    print "fons"
+    return Punctum { x = 1, y = 2, gradus = [] }
+}
+
+fn septem() → int {
+    print "septem"
+    return 7
+}
+
+main {
+    let Punctum q ← Punctum { y = septem() } from fons()
+    print q.y
+}
+
++++ text stdout
+septem
+fons
+7

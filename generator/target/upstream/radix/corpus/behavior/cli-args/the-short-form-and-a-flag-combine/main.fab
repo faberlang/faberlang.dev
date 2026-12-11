@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_accepts_inline_long_short_and_flag_option_forms"
+locale = "en"
+
+[case]
+args = ["-n", "Ian", "-v"]
+
++++ faber
+@ cli { name = "tool" }
+@ option { binding = verbose, short = "v", long = "verbose", type = bool }
+@ option { binding = name, short = "n", long = "name", type = string }
+main args args {
+    print args.verbose
+    print args.name coalesce "none"
+}
+
++++ text stdout
+true
+Ian

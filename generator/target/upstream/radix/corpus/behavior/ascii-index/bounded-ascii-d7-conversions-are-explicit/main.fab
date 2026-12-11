@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_index_test.rs::bounded_ascii_d7_conversions_are_explicit"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit ascii<magnitudo 8> bounded ← 'abc'
+    sit ascii unbounded ← bounded ↦ ascii
+    sit textus text ← bounded ↦ textus
+    sit ascii<magnitudo 8> roundtrip ← unbounded ↦ ascii<magnitudo 8>
+    nota roundtrip
+}

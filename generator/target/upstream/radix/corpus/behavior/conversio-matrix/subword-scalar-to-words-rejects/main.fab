@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_conversion_width_mismatch"]
+
++++ faber
+fn bad(u16 x) → w1 {
+    return x ↦ w1
+}

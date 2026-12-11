@@ -1,0 +1,22 @@
++++ toml
+locale = "en"
+
++++ faber
+type MyB8 = b8
+
+fn convert<word T>(T x) → list<MyB8, size 8> {
+    return x ↦ list<MyB8, size 8> via le
+}
+
+main {
+    mut list<b32> src ← []
+
+    for exclusive 2 let i { src.append(1) }
+
+    let w2 value ← src ↦ w2
+    let list<MyB8, size 8> result ← convert(value)
+    print result[0] ↦ u8
+}
+
++++ text stdout
+1

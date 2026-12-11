@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/range_step_test.rs::product_axis_takes_direction_from_its_own_bounds"
+locale = "en"
+
++++ faber
+main {
+    for range 4 ‥ 0 step 2 let i {
+        for range 1 … 2 let j {
+            print i
+            print j
+        }
+    }
+}
+
++++ text stdout
+4
+1
+4
+2
+2
+1
+2
+2

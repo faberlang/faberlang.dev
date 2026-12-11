@@ -1,0 +1,38 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_serve_test.rs::cursor_handler_interleaves_with_consumer"
+locale = "la"
+
++++ faber
+# A cursor handler is a cooperative task resumed once per consumed frame, so
+# it interleaves with its consumer.
+@ ad 'numeri:omnes'
+functio omnes() fiunt → numerus {
+    varia numerus i ← 0
+
+    dum verum {
+        nota "produce §"(i)
+        cede i
+        i ← i + 1
+    }
+}
+
+incipit {
+    sit sermo s ← ad 'numeri:omnes'
+
+    itera ex s.tuus<numerus>().cursor() sit item {
+        nota "consume §"(item.data)
+
+        si item.data ≽ 1 {
+            rumpe
+        }
+    }
+
+    nota "finis"
+}
+
++++ text stdout
+produce 0
+consume 0
+produce 1
+consume 1
+finis

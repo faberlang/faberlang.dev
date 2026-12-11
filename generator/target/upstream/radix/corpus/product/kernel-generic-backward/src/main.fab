@@ -1,0 +1,83 @@
++++ toml
+[case]
+category = "kernel"
+
++++ faber
+# =============================================================================
+# nucleum — a size-generic kernel that carries `@ radix backward`
+# =============================================================================
+#
+# What this teaches:
+#   • A `@ kernel` generic over `size M, K, N` with `@ radix backward` is
+#     instantiated by its concrete caller: the call to the kernel and the call
+#     to its generated companion `loss_backward` both reach concrete device
+#     functions at the caller's shapes (4×4 and 2×8⋅8×4 here). The instance
+#     keeps the template's `@ public`, so it is a launchable entry.
+#   • The device proof is `generic_kernel_with_backward_companion_matches_the_
+#     oracle_on_metal` (crates/faber/src/package/device/
+#     device_lowering_gaps_hw_test.rs:128): Metal prints the oracle's loss and
+#     gradient entries. The CUDA proof is
+#     `generic_backward_companion_matches_the_case_golden_on_cuda`
+#     (crates/faber/src/package/device/cuda_run_route_hw_test.rs): CUDA prints
+#     this case's pinned stdout exactly. The strict-JIT host proof is
+#     `strict_jit_metal_matches_reference_for_a_backward_companion_call`
+#     (crates/faber/tests/run_default_engine_test.rs:3414). The data is small
+#     integers, so the values are exact.
+#
+# See also: nucleum, radix, tensor
+# =============================================================================
+
+@ radix { lane = "air" }
+@ radix backward "loss_backward"
+@ public
+kernel loss<size M, size K, size N>(tensor<f32, [M, K]> x, tensor<f32, [K, N]> w, tensor<f32, [M, N]> b) → f32 {
+    let _ h ← x ⋅ w
+    let _ hb ← h + b
+    return hb.mean()
+}
+
+fn nil() → void {
+    pass
+}
+
+main {
+    let list<f32> d ← [1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0]
+    let tensor<f32, [4, 4]> x ← d ↦ tensor<f32, [4, 4]>
+    let tensor<f32, [4, 4]> b ← d ↦ tensor<f32, [4, 4]>
+    print loss(x, x, b)
+    let _ grads ← loss_backward(x, x, b, nil(), 1.0)
+    mut _ churn ← loss_backward(x, x, b, nil(), 1.0)
+
+    for exclusive 24 let step {
+        churn ← loss_backward(x, x, b, nil(), 1.0)
+    }
+
+    let [gx, gw, gb] ← grads
+    print gx[[0, 0]] coalesce 0.0
+    print gw[[1, 2]] coalesce 0.0
+    print gb[[3, 3]] coalesce 0.0
+
+    # Instance 2: 2x8 ⋅ 8x4 (8 output elements, exact 1/8 = 0.125)
+    let list<f32> x28d ← [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+    let list<f32> w84d ← [1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0, 1.0, 0.0, 2.0, 0.0]
+    let list<f32> b24d ← [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0]
+    let tensor<f32, [2, 8]> x28 ← x28d ↦ tensor<f32, [2, 8]>
+    let tensor<f32, [8, 4]> w84 ← w84d ↦ tensor<f32, [8, 4]>
+    let tensor<f32, [2, 4]> b24 ← b24d ↦ tensor<f32, [2, 4]>
+    print loss(x28, w84, b24)
+    let _ g24 ← loss_backward(x28, w84, b24, nil(), 1.0)
+    let [gx28, gw84, gb24] ← g24
+    print gx28[[0, 0]] coalesce 0.0
+    print gw84[[1, 2]] coalesce 0.0
+    print gb24[[1, 3]] coalesce 0.0
+}
+
++++ text stdout
+27.5
+0.625
+0.5
+0.0625
+10.5
+0.375
+0.375
+0.125

@@ -1,0 +1,67 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_lifts_comparisons_logic_and_select_over_registers_lane_by_lane"
+locale = "la"
+
++++ faber
+incipit {
+    sit vector<i32, magnitudo 3> a ← [1, 5, 3] ↦ vector<i32, magnitudo 3>
+    sit vector<i32, magnitudo 3> b ← [4, 5, 2] ↦ vector<i32, magnitudo 3>
+    sit vector<bivalens, magnitudo 3> lt ← a ≺ b
+    nota lt
+    nota a ≽ 3
+    nota 3 ≻ a
+    nota a ≅ b
+    nota a ≇ b
+    nota lt et a ≽ 3
+    nota lt aut a ≽ 3
+    nota non lt
+    nota lt ✓ a ✗ b
+    nota lt ✓ 9 ✗ a
+    nota a ≡ b
+    nota a ≢ b
+    nota a ≡ a
+    sit matrix<i32, [2, 2]> m ← [[1, 5], [3, 4]] ↦ matrix<i32, [2, 2]>
+    sit matrix<i32, [2, 2]> n ← [[4, 5], [2, 4]] ↦ matrix<i32, [2, 2]>
+    sit matrix<bivalens, [2, 2]> low ← m ≺ n
+    nota low
+    nota m ≽ 3
+    nota 3 ≻ m
+    nota m ≅ n
+    nota m ≇ n
+    nota low et m ≽ 3
+    nota low aut m ≽ 3
+    nota non low
+    nota low ✓ m ✗ n
+    nota low ✓ 9 ✗ m
+    nota m ≡ n
+    nota m ≡ m
+}
+
++++ text stdout
+[verum, falsum, falsum]
+[falsum, verum, verum]
+[verum, falsum, falsum]
+[falsum, verum, falsum]
+[verum, falsum, verum]
+[falsum, falsum, falsum]
+[verum, verum, verum]
+[falsum, verum, verum]
+[1, 5, 2]
+[9, 5, 3]
+falsum
+verum
+verum
+[[verum, falsum], [falsum, falsum]]
+[[falsum, verum], [verum, verum]]
+[[verum, falsum], [falsum, falsum]]
+[[falsum, verum], [falsum, verum]]
+[[verum, falsum], [verum, falsum]]
+[[falsum, falsum], [falsum, falsum]]
+[[verum, verum], [verum, verum]]
+[[falsum, verum], [verum, verum]]
+[[1, 5], [2, 4]]
+[[9, 5], [3, 4]]
+falsum
+verum
+
++++ text stderr

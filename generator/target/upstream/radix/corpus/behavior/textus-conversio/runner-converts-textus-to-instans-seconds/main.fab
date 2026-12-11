@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_converts_textus_to_instans_seconds"
+locale = "la"
+
++++ faber
+incipit {
+    sit valor utc ← "1979-05-27T07:32:00.123456Z"
+    sit instans seconds ← utc ↦ instans
+    adfirma (seconds ↦ textus) ≡ "1979-05-27T07:32:00Z"
+    nota seconds ↦ textus
+}
+
++++ text stdout
+1979-05-27T07:32:00Z

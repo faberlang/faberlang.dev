@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/expanded_axis_test.rs::bare_expande_without_axis_stays_the_ordinary_intrinsic"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit tf32[2, 3] s ← vacua
+    sit _ r ← s.expande([2, 4, 3])
+    nota r
+}

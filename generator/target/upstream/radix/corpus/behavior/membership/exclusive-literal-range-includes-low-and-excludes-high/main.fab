@@ -1,0 +1,61 @@
++++ toml
+origin = "crates/radix-module/src/mir/membership_test.rs::exclusive_literal_range_includes_low_and_excludes_high"
+locale = "la"
+
++++ faber
+incipit {
+    sit numerus lo ← 0
+    sit numerus mid ← 3
+    sit numerus hi ← 4
+    sit numerus below ← -1
+
+    si lo ∈ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si mid ∈ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si hi ∈ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si below ∈ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si hi ∉ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si mid ∉ 0 ‥ 4 {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+}
+
++++ text stdout
+yes
+yes
+no
+no
+yes
+no

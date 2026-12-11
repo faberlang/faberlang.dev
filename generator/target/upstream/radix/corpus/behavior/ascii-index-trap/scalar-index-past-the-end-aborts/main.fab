@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-hir-ts/src/expr_test.rs::ascii_scalar_index_traps_on_out_of_bounds"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+
++++ faber
+# An ascii scalar index returns the one-character value; an index past the end
+# aborts the run.
+main {
+    let ascii a ← 'abc'
+    mut int i ← 1
+    print a[i]
+    i ← i + 6
+    print a[i]
+}
+
++++ text stdout
+b

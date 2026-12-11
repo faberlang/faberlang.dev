@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-module/src/mir/inc_dec_store_test.rs::a_successor_outside_the_whole_64_bit_range_is_the_range_trap"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer overflow"
+
++++ faber
+main {
+    print "a"
+    mut i64 u ← -9223372036854775808
+    u ↓
+    print "after"
+}
+
++++ text stdout
+a

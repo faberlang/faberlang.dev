@@ -1,0 +1,30 @@
++++ toml
+origin = "crates/radix-mir-sexp/src/tensor_set_param_test.rs::the_in_place_helper_mutates_the_shared_vector"
+locale = "en"
+
++++ faber
+# Two writes through one tensor, one in the caller and one in a callee, both
+# land on the same cells.
+fn put(mut tf32[3] dst, int i, f32 v) → void {
+    do {
+        dst.set([i], v)
+    }
+    catch err {
+        print "unexpected"
+    }
+}
+
+main {
+    mut tf32[3] t ← tf32[3] {}
+    put(mut t, 0, 1.5)
+    put(mut t, 2, 2.5)
+    t[1] ← 9.0
+    print t.get([0])
+    print t.get([1])
+    print t.get([2])
+}
+
++++ text stdout
+1.5
+9.0
+2.5

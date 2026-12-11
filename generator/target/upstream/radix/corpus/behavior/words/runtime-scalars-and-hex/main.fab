@@ -1,0 +1,113 @@
++++ toml
+locale = "en"
+
++++ faber
+fn id_generic<size N>(words<size N> x) → words<size N> {
+    return x
+}
+
+main {
+    # Zero-initialization
+    let u64 z0 ← 0
+    let w2 zeroed ← z0 ↦ w2 via le
+    let w2 from_hex_zero ← "0000000000000000" ↦ w2 via hex ⊥ zeroed
+    print zeroed ≡ from_hex_zero
+
+    # f32 <-> w1
+    let f32 f1 ← 1.5
+    let w1 wf1 ← f1 ↦ w1
+    let f32 f1_back ← wf1 ↦ f32
+    let f32 expected_f1 ← 1.5
+    print wf1[0]
+    print f1_back ≡ expected_f1
+
+    # f64 <-> w2 via le|be and w2 -> u64 via le|be
+    let f64 f2 ← 1.5
+    let w2 wle ← f2 ↦ w2 via le
+    let w2 wbe ← f2 ↦ w2 via be
+    let u64 ule ← wle ↦ u64 via le
+    let u64 ube ← wbe ↦ u64 via be
+    print ule ≡ ube
+    let bool ok_f64_le ← (wle ↦ f64 via le) ≡ 1.5
+    let bool ok_f64_be ← (wbe ↦ f64 via be) ≡ 1.5
+    print ok_f64_le
+    print ok_f64_be
+    print wle[0] ≡ wbe[1]
+    print wle[1] ≡ wbe[0]
+
+    # string -> wN via hex (valid and fallback) and wN -> ascii<size 8 * N> via hex
+    let w2 fallback ← "deadbeefcafebabe" ↦ w2 via hex ⊥ zeroed
+    let w2 parsed ← "0123456789abcdef" ↦ w2 via hex ⊥ fallback
+    let w2 bad ← "not-hex" ↦ w2 via hex ⊥ fallback
+    print bad ≡ fallback
+    print parsed[0]
+    print parsed[1]
+    let ascii<size 16> hex_out ← parsed ↦ ascii<size 16> via hex
+    print hex_out
+
+    # Bitwise ops & equality
+    let w2 band ← parsed ∧ fallback
+    let w2 bor ← parsed ∨ fallback
+    let w2 bxor ← parsed ⊻ fallback
+    let w2 bnot ← ¬parsed
+    let bool ok_and ← band ≢ parsed
+    let bool ok_or ← (bor ∧ parsed) ≡ parsed
+    let bool ok_xor ← (bxor ⊻ fallback) ≡ parsed
+    let bool ok_not ← (¬bnot) ≡ parsed
+    print ok_and
+    print ok_or
+    print ok_xor
+    print ok_not
+
+    # list<b32> and list<b8> conversions
+    let list<b32> lb32 ← parsed ↦ list<b32>
+    let w2 from_b32 ← lb32 ↦ w2 ⊥ zeroed
+    print from_b32 ≡ parsed
+
+    let list<b8> lb8 ← parsed ↦ list<b8> via be
+    let w2 from_b8 ← lb8 ↦ w2 via be ⊥ zeroed
+    print from_b8 ≡ parsed
+
+    # list<wN> <-> list<b32> / list<b8>
+    let list<w2> lw ← [parsed, fallback]
+    let list<b32> flat32 ← lw ↦ list<b32>
+    let list<w2> lw_back ← flat32 ↦ list<w2> ⊥ []
+    print lw_back.length() ≡ 2
+    print lw_back[0] ≡ parsed
+    print lw_back[1] ≡ fallback
+
+    let list<b8> flat8 ← lw ↦ list<b8> via le
+    let list<w2> lw_back8 ← flat8 ↦ list<w2> via le ⊥ []
+    print lw_back8.length() ≡ 2
+    print lw_back8[1] ≡ fallback
+
+    # Generic size N
+    let w2 g2 ← id_generic<size 2>(parsed)
+    print g2 ≡ parsed
+}
+
++++ text stdout
+true
+0x3fc00000
+true
+true
+true
+true
+true
+true
+true
+0x01234567
+0x89abcdef
+0123456789abcdef
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true

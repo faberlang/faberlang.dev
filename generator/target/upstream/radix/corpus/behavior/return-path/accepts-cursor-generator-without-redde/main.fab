@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/return_path_test.rs::accepts_cursor_generator_without_redde"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio rangeSync(numerus n) fiunt → numerus {
+    itera ante n sit i {
+        cede i
+    }
+}
+
+incipit {
+    itera ex rangeSync(3) sit num {
+        nota num
+    }
+}

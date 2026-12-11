@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/bounded_capacity_slot_test.rs::ascii_hole_rejects_unbounded_textus"
+locale = "la"
+diagnostics = ["SEM010:expression_type_mismatch"]
+
++++ faber
+incipit {
+    sit ascii<magnitudo _> c ← "hi"
+    nota c
+}

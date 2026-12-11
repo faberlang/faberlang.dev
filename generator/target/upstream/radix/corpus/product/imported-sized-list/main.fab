@@ -1,0 +1,28 @@
++++ toml
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+
+# An imported class with a sized list field, and an imported alias of a sized
+# list: the importer reads the field and still meets the
+# size facts.
+import from "./decl" let decl
+
+main {
+    let decl.Block b ← decl.Block { scale = 2, qs = [1, 2, 3, 4] }
+    print b.qs[2] * b.scale
+    print b.qs.length()
+    print decl.quad_sum(b.qs)
+
+    let decl.Quad q ← [5, 6, 7, 8]
+    print decl.quad_sum(q)
+}
+
++++ text stdout
+6
+4
+10
+26

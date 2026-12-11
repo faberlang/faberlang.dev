@@ -1,0 +1,52 @@
++++ toml
+origin = "crates/radix-module/src/mir/inf_test.rs::switch_matches_inf_subjects_by_value"
+locale = "la"
+
++++ faber
+# `elige` on an `inf` subject matches by value, beyond and within the
+# 64-bit carriers.
+incipit {
+    sit inf k ← 18446744073709551616 + 1
+
+    elige k {
+        casu 18446744073709551617 {
+            nota "hit"
+        }
+        casu 18446744073709551616 {
+            nota "miss"
+        }
+        ceterum {
+            nota "other"
+        }
+    }
+
+    sit inf e ← 7
+
+    elige e {
+        casu 5 {
+            nota "five"
+        }
+        casu 7 {
+            nota "seven"
+        }
+        ceterum {
+            nota "other"
+        }
+    }
+
+    sit inf n ← -18446744073709551616
+
+    elige n {
+        casu -18446744073709551616 {
+            nota "neg"
+        }
+        ceterum {
+            nota "other"
+        }
+    }
+}
+
++++ text stdout
+hit
+seven
+neg

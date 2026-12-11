@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/mir/decimal_constant_join_test.rs::decimal_literal_adds_exactly"
+locale = "la"
+
++++ faber
+incipit {
+    varia d64 d ← 4.2
+    nota d + 0.1
+}
+
++++ text stdout
+4.3

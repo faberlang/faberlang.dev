@@ -1,0 +1,12 @@
++++ toml
+origin = "issue 3910"
+locale = "en"
+diagnostics = ["SEM008:complex_component_not_binary_float"]
+
++++ faber
+main {
+    let complex<i32> a ← complex<i32>(1, 2)
+    let complex<d64> b ← complex<d64>(1.0, 2.0)
+    print a
+    print b
+}

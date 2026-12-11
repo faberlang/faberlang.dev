@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ordering_test.rs::contract_role_is_only_valid_on_an_implendum"
+locale = "la"
+diagnostics = ["SEM018:radix_contract_placement"]
+
++++ faber
+@ radix contract "ordering"
+genus Lapis {
+    varia numerus massa
+}

@@ -1,0 +1,38 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/type_check_emit_test.rs::static_nominal_est_decides_by_declared_type"
+locale = "en"
+
++++ faber
+# A class-typed operand tests by its declared type: the same class is true, a
+# different class is false, and the operand is evaluated once.
+class A {
+    mut int n = 0
+}
+
+class B {
+    mut int n = 0
+}
+
+fn make(mut int calls) → A {
+    calls ← calls + 1
+    return A {}
+}
+
+main {
+    let A a ← A {}
+    print a is A
+    print a is B
+    print a not is A
+    print a not is B
+    mut int calls ← 0
+    print make(mut calls) is A
+    print calls
+}
+
++++ text stdout
+true
+false
+false
+true
+true
+1

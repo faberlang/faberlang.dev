@@ -1,0 +1,22 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::call_handler_throw_catch_prints_caught"
+locale = "en"
+
++++ faber
+@ answer 'm:fail'
+fn fail(int n) → int ⇥ string {
+    throw "bad §"(n)
+}
+
+main {
+    do {
+        let int b ← call 'm:fail' (4) ↦ int
+        print b
+    }
+    catch e {
+        print "caught §"(e)
+    }
+}
+
++++ text stdout
+caught bad 4

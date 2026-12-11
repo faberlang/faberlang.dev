@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-module/src/mir/matrix_store_test.rs::matrix_i8_matmul_in_range_cell_runs_and_partial_stay_exact"
+locale = "en"
+
++++ faber
+main {
+    let matrix<i8, [1, 2]> a ← [[100, 100]] ↦ matrix<i8, [1, 2]>
+    let matrix<i8, [2, 1]> b ← [[1], [-1]] ↦ matrix<i8, [2, 1]>
+    let matrix<i8, [1, 1]> d ← a ⋅ b
+    print d
+}
+
++++ text stdout
+[[0]]

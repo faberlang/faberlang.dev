@@ -1,0 +1,17 @@
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-43l0bzr3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-43l0bzr3/fence.fab
+span: 62..127
+source: ⁨sit textus content ← ad 'solum:lege' ("config.toml") ↦ textus⁩
+message: top-level `content`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-43l0bzr3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-43l0bzr3/fence.fab
+span: 183..232
+source: ⁨sit sermo s ← ad 'processus:exsequi' ("ls -la")⁩
+message: top-level `s`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+explain: faber explain SEM062.top_level_binding
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-43l0bzr3/fence.fab as locale 'la' and emitting locale 'en'

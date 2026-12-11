@@ -1,0 +1,29 @@
++++ toml
+origin = "crates/radix-module/src/driver/enum_variant_slot_test.rs::enum_value_into_optional_field_prints_qualified_variant"
+locale = "en"
+
++++ faber
+enum Color {
+    Red,
+    Green
+}
+
+union Shape {
+    Dot,
+    Circ {
+        f64 r
+    }
+}
+
+class Box {
+    mut Color ∪ none k
+    mut Shape ∪ none s
+}
+
+main {
+    let Box b ← Box { k = Color.Red, s = variant Circ { r = 1.5 } ∷ Shape }
+    print b
+}
+
++++ text stdout
+Box { k = Color.Red, s = Shape.Circ { r = 1.5 } }

@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-mir-sexp/src/store_test.rs::unsigned_trap_adds_the_negative_hint"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "a negative value cannot be stored"
+
++++ faber
+# Storing a negative value into an unsigned slot is a store trap whose message
+# adds the negative-value hint to the range text.
+fn shrink(int n) → int {
+    return n - 10
+}
+
+main {
+    mut u8 level ← 5
+    print level
+    level ← shrink(level)
+    print level
+}
+
++++ text stdout
+5

@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/record_anon_test.rs::stated_field_list_hole_constructor_is_a_record"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let record<*> p ← record<*> { g = 1.0, w = 2 }
+    print p.w
+}

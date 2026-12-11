@@ -1,0 +1,42 @@
++++ toml
+origin = "crates/radix-module/src/mir/sink_into_run_test.rs::sink_into_runner_takes_method_and_operator"
+locale = "la"
+
++++ faber
+@ radix contract "sinking"
+implendum Sink<T> {
+    functio sink(T res) → vacuum ⇥ textus
+    functio flush() → vacuum ⇥ textus
+}
+
+genus Crater implet Sink<textus> {
+    varia lista<textus> res
+
+    functio sink(textus item) → vacuum ⇥ textus {
+        ego.res.appende(item)
+    }
+
+    functio flush() → vacuum ⇥ textus {
+    }
+}
+
+functio effunde(varia Crater c) → vacuum ⇥ textus {
+    c.sink("primus")
+    c ⇇ "secundus"
+    c.flush()
+}
+
+incipit {
+    varia Crater c ← Crater { res = vacua }
+
+    fac {
+        effunde(varia c)
+    }
+    cape err {
+    }
+
+    nota c.res
+}
+
++++ text stdout
+["primus", "secundus"]

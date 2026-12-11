@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::eot_selective_import_wildcard_mixing_rejected"
+locale = "la"
+diagnostics = ["PARSE050:selective_import_wildcard_mixing"]
+
++++ faber
+importa ex "norma:consolum" sit { dic * ut all }

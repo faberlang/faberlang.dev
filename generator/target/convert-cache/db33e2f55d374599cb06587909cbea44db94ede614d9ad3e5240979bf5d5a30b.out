@@ -1,0 +1,14 @@
+fn stream() generator → int ⇥ string {
+    yield 1
+}
+
+main {
+    do {
+        for from stream() let item {
+            print item
+        }
+    }
+    catch err {
+        print err
+    }
+}

@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-module/src/mir/list_slice_literal_run_test.rs::list_literal_slice_runs"
+locale = "en"
+
++++ faber
+main {
+    print [1, 2, 3, 4].slice(1, 3)
+    let list<int> w ← [1, 2, 3, 4].slice(1, 3)
+    print w
+}
+
++++ text stdout
+[2, 3]
+[2, 3]

@@ -1,0 +1,34 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::regex_consentit_handles_wave3_lint_pattern_shapes"
+locale = "la"
+
++++ faber
+incipit {
+    sit regex threejs ← "three\\.js" ↦ regex
+    sit regex mori ← "mori.*deferred" ↦ regex
+    sit regex href ← "href=.*canonical" ↦ regex
+    sit regex whitespace ← "\\s+" ↦ regex
+    sit regex json ← "\\{.*\"manual\"" ↦ regex
+    nota threejs.consentit("import 'three.js'")
+    nota threejs.consentit("threejs")
+    nota mori.consentit("mori \"deferred pending\"")
+    nota mori.consentit("mori done")
+    nota href.consentit("href=\"/en/canonical/\"")
+    nota href.consentit("href=\"/other/\"")
+    nota whitespace.consentit("a  b")
+    nota whitespace.consentit("ab")
+    nota json.consentit("{\"manual\": 1}")
+    nota json.consentit("{\"auto\": 1}")
+}
+
++++ text stdout
+verum
+falsum
+verum
+falsum
+verum
+falsum
+verum
+falsum
+verum
+falsum

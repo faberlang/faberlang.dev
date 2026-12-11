@@ -1,0 +1,61 @@
++++ toml
+locale = "en"
+
+[build]
+target = "rust"
+
++++ faber
+fn pick_u8(u8 v) → u8 {
+    return v
+}
+
+main {
+    let inf w1 ← (1 ↦ u1) ↦ inf
+    let inf w2 ← ((-2) ↦ i2) ↦ inf
+    let inf w3 ← (15 ↦ u4) ↦ inf
+    let inf w4 ← ((-16) ↦ i5) ↦ inf
+    let inf w5 ← (63 ↦ u6) ↦ inf
+    let inf w6 ← ((-2048) ↦ i12) ↦ inf
+    let inf w7 ← (8388607 ↦ u24) ↦ inf
+    let inf w8 ← ((-140737488355328) ↦ i48) ↦ inf
+    let inf w9 ← (9223372036854775807 ↦ u63) ↦ inf
+    let inf w10 ← ((-4611686018427387904) ↦ i63) ↦ inf
+    print w1
+    print w2
+    print w3
+    print w4
+    print w5
+    print w6
+    print w7
+    print w8
+    print w9
+    print w10
+    let i32 runtime ← pick_u8(200) ↦ i32
+    let u6 r1 ← runtime ↦ u6 ⊥ 0
+    let u6 r2 ← pick_u8(5) ↦ u6 ⊥ 0
+    print r1
+    print r2
+    let u6 f1 ← 63.9 ↦ u6 via trunc
+    let i4 f2 ← (-3.9) ↦ i4 via trunc
+    print f1
+    print f2
+    let i32 back ← r1 ↦ i32
+    print back
+}
+
++++ text stdout
+1
+-2
+15
+-16
+63
+-2048
+8388607
+-140737488355328
+9223372036854775807
+-4611686018427387904
+0
+5
+63
+-3
+0

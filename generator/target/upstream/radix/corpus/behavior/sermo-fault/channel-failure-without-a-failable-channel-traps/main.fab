@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+
++++ faber
+# A `sermo ↦ T` failure inside a function with no failable channel has nowhere
+# to go but the trap: the program ends there.
+fn read(string p) → string {
+    return call 'solum:lege' (p) ↦ string
+}
+
+main {
+    print "before"
+    print read("/nonexistent/341d49e1-5/sermo-fault.txt")
+    print "unreached"
+}
+
++++ text stdout
+before

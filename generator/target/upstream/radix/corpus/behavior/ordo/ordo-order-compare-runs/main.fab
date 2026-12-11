@@ -1,0 +1,22 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::ordo_order_compare_runs"
+locale = "en"
+
++++ faber
+enum Status {
+    pending = 10,
+    active,
+    done = -3,
+    archived
+}
+
+main {
+    print Status.pending ≺ Status.active
+    print Status.done ≺ Status.pending
+    print Status.pending ≺ Status.done
+}
+
++++ text stdout
+true
+true
+false

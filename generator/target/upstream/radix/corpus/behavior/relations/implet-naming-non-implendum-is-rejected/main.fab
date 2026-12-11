@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/relations_test.rs::implet_naming_non_implendum_is_rejected"
+locale = "en"
+diagnostics = ["SEM010:implet_requires_implendum"]
+
++++ faber
+class Base {
+    mut string message
+}
+
+class Weird implements Base {
+    mut string note
+}
+
+main {
+    print "kind"
+}

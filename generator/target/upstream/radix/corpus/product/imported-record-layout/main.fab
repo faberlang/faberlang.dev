@@ -1,0 +1,40 @@
++++ toml
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+# The consumer mentions the fields in a different order than the declaring
+# module wrote them (`nomen` first, `alpha` before `zeta`), reads record fields
+# directly and through list elements, and reads the elements again after calls
+# that consumed the list: the physical layout must agree across the module
+# boundary on every read.
+import from "./decl"
+
+fn nomen_of(decl.Mensura m) → string {
+    return m.nomen
+}
+
+main {
+    let decl.Mensura m ← decl.mk(3, 4, "tres")
+    print nomen_of(m)
+    print m.alpha
+    print m.zeta
+    let list<decl.Mensura> ordo ← decl.ordo(5, 6, "quinque")
+    print nomen_of(ordo[1])
+    print ordo[0].alpha
+    print ordo[1].zeta
+    print nomen_of(ordo[0])
+    print ordo[0].alpha
+}
+
++++ text stdout
+tres
+4
+3
+quinque
+6
+6
+quinque
+6

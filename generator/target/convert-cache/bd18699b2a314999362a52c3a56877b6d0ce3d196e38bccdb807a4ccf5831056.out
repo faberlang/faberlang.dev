@@ -1,0 +1,8 @@
+fn salve(string nomen) → string {
+    let string msg ← "Salve, §!"(nomen)
+    return msg
+}
+
+main {
+    print salve("munde")
+}

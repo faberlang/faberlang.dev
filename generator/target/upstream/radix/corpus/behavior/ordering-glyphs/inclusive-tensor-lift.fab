@@ -1,0 +1,14 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let vector<f32, size 4> v ← [1.0, 2.0, 3.0, 4.0]
+    let vector<bivalens, size 4> lo ← v ≼ 2.5
+    let vector<bivalens, size 4> hi ← v ≽ 2.5
+    print lo
+    print hi
+}

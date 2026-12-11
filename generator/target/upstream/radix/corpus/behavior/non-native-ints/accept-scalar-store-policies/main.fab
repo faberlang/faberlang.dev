@@ -1,0 +1,50 @@
++++ toml
+locale = "en"
+
++++ faber
+# Non-native scalar store policies (#2666): wrapping reduces modulo 2^K with
+# sign extension for iK, saturating clamps to the K-bit range, trapping checks
+# the exact range. Boundaries only move at the store, never per operation.
+main {
+    let inf x ← 200
+    let inf y ← -200
+
+    let wrapping<u6> wu ← x
+    print wu
+    let wrapping<i4> wi ← x
+    print wi
+    let wrapping<i4> win ← y
+    print win
+
+    let saturating<u6> su ← x
+    print su
+    let saturating<i4> si ← x
+    print si
+    let saturating<i4> satn ← y
+    print satn
+
+    let trapping<u6, 0‥10> tu ← 5
+    print tu
+    let inf m3 ← 0 - 3
+    let trapping<i4, -3‥3> ti ← m3
+    print ti
+
+    # A policy cell computes in the ether and reduces at the store.
+    let wrapping<u6> base ← 60
+    let wrapping<u6> moved ← base + 10
+    print moved
+    let saturating<u6> smoved ← base + 10
+    print smoved
+}
+
++++ text stdout
+8
+-8
+-8
+63
+7
+-8
+5
+-3
+6
+63

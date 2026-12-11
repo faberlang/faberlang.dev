@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/itera_inf_test.rs::inf_inclusive_and_explicit_step_walk_like_bounded"
+locale = "en"
+
++++ faber
+main {
+    let inf n ← 3
+
+    for range 1 … n let k {
+        print k
+    }
+
+    for exclusive n step 2 let j {
+        print j
+    }
+}
+
++++ text stdout
+1
+2
+3
+0
+2

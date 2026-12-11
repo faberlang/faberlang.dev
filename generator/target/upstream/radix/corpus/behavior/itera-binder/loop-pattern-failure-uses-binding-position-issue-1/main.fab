@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/itera_binder_test.rs::loop_pattern_failure_uses_binding_position_issue"
+locale = "la"
+diagnostics = ["SEM010:tuple_index_out_of_bounds"]
+
++++ faber
+functio bad(iuncta<numerus> pair) → vacuum {
+    sit [a, b] ← pair
+    tacet
+}

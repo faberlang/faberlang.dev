@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/octeti_tensor_conversio_test.rs::vector_element_is_unsupported"
+locale = "la"
+diagnostics = ["SEM016:list_b8_to_tensor_element_unsupported"]
+
++++ faber
+incipit { sit _ t ← |00 01 02 03| ↦ tensor<vector<f32, magnitudo 4>, [2]> via le }

@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/statica_test.rs::division_by_zero_is_rejected"
+locale = "la"
+diagnostics = ["SEM060:constant_division_by_zero"]
+
++++ faber
+fixum numerus N = 1 / 0

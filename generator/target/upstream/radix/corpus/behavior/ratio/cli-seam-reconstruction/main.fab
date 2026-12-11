@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ratio_test.rs::cli_seam_reconstruction"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+genus P {
+    varia bivalens verbose
+}
+
+@ cli { nomen = "tool" }
+@ optio { binding = verbose, brevis = "v", longum = "verbose", typus = bivalens }
+incipit argumenta args {
+    sit P p ← P { verbose = args.verbose }
+    nota p.verbose
+}

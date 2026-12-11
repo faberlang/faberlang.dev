@@ -1,0 +1,16 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let saturating<u64> s ← 100
+    let saturating<u64> s2 ← 200
+    let _ a ← s.abs()
+    let _ b ← s.sign()
+    let _ c ← s.minimum(s2)
+    let _ d ← s.maximum(s2)
+    print a, b, c, d
+}
+
++++ text stdout
+100 1 100 200

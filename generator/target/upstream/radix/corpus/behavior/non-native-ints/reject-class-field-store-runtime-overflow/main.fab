@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "does not fit in `u6`"
+
++++ faber
+# A run-time value outside a non-native integer class field's K-bit range
+# is the implicit-store trap at the field write (#2666), not a recoverable
+# conversion.
+class Meter {
+    mut u6 hour
+}
+
+main {
+    mut Meter m ← Meter { hour = 1 }
+    let inf big ← 70
+    m.hour ← big
+    print m.hour
+}

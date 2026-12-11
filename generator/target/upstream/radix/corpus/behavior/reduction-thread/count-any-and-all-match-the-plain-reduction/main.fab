@@ -1,0 +1,64 @@
++++ toml
+origin = "crates/radix-module/src/mir/reducta_filum_test.rs::thread_count_any_and_all_match_the_plain_reduction"
+locale = "en"
+
++++ faber
+@ kernel
+@ public
+fn t_count<size N>(tf32[N] a) → i32 {
+    return reduce via count from a at [i] thread lane let s {
+        return s ≻ 2.0
+    }
+}
+
+@ kernel
+@ public
+fn t_any<size N>(tf32[N] a) → bool {
+    return reduce via any from a at [i] thread lane let s {
+        return s ≻ 3.5
+    }
+}
+
+@ kernel
+@ public
+fn t_all<size N>(tf32[N] a) → bool {
+    return reduce via all from a at [i] thread lane let s {
+        return s ≻ 0.5
+    }
+}
+
+fn p_count<size N>(tf32[N] a) → int {
+    return reduce via count from a at [i] let s {
+        return s ≻ 2.0
+    }
+}
+
+fn p_any<size N>(tf32[N] a) → bool {
+    return reduce via any from a at [i] let s {
+        return s ≻ 3.5
+    }
+}
+
+fn p_all<size N>(tf32[N] a) → bool {
+    return reduce via all from a at [i] let s {
+        return s ≻ 0.5
+    }
+}
+
+main {
+    let tf32[4] a ← [1.0, 2.0, 3.0, 4.0] ↦ tensor<f32, [4]>
+    print t_count(a)
+    print t_any(a)
+    print t_all(a)
+    print p_count(a)
+    print p_any(a)
+    print p_all(a)
+}
+
++++ text stdout
+2
+true
+true
+2
+true
+true

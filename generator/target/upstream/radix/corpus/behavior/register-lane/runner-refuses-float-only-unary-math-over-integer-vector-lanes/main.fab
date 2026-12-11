@@ -1,0 +1,13 @@
++++ toml
+locale = "la"
+diagnostics = ["SEM011:tensor_math_float_element_required"]
+
+[case.expect]
+check_only = true
+
++++ faber
+# Float-only lane math refuses integer lanes by name: only abs lifts
+# over integer vectors.
+functio lifted(vector<i32, magnitudo 3> x) → vector<i32, magnitudo 3> {
+    redde x.sqrt()
+}

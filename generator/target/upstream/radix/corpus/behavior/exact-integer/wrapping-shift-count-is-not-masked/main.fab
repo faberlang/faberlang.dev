@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/exact_integer_test.rs::wrapping_shift_count_is_not_masked"
+locale = "la"
+
++++ faber
+incipit {
+    varia modulus<u32> a ← 1
+    varia modulus<u32> n ← 33
+    sit modulus<u32> s ← a ⇐ n
+    nota s
+    nota a ⇒ n
+}
+
++++ text stdout
+0
+0

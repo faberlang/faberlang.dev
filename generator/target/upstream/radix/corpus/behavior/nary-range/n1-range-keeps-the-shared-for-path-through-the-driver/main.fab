@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/nary_range_test.rs::n1_range_keeps_the_shared_for_path_through_the_driver"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio line(numerus m) → vacuum {
+    itera ante m sit i {
+        nota i
+    }
+}

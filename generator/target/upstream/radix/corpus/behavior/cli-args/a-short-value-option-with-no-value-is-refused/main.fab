@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_refuses_a_value_option_with_no_value"
+locale = "en"
+diagnostics = ["PKG001:package_mir_cli_surface_unsupported"]
+
+[case]
+args = ["-n"]
+
++++ faber
+@ cli { name = "tool" }
+@ option { binding = verbose, short = "v", long = "verbose", type = bool }
+@ option { binding = name, short = "n", long = "name", type = string }
+main args args {
+    print args.verbose
+    print args.name coalesce "none"
+}
+
++++ text stdout

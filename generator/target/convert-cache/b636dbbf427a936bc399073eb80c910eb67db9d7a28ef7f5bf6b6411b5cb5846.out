@@ -1,0 +1,13 @@
+fn divide(int a, int b) → int {
+    return a / b
+}
+
+fn tutus(int a, int b) → int {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        warn err
+        return 0
+    }
+}

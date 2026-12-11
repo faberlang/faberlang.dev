@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM067:explicit_value_needs_marker"]
+
++++ faber
+main {
+    let list<int, size 4> a ← [1]
+    mut list<int, size 4> b ← [2]
+    b ← a
+    print b[0]
+}

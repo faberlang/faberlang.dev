@@ -1,0 +1,22 @@
++++ toml
+locale = "en"
+
++++ faber
+type MyB32 = b32
+
+fn convert<word T>(T x) → list<MyB32, size 2> {
+    return x ↦ list<MyB32, size 2>
+}
+
+main {
+    mut list<b32> src ← []
+
+    for exclusive 2 let i { src.append(0) }
+
+    let w2 value ← src ↦ w2
+    let list<MyB32, size 2> result ← convert(value)
+    print result[0]
+}
+
++++ text stdout
+0x00000000

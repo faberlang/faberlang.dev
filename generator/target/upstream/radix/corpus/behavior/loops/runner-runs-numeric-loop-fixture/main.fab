@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_runs_numeric_loop_fixture"
+locale = "la"
+
++++ faber
+incipit {
+    varia numerus summa ← 0
+    varia numerus n ← 1
+
+    dum n ≼ 3 {
+        summa ← summa + n
+        n ← n + 1
+    }
+
+    nota summa
+}
+
++++ text stdout
+6

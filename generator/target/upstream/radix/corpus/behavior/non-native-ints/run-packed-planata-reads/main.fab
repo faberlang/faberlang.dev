@@ -1,0 +1,60 @@
++++ toml
+locale = "la"
+
+[build]
+target = "rust"
+
++++ faber
+@ publica
+@ nucleum
+functio packed_sum(tensor<u6, [2, 4]> xs) → u6 {
+    redde reducta via summa ex xs apud [i, j] filum lane sit value {
+        redde value + 0
+    }
+}
+
+@ publica
+@ nucleum
+functio packed_scan(tensor<u6, [2, 4]> xs) → tensor<u6, [2, 4]> {
+    redde scan via summa ex xs apud [i, j] order ascendens filum lane sit value {
+        redde value
+    }
+}
+
+incipit {
+    sit lista<u6> values ← [1, 2, 3, 4, 5, 6, 7, 8]
+    sit tensor<u6, [2, 4]> t ← values ↦ tensor<u6, [2, 4]>
+    sit tensor<u6, [2, 4]> s ← values ↦ tensor<u6, [2, 4]>
+    nota t
+    nota t.norm()
+    nota t.mean()
+    nota t.flatten()
+
+    itera ex t cum s apud [i] sit prima cum secunda {
+        nota prima
+    }
+
+    nota packed_sum(t)
+    nota packed_scan(t)
+
+    sit lista<u6> cells ← t ↦ lista<u6>
+    nota cells
+    sit valor boxed ← t ↦ valor
+}
+
++++ text stdout
+[1, 2, 3, 4, 5, 6, 7, 8]
+14
+4.5
+[1, 2, 3, 4, 5, 6, 7, 8]
+1
+2
+3
+4
+5
+6
+7
+8
+36
+[1, 3, 6, 10, 15, 21, 28, 36]
+[1, 2, 3, 4, 5, 6, 7, 8]

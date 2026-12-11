@@ -1,0 +1,39 @@
++++ toml
+locale = "en"
+
++++ faber
+enum Strategy {
+    first,
+    second
+}
+
+fn tag<via V ∈ Strategy = first>(int x) → int {
+    return x
+}
+
+fn listed<via V ∈ [low, high] = high>(int x) → int {
+    return x
+}
+
+fn forward<via V ∈ [low]>(int x) → int {
+    return listed<via V>(x)
+}
+
+main {
+    let int a ← tag(7)
+    let int b ← tag<via second>(8)
+    let int c ← listed(9)
+    let int d ← listed<via low>(10)
+    print a
+    print b
+    print c
+    print d
+    print forward<via low>(11)
+}
+
++++ text stdout
+7
+8
+9
+10
+11

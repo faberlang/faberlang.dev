@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:float_to_integer_requires_rounding"]
+
++++ faber
+fn bad<float F, signed I>(F x) → I {
+    return x ↦ I
+}

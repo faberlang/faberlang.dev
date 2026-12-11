@@ -1,0 +1,40 @@
++++ toml
+locale = "en"
+
++++ faber
+# Package names spelled in places that are not uses: text literals, comments,
+# longer identifiers and a folded text-to-number parse. The program prints
+# them as data and imports nothing for them.
+# comment: fmt.Println(strconv.Itoa(1)) math.Sqrt(2) strings.ToUpper os.Exit sort.Ints
+fn fmtx(int x) → int {
+    return x + 1
+}
+
+fn mathematics(int strconv_count) → int {
+    return strconv_count * 2
+}
+
+main {
+    let string a ← "fmt.Println(x)"
+    let string b ← "math.Sqrt strconv.Itoa strings.Join os.Args sort.Slice errors.New time.Now"
+    let string c ← «unicode.IsUpper "bytes.Buffer" utf8.RuneCountInString»
+    let string d ← "raw `fmt.Println` text"
+    print d
+    print a
+    print b
+    print c
+    print fmtx(1), mathematics(4)
+    let int parsed ← "42" ↦ int
+    print parsed
+    let float half ← "0.5" ↦ float
+    print half
+}
+
++++ text stdout
+raw `fmt.Println` text
+fmt.Println(x)
+math.Sqrt strconv.Itoa strings.Join os.Args sort.Slice errors.New time.Now
+unicode.IsUpper "bytes.Buffer" utf8.RuneCountInString
+2 8
+42
+0.5

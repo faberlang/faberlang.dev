@@ -1,0 +1,29 @@
++++ toml
+origin = "crates/radix-mir-sexp/src/mut_writeback_test.rs::a_failable_writer_still_writes_back_when_it_fails"
+locale = "en"
+
++++ faber
+# A failable function that writes its `mut` argument and then fails still
+# leaves the write in place for the caller's handler to see.
+fn clobber(mut list<int> xs) → void ⇥ string {
+    xs[0] ← 7
+    throw "failed"
+}
+
+main {
+    mut list<int> xs ← [1, 2, 3]
+
+    do {
+        clobber(mut xs)
+        print "not reached"
+    }
+    catch e {
+        print "caught §"(e)
+    }
+
+    print xs
+}
+
++++ text stdout
+caught failed
+[7, 2, 3]

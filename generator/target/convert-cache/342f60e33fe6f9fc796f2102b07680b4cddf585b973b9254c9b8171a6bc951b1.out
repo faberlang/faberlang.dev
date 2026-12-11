@@ -1,0 +1,54 @@
+main {
+    print reduce via sum from 0 … 4
+    print reduce via sum inclusive 4
+
+    print ∑ from 0 … 4 let k ∴ k
+    print ∑ inclusive 4 let k ∴ k
+
+    print ∑ from 0 … 4 let k ∴ k * 2
+    print ∑ inclusive 4 let k ∴ k * 2
+
+    print reduce via sum from 0 ‥ 0
+    print reduce via sum exclusive 0
+    print reduce via max from 0 ‥ 0
+    print reduce via max exclusive 0
+
+    print ∑ from 0 ‥ 0 let k ∴ k
+    print ∑ exclusive 0 let k ∴ k
+
+    mut int negativus ← -3
+    print "reductiones negativae"
+
+    print reduce via sum exclusive negativus
+    print reduce via sum inclusive negativus
+    print reduce via max exclusive (-3)
+    print reduce via max inclusive (-3)
+
+    print ∑ exclusive negativus let k ∴ k
+
+    print reduce via max inclusive negativus let k ∴ k
+
+    print "inclusivum zero"
+
+    print reduce via sum inclusive 0
+    print reduce via count inclusive 0 let k ∴ true
+    let int terminus_negativus ← -3
+
+    print reduce via sum exclusive terminus_negativus
+    print reduce via sum inclusive terminus_negativus
+    print reduce via sum exclusive (-3)
+    print reduce via product inclusive (-1)
+    print reduce via count exclusive (-3)
+    print ∀ inclusive (-1) let k ∴ true
+    print ∃ exclusive (-3) let k ∴ false
+    print reduce via max exclusive (-3)
+    print reduce via min inclusive (-3)
+    print reduce via first inclusive (-3) let k ∴ true
+    print reduce via product exclusive 0
+    print reduce via product inclusive 0
+    print reduce via sum exclusive 5 step 2
+    print reduce via sum inclusive 4 step 2
+    print ∑ inclusive 0 let k ∴ k + 1
+    print ∑ exclusive terminus_negativus let k ∴ k
+    print reduce via max inclusive (-3) let k ∴ k
+}

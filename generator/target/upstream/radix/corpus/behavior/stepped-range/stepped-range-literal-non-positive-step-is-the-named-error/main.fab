@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::stepped_range::stepped_range_literal_non_positive_step_is_the_named_error"
+locale = "en"
+diagnostics = ["SEM011:range_step_not_positive"]
+
++++ faber
+
+main {
+let string s ← "abc"
+print s[0 ‥ 3 step 0]
+}

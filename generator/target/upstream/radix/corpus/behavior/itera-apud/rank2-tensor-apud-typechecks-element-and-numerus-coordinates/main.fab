@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/itera_apud_test.rs::rank2_tensor_apud_typechecks_element_and_numerus_coordinates"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio grid(tensor<f32, [2, 3]> m) → vacuum {
+    itera ex m apud [i, j] sit cell {
+        sit f32 x ← cell
+        sit numerus a ← i
+        sit numerus b ← j
+        nota x, a, b
+    }
+}

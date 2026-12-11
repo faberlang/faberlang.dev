@@ -1,0 +1,29 @@
+# =============================================================================
+# fiunt — Synchronous stream callable posture
+# =============================================================================
+#
+# What this teaches:
+#   • Preferred stream posture: `fiunt → T` yields `T` items.
+#   • Yield with statement-initial `cede value` inside the body.
+#
+# Common mistakes:
+#   • Use the `generator` posture word instead of the retired `@ cursor` annotation.
+#
+# See also: cursor, cede, fiet
+# =============================================================================
+
+# GRAMMAR:
+#   callablePosture :← 'fiunt'
+#   yieldStmt :← 'cede' expr
+#
+# EXPECTED OUTPUT:
+#   [1, 2]
+
+fn stream() generator → int {
+    yield 1
+    yield 2
+}
+
+main {
+    print stream()
+}

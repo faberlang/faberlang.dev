@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-hir-cobol/src/emit_test.rs::repeated_literal_case_value_is_rejected_by_the_frontend"
+locale = "en"
+diagnostics = ["SEM042:duplicate_literal"]
+
++++ faber
+fn f(int x) → int {
+ switch x {
+ case 1 { return 10 }
+ case 1 { return 11 }
+ default { return 0 }
+ }
+}
+main { print f(1) }

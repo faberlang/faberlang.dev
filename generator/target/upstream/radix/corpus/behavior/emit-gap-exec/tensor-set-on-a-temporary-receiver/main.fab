@@ -1,0 +1,32 @@
++++ toml
+origin = "crates/radix-mir-sexp/src/tensor_set_temp_receiver_test.rs::tensor_set_temp_receiver_without_destination_emits"
+locale = "en"
+
++++ faber
+# A `set` whose receiver is a fresh tensor has nowhere to write back: the
+# program still runs, and an out-of-range set still reaches the handler.
+fn far() → int {
+    return 5
+}
+
+main {
+    do {
+        tf32[2] {}.set([1], 3.0)
+        print "set"
+    }
+    catch err {
+        print "unexpected"
+    }
+
+    do {
+        tf32[2] {}.set([far()], 3.0)
+        print "not reached"
+    }
+    catch err {
+        print "caught"
+    }
+}
+
++++ text stdout
+set
+caught

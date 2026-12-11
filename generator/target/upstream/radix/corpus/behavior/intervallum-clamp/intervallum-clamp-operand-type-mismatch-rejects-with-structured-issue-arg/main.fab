@@ -1,0 +1,6 @@
++++ toml
+locale = "la"
+diagnostics = ["SEM010:argument_type_mismatch"]
+
++++ faber
+incipit { sit _ clamped ← (0 ‥ 10).clamp("x") }

@@ -1,0 +1,33 @@
++++ toml
+origin = "crates/faber/tests/run_host_tensor_jit_test.rs::lockstep_equal_shape_independent_tensors_run_on_clif_jit"
+locale = "en"
+
++++ faber
+# Two rank-two i32 tensors of equal known shape walk in lockstep: admission
+# needs every source to be a tensor of equal rank and every extent proved
+# equal, plus distinct storage, and the walk visits the row-major flattened
+# cells under one shared coordinate.
+
+main {
+    mut tensor<i32, [2, 3]> xs ← ti32[2, 3] {}
+    mut tensor<i32, [2, 3]> ys ← ti32[2, 3] {}
+
+    for exclusive 2 let i {
+        for exclusive 3 let j {
+            xs[[i, j]] ← i * 10 + j
+            ys[[i, j]] ← 100 + i * 30 + j
+        }
+    }
+
+    for from xs with ys let x with y {
+        print x + y
+    }
+}
+
++++ text stdout
+100
+102
+104
+140
+142
+144

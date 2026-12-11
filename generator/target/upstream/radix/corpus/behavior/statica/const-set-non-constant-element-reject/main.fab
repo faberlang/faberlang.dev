@@ -1,0 +1,10 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM060:constant_initializer_not_constant"]
+
++++ faber
+fn dynamic_key() → string {
+    return "a"
+}
+
+const set<string> BAD = [dynamic_key()] ↦ set<string>

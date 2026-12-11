@@ -1,0 +1,17 @@
+fn saturate(int x) → int {
+    if x ≺ 0 then return 0
+
+    if x ≻ 255 then return 255
+
+    return x
+}
+
+describe "saturate" {
+    test "clamps low" {
+        assert saturate(-1) ≡ 0
+    }
+
+    test "clamps high" {
+        assert saturate(300) ≡ 255
+    }
+}

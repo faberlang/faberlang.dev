@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::tensor_reduction_textus_element_rejects"
+locale = "la"
+diagnostics = ["SEM011:tensor_arithmetic_numeric_element_required"]
+
++++ faber
+incipit {
+  sit tensor<textus, [2]> grid ← vacua
+  sit textus total ← grid.summa()
+  nota total
+}

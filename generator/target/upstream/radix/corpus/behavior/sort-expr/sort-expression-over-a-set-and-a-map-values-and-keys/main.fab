@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/radix-module/src/mir/sort_expr_test.rs::sort_expression_over_a_set_and_a_map_values_and_keys"
+locale = "la"
+
++++ faber
+incipit {
+    varia copia<numerus> s ← vacua
+    s.adde(5)
+    s.adde(2)
+    s.adde(9)
+    nota ordinata via ascendens ex s
+    nota ordinata via descendens ex s
+    varia tabula<textus, numerus> m ← vacua
+    m["b"] ← 20
+    m["a"] ← 30
+    m["c"] ← 10
+    nota ordinata via ascendens ex m
+    nota ordinata via descendens de m
+}
+
++++ text stdout
+[2, 5, 9]
+[9, 5, 2]
+[10, 20, 30]
+["c", "b", "a"]

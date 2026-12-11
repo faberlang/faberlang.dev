@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/bounded_lista_test.rs::bounded_lista_parameter_widening_stays_explicit"
+locale = "la"
+diagnostics = ["SEM010:argument_type_mismatch"]
+
++++ faber
+functio consume(lista<numerus, magnitudo 3> xs) → vacuum { nota xs }
+incipit {
+    sit lista<numerus, magnitudo 2> pair ← [1, 2]
+    consume(pair)
+}

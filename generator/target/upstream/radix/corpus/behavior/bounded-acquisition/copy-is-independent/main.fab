@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    mut list<int, size 4> source ← [1, 2]
+    mut list<int, size 4> bound ← copy source
+    mut list<int, size 4> stored ← [9]
+    stored ← copy source
+    bound[0] ← 3
+    stored[1] ← 4
+    source[0] ← 5
+    print source
+    print bound
+    print stored
+}
+
++++ text stdout
+[5, 2]
+[3, 2]
+[1, 4]

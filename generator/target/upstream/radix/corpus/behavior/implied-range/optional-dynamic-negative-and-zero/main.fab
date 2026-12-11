@@ -1,0 +1,22 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bound(int n) → int { return n }
+
+main {
+    print reduce via max exclusive bound(-1)
+    print reduce via min inclusive bound(-1)
+    print reduce via first exclusive bound(0) let i { return i ≡ 0 }
+    print reduce via max inclusive bound(0)
+    print reduce via min inclusive bound(0)
+    print reduce via first inclusive bound(0) let i { return i ≡ 0 }
+}
+
++++ text stdout
+none
+none
+none
+0
+0
+0

@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/index_param_value_test.rs::rope_norm_rejects_type_argument_in_size_slot"
+locale = "la"
+diagnostics = ["SEM011:generic_type_arg_sort"]
+
++++ faber
+functio rotate<T>(tf32[2, 8] x) → tf32[2, 8] {
+    redde x.rope<T>(5)
+}

@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/scalar_numeric_width_test.rs::modular_word_rename_rejects_out_of_range_literal"
+locale = "la"
+diagnostics = ["SEM010:modular_word_literal_out_of_range"]
+
++++ faber
+incipit {
+    nota 4294967296 ∷ modulus<u32>
+}

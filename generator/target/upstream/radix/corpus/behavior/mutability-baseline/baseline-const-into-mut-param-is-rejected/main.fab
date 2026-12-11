@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/mutability_baseline_test.rs::baseline_const_into_mut_param_is_rejected"
+locale = "la"
+diagnostics = ["SEM020:mut_argument_not_writable"]
+
++++ faber
+
+functio poke(varia lista<numerus> xs) → vacuum {
+    xs.appende(4)
+}
+incipit {
+    sit lista<numerus> a ← [1, 2, 3]
+    poke(varia a)
+    nota a.longitudo()
+}

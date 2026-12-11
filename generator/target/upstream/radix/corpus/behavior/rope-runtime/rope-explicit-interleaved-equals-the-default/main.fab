@@ -1,0 +1,17 @@
++++ toml
+locale = "en"
+
++++ faber
+# Explicit `<via interleaved>` must select the same consecutive-pair pairing as
+# the omitted default. The unit at x[0] lands at x[1].
+main {
+    let list<f32> flat ← [1.0, 0.0, 0.0, 0.0]
+    let tensor<f32, [4]> x ← flat ↦ tensor<f32, [4]>
+    let list<f32> table_flat ← [0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+    let tensor<f32, [1, 2, 3]> rope_table ← table_flat ↦ tensor<f32, [1, 2, 3]>
+    let tensor<f32, [4]> y ← x.rope<size 4, via interleaved>(0, rope_table)
+    print y
+}
+
++++ text stdout
+[0.0, 1.0, 0.0, 0.0]

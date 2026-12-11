@@ -1,0 +1,10 @@
++++ toml
+origin = "issue 3910"
+locale = "en"
+diagnostics = ["SEM008:complex_component_unsigned_float"]
+
++++ faber
+main {
+    let complex<float[0, 4, 3]> z ← complex<float[0, 4, 3]>(1.0, 2.0)
+    print z
+}

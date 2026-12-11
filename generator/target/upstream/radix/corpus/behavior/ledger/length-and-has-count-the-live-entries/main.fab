@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/ledger_lower_test.rs"
+locale = "en"
+
++++ faber
+# A ledger literal takes an index store, and `length` / `has` report the live
+# entries.
+main {
+    mut ledger<string, int> x ← { "b": 2, "a": 1 }
+    x["c"] ← 3
+    print x.length()
+    print x.has("c")
+    print x.has("zz")
+}
+
++++ text stdout
+3
+true
+false

@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_runs_glyph_vector_cross_product"
+locale = "la"
+
++++ faber
+incipit {
+    sit vector<f32, magnitudo 3> a ← [1.0, 2.0, 3.0] ↦ vector<f32, magnitudo 3>
+    sit vector<f32, magnitudo 3> b ← [4.0, 5.0, 6.0] ↦ vector<f32, magnitudo 3>
+    sit vector<f32, magnitudo 3> c ← a × b
+    nota c
+}
+
++++ text stdout
+[-3.0, 6.0, -3.0]
+
++++ text stderr

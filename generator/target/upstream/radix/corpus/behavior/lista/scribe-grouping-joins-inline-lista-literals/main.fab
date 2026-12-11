@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::scribe_grouping_joins_inline_lista_literals"
+locale = "en"
+
++++ faber
+main {
+    print 1, [2]
+    print [1], [2]
+    print 2, [1]
+    print 1, [2], 3.5
+    let list<int> l ← [1]
+    print l, 5
+}
+
++++ text stdout
+1 [2]
+[1] [2]
+2 [1]
+1 [2] 3.5
+[1] 5

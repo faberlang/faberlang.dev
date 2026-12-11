@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::accepts_continue_inside_try_while_loop"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    varia numerus i ← 0
+
+    fac {
+        i ← i + 1
+
+        si i ≡ 2 {
+            perge
+        }
+
+        nota i
+    } dum i ≺ 4
+}

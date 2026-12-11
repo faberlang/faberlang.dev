@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::package_mir_norma_deque_to_list"
+locale = "en"
+
++++ faber
+import from "norma:deque" let deque
+
+main {
+  mut deque.Deque<int> d ← deque.from_list<int>([1, 2])
+  d.prepend(0)
+  print d.to_list().length()
+  mut list<int> out ← d.to_list()
+  print out.first()
+  print out.last()
+  mut deque.Deque<int> e ← deque.empty<int>()
+  print e.to_list().length()
+}
+
++++ text stdout
+3
+0
+2
+0

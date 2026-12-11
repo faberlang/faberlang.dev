@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/lower/signed_pattern_test.rs::discerne_refuses_negated_integer_pattern"
+locale = "la"
+diagnostics = ["SEM010:discerne_literal_arm_not_in_closed_set"]
+
++++ faber
+incipit {
+    sit numerus n ← -1
+
+    discerne n {
+        casu -1 { tacet }
+        casu _ { tacet }
+    }
+}

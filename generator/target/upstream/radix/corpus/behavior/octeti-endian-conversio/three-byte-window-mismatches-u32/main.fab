@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/octeti_endian_conversio_test.rs::three_byte_window_mismatches_u32"
+locale = "la"
+diagnostics = ["SEM016:octeti_endian_width_mismatch"]
+
++++ faber
+incipit { sit _ n ← |de ad be|[0 ‥ 3] ↦ u32 via be }

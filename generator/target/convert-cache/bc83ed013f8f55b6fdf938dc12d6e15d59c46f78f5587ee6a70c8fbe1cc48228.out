@@ -1,0 +1,13 @@
+class Point {
+    let int x
+    let int y
+}
+
+main {
+    # ← is always runtime flow
+    mut int count ← 0
+    count ← count + 1
+
+    # = is always structural shape inside Type { }
+    let _ p ← Point { x ← 10, y ← 20 }
+}

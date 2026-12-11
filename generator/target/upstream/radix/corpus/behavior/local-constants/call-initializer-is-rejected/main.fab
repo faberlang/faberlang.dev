@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/local_constants_test.rs::call_initializer_is_rejected"
+locale = "la"
+diagnostics = ["SEM060:constant_initializer_not_constant"]
+
++++ faber
+functio g() → numerus { redde 1 }
+functio f() → numerus {
+    fixum numerus n = g()
+    redde n
+}

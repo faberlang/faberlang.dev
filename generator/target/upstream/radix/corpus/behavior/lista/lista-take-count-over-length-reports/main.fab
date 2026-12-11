@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::lista_take_count_over_length_reports"
+locale = "en"
+
++++ faber
+main {
+    let list<int> xs ← [10, 20, 30]
+
+    do {
+        print xs.take(9)
+    }
+    catch err {
+        print "take caught"
+    }
+
+    print xs.take(2) ⊥ [0]
+}
+
++++ text stdout
+take caught
+[10, 20]

@@ -1,0 +1,36 @@
++++ toml
+origin = "crates/mir-emit-harness/src/kpc_pipeline_test.rs::spike3_host_caller_goes_green_through_the_package_route"
+
+[case]
+category = "kernel"
+
++++ faber
+# A host `main` calls a size-generic public kernel imported from another
+# module of the package; the imported kernel is registered as a device entry
+# and runs.
+import from "./lib"
+
+main {
+    mut tensor<f32, [4]> a ← tensor<f32, [4]> {}
+    mut tensor<f32, [4]> b ← tensor<f32, [4]> {}
+    mut tensor<f32, [4]> out ← tensor<f32, [4]> {}
+    a[0] ← 1.0
+    a[1] ← 2.0
+    a[2] ← 3.0
+    a[3] ← 4.0
+    b[0] ← 10.0
+    b[1] ← 20.0
+    b[2] ← 30.0
+    b[3] ← 40.0
+    lib.add(a, b, mut out)
+    print out[0]
+    print out[1]
+    print out[2]
+    print out[3]
+}
+
++++ text stdout
+11.0
+22.0
+33.0
+44.0

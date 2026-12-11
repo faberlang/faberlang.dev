@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/valor_map_key_test.rs::valor_to_nested_map_with_int_key_is_rejected"
+locale = "la"
+diagnostics = ["SEM016:conversio_map_key_not_textus"]
+
++++ faber
+incipit {
+  sit valor v ← { "a": 1 } ↦ valor
+  sit lista<tabula<numerus, textus>> m ← v ↦ lista<tabula<numerus, textus>>
+}

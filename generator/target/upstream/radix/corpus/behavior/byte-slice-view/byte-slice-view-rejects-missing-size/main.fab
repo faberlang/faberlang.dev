@@ -1,0 +1,9 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM011:slice_view_size_required"]
+
++++ faber
+main {
+    let list<b8> raw ← |00 01 02 03|
+    print raw.slice(1)
+}

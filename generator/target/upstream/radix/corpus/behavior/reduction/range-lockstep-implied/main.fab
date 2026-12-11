@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM008:reducta_lockstep_unsupported"]
+
+[build]
+target = "clif"
+
++++ faber
+main {
+    print reduce via sum exclusive 3 and exclusive 3 let i and j { return i + j }
+}

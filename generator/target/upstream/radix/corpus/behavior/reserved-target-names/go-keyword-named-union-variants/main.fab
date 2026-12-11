@@ -1,0 +1,29 @@
++++ toml
+locale = "en"
+
++++ faber
+# Union variants named like Go keywords, dispatched through match.
+union select {
+    func {
+        int go
+    },
+    defer
+}
+
+fn pick(select interface) → int {
+    match interface {
+        case func let go {
+            return go
+        }
+        case defer {
+            return -1
+        }
+    }
+}
+
+main {
+    print pick(variant func { go = 11 }), pick(variant defer)
+}
+
++++ text stdout
+11 -1

@@ -1,0 +1,27 @@
++++ toml
+origin = "crates/radix-hir-faber/src/types_test.rs::vacua_emit_uses_canonical_when_surface_spelling_is_bound"
+locale = "en"
+
++++ faber
+# The empty literal `empty` and a local binding named `empty` live in separate
+# functions; where the binding shadows the word, the typed zero `tf32[2] {}` is
+# the only spelling, and re-emission must keep each function readable.
+fn zero() → float {
+    let tf32[2] z ← empty
+    return z.sum()
+}
+
+fn shadowed() → float {
+    let int empty ← 4
+    let tf32[2] z ← tf32[2] {}
+    return z.sum() + (empty ↦ float)
+}
+
+main {
+    print zero()
+    print shadowed()
+}
+
++++ text stdout
+0.0
+4.0

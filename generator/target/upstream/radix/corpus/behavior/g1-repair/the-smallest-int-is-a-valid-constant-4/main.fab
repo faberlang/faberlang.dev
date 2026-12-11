@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/g1_repair_test.rs::the_smallest_int_is_a_valid_constant"
+locale = "la"
+diagnostics = ["SEM010:numerus_literal_out_of_range"]
+
++++ faber
+incipit {
+sit numerus a ← -9223372036854775809
+nota a
+}

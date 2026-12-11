@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck_test.rs::accepts_stored_failable_async_future_without_immediate_alternate_exit"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio fetch() fiet → numerus ⇥ textus {
+    iace "bad"
+}
+
+functio store() → promissum<numerus ⇥ textus> {
+    redde fetch()
+}

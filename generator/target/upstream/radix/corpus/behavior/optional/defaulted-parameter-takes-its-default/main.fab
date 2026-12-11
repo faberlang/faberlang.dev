@@ -1,0 +1,28 @@
++++ toml
+locale = "en"
+
++++ faber
+# A defaulted `optional` parameter receives its default when the argument is
+# omitted; the callee only ever sees a value.
+fn greet(string who optional coalesce "world", int times optional coalesce 2) → string {
+    return "§ x§"(who, times)
+}
+
+fn secure(bool on optional coalesce false) → bool {
+    return on
+}
+
+main {
+    print greet()
+    print greet("faber")
+    print greet("faber", 3)
+    print secure()
+    print secure(true)
+}
+
++++ text stdout
+world x2
+faber x2
+faber x3
+false
+true

@@ -1,0 +1,9 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM010:intervallum_value_step_unsupported"]
+
++++ faber
+main {
+    let range<int, 2> evens ← 0 ‥ 10 step 2
+    let _ result ← evens.clamp(3)
+}

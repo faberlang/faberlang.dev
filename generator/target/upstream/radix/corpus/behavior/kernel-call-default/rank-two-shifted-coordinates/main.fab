@@ -1,0 +1,29 @@
++++ toml
+locale = "en"
+category = "kernel"
+summary = "A handled rank-two device read uses shifted coordinates for both bounds and projection."
+
++++ faber
+@ public
+kernel gather(tensor<f32, [2, 3]> src, mut tensor<f32, [2, 3]> out) → void {
+    for from src at [i, j] thread lane let v {
+        out[[i, j]] ← src.get([i + 1, j + 1]) ⊥ 99.0
+    }
+}
+
+main {
+    let tensor<f32, [2, 3]> src ← [[10.0, 11.0, 12.0], [20.0, 21.0, 22.0]] ↦ tensor<f32, [2, 3]>
+    mut tensor<f32, [2, 3]> out ← tf32[2, 3] {}
+
+    do device {
+        gather(src, mut out)
+    }
+    catch err {
+        print err
+    }
+
+    print out
+}
+
++++ text stdout
+[[21.0, 22.0, 99.0], [99.0, 99.0, 99.0]]

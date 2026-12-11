@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-lexer/src/scan_test.rs::ordering_lookalikes_suggest_canonical_glyphs"
+diagnostics = ["LEX004:homoglyph_did_you_mean"]
+
++++ faber
+main {
+    let int a ← 1
+    let int b ← 2
+    print a ⪯ b
+}

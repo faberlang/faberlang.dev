@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faber на русском (ru) — локализованное введение</title>
+<meta name="description" content="Вводные примеры языка программирования Faber на русском (ru): тип перед именем, явный канал ошибок, встроенные тесты и вычислительное ядро GPU из единого исходного кода.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/i18n/ru/">
+<!-- i18n-hreflang:start -->
+<link rel="alternate" hreflang="x-default" href="https://faberlang.org/i18n/">
+<link rel="alternate" hreflang="en" href="https://faberlang.org/i18n/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://faberlang.org/i18n/pt-BR/">
+<link rel="alternate" hreflang="ru" href="https://faberlang.org/i18n/ru/">
+<link rel="alternate" hreflang="zh-Hans" href="https://faberlang.org/i18n/zh-Hans/">
+<!-- i18n-hreflang:end -->
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faber на русском (ru)">
+<meta property="og:description" content="Вводные примеры Faber на русском: тип перед именем, явный канал ошибок, встроенные тесты и вычислительное ядро GPU.">
+<meta property="og:url" content="https://faberlang.org/i18n/ru/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">i18n · ru</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/compute/">Compute</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/i18n/" aria-current="page">i18n</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0-2-.4-2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+<!-- i18n-grid:start -->
+  <nav class="i18n-switcher" aria-label="Localized showcase pages">
+    <div class="i18n-switcher-head">
+      <h2 class="i18n-switcher-title">Reader locales</h2>
+      <span class="i18n-switcher-meta"><a href="/i18n/">All locales</a> · 4 of 13 live · <code>faber convert --to &lt;locale&gt;</code></span>
+    </div>
+    <div class="i18n-grid">
+      <a class="i18n-tile" href="/i18n/en/" hreflang="en" title="English (en)"><span class="i18n-flag" aria-hidden="true">🇺🇸</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">en</span></span><span class="i18n-name" lang="en">English</span></span></a>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Arabic (ar) — translation in progress"><span class="i18n-flag" aria-hidden="true">🌐</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">ar</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="ar">العربية</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="German (de) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇩🇪</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">de</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="de">Deutsch</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Spanish (es) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇪🇸</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">es</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="es">Español</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="French (fr) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇫🇷</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">fr</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="fr">Français</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Hindi (hi) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇮🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">hi</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="hi">हिन्दी</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Latin (la) — translation in progress"><span class="i18n-flag" aria-hidden="true">🏛️</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">la</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="la">Latina</span></span></span>
+      <a class="i18n-tile" href="/i18n/pt-BR/" hreflang="pt-BR" title="Portuguese (Brazil) (pt-BR)"><span class="i18n-flag" aria-hidden="true">🇧🇷</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">pt-BR</span></span><span class="i18n-name" lang="pt-BR">Português (BR)</span></span></a>
+      <a class="i18n-tile" href="/i18n/ru/" hreflang="ru" title="Russian (ru)" aria-current="page"><span class="i18n-flag" aria-hidden="true">🇷🇺</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">ru</span></span><span class="i18n-name" lang="ru">Русский</span></span></a>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Thai (th-TH) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇹🇭</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">th-TH</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="th-TH">ภาษาไทย</span></span></span>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Vietnamese (vi) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇻🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">vi</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="vi">Tiếng Việt</span></span></span>
+      <a class="i18n-tile" href="/i18n/zh-Hans/" hreflang="zh-Hans" title="Chinese (Simplified) (zh-Hans)"><span class="i18n-flag" aria-hidden="true">🇨🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">zh-Hans</span></span><span class="i18n-name" lang="zh-Hans">简体中文</span></span></a>
+      <span class="i18n-tile i18n-pending" aria-disabled="true" title="Chinese (Traditional) (zh-Hant) — translation in progress"><span class="i18n-flag" aria-hidden="true">🇹🇼</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">zh-Hant</span><span class="i18n-soon">Soon</span></span><span class="i18n-name" lang="zh-Hant">繁體中文</span></span></span>
+    </div>
+  </nav>
+  <!-- i18n-grid:end -->
+
+  <div class="i18n-localized">
+    <section class="doc-head">
+      <p class="doc-kicker">Локаль: <code>ru</code> · Русский</p>
+      <h1>Читайте и пишите на Faber по-русски.</h1>
+      <p class="doc-lede">
+        Faber — статически типизированный язык для системного программирования и вычислений на GPU. Один
+        бинарный файл компилятора собирает один и тот же исходный код в машинный код CPU, Apple Metal и
+        NVIDIA PTX — без установки CUDA Toolkit. С <code>locale = "ru"</code> ключевые слова, встроенные типы
+        и диагностики выводятся на русском поверх всё той же канонической AST.
+      </p>
+    </section>
+
+    <!-- 01: Тип перед именем и явные каналы ошибок -->
+    <section class="sec" aria-labelledby="s01">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Тип перед именем и явные каналы ошибок</h2>
+        <span class="sec-meta"><code>locale = "ru"</code></span>
+      </div>
+      <p class="prose">
+        В Faber тип всегда стоит перед именем, присваивание во время выполнения записывается знаком
+        <code>←</code>, а функция, которая может завершиться с ошибкой, объявляет отдельный канал ошибок
+        с помощью <code>⇥</code>. Вызывающая сторона подставляет резервное значение через <code>⊥</code>,
+        а целочисленное деление всегда округляется вниз по математическим правилам (<code>-7 / 2 ≡ -4</code>).
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>01-basics.fab</code> (ru)</span>
+          <span class="code-caption">$ faber run 01-basics.fab → частное = 5 · резерв = -1 · округление вниз = -4</span>
+        </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"ru"</span>
+
++++ faber
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">пусть</span> консоль
+
+<span class="tok-kw">функция</span> разделить(<span class="tok-ty">целое</span> делимое, <span class="tok-ty">целое</span> делитель) <span class="tok-op">→</span> <span class="tok-ty">целое</span> <span class="tok-op">⇥</span> <span class="tok-ty">текст</span> {
+    <span class="tok-kw">если</span> делитель <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> <span class="tok-kw">брось</span> <span class="tok-str">"деление на ноль"</span>
+    <span class="tok-kw">верни</span> делимое / делитель
+}
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-ty">целое</span> частное <span class="tok-op">←</span> разделить(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">целое</span> резерв <span class="tok-op">←</span> разделить(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
+    консоль.out <span class="tok-op">⇇</span> <span class="tok-str">"частное = § · резерв = § · округление вниз = §\n"</span>(частное, резерв, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 02: Классы, локализованные методы и встроенные тесты -->
+    <section class="sec" aria-labelledby="s02">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Классы, локализованные методы и встроенные тесты</h2>
+        <span class="sec-meta"><code>faber test</code></span>
+      </div>
+      <p class="prose">
+        Классы, пользовательские методы, встроенные методы коллекций (<code>допиши</code>, <code>длина</code>,
+        <code>отсортированный</code>, <code>сумма</code>), а также <code>опиши</code> / <code>тест</code> /
+        <code>утверди</code> полностью пишутся по-русски. Команда <code>faber test</code> компилирует и
+        запускает их за миллисекунды через Cranelift JIT.
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>02-tests.fab</code> (ru)</span>
+          <span class="code-caption">$ faber test 02-tests.fab → 2 passed; 0 failed</span>
+        </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"ru"</span>
+
++++ faber
+<span class="tok-kw">класс</span> Границы {
+    <span class="tok-kw">пусть</span> <span class="tok-ty">целое</span> нижняя
+    <span class="tok-kw">пусть</span> <span class="tok-ty">целое</span> верхняя
+
+    <span class="tok-kw">функция</span> ограничить(<span class="tok-ty">целое</span> значение) <span class="tok-op">→</span> <span class="tok-ty">целое</span> {
+        <span class="tok-kw">если</span> значение <span class="tok-op">≺</span> <span class="tok-kw">сам</span>.нижняя <span class="tok-kw">тогда</span> <span class="tok-kw">верни</span> <span class="tok-kw">сам</span>.нижняя
+        <span class="tok-kw">если</span> значение <span class="tok-op">≻</span> <span class="tok-kw">сам</span>.верхняя <span class="tok-kw">тогда</span> <span class="tok-kw">верни</span> <span class="tok-kw">сам</span>.верхняя
+        <span class="tok-kw">верни</span> значение
+    }
+}
+
+<span class="tok-kw">опиши</span> <span class="tok-str">"границы и методы списка"</span> {
+    <span class="tok-kw">тест</span> <span class="tok-str">"ограничивает значения заданным диапазоном"</span> {
+        <span class="tok-kw">пусть</span> Границы диапазон <span class="tok-op">←</span> Границы { нижняя <span class="tok-op">←</span> <span class="tok-num">0</span>, верхняя <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">утверди</span> диапазон.ограничить(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">утверди</span> диапазон.ограничить(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">утверди</span> диапазон.ограничить(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+    }
+
+    <span class="tok-kw">тест</span> <span class="tok-str">"сортирует и суммирует изменяемый список"</span> {
+        <span class="tok-kw">изменяемый</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">целое</span>&gt; баллы <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        баллы.допиши(<span class="tok-num">1</span>)
+        <span class="tok-kw">утверди</span> баллы.длина() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">утверди</span> баллы.отсортированный().сумма() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+    }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 03: Вычислительное ядро GPU из единого исходного кода -->
+    <section class="sec" aria-labelledby="s03">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Вычислительное ядро GPU из единого исходного кода</h2>
+        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+      </div>
+      <p class="prose">
+        Тензоры со статической формой и вычислительные ядра — встроенные конструкции языка. Изменяемый
+        выходной буфер помечается модификатором <code>изменяемый</code> и в сигнатуре, и в месте вызова;
+        один и тот же код запускается на CPU, Apple Metal или GPU NVIDIA через <code>--device</code>.
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>03-kernel.fab</code> (ru)</span>
+          <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
+        </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"ru"</span>
+
++++ faber
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">пусть</span> консоль
+
+<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">ядро</span> аффинная_активация(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] вход, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] смещение, <span class="tok-kw">изменяемый</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] выход, <span class="tok-ty">f32</span> масштаб) <span class="tok-op">→</span> <span class="tok-ty">пустота</span> {
+    <span class="tok-kw">для</span> <span class="tok-kw">из</span> вход <span class="tok-kw">при</span> [индекс] <span class="tok-kw">поток</span> lane <span class="tok-kw">пусть</span> элемент {
+        <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> линейное_значение <span class="tok-op">←</span> масштаб * элемент + смещение[индекс]
+        выход[индекс] <span class="tok-op">←</span> <span class="tok-kw">когда</span> линейное_значение <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">тогда</span> линейное_значение <span class="tok-kw">иначе</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">начало</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] вход <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] смещение <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">изменяемый</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] выход <span class="tok-op">←</span> <span class="tok-kw">пусто</span>
+    аффинная_активация(вход, смещение, <span class="tok-kw">изменяемый</span> выход, <span class="tok-num">2.0</span>)
+    консоль.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(выход.flatten())
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 04: Попробуйте Faber по-русски -->
+    <section class="sec" aria-labelledby="s04">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Попробуйте Faber по-русски</h2>
+        <a class="sec-meta" href="/start/">Установить Faber →</a>
+      </div>
+      <p class="prose">
+        Пакет локали <code>ru</code> уже встроен в бинарный файл компилятора — ничего дополнительно
+        скачивать не нужно. Преобразуйте любой существующий файл на русский, запросите диагностику на
+        <code>ru</code> или прочитайте <a href="/language/">обзор языка</a> и
+        <a href="/papers/04-sealed-locales/">Статью 04: Закрытые локали</a> (на английском).
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title">Команды CLI</span>
+          <span class="code-caption">Проверка, запуск, тестирование и преобразование</span>
+        </div>
+<pre class="code-pre"><code>$ faber check --diagnostics-locale ru 01-basics.fab
+$ faber run 01-basics.fab
+$ faber test 02-tests.fab
+$ faber convert --to ru --stdout программа.fab</code></pre>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/i18n/ru · MIT OR Apache-2.0</span>
+    <span>Locale: ru</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/i18n/">All Locales</a>
+      <a href="/language/">Language</a>
+      <a href="/start/">Get Started</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

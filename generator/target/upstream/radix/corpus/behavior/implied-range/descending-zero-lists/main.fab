@@ -1,0 +1,44 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let int below ← -3
+    let int zero ← 0
+    print "implied"
+
+    for exclusive below let i { print i }
+
+    for inclusive below let i { print i }
+
+    for exclusive zero let i { print i }
+
+    for inclusive zero let i { print i }
+
+    print "descending"
+
+    for range 0 ‥ -3 let i { print i }
+
+    for range 10 … 0 step 5 let i { print i }
+
+    print "lists"
+    let list<int> left ← [0, 2, 4]
+    let list<int> right ← [10, 5, 0]
+
+    for from left with right at [index] let i with j { print index, i, j }
+}
+
++++ text stdout
+implied
+0
+descending
+0
+-1
+-2
+10
+5
+0
+lists
+0 0 10
+1 2 5
+2 4 0

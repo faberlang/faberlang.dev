@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_range_is_the_second_argument_of_list"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    mut list<int, size 4 ‥ 8> a ← [1, 2, 3, 4]
+    mut list<int, size 1 … ∞> b ← [1]
+    let list<int, size 2 … 2> c ← [1, 2]
+    print a
+    print b
+    print c
+}

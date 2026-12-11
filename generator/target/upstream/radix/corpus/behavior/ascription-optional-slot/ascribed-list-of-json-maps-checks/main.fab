@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascription_optional_slot_test.rs::ascribed_list_of_json_maps_checks"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit _ l ← [{ "a": 1 }] ∷ lista<tabula<textus, numerus>>
+    nota l
+}

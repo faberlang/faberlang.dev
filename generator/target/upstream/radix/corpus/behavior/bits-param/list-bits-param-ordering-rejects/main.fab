@@ -1,0 +1,9 @@
++++ toml
+origin = "issue-2550"
+locale = "en"
+diagnostics = ["SEM011:lista_bits_whole_equality_only"]
+
++++ faber
+fn f<bits B>(list<B> a, list<B> b) → bool {
+    return a ≺ b
+}

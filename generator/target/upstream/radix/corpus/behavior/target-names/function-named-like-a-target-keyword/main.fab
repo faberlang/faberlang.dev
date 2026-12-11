@@ -1,0 +1,30 @@
++++ toml
+origin = "crates/radix-hir-ts/src/module_test.rs::module_export_names_match_sanitized_declarations"
+locale = "en"
+
++++ faber
+# Declarations named like reserved words of the target language (`void`,
+# `delete`, `typeof`) keep their source spelling for callers: the
+# call sites and the declarations agree whatever the target renames.
+fn void() → int {
+    return 1
+}
+
+fn delete(int n) → int {
+    return n + 2
+}
+
+fn typeof(int n) → int {
+    return n * 3
+}
+
+main {
+    print void()
+    print delete(10)
+    print typeof(4)
+}
+
++++ text stdout
+1
+12
+12

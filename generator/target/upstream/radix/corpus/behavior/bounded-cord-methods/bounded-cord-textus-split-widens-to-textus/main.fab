@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/mir/bounded_cord_methods_test.rs::bounded_cord_textus_split_widens_to_textus"
+locale = "la"
+
++++ faber
+incipit {
+    sit textus<magnitudo 8> s ← "a,b" ↦ textus<magnitudo 8>
+    nota s.divide(",").longitudo()
+}
+
++++ text stdout
+2

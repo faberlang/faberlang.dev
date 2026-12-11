@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/resolve_test.rs::allows_qualified_variant_expression_from_owning_enum"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+ordo A {
+    One
+}
+
+incipit {
+    nota A.One
+}

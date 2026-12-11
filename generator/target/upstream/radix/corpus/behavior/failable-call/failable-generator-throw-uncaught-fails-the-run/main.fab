@@ -1,0 +1,22 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::cede_cursor_tests::failable_generator_throw_uncaught_fails_the_run"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "error: nulla"
+
++++ faber
+functio g() fiunt → numerus ⇥ textus {
+    nota "produco 0"
+    cede 0
+    nota "produco 1"
+    cede 1
+    iace "nulla"
+}
+
+incipit {
+    itera ex g() sit n {
+        nota "consumo §"(n)
+    }
+}

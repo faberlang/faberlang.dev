@@ -1,0 +1,7 @@
+fn inveni(list<int> items, int target) → int ∪ none {
+    for from items let item {
+        if item ≡ target then return item
+    }
+
+    return null
+}

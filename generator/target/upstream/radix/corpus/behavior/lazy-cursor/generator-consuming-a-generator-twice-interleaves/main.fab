@@ -1,0 +1,31 @@
++++ toml
+origin = "crates/radix-hir-c/src/generator_test.rs::generator_consuming_a_generator_twice_interleaves"
+locale = "en"
+
++++ faber
+fn pair() generator → int {
+    yield 1
+    yield 2
+}
+
+fn twice() generator → int {
+    for from pair() let n {
+        yield n
+    }
+
+    for from pair() let n {
+        yield n + 10
+    }
+}
+
+main {
+    for from twice() let n {
+        print n
+    }
+}
+
++++ text stdout
+1
+2
+11
+12

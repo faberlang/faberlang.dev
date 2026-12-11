@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/itera_element_test.rs::itera_ex_bivalens_rejects_as_not_iterable"
+locale = "la"
+diagnostics = ["SEM010:itera_source_not_iterable"]
+
++++ faber
+functio f(bivalens b) → vacuum {
+    itera ex b sit n {
+        nota n
+    }
+}

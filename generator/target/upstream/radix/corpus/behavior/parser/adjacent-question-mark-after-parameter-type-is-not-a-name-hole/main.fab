@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::adjacent_question_mark_after_parameter_type_is_not_a_name_hole"
+locale = "la"
+diagnostics = ["PARSE040:nullable_type_suffix_retired"]
+
++++ faber
+functio find(numerus?) → vacuum {
+}

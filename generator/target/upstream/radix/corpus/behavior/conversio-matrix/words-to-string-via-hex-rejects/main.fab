@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:conversio_via_target_takes_no_hint"]
+
++++ faber
+fn bad(w1 x) → string {
+    return x ↦ string via hex
+}

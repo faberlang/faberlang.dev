@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/iuncta_hole_test.rs::tuple_element_hole_solves_from_callee_return_witness"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio make_pair() → iuncta<f32, numerus> {
+    redde iuncta<f32, numerus> [1.0, 2]
+}
+
+incipit {
+    sit iuncta<f32, _> pair ← make_pair()
+    nota pair[1] + 0
+}

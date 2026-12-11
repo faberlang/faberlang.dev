@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::import_invalid_visibility_rejected"
+locale = "la"
+diagnostics = ["PARSE050:invalid_import_visibility"]
+
++++ faber
+importa { ex = "norma:chorda", visibilitas = aliena }

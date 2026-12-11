@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::mir_modular_word_shift_left_by_width_is_zero"
+locale = "la"
+
++++ faber
+incipit {
+    sit modulus<u32> one ← 1
+    sit modulus<u32> shifted ← one ⇐ 32
+    nota shifted
+}
+
++++ text stdout
+0

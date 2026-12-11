@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-module/src/mir/list_window_test.rs::list_window_copies_the_range_for_numerus_textus_and_bits"
+locale = "la"
+
++++ faber
+incipit {
+    sit lista<numerus> xs ← [10, 11, 12, 13, 14]
+    nota xs[1 ‥ 4]
+    nota xs[1 … 3]
+    sit lista<textus> ts ← ["a", "b", "c"]
+    nota ts[0 ‥ 2]
+    sit lista<b8> bs ← [222, 173, 190, 239]
+    nota bs[1 ‥ 3]
+}
+
++++ text stdout
+[11, 12, 13]
+[11, 12, 13]
+["a", "b"]
+[0xad, 0xbe]

@@ -1,0 +1,6 @@
++++ toml
+locale = "en"
+diagnostics = ["PARSE001:expected_identifier"]
+
++++ faber
+fn use_heap(Heap<int, via ∑> x) → void {}

@@ -1,0 +1,55 @@
+# =============================================================================
+# reducta via prima — total first-match selection over a tensor or matrix
+# =============================================================================
+#
+# What this teaches:
+#   • `prima` joins the reduction operators beside summa, factum, maxima,
+#     minima, argmaxima, argminima, omnia, quilibet and numeratio; the body is
+#     the predicate, exactly as for numeratio, quilibet and omnia
+#   • `T ∪ nihil` — no match and an empty source give `nihil`, never an error;
+#     the result is optional even over a statically non-empty source
+#   • total evaluation — the predicate runs for EVERY element, the ones after
+#     the first match included; selection is first-live in row-major order,
+#     never an early exit
+#   • a predicate error rides the error channel and is never turned into `nihil`
+#
+# Common mistakes:
+#   • `reducta via prima` over a `lista` — a reduction source is a tensor or
+#     matrix
+#   • expecting an index — the result is the element
+#   • expecting early exit — the predicate still runs after the first match
+#
+# See also: reducta, nihil, numeratio, quilibet, omnia
+# =============================================================================
+
+# First-live — with matches at 5.0 and 3.0, the FIRST live element wins.
+fn elige(tf32[3] xs) → float ∪ none {
+    return reduce via first from xs let x ∴ x ≻ 2.0
+}
+
+# No-match — no live element yields `nihil`, never an error.
+fn elige_nullum(tf32[2] xs) → float ∪ none {
+    return reduce via first from xs let x ∴ x ≻ 9.0
+}
+
+# Empty source — a statically zero-extent tensor yields `nihil`.
+fn elige_vacuum(tf32[0] xs) → float ∪ none {
+    return reduce via first from xs let x ∴ x ≻ 0.0
+}
+
+# Matrix — row-major order; `apud [i, j]` binds the coordinates.
+fn elige_cellam(tf32[2, 2] m) → float ∪ none {
+    return reduce via first from m at [i, j] let x ∴ x ≻ 1.0
+}
+
+main {
+    let tf32[3] xs ← [1.0, 5.0, 3.0] ↦ tensor<f32, [3]>
+    print elige(xs)
+    let tf32[2] ys ← [1.0, 2.0] ↦ tensor<f32, [2]>
+    print elige_nullum(ys)
+    let tf32[0] vacua_tensor ← empty
+    print elige_vacuum(vacua_tensor)
+    let list<f32> flat ← [0.5, 2.0, 3.0, 4.0]
+    let tf32[2, 2] m ← flat ↦ tensor<f32, [2, 2]>
+    print elige_cellam(m)
+}

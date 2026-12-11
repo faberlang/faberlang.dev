@@ -1,0 +1,10 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM011:softmax_policy_invalid"]
+
++++ faber
+main {
+    let list<f32> flat ← [0.0, 0.0]
+    let tensor<f32, [2]> x ← flat ↦ tensor<f32, [2]>
+    print x.softmax<via half>()
+}

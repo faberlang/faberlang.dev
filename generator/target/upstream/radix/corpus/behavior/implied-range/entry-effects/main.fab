@@ -1,0 +1,51 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bound(mut int calls, int value) → int {
+    calls ← calls + 1
+    return value
+}
+
+fn stride(mut int calls) → int {
+    calls ← calls + 1
+    return 2
+}
+
+main {
+    mut int calls ← 0
+
+    for exclusive bound(mut calls, -3) step stride(mut calls) let i {
+        print i
+    }
+
+    print calls
+
+    for inclusive bound(mut calls, 0) step stride(mut calls) let i {
+        print i
+    }
+
+    print calls
+
+    for range 3 … 0 step 2 let i {
+        print i
+    }
+
+    print reduce via sum exclusive bound(mut calls, -3) step stride(mut calls)
+    print calls
+    print reduce via sum inclusive bound(mut calls, 0) step stride(mut calls) let i {
+        return i + 1
+    }
+    print calls
+}
+
++++ text stdout
+2
+0
+4
+3
+1
+0
+6
+1
+8

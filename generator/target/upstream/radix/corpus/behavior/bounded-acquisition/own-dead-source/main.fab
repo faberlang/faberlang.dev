@@ -1,0 +1,13 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let list<int, size 4> source ← [1, 2]
+    mut list<int, size 4> moved ← own source
+    moved[0] ← 3
+    print moved
+}
+
++++ text stdout
+[3, 2]

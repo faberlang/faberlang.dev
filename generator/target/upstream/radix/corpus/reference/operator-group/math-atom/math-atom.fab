@@ -1,0 +1,69 @@
++++ toml
+term = "π"
+explains = ["π"]
+kind = "operator-group"
+grammar = ["fab_file", "program", "statement", "statement_core", "block_stmt", "type_annotation", "owned_type", "base_type", "incipit_stmt", "literal", "unary_expr", "additive_expr", "multiplicative_expr", "expression", "nota_stmt"]
+category = "arithmetic"
+summary = "The math constant π: an exact real that rounds once into the width that stores it."
+syntax = "π"
+related = ["∞"]
+locale = "en"
+
++++ faber
+# =============================================================================
+# π — The math constant π
+# =============================================================================
+#
+# What this teaches:
+#   • `π` is a literal atom, the exact real number, not an f64 value
+#   • Each store rounds the atom once into its own width: an `f32` gets the
+#     nearest `f32` to π, not π rounded to `f64` and then to `f32`, and a
+#     `d64` gets eight decimal places, rounded half to even
+#   • With no expected type the atom is an `f64`
+#   • `ℯ` is an identifier normalized to `e`; use `exp` for exponentials
+#
+# Common mistakes:
+#   • `2πr` — there is no implicit multiplication; write `2.0 * π * r`
+#   • `math.PI()` inside a kernel — the atom is legal everywhere a literal is
+#
+# See also: math-word, fractus-trig, ∞
+# =============================================================================
+
+main {
+    print π
+
+    let f32 narrow_pi ← π
+    print narrow_pi
+
+    let d64 decimal_pi ← π
+    print decimal_pi
+
+    let f64 r ← 2.0
+    print 2.0 * π * r
+    print -π
+
+    let f64 ℯ ← 5.0
+    print e + 1.0
+    let f64 expected ← 2.718281828459045
+    let f64 x ← 1.0
+    let f64 literal_exp ← exp 1.0
+    let f64 prefix_exp ← exp x
+    let f64 method_exp ← x.exp()
+    let f64 literal_error ← literal_exp - expected
+    print literal_error.abs() ≺ 0.000000000001
+    let f64 prefix_error ← prefix_exp - expected
+    print prefix_error.abs() ≺ 0.000000000001
+    let f64 method_error ← method_exp - expected
+    print method_error.abs() ≺ 0.000000000001
+}
+
++++ text stdout
+3.141592653589793
+3.1415927
+3.14159265
+12.566370614359172
+-3.141592653589793
+6.0
+true
+true
+true

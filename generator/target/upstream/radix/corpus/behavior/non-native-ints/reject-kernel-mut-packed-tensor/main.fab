@@ -1,0 +1,12 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM008:nucleum_packed_tensor_write_unsupported"]
+
+[case.expect]
+check_only = true
+
++++ faber
+kernel bad(mut tensor<u6, [4]> out, u32 idx) → void {
+    let u6 v ← 1
+    out[[idx]] ← v
+}

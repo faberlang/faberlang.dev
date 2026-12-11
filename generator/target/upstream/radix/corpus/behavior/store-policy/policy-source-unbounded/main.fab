@@ -1,0 +1,22 @@
++++ toml
+locale = "la"
+
++++ faber
+incipit {
+    varia saturatus<u16> clamped ← 300
+    varia modulus<u16> wrapped ← 400
+    sit inf a ← clamped
+    sit inf b ← wrapped
+    sit inf c ← clamped + 0
+    sit inf d ← wrapped + 0
+    nota a
+    nota b
+    nota c
+    nota d
+}
+
++++ text stdout
+300
+400
+300
+400

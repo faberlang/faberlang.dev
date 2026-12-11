@@ -1,0 +1,6 @@
+main {
+    let list<int> a ← [1, 2, 3]
+    let list<int> b ← [4, 5, 6]
+    let _ combined ← [spread a, spread b]
+    let _ headed ← [0, spread a, 99]
+}

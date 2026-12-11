@@ -1,0 +1,27 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/range_step_test.rs::descending_range_with_positive_step_counts_down"
+locale = "en"
+
++++ faber
+main {
+    for range 10 ‥ 0 step 2 let i {
+        print i
+    }
+
+    print "-"
+
+    for range 10 … 0 step 5 let j {
+        print j
+    }
+}
+
++++ text stdout
+10
+8
+6
+4
+2
+-
+10
+5
+0

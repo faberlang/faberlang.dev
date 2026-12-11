@@ -1,0 +1,4 @@
+main {
+    let int user_id ← 42
+    let _ query ← `select * from users where id = §`(user_id)
+}

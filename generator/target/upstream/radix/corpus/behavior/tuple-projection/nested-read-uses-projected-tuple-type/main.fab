@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-mir-wasm/src/operand_test.rs::tuple_reads_use_the_shared_projection_offset_and_field_type"
+locale = "en"
+
++++ faber
+fn select(tuple<tuple<int, bool>, int> values) → bool {
+    return values[0][1]
+}
+
+main {
+    print select(tuple<tuple<int, bool>, int> [tuple<int, bool> [42, true], 7])
+}
+
++++ text stdout
+true

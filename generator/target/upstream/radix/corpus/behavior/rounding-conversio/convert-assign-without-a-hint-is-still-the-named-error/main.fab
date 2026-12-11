@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/rounding_conversio_test.rs::convert_assign_without_a_hint_is_still_the_named_error"
+locale = "la"
+diagnostics = ["SEM016:float_to_integer_requires_rounding"]
+
++++ faber
+functio r(f64 x) → i32 { sit i32 a ↤ x ⊥ 0 redde a }

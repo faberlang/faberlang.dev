@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-hir-ts/src/module_test.rs::modular_namespace_is_reserved_without_changing_source_text"
+locale = "en"
+
++++ faber
+# A binding named `modulus` beside a modular word: the user's name and the
+# target's modular-arithmetic namespace stay apart.
+main {
+    let int modulus ← 7
+    let wrapping<u8> word ← 250
+    let wrapping<u8> sum ← word + 10
+    print modulus
+    print sum
+    print modulus * 2
+}
+
++++ text stdout
+7
+4
+14

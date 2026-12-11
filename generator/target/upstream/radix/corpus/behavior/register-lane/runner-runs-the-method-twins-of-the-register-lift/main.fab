@@ -1,0 +1,24 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_runs_the_method_twins_of_the_register_lift"
+locale = "la"
+
++++ faber
+incipit {
+    sit vector<f32, magnitudo 3> a ← [1.0, 5.0, 3.0] ↦ vector<f32, magnitudo 3>
+    sit f32 s ← 2.0
+    nota a.multiplicata(s)
+    nota a.maximus(s)
+    nota a.minimus(a.multiplicata(s))
+    sit matrix<f32, [2, 2]> m ← [[1.0, 5.0], [3.0, 4.0]] ↦ matrix<f32, [2, 2]>
+    nota m.maximus(s)
+    nota m.minimus(m.addita(m))
+}
+
++++ text stdout
+[2.0, 10.0, 6.0]
+[2.0, 5.0, 3.0]
+[1.0, 5.0, 3.0]
+[[2.0, 5.0], [3.0, 4.0]]
+[[1.0, 5.0], [3.0, 4.0]]
+
++++ text stderr

@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/lege_read_test.rs::read_read_line_yields_one_line_at_a_time"
+locale = "la"
+
++++ faber
+incipit {
+    sit textus ∪ nihil a ← lineam
+    sit textus ∪ nihil b ← lineam
+    nota a
+    nota b
+}
+
++++ text stdin
+one
+two
+
++++ text stdout
+one
+two

@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/return_path_test.rs::accepts_expression_bodied_closure_without_redde"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit _ summa ← (numerus a, numerus b) → numerus ∴ a + b
+    nota summa(2, 3)
+}

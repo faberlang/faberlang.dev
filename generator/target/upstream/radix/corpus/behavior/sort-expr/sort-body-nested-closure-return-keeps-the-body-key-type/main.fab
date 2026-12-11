@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-module/src/mir/sort_expr_test.rs::sort_body_nested_closure_return_keeps_the_body_key_type"
+locale = "la"
+
++++ faber
+incipit {
+    sit lista<textus> dump ← ["s"]
+    sit lista<numerus> xs ← [3, 1, 2]
+    nota ordinata via ascendens ex xs sit x {
+        redde x
+        nota clausura → textus {
+            redde "sneak"
+        }()
+    }
+}
+
++++ text stdout
+[1, 2, 3]

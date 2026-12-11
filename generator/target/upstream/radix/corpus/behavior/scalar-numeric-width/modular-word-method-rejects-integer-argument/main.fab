@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/scalar_numeric_width_test.rs::modular_word_method_rejects_integer_argument"
+locale = "la"
+diagnostics = ["SEM011:modular_word_family_mismatch"]
+
++++ faber
+incipit {
+    sit modulus<u32> word ← 4294967295
+    sit u32 checked ← 1
+    nota word.addita(checked)
+}

@@ -1,0 +1,17 @@
++++ toml
+locale = "en"
+
++++ faber
+fn next(mut int count) → int {
+    count ← count + 1
+    return count
+}
+
+main {
+    mut int count ← 0
+    let [?, middle, ?] ← [next(mut count), next(mut count), next(mut count)]
+    print middle, count
+}
+
++++ text stdout
+2 3
