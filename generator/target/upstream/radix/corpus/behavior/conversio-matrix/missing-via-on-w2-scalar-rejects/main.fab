@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:bits_via_clause_required"]
-
-+++ faber
-fn bad(w2 x) → u64 {
-    return x ↦ u64
-}

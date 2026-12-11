@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/regex_conversio_failable_test.rs::recovery_slot_stays_rejected"
-locale = "la"
-diagnostics = ["SEM016:regex_recovery_unsupported"]
-
-+++ faber
-incipit { sit textus p ← "a"
-    sit _ r ← p ↦ regex ⊥ p ↦ regex }

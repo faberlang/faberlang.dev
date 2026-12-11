@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/bits_same_width_conversio_test.rs::signed_and_float_conversions_refuse_a_via_clause"
-locale = "la"
-diagnostics = ["SEM016:bits_via_clause_not_allowed"]
-
-+++ faber
-functio f(b8 a) → i8 { redde a ↦ i8 via le }

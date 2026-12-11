@@ -1,8 +1,0 @@
-+++ toml
-origin = "lowercase transpose lookalike"
-diagnostics = ["LEX004:homoglyph_did_you_mean"]
-
-+++ faber
-fn rejected(tensor<f32, [2, 3]> value) → tensor<f32, [3, 2]> {
-    return valueᵗ
-}

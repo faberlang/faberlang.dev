@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_bare_vector_lane_count_is_retired_by_name"
-locale = "en"
-diagnostics = ["SEM008:vector_width_needs_size"]
-
-+++ faber
-fn take<size N>(vector<f32, N + 1> v) → int { return 0 }
-main { print 1 }

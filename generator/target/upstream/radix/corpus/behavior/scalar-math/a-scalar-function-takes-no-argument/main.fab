@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/scalar_math_test.rs::a_scalar_function_takes_no_argument"
-locale = "la"
-diagnostics = ["SEM004:unknown_method"]
-
-+++ faber
-functio lifted(f32 x) → f32 {
-    redde x.sqrt(2.0)
-}

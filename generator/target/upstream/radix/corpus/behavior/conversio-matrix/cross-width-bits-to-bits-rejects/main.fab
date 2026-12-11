@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:bits_conversion_width_mismatch"]
-
-+++ faber
-fn bad(b8 x) → b16 {
-    return x ↦ b16
-}

@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/union_conversio_test.rs::user_row_cannot_shadow_a_seeded_builtin_row"
-locale = "la"
-diagnostics = ["SEM008:conversio_registry_builtin_shadow"]
-
-+++ faber
-@ conversio
-functio f(textus s) → lista<b8> { redde s ↦ lista<b8> }

@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/glyph_binary_test.rs::glyph_dot_rank1_tensor_rejects"
-locale = "la"
-diagnostics = ["SEM010:matmul_receiver_rank_must_be_two"]
-
-+++ faber
-functio dot(tensor<f32, [3]> a, tensor<f32, [3]> b) → f32 {
-    redde a ⋅ b
-}

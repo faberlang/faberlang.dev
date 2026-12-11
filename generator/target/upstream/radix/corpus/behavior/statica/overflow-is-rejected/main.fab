@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/statica_test.rs::overflow_is_rejected"
-locale = "la"
-diagnostics = ["SEM060:constant_arithmetic_overflow"]
-
-+++ faber
-fixum numerus MAX = 9223372036854775807
-fixum numerus N = MAX + 1

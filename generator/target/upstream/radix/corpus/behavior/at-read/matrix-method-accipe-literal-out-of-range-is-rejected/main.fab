@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/at_read_test.rs::matrix_method_accipe_literal_out_of_range_is_rejected"
-locale = "la"
-diagnostics = ["SEM011:index_provably_out_of_bounds"]
-
-+++ faber
-functio f(matrix<f32, [2, 2]> m) → f32 ∪ nihil { redde m.accipe([2, 0]) }

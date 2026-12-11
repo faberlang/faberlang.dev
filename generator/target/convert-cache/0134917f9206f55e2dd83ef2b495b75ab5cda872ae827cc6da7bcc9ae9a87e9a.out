@@ -1,8 +1,0 @@
-@ cli { name = "echo" }
-@ description "Prints text"
-@ operand { rest = true, type = string, binding = words }
-main args args {
-    for from args.words let word {
-        print word
-    }
-}

@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_zero_based_range_accepts_each_literal_length_through_its_maximum"
-locale = "en"
-diagnostics = ["SEM010:incompatible_tensor_index"]
-
-+++ faber
-main { let list<int, size 0…3> too_many ← [1, 2, 3, 4]
- print too_many }

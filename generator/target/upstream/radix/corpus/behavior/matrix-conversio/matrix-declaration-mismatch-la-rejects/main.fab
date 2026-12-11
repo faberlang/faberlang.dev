@@ -1,8 +1,0 @@
-+++ toml
-locale = "la"
-diagnostics = ["SEM016:matrix_conversion_shape_mismatch"]
-
-+++ faber
-functio convert(matrix<i32, [2, 2]> a) {
-    sit matrix<f32, [2, 3]> x ↤ a
-}

@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/bounded_lista_test.rs::explicit_bounded_list_literal_uses_capacity_as_its_maximum"
-locale = "la"
-diagnostics = ["SEM010:incompatible_tensor_index"]
-
-+++ faber
-incipit { sit lista<numerus, magnitudo 3> xs ← [1, 2, 3, 4] }

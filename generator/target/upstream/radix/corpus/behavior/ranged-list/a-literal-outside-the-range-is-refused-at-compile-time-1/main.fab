@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_literal_outside_the_range_is_refused_at_compile_time"
-locale = "en"
-diagnostics = ["SEM011:ranged_list_length_out_of_range"]
-
-+++ faber
-main { let list<int, size 2‥5> a ← [1]
- print a }

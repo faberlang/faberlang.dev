@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/at_read_test.rs::at_read_lista_without_a_handler_is_rejected"
-locale = "la"
-diagnostics = ["SEM011:failable_call_requires_handler"]
-
-+++ faber
-functio f(lista<numerus> xs) → numerus {
-    redde xs.apud(1)
-}

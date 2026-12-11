@@ -1,7 +1,0 @@
-+++ toml
-locale = "la"
-diagnostics = ["SEM008:policy_hole_requires_via"]
-
-+++ faber
-functio tag<via V>(numerus x) → numerus { redde x }
-incipit { sit numerus y ← tag<_>(7) }

@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/conditional_narrowing_test.rs::wrong_type_test_does_not_narrow_to_the_return_type"
-locale = "la"
-diagnostics = ["SEM010:return_type_mismatch"]
-
-+++ faber
-functio f(numerus ∪ textus r) → numerus { redde r est textus ✓ r ✗ 0 }

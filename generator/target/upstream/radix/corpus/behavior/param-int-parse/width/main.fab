@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-grammar = ["param_int_type"]
-diagnostics = ["SEM002:unknown_type"]
-
-+++ faber
-# Transitional rejection: rewrite once integer widths lower in part 2.
-fn use_width(signed[8] value) {}

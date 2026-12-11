@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/reduction_test.rs::axis_reduction_run_time_axis_is_named"
-locale = "la"
-diagnostics = ["SEM010:axis_reduction_not_constant"]
-
-+++ faber
-
-functio bad(tensor<f32, [2, 3]> g, numerus a) → tensor<f32, [2]> { redde g.summa(axis a) }

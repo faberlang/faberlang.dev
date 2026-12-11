@@ -1,9 +1,0 @@
-+++ toml
-locale = "la"
-diagnostics = ["SEM008:radix_typus_bounded_param"]
-
-+++ faber
-@ radix typus B in b32 b64
-functio keep<bits B>(B value) → B {
-    redde value
-}

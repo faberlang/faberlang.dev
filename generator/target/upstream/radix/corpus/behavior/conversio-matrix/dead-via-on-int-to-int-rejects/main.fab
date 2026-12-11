@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:conversio_via_target_takes_no_hint"]
-
-+++ faber
-fn bad(i32 x) → u32 {
-    return x ↦ u32 via le
-}

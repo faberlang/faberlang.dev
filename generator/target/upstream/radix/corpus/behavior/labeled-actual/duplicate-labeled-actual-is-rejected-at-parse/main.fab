@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-parser/src/expr_test.rs::duplicate_labeled_actual_is_rejected_at_parse"
-locale = "la"
-diagnostics = ["PARSE001:duplicate_tuple_element_label"]
-
-+++ faber
-sit _ out ← "§{greet}"(greet: "a", greet: "b")

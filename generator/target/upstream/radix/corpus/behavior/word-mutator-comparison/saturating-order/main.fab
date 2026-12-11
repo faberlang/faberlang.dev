@@ -1,9 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM011:numeric_operands_required"]
-
-+++ faber
-fn bad_cmp() → bool ⇥ string {
-    mut saturating<u8> a ← 10
-    return a.shift_left(1) ≺ a
-}

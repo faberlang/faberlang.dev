@@ -1,7 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM008:policy_hole_requires_via"]
-
-+++ faber
-class Box<via V> { mut int value }
-fn use_box(Box<_> box) → int { return 0 }

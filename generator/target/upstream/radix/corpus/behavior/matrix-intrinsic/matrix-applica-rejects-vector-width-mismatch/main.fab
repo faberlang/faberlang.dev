@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/matrix_intrinsic_test.rs::matrix_applica_rejects_vector_width_mismatch"
-locale = "la"
-diagnostics = ["SEM010:argument_type_mismatch"]
-
-+++ faber
-functio apply(matrix<f32, [2, 2]> m, vector<f32, magnitudo 3> v) → vector<f32, magnitudo 2> {
-    redde m.applica(v)
-}

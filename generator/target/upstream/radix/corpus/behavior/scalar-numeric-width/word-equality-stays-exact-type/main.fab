@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/semantic/passes/typecheck/scalar_numeric_width_test.rs::word_equality_stays_exact_type"
-locale = "la"
-diagnostics = ["SEM010:equality_exact_types_required"]
-
-+++ faber
-functio same(modulus<u8> a, numerus n) → bivalens {
-    redde a ≡ n
-}

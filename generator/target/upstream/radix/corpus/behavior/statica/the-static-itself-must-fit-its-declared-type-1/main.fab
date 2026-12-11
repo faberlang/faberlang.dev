@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/statica_test.rs::the_static_itself_must_fit_its_declared_type"
-locale = "la"
-diagnostics = ["SEM060:constant_arithmetic_overflow"]
-
-+++ faber
-fixum u8 A = 200
-fixum u8 B = A + 100

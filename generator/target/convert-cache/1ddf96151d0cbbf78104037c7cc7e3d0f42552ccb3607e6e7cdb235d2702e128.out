@@ -1,7 +1,0 @@
-main {
-    let b8 flags ← 240 ∷ b8
-    let b8 low ← flags ⇒ 4
-    let b8 both ← flags ∨ low
-    let u8 count ← both ↦ u8
-    print both, count
-}

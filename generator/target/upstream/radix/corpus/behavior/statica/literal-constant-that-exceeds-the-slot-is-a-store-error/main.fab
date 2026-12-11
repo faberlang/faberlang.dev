@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/statica_test.rs::literal_constant_that_exceeds_the_slot_is_a_store_error"
-locale = "la"
-diagnostics = ["SEM010:store_constant_out_of_range"]
-
-+++ faber
-fixum numerus N = 9223372036854775807 + 1

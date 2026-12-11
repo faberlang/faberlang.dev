@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/reduction_test.rs::axis_reduction_on_a_rank_one_tensor_is_a_named_refusal"
-locale = "la"
-diagnostics = ["SEM010:axis_reduction_rank_unsupported"]
-
-+++ faber
-
-functio bad(tensor<f32, [4]> g) → f32 { redde g.summa(axis 0) }

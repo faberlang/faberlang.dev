@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-parser/src/mod_test.rs::tensor_long_form_constructor_stays_store_position_only"
-locale = "la"
-diagnostics = ["PARSE030:constructor_store_position_only"]
-
-+++ faber
-functio f(tensor<f32, [2]> t) → vacuum {}
-incipit { f(tensor<f32, [2]> {}) }

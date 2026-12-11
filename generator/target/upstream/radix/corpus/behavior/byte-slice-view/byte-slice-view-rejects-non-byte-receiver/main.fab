@@ -1,9 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM011:slice_view_requires_byte_list"]
-
-+++ faber
-main {
-    let list<int> raw ← [1, 2, 3]
-    print raw.slice<size 2>(1).length()
-}

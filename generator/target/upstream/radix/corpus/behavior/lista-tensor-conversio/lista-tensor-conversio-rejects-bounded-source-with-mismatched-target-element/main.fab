@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/lista_tensor_conversio_test.rs::lista_tensor_conversio_rejects_bounded_source_with_mismatched_target_element"
-locale = "la"
-diagnostics = ["SEM016:lista_to_tensor_element_mismatch"]
-
-+++ faber
-functio selecta(lista<numerus, magnitudo 8> src) → tensor<textus, [8]> {
-  redde src ↦ tensor<textus, [8]>
-}

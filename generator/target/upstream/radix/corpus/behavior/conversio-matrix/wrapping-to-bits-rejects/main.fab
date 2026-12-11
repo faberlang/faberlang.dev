@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:unsupported_conversio"]
-
-+++ faber
-fn bad(wrapping<u32> x) → b32 {
-    return x ↦ b32
-}

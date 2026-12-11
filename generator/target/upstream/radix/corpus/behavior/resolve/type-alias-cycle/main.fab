@@ -1,8 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/resolve_test.rs::reports_type_alias_cycle"
-locale = "la"
-diagnostics = ["SEM007:type_alias_cycle"]
-
-+++ faber
-typus A = B
- typus B = A

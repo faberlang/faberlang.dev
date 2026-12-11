@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/tensor_plus_test.rs::tensor_plus_textus_rejects"
-locale = "la"
-diagnostics = ["SEM011:string_operands_required"]
-
-+++ faber
-functio sum(tensor<f32, [2]> a, textus s) → textus {
-    redde a + s
-}

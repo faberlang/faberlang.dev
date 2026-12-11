@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/integer_range_test.rs::typed_integer_beside_float_rejects"
-locale = "la"
-diagnostics = ["SEM011:numeric_family_crossing_requires_conversio"]
-
-+++ faber
-functio f(f64 x, i64 n) → f64 {
-    redde x + n
-}

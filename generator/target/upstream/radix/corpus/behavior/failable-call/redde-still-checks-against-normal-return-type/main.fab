@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck_test.rs::redde_still_checks_against_normal_return_type"
-locale = "la"
-diagnostics = ["SEM010:return_type_mismatch"]
-
-+++ faber
-functio f() → numerus ⇥ textus { redde "bad" }

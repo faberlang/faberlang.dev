@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/lista_operator_test.rs::list_of_bits_orders_with_whole_value_equality_only"
-locale = "la"
-diagnostics = ["SEM011:lista_bits_whole_equality_only"]
-
-+++ faber
-functio ordered(lista<b8> a, lista<b8> b) → lista<bivalens> {
-    redde a ≺ b
-}

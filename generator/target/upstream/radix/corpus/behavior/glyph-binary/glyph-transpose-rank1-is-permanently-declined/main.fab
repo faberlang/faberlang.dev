@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/glyph_binary_test.rs::glyph_transpose_rank1_is_permanently_declined"
-locale = "la"
-diagnostics = ["SEM011:glyph_transpose_rank1_no_row_column_distinction"]
-
-+++ faber
-functio transpose(tensor<f32, [3]> vector) → tensor<f32, [3]> {
-    redde vector ⊺
-}

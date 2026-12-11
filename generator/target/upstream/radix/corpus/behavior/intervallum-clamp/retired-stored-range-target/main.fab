@@ -1,9 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM002:unknown_type"]
-
-+++ faber
-main {
-    let range<int> fines ← 0 ‥ 10
-    let int clamped ← 15 ↦ fines
-}

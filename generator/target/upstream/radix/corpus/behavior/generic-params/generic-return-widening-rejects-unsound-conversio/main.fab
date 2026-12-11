@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/generic_params_test.rs::generic_return_widening_rejects_unsound_conversio"
-locale = "la"
-diagnostics = ["SEM010:return_type_mismatch"]
-
-+++ faber
-functio bad<T>(T x) → T {
-    redde x ↦ textus
-}

@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/convert_test.rs::conversio_assign_untyped_destructuring_initializer_rejects"
-locale = "la"
-diagnostics = ["PARSE002:conversio_assign_requires_concrete_type"]
-
-+++ faber
-incipit {
-  fixum { field } ↤ "x"
-}

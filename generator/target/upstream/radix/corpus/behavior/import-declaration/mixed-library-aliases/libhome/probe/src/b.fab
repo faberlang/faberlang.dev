@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-
-+++ faber
-import from "probe:x" let x
-
-@ public
-fn other() → int { return x.value() }

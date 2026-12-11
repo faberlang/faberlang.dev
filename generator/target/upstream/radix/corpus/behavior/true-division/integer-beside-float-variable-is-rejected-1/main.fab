@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/true_division_test.rs::integer_beside_float_variable_is_rejected"
-locale = "la"
-diagnostics = ["SEM011:numeric_family_crossing_requires_conversio"]
-
-+++ faber
-functio p(numerus a, f64 b) → f64 { redde a ÷ b }

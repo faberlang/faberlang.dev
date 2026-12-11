@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_width_test.rs::accipe_rejects_float_index_list"
-locale = "la"
-diagnostics = ["SEM011:tensor_index_vector_integer_elements"]
-
-+++ faber
-functio bad(tf32[16] input, lista<f32> idx) → f32 {
-    redde input.accipe(idx) ⊥ 0.0
-}

@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/lista_operator_test.rs::numeric_list_remainder_takes_a_scalar_on_either_side"
-locale = "la"
-diagnostics = ["SEM011:lista_scalar_required"]
-
-+++ faber
-functio pairs(lista<numerus> a, lista<numerus> b) → lista<numerus> {
-    redde a % b
-}

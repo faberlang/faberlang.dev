@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck/lista_operator_test.rs::numeric_list_unary_minus_keeps_the_list"
-locale = "la"
-diagnostics = ["SEM011:numeric_operand_required"]
-
-+++ faber
-functio nested(lista<lista<numerus>> xs) → lista<lista<numerus>> {
-    redde -xs
-}

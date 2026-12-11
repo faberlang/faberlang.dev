@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:matrix_conversion_requires_shaped_arrow"]
-
-+++ faber
-fn convert(matrix<i32, [2, 2]> a) → matrix<f32, [2, 2]> {
-    return a ↦ matrix<f32, [2, 2]>
-}

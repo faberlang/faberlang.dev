@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:float_to_integer_requires_rounding"]
-
-+++ faber
-fn bad(f64 x) → i64 {
-    return x ↦ i64
-}

@@ -1,7 +1,0 @@
-+++ toml
-origin = "crates/radix-semantic/src/passes/typecheck_test.rs::rejects_function_value_with_mismatched_parameter_mode"
-locale = "la"
-diagnostics = ["SEM010:initializer_annotation_mismatch"]
-
-+++ faber
-functio f(de numerus x) → numerus { redde x } incipit { sit (numerus) → numerus g ← f }

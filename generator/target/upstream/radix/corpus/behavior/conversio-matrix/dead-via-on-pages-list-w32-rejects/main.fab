@@ -1,8 +1,0 @@
-+++ toml
-locale = "en"
-diagnostics = ["SEM016:bits_via_clause_not_allowed"]
-
-+++ faber
-fn bad(p1 x) → list<w32> {
-    return x ↦ list<w32> via le
-}

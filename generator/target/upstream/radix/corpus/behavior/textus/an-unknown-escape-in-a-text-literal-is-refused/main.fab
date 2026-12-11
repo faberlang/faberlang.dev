@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/mir/textus_unicode_escape_test.rs::unknown_escape_is_rejected_by_the_runner"
-locale = "en"
-diagnostics = ["LEX003:unknown_escape"]
-
-+++ faber
-main {
-    print "\q"
-}

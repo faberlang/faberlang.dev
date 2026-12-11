@@ -1,9 +1,0 @@
-+++ toml
-origin = "crates/radix-module/src/semantic/passes/typecheck/saturating_word_test.rs::saturating_word_rejects_mixed_family_arithmetic"
-locale = "la"
-diagnostics = ["SEM011:saturating_word_family_mismatch"]
-
-+++ faber
-functio mix(i32 x, saturatus<i32> y) → i32 {
-    redde x * y
-}

@@ -1,5 +1,0 @@
-main {
-    let string path ← "/etc/hosts"
-    let _ lanes ← [1.0, 2.0, 3.0, 4.0] ↦ vector<f32, [4]>
-    let _ body ← call 'solum:lege' (path) ↦ string
-}

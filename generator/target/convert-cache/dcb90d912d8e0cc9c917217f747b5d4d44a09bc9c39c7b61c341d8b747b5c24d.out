@@ -1,5 +1,0 @@
-main {
-    let tensor<f32, []> scalar ← empty
-    let tensor<int, [4]> row ← [1, 2, 3, 4] ↦ tensor<int, [4]>
-    let int ∪ none first ← row[0]
-}
