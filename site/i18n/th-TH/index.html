@@ -158,14 +158,14 @@ locale = &quot;th-TH&quot;
 +++ faber
 <span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-str">&quot;norma:console&quot;</span> <span class="tok-kw">กำหนด</span> คอนโซล
 
-<span class="tok-kw">ฟังก์ชัน</span> หาร(<span class="tok-ty">จํานวน</span> ตัวตั้ง, <span class="tok-ty">จํานวน</span> ตัวหาร) <span class="tok-op">→</span> <span class="tok-ty">จํานวน</span> <span class="tok-op">⇥</span> <span class="tok-ty">ข้อความ</span> {
+<span class="tok-kw">ฟังก์ชัน</span> หาร(<span class="tok-ty">จำนวน</span> ตัวตั้ง, <span class="tok-ty">จำนวน</span> ตัวหาร) <span class="tok-op">→</span> <span class="tok-ty">จำนวน</span> <span class="tok-op">⇥</span> <span class="tok-ty">ข้อความ</span> {
     <span class="tok-kw">ถ้า</span> ตัวหาร <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">โยน</span> <span class="tok-str">&quot;หารด้วยศูนย์&quot;</span>
     <span class="tok-kw">คืน</span> ตัวตั้ง / ตัวหาร
 }
 
 <span class="tok-kw">เริ่ม</span> {
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จํานวน</span> ผลหาร <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จํานวน</span> ค่าสำรอง <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จำนวน</span> ผลหาร <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จำนวน</span> ค่าสำรอง <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
     คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;ผลหาร = § · ค่าสำรอง = § · ปัดลง = §\n&quot;</span>(ผลหาร, ค่าสำรอง, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
 }</code></pre>
       </div>
@@ -193,10 +193,10 @@ locale = &quot;th-TH&quot;
 
 +++ faber
 <span class="tok-kw">ชนิด</span> ขอบเขต {
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จํานวน</span> ต่ำ
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จํานวน</span> สูง
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จำนวน</span> ต่ำ
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">จำนวน</span> สูง
 
-    <span class="tok-kw">ฟังก์ชัน</span> จำกัด(<span class="tok-ty">จํานวน</span> ค่า) <span class="tok-op">→</span> <span class="tok-ty">จํานวน</span> {
+    <span class="tok-kw">ฟังก์ชัน</span> จำกัด(<span class="tok-ty">จำนวน</span> ค่า) <span class="tok-op">→</span> <span class="tok-ty">จำนวน</span> {
         <span class="tok-kw">ถ้า</span> ค่า <span class="tok-op">≺</span> <span class="tok-kw">ตัวฉัน</span>.ต่ำ <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">คืน</span> <span class="tok-kw">ตัวฉัน</span>.ต่ำ
         <span class="tok-kw">ถ้า</span> ค่า <span class="tok-op">≻</span> <span class="tok-kw">ตัวฉัน</span>.สูง <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">คืน</span> <span class="tok-kw">ตัวฉัน</span>.สูง
         <span class="tok-kw">คืน</span> ค่า
@@ -212,7 +212,7 @@ locale = &quot;th-TH&quot;
     }
 
     <span class="tok-kw">ทดสอบ</span> <span class="tok-str">&quot;เรียงและหาผลรวมของรายการที่แก้ไขได้&quot;</span> {
-        <span class="tok-kw">แก้ไขได้</span> <span class="tok-ty">รายการ</span>&lt;<span class="tok-ty">จํานวน</span>&gt; คะแนน <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        <span class="tok-kw">แก้ไขได้</span> <span class="tok-ty">รายการ</span>&lt;<span class="tok-ty">จำนวน</span>&gt; คะแนน <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         คะแนน.ต่อท้าย(<span class="tok-num">1</span>)
         <span class="tok-kw">ยืนยัน</span> คะแนน.ความยาว() <span class="tok-op">≡</span> <span class="tok-num">4</span>
         <span class="tok-kw">ยืนยัน</span> คะแนน.เรียงแล้ว().ผลรวม() <span class="tok-op">≡</span> <span class="tok-num">19</span>
