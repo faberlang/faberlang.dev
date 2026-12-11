@@ -223,7 +223,7 @@ def verify_page(faber: str, page: str, snippets: list[Snippet], skipped: int, wo
         result.failures.extend(verify_snippet(faber, page, snippet, path))
     verified = " ".join(result.verified)
     missing = [mode for mode in EXEC_MODES if f"({mode})" not in verified]
-    if snippets and missing:
+    if missing:
         detail = f"page has no {', '.join(missing)} snippet"
         result.failures.append(Failure(page=page, snippet="*", step="coverage", detail=detail))
     return result
@@ -263,6 +263,10 @@ def verify(
             elif code not in live:
                 errors.append(f"locale {code!r} has no live {i18n_dir / code / 'index.html'}")
         live = {code for code in locales if code in live}
+    if not live and not errors:
+        errors.append(
+            f"no live locale pages found in {i18n_dir} (discovered via scripts/sync-i18n.py LOCALES)"
+        )
     examples = example_snippets(examples_dir) if examples_dir.is_dir() else []
     if not examples:
         errors.append(f"no *.fab examples found in {examples_dir}")

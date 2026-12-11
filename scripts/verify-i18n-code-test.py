@@ -269,6 +269,23 @@ class VerifyWithStubFaberTest(unittest.TestCase):
         self.assertIn("FAIL ru/01-basics.fab [run]: `faber run` produced no output", err)
         self.assertIn("FAIL ru/* [coverage]: page has no test, run-cpu snippet", err)
 
+    def test_empty_snippet_page_fails_coverage(self) -> None:
+        self.write_page("hi", page(code_block("CLI commands", "Check, run, test", CLI)))
+        rc, out, err = self.run_main("--faber", str(self.stub), "--locale", "hi")
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL  hi", out)
+        self.assertIn("FAIL hi/* [coverage]: page has no run, test, run-cpu snippet", err)
+
+    def test_no_live_locales_is_setup_error(self) -> None:
+        empty_i18n = self.root / "empty-i18n"
+        empty_i18n.mkdir()
+        results, errors = MOD.verify(str(self.stub), empty_i18n, self.examples)
+        self.assertEqual(results, [])
+        self.assertEqual(
+            [f.detail for f in errors],
+            [f"no live locale pages found in {empty_i18n} (discovered via scripts/sync-i18n.py LOCALES)"],
+        )
+
     def test_setup_errors_exit_two(self) -> None:
         results, errors = MOD.verify(str(self.stub), self.i18n, self.examples, locales=["xx", "ar"])
         self.assertEqual(results, [])
