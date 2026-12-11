@@ -4,15 +4,17 @@ One source file uses one locale pack. The files in this canon are English.
 Keywords, types, and library members in a file come from that pack.
 
 ```faber locale=en
+import from "norma:console"
+
 # English source.
 main {
-    print "en"
+    console.print("en")
 }
 ```
 
-Do not write `//`. That is rejected as `LEX006` `c_style_line_comment`. Do not
-put `#` after code on the same line. That is rejected as `LEX007`
-`inline_hash_after_code`.
+Do not write `//` (rejected as `E0082`). A `#` comment may stand on its own
+line or trail a complete statement or opening `{`; putting `#` inside an
+unfinished expression is rejected as `E0085`.
 
 Everything below is the cross-language table, generated from the eight locale
 packs so it cannot drift from the compiler by hand.
