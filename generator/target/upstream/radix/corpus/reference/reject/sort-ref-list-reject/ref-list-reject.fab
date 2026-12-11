@@ -1,0 +1,22 @@
++++ toml
+embed = true
+locale = "la"
+term = "sort-ref-list-reject"
+kind = "reject"
+category = "sort"
+grammar = ["sort_expr", "sort_direction", "sort_body"]
+canonical = false
+summary = "ref sorts map keys and is refused on a list."
+no_expected = "rejects"
+diagnostic = "E1062"
+
+[case.expect]
+check_only = true
+
++++ faber
+
+# This exemplum intentionally fails to compile: `de` is admitted on a map only.
+incipit {
+    sit lista<numerus> xs ← [3, 1, 2]
+    nota ordinata via ascendens de xs
+}

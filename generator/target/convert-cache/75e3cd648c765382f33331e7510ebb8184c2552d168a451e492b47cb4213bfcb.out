@@ -1,0 +1,17 @@
+import from "norma:console"
+
+main {
+    let int n ← 2
+
+    switch n {
+        case 1, 2 {
+            console.print("small")
+        }
+        case 3 {
+            console.print("three")
+        }
+        default {
+            console.print("many")
+        }
+    }
+}

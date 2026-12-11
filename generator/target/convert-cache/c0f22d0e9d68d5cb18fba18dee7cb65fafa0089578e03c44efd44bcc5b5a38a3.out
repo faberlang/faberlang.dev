@@ -1,0 +1,10 @@
+@ public
+fn summa(list<i32> numeri) → i32 {
+    mut i32 total ← 0
+
+    for from numeri let n {
+        total ← total + n
+    }
+
+    return total
+}

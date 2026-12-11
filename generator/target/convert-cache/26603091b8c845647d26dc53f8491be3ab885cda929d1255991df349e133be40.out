@@ -1,0 +1,13 @@
+@ public
+kernel saxpy(tf32[4] a, tf32[4] b, mut tf32[4] out, f32 alpha) → void {
+    for from a at [i] thread lane let x {
+        out[i] ← alpha * x + b[i]
+    }
+}
+
+main {
+    let tf32[4] a ↤ [1.0, 2.0, 3.0, 4.0]
+    let tf32[4] b ↤ [10.0, 20.0, 30.0, 40.0]
+    mut tf32[4] out ↤ [0.0, 0.0, 0.0, 0.0]
+    saxpy(a, b, mut out, 3.0)
+}

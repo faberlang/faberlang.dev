@@ -1,0 +1,137 @@
+error[E0085] lex /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: lex
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 397..430
+source: cede future                    -> tacebit future   # await and discard any success T
+message: commentaria `#` lineam finire possunt quae sententiam finit vel partem aperit
+help: pone commentarium post sententiam perfectam vel uncum aperientem; intra expressionem imperfectam ne posueris
+
+error[E0297] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 2..8
+source: @ futura functio f() → T       -> functio f() fiet → T
+message: annotatio habitus asynchroni `futura` retracta est
+help: scribe `fiet` post parametra functionis
+
+error[E0327] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 33..34
+source: @ futura functio f() → T       -> functio f() fiet → T
+message: corpus functionis pro declaratione `functio` exspectabatur
+help: adde `{ ... }` declarationi functionis
+
+error[E0327] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 59..60
+source: @ cursor functio f() → T       -> functio f() fiunt → T
+message: corpus functionis pro declaratione `functio` exspectabatur
+help: adde `{ ... }` declarationi functionis
+
+error[E0293] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 61..67
+source: @ cursor functio f() → T       -> functio f() fiunt → T
+message: annotatio habitus generatoris `cursor` retracta est
+help: scribe `fiunt` post parametra functionis
+
+error[E0327] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 92..93
+source: @ cursor functio f() → T       -> functio f() fiunt → T
+message: corpus functionis pro declaratione `functio` exspectabatur
+help: adde `{ ... }` declarationi functionis
+
+error[E0327] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 119..120
+source: @ futura @ cursor ...          -> functio f() fient → T
+message: corpus functionis pro declaratione `functio` exspectabatur
+help: adde `{ ... }` declarationi functionis
+
+error[E0297] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 121..127
+source: @ futura @ cursor ...          -> functio f() fient → T
+message: annotatio habitus asynchroni `futura` retracta est
+help: scribe `fiet` post parametra functionis
+
+error[E0293] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 130..136
+source: @ futura @ cursor ...          -> functio f() fient → T
+message: annotatio habitus generatoris `cursor` retracta est
+help: scribe `fiunt` post parametra functionis
+
+error[E0327] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 165..170
+source: @ futura @ cursor ...          -> functio f() fient → T
+message: corpus functionis pro declaratione `functio` exspectabatur
+help: adde `{ ... }` declarationi functionis
+
+error[E0310] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 177..182
+source: fixum T x ← cede future        -> figendum T x ← future
+message: declaratio `fixum` temporis exsecutionis retracta est; `x` nomen temporis exsecutionis est
+help: scribe `sit T x ← …` (vel `sit magnitudo N ← valor` pro teste magnitudinis temporis exsecutionis); `fixum`, etiam `fixum magnitudo`, tempus compilationis tantum est et `=` adhibet; initiatores exspectati `sit`, non `fixum`, adhibent
+
+error[E0397] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 211..212
+source: fixum T x ← cede future        -> figendum T x ← future
+message: expressio exspectabatur
+help: praebe expressionem validam in hoc loco
+
+error[E0397] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 271..272
+source: varia T x ← cede future        -> variandum T x ← future
+message: expressio exspectabatur
+help: praebe expressionem validam in hoc loco
+
+error[E0397] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 330..331
+source: redde cede future              -> reddet future
+message: expressio exspectabatur
+help: praebe expressionem validam in hoc loco
+
+error[E0397] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 378..379
+source: cede future                    -> tacebit future   # await and discard any success T
+message: expressio exspectabatur
+help: praebe expressionem validam in hoc loco
+
+error[E1851] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 462..464
+source: cede value in a cursor         -> cede value       # yield only
+message: the ASCII `->` is not Faber syntax; the Faber spelling is `→`
+help: arrows are `←` and `→`, negation is `non`, and a union is `∪`; `|…|` delimits a byte literal
+
+warning[W0001] tool /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+phase: tool
+file: /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab
+span: 165..170
+source: @ futura @ cursor ...          -> functio f() fient → T
+message: localis lectoris `la` scripturam verbo clavario similem `fient` vidit
+help: `fiet` adhibe si illud verbum clavarium voluisti; `fient` nomen validum ut scriptum est
+explain: faber explain E0085
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab as locale 'la' and emitting locale 'en'

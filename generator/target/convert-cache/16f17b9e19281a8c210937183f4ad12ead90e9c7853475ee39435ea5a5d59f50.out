@@ -1,0 +1,33 @@
+# =============================================================================
+# tensor-shape-generic — shape-generic tensor functions (magnitudo Figura)
+# =============================================================================
+#
+# What this teaches:
+#   • A `magnitudo Figura` shape param stands for the whole tensor shape; the
+#     shape is rank-agnostic, so one signature covers `[4]`, `[2, 2]`, `[1, 2]`,
+#     and `[]` witnesses.
+#   • The typechecker binds the shape param implicitly at call sites from the
+#     argument shapes or the expected type — no explicit figura arguments.
+#   • Fully static bodies compose elementwise ops (`reple`, `⊙`, `-`) whose
+#     results keep the same shape symbolically.
+#
+# Common mistakes:
+#   • Spelling the shape as a rank-1 tuple `[Figura]` — that only matches
+#     rank-1 witnesses; use the bare `Figura` for rank-agnostic shapes.
+#   • Expecting a shape param bound by neither arguments nor the expected type
+#     to guess: it errors (SEM014) instead.
+#
+# See also: tensor, magnitudo, functio, vector
+# =============================================================================
+
+# One generic `sgd_step` replaces the concrete [4]/[2,2]/[1,2]/[] overloads:
+# the param/grad pair shares `Figura`, so every elementwise step proves the
+# same-shape result.
+
+fn sgd_step<size Figura>(tensor<f32, Figura> param, tensor<f32, Figura> grad, f32 lr) → tensor<f32, Figura> {
+    let tensor<f32, Figura> lr_fill ← param.fill(lr)
+    let tensor<f32, Figura> scaled ← grad ⊙ lr_fill
+    return param - scaled
+}
+
+print "shape-generic sgd_step parata"

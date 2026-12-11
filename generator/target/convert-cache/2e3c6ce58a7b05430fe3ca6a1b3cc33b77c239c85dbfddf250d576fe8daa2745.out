@@ -1,0 +1,33 @@
+import from "norma:console"
+
+main {
+    for range 0 ‥ 3 let i {
+        console.print("§"(i))
+    }
+
+    for range 5 … 3 let down {
+        console.print("§"(down))
+    }
+
+    for exclusive 4 let j ↦ f32 {
+        console.print("§"(j))
+    }
+
+    for inclusive 2 let k {
+        console.print("§"(k))
+    }
+
+    for ∞ let n {
+        if n ≽ 3 {
+            break
+        }
+
+        console.print("§"(n))
+    }
+
+    let range<int, 2> evens ← 0 … 10 step 2
+
+    for range evens let even {
+        console.print("§"(even))
+    }
+}

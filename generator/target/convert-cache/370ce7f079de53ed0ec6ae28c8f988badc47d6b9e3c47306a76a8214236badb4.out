@@ -1,0 +1,16 @@
+import from "norma:console"
+
+type Nomen = string
+
+type Puncta = list<int>
+
+class Persona {
+    let Nomen nomen
+    let int aetas
+}
+
+main {
+    let Puncta p ← [1, 2, 3]
+    let _ person ← Persona { nomen ← "Marcus", aetas ← 30 }
+    console.print("§ § §"(person.nomen, person.aetas, p.length()))
+}

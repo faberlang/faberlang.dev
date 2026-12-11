@@ -1,0 +1,5 @@
+@ public
+fn mean_matmul(tf32[2, 3] a, tf32[3, 4] b) → f32 {
+    let tf32[2, 4] product ← a.matmul(b)
+    return (reduce via sum from product at [i, j]) ÷ 8.0
+}

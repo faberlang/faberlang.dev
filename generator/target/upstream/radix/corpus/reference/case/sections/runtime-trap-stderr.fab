@@ -1,0 +1,23 @@
++++ toml
+embed = true
+category = "console"
+term = "sections"
+kind = "case"
+locale = "en"
+grammar = ["fab_file"]
+no_expected = "traps-by-design"
+
+[case.expect]
+exit = 70
+stderr_contains = "array index out of bounds"
+check_only = false
+
++++ faber
+import from "norma:console"
+main {
+    let list<int> xs ← [1, 2]
+    console.out ⇇ "§\n"(xs[5])
+}
+
++++ text stderr
+error: array index out of bounds

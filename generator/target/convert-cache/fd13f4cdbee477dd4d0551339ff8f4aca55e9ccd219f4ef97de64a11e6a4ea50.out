@@ -1,0 +1,45 @@
+# =============================================================================
+# ↤ — Conversion-directed assignment (U+21A4).
+# =============================================================================
+#
+# What this teaches:
+#   • Expression assignment — `place ↤ value` converts `value` to the place's
+#     type through the existing `↦` route, then stores it exactly once.
+#   • Typed initialization — `sit numerus n ↤ "42"` converts to the written
+#     type, then initializes the binding.
+#   • Inline recovery — `place ↤ value ⊥ fallback` stores the fallback only
+#     when the conversion fails.
+#   • Right-associated chains — `a ↤ b ↤ "42"` converts inner-to-outer and
+#     stores each link.
+#
+# Common mistakes:
+#   • using `↤` when the destination type is inferred — `sit _ x ↤ …` is
+#     rejected (no concrete conversion target).
+#   • `⊥` default on ordinary `←` — legal only on `↤`; `⇥` never takes a value.
+#
+# See also: ←, ↦, ⊥, fixum, varia
+# =============================================================================
+
+main {
+    # Expression assignment: "42" converts to numerus through the ↦ route.
+    mut int count ← 0
+    count ↤ "42"
+    print count
+
+    # Typed initialization: convert to the written type, then initialize.
+    let int typed ↤ "7"
+    print typed
+
+    # Inline recovery: "x" cannot parse as numerus, so ⊥ 0 is stored.
+    mut int recovered ← 0
+    recovered ↤ "x" ⊥ 0
+    print recovered
+
+    # Right-associated chain: inner b converts first, then the inner result
+    # feeds the outer conversion into a. Both links store 42.
+    mut int a ← 0
+    mut int b ← 0
+    a ↤ (b ↤ "42")
+    print a
+    print b
+}

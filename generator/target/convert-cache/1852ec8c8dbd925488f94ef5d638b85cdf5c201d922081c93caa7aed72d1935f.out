@@ -1,0 +1,29 @@
+# =============================================================================
+# fiet — Asynchronous finite callable posture
+# =============================================================================
+#
+# What this teaches:
+#   • Preferred async posture word after the parameter list: `fiet → T`.
+#   • Return type is observed as `promissum<T>` at call sites.
+#   • Consume with `sit`/`varia … ↢`, `redde exspecta`, or `exspecta`.
+#
+# Common mistakes:
+#   • Using bare `cede` to await — await is not yield; use await morphology.
+#
+# See also: futura, promissum, ↢, exspecta
+# =============================================================================
+
+# GRAMMAR:
+#   callablePosture :← 'fiet'
+#
+# EXPECTED OUTPUT:
+#   42
+
+fn responde() async → int {
+    return 42
+}
+
+main async {
+    let _ responsum ↢ responde()
+    print responsum
+}

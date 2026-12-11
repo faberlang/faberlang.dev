@@ -1,0 +1,13 @@
+import from "norma:console"
+
+main {
+    # a declaration
+    let int count ← 0
+    # another
+    let string name ← "Marcus"
+    # a generic
+    let list<int> scores ← [1, 2, 3]
+    # a nullable
+    let int ∪ none maybe ← null
+    console.out ⇇ "§ § § §\n"(count, name, scores, maybe)
+}

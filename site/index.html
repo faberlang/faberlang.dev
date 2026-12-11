@@ -143,16 +143,16 @@
   </div>
 </header>
 
-<main class="doc" id="main">
+<main class="doc doc-home" id="main">
 
-  <!-- Opening Title Block -->
+  <!-- 1. Opening Title Block -->
   <section class="doc-head">
     <p class="doc-kicker">Single-source systems &amp; GPU compute</p>
     <h1>One language, from an M1 Mac Mini to an 8× NVIDIA B300 pod.</h1>
     <p class="doc-lede">
-      Faber is a statically typed language for systems and GPU code. One binary compiles the same source to
-      native code, Apple Metal, and NVIDIA PTX without a CUDA toolkit. It runs on a laptop and on an 8-GPU
-      B300 node today, designed for coding agents to write reliably and for humans to read in thirteen languages.
+      Faber is a statically typed language for systems and GPU code: one binary compiles the same source to
+      native code, Apple Metal, and NVIDIA PTX without a CUDA toolkit. The same <code>.fab</code> program runs on a
+      laptop and on an 8-GPU B300 node, written by coding agents and read by humans in thirteen languages.
     </p>
     <div class="home-actions">
       <a class="btn-primary" href="/start/">Get Started</a>
@@ -160,38 +160,13 @@
       <a class="btn-secondary" href="/i18n/">Explore i18n</a>
     </div>
     <p class="status-line">
-      <strong>Experimental through version 1.x</strong> (benchmarks below evaluated on <code>faber 1.33.0</code>;
-      see <a href="/releases/">all releases</a> — language stability begins at <code>2.0</code>).
-      CPU, Apple Metal, and 1×–8× NVIDIA B300 pods work today; 16–256 GPU clusters and AMD support are in progress.
+      Experimental through <code>1.x</code> · language stability begins at <code>2.0</code> ·
+      <a href="/releases/">Release notes</a>
     </p>
   </section>
 
-  <!-- Ruled 4-Column Hairline Strip (Measured Results Only, Co-Equal End-to-End / Kernel) -->
-  <section class="metric-strip" aria-label="Measured highlights">
-    <div class="metric">
-      <span class="metric-val">92.3% / 101.2%</span>
-      <span class="metric-label">End-to-end / kernel vs. <code>nvcc -O3</code></span>
-      <span class="metric-sub">8× B300 stencil (2.95 / 2.69 ms)</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">7.28× / 7.98×</span>
-      <span class="metric-label">8-GPU NVLink scaling</span>
-      <span class="metric-sub">End-to-end / kernel across 8× B300</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">13.24 / 15.10 TB/s</span>
-      <span class="metric-label">EXL3 4-bit projection</span>
-      <span class="metric-sub">End-to-end / kernel (3.85T weights)</span>
-    </div>
-    <div class="metric">
-      <span class="metric-val">96.4% / 99.1%</span>
-      <span class="metric-label">3D tokamak vs. <code>nvcc -O3</code></span>
-      <span class="metric-sub">End-to-end / GPU busy (1.70 TB f32)</span>
-    </div>
-  </section>
-
-  <!-- Featured Spotlight (Rotates as new papers, videos, and milestones ship) -->
-  <section class="sec" aria-labelledby="intro-video-h">
+  <!-- 2. Featured Spotlight (top rotating slot for flagship releases, papers, and videos) -->
+  <section class="sec home-spotlight" aria-labelledby="intro-video-h">
     <div class="sec-title-row">
       <h2 class="sec-h" id="intro-video-h">Introducing Faber</h2>
       <a class="sec-meta" href="/papers/00-introducing-faber/">Paper 00 &amp; brief →</a>
@@ -219,180 +194,94 @@
     </figure>
   </section>
 
-  <!-- 01: Featured Papers & Research -->
-  <section class="sec" aria-labelledby="s01">
+  <!-- 3. Curated Highlights (three flat editorial rows; rotate as new papers and milestones ship) -->
+  <section class="sec" aria-labelledby="highlights-h">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Featured papers &amp; research</h2>
-      <a class="sec-meta" href="/papers/">Full paper catalog (10 papers) →</a>
+      <h2 class="sec-h" id="highlights-h">Highlights</h2>
+      <a class="sec-meta" href="/papers/">All papers →</a>
     </div>
-
-    <div class="table-wrap">
-      <table class="booktabs">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Core Papers</th>
-            <th>Status</th>
-            <th class="td-right">Read</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="td-mono td-accent">00</td>
-            <td>
-              <a href="/papers/00-introducing-faber/"><strong>Introducing Faber</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Living architectural overview · <a href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">proof/papers/00</a>
-              </div>
-            </td>
-            <td><span class="badge badge-living">Living</span></td>
-            <td class="td-mono td-right"><a href="/papers/00-introducing-faber/">Abstract &amp; PDF</a></td>
-          </tr>
-          <tr class="highlight">
-            <td class="td-mono td-accent">01</td>
-            <td>
-              <a href="/papers/01-single-source-gpu-scaling/"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                Pinned evaluation vs. CUDA C++, ExLlamaV3, and PyTorch · <a href="https://github.com/faberlang/demos">faberlang/demos</a>
-              </div>
-            </td>
-            <td><span class="badge badge-frozen">Frozen</span></td>
-            <td class="td-mono td-right"><a href="/papers/01-single-source-gpu-scaling/">Abstract &amp; PDF</a></td>
-          </tr>
-          <tr class="highlight">
-            <td class="td-mono td-accent">11</td>
-            <td>
-              <a href="/papers/11-binary-is-the-documentation/"><strong>The Binary Is the Documentation: Self-Guided LLM Language Discovery</strong></a>
-              <div class="td-muted" style="font-size:12.5px;margin-top:2px;">
-                325 airgapped Firecracker trials · 25 models × 10 tasks + hardened 4-arm ablation · <a href="https://github.com/faberlang/proof/tree/main/papers/11-binary-is-the-documentation">proof/papers/11</a>
-              </div>
-            </td>
-            <td><span class="badge badge-frozen">Frozen</span></td>
-            <td class="td-mono td-right"><a href="/papers/11-binary-is-the-documentation/">Abstract &amp; PDF</a></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="hl-list">
+      <article class="hl-row">
+        <div class="hl-meta">
+          <span class="hl-num">Paper 00</span>
+          <span class="badge badge-living">Living</span>
+        </div>
+        <div class="hl-body">
+          <h3 class="hl-title"><a href="/papers/00-introducing-faber/">Introducing Faber</a></h3>
+          <p class="hl-sum">Architectural overview of the language, its four-IR compiler, and post-keyboard syntax.</p>
+        </div>
+        <ul class="hl-links">
+          <li><a href="/papers/00-introducing-faber/">Paper 00 →</a></li>
+        </ul>
+      </article>
+      <article class="hl-row">
+        <div class="hl-meta">
+          <span class="hl-num">Paper 01</span>
+          <span class="badge badge-frozen">Frozen</span>
+        </div>
+        <div class="hl-body">
+          <h3 class="hl-title"><a href="/papers/01-single-source-gpu-scaling/">Single-Source GPU Compute</a></h3>
+          <p class="hl-sum">One <code>.fab</code> program scaling from an M1 Mac Mini to an 8× NVIDIA B300 node, evaluated against <code>nvcc -O3</code> and PyTorch.</p>
+        </div>
+        <ul class="hl-links">
+          <li><a href="/papers/01-single-source-gpu-scaling/">Paper 01 →</a></li>
+          <li><a href="/compute/">Compute →</a></li>
+        </ul>
+      </article>
+      <article class="hl-row">
+        <div class="hl-meta">
+          <span class="hl-num">Paper 11</span>
+          <span class="badge badge-frozen">Frozen</span>
+        </div>
+        <div class="hl-body">
+          <h3 class="hl-title"><a href="/papers/11-binary-is-the-documentation/">Offline Agent Discovery &amp; 13 Locales</a></h3>
+          <p class="hl-sum">A self-documenting CLI tested across 325 airgapped trials, plus native-language code surfaces over one canonical AST.</p>
+        </div>
+        <ul class="hl-links">
+          <li><a href="/papers/11-binary-is-the-documentation/">Paper 11 →</a></li>
+          <li><a href="/for-agents/">For Agents →</a></li>
+          <li><a href="/i18n/">i18n →</a></li>
+        </ul>
+      </article>
     </div>
-    <p class="prose" style="margin-top:10px;font-size:13.5px;">
-      Seven additional working drafts covering lexical semiotics, sealed locales, the four-IR compiler, numerics,
-      static facts, arenas/routes, and AIR autodiff/Gradus (Papers 03–05 and 07–10) plus the upcoming roadmap are
-      cataloged on <a href="/papers/">/papers/</a>.
-    </p>
   </section>
 
-  <!-- 02: Measured Hardware Runs -->
-  <section class="sec" aria-labelledby="s02">
+  <!-- 4. Quiet Wayfinding Band (flat 4-column typographic index) -->
+  <section class="sec" aria-labelledby="explore-h">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Measured hardware runs</h2>
-      <a class="sec-meta" href="/compute/">Full compute breakdown →</a>
+      <h2 class="sec-h" id="explore-h">Explore the project</h2>
+      <a class="sec-meta" href="/about/">About &amp; licensing →</a>
     </div>
-    <p class="prose">
-      All benchmark sources, raw JSON telemetry (<code>faber 1.33.0</code>, Paper 01 Rev. 2), and 4-page technical
-      briefs are archived in <a href="https://github.com/faberlang/demos">faberlang/demos</a>. Kernel time
-      (<code>loop</code> / <code>busy</code>) and end-to-end step time (<code>exec</code>) are shown side by side.
-    </p>
-
-    <div class="table-wrap">
-      <table class="booktabs">
-        <thead>
-          <tr>
-            <th>Workload</th>
-            <th>Hardware</th>
-            <th>Kernel / End-to-End</th>
-            <th>vs. Baseline (Kernel / Exec)</th>
-            <th class="td-right">Check</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="highlight">
-            <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">8× NVLink Stencil</a>
-              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-nvlink-stencil-v2/b300-8x-nvlink-stencil-v2-deck.pdf">Brief</a>
-            </td>
-            <td class="td-mono td-muted">8× B300</td>
-            <td class="td-mono">2.69 / 2.95 ms (7.98× / 7.28×)</td>
-            <td class="td-mono td-accent">101.2% / 92.3% nvcc -O3</td>
-            <td class="td-mono td-right td-ok">Exact</td>
-          </tr>
-          <tr>
-            <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-exl3-quantization">EXL3 4-bit Quant</a>
-              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-exl3-quantization/b300-8x-exl3-quantization-deck.pdf">Brief</a>
-            </td>
-            <td class="td-mono td-muted">M1 → 8× B300</td>
-            <td class="td-mono">15.10 / 13.24 TB/s (3.85T)</td>
-            <td class="td-mono td-teal">101.5% / 89.0% nvcc -O3</td>
-            <td class="td-mono td-right td-ok">Exact</td>
-          </tr>
-          <tr>
-            <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-global-flood-v2">Whole-Earth Flood</a>
-              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-global-flood-v2/b300-global-flood-v2-deck.pdf">Brief</a>
-            </td>
-            <td class="td-mono td-muted">A100 → 1× B300</td>
-            <td class="td-mono">204.75 GB · 750.8 M/s (A100)</td>
-            <td class="td-mono td-teal">4.52× compile (A100 C4096)</td>
-            <td class="td-mono td-right td-ok">Exact</td>
-          </tr>
-          <tr>
-            <td>
-              <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-fusion-containment">3D Tokamak Fusion</a>
-              · <a href="https://github.com/faberlang/demos/blob/main/2026/12/b300-8x-fusion-containment/b300-8x-fusion-containment-deck.pdf">Brief</a>
-            </td>
-            <td class="td-mono td-muted">M1 → 8× B300</td>
-            <td class="td-mono">1.70 TB f32 · 1.12 TB f64</td>
-            <td class="td-mono td-teal">99.1% / 96.4% nvcc -O3</td>
-            <td class="td-mono td-right td-ok">Exact</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="prose" style="margin-top:10px;font-size:13px;color:var(--faint);">
-      <strong>Scope &amp; limits:</strong> Paper 01 evaluates bandwidth-bound EXL3 quantization, NVLink stencils,
-      FP64 shallow-water flood, and 3D particle tracing against <code>nvcc -O3</code>, <code>ExLlamaV3</code>, and
-      <code>torch.compile</code>. Dense tensor-core GEMM against <code>cuBLAS</code>/<code>CUTLASS</code> and custom
-      Triton kernels are not benchmarked here, and narrow 8-GPU EXL3 shapes still pay host launch-submission overhead
-      (documented in <a href="/papers/01-single-source-gpu-scaling/">Paper 01 §3</a>).
-    </p>
-  </section>
-
-  <!-- 03: Site Directory & Repositories -->
-  <section class="sec" aria-labelledby="s03">
-    <div class="sec-title-row">
-      <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Explore the project</h2>
-      <a class="sec-meta" href="/language/">Language overview →</a>
-    </div>
-
-    <div class="split-50-50">
-      <div>
-        <h3 class="kv-head">Site sections</h3>
-        <table class="kv-table">
-          <tbody>
-            <tr><th>Language overview</th><td><a href="/language/">/language/</a></td></tr>
-            <tr><th>Compute &amp; GPU</th><td><a href="/compute/">/compute/</a></td></tr>
-            <tr><th>Technical papers</th><td><a href="/papers/">/papers/</a></td></tr>
-            <tr><th>Language reference</th><td><a href="/reference/current/">/reference/current/</a></td></tr>
-            <tr><th>For coding agents</th><td><a href="/for-agents/">/for-agents/</a></td></tr>
-            <tr><th>Localized showcase</th><td><a href="/i18n/">/i18n/</a></td></tr>
-            <tr><th>Install &amp; CLI</th><td><a href="/start/">/start/</a></td></tr>
-            <tr><th>About &amp; licensing</th><td><a href="/about/">/about/</a> · <a href="/feed.xml">/feed.xml</a></td></tr>
-            <tr><th>Merch &amp; apparel</th><td><a href="/merch/">/merch/</a></td></tr>
-          </tbody>
-        </table>
+    <div class="wf-grid">
+      <div class="wf-col">
+        <h3 class="wf-title"><a href="/language/">Language</a></h3>
+        <p class="wf-desc">Syntax, four-IR compiler, and host interop</p>
+        <ul class="wf-links">
+          <li><a href="/language/">/language/</a></li>
+        </ul>
       </div>
-
-      <div>
-        <h3 class="kv-head">Repositories &amp; machine endpoints</h3>
-        <table class="kv-table">
-          <tbody>
-            <tr><th>Releases</th><td><a href="/releases/">/releases/ (all versions &amp; notes)</a></td></tr>
-            <tr><th>Compiler &amp; Norma</th><td><a href="https://github.com/faberlang/faber">faberlang/faber</a></td></tr>
-            <tr><th>Gradus ML</th><td><a href="https://github.com/faberlang/gradus">faberlang/gradus</a></td></tr>
-            <tr><th>Proof &amp; demos</th><td><a href="https://github.com/faberlang/proof">proof</a> · <a href="https://github.com/faberlang/demos">demos</a></td></tr>
-            <tr><th>Hugging Face</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
-            <tr><th>Agent endpoints</th><td><a href="/install.md">/install.md</a> · <a href="/llms.txt">/llms.txt</a></td></tr>
-          </tbody>
-        </table>
+      <div class="wf-col">
+        <h3 class="wf-title"><a href="/compute/">Compute</a></h3>
+        <p class="wf-desc">Measured GPU benchmarks, telemetry, and Gradus ML</p>
+        <ul class="wf-links">
+          <li><a href="/compute/">/compute/</a></li>
+        </ul>
+      </div>
+      <div class="wf-col">
+        <h3 class="wf-title"><a href="/papers/">Papers &amp; Reference</a></h3>
+        <p class="wf-desc">Technical papers and the full language reference</p>
+        <ul class="wf-links">
+          <li><a href="/papers/">/papers/</a></li>
+          <li><a href="/reference/current/">/reference/current/</a></li>
+        </ul>
+      </div>
+      <div class="wf-col">
+        <h3 class="wf-title"><a href="/start/">Get Started</a></h3>
+        <p class="wf-desc">Single-binary install, CLI tools, and release notes</p>
+        <ul class="wf-links">
+          <li><a href="/start/">/start/</a></li>
+          <li><a href="/releases/">/releases/</a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -403,9 +292,16 @@
   <div class="site-foot-in">
     <span>faberlang.org · MIT OR Apache-2.0</span>
     <span>faber 1.33.0</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
   </div>
 </footer>
-
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

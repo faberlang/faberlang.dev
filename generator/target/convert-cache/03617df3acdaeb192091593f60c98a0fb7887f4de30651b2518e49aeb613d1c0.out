@@ -1,0 +1,60 @@
+import from "norma:console"
+
+enum Color {
+    Ruber,
+    Viridis,
+    Caeruleus
+}
+
+union Forma {
+    Circulus {
+        f64 radius
+    },
+    Rectangulum {
+        f64 latus
+        f64 altum
+    }
+}
+
+fn area(Forma f) → f64 {
+    match f {
+        case Circulus let radius {
+            return π * radius * radius
+        }
+        case Rectangulum let latus, altum {
+            return latus * altum
+        }
+    }
+}
+
+fn mixtura(Color a, Color b) → string {
+    match a with b {
+        case Ruber with Ruber {
+            return "warm"
+        }
+        case Viridis or Caeruleus with _ {
+            return "cool"
+        }
+        case _ with _ {
+            return "mixed"
+        }
+    }
+}
+
+fn lege(string ∪ record<x: int> v) → string {
+    match v {
+        case record as r {
+            return "§"(r.x)
+        }
+        case _ {
+            return "text"
+        }
+    }
+}
+
+main {
+    let record<x: int> rec ← _ { x ← 7 }
+    console.print("§"(area(variant Circulus { radius ← 2.0 })))
+    console.print(mixtura(Viridis, Ruber))
+    console.print(lege(rec))
+}

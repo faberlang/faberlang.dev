@@ -1,0 +1,81 @@
+{
+ "degraded": [
+  {
+   "detail": "slug 'range' already owned by 'ab'; kept on its identity key",
+   "kind": "corpus-slug-collision",
+   "subject": "intervallum",
+   "output": "corpus"
+  },
+  {
+   "detail": "slug 'string' already owned by 'string'; kept on its identity key",
+   "kind": "corpus-slug-collision",
+   "subject": "textus",
+   "output": "corpus"
+  },
+  {
+   "detail": "slug 'mut' already owned by 'in'; kept on its identity key",
+   "kind": "corpus-slug-collision",
+   "subject": "varia",
+   "output": "corpus"
+  },
+  {
+   "detail": "info[I0010] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-mam1_3so/fence.fab",
+   "kind": "corpus-convert",
+   "subject": "radix/corpus/reference/reject/page-param/page-param-radix-typus-reject.fab",
+   "output": "corpus"
+  },
+  {
+   "detail": "info[I0010] parse /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-zn3xiybk/fence.fab",
+   "kind": "corpus-convert",
+   "subject": "radix/corpus/reference/reject/word-param/word-param-radix-typus-reject.fab",
+   "output": "corpus"
+  },
+  {
+   "detail": "error[E0085] lex /Volumes/Lanes/vivi/trees/faber-agent-04/tmp/speculum-convert-x8y95f2w/fence.fab",
+   "kind": "transcode",
+   "subject": "releases/radix-0.78.0.md",
+   "output": "en-US/releases/radix-0.78.0.html"
+  },
+  {
+   "detail": "wanted 'bits' (held by 'Bits'), using 'bits-2'",
+   "kind": "agent-reference-slug-collision",
+   "subject": "bits",
+   "output": "step:agent-reference"
+  },
+  {
+   "detail": "projection broke the example; shipping the registry text",
+   "kind": "agent-reference-projection",
+   "subject": "is",
+   "output": "step:agent-reference"
+  },
+  {
+   "detail": "projection broke the example; shipping the registry text",
+   "kind": "agent-reference-projection",
+   "subject": "list<b8>",
+   "output": "step:agent-reference"
+  }
+ ],
+ "blocked": [],
+ "rebuilt": {
+  "pages": 0
+ },
+ "timings": [
+  [
+   "generators",
+   0.16
+  ],
+  [
+   "corpus",
+   0.02
+  ],
+  [
+   "pages",
+   2.54
+  ],
+  [
+   "gates",
+   0.84
+  ]
+ ],
+ "seconds": 4.22
+}

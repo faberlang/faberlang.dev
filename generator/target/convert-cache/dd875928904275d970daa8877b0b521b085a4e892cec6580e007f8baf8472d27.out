@@ -1,0 +1,18 @@
+@ public
+fn divide(i32 a, i32 b) → i32 ⇥ string {
+    if b ≡ 0 {
+        throw "division by zero"
+    }
+
+    return a / b
+}
+
+@ public
+fn safe_divide(i32 a, i32 b) → i32 {
+    do {
+        return divide(a, b)
+    }
+    catch err {
+        return 0
+    }
+}

@@ -1,0 +1,33 @@
++++ toml
+embed = true
+term = "gradient selection"
+explains = ["∇"]
+kind = "operator-group"
+grammar = ["fab_file", "program", "statement", "statement_core", "block_stmt", "functio_decl", "param_list", "parameter", "return_clause", "type_annotation", "owned_type", "base_type", "qualified_type", "redde_stmt", "incipit_stmt", "fixum_decl", "gradient_expr", "gradient_selection", "gradient_place", "expression", "call_expr", "call_suffix", "argument_list", "argument", "literal"]
+category = "type"
+canonical = true
+summary = "Postfix ∇ parses a gradient request with optional selected places, but semantic support is not implemented."
+syntax = "call() ∇ [place, ...] or call() ∇"
+locale = "en"
+no_expected = "rejects"
+diagnostics = ["E0888"]
+diagnostic = "E0888"
+
+[case.expect]
+check_only = true
+
++++ faber
+# ∇ is a postfix gradient request. An optional nonempty bracketed list
+# selects places for the gradient, in the order written: [x, y] selects x
+# and y. The bare form `product(x, y) ∇` has no selectors.
+# Both forms currently parse only: semantic analysis rejects them with
+# SEM010:gradient_expression_unsupported; they do not compute a gradient.
+fn product(float x, float y) → float {
+    return x * y
+}
+
+main {
+    let float x ← 2.0
+    let float y ← 3.0
+    let _ derivative ← product(x, y) ∇ [x, y]
+}
