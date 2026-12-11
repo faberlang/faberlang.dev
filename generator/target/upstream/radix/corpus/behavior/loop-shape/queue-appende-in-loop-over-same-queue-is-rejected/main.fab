@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/loop_shape_test.rs::queue_appende_in_loop_over_same_queue_is_rejected"
+locale = "la"
+diagnostics = ["SEM011:loop_collection_shape_change"]
+
++++ faber
+functio f(varia queue<numerus> q) → vacuum {
+    itera ex q sit x {
+        q.appende(x)
+    }
+}

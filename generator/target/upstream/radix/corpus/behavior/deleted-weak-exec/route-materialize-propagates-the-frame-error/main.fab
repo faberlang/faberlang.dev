@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/stream_materialize_dispatch_test.rs::stream_materialize_propagation_carries_frame_error_message"
+locale = "la"
+
++++ faber
+# A failable function that materializes a failing route propagates the frame
+# error to its caller's handler, with the same failure kind and path.
+functio size_of(textus p) → numerus ⇥ valor {
+    redde ad 'solum:mensura' (p) ↦ numerus
+}
+
+incipit {
+    fac {
+        nota size_of("/definitely/not/here")
+        nota "not reached"
+    }
+    cape err {
+        nota "caught"
+        nota err
+    }
+}
+
++++ text stdout
+caught
+{"kind": NotFound, "path": /definitely/not/here}

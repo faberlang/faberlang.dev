@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-program/src/mir/lane_test.rs::package_mir_passes_captured_entry_closure_to_linked_library_function"
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+import from "./lib"
+
+main {
+    let int k ← 5
+    print lib.apply(int x → int ∴ x + k, 37)
+}
+
++++ text stdout
+42

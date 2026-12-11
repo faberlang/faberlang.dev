@@ -1,0 +1,28 @@
++++ toml
+locale = "en"
+
++++ faber
+fn inner() → int ⇥ string {
+    print 10
+    return 3
+}
+
+fn outer(int value) → int ⇥ string {
+    print 20
+    return value
+}
+
+fn total() → int ⇥ string {
+    return reduce via sum exclusive outer(inner()) let i {
+        return i
+    }
+}
+
+main {
+    print total()
+}
+
++++ text stdout
+10
+20
+3

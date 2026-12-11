@@ -1,0 +1,32 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let int a ← 2
+    let int b ← 2
+    print a ≼ b
+    print a ≽ b
+    print a ≺ b
+    print a ≻ b
+    print "abc" ≼ "abc"
+    print "abd" ≽ "abc"
+    print 3 ≼ 2
+    print 2 ≽ 3
+    print "abd" ≼ "abc"
+    print "abc" ≽ "abd"
+    print "abc" ≽ "abc"
+}
+
++++ text stdout
+true
+true
+false
+false
+true
+true
+false
+false
+false
+false
+true

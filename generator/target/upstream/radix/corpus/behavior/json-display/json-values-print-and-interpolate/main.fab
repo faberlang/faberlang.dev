@@ -1,0 +1,23 @@
++++ toml
+locale = "en"
+
++++ faber
+# A json value prints and interpolates through the json display form.
+main {
+    let json num ← { "n": 1.5 }
+    let json arr ← { "xs": [1, 2, 3] }
+    let json flag ← { "ok": true }
+    print num
+    print arr
+    print flag
+    print "n=§ xs=§"(num, arr)
+    let string text ← "[§]"(flag)
+    print text
+}
+
++++ text stdout
+{"n": 1.5}
+{"xs": [1, 2, 3]}
+{"ok": true}
+n={"n": 1.5} xs={"xs": [1, 2, 3]}
+[{"ok": true}]

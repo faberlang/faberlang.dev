@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-program/src/mir/praefixum_clone_link_test.rs::cloned_closure_links_and_runs_imported_call"
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+import from "./consts"
+
+fn pre() → void {
+    print consts.seven() + consts.BASE
+}
+
+main {
+    pre()
+}
+
++++ text stdout
+12

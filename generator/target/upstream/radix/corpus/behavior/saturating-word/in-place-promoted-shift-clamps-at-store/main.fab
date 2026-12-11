@@ -1,0 +1,29 @@
++++ toml
+locale = "la"
+
++++ faber
+incipit {
+    sit numerus count ← 54
+    varia saturatus<i8> big_positive ← 1
+    big_positive.sinistra(count)
+    nota big_positive
+    varia saturatus<i8> big_negative ← -1
+    big_negative.sinistra(54)
+    nota big_negative
+    varia saturatus<u8> big_unsigned ← 1
+    big_unsigned.sinistra(54)
+    nota big_unsigned
+    varia saturatus<i8> small ← 64
+    small.sinistra(1)
+    nota small
+    varia saturatus<i8> right ← -100
+    right.dextra(2)
+    nota right
+}
+
++++ text stdout
+127
+-128
+255
+127
+-25

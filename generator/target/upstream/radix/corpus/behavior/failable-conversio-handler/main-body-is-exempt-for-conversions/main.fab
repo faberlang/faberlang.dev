@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/failable_conversio_handler_test.rs::main_body_is_exempt_for_conversions"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit u8 n ← 30 ↦ u8
+    sit numerus m ← "12" ↦ numerus
+    nota n
+    nota m
+}

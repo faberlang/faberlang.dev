@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_bracket_test.rs::tensor_bracket_range_runtime_bounds_leave_shape_hole"
+locale = "la"
+diagnostics = ["SEM014:cannot_infer_tensor_shape"]
+
++++ faber
+functio win(tf32[4] t, numerus lo) → vacuum {
+    sit tensor<f32, _> s ← t[lo ‥ 3]
+    nota s.longitudo()
+}

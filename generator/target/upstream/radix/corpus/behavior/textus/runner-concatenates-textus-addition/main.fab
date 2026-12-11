@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_concatenates_textus_addition"
+locale = "la"
+
++++ faber
+incipit {
+    sit textus greeting ← "salve" + " munde"
+    nota greeting
+}
+
++++ text stdout
+salve munde

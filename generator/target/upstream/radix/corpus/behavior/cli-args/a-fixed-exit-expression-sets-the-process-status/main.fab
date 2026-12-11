@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::package_mir_cli_root_fixed_exit_runs_through_host_exit"
+locale = "en"
+
+[case]
+args = []
+
+[case.expect]
+exit = 7
+
++++ faber
+@ cli { name = "tool" }
+main args args exit 7 {
+    print "done"
+}
+
++++ text stdout
+done

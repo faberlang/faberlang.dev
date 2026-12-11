@@ -1,0 +1,28 @@
++++ toml
+origin = "crates/radix-hir-ts/src/expr_test.rs::reference_against_literal_keeps_the_cast_that_defeats_narrowing"
+locale = "en"
+
++++ faber
+# A number binding compared to two different literals in one condition. The
+# first test narrows the binding on a typed target; the second must still
+# compile and simply be false.
+main {
+    mut int counter ← 1
+
+    if counter ≡ 1 and counter ≡ 2 {
+        print "both"
+    }
+    else {
+        print "not both"
+    }
+
+    counter ← 2
+
+    if counter ≡ 2 {
+        print "now two"
+    }
+}
+
++++ text stdout
+not both
+now two

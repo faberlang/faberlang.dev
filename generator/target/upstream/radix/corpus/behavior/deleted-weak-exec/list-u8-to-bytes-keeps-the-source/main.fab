@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/bytes_list_emit_test.rs::list_u8_to_bytes_preserves_unmarked_source"
+locale = "en"
+
++++ faber
+# Converting an unmarked list<u8> to bytes leaves the list usable afterwards.
+main {
+    let list<u8> as_list ← [1, 171, 255]
+    let list<b8> back ← as_list ↦ list<b8>
+    print as_list
+    print back
+}
+
++++ text stdout
+[1, 171, 255]
+[0x01, 0xab, 0xff]

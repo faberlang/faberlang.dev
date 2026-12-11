@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::vector_bracket_index_requires_integer"
+locale = "la"
+diagnostics = ["SEM011:array_index_must_be_numerus"]
+
++++ faber
+functio lane(vector<f32, magnitudo 3> v, fractus i) → f32 {
+    redde v[i]
+}

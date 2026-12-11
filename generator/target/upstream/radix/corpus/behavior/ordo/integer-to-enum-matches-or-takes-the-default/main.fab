@@ -1,0 +1,28 @@
++++ toml
+origin = "crates/radix-module/src/mir/ordo_conversio_test.rs::integer_to_enum_matches_or_takes_the_default"
+locale = "la"
+
++++ faber
+ordo Color {
+    rubrum,
+    viridis,
+    caeruleum
+}
+
+ordo Status {
+    pendens = 10,
+    actum,
+    finitum = -3,
+    deletum
+}
+
+incipit {
+    sit Status hit ← -3 ↦ Status ⊥ Status.pendens
+    nota hit ↦ textus
+    sit Color miss ← 9 ↦ Color ⊥ Color.rubrum
+    nota miss ↦ textus
+}
+
++++ text stdout
+finitum
+rubrum

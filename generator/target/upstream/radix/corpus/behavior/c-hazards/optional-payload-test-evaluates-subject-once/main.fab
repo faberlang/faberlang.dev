@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-hir-c/src/optional_list_test.rs::optional_payload_type_test_evaluates_its_subject_once"
+locale = "en"
+
++++ faber
+fn next() → int ∪ none {
+    print "next"
+    return 3
+}
+
+main {
+    print next() is int
+    print next() not is int
+}
+
++++ text stdout
+next
+true
+next
+false

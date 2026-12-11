@@ -1,0 +1,69 @@
++++ toml
+origin = "crates/radix-module/src/mir/membership_test.rs::stored_interval_value_uses_the_interval_bounds_and_exclusivity"
+locale = "la"
+
++++ faber
+# A stored intervallum value answers membership with its own bounds and
+# exclusivity, not those of a literal range.
+incipit {
+    sit intervallum<numerus> half ← 0 ‥ 4
+    sit intervallum<numerus> closed ← 0 … 4
+
+    si 3 ∈ half {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 4 ∈ half {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 4 ∈ closed {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 5 ∈ closed {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 4 ∉ half {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 5 ∉ closed {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+
+    si 0 ∈ half {
+        nota "yes"
+    }
+    secus {
+        nota "no"
+    }
+}
+
++++ text stdout
+yes
+no
+yes
+no
+yes
+yes
+yes

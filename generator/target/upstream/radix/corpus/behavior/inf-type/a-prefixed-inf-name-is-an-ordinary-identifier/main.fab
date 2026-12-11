@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/inf_type_test.rs::a_prefixed_inf_name_is_an_ordinary_identifier"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit numerus linf ← 1
+    sit numerus sinf ← 2
+    nota linf + sinf
+}

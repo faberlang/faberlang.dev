@@ -1,0 +1,54 @@
++++ toml
+locale = "la"
+
++++ faber
+incipit {
+    sit numerus finis ← -3
+
+    nota reducta via summa ante finis
+    nota reducta via factum usque -1
+    nota reducta via numeratio ante finis
+    nota reducta via omnia usque -1 sit k {
+        redde k ≻ 0
+    }
+    nota reducta via quilibet ante finis sit k {
+        redde k ≻ 0
+    }
+    nota reducta via maxima usque -1
+    nota reducta via minima ante finis
+    nota reducta via prima usque finis sit k {
+        redde k ≻ 0
+    }
+    nota reducta via summa ante finis sit k {
+        redde k + 1
+    }
+    nota reducta via factum usque finis sit k {
+        redde k + 1
+    }
+    nota reducta via numeratio ante finis sit k {
+        redde verum
+    }
+    nota reducta via maxima ante finis sit k {
+        redde k
+    }
+    nota reducta via minima usque finis sit k {
+        redde k
+    }
+    nota reducta via prima ante finis
+}
+
++++ text stdout
+0
+1
+0
+verum
+falsum
+nihil
+nihil
+nihil
+0
+1
+0
+nihil
+nihil
+nihil

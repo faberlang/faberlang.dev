@@ -1,0 +1,40 @@
++++ toml
+origin = "crates/mir-emit-harness/src/sexp_valor_test.rs::the_valor_tag_tests_match_the_runner"
+locale = "en"
+
++++ faber
+# The value tag tests ask what carrier a boxed value is: each primitive and
+# its negatives, a negated tag, and a union tag satisfied by either side.
+main {
+    let value text ← "x"
+    print text is string
+    print text is int
+    print text is float
+    print text is list<int>
+    let value flag ← true
+    print flag
+    print flag is bool
+    print flag not is bool
+    let float ratio ← 7.0
+    let value fv ← ratio ↦ value
+    print fv
+    print fv is float
+    let value n ← 5
+    print n is int
+    print n is float
+    print n is string ∪ int
+}
+
++++ text stdout
+true
+false
+false
+false
+true
+true
+false
+7.0
+true
+true
+false
+true

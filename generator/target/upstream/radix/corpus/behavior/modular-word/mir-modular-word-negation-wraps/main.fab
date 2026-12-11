@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::mir_modular_word_negation_wraps"
+locale = "la"
+
++++ faber
+incipit {
+    sit modulus<u32> one ← 1
+    sit modulus<u32> negated ← -one
+    nota negated
+}
+
++++ text stdout
+4294967295

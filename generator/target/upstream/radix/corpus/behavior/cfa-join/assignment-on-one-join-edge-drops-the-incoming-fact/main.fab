@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/cfa_join_test.rs::assignment_on_one_join_edge_drops_the_incoming_fact"
+locale = "la"
+diagnostics = ["SEM004:optional_receiver_requires_chain"]
+
++++ faber
+functio f(textus ∪ nihil x, bivalens c) → numerus {
+adfirma x non est nihil
+si c { x ← nulla } secus { nota x.longitudo() }
+redde x.longitudo()
+}

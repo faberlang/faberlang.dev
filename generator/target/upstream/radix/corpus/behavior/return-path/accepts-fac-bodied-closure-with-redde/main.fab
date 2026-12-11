@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/return_path_test.rs::accepts_fac_bodied_closure_with_redde"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit _ bump ← numerus n → numerus ∴ fac {
+        redde n + 10
+    }
+    nota bump(5)
+}

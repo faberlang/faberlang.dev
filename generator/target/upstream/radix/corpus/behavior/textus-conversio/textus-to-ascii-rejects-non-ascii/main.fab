@@ -1,0 +1,19 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "text to ascii conversion failed"
+
++++ faber
+# ASCII text narrows to ascii unchanged; a non-ASCII scalar is a conversion
+# failure, not a silent identity.
+import from "norma:text"
+
+main {
+    print text.to_ascii("abc")
+    print text.to_ascii("é")
+}
+
++++ text stdout
+abc

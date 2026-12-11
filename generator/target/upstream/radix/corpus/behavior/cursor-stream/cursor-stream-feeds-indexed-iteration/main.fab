@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::cede_cursor_tests::cursor_stream_feeds_indexed_iteration"
+locale = "la"
+
++++ faber
+functio numeri() fiunt → numerus {
+    cede 0
+    cede 1
+    cede 2
+}
+
+incipit {
+    itera ex numeri() sit n {
+        nota n
+    }
+}
+
++++ text stdout
+0
+1
+2

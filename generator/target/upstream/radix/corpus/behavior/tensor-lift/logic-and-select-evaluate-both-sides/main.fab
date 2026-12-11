@@ -1,0 +1,40 @@
++++ toml
+origin = "crates/radix-module/src/mir/tensor_lift_test.rs::logic_and_select_evaluate_both_sides"
+locale = "la"
+
++++ faber
+# Tensor `aut` / `et` and the select conditional evaluate both sides: the
+# tagged operand prints before the result.
+functio noisy(tensor<bivalens, [2]> m, textus tag) → tensor<bivalens, [2]> {
+    nota tag
+    redde m
+}
+
+functio pick(tensor<f32, [2]> v, textus tag) → tensor<f32, [2]> {
+    nota tag
+    redde v
+}
+
+incipit {
+    sit lista<bivalens> yes_data ← [verum, verum]
+    sit tensor<bivalens, [2]> yes ← yes_data ↦ tensor<bivalens, [2]>
+    sit lista<bivalens> mix_data ← [verum, falsum]
+    sit tensor<bivalens, [2]> mix ← mix_data ↦ tensor<bivalens, [2]>
+    sit tensor<bivalens, [2]> r ← yes aut noisy(mix, "rhs-or")
+    nota r.flatten()
+    sit tensor<bivalens, [2]> s ← non yes et noisy(mix, "rhs-and")
+    nota s.flatten()
+    sit tensor<f32, [2]> a ← [1.0, 5.0] ↦ tensor<f32, [2]>
+    sit tensor<f32, [2]> b ← [9.0, 2.0] ↦ tensor<f32, [2]>
+    sit tensor<f32, [2]> t ← a ≻ b ✓ pick(a, "then") ✗ pick(b, "else")
+    nota t.flatten()
+}
+
++++ text stdout
+rhs-or
+[verum, verum]
+rhs-and
+[falsum, falsum]
+then
+else
+[9.0, 5.0]

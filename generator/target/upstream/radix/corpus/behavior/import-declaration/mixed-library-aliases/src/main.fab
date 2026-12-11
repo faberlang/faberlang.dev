@@ -1,0 +1,12 @@
++++ toml
+locale = "en"
+
++++ faber
+import from "probe:a" let { result }
+
+main {
+    print result()
+}
+
++++ text stdout
+2

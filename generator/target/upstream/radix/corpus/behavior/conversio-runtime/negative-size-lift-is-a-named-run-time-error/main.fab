@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/conversion_check_test.rs::conversion_check_negative_lift_is_named"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "size lift must be non-negative: -3"
+
++++ faber
+# Lifting a negative run-time axis size into a tensor shape is a named
+# run-time error naming the bad value; nothing is printed.
+main {
+    let list<f32> flat ← [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    mut int n ← -3
+    let tf32[2, size n] a ← flat ↦ tensor<f32, [2, size n]>
+    print a.shape().get(0)
+    print a.shape().get(1)
+}
+
++++ text stdout

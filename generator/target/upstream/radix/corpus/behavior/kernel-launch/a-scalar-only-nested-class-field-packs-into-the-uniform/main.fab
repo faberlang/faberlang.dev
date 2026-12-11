@@ -1,0 +1,38 @@
++++ toml
+locale = "en"
+
++++ faber
+class Config {
+    let f32 lr
+    let i32 step
+}
+
+class State {
+    let f32 bias
+    let Config cfg
+    mut tensor<f32, [4]> output
+}
+
+@ public
+kernel update(mut State st) → void {
+    for from st.output at [i] thread lane {
+        st.output[[i]] ← st.bias + st.cfg.lr * ((i ↦ f32) + (st.cfg.step ↦ f32))
+    }
+}
+
+main {
+    mut tensor<f32, [4]> output ← tf32[4] {}
+    let Config cfg ← Config { lr = 2.0, step = 3 }
+    mut State st ← State { bias = 1.0, cfg = cfg, output = output }
+    update(mut st)
+
+    for exclusive 4 let i {
+        print st.output[[i]]
+    }
+}
+
++++ text stdout
+7.0
+9.0
+11.0
+13.0

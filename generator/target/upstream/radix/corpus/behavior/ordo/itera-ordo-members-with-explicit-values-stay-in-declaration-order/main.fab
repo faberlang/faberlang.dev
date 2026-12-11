@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::itera_ordo_members_with_explicit_values_stay_in_declaration_order"
+locale = "en"
+
++++ faber
+enum Status {
+    pending = 10,
+    active,
+    done = -3,
+    archived
+}
+
+main {
+    for from Status let s {
+        print s
+    }
+}
+
++++ text stdout
+Status.pending
+Status.active
+Status.done
+Status.archived

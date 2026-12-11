@@ -1,0 +1,27 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/lazy_cursor_test.rs::materialized_cursor_still_collects_every_yield"
+locale = "en"
+
++++ faber
+fn pair() generator → int {
+    yield 1
+    yield 2
+}
+
+main {
+    print pair()
+    let list<int> all ← pair() ↦ list<int>
+    print all.length()
+    mut int total ← 0
+
+    for from pair() let n {
+        total ← total + n
+    }
+
+    print total
+}
+
++++ text stdout
+[1, 2]
+2
+3

@@ -1,0 +1,11 @@
++++ toml
+origin = "issue 3910"
+locale = "en"
+diagnostics = ["SEM011:complex_ordering_refused"]
+
++++ faber
+main {
+    let cf64 a ← cf64(1.0, 2.0)
+    let cf64 b ← cf64(3.0, 4.0)
+    print a ≺ b
+}

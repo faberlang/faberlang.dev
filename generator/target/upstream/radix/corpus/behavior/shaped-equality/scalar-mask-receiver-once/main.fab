@@ -1,0 +1,32 @@
++++ toml
+locale = "en"
+
++++ faber
+fn vector_value() → vector<f32, size 3> {
+    print 11
+    return [1.0, 2.0, 3.0] ↦ vector<f32, size 3>
+}
+
+fn tensor_value() → tensor<f32, [3]> {
+    print 22
+    return [1.0, 2.0, 3.0] ↦ tensor<f32, [3]>
+}
+
+fn scalar_value() → f32 {
+    print 33
+    return 2.0
+}
+
+main {
+    print vector_value().neq(scalar_value())
+    let tensor<bool, [3]> mask ← tensor_value().eq(scalar_value())
+    print mask.flatten()
+}
+
++++ text stdout
+11
+33
+[true, false, true]
+22
+33
+[false, true, false]

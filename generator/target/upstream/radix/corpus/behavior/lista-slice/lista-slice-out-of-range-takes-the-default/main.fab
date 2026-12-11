@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::lista_slice_out_of_range_takes_the_default"
+locale = "en"
+
++++ faber
+main {
+    let list<int> xs ← [10, 20, 30, 40, 50]
+    print xs.slice(1, 9) ⊥ [0]
+}
+
++++ text stdout
+[0]

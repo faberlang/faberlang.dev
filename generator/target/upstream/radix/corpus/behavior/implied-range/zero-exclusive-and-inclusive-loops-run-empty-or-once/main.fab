@@ -1,0 +1,67 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bump(mut int calls) → int {
+    calls ← calls + 1
+    return calls
+}
+
+main {
+    mut int calls ← 0
+
+    # a positive dynamic bound runs once; the bound is evaluated once, at entry
+    for exclusive bump(mut calls) let i {
+        print "ran"
+        print i
+    }
+
+    print calls
+
+    mut int gone ← -1
+
+    # a dynamic zero bound runs nothing: no body side effect, still one bump
+    for exclusive bump(mut gone) let i {
+        print "ran"
+    }
+
+    print gone
+
+    mut int last ← -1
+
+    # a dynamic zero inclusive bound runs once, with the binder at zero
+    for inclusive bump(mut last) let i {
+        print i
+    }
+
+    print last
+
+    # literal zero bounds: exclusive runs nothing, inclusive runs once
+    for exclusive 0 let i {
+        print "ran"
+    }
+
+    for inclusive 0 let i {
+        print i
+    }
+
+    # nested zero-start walks: the inner zero bound skips the inner axis
+    for exclusive 2 let r {
+        for exclusive 0 let c {
+            print r * 10 + c
+        }
+
+        print "row"
+    }
+}
+
++++ text stdout
+ran
+0
+1
+0
+0
+0
+0
+row
+row

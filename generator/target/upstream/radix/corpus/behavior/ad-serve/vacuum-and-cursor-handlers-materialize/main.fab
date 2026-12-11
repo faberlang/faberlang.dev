@@ -1,0 +1,26 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_serve_test.rs::vacuum_and_cursor_handlers_materialize"
+locale = "la"
+
++++ faber
+@ ad 'nota:scribe'
+functio scribe(textus t) → vacuum {
+    nota t
+}
+
+@ ad 'numeri:tres'
+functio tres() fiunt → numerus {
+    cede 1
+    cede 2
+    cede 3
+}
+
+incipit {
+    sit vacuum v ← ad 'nota:scribe' ("hic") ↦ vacuum
+    sit lista<numerus> xs ← ad 'numeri:tres' ↦ lista<numerus>
+    nota xs.longitudo()
+}
+
++++ text stdout
+hic
+3

@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::tensor_matmul_rank_agnostic_argument_rejects"
+locale = "la"
+diagnostics = ["SEM010:matmul_argument_shape_must_be_tuple"]
+
++++ faber
+functio bad<magnitudo Figura>(tensor<f32, [2, 3]> a, tensor<f32, Figura> b) → tensor<f32, [2, 3]> {
+    redde a.matmul(b)
+}
+
+nota "rankagnostic argument ok"

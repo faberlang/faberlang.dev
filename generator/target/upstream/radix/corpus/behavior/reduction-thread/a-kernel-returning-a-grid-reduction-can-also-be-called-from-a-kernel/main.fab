@@ -1,0 +1,36 @@
++++ toml
+locale = "en"
+
++++ faber
+# A public kernel that returns a whole-grid `thread` reduction is launched from
+# `main` and also called inside another kernel. The call gets the reduction's
+# value from a sequential body instead of composing the launch grid into the
+# caller's lane.
+@ kernel
+@ public
+fn peak(tf32[4] a, f32 floor) → f32 {
+    return reduce via max from a at [i] thread lane let s {
+        return s
+    } coalesce floor
+}
+
+@ kernel
+@ public
+fn relay(tf32[4] a, mut tf32[4] out) → void {
+    out[[0]] ← peak(a, 0.0)
+    out[[1]] ← peak(a, 0.0) + 1.0
+}
+
+main {
+    let tf32[4] a ← [3.0, 1.0, 4.0, 2.0] ↦ tensor<f32, [4]>
+    print peak(a, 0.0)
+    mut tf32[4] out ← tf32[4] {}
+    relay(a, mut out)
+    print out[[0]]
+    print out[[1]]
+}
+
++++ text stdout
+4.0
+4.0
+5.0

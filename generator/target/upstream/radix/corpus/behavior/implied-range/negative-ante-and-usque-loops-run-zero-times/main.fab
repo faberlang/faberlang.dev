@@ -1,0 +1,69 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bump(mut int value) → int {
+    value ← value + 1
+    return value
+}
+
+# A negative implied bound runs the walk zero times: ante/exclusive admits
+# nothing below zero and usque/inclusive starts above its bound.
+main {
+    let int under ← -3
+
+    print "literal exclusive"
+
+    for exclusive -3 let i {
+        print i
+    }
+
+    print "literal inclusive"
+
+    for inclusive -1 let i {
+        print i
+    }
+
+    print "dynamic exclusive"
+
+    for exclusive under let i {
+        print i
+    }
+
+    print "dynamic inclusive"
+
+    for inclusive under let i {
+        print i
+    }
+
+    mut int seen ← 0
+
+    for exclusive 2, inclusive under let i, j {
+        seen ← seen + 1
+    }
+
+    for exclusive -3 with inclusive -1 let i with j {
+        seen ← seen + 1
+    }
+
+    print seen
+
+    mut int bound ← -2
+    mut int stride ← 0
+
+    for exclusive bump(mut bound) step bump(mut stride) let i {
+        print i
+    }
+
+    print bound
+    print stride
+}
+
++++ text stdout
+literal exclusive
+literal inclusive
+dynamic exclusive
+dynamic inclusive
+0
+-1
+1

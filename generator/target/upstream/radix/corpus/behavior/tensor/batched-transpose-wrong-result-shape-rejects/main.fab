@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_index_test.rs::batched_transpose_wrong_result_shape_rejects"
+locale = "la"
+diagnostics = ["SEM010:incompatible_tensor_index"]
+
++++ faber
+functio bad_batched_transpose(tensor<f32, [5, 76, 64]> keys) → tensor<f32, [5, 76, 64]> {
+    redde keys.transpose()
+}
+
+nota "bad batched transpose body"

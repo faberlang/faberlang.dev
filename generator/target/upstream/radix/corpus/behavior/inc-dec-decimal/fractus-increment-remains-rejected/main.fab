@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/inc_dec_decimal_test.rs::fractus_increment_remains_rejected"
+locale = "la"
+diagnostics = ["SEM011:postfix_inc_dec_numerus_operand"]
+
++++ faber
+functio g() → vacuum {
+    varia fractus f ← 1.5
+    f ↑
+}

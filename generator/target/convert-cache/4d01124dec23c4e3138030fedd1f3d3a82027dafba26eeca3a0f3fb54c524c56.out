@@ -1,0 +1,43 @@
+# =============================================================================
+# bits — Text conversions at widths 8, 16 and 32
+# =============================================================================
+#
+# What this teaches:
+#   • lista<b8> ↦ textus is a UTF-8 decode, lista<b16> UTF-16, lista<b32> UTF-32
+#   • textus ↦ lista<bN> is the encode and cannot fail
+#   • a decode can fail on ill-formed input; recover with a ⊥ default
+#   • the elements are the code units, so no byte order is involved
+#
+# Common mistakes:
+#   • expecting a decode to succeed on any bits — ill-formed units fail
+#   • reaching for b64 — it has no text conversion
+#
+# See also: bits-bulk, bits-display
+# =============================================================================
+
+# bits — UTF-8, UTF-16 and UTF-32 round trips and a failing decode
+#
+# EXPECTED stdout: see bits-text-la.expected
+
+main {
+    # UTF-8: "é" is two bytes
+    let string word ← "héllo"
+    let list<b8> utf8 ← word ↦ list<b8>
+    print utf8
+    print utf8 ↦ string ⊥ "?"
+
+    # UTF-16: a character outside the basic plane is a surrogate pair
+    let string face ← "a😀"
+    let list<b16> utf16 ← face ↦ list<b16>
+    print utf16
+    print utf16 ↦ string ⊥ "?"
+
+    # UTF-32: one unit per character
+    let list<b32> utf32 ← face ↦ list<b32>
+    print utf32
+    print utf32 ↦ string ⊥ "?"
+
+    # a failing decode: 0xff is never valid in UTF-8
+    let list<b8> bad ← [104, 255]
+    print bad ↦ string ⊥ "?"
+}

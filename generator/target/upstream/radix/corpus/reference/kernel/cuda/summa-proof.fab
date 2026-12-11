@@ -1,0 +1,35 @@
++++ toml
+term = "cuda"
+kind = "kernel"
+grammar = ["fab_file", "program", "statement", "statement_core", "block_stmt", "annotation", "annotation_name", "functio_decl", "param_list", "parameter", "return_clause", "type_annotation", "owned_type", "base_type", "qualified_type", "type_arguments", "type_argument", "shape_suffix", "fixum_decl", "assignment", "place", "call_expr", "call_suffix", "argument_list", "argument", "member_suffix", "expression", "literal"]
+category = "kernel"
+summary = "M-red summa proof kernel: scalar-returning grid reduction over a tf32[256] buffer."
+related = ["nucleum", "tensor"]
+locale = "en"
+no_expected = "needs-device"
+
+[case.expect]
+check_only = true
+
++++ faber
+# =============================================================================
+# cuda — M-red summa proof kernel
+# =============================================================================
+#
+# What this teaches:
+#   • Scalar-returning tree reduction — `a.sum()` lowers to the shared
+#     CollectionKernelPlan grid-reduction recipe and returns one f32 from the
+#     kernel. No host-side partial array or host summation is required.
+#   • Reduction-head cross-reference — the canonical max/min reduction-head
+#     surface and its hand-rolling warning are in `summa/max-min.fab:26-27`;
+#     this row documents the tree-reduction kernel surface.
+#   • Validated on Apple M5 Max: the emitted MSL compiles and the scalar result
+#     matches the CPU `sum` reference.
+#
+# See also: nucleum, tensor, cuda
+# =============================================================================
+
+@ public
+kernel summa(tf32[256] a) → f32 {
+    return a.sum()
+}

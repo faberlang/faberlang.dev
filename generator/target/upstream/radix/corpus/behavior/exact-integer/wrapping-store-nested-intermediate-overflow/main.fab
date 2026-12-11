@@ -1,0 +1,21 @@
++++ toml
+origin = "wrapping-store-nested-intermediate-overflow"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer overflow"
+
++++ faber
+fn cancel(int a, int b) → wrapping<u7> {
+    let wrapping<u7> w ← (a * b) - (a * b)
+    return w
+}
+
+main {
+    print "before"
+    print cancel(8589934592, 8589934592)
+}
+
++++ text stdout
+before

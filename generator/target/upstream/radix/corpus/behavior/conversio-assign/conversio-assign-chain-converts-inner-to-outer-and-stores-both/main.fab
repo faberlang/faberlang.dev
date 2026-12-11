@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::conversio_assign_chain_converts_inner_to_outer_and_stores_both"
+locale = "la"
+
++++ faber
+incipit {
+    varia numerus a ← 0
+    varia numerus b ← 0
+    a ↤ (b ↤ "42")
+    nota a
+    nota b
+}
+
++++ text stdout
+42
+42

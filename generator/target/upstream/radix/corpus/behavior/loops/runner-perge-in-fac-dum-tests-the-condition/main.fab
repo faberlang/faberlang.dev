@@ -1,0 +1,28 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_perge_in_fac_dum_tests_the_condition"
+locale = "la"
+
++++ faber
+incipit {
+    varia numerus n ← 0
+
+    fac {
+        n ↑
+
+        si n ≽ 2 {
+            si n ≻ 9 {
+                rumpe
+            }
+
+            perge
+        }
+
+        nota n
+    } dum n ≺ 4
+
+    nota n
+}
+
++++ text stdout
+1
+4

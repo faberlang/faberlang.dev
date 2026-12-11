@@ -1,0 +1,17 @@
++++ toml
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "160 does not fit in `i8` (assignment to `x`)"
+
++++ faber
+incipit {
+    varia i8 x ← 10
+    nota "before"
+    x.sinistra(4)
+    nota x
+}
+
++++ text stdout
+before

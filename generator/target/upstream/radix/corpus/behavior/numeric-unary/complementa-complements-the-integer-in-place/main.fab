@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/numeric_unary_test.rs::complement_complements_integer_in_place"
+locale = "la"
+
++++ faber
+incipit {
+    varia numerus x ← 12
+    x.complementa()
+    nota x
+}
+
++++ text stdout
+-13

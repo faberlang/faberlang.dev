@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-hir-rust/src/narrow_shadow_emit_test.rs::literal_parses_fold_to_typed_literals"
+locale = "en"
+
++++ faber
+# A literal text parse yields the typed value; a recovering parse keeps its
+# run-time path and takes the fallback only when the text does not parse.
+main {
+    let int a ← "42" ↦ int
+    let i32 hex ← "ff" ↦ i32 via hex
+    let f64 pi ← "3.5" ↦ f64
+    let int soft ← "x" ↦ int ⊥ 7
+    print a
+    print hex
+    print pi
+    print soft
+}
+
++++ text stdout
+42
+255
+3.5
+7

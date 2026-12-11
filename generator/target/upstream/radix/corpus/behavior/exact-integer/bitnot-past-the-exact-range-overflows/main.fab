@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/exact_integer_test.rs::bitnot_is_minus_x_minus_one"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer overflow"
+
++++ faber
+incipit {
+    varia u64 a ← 9223372036854775808
+    nota ¬ a
+}

@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_double_dash_is_dropped_when_no_options_are_declared"
+locale = "en"
+
+[case]
+args = ["--", "bob"]
+
++++ faber
+@ cli { name = "tool" }
+@ operand { type = string, binding = name }
+main args args {
+    print args.name
+}
+
++++ text stdout
+bob

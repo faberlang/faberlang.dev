@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/itera_element_test.rs::itera_de_genus_rejects_as_not_iterable"
+locale = "la"
+diagnostics = ["SEM010:itera_source_not_iterable"]
+
++++ faber
+genus Arbor { varia numerus magnitudo }
+functio f(Arbor a) → vacuum {
+    itera de a sit n {
+        nota n
+    }
+}

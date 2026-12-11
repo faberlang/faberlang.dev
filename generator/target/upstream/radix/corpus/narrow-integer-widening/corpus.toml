@@ -1,0 +1,21 @@
+# Focused host-backend regression suite for inferred narrow integer widths.
+version = 1
+cases_dir = "."
+cases = ["narrow-integer-widening/main.fab"]
+
+[targets.swift]
+runtime = "../../runtime/swift"
+emit = "swift"
+extension = "swift"
+emit_threads = true
+prepare = [
+    "swiftc", "-O", "-parse-as-library", "-module-name", "FaberRuntime",
+    "-emit-module", "-emit-module-path", "{workspace}/FaberRuntime.swiftmodule",
+    "-static", "-emit-library", "-o", "{workspace}/libFaberRuntime.a",
+    "{runtime}/Sources/FaberRuntime/*.swift",
+]
+build = [
+    "swiftc", "-O", "{source}", "-o", "{artifact}",
+    "-I", "{workspace}", "-L", "{workspace}", "-lFaberRuntime",
+]
+run = ["{artifact}"]

@@ -1,0 +1,32 @@
++++ toml
+locale = "en"
+
++++ faber
+# A comparison is not a store: its operands are compared as the exact f64
+# values, with no rounding between the arithmetic and the comparison. With x
+# the f32 nearest 0.1, x * x needs 48 bits and rounds to f32 only where it is
+# stored. The stored product `xx` is therefore not equal to the product x * x
+# that fed it, and x * x is the smaller (the stored value rounded up). The same
+# holds for a sum: 2^24 + 1 is stored as 2^24, yet a + one is still above `sum`.
+main {
+    let f32 x ← 0.1 + 0.0
+    let f32 xx ← x * x
+    let bool same ← x * x ≡ xx
+    print same
+    let bool below ← x * x ≺ xx
+    print below
+
+    let f32 a ← 16777216.0 + 0.0
+    let f32 one ← 1.0 + 0.0
+    let f32 sum ← a + one
+    let bool above ← a + one ≻ sum
+    print above
+    let bool kept ← sum ≡ a
+    print kept
+}
+
++++ text stdout
+false
+true
+true
+true

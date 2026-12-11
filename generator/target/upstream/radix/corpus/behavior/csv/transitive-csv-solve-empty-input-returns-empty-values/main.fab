@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::transitive_csv_solve_empty_input_returns_empty_values"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+import from "norma:csv"
+
+main {
+    let list<list<string>> grid ← csv.parse("")
+    print grid.length()
+}

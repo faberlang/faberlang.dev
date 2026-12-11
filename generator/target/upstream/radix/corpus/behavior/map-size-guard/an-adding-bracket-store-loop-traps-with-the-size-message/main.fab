@@ -1,0 +1,22 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/map_size_guard_test.rs::adding_bracket_store_loop_traps_with_the_size_message"
+locale = "en"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "map changed size during iteration"
+
++++ faber
+main {
+    mut map<string, int> m ← { "a": 1 }
+
+    for from m let v {
+        m["b"] ← v
+        print "stored"
+    }
+
+    print "unreached"
+}
+
++++ text stdout
+stored

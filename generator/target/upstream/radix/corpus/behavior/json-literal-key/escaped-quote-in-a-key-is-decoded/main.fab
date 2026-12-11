@@ -1,0 +1,13 @@
++++ toml
+locale = "en"
+
++++ faber
+# An escaped quote in a json object literal key is the quote character, as in
+# any other string literal.
+main {
+    let json doc ← { "say \"hi\"": 1 }
+    print doc
+}
+
++++ text stdout
+{"say "hi"": 1}

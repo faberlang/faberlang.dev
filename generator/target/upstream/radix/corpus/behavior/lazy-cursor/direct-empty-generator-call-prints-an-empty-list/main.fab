@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-hir-c/src/generator_test.rs::direct_empty_generator_call_prints_an_empty_list"
+locale = "en"
+
++++ faber
+fn none() generator → int {}
+
+main {
+    print none()
+}
+
++++ text stdout
+[]

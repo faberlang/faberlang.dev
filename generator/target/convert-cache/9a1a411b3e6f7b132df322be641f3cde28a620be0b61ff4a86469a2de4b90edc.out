@@ -1,0 +1,7 @@
+main {
+    let map<string, int> tabula ← { "unus": 1, "duo": 2 }
+
+    for ref tabula let key {
+        print key
+    }
+}

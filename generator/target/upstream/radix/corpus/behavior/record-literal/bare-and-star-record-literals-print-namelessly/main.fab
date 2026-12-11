@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/radix-module/src/mir/record_literal_test.rs"
+locale = "en"
+
++++ faber
+# A bare literal is a record, and a record<*> literal takes fields of any
+# type; both print namelessly in written order.
+main {
+    let _ p ← { g = 1.0, w = 2 }
+    print p.w
+    print p
+    let record<*> q ← record<*> { a = 1, b = "s" }
+    print q.b
+    print q
+}
+
++++ text stdout
+2
+{ g = 1.0, w = 2 }
+s
+{ a = 1, b = "s" }

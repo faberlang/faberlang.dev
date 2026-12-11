@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::package_mir_cli_root_optional_text_option_executes_without_rust_emit"
+locale = "en"
+
+[case]
+args = []
+
++++ faber
+@ cli { name = "tool" }
+@ option { binding = name, long = "name", type = string }
+main args args {
+    print args.name coalesce "worker"
+}
+
++++ text stdout
+worker

@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_format_pack_conversio_test.rs::runtime_source_hole_reports_unsolved_capacity"
+locale = "la"
+diagnostics = ["SEM014:bounded_capacity_unsolved"]
+
++++ faber
+functio pack(numerus n) → ascii<magnitudo _> { redde n ↦ ascii<magnitudo _> via hex }

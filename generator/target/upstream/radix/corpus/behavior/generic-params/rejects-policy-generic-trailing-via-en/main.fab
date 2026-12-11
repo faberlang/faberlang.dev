@@ -1,0 +1,12 @@
++++ toml
+locale = "en"
+diagnostics = ["PARSE030:call_trailing_via_policy"]
+
++++ faber
+fn tag<via V>(int x) → int {
+    return x
+}
+
+main {
+    let int x ← tag(1) via sum
+}

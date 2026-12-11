@@ -1,0 +1,37 @@
++++ toml
+origin = "crates/radix-module/src/mir/inf_test.rs::format_specs_apply_to_inf_like_int"
+locale = "la"
+
++++ faber
+# `¶` integer specs format the exact digits of an `inf`. The `+>12` sign
+# fill prints as `++++++++-255`, a line a text section cannot hold (it
+# reads as a section marker), so that one spec is asserted as a textus in
+# the test section below.
+incipit {
+    sit inf big ← 18446744073709551616
+    sit inf neg ← -255
+    nota big ¶ "x"
+    nota neg ¶ "x"
+    nota big ¶ "b"
+    nota big ¶ ">30"
+    nota big ¶ "030"
+    nota big ¶ ".2"
+    nota big ¶ "e"
+}
+
++++ faber test
+probandum "a sign fill pads with plus" {
+    proba "plus fill to width twelve" {
+        sit inf neg ← -255
+        adfirma (neg ¶ "+>12") ≡ "++++++++-255"
+    }
+}
+
++++ text stdout
+10000000000000000
+-ff
+10000000000000000000000000000000000000000000000000000000000000000
+          18446744073709551616
+000000000018446744073709551616
+18446744073709551616.00
+1.8446744073709552e19

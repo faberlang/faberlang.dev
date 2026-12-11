@@ -1,0 +1,12 @@
+class Persona {
+    let string nomen
+    let int aetas
+}
+
+main {
+    let _ p ← Persona { nomen ← "Marcus", aetas ← 30 }
+    let string nomen ← p.nomen
+    let int aetas ← p.aetas
+    # prints "Marcus"
+    print nomen
+}

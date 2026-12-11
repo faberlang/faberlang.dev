@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/union_commune_test.rs::variant_redeclaring_commune_field_is_rejected"
+locale = "la"
+diagnostics = ["PARSE001:union_variant_redeclares_shared_field"]
+
++++ faber
+discretio ShapeError {
+    @ commune
+    textus message
+
+    Incompatible { textus message }
+}

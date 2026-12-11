@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/itera_binder_test.rs::multi_clause_heads_are_accepted_by_the_checker"
+locale = "en"
+
++++ faber
+main {
+    let list<int> xs ← [2, 4]
+
+    for from xs let x {
+        for exclusive 2 let i {
+            print x, i
+        }
+    }
+}
+
++++ text stdout
+2 0
+2 1
+4 0
+4 1

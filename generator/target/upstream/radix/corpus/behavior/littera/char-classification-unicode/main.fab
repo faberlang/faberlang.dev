@@ -1,0 +1,56 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let char arabic ← "٣" ↦ char ⊥ '?'
+    let char fullwidth ← "５" ↦ char ⊥ '?'
+    let char superscript ← "²" ↦ char ⊥ '?'
+    let char roman ← "Ⅻ" ↦ char ⊥ '?'
+    let char greek ← "Ω" ↦ char ⊥ '?'
+    let char nbsp ← "\u{00a0}" ↦ char ⊥ '?'
+    let char emspace ← "\u{2003}" ↦ char ⊥ '?'
+    let char upper ← "A" ↦ char ⊥ '?'
+    let char lower ← "é" ↦ char ⊥ '?'
+    let char control ← "\u{007f}" ↦ char ⊥ '?'
+    let char nonascii ← "é" ↦ char ⊥ '?'
+    let char seven ← '7'
+    print arabic.digit()
+    print fullwidth.digit()
+    print superscript.digit()
+    print roman.digit()
+    print greek.letter()
+    print seven.letter()
+    print emspace.space()
+    print nbsp.space()
+    print upper.space()
+    print upper.upper()
+    print lower.upper()
+    print lower.lower()
+    print upper.lower()
+    print control.control()
+    print upper.control()
+    print control.ascii()
+    print upper.ascii()
+    print nonascii.ascii()
+}
+
++++ text stdout
+true
+true
+false
+false
+true
+false
+true
+true
+false
+true
+false
+true
+false
+true
+false
+true
+true
+false

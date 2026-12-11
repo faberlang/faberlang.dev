@@ -1,0 +1,20 @@
++++ toml
+locale = "en"
+
++++ faber
+fn total(list<int> xs) → int {
+    mut int s ← 0
+
+    for exclusive xs.length() let i {
+        s ← s + xs.at(i)
+    }
+
+    return s
+}
+
+main {
+    print total([1, 2, 3])
+}
+
++++ text stdout
+6

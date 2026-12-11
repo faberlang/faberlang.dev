@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
++++ faber
+# A `get` coalesce evaluates its fallback only when the read is absent:
+# the in-range read prints the element without calling the function.
+fn fallback() → int {
+    print "fallback"
+    return 7
+}
+
+main {
+    let list<int> xs ← [1]
+    print xs.get(0) coalesce fallback()
+    print xs.get(9) coalesce fallback()
+}
+
++++ text stdout
+1
+fallback
+7

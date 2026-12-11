@@ -1,0 +1,57 @@
+error[PARSE010:binder_fixum_retired] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 300..305
+source: ⁨itera ex input.cursor() fixum frame {⁩
+message: a `fixum` binder was retired
+help: binders take `sit` (a fixed name) or `varia` (a writable name); `fixum` states a compile-time fact and goes with `=`
+
+error[SEM004:unknown_method] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 203..206
+source: ⁨out.da("line one")⁩
+message: unknown method
+help: check the receiver type and method name
+
+error[SEM004:unknown_method] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 222..225
+source: ⁨out.da("line two")⁩
+message: unknown method
+help: check the receiver type and method name
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 45..93
+source: ⁨sit sermo s ← ad 'solum:scribe' ("output.txt")⁩
+message: top-level `s`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 94..135
+source: ⁨sit meus<textus> out ← s.meus<textus>()⁩
+message: top-level `out`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 136..179
+source: ⁨sit tuus<textus> input ← s.tuus<textus>()⁩
+message: top-level `input`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+
+error[SEM062:top_level_binding] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab
+span: 336..371
+source: ⁨sit status inbound ← input.fini()⁩
+message: top-level `inbound`: module-level mutable state does not exist
+help: a module-level value is a compile-time constant: `fixum T X = …`; a runtime value belongs in a function
+explain: faber explain PARSE010.binder_fixum_retired
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-fe768hh3/fence.fab as locale 'la' and emitting locale 'en'

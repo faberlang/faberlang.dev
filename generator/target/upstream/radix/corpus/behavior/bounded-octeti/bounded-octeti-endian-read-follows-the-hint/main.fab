@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/bounded_octeti_run_test.rs::bounded_octeti_endian_read_follows_the_hint"
+locale = "en"
+
++++ faber
+main {
+    let list<b8> raw ← |01 02|
+    let list<b8, size 2> b ← raw ↦ list<b8, size 2>
+    print b ↦ u16 via be
+    print b ↦ u16 via le
+}
+
++++ text stdout
+258
+513

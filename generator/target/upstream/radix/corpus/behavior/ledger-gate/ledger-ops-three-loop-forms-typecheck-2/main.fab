@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/ledger_gate_test.rs::ledger_ops_three_loop_forms_typecheck"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio f(tabulae<textus, numerus> l) → vacuum {
+    itera de l sit k {
+        sit textus x ← k
+        nota x
+    }
+}

@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/text_get_test.rs::text_get_composes_with_vel"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit textus s ← "hé"
+    sit textus picked ← s.accipe(9) vel "?"
+    nota picked
+}

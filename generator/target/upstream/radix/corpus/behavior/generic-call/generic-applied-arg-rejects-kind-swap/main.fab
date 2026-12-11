@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/generic_call_test.rs::generic_applied_arg_rejects_kind_swap"
+locale = "la"
+diagnostics = ["SEM008:generic_argument_kind_mismatch"]
+
++++ faber
+typus Box<magnitudo N> = vector<f32, magnitudo N>
+functio wrong(Box<textus> value) → Box<textus> {
+    redde value
+}
+
+incipit { tacet }

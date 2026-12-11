@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/faber/tests/run_integration_test.rs::run_accepts_a_fitting_constant_argument_for_a_narrow_parameter"
+locale = "en"
+
++++ faber
+fn f(u8 v) → u8 {
+    return v
+}
+
+main {
+    print f(200)
+}
+
++++ text stdout
+200

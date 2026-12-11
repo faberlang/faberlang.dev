@@ -1,0 +1,27 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    # lockstep implied heads walk one aligned zero-start pair per pass
+    for exclusive 2 with exclusive 2 let i with j {
+        print i * 10 + j
+    }
+
+    print "-"
+
+    mut int seen ← 0
+
+    # a zero bound on the shared walk runs nothing
+    for exclusive 0 with exclusive 0 let i with j {
+        seen ← seen + 1
+    }
+
+    print seen
+}
+
++++ text stdout
+0
+11
+-
+0

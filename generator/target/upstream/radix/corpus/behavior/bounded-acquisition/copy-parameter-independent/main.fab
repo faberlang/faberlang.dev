@@ -1,0 +1,23 @@
++++ toml
+locale = "en"
+
++++ faber
+fn changed_copy(list<int, size 4> input) → list<int, size 4> {
+    mut list<int, size 4> result ← copy input
+    result[0] ← 9
+    print input[0]
+    return result
+}
+
+main {
+    let list<int, size 4> source ← [1, 2]
+    let list<int, size 4> changed ← changed_copy(source)
+    ref list<int, size 4> view ← source
+    print view[0]
+    print changed[0]
+}
+
++++ text stdout
+1
+1
+9

@@ -1,0 +1,15 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+import from "./weights" dt
+
+const size D = 4
+type PLW = dt.LayerWeights<size D, size 4, size 2, size 6>
+
+main {
+    print 0
+}

@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/optional_into_plain_test.rs::optional_element_into_plain_list_literal_is_rejected"
+locale = "la"
+diagnostics = ["SEM010:optional_into_plain_cell"]
+
++++ faber
+functio f(numerus ∪ nihil x) {
+    sit lista<numerus> xs ← [x, 1]
+    nota xs
+}

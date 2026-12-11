@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_bare_range_bounds_a_value_so_a_list_refuses_it"
+locale = "en"
+diagnostics = ["SEM008:list_count_needs_size"]
+
++++ faber
+main { let list<int, 1…8> a ← [1]
+ print a }

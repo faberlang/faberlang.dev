@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-hir-c/src/vector_test.rs::vectors_convert_to_lists_bounded_lists_and_the_two_numeric_bridges"
+locale = "en"
+
++++ faber
+main {
+    let vector<u32, size 4> words ← [1, 2, 3, 4] ↦ vector<u32, size 4>
+    let list<u32> items ← words ↦ list<u32>
+    let list<u32, size 4> bounded ← [5, 6, 7, 8]
+    let vector<u32, size 4> restored ← bounded ↦ vector<u32, size 4>
+    let vector<f32, size 4> floats ← words ↦ vector<f32, size 4>
+    let vector<f64, size 4> doubles ← floats ↦ vector<f64, size 4>
+    print items
+    print restored
+    print floats
+    print doubles
+}
+
++++ text stdout
+[1, 2, 3, 4]
+[5, 6, 7, 8]
+[1.0, 2.0, 3.0, 4.0]
+[1.0, 2.0, 3.0, 4.0]

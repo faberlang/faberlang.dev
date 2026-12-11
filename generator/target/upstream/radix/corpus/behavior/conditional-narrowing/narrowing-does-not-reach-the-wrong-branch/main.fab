@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/conditional_narrowing_test.rs::narrowing_does_not_reach_the_wrong_branch"
+locale = "la"
+diagnostics = ["SEM004:optional_receiver_requires_chain"]
+
++++ faber
+functio f(textus ∪ nihil x) → numerus { redde x non est nihil ✓ 0 ✗ x.longitudo() }

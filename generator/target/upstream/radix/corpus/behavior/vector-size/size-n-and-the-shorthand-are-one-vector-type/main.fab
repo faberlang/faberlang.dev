@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::size_n_and_the_shorthand_are_one_vector_type"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+fn pass(vector<f32, size 4> a) → vf32[4] {
+    return a
+}
+
+main {
+    print 1
+}

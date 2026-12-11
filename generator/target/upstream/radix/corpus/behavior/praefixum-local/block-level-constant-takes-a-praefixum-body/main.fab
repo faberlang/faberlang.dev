@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/praefixum_local_test.rs::block_level_constant_takes_a_praefixum_body"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    fixum numerus n = praefixum {
+        redde 7
+    }
+    nota n
+}

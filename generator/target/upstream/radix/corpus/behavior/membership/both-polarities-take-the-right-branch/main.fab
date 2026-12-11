@@ -1,0 +1,30 @@
++++ toml
+origin = "crates/radix-module/src/mir/membership_test.rs::runner_takes_the_right_branch_for_both_polarities"
+locale = "la"
+
++++ faber
+# A present member hits under ∈ and misses under ∉; an absent member is
+# the mirror: exactly the two hits print.
+incipit {
+    sit lista<numerus> xs ← [1, 2]
+
+    si 1 ∈ xs {
+        nota "hit"
+    }
+
+    si 3 ∈ xs {
+        nota "hit"
+    }
+
+    si 3 ∉ xs {
+        nota "hit"
+    }
+
+    si 1 ∉ xs {
+        nota "hit"
+    }
+}
+
++++ text stdout
+hit
+hit

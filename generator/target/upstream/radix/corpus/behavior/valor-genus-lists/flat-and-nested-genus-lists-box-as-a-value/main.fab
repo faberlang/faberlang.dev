@@ -1,0 +1,29 @@
++++ toml
+locale = "en"
+
++++ faber
+# A list of class values converts to a `value` as a JSON array of objects in
+# declaration order, a list of such lists as an array of arrays, and the flat
+# array converts back to the typed list.
+class Punctum {
+    let int x
+    mut int y
+}
+
+main {
+    let list<Punctum> flat ← [Punctum { x = 1, y = 2 }, Punctum { x = 3, y = 4 }]
+    let value a ← flat ↦ value
+    print a
+    let list<list<Punctum>> nested ← [[Punctum { x = 5, y = 6 }], [Punctum { x = 7, y = 8 }, Punctum { x = 9, y = 10 }]]
+    let value b ← nested ↦ value
+    print b
+    let list<Punctum> back ← a ↦ list<Punctum>
+    print back.length()
+    print back[1].y
+}
+
++++ text stdout
+[{"x": 1, "y": 2}, {"x": 3, "y": 4}]
+[[{"x": 5, "y": 6}], [{"x": 7, "y": 8}, {"x": 9, "y": 10}]]
+2
+4

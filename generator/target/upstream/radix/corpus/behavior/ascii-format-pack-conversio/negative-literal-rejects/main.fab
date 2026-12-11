@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_format_pack_conversio_test.rs::negative_literal_rejects"
+locale = "la"
+diagnostics = ["SEM016:ascii_pack_negative_source"]
+
++++ faber
+incipit { sit _ hex ← -1 ↦ ascii<magnitudo 2> via hex }

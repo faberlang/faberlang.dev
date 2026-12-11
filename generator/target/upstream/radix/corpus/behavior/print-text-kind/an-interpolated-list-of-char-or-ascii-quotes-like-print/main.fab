@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/driver/print_text_kind_test.rs::interpolated_lists_quote_like_print"
+locale = "en"
+
++++ faber
+main {
+    let list<char> cs ← ['x']
+    let list<ascii> us ← ['q']
+    print "§ §"(cs, us)
+}
+
++++ text stdout
+['x'] ["q"]

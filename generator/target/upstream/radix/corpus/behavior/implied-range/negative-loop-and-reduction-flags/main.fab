@@ -1,0 +1,32 @@
++++ toml
+locale = "en"
+
++++ faber
+# Negative implied bounds skip both loop bodies; range reductions still use
+# their normal identities for both bodyless and bodyful reductions.
+main {
+    let int below ← -3
+
+    for exclusive below let i {
+        print "unreached"
+    }
+
+    for inclusive below let j {
+        print "unreached"
+    }
+
+    print reduce via sum exclusive below
+    print reduce via sum inclusive below
+    print reduce via sum exclusive below let k {
+        return k
+    }
+    print reduce via sum inclusive below let k {
+        return k
+    }
+}
+
++++ text stdout
+0
+0
+0
+0

@@ -1,0 +1,19 @@
++++ toml
+locale = "en"
+
++++ faber
+# A written float or bits literal stored into `T ∪ none` takes the member's
+# width, as it does for the plain slot, and is present even when it is zero.
+main {
+    let f32 ∪ none a ← 0.0
+    let b8 ∪ none b ← 0x00
+    let b32 ∪ none c ← 0x00000000
+    let f64 ∪ none d ← 1.5
+    let f32 ∪ none e ← 0
+    print a, b, c, d, e
+    print a ≢ null, b ≢ null
+}
+
++++ text stdout
+0.0 0x00 0x00000000 1.5 0.0
+true true

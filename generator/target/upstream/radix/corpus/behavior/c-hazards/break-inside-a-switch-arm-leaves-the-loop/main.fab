@@ -1,0 +1,31 @@
++++ toml
+origin = "crates/radix-hir-c/src/control_test.rs::a_switch_with_a_break_keeps_the_if_chain"
+locale = "en"
+
++++ faber
+main {
+    mut int n ← 0
+
+    while n ≺ 5 {
+        n ← n + 1
+
+        switch n {
+            case 2 {
+                print "two"
+            }
+            case 3 {
+                break
+            }
+            default {
+                print "other"
+            }
+        }
+    }
+
+    print n
+}
+
++++ text stdout
+other
+two
+3

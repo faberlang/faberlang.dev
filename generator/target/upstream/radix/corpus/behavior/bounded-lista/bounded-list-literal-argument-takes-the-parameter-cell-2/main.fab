@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/bounded_lista_test.rs::bounded_list_literal_argument_takes_the_parameter_cell"
+locale = "la"
+diagnostics = ["SEM010:argument_type_mismatch"]
+
++++ faber
+functio consume(lista<numerus, magnitudo 3> xs) → vacuum { nota xs }
+incipit { consume([1, 2, 3, 4]) }

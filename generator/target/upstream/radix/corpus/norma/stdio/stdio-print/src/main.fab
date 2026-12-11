@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
++++ faber
+# stdio-print — the imported `print` convenience member of norma:console.
+#
+# Route:
+#   consolum:dic — console.print (one raw stdout write of msg + "\n")
+
+import from "norma:console" let { print }
+
+main {
+    print("print-one")
+    print("§"(8.0.cbrt()))
+    print("stdio-print-ok")
+}
+
++++ text stdout
+print-one
+2.0
+stdio-print-ok

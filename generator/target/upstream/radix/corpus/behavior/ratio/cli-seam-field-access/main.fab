@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ratio_test.rs::cli_seam_field_access"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+@ cli { nomen = "tool" }
+@ optio { binding = verbose, brevis = "v", longum = "verbose", typus = bivalens }
+incipit argumenta args {
+    nota args.verbose
+}

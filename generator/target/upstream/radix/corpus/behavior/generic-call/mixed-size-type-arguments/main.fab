@@ -1,0 +1,19 @@
++++ toml
+locale = "en"
+
++++ faber
+fn take<T, size M, size N>(tensor<T, [M, N]> value) → tensor<T, [M, N]> {
+    return value
+}
+
+main {
+    let list<f32> flat ← [1.0, 2.0, 3.0, 4.0]
+    let tensor<f32, [2, 2]> grid ← flat ↦ tensor<f32, [2, 2]>
+    let tensor<f32, [2, 2]> same ← take<f32, size 2, size 2>(grid)
+    print same.shape()[0]
+    print same.shape()[1]
+}
+
++++ text stdout
+2
+2

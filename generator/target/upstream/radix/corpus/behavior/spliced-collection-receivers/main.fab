@@ -1,0 +1,24 @@
++++ toml
+locale = "en"
+
++++ faber
+fn list_source() → list<int> {
+    print "contains receiver"
+    return [2, 4]
+}
+
+fn map_source() → map<string, int> {
+    print "keys receiver"
+    return { "alpha": 1 }
+}
+
+main {
+    print list_source().contains(4)
+    print map_source().keys()
+}
+
++++ text stdout
+contains receiver
+true
+keys receiver
+["alpha"]

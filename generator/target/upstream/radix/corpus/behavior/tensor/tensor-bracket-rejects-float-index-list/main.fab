@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/tensor_bracket_test.rs::tensor_bracket_rejects_float_index_list"
+locale = "la"
+diagnostics = ["SEM011:tensor_index_vector_integer_elements"]
+
++++ faber
+functio bad(tf32[4, 4] grid, lista<f32> origin) → f32 {
+    redde grid[origin]
+}

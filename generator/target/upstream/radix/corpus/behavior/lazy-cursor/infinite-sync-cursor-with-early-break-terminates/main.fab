@@ -1,0 +1,33 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/lazy_cursor_test.rs::infinite_sync_cursor_with_early_break_terminates"
+locale = "en"
+
++++ faber
+fn naturals() generator → int {
+    mut int i ← 0
+
+    while true {
+        print "produce §"(i)
+        yield i
+        i ← i + 1
+    }
+}
+
+main {
+    for from naturals() let n {
+        print "consume §"(n)
+
+        if n ≽ 1 {
+            break
+        }
+    }
+
+    print "done"
+}
+
++++ text stdout
+produce 0
+consume 0
+produce 1
+consume 1
+done

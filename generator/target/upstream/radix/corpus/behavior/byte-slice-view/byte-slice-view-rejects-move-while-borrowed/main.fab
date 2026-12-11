@@ -1,0 +1,12 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM053:cannot_move_while_borrowed"]
+
++++ faber
+fn swallow(own list<b8> raw) → void { print raw[0] }
+main {
+    let list<b8> raw ← |00 01 02 03|
+    let ref list<b8, size 2> view ← raw.slice<size 2>(1)
+    swallow(own raw)
+    print view[0]
+}

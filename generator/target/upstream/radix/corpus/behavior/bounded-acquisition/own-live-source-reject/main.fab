@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM057:unmarked_into_own"]
+
++++ faber
+main {
+    let list<int, size 4> source ← [1, 2]
+    let list<int, size 4> moved ← own source
+    print source[0]
+    print moved[0]
+}

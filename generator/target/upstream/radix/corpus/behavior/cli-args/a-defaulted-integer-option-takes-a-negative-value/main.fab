@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::package_mir_cli_root_defaulted_integer_option_executes_without_rust_emit"
+locale = "en"
+
+[case]
+args = ["--count", "-7"]
+
++++ faber
+@ cli { name = "tool" }
+@ option { binding = count, long = "count", type = int, coalesce = 2 }
+main args args {
+    print args.count
+}
+
++++ text stdout
+-7

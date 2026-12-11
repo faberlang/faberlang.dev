@@ -1,0 +1,12 @@
++++ toml
+locale = "la"
+diagnostics = ["SEM057:via_marker_required"]
+
++++ faber
+functio inner<via W>(numerus x) → numerus {
+    redde x
+}
+
+functio outer<via V>(numerus x) → numerus {
+    redde inner<V>(x)
+}

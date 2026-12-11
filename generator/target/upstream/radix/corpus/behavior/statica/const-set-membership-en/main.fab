@@ -1,0 +1,46 @@
++++ toml
+locale = "en"
+
++++ faber
+const set<string> EXPLICIT = ["a", "b", "a"] ↦ set<string>
+const set<string> DIRECT = ["x", "y"]
+const set<int> EMPTY = []
+
+fn has_key(string k) → bool {
+    return k ∈ EXPLICIT
+}
+
+fn count_via_ref(ref set<string> s) → int {
+    return s.length()
+}
+
+main {
+    print has_key("a")
+    print has_key("z")
+    print "x" ∈ DIRECT
+    print "z" ∉ DIRECT
+    print EXPLICIT.has("b")
+    print EXPLICIT.length()
+    print EMPTY.length()
+    print EMPTY.is_empty()
+    print count_via_ref(EXPLICIT)
+    mut int total_len ← 0
+
+    for from EXPLICIT let item {
+        total_len ← total_len + item.length()
+    }
+
+    print total_len
+}
+
++++ text stdout
+true
+false
+true
+true
+true
+2
+0
+true
+2
+2

@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/bounded_octeti_run_test.rs::bounded_octeti_const_within_bound_reports_length_and_emptiness"
+locale = "en"
+
++++ faber
+main {
+    let list<b8> raw ← |61 62|
+    let list<b8, size 8> a ← raw ↦ list<b8, size 8>
+    print a.length()
+    print a.is_empty()
+}
+
++++ text stdout
+2
+false

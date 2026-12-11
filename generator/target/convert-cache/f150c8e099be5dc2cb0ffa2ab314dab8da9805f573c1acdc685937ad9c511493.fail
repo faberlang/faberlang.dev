@@ -1,0 +1,18 @@
+info[WARN044] parse /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-t825w5sb/fence.fab
+phase: parse
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-t825w5sb/fence.fab
+span: 216..221
+source: ⁨@ radix typus P in p1 p4⁩
+message: '@ radix' obsoletum est; utere '@ faber' (finis in editione hyginus)
+help: substitue '@ radix' per '@ faber'
+fix (machine-applicable): 216..221 => `⁨faber⁩`
+
+error[SEM008:radix_typus_bounded_param] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-t825w5sb/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-t825w5sb/fence.fab
+span: 228..229
+source: ⁨@ radix typus P in p1 p4⁩
+message: @ radix typus cannot constrain a type parameter that already has an implet bound
+help: keep either the implet bound or the closed type list, not both
+explain: faber explain SEM008.radix_typus_bounded_param
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-t825w5sb/fence.fab as locale 'la' and emitting locale 'en'

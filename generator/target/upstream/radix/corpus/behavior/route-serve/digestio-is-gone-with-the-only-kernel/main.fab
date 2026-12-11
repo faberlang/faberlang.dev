@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/route_serve_test.rs::digestio_is_gone_with_the_only_kernel"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "channel route solum:digestio before runner provider runtime"
+
++++ faber
+# solum:digestio was runner-only and is deleted (R1); the route stays
+# unrouted and the refusal names it.
+incipit {
+    nota ad 'solum:digestio' ("/nonexistent/route-serve-digestio.txt") ↦ textus
+}
+
++++ text stdout
+

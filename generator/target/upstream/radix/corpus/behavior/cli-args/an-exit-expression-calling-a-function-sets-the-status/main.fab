@@ -1,0 +1,22 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_dynamic_exit_expression_runs"
+locale = "en"
+
+[case]
+args = []
+
+[case.expect]
+exit = 6
+
++++ faber
+fn code() → int {
+    return 5
+}
+
+@ cli { name = "x" }
+main args a exit code() + 1 {
+    print "cli"
+}
+
++++ text stdout
+cli

@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::conversio_assign_evaluates_source_once"
+locale = "la"
+
++++ faber
+functio src() → textus {
+    nota "src"
+    redde "42"
+}
+
+incipit {
+    varia numerus count ← 0
+    count ↤ src()
+    nota count
+}
+
++++ text stdout
+src
+42

@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-hir-rust/src/expr/index_place_emit_test.rs::list_element_append_receiver_projects_through_get_mut"
+locale = "en"
+
++++ faber
+# A mutating method on a list element changes the stored list.
+main {
+    mut list<list<int>> m ← [[1, 2], [3, 4]]
+    m[0].append(5)
+    print m
+}
+
++++ text stdout
+[[1, 2, 5], [3, 4]]

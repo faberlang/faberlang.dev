@@ -1,0 +1,24 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::k11_accipe_out_of_range_is_caught_in_a_plain_function"
+locale = "la"
+
++++ faber
+functio lege(numerus i) → vacuum {
+    varia tf32[2] t ← tf32[2] {}
+
+    fac {
+        nota t.accipe([i])
+    }
+    cape err {
+        nota err
+    }
+}
+
+incipit {
+    lege(5)
+    lege(1)
+}
+
++++ text stdout
+tensor get invalid index
+0.0

@@ -1,0 +1,14 @@
++++ toml
+locale = "la"
+
++++ faber
+functio f(lista<u8> a) → lista<b8> { redde a ↦ lista<b8> via le }
+functio g(lista<b8> a) → lista<b8> { redde a ↦ lista<b8> via be }
+
+incipit {
+    sit lista<u8> bytes ← [7, 8]
+    nota g(f(bytes))
+}
+
++++ text stdout
+[0x07, 0x08]

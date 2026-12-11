@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/bounded_ops_test.rs::bounded_ops_equality_ignores_spare_slots"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit lista<b8> raw ← |61 62|
+    sit lista<b8, magnitudo 8> a ← raw ↦ lista<b8, magnitudo 8>
+    sit lista<b8, magnitudo 8> b ← raw ↦ lista<b8, magnitudo 8>
+
+    si a ≡ b {
+        nota 1
+    }
+}

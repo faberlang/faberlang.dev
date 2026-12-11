@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/sink_into_test.rs::sink_into_a_bounded_list_runs_without_a_contract_declaration"
+locale = "en"
+
++++ faber
+main {
+    mut list<int, size 2> xs ← []
+    xs ⇇ 3
+    print xs.length()
+    print xs[0]
+}
+
++++ text stdout
+1
+3

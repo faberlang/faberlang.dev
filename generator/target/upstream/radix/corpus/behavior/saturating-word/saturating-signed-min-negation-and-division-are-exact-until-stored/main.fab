@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/radix-module/src/mir/saturating_word_test.rs::saturating_signed_min_negation_and_division_are_exact_until_stored"
+locale = "la"
+
++++ faber
+incipit {
+    sit saturatus<i8> low ← -100
+    sit saturatus<i8> floor ← low - 100
+    nota floor
+    nota -floor
+    nota floor / -1
+    nota floor % -1
+    sit saturatus<i8> negated ← -floor
+    sit saturatus<i8> quotient ← floor / -1
+    nota negated
+    nota quotient
+}
+
++++ text stdout
+-128
+128
+128
+0
+127
+127

@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_entry_and_command_sharing_a_binding_name_keep_their_own_fields"
+locale = "en"
+
+[case]
+args = ["--verbose", "greet", "Ian"]
+
++++ faber
+@ command { name = "greet" }
+@ operand { type = string, binding = nomen }
+fn greet() args args → void {
+    print args.verbose
+    print args.nomen
+}
+
+@ cli { name = "tool" }
+@ option { binding = verbose, long = "verbose", type = bool, global = true }
+main args args {
+}
+
++++ text stdout
+true
+Ian

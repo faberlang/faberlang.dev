@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/driver/enum_variant_slot_test.rs::enum_value_into_optional_local_prints_qualified_variant"
+locale = "en"
+
++++ faber
+enum Color {
+    Red,
+    Green
+}
+
+main {
+    let Color ∪ none o ← Color.Green
+    print o
+}
+
++++ text stdout
+Color.Green

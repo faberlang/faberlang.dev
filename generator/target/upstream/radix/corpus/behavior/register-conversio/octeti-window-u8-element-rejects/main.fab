@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/register_conversio_test.rs::octeti_window_u8_element_rejects"
+locale = "la"
+diagnostics = ["SEM016:register_window_width_mismatch"]
+
++++ faber
+functio win(lista<b8> corpus) → vector<u8, magnitudo 16> {
+    redde corpus[0 ‥ 16] ↦ vector<u8, magnitudo 16> via be
+}

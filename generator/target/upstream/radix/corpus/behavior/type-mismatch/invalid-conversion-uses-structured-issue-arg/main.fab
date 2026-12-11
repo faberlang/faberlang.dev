@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck_test.rs::invalid_conversion_uses_structured_issue_arg"
+locale = "la"
+diagnostics = ["SEM016:numeric_to_octeti_unspecified"]
+
++++ faber
+incipit { nota 1 ↦ lista<b8> }

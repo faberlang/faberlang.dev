@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:unsupported_conversio"]
+
++++ faber
+fn bad(list<wrapping<u32>> xs) → list<b32> {
+    return xs ↦ list<b32>
+}

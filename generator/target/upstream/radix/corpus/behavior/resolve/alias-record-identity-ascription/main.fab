@@ -1,0 +1,14 @@
++++ toml
+locale = "en"
+
++++ faber
+type R = record<value: int>
+
+main {
+    let record<value: int> original ← record<value: int> { value = 7 }
+    let R copy ← original ∷ R
+    print copy.value
+}
+
++++ text stdout
+7

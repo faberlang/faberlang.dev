@@ -1,0 +1,31 @@
+# =============================================================================
+# bits — Display is hex at full width
+# =============================================================================
+#
+# What this teaches:
+#   • a b8 prints as two hex digits, b16 as four, b32 as eight, b64 as sixteen
+#   • leading zeros are kept: the display shows the whole width
+#   • a list of bits prints each element the same way
+#
+# Common mistakes:
+#   • expecting decimal output — bits are patterns, not quantities
+#
+# See also: bits-literals, bits-operations
+# =============================================================================
+
+# bits — hex print at full width
+#
+# EXPECTED stdout: see bits-display-la.expected
+
+main {
+    let b8 one8 ← 1
+    let b16 one16 ← 1
+    let b32 one32 ← 1
+    let b64 one64 ← 1
+    print one8
+    print one16
+    print one32
+    print one64
+    let list<b8> bytes ← [0, 15, 165, 255]
+    print bytes
+}

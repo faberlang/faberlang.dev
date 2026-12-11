@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/convert_test.rs::empty_list_conversio_later_element_constraint_accepts"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    varia lista<numerus> headers ← []
+    headers.appende(1)
+    sit valor packed ← headers ↦ valor
+    nota packed
+}

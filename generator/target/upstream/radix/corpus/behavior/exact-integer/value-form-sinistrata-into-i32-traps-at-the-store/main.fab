@@ -1,0 +1,15 @@
++++ toml
+locale = "la"
+
+[case.expect]
+exit = 70
+stderr_contains = "104857600000 does not fit in `i32` (declaration of `s32_shl`)"
+
++++ faber
+# The value-form shift twin computes in the exact carrier; only the
+# declaration store checks the narrow slot.
+incipit {
+    sit i32 s32 ← 100000
+    sit i32 s32_shl ← s32.sinistrata(20)
+    nota s32_shl
+}

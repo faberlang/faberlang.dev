@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["PARSE040:expected_type_name"]
+
++++ faber
+main {
+    let int clamped ← 15 ↦ 0 … 10
+}

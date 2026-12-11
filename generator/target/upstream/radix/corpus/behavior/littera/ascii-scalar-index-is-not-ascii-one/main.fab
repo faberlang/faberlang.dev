@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/littera_test.rs::ascii_scalar_index_is_not_ascii_one"
+locale = "la"
+diagnostics = ["SEM010:initializer_annotation_mismatch"]
+
++++ faber
+functio f(ascii s) → vacuum {
+    sit ascii<magnitudo 1> c ← s[0]
+    nota c
+}

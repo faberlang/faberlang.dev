@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck_test.rs::dynamic_collection_invalid_conversion_uses_structured_context_args"
+locale = "la"
+diagnostics = ["SEM016:lista_to_tabula_unsupported"]
+
++++ faber
+incipit { nota [1] ↦ tabula<textus, numerus> }

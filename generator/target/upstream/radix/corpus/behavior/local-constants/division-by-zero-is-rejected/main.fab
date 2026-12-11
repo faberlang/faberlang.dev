@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/local_constants_test.rs::division_by_zero_is_rejected"
+locale = "la"
+diagnostics = ["SEM060:constant_division_by_zero"]
+
++++ faber
+functio f() → numerus {
+    fixum numerus n = 4 / 0
+    redde n
+}

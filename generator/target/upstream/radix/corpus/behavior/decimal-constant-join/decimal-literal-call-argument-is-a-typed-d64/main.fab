@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/decimal_constant_join_test.rs::decimal_literal_call_argument_is_a_typed_d64"
+locale = "la"
+
++++ faber
+functio half(d64 x) → d64 {
+    redde x
+}
+
+incipit {
+    nota half(3.0)
+    nota half(2.5)
+}
+
++++ text stdout
+3
+2.5

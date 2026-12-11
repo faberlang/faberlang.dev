@@ -1,0 +1,16 @@
+describe "arithmetica" {
+    test "unum plus unum" {
+        assert 1 + 1 ≡ 2
+    }
+
+    test "multiplicatio" {
+        assert 3 * 4 ≡ 12
+    }
+
+    describe "implicata" {
+        test "comparatio" {
+            let _ x ← 10
+            assert x ≽ 10
+        }
+    }
+}

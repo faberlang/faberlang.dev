@@ -1,0 +1,18 @@
++++ toml
+locale = "en"
+
++++ faber
+# An alias can name a tuple type; the alias and the spelled-out tuple are one type.
+type Pair = tuple<int, string>
+
+fn make() → Pair {
+    let Pair p ← tuple<int, string> [1, "a"]
+    return p
+}
+
+main {
+    print make()
+}
+
++++ text stdout
+tuple [1, "a"]

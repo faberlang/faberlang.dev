@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::conversion_assign_untyped_fixum_initializer_rejects_with_concrete_type_issue"
+locale = "la"
+diagnostics = ["PARSE002:conversio_assign_requires_concrete_type"]
+
++++ faber
+incipit {
+  sit _ answer ↤ "42"
+}

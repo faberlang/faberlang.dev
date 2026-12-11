@@ -1,0 +1,36 @@
++++ toml
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+# Names that clash with target-language words cross a module boundary, and an
+# imported generic class is named through an alias with arguments.
+import from "./kit"
+
+type Counter = kit.Box<int>
+
+fn double(int n) → int ⇥ string {
+    return kit.result(n)
+}
+
+main {
+    print kit.void()
+    let Counter c ← kit.Box<int> { value = 5 }
+    print c.value
+
+    do {
+        print double(4)
+        print double(-1)
+    }
+    catch e {
+        print "caught §"(e)
+    }
+}
+
++++ text stdout
+1
+5
+8
+caught negative -1

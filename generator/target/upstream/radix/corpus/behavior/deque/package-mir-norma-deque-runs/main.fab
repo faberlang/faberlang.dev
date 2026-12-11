@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/faber/src/package_test.rs::package_mir_norma_deque_runs"
+locale = "en"
+
++++ faber
+import from "norma:deque" let deque
+
+main {
+  mut deque.Deque<int> d ← deque.empty<int>()
+  d.append(1)
+  print d.length()
+}
+
++++ text stdout
+1

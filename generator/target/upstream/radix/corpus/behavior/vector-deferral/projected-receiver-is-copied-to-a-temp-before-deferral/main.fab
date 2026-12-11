@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/vector_deferral_test.rs::projected_receiver_is_copied_to_a_temp_before_deferral"
+locale = "la"
+
++++ faber
+incipit {
+    sit vf32[3] v ← [3.0, 4.0, 0.0] ↦ vector<f32, magnitudo 3>
+    sit lista<vf32[3]> xs ← [v]
+    nota xs[0].norm()
+}
+
++++ text stdout
+5.0

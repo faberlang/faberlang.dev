@@ -1,0 +1,24 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/scalar_order_test.rs::interval_helper_native_body_scalar_order_typechecks"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio retenta(textus s, textus infimum sponte, textus supremum sponte) → textus {
+    varia lista<textus> kept ← vacua
+    varia numerus i ← 0
+
+    dum i ≺ s.longitudo() {
+        sit textus c ← s.sectio(i, i + 1)
+
+        si c ≽ infimum et c ≼ supremum {
+            kept.appende(c)
+        }
+
+        i ← i + 1
+    }
+
+    redde ""
+}

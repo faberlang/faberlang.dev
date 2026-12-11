@@ -1,0 +1,14 @@
+fn tene<signed I>(I valor) → I {
+    return valor
+}
+
+fn serva<unsigned U = u32>(U valor) → U {
+    return valor
+}
+
+main {
+    let i16 parvus ← -12
+    let u8 octetus ← 200
+    print tene(parvus)
+    print serva(octetus)
+}

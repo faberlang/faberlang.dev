@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/ranged_list_test.rs::a_sugar_form_and_its_range_are_one_type"
+locale = "en"
+
++++ faber
+main {
+    let list<int, size 3> sized ← [1, 2, 3]
+    let list<int, size 0 … 3> same ← copy sized
+    let list<int> plain ← [7]
+    let list<int, size 0 … ∞> open ← plain
+    print same
+    print open
+}
+
++++ text stdout
+[1, 2, 3]
+[7]

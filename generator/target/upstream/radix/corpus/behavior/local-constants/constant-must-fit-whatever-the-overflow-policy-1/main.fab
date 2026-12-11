@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/local_constants_test.rs::constant_must_fit_whatever_the_overflow_policy"
+locale = "la"
+diagnostics = ["SEM010:store_constant_out_of_range"]
+
++++ faber
+functio f() → numerus {
+    fixum saturatus<u8> w = 300
+    redde 0
+}

@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/faber/tests/run_integration_test.rs::run_negative_integer_exponent_trap_prints_reason_to_stderr"
+locale = "en"
+
+[case.expect]
+exit = 70
+stderr_contains = "negative exponent"
+
++++ faber
+main {
+    let int b ← 2
+    let int e ← -1
+    print "before"
+    print b.power(e)
+    print "after"
+}
+
++++ text stdout
+before

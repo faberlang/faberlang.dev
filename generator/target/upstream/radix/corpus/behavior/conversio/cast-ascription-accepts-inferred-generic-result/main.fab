@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/convert_test.rs::cast_ascription_accepts_inferred_generic_result"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+genus Box<T> {
+    varia T v
+}
+
+functio mk<T>(T x) → Box<T> {
+    redde Box<T> { v = x }
+}
+
+incipit {
+    sit Box<numerus> b ← mk(1) ∷ Box<numerus>
+    nota b
+}

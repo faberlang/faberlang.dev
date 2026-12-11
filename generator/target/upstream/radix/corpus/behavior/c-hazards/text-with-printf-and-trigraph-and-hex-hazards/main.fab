@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-hir-c/src/emit_test.rs::percent_in_text_is_an_argument_not_a_format"
+locale = "en"
+
++++ faber
+main {
+    print "100%s %d %n"
+    print "what??!"
+    print "??/ ??( ??)"
+    print "héab"
+    print "ça\u{41}"
+}
+
++++ text stdout
+100%s %d %n
+what??!
+??/ ??( ??)
+héab
+çaA

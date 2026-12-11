@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/nary_range_test.rs::multi_clause_at_waits_for_nested_lowering"
+locale = "la"
+diagnostics = ["SEM010:itera_apud_head_arity_mismatch"]
+
++++ faber
+functio coord(numerus m, numerus n) → vacuum {
+    itera ante m, ante n apud [c] sit i, j {
+        nota i
+    }
+}

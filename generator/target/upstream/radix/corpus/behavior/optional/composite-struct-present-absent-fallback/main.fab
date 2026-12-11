@@ -1,0 +1,66 @@
++++ toml
+locale = "en"
+
++++ faber
+class Point {
+    let int x
+    let int y
+}
+
+fn fallback() → Point {
+    print "fallback"
+    return Point { x = 7, y = 8 }
+}
+
+fn choose(Point ∪ none p) → Point {
+    return p coalesce fallback()
+}
+
+fn makePoint(bool present) → Point ∪ none {
+    if present {
+        return Point { x = 11, y = 12 }
+    }
+
+    return null
+}
+
+main {
+    let Point ∪ none present ← Point { x = 2, y = 3 }
+    let Point ∪ none absent ← null
+    let Point a ← choose(present)
+    print a.x
+    print a.y
+    let Point b ← choose(absent)
+    print b.x
+    print b.y
+    mut Point ∪ none changing ← present
+    changing ← null
+    let Point c ← choose(changing)
+    print c.x
+    changing ← Point { x = 9, y = 10 }
+    let Point d ← choose(changing)
+    print d.x
+    print d.y
+    let Point e ← choose(makePoint(true))
+    print e.x
+    print e.y
+    let Point f ← choose(makePoint(false))
+    print f.x
+    print f.y
+}
+
++++ text stdout
+2
+3
+fallback
+7
+8
+fallback
+7
+9
+10
+11
+12
+fallback
+7
+8

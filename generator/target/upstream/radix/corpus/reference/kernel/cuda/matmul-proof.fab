@@ -1,0 +1,40 @@
++++ toml
+term = "cuda"
+kind = "kernel"
+grammar = ["fab_file", "program", "statement", "statement_core", "block_stmt", "annotation", "annotation_name", "functio_decl", "param_list", "parameter", "return_clause", "type_annotation", "owned_type", "base_type", "qualified_type", "type_arguments", "type_argument", "shape_suffix", "call_expr", "call_suffix", "argument_list", "argument", "member_suffix", "expression", "literal"]
+category = "kernel"
+summary = "M-mat tiled matmul proof kernel: (M,K)×(K,N)→(M,N) f32 matmul through the tiled shared-memory recipe (two threadgroup operand tiles, K-tile loop, barriers, OOB zero-fill)."
+related = ["nucleum", "tensor"]
+locale = "en"
+no_expected = "needs-device"
+
+[case.expect]
+check_only = true
+
++++ faber
+# =============================================================================
+# cuda — M-mat tiled matmul proof kernel
+# =============================================================================
+#
+# What this teaches:
+#   • Tiled matmul — `a.matmul(b)` lowers to the shared CollectionKernelPlan
+#     TiledMatMul recipe: one (8,8) workgroup per output tile, two
+#     `threadgroup` operand tiles (`shared_a`/`shared_b`), a cooperative
+#     K-tile load with zero-fill for OOB tails, a barrier after the load and
+#     after the inner-product step, and a guarded output write.
+#   • Matmul kernels use the indexed-view ABI (two input buffers + output
+#     buffer + u32 index). The source writes the whole result into `out`
+#     directly (`out ⇇ a.matmul(b)`); the `in` mode makes the output buffer
+#     param reassignable, and the tiled lowering then writes each output
+#     element from its global (row, col), so the host reads the M×N output
+#     buffer directly.
+#   • Validated on Apple M5 Max: the emitted MSL compiles and the matmul
+#     result matches the Rust `Tensor::matmul` reference at 1e-5 tolerance.
+#
+# See also: nucleum, tensor, cuda
+# =============================================================================
+
+@ public
+kernel multiplico(tf32[16, 8] a, tf32[8, 16] b, mut tf32[16, 16] out) → void {
+    out ⇇ a.matmul(b)
+}

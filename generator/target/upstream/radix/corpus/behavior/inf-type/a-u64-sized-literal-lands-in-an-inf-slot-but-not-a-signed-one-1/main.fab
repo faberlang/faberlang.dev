@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/inf_type_test.rs::a_u64_sized_literal_lands_in_an_inf_slot_but_not_a_signed_one"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit inf x ← 18446744073709551615
+    nota x
+}

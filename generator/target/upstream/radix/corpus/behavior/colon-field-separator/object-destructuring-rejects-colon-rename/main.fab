@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::object_destructuring_rejects_colon_rename"
+locale = "la"
+diagnostics = ["PARSE001:object_binding_pattern_end"]
+
++++ faber
+sit { nomen: n } ← persona

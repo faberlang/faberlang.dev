@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::mir_modular_word_greater_than_compares_wrapped_value"
+locale = "la"
+
++++ faber
+incipit {
+    sit modulus<u32> max ← 4294967295
+    sit modulus<u32> zero ← 0
+    nota max ≻ zero
+}
+
++++ text stdout
+verum

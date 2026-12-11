@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:unsupported_conversio"]
+
++++ faber
+fn bad(w1 x) → p1 {
+    return x ↦ p1
+}

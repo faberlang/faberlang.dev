@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_cursor_test.rs::ascii_cursor_collects_to_lista_littera"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit ascii s ← 'ab'
+    sit lista<littera> xs ← s.cursor() ↦ lista<littera>
+    nota xs
+}

@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::empty_is_refused_for_a_range_that_never_holds_zero"
+locale = "en"
+diagnostics = ["SEM011:ranged_list_length_out_of_range"]
+
++++ faber
+main { let list<int, size 1…∞> a ← empty
+ print a }

@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-hir-c/src/emit_test.rs::c_edges_program_is_pinned"
+locale = "en"
+
++++ faber
+main {
+    let int low ← -9223372036854775807 - 1
+    let int high ← 9223372036854775807
+    print low
+    print high
+    print low ≺ high
+}
+
++++ text stdout
+-9223372036854775808
+9223372036854775807
+true

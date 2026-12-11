@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-program/src/mir/cli_plan_test.rs::package_mir_cli_double_dash_ends_options_for_root_operand"
+locale = "en"
+
+[case]
+args = ["--", "bob"]
+
++++ faber
+@ cli { name = "tool" }
+@ option { binding = verbose, short = "v", long = "verbose", type = bool }
+@ operand { type = string, binding = name }
+main args args {
+    print args.verbose
+    print args.name
+}
+
++++ text stdout
+false
+bob

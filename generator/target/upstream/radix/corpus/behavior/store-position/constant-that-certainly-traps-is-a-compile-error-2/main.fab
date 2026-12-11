@@ -1,0 +1,10 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/store_position_test.rs::constant_that_certainly_traps_is_a_compile_error"
+locale = "la"
+diagnostics = ["SEM010:store_constant_out_of_range"]
+
++++ faber
+incipit {
+sit u8 w ← -1
+nota w
+}

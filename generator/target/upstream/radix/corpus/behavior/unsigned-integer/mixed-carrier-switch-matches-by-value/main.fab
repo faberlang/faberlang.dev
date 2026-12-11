@@ -1,0 +1,32 @@
++++ toml
+origin = "crates/radix-module/src/mir/unsigned_integer_test.rs::unsigned_integer_runner_mixed_carrier_switch_matches_by_value"
+locale = "la"
+
++++ faber
+incipit {
+    sit modulus<u64> one ← 1
+
+    elige one + 0 {
+        casu 1 {
+            nota "primus"
+        }
+        ceterum {
+            nota "aliud"
+        }
+    }
+
+    sit u64 two ← 2
+
+    elige two ↦ u64 {
+        casu 2 {
+            nota "secundus"
+        }
+        ceterum {
+            nota "aliud"
+        }
+    }
+}
+
++++ text stdout
+primus
+secundus

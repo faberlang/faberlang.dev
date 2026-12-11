@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/inf_test.rs::bounded_arithmetic_stored_into_an_inf_slot_keeps_the_64_bit_cap"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer overflow"
+
++++ faber
+# An expression over bounded operands keeps the 64-bit cap: `u + 1` at
+# `u64::MAX` traps; the store into the `inf` slot never happens.
+incipit {
+    sit u64 u ← 18446744073709551615
+    sit inf w ← u + 1
+    nota w
+}

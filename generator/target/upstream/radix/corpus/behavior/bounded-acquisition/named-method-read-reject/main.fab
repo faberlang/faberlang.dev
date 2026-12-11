@@ -1,0 +1,9 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM067:explicit_value_needs_marker"]
+
++++ faber
+main {
+    let list<list<int, size 4>> values ← [[1]]
+    let list<int, size 4> ∪ none first ← values.first()
+}

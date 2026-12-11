@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/scalar_numeric_width_test.rs::wrapped_integer_f16_is_the_retired_wrapper"
+locale = "la"
+diagnostics = ["PARSE040:numeric_wrapper_retired"]
+
++++ faber
+functio bad(numerus<f16> x) → numerus<f16> {
+    redde x
+}

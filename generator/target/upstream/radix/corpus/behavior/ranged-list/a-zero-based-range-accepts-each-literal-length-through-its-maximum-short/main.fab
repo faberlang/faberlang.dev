@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_zero_based_range_accepts_each_literal_length_through_its_maximum"
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let list<int, size 0 … 3> short ← [1, 2]
+    print short
+}

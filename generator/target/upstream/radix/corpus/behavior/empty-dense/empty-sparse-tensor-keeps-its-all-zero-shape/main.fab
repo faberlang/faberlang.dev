@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/empty_dense_test.rs::empty_sparse_tensor_keeps_its_all_zero_shape"
+locale = "en"
+
++++ faber
+# `empty` at a sparse tensor slot keeps the declared all-zero shape.
+main {
+    let sparse<f32, [2, 3]> x ← empty
+    print x.shape()[1]
+}
+
++++ text stdout
+3

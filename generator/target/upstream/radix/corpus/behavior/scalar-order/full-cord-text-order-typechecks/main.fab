@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/scalar_order_test.rs::full_cord_text_order_typechecks"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    si "ab" ≺ "ac" {
+        nota "ok"
+    }
+}

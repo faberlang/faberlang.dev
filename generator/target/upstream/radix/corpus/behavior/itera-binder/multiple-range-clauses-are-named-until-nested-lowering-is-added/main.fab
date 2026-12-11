@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/itera_binder_test.rs::multiple_range_clauses_are_named_until_nested_lowering_is_added"
+locale = "la"
+diagnostics = ["SEM010:itera_range_extent_binder_shadowing"]
+
++++ faber
+functio shadow(numerus m, numerus k) → vacuum {
+    itera ante m, ante k sit i, k {
+        nota i
+    }
+}

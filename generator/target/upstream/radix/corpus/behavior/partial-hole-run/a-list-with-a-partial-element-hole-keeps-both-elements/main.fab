@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-module/src/driver/partial_hole_test.rs::partial_hole_list_runs_on_the_mir_runner"
+locale = "en"
+
++++ faber
+main {
+    let list<_> a ← [1, 2] ∷ list<_>
+    print a.length()
+}
+
++++ text stdout
+2

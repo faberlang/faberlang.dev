@@ -1,0 +1,22 @@
+# shared borrow — caller retains ownership
+fn imprime(ref string label) → void {
+}
+
+# mutable borrow — caller lends mutable access
+fn duplica(mut int value) → void {
+    value ← value + 1
+}
+
+# move — caller gives up ownership
+fn consume(own string buffer) → string {
+    return buffer
+}
+
+main {
+    mut int n ← 1
+    let string s ← "salve"
+
+    imprime(s)
+    duplica(mut n)
+    let _ t ← consume(own s)
+}

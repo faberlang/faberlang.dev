@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/convert_test.rs::verte_ascription_rejects_int_float_crossing"
+locale = "la"
+diagnostics = ["SEM016:numeric_ascription_requires_conversion"]
+
++++ faber
+functio relabel(numerus n) → fractus {
+    redde n ∷ fractus
+}

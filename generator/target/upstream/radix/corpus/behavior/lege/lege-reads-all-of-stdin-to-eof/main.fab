@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/lege_read_test.rs::read_read_all_stdin_to_eof"
+locale = "la"
+
++++ faber
+incipit {
+    sit textus ∪ nihil x ← lege
+    nota x
+}
+
++++ text stdin
+one
+two
+
++++ text stdout
+one
+two

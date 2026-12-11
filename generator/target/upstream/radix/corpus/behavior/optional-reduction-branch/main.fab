@@ -1,0 +1,23 @@
++++
+locale = "en"
+
+[build]
+target = "rust"
+
++++
+main {
+    let bool flag ← true
+    let int ∪ none present ← flag ✓ (reduce via max exclusive 0) ✗ (reduce via sum exclusive 3)
+    print present
+
+    let int ∪ none absent ← false ✓ (reduce via max exclusive 0) ✗ (reduce via sum exclusive 3)
+    print absent
+
+    let int ∪ none both ← false ✓ (reduce via max exclusive 0) ✗ (reduce via min exclusive 0)
+    print both
+}
+
++++ text stdout
+none
+3
+none

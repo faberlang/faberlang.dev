@@ -1,0 +1,11 @@
++++ toml
+origin = "complex tensor byte codecs"
+locale = "en"
+diagnostics = ["SEM016:complex_endian_hint_required"]
+
++++ faber
+main {
+    let list<b8> raw ← [0]
+    let tensor<cf32, [1]> t ← raw ↦ tensor<cf32, [1]>
+    print t
+}

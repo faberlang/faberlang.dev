@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/inf_type_test.rs::inf_values_join_in_lists_and_branches"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio elige(bivalens b, inf x, inf y) → inf {
+    redde b ✓ x ✗ y
+}
+
+incipit {
+    sit inf x ← 1
+    sit lista<inf> xs ← [x, 2, -3]
+    nota elige(verum, x, 4)
+    nota xs
+}

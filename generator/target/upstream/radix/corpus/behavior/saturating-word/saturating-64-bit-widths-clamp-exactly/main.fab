@@ -1,0 +1,28 @@
++++ toml
+origin = "crates/radix-module/src/mir/saturating_word_test.rs::saturating_64_bit_widths_clamp_exactly"
+locale = "la"
+
++++ faber
+incipit {
+    sit saturatus<u64> zero ← 0
+    sit saturatus<i64> high ← 9223372036854775807
+    sit saturatus<i64> low ← -9223372036854775807
+    nota high + 1
+    nota low - 1
+    sit saturatus<i64> up ← high + 1
+    sit saturatus<i64> down ← low - 1
+    sit saturatus<u64> floor ← zero - 5
+    sit saturatus<u64> lifted ← zero + 18446744073709551615
+    nota up
+    nota down
+    nota floor
+    nota lifted
+}
+
++++ text stdout
+9223372036854775808
+-9223372036854775808
+9223372036854775807
+-9223372036854775808
+0
+18446744073709551615

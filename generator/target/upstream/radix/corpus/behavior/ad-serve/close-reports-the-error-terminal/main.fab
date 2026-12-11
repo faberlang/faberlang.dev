@@ -1,0 +1,57 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_close_test.rs::close_reports_the_error_terminal"
+locale = "la"
+
++++ faber
+# `close` reports the conversation's real terminal: true on a live
+# conversation, the handler's error after a failed one, and a second close of
+# a failed conversation is an error again.
+@ ad 'numeri:bis'
+functio bis(numerus n) → numerus {
+    redde n * 2
+}
+
+@ ad 'numeri:defice'
+functio defice(numerus n) → numerus ⇥ textus {
+    iace "defecit " + (n ↦ textus)
+}
+
+@ ad 'numeri:cuncti'
+functio cuncti() fiunt → numerus {
+    varia numerus i ← 0
+
+    dum verum {
+        nota "produce §"(i)
+        cede i
+        i ← i + 1
+    }
+}
+
+functio claude(sermo s) → textus ⇥ textus {
+    sit bivalens clausa ← s.close()
+    redde "clausa §"(clausa)
+}
+
+incipit {
+    sit sermo f ← ad 'numeri:defice' (7)
+    nota f.close() ⊥ verum
+    sit sermo g ← ad 'numeri:defice' (8)
+    nota claude(g) ⊥ "error"
+    sit sermo h ← ad 'numeri:bis' (1)
+    nota claude(h) ⊥ "error"
+
+    fac {
+        sit sermo k ← ad 'numeri:defice' (9)
+        sit bivalens nunquam ← k.close()
+        nota nunquam
+    }
+    cape err {
+        nota err
+    }
+}
+
++++ text stdout
+verum
+error
+clausa verum
+defecit 9

@@ -1,0 +1,7 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM002:unknown_type"]
+
++++ faber
+# Transitional rejection: rewrite once bare defaults lower in part 2.
+fn use_width(unsigned value) {}

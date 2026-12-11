@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/sink_into_test.rs::sink_into_a_list_appends_and_keeps_duplicates"
+locale = "en"
+
++++ faber
+main {
+    mut list<int> xs ← []
+    xs ⇇ 3
+    xs ⇇ 3
+    print xs.length()
+    print xs[0]
+    print xs[1]
+}
+
++++ text stdout
+2
+3
+3

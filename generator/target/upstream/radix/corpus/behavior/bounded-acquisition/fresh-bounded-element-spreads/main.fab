@@ -1,0 +1,22 @@
++++ toml
+locale = "en"
+
++++ faber
+fn make() → list<list<int, size 4>> {
+    return [[1, 2], [3, 4]]
+}
+
+main {
+    let list<list<int, size 4>> declared ← [spread make()]
+    let _ inferred ← [spread make()]
+    let list<int> scalars ← [5, 6]
+    let _ scalar_copy ← [spread scalars]
+    print declared[0][1]
+    print inferred[1][0]
+    print scalar_copy[1]
+}
+
++++ text stdout
+2
+3
+6

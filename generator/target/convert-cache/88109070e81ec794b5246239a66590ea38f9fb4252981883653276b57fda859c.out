@@ -1,0 +1,9 @@
+fn divide(int a, int b) → int {
+    guard {
+        if b ≡ 0 {
+            return 0
+        }
+    }
+
+    return a / b
+}

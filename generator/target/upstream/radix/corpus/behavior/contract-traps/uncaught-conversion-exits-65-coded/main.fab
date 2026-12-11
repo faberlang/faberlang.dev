@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit = 65
+
++++ faber
+# An uncaught built-in conversion failure carries its registered code and keeps
+# the data failure's exit class (65).
+main {
+    let string text ← "abc"
+    print "before"
+    let int n ← text ↦ int
+    print n
+}
+
++++ text stdout
+before
+
++++ text stderr
+error[ERR016]: text to integer conversion failed

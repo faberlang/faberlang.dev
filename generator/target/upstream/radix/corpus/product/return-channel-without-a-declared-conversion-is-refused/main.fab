@@ -1,0 +1,31 @@
++++ toml
+origin = "crates/radix-program/src/mir/lane_test.rs::package_mir_return_channel_mismatch_without_conversion_fails_closed"
+locale = "en"
+diagnostics = ["SEM011:failable_call_conversion_absent"]
+
+[case]
+category = "package"
+
++++ faber
+import from "./nn" let nn
+
+@ public
+union GradusError {
+    @ shared
+    string message
+    GradusBad
+}
+
+@ public
+fn wrapper(int x) → int ⇥ GradusError {
+    return nn.linear_carrier(x)
+}
+
+main {
+    do {
+        print wrapper(1)
+    }
+    catch err {
+        print "caught"
+    }
+}

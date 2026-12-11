@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/ad_routes_test.rs::two_parameters_are_rejected"
+locale = "la"
+diagnostics = ["SEM018:answer_handler_arity"]
+
++++ faber
+@ ad 'x:y'
+functio f(numerus a, numerus b) → numerus { redde a }

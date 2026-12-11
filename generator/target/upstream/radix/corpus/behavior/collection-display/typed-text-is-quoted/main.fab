@@ -1,0 +1,36 @@
++++ toml
+locale = "en"
+
++++ faber
+# Text inside a typed collection prints quoted, whether it is a list element
+# or a map value; map keys are quoted text too. A top-level text prints bare.
+main {
+    let list<string> strs ← ["a", "b"]
+    print strs
+    mut map<string, string> words ← {}
+    words.put("k", "v")
+    print words
+    let list<list<string>> nested ← [["x"]]
+    print nested
+    let list<string ∪ none> maybes ← ["a", null]
+    print maybes
+    mut map<string, list<string>> groups ← {}
+    groups.put("k", ["x", "y"])
+    print groups
+    let list<map<string, string>> rows ← [words]
+    print rows
+    print "list §"(groups["k"]) + " map §"(words)
+    print strs, words
+    print "solo"
+}
+
++++ text stdout
+["a", "b"]
+{"k": "v"}
+[["x"]]
+["a", none]
+{"k": ["x", "y"]}
+[{"k": "v"}]
+list ["x", "y"] map {"k": "v"}
+["a", "b"] {"k": "v"}
+solo

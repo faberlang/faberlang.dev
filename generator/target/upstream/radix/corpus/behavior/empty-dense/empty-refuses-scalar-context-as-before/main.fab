@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/empty_dense_test.rs::empty_refuses_scalar_context_as_before"
+locale = "en"
+diagnostics = ["SEM011:vacua_requires_collection_type"]
+
++++ faber
+fn main() {
+    let int a ← empty
+}

@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_index_test.rs::bounded_ascii_equivalence_stays_same_type_only"
+locale = "la"
+diagnostics = ["SEM010:equality_exact_types_required"]
+
++++ faber
+incipit {
+    sit ascii<magnitudo 8> narrow ← 'abc'
+    sit ascii<magnitudo 16> wide ← 'abc'
+
+    si narrow ≡ wide { nota 'same' }
+}

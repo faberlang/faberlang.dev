@@ -1,0 +1,7 @@
+main {
+    # runtime conversion
+    let _ parsed ← "42" ↦ int ⊥ 0
+    # static ascription
+    let int count ← 7
+    let _ text ← count ∷ string
+}

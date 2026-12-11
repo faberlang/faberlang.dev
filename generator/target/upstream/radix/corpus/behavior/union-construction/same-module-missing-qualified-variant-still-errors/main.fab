@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/union_construction_test.rs::same_module_missing_qualified_variant_still_errors"
+locale = "la"
+diagnostics = ["SEM001:unknown_variant"]
+
++++ faber
+discretio Eventum { Ictus, Sonitus }
+
+incipit {
+    sit Eventum a ← finge Eventum.Perculsus { } ∷ Eventum
+    nota a
+}

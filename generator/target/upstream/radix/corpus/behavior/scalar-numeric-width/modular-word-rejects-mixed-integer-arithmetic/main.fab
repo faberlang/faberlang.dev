@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/scalar_numeric_width_test.rs::modular_word_rejects_mixed_integer_arithmetic"
+locale = "la"
+diagnostics = ["SEM011:modular_word_family_mismatch"]
+
++++ faber
+functio add(modulus<u32> x, u32 y) → modulus<u32> {
+    redde x + y
+}

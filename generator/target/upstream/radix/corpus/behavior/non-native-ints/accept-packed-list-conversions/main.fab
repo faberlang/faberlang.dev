@@ -1,0 +1,55 @@
++++ toml
+locale = "en"
+
++++ faber
+# Element-list conversions (#2666): `list<uK> ↦ tensor<uK, [R, C]>` packs
+# row-major with K-bit range checks, and `tensor<uK> ↦ list<uK>` unpacks
+# sign-extended elements in row-major order.
+main {
+    let list<u6> xs ← [0, 63, 1, 62, 31, 32, 5, 6, 9, 10, 11, 12]
+    let tensor<u6, [3, 4]> t ← xs ↦ tensor<u6, [3, 4]>
+    print t[[0, 1]]
+    print t[[1, 0]]
+    print t[[2, 3]]
+
+    let list<u6> back ← t ↦ list<u6>
+    print back[1]
+    print back[4]
+    print back[11]
+
+    # Signed elements keep two's complement through both directions.
+    let list<i4> ss ← [7, -8, -1, 0]
+    let tensor<i4, [2, 2]> st ← ss ↦ tensor<i4, [2, 2]>
+    print st[[0, 1]]
+    print st[[1, 0]]
+    let list<i4> sb ← st ↦ list<i4>
+    print sb[1]
+    print sb[2]
+
+    # Wide elements exercise multi-word straddles through the element path.
+    let list<u34> ws ← [1, 17179869183, 3]
+    let tensor<u34, [3]> wt ← ws ↦ tensor<u34, [3]>
+    print wt[[1]]
+    let list<u34> wb ← wt ↦ list<u34>
+    print wb[1]
+
+    # A zero-extent tensor unpacks to an empty element list.
+    let tensor<u6, [0, 4]> z ← tu6[0, 4] {}
+    let list<u6> ze ← z ↦ list<u6>
+    print ze.get(0 ↦ u64) coalesce 0
+}
+
++++ text stdout
+63
+31
+12
+63
+31
+12
+-8
+-1
+-8
+-1
+17179869183
+17179869183
+0

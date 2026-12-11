@@ -1,0 +1,46 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bound(mut int calls) → int {
+    calls ← calls + 1
+    return -3
+}
+
+fn zero(mut int calls) → int {
+    calls ← calls + 1
+    return 0
+}
+
+fn stride(mut int calls) → int {
+    calls ← calls + 1
+    return 2
+}
+
+main {
+    mut int calls ← 0
+
+    for exclusive bound(mut calls) step stride(mut calls) let i {
+        print "unexpected"
+    }
+
+    print calls
+
+    for inclusive zero(mut calls) step stride(mut calls) let i {
+        print i
+    }
+
+    print calls
+
+    for exclusive zero(mut calls) step stride(mut calls) let i {
+        print "unexpected"
+    }
+
+    print calls
+}
+
++++ text stdout
+2
+0
+4
+6

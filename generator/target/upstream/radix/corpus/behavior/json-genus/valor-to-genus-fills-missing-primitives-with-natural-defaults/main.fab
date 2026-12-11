@@ -1,0 +1,25 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::valor_to_genus_keeps_missing_required_primitive_defaults"
+locale = "la"
+
++++ faber
+# Extracting a `valor` object into an `@ json genus` keeps the natural
+# defaults for primitive fields the wire object omits: numerus 0, bivalens
+# falsum.
+@ json
+genus Payload {
+    varia textus id
+    varia numerus count
+    varia bivalens ok
+}
+
+incipit {
+    sit valor wide ← { "id": "p1" } ↦ valor
+    sit Payload decoded ← wide ↦ Payload
+    nota decoded.count
+    nota decoded.ok
+}
+
++++ text stdout
+0
+falsum

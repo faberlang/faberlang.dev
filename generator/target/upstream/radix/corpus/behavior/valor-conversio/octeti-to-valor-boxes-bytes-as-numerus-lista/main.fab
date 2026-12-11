@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::octeti_to_valor_boxes_bytes_as_numerus_lista"
+locale = "la"
+
++++ faber
+incipit {
+    sit lista<b8> bytes ← |de ad|
+    sit valor boxed ← bytes ↦ valor
+    nota boxed
+}
+
++++ text stdout
+[222, 173]

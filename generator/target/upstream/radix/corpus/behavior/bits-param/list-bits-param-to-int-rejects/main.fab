@@ -1,0 +1,9 @@
++++ toml
+origin = "issue-2550"
+locale = "en"
+diagnostics = ["SEM016:unsupported_conversio"]
+
++++ faber
+fn f<bits B>(list<B> xs) → int {
+    return xs ↦ int
+}

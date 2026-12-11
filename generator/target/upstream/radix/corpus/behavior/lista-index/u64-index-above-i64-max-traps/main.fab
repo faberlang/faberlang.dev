@@ -1,0 +1,15 @@
++++ toml
+locale = "en"
+
+[case.expect]
+exit = 70
+
++++ faber
+main {
+    let list<int> xs ← [10, 20]
+    let u64 i ← 18446744073709551615
+    print xs[i]
+}
+
++++ text stderr
+error[ERR019]: array index out of bounds

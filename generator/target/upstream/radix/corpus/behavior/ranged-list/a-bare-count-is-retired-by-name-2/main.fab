@@ -1,0 +1,8 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/ranged_list_test.rs::a_bare_count_is_retired_by_name"
+locale = "en"
+diagnostics = ["SEM008:list_count_needs_size"]
+
++++ faber
+main { let list<b8, 4> a ← []
+ print a }

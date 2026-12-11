@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/contract_environment_test.rs::single_source_run_refuses_contract_before_main_executes"
+locale = "en"
+diagnostics = ["PKG001:contract_target_mismatch"]
+
++++ faber
+@ contract { target = "evm" }
+class Arithmetic {
+    @ public
+    fn add(int a, int b) → int {
+        return a + b
+    }
+}
+
+main {
+    print "ordinary-main"
+}
+
++++ text stdout

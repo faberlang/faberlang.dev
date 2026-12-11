@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/inf_test.rs::a_negative_power_exponent_aborts_like_the_division_class"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "integer power failed: negative exponent"
+
++++ faber
+# A negative `potentia` exponent is the trap of the zero divisor's class,
+# never `⇥`.
+incipit {
+    sit inf b ← 3
+    varia numerus e ← -1
+    nota b.power(e)
+}

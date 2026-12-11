@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-module/src/semantic/passes/typecheck/nary_range_test.rs::single_clause_lockstep_laws_stay_on_the_lockstep_route"
+locale = "la"
+diagnostics = ["SEM010:itera_lockstep_source_binder_arity_mismatch"]
+
++++ faber
+functio zip(lista<numerus> xs, lista<numerus> ys) → vacuum {
+    itera ex xs cum ys sit x {
+        nota x
+    }
+}

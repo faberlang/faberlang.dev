@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/generic_call_test.rs::explicit_generic_call_accepts_infer_hole"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio id<T>(T x) → T {
+    redde x
+}
+
+incipit {
+    sit _ x ← id<_>(42)
+    nota x
+}

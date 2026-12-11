@@ -1,0 +1,73 @@
++++ toml
+locale = "en"
+
++++ faber
+fn copied(ref p1 a) → p1 {
+    return a ↦ p1
+}
+
+fn same(ref p1 a, p1 b) → bool {
+    return a ≡ b
+}
+
+fn different(ref p1 a, p1 b) → bool {
+    return a ≢ b
+}
+
+fn copied4(ref p4 a) → p4 {
+    return a ↦ p4
+}
+
+fn same4(ref p4 a, p4 b) → bool {
+    return a ≡ b
+}
+
+fn different4(ref p4 a, p4 b) → bool {
+    return a ≢ b
+}
+
+fn generic_copied<page P>(ref P a) → P {
+    return a ↦ P
+}
+
+fn generic_same<page P>(ref P a, P b) → bool {
+    return a ≡ b
+}
+
+fn generic_different<page P>(ref P a, P b) → bool {
+    return a ≢ b
+}
+
+main {
+    mut list<b32> words ← []
+
+    for exclusive 1024 let i {
+        if i ≡ 0 {
+            words.append(0x11223344)
+        } else {
+            words.append(0x00000000)
+        }
+    }
+
+    let p1 a ← words ↦ p1
+    let p1 b ← copied(a)
+    print same(a, b), different(a, b), b ≡ a, b ≢ a
+
+    let p1 g ← generic_copied(a)
+    print generic_same(a, b), generic_different(a, b), g ≡ a, g ≢ a
+
+    mut list<b32> wide ← []
+
+    for exclusive 4096 let i {
+        wide.append((i ↦ u32) ↦ b32)
+    }
+
+    let p4 w ← wide ↦ p4
+    let p4 w2 ← copied4(w)
+    print same4(w, w2), different4(w, w2), w2 ≡ w, w2 ≢ w
+}
+
++++ text stdout
+true false true false
+true false true false
+true false true false

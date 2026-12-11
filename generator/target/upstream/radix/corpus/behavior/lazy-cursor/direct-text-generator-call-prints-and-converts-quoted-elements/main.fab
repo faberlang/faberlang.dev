@@ -1,0 +1,19 @@
++++ toml
+origin = "crates/radix-hir-c/src/generator_test.rs::direct_text_generator_call_prints_and_converts_quoted_elements"
+locale = "en"
+
++++ faber
+fn words() generator → string {
+    yield "alpha"
+    yield "beta"
+}
+
+main {
+    print words()
+    let list<string> all ← words() ↦ list<string>
+    print all
+}
+
++++ text stdout
+["alpha", "beta"]
+["alpha", "beta"]

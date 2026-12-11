@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_conversion_width_mismatch"]
+
+[case.expect]
+check_only = true
+
++++ faber
+fn bad(b8 x) → u6 {
+    return x ↦ u6
+}

@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/fieldless_type_access_test.rs::nuntius_exception_does_not_cover_other_names_on_textus"
+locale = "la"
+diagnostics = ["SEM004:type_has_no_field"]
+
++++ faber
+functio f(textus e) → textus { redde e.message }

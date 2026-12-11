@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/ad_serve_test.rs::unrouted_conversation_fails_closed"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "channel route nusquam:via before runner provider runtime"
+
++++ faber
+# Opening a conversation on a route nothing serves fails closed, naming the
+# route, instead of hanging or silently succeeding.
+incipit {
+    nota ad 'nusquam:via' ("x") ↦ textus
+}
+
++++ text stdout

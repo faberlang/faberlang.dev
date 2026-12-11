@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/itera_apud_indexed_test.rs::lista_apud_binds_position_and_element"
+locale = "la"
+
++++ faber
+incipit {
+    sit lista<textus> xs ← ["a", "b", "c"]
+
+    itera ex xs apud [i] sit x {
+        nota i, x
+    }
+}
+
++++ text stdout
+0 a
+1 b
+2 c

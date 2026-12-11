@@ -1,0 +1,33 @@
++++ toml
+locale = "en"
+
++++ faber
+main {
+    let int n ← -42
+    let u8 byte ← 255
+    let inf big ← -255
+    print n ¶ "07d"
+    print n ¶ "+08d"
+    print n ¶ "08X"
+    print byte ¶ "02x"
+    print byte ¶ "08b"
+    print big ¶ "08X"
+    print big ¶ "d"
+    print n ¶ "o"
+    print n ¶ "*<7X"
+    print byte ¶ "+07d"
+    print big ¶ "*^9X"
+}
+
++++ text stdout
+-000042
+-0000042
+-000002A
+ff
+11111111
+-00000FF
+-255
+-52
+-2A****
++000255
+***-FF***

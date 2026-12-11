@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/axis_residual_run_test.rs::integer_axis_mean_over_rows_prints_float_means"
+locale = "en"
+
++++ faber
+main {
+    let list<i32> flat ← [1, 2, 3, 4, 5, 6]
+    let ti32[2, 3] grid ← flat ↦ tensor<i32, [2, 3]>
+    let tf64[2] means ← grid.mean(axis 1)
+    print means[0]
+    print means[1]
+}
+
++++ text stdout
+2.0
+5.0

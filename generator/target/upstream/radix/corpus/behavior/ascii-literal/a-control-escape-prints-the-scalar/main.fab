@@ -1,0 +1,11 @@
++++ toml
+origin = "crates/radix-module/src/mir/ascii_unicode_escape_test.rs::unicode_control_escape_prints_the_scalar"
+locale = "en"
+
++++ faber
+main {
+    print '\u{1B}'
+}
+
++++ text stdout
+

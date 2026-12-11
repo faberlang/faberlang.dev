@@ -1,0 +1,21 @@
++++ toml
+term = "≼"
+kind = "reject"
+category = "comparison"
+canonical = false
+summary = "The glyph ≤ is retired; ≼ is the inclusive less-than-or-equal operator."
+syntax = "a ≤ b — rejected; write a ≼ b"
+related = ["≺", "≼"]
+locale = "en"
+no_expected = "rejects"
+diagnostic = "PARSE030:ordering_glyph_retired"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let int a ← 1
+    let int b ← 2
+    print a ≤ b
+}

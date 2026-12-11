@@ -1,0 +1,23 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower_test.rs::cumulate_does_not_overwrite_its_initial_value"
+locale = "la"
+
+[case.targets.python]
+
++++ faber
+# The scan rewrites its accumulator at each step; its initial value is a
+# caller binding and must read the same after the call.
+functio main2() → vacuum {
+    sit lista<numerus> base ← [1]
+    sit lista<lista<numerus>> scanned ← [3, 4].cumulata((lista<numerus> acc, numerus x) ∴ acc.addita(x), base)
+    nota scanned.longitudo()
+    nota base.longitudo()
+}
+
+incipit {
+    main2()
+}
+
++++ text stdout
+2
+1

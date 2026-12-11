@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_keeps_ordinary_index_strict"
+locale = "la"
+
+[case.expect]
+exit_nonzero = true
+stderr_contains = "array index out of bounds"
+
++++ faber
+incipit {
+    sit _ litterae ← ["a", "b", "c"]
+    sit _ idx ← 10
+    nota litterae[idx]
+}

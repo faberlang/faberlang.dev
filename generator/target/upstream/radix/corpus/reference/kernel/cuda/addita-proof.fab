@@ -1,0 +1,31 @@
++++ toml
+term = "cuda"
+kind = "kernel"
+grammar = ["fab_file", "program", "statement", "statement_core", "block_stmt", "annotation", "annotation_name", "functio_decl", "param_list", "parameter", "return_clause", "type_annotation", "owned_type", "base_type", "qualified_type", "type_arguments", "type_argument", "shape_suffix", "call_expr", "call_suffix", "argument_list", "argument", "member_suffix", "expression", "literal"]
+category = "kernel"
+summary = "CUDA C4-0 addita proof kernel: two-input elementwise tf32 add over tf32[256] buffers."
+related = ["nucleum", "tensor"]
+locale = "en"
+no_expected = "needs-device"
+
+[case.expect]
+check_only = true
+
++++ faber
+# =============================================================================
+# cuda — CUDA C4-0 addita proof kernel
+# =============================================================================
+#
+# What this teaches:
+#   • First proof kernel — two-input elementwise add; two input buffers, one
+#     output buffer, 256-element f32 add
+#   • Elementwise tensor operator — `a + b` uses the tensor kernel path
+#     (not scalar arithmetic, which is Gate 1 territory)
+#
+# See also: nucleum, tensor, cuda
+# =============================================================================
+
+@ public
+kernel addita(tf32[256] a, tf32[256] b) → tf32[256] {
+    return a + b
+}

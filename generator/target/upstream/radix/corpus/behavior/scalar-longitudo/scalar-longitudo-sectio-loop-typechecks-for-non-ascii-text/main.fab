@@ -1,0 +1,20 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/scalar_longitudo_test.rs::scalar_longitudo_sectio_loop_typechecks_for_non_ascii_text"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+incipit {
+    sit textus s ← "café"
+    varia numerus i ← 0
+    varia textus out ← ""
+
+    dum i ≺ s.longitudo() {
+        out ← out + s.sectio(i, i + 1)
+        i ← i + 1
+    }
+
+    nota out
+}

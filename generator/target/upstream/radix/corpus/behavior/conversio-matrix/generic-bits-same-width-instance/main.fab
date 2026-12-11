@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
++++ faber
+fn bits_to_u<bits B, unsigned U>(B x) → U {
+    return x ↦ U
+}
+
+main {
+    let u16 a ← 0x1234 ↦ u16
+    let b16 ba ← a ↦ b16
+    print bits_to_u<b16, u16>(ba)
+
+    let u32 b ← 0xdeadbeef ↦ u32
+    let b32 bb ← b ↦ b32
+    print bits_to_u<b32, u32>(bb)
+}
+
++++ text stdout
+4660
+3735928559

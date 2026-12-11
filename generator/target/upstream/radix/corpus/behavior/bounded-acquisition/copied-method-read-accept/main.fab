@@ -1,0 +1,11 @@
++++ toml
+locale = "en"
+
+[case.expect]
+check_only = true
+
++++ faber
+main {
+    let list<list<int, size 4>> values ← [[1]]
+    let list<int, size 4> ∪ none first ← copy values.first()
+}

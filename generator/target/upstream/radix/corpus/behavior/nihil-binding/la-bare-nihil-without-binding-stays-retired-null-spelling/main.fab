@@ -1,0 +1,9 @@
++++ toml
+origin = "crates/radix-parser/src/nihil_binding_test.rs::la_bare_nihil_without_binding_stays_retired_null_spelling"
+locale = "la"
+diagnostics = ["PARSE030:retired_null_value_spelling"]
+
++++ faber
+functio f() {
+    scribe nihil
+}

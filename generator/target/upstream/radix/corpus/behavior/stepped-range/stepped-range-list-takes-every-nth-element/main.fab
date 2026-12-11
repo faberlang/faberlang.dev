@@ -1,0 +1,14 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::stepped_range::stepped_range_list_takes_every_nth_element"
+locale = "en"
+
++++ faber
+main {
+    let list<int> xs ← [10, 11, 12, 13, 14, 15]
+    print xs[1 ‥ 6 step 2]
+    print xs[0 … 4 step 4]
+}
+
++++ text stdout
+[11, 13, 15]
+[10, 14]

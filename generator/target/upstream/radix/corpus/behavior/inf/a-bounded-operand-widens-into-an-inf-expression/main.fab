@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/inf_test.rs::a_bounded_operand_widens_into_an_inf_expression"
+locale = "la"
+
++++ faber
+incipit {
+    sit inf x ← 18446744073709551615
+    sit u64 u ← 5
+    nota x + u
+    nota u + x
+}
+
++++ text stdout
+18446744073709551620
+18446744073709551620

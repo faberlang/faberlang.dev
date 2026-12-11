@@ -1,0 +1,17 @@
+error[SEM001:unknown_identifier] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-e1fmvns6/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-e1fmvns6/fence.fab
+span: 75..86
+source: ⁨    adfirma echo_textus(["hello", "world"]) ≡ "hello world"⁩
+message: unknown identifier
+help: declare the variable before use
+
+error[SEM008:undefined_name] analysis /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-e1fmvns6/fence.fab
+phase: analysis
+file: /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-e1fmvns6/fence.fab
+span: 75..86
+source: ⁨    adfirma echo_textus(["hello", "world"]) ≡ "hello world"⁩
+message: undefined name in lowering
+help: fix the AST construct for lowering
+explain: faber explain SEM001.unknown_identifier
+conversion failed while reading /Volumes/Lanes/vivi/trees/faber-agent-06/tmp/speculum-convert-e1fmvns6/fence.fab as locale 'la' and emitting locale 'en'

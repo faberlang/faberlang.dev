@@ -1,0 +1,13 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/ascii_cursor_test.rs::itera_de_ascii_cursor_requires_ex"
+locale = "la"
+diagnostics = ["SEM010:cursor_iteration_requires_ex"]
+
++++ faber
+incipit {
+    sit ascii s ← 'ab'
+
+    itera de s.cursor() sit c {
+        nota c
+    }
+}

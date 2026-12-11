@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/null_narrowing_test.rs::tela_shape_narrowed_list_members_compile_directly"
+locale = "la"
+
+[case.expect]
+check_only = true
+
++++ faber
+functio f(lista<textus> ∪ nihil nodes) → numerus {
+    varia numerus total ← 0
+    varia numerus i ← 0
+
+    si nodes non est nihil {
+        dum i ≺ nodes.longitudo() {
+            total ← total + nodes[i].longitudo()
+            i ← i + 1
+        }
+    }
+
+    redde total
+}

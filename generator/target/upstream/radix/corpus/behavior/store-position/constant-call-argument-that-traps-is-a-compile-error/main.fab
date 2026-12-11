@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/radix-semantic/src/passes/typecheck/store_position_test.rs::constant_call_argument_that_traps_is_a_compile_error"
+locale = "la"
+diagnostics = ["SEM010:store_constant_out_of_range"]
+
++++ faber
+functio take(u8 v) → vacuum {
+    nota v
+}
+incipit {
+take(300)
+}

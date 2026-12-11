@@ -1,0 +1,8 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_via_clause_not_allowed"]
+
++++ faber
+fn bad(w1 x) → u32 {
+    return x ↦ u32 via le
+}

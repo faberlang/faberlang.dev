@@ -1,0 +1,17 @@
++++ toml
+origin = "crates/radix-module/src/mir/runner/itera_inf_test.rs::a_bounded_start_against_an_inf_end_joins_to_inf"
+locale = "en"
+
++++ faber
+main {
+    let i32 a ← 5
+    let inf hi ← 7
+
+    for range a ‥ hi let m {
+        print m
+    }
+}
+
++++ text stdout
+5
+6

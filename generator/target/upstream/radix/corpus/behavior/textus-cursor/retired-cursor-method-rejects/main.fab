@@ -1,0 +1,10 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM004:unknown_method"]
+
++++ faber
+# The text cursor method is `iterator()`; `cursor()` is retired.
+main {
+    let string text ← "salve"
+    let _ chars ← text.cursor()
+}

@@ -1,0 +1,20 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:bits_conversion_width_mismatch"]
+
++++ faber
+type MyB8 = b8
+
+fn convert<page T>(ref T x) {
+    x ↦ list<MyB8, size 8191> via le
+}
+
+main {
+    mut list<b32> src ← []
+
+    for exclusive 2048 let i { src.append(0) }
+
+    let p2 value ← src ↦ p2
+    convert(value)
+    print 1
+}

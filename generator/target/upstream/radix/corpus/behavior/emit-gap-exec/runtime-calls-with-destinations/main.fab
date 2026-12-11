@@ -1,0 +1,18 @@
++++ toml
+origin = "crates/radix-mir-sexp/src/emit_test.rs::emits_runtime_tier1_calls_with_destinations"
+locale = "en"
+
++++ faber
+# A template format, an assertion and a collection length each run as a call
+# whose result lands in its destination.
+main {
+    let list<int> xs ← [4, 5, 6]
+    let string line ← "n=§"(xs.length())
+    assert xs.length() ≡ 3
+    print line
+    print "§-§"(xs.length(), xs[2])
+}
+
++++ text stdout
+n=3
+3-6

@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-module/src/mir/inc_dec_store_test.rs::in_range_steps_still_store_at_the_edges"
+locale = "en"
+
++++ faber
+main {
+    mut int i ← 41
+    i ↑
+    i ↑
+    i ↓
+    print i
+}
+
++++ text stdout
+42

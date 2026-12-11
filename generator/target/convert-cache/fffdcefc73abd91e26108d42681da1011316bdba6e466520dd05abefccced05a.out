@@ -1,0 +1,17 @@
+fn computa(int densitas) async → int ⇥ string {
+    if densitas ≺ 0 {
+        throw "invalid input"
+    }
+
+    return 7
+}
+
+main async {
+    do {
+        let int valor ↢ computa(3)
+        print valor
+    }
+    catch err {
+        print err
+    }
+}

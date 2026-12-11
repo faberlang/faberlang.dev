@@ -1,0 +1,21 @@
++++ toml
+locale = "en"
+
++++ faber
+class Holder {
+    mut list<int, size 4> values
+}
+
+main {
+    mut list<int, size 4> source ← [1, 2]
+    mut Holder holder ← Holder { values = [9] }
+    holder.values ← copy source
+    holder.values[0] ← 3
+    source[1] ← 4
+    print source
+    print holder.values
+}
+
++++ text stdout
+[1, 4]
+[3, 2]

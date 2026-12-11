@@ -1,0 +1,9 @@
++++ toml
+locale = "en"
+diagnostics = ["SEM016:matrix_conversion_requires_shaped_arrow"]
+
++++ faber
+fn assign(matrix<i32, [2, 2]> a, matrix<f32, [2, 2]> b) {
+    mut matrix<f32, [2, 2]> x ← b
+    x ↤ a
+}

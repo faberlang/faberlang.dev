@@ -1,0 +1,5 @@
+fn exigePositivum(int value) → void ⇥ string {
+    if value ≺ 0 {
+        throw "negative value"
+    }
+}

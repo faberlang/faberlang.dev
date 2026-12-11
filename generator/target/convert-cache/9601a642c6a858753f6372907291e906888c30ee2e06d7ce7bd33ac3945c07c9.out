@@ -1,0 +1,5 @@
+fn divide(int a, int b) → int ⇥ string {
+    require b ≢ 0 throw "division by zero"
+
+    return a / b
+}

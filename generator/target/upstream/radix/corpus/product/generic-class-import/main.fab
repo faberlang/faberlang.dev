@@ -1,0 +1,18 @@
++++ toml
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+import from "./par"
+
+# Instantiate a public generic genus declared in a sibling module. The MIR
+# runner and the native targets must agree on the concrete aggregate representation.
+main {
+    let par.Par<int> pair ← par.Par<int> { value = 42 }
+    print pair.value
+}
+
++++ text stdout
+42

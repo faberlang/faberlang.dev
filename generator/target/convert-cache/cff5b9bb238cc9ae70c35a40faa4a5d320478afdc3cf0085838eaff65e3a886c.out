@@ -1,0 +1,7 @@
+fn classify(int b, bool ready, int value) → int ∪ none {
+    if b ≡ 0 then return null
+
+    if ready then return value
+
+    return null
+}

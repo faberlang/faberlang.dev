@@ -1,0 +1,12 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::conversio_tests::textus_to_unsized_numerus_accepts_wide_value"
+locale = "la"
+
++++ faber
+incipit {
+    sit numerus v ← "300" ↦ numerus
+    nota v
+}
+
++++ text stdout
+300

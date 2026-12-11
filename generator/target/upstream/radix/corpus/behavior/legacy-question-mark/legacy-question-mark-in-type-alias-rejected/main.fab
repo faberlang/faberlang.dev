@@ -1,0 +1,7 @@
++++ toml
+origin = "crates/radix-parser/src/mod_test.rs::legacy_question_mark_in_type_alias_rejected"
+locale = "la"
+diagnostics = ["PARSE040:nullable_type_suffix_retired"]
+
++++ faber
+typus MaybeText = textus?

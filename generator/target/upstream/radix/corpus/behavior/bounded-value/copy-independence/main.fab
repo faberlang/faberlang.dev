@@ -1,0 +1,18 @@
++++ toml
+locale = "en"
+
++++ faber
+# A bounded list is an explicit inline value: `copy a` takes an independent
+# deep copy, so writing through `b` never reaches `a`. The unmarked argument
+# `show(b)` is a read-only borrow and prints the copy's own element.
+main {
+    mut list<int, size 4> a ← [1, 2, 3, 4]
+    let list<int, size 4> b ← copy a
+    b[0] ← 9
+    print a[0]
+    print b[0]
+}
+
++++ text stdout
+1
+9

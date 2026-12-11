@@ -1,0 +1,8 @@
++++ toml
+origin = "retired minimum glyph recovery"
+diagnostics = ["PARSE030:extrema_glyph_retired"]
+
++++ faber
+fn retired(int value) → int {
+    return value ⤓ 0
+}

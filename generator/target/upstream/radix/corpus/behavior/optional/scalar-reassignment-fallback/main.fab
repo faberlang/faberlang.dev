@@ -1,0 +1,23 @@
++++ toml
+locale = "en"
+
++++ faber
+fn fallback() → int {
+    print "fallback"
+    return 7
+}
+
+main {
+    mut int ∪ none changing ← 2
+    print changing coalesce fallback()
+    changing ← null
+    print changing coalesce fallback()
+    changing ← 9
+    print changing coalesce fallback()
+}
+
++++ text stdout
+2
+fallback
+7
+9

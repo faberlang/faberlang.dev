@@ -1,0 +1,9 @@
+fn responde() async → int {
+    return 42
+}
+
+main async {
+    let int responsum ↢ responde()
+    await responde()
+    print "done"
+}

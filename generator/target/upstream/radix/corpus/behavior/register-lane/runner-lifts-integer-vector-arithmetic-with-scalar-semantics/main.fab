@@ -1,0 +1,26 @@
++++ toml
+origin = "crates/mir-emit-harness/src/runner_pipeline_test.rs::runner_tests::runner_lifts_integer_vector_arithmetic_with_scalar_semantics"
+locale = "la"
+
++++ faber
+incipit {
+    sit vector<i32, magnitudo 3> n ← [-5, 6, 7] ↦ vector<i32, magnitudo 3>
+    nota n * 3
+    nota 3 * n
+    nota n / 2
+    nota n % 4
+    nota 10 - n
+    nota -n
+    nota n
+}
+
++++ text stdout
+[-15, 18, 21]
+[-15, 18, 21]
+[-3, 3, 3]
+[3, 2, 3]
+[15, 4, 3]
+[5, -6, -7]
+[-5, 6, 7]
+
++++ text stderr

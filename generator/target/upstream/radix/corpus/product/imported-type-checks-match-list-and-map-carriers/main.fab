@@ -1,0 +1,21 @@
++++ toml
+origin = "crates/radix-program/src/mir/lane_test.rs::package_mir_imported_type_checks_match_list_and_map_carriers"
+locale = "en"
+
+[case]
+category = "package"
+
++++ faber
+import from "./lib"
+
+main {
+    mut map<string, value> row ← {}
+    row.put("name", "Accept" ↦ value)
+    let list<value> rows ← [row ↦ value]
+    assert lib.accepts(rows ↦ value)
+    assert not lib.accepts(row ↦ value)
+    print "accepted"
+}
+
++++ text stdout
+accepted

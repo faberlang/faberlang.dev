@@ -1,0 +1,16 @@
++++ toml
+origin = "crates/radix-module/src/mir/lower/expr_test.rs::static_field_read_through_an_instance_is_a_compile_error_not_invalid_mir"
+locale = "en"
+diagnostics = ["SEM004:static_field_read_through_instance"]
+
++++ faber
+class Tab {
+    const int Z = 3
+    const string NOMEN = "tabula"
+    mut int w = 1
+}
+
+main {
+    let Tab t ← Tab {}
+    print t.Z
+}

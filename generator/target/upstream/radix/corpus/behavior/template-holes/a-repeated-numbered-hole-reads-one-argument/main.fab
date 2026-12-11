@@ -1,0 +1,15 @@
++++ toml
+origin = "crates/radix-mir-interpreter/src/lib_test.rs::repeated_numbered_hole_reads_one_argument"
+locale = "en"
+
++++ faber
+# A numbered hole picks its argument by number, and the same number may
+# appear any number of times; no value is consumed by position.
+main {
+    print "§0, §0, §0, and §1"("her", "me")
+    print "§1 before §0"("a", "b")
+}
+
++++ text stdout
+her, her, her, and me
+b before a
