@@ -49,6 +49,7 @@ LOCALES: tuple[LocaleSpec, ...] = (
     LocaleSpec("de", "Deutsch", "German", "🇩🇪", "ltr", "Latin · compounds"),
     LocaleSpec("es", "Español", "Spanish", "🇪🇸", "ltr", "Latin · diacritics"),
     LocaleSpec("fr", "Français", "French", "🇫🇷", "ltr", "Latin · diacritics"),
+    LocaleSpec("he", "עברית", "Hebrew", "🇮🇱", "rtl", "Hebrew · RTL bidi"),
     LocaleSpec("hi", "हिन्दी", "Hindi", "🇮🇳", "ltr", "Devanagari · grapheme"),
     LocaleSpec("la", "Latina", "Latin", "🏛️", "ltr", "Latin · canonical keys"),
     LocaleSpec("pt-BR", "Português (BR)", "Portuguese (Brazil)", "🇧🇷", "ltr", "Latin · diacritics"),
