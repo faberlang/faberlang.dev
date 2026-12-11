@@ -153,13 +153,27 @@
         השגיאה עם ערך חלופי אחרי <code>⊥</code>, וחלוקת מספרים שלמים עוקבת אחרי עיגול מתמטי
         כלפי מטה (<code>-7 / 2 ≡ -4</code>).
       </p>
-      <!-- SNIPPET:01-basics — fill from internal/hebrew-convert after verified convert -->
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title">ממתין ל־<code>faber convert --to he</code></span>
-          <span class="code-caption">01-basics · ארטיפקט גולמי + לוקליזציה עמוקה</span>
+          <span class="code-title"><code>01-basics.fab</code> (he)</span>
+          <span class="code-caption">$ faber run 01-basics.fab → מנה = 5 · חלופה = -1 · עיגול_למטה = -4</span>
         </div>
-<pre class="code-pre"><code># pending verified Hebrew convert for 01-basics.fab</code></pre>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"he"</span>
+
++++ faber
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">יהי</span> מסוף
+
+<span class="tok-kw">פונקציה</span> חלק(<span class="tok-ty">שלם</span> מחולק, <span class="tok-ty">שלם</span> מחלק) <span class="tok-op">→</span> <span class="tok-ty">שלם</span> <span class="tok-op">⇥</span> <span class="tok-ty">מחרוזת</span> {
+    <span class="tok-kw">אם</span> מחלק <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-kw">זרוק</span> <span class="tok-str">"חלוקה באפס"</span>
+    <span class="tok-kw">החזר</span> מחולק / מחלק
+}
+
+<span class="tok-kw">ראשי</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">שלם</span> מנה <span class="tok-op">←</span> חלק(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">שלם</span> חלופה <span class="tok-op">←</span> חלק(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
+    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"מנה = § · חלופה = § · עיגול_למטה = §\n"</span>(מנה, חלופה, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+}</code></pre>
       </div>
     </section>
 
@@ -170,17 +184,46 @@
         <span class="sec-meta"><code>faber test</code></span>
       </div>
       <p class="prose">
-        מחלקות, שיטות משתמש, שיטות אוספים מובנות ובלוקי בדיקה מובנים עוקבים אחרי שפת הקורא
-        המקומית. <code>faber test</code> מריץ את הבלוקים האלה בתוך שברירי שנייה דרך Cranelift
-        JIT — בלי מריץ חיצוני.
+        מחלקות, שיטות משתמש, שיטות אוספים מובנות (<code>הוסף_בסוף</code>, <code>אורך</code>,
+        <code>ממוין</code>, <code>סכום</code>) ובלוקי <code>תאר</code> / <code>בדוק</code> /
+        <code>אשר</code> עוקבים אחרי שפת הקורא המקומית. <code>faber test</code> מריץ את
+        הבלוקים האלה בתוך שברירי שנייה דרך Cranelift JIT — בלי מריץ חיצוני.
       </p>
-      <!-- SNIPPET:02-tests — fill from internal/hebrew-convert after verified convert -->
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title">ממתין ל־<code>faber convert --to he</code></span>
-          <span class="code-caption">02-tests · ארטיפקט גולמי + לוקליזציה עמוקה</span>
+          <span class="code-title"><code>02-tests.fab</code> (he)</span>
+          <span class="code-caption">$ faber test 02-tests.fab → 2 passed; 0 failed</span>
         </div>
-<pre class="code-pre"><code># pending verified Hebrew convert for 02-tests.fab</code></pre>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"he"</span>
+
++++ faber
+<span class="tok-kw">מחלקה</span> גבולות {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">שלם</span> תחתון
+    <span class="tok-kw">יהי</span> <span class="tok-ty">שלם</span> עליון
+
+    <span class="tok-kw">פונקציה</span> הגבל(<span class="tok-ty">שלם</span> ערך) <span class="tok-op">→</span> <span class="tok-ty">שלם</span> {
+        <span class="tok-kw">אם</span> ערך <span class="tok-op">≺</span> <span class="tok-kw">עצמי</span>.תחתון <span class="tok-kw">אז</span> <span class="tok-kw">החזר</span> <span class="tok-kw">עצמי</span>.תחתון
+        <span class="tok-kw">אם</span> ערך <span class="tok-op">≻</span> <span class="tok-kw">עצמי</span>.עליון <span class="tok-kw">אז</span> <span class="tok-kw">החזר</span> <span class="tok-kw">עצמי</span>.עליון
+        <span class="tok-kw">החזר</span> ערך
+    }
+}
+
+<span class="tok-kw">תאר</span> <span class="tok-str">"גבולות ושיטות רשימה"</span> {
+    <span class="tok-kw">בדוק</span> <span class="tok-str">"מגביל ערכים לטווח שהוגדר"</span> {
+        <span class="tok-kw">יהי</span> גבולות טווח <span class="tok-op">←</span> גבולות { תחתון <span class="tok-op">←</span> <span class="tok-num">0</span>, עליון <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">אשר</span> טווח.הגבל(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">אשר</span> טווח.הגבל(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">אשר</span> טווח.הגבל(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+    }
+
+    <span class="tok-kw">בדוק</span> <span class="tok-str">"ממיין רשימה משתנה ומסכם את איבריה"</span> {
+        <span class="tok-kw">משתנה</span> <span class="tok-ty">רשימה</span>&lt;<span class="tok-ty">שלם</span>&gt; ציונים <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        ציונים.הוסף_בסוף(<span class="tok-num">1</span>)
+        <span class="tok-kw">אשר</span> ציונים.אורך() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">אשר</span> ציונים.ממוין().סכום() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+    }
+}</code></pre>
       </div>
     </section>
 
@@ -192,16 +235,35 @@
       </div>
       <p class="prose">
         טנזורים בעלי צורה סטטית וגרעיני חישוב הם רכיבים מובנים בשפה. החוצץ הניתן לשינוי
-        מסומן במילת המפתח המקומית גם בחתימה וגם בקריאה, ואותו קובץ רץ על CPU, Apple Metal
-        או יחידות NVIDIA דרך <code>--device</code>.
+        מסומן כ־<code>הפניה_משתנה</code> בחתימה ובקריאה, וכהצהרת <code>משתנה</code> מקומית,
+        ואותו קובץ רץ על CPU, Apple Metal או יחידות NVIDIA דרך <code>--device</code>.
       </p>
-      <!-- SNIPPET:03-kernel — fill from internal/hebrew-convert after verified convert -->
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title">ממתין ל־<code>faber convert --to he</code></span>
-          <span class="code-caption">03-kernel · ארטיפקט גולמי + לוקליזציה עמוקה</span>
+          <span class="code-title"><code>03-kernel.fab</code> (he)</span>
+          <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
         </div>
-<pre class="code-pre"><code># pending verified Hebrew convert for 03-kernel.fab</code></pre>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">"he"</span>
+
++++ faber
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">יהי</span> מסוף
+
+<span class="tok-op">@</span> <span class="tok-kw">ציבורי</span>
+<span class="tok-kw">גרעין</span> ליניארי_מתוקן(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] קלט, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] הטיה, <span class="tok-kw">הפניה_משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] פלט, <span class="tok-ty">f32</span> סולם) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
+    <span class="tok-kw">עבור</span> <span class="tok-kw">מתוך</span> קלט <span class="tok-kw">ב</span> [אינדקס] <span class="tok-kw">חוט</span> lane <span class="tok-kw">יהי</span> איבר {
+        <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> ערך_ליניארי <span class="tok-op">←</span> סולם * איבר + הטיה[אינדקס]
+        פלט[אינדקס] <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> ערך_ליניארי <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">אז</span> ערך_ליניארי <span class="tok-kw">אחרת</span> <span class="tok-num">0.0</span>
+    }
+}
+
+<span class="tok-kw">ראשי</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] קלט <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] הטיה <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] פלט <span class="tok-op">←</span> <span class="tok-kw">ריקון</span>
+    ליניארי_מתוקן(קלט, הטיה, <span class="tok-kw">הפניה_משתנה</span> פלט, <span class="tok-num">2.0</span>)
+    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(פלט.שטח())
+}</code></pre>
       </div>
     </section>
 
