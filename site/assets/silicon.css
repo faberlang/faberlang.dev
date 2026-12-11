@@ -1316,20 +1316,60 @@ a.btn-secondary {
 }
 
 /* ---------- Releases Catalog (/releases/) ---------- */
+.rel-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+}
 .rel-latest-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
+}
+.rel-latest-ver {
+  font: 600 16px/1.3 var(--mono);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.rel-latest-summary {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.rel-latest-meta {
+  margin: 12px 0 0;
+  font: 400 12.5px/1.5 var(--mono);
+  color: var(--faint);
+}
+.rel-latest-meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.rel-latest-meta a:hover {
+  text-decoration: underline;
+}
+.rel-latest .kv-table {
+  border-top: 0;
+  border-bottom: 0;
+}
+.rel-latest .kv-table tr:first-child th,
+.rel-latest .kv-table tr:first-child td {
+  padding-top: 2px;
+}
+.rel-latest .kv-table tr:last-child th,
+.rel-latest .kv-table tr:last-child td {
+  padding-bottom: 2px;
 }
 .rel-summary {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
-}
-.rel-summary strong {
-  color: var(--ink);
-  font-weight: 600;
 }
 .rel-table td:first-child a {
   text-decoration: none;
@@ -1338,9 +1378,21 @@ a.btn-secondary {
 .rel-table td:first-child a:hover {
   text-decoration: underline;
 }
+.rel-links {
+  color: var(--faint);
+  font-size: 12px;
+}
+.rel-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.rel-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .archive-details {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 12px 16px;
   background: var(--surface);
 }
@@ -1539,6 +1591,10 @@ a.btn-secondary {
   .split-50-50,
   .pg-grid,
   .merch-tee-card { grid-template-columns: 1fr; gap: 28px; }
+  .rel-latest { grid-template-columns: 1fr; gap: 18px; }
+  .rel-latest .kv-table { border-top: 1px solid var(--border); }
+  .rel-latest .kv-table tr:first-child th,
+  .rel-latest .kv-table tr:first-child td { padding-top: 10px; }
   .merch-tee-card { gap: 0; }
   .merch-tee-media { border-right: 0; border-bottom: 1px solid var(--border); }
   .merch-hat-grid { grid-template-columns: 1fr; }

@@ -28,6 +28,7 @@ from typing import Any
 RELEASES_REPO = "faberlang/releases"
 SOURCE_REPO = "faberlang/faber"
 DEFAULT_TARGET = Path(__file__).resolve().parent.parent / "site" / "releases" / "index.html"
+RECENT_RELEASE_LIMIT = 10
 
 SEMVER_FABER_RE = re.compile(r"^faber-v(\d+)\.(\d+)\.(\d+)$")
 SEMVER_RADIX_RE = re.compile(r"^radix-v(\d+)\.(\d+)\.(\d+)$")
@@ -132,10 +133,6 @@ def format_date_human(iso_date: str) -> str:
         return iso_date
 
 
-def count_words(body: str) -> int:
-    return len(re.findall(r"\b\w+\b", body or ""))
-
-
 def render_inline_md(text: str) -> str:
     """Safely convert inline backtick code spans to HTML <code>, escaping everything else."""
     parts = re.split(r"(`[^`]+`)", text)
@@ -148,10 +145,11 @@ def render_inline_md(text: str) -> str:
     return "".join(out)
 
 
-def truncate_sentences(text: str, max_chars: int = 235) -> str:
+def truncate_sentences(text: str, max_chars: int = 235, soft_cap: int | None = None) -> str:
     clean = re.sub(r"\s+", " ", text).strip()
     if len(clean) <= max_chars:
         return clean
+    cap = soft_cap if soft_cap is not None else max_chars
     # Try splitting on sentence boundaries (. ! ?) followed by space + uppercase or backtick
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z`\"'])", clean)
     acc = ""
@@ -160,8 +158,12 @@ def truncate_sentences(text: str, max_chars: int = 235) -> str:
         if len(candidate) <= max_chars:
             acc = candidate
         else:
+            if (not acc or len(acc) < 60) and len(candidate) <= cap:
+                acc = candidate
             break
     if acc and len(acc) >= 60:
+        return acc
+    if acc and len(sentences) == 1:
         return acc
     cut = clean[: max_chars - 1].rsplit(" ", 1)[0].rstrip(",;:")
     if cut.count("`") % 2 == 1:
@@ -169,7 +171,7 @@ def truncate_sentences(text: str, max_chars: int = 235) -> str:
     return f"{cut}…"
 
 
-def extract_summary_md(body: str, max_chars: int = 235) -> str:
+def extract_summary_md(body: str, max_chars: int = 235, soft_cap: int | None = None) -> str:
     if not body:
         return "Prebuilt compiler binaries and release notes."
     # Normalize line endings and split into blank-line-separated blocks
@@ -207,7 +209,7 @@ def extract_summary_md(body: str, max_chars: int = 235) -> str:
     # Strip noisy trailing "Several changes are breaking..." / "Many of these are breaking..." filler if already long
     chosen = re.sub(r"\s+(?:Several|Many) of these are breaking.*$", "", chosen)
     chosen = re.sub(r"\s+Several changes are breaking.*$", "", chosen)
-    return truncate_sentences(chosen, max_chars=max_chars)
+    return truncate_sentences(chosen, max_chars=max_chars, soft_cap=soft_cap)
 
 
 def find_platform_assets(rel: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -226,60 +228,22 @@ def find_platform_assets(rel: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return found
 
 
-def render_metrics(
-    latest: dict[str, Any],
-    latest_date: str,
-    faber_releases: list[dict[str, Any]],
-    radix_releases: list[dict[str, Any]],
-) -> str:
-    latest_ver = SEMVER_FABER_RE.match(latest["tag_name"])
-    assert latest_ver is not None
-    ver_str = ".".join(latest_ver.groups())
-    oldest_faber_date = extract_date(faber_releases[-1])
-    total_words = sum(count_words(r.get("body") or "") for r in faber_releases)
-    total_all = len(faber_releases) + len(radix_releases)
-    return "\n".join(
-        [
-            '  <div class="metric-strip" aria-label="Release summary">',
-            '    <div class="metric">',
-            f'      <span class="metric-val">v{html.escape(ver_str)}</span>',
-            '      <span class="metric-label">Latest release</span>',
-            f'      <span class="metric-sub">{html.escape(format_date_human(latest_date))}</span>',
-            '    </div>',
-            '    <div class="metric">',
-            f'      <span class="metric-val">{len(faber_releases)}</span>',
-            '      <span class="metric-label">Faber 1.x releases</span>',
-            f'      <span class="metric-sub">{html.escape(oldest_faber_date)} → {html.escape(latest_date)}</span>',
-            '    </div>',
-            '    <div class="metric">',
-            f'      <span class="metric-val">{total_words:,}</span>',
-            '      <span class="metric-label">Words of 1.x notes</span>',
-            '      <span class="metric-sub">Full technical changelogs</span>',
-            '    </div>',
-            '    <div class="metric">',
-            f'      <span class="metric-val">{total_all}</span>',
-            '      <span class="metric-label">Total tagged builds</span>',
-            f'      <span class="metric-sub">1.x + {len(radix_releases)} pre-1.0 archive</span>',
-            '    </div>',
-            '  </div>',
-        ]
-    )
-
-
 def render_latest(
     latest: dict[str, Any],
     latest_date: str,
     source_tags: set[str],
-    main_sha: str,
 ) -> str:
     tag = latest["tag_name"]
     ver = tag.removeprefix("faber-v")
     rel_url = latest["html_url"]
-    summary_html = render_inline_md(extract_summary_md(latest.get("body") or "", max_chars=320))
+    summary_html = render_inline_md(
+        extract_summary_md(latest.get("body") or "", max_chars=360, soft_cap=420)
+    )
     assets = find_platform_assets(latest)
-    words = count_words(latest.get("body") or "")
 
-    asset_rows: list[str] = []
+    asset_rows: list[str] = [
+        f'            <tr><th>Release notes</th><td><a href="{html.escape(rel_url)}">Release notes ↗</a></td></tr>'
+    ]
     if "macos" in assets:
         a = assets["macos"]
         sha = f' · <a href="{html.escape(a["sha_url"])}">SHA-256</a>' if a["sha_url"] else ""
@@ -297,28 +261,19 @@ def render_latest(
         asset_rows.append(
             f'            <tr><th>Source tag</th><td><a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">{SOURCE_REPO}@{html.escape(src_tag)}</a></td></tr>'
         )
-    asset_rows.append(
-        f'            <tr><th>Release notes</th><td><a href="{html.escape(rel_url)}">{html.escape(tag)} ({words:,} words) ↗</a></td></tr>'
-    )
-
-    install_sh_url = f"https://raw.githubusercontent.com/{SOURCE_REPO}/{main_sha}/install.sh"
 
     return "\n".join(
         [
-            '    <div class="split-60-40">',
+            '    <div class="rel-latest">',
             '      <div>',
             '        <div class="rel-latest-head">',
-            f'          <span class="badge badge-living">Latest · faber {html.escape(ver)}</span>',
+            f'          <span class="rel-latest-ver">faber v{html.escape(ver)}</span>',
             f'          <span class="sec-meta">{html.escape(format_date_human(latest_date))}</span>',
             '        </div>',
-            f'        <p class="prose" style="margin-top:10px;">{summary_html}</p>',
-            '        <div class="paper-actions" style="margin-top:14px;">',
-            f'          <a class="btn-primary" href="{html.escape(rel_url)}">Release notes &amp; assets ↗</a>',
-            '          <a class="btn-secondary" href="/start/">Full install &amp; onboarding guide →</a>',
-            '        </div>',
+            f'        <p class="rel-latest-summary">{summary_html}</p>',
+            '        <p class="rel-latest-meta">Install commands and setup: <a href="/start/">Get Started →</a></p>',
             '      </div>',
             '      <div>',
-            f'        <h3 class="kv-head">Direct archives (<code>{html.escape(tag)}</code>)</h3>',
             '        <table class="kv-table">',
             '          <tbody>',
             *asset_rows,
@@ -326,103 +281,104 @@ def render_latest(
             '        </table>',
             '      </div>',
             '    </div>',
-            '',
-            '    <div class="code-block" data-tab-group style="margin-top:6px;">',
-            '      <div class="code-head">',
-            f'        <span class="code-title">Install <code>faber {html.escape(ver)}</code></span>',
-            '        <div class="code-right">',
-            '          <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>',
-            '          <div class="tab-strip" role="tablist" aria-label="Install method">',
-            '            <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="rel-sh" data-cmd-note="Downloads, verifies SHA-256, installs into ~/.faber/bin">Shell script</button>',
-            '            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="rel-brew" data-cmd-note="Homebrew tap for macOS arm64 &amp; Linux x64">Homebrew</button>',
-            '            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="rel-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>',
-            '          </div>',
-            '        </div>',
-            '      </div>',
-            '',
-            f'<pre class="code-pre" data-tab-panel="rel-sh"><code>curl -fsSL {html.escape(install_sh_url)} \\',
-            f'  | sh -s -- --version {html.escape(ver)}',
-            'export PATH="$HOME/.faber/bin:$PATH"',
-            'faber --version</code></pre>',
-            '',
-            '<pre class="code-pre" data-tab-panel="rel-brew" hidden><code>brew install faberlang/tap/faber',
-            'faber --version</code></pre>',
-            '',
-            '<pre class="code-pre" data-tab-panel="rel-pkg" hidden><code><span class="tok-cm"># npm (exposes faber and fsh)</span>',
-            'npm install -g faberlang',
-            '',
-            '<span class="tok-cm"># PyPI / uv</span>',
-            'uvx faberlang --version',
-            '',
-            '<span class="tok-cm"># Cargo binstall</span>',
-            'cargo binstall faber</code></pre>',
-            '    </div>',
         ]
     )
 
 
-def render_faber_table(faber_releases: list[dict[str, Any]], source_tags: set[str]) -> str:
+def _render_faber_rows(
+    faber_releases: list[dict[str, Any]],
+    source_tags: set[str],
+    indent: str = "          ",
+) -> list[str]:
     rows: list[str] = []
-    for idx, rel in enumerate(faber_releases):
+    for rel in faber_releases:
         tag = rel["tag_name"]
         ver = tag.removeprefix("faber-v")
         date_str = extract_date(rel)
-        summary_html = render_inline_md(extract_summary_md(rel.get("body") or "", max_chars=210))
-        words = count_words(rel.get("body") or "")
+        summary_html = render_inline_md(
+            extract_summary_md(rel.get("body") or "", max_chars=240, soft_cap=340)
+        )
         rel_url = rel["html_url"]
         assets = find_platform_assets(rel)
 
-        dl_links: list[str] = []
+        links: list[str] = [f'<a href="{html.escape(rel_url)}">Notes</a>']
         if "macos" in assets:
-            dl_links.append(f'<a href="{html.escape(assets["macos"]["url"])}">macOS</a>')
+            links.append(f'<a href="{html.escape(assets["macos"]["url"])}">macOS</a>')
         if "linux" in assets:
-            dl_links.append(f'<a href="{html.escape(assets["linux"]["url"])}">Linux</a>')
+            links.append(f'<a href="{html.escape(assets["linux"]["url"])}">Linux</a>')
         src_tag = f"v{ver}"
         if src_tag in source_tags:
-            dl_links.append(f'<a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">Source</a>')
+            links.append(f'<a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">Source</a>')
 
-        sub_parts = [f"{words:,} words"]
-        if dl_links:
-            sub_parts.append(" · ".join(dl_links))
-        sub_html = " · ".join(sub_parts)
-
-        tr_cls = ' class="highlight"' if idx == 0 else ""
-        ver_cls = "td-mono td-accent" if idx == 0 else "td-mono"
         rows.append(
             "\n".join(
                 [
-                    f"          <tr{tr_cls}>",
-                    f'            <td class="{ver_cls}"><a href="{html.escape(rel_url)}">v{html.escape(ver)}</a></td>',
-                    f'            <td class="td-mono td-muted">{html.escape(date_str)}</td>',
-                    f'            <td class="rel-summary">{summary_html}</td>',
-                    f'            <td class="td-mono td-right">',
-                    f'              <a href="{html.escape(rel_url)}">Release notes ↗</a>',
-                    f'              <span class="td-sub">{sub_html}</span>',
-                    '            </td>',
-                    "          </tr>",
+                    f"{indent}<tr>",
+                    f'{indent}  <td class="td-mono"><a href="{html.escape(rel_url)}">v{html.escape(ver)}</a></td>',
+                    f'{indent}  <td class="td-mono td-muted">{html.escape(date_str)}</td>',
+                    f'{indent}  <td class="rel-summary">{summary_html}</td>',
+                    f'{indent}  <td class="td-mono td-right rel-links">{" · ".join(links)}</td>',
+                    f"{indent}</tr>",
                 ]
             )
         )
+    return rows
 
-    return "\n".join(
-        [
-            '    <div class="table-wrap">',
-            '      <table class="booktabs rel-table">',
-            '        <thead>',
-            '          <tr>',
-            '            <th>Version</th>',
-            '            <th>Date</th>',
-            '            <th>Highlights</th>',
-            '            <th class="td-right">Notes &amp; Binaries</th>',
-            '          </tr>',
-            '        </thead>',
-            '        <tbody>',
-            *rows,
-            '        </tbody>',
-            '      </table>',
-            '    </div>',
-        ]
-    )
+
+def render_faber_table(faber_releases: list[dict[str, Any]], source_tags: set[str]) -> str:
+    recent = faber_releases[:RECENT_RELEASE_LIMIT]
+    older = faber_releases[RECENT_RELEASE_LIMIT:]
+
+    parts: list[str] = [
+        '    <div class="table-wrap">',
+        '      <table class="booktabs rel-table">',
+        '        <thead>',
+        '          <tr>',
+        '            <th>Version</th>',
+        '            <th>Date</th>',
+        '            <th>Summary</th>',
+        '            <th class="td-right">Links</th>',
+        '          </tr>',
+        '        </thead>',
+        '        <tbody>',
+        *_render_faber_rows(recent, source_tags),
+        '        </tbody>',
+        '      </table>',
+        '    </div>',
+    ]
+
+    if older:
+        newest_old = older[0]["tag_name"].removeprefix("faber-v")
+        oldest_old = older[-1]["tag_name"].removeprefix("faber-v")
+        count_label = "1 release" if len(older) == 1 else f"{len(older)} releases"
+        if newest_old == oldest_old:
+            range_html = f"<code>v{html.escape(newest_old)}</code>"
+        else:
+            range_html = f"<code>v{html.escape(newest_old)}</code> – <code>v{html.escape(oldest_old)}</code>"
+        parts.extend(
+            [
+                '    <details class="archive-details">',
+                f'      <summary>Earlier 1.x releases — {count_label} ({range_html})</summary>',
+                '      <div class="table-wrap" style="margin-top:12px;">',
+                '        <table class="booktabs rel-table">',
+                '          <thead>',
+                '            <tr>',
+                '              <th>Version</th>',
+                '              <th>Date</th>',
+                '              <th>Summary</th>',
+                '              <th class="td-right">Links</th>',
+                '            </tr>',
+                '          </thead>',
+                '          <tbody>',
+                *_render_faber_rows(older, source_tags, indent="            "),
+                '          </tbody>',
+                '        </table>',
+                '      </div>',
+                '    </details>',
+            ]
+        )
+
+    return "\n".join(parts)
 
 
 def render_rolling_and_archive(
@@ -475,12 +431,10 @@ def render_rolling_and_archive(
             tag = rel["tag_name"]
             ver = tag.removeprefix("radix-v")
             date_str = extract_date(rel, is_radix=True)
-            words = count_words(rel.get("body") or "")
             rel_url = rel["html_url"]
             archive_rows.append(
                 f'            <tr><td class="td-mono">radix v{html.escape(ver)}</td>'
                 f'<td class="td-mono td-muted">{html.escape(date_str)}</td>'
-                f'<td class="td-mono td-muted">{words:,} words</td>'
                 f'<td class="td-mono td-right"><a href="{html.escape(rel_url)}">Release notes &amp; binaries ↗</a></td></tr>'
             )
 
@@ -494,7 +448,6 @@ def render_rolling_and_archive(
                 '            <tr>',
                 '              <th>Version</th>',
                 '              <th>Date</th>',
-                '              <th>Notes</th>',
                 '              <th class="td-right">Archive</th>',
                 '            </tr>',
                 '          </thead>',
@@ -577,8 +530,7 @@ def build_updated_html(template_html: str, snapshot: dict[str, Any]) -> tuple[st
     latest_date = extract_date(latest)
 
     updated = template_html
-    updated = replace_block(updated, "METRICS", render_metrics(latest, latest_date, fabers, radixes))
-    updated = replace_block(updated, "LATEST_RELEASE", render_latest(latest, latest_date, source_tags, main_sha))
+    updated = replace_block(updated, "LATEST_RELEASE", render_latest(latest, latest_date, source_tags))
     updated = replace_block(updated, "RELEASES_TABLE", render_faber_table(fabers, source_tags))
     updated = replace_block(updated, "ROLLING_AND_ARCHIVE", render_rolling_and_archive(edge, nightly_list, radixes))
     updated = replace_inline(updated, "FOOTER_VERSION", f"faber {html.escape(latest_ver)}")
