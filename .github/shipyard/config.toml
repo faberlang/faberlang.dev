@@ -1,4 +1,6 @@
 [repo]
+fleet_gateway = "https://hub.local:18473/v1"
+max_concurrent_prs = 40
 archetypes = ["docs"]
 branch_prefix = "agent"
 trusted_bots = ["github-actions[bot]", "shipyard-agents[bot]", "faber-agents[bot]", "faber-romanus-agents[bot]"]
