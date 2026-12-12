@@ -38,7 +38,9 @@ main {
 ## Libraries and `--library-home`
 
 `norma:*` modules resolve directly from the Norma standard library embedded in
-the `faber` binary (an unknown library module reports `E1739`). Sibling
+the `faber` binary (an unknown library module reports `E1739`). Scoped packages
+can be declared in `[dependencies]` (`alias = "@owner/pkg[@ver]"`) and imported
+as `@<owner>/<pkg>:<module>` from `~/.faber/libraries/@<owner>/<pkg>`. Sibling
 libraries such as `Gradus`, `Triga`, and `Tela` resolve from a local library
 home directory passed with `--library-home <DIR>` (or configured via
 `[paths] library_home = "..."` in `faber.toml`), where `<DIR>` is the parent
@@ -48,11 +50,12 @@ home and per-library availability.
 ## Common package commands
 
 - `faber check .` — front-end check (no native binary link); add `--device cpu|metal|cuda|amd` to check device lowering.
-- `faber run .` — compile and run on Cranelift JIT (`clif-jit`), or add `--target go|ts|c|rust` to build and run via a backend.
-- `faber build . -t clif` — compile a native binary with Cranelift (also `-t rust`, `-t c`, `-t go`, `-t ts`, `-t wasm`).
+- `faber run .` — compile and run on Cranelift JIT (`clif-jit`), or add `--target go|ts|c|python|swift` to build and run via a built-in backend (`--target rust` uses the external `faber-emit-rust` plugin).
+- `faber build . -t clif` — compile a native binary with Cranelift (built-in host targets: `-t c`, `-t go`, `-t ts`, `-t python`, `-t swift`; external emitter plugins: `-t rust` via `faber-emit-rust`, `-t wasm` via `faber-emit-wasm`; sync plugins with `faber update --with-emitters <TARGETS|all>`).
 - `faber test .` — run test suites (`src/*.proba` and `+++ faber test` sections) on Cranelift JIT (`--json` for machine output).
 - `faber format .` — report files that would change; `--write` applies.
 - `faber migrate .` — check or apply (`--write`) edition and deprecation rewrites (`faber migrate --list`).
+- `faber debug <lex|parse|hir|air|mir|cli-ir|abi|device-kernels>` — inspect compiler phases and runtime ABI.
 - `faber explain E0877` — explain any diagnostic code, keyword, type, or glyph.
 
 A second source file is https://faberlang.org/agents/modules.md.

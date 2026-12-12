@@ -13,7 +13,7 @@ skills: `faber skill list`, `faber skill read faber`, `faber doc norma`, and
 7. https://faberlang.org/agents/modules.md — sibling source files, re-exports, and target imports.
 8. https://faberlang.org/agents/packages.md — the manifest `faber init` writes, `--library-home`, and CLI commands.
 9. https://faberlang.org/agents/check.md — `faber check` diagnostics (`E####` / `W####` / `I####`) and `faber explain`.
-10. https://faberlang.org/agents/locales.md — one pack per file across thirteen reader locales, and the cross-language table.
+10. https://faberlang.org/agents/locales.md — one pack per file across fourteen reader locales, and the cross-language table.
 11. https://faberlang.org/agents/libraries.md — `import from "norma:text"`, the 46 `norma:*` modules (28 top-level namespaces), and sibling libraries.
 12. https://faberlang.org/agents/grammar.md — the forms the other pages use.
 13. https://faberlang.org/agents/tensors.md — `reduce via`, `reduce … carry`, `∑∏∀∃`, `⊏⊑⊐⊒`, `⇇`, `scan via`, and `.edge<clamp>()`.

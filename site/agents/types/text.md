@@ -16,8 +16,13 @@ concatenates pieces in linear time.
 ## Guillemets (`«…»`) and `char` classification
 
 Write strings containing `"` or `'` with guillemets `«…»` — the same `string`
-type, with template holes (`«hello, "§"»(name)`) and multi-line support, and no
-quote escapes needed (escaping `\"` inside `"…"` warns `W0055`).
+type, with template holes (`«hello, "§"»(name)`) and multi-line support. Inside
+`«…»`, backslashes are literal text (no escape decoding applies), guillemets
+nest by balanced depth (`«she said «he said»»`; unbalanced openers report
+`E0067`), `↵` (U+21B5) expands to LF in both `"…"` and `«…»`, and a `«`
+immediately followed by a line break starts a dedented block whose interior
+lines strip the closing line's indent. Escaping `\"` inside `"…"` warns
+`W0055`.
 
 Every `char` provides zero-argument Unicode classification methods: `.digit()`,
 `.letter()`, `.space()`, `.upper()`, `.lower()`, `.control()`, and `.ascii()`.

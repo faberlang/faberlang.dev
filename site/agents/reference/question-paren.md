@@ -52,7 +52,7 @@ default value.
 ## Grammar
 
 ```ebnf
-optional_suffix ::= '?' IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
+optional_suffix ::= '?' NO_NEWLINE IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
 ```
 
 ## Example

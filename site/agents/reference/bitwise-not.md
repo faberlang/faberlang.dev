@@ -57,7 +57,7 @@ Precedence follows the ladder `∨`, `⊻`, `∧`, shifts,
 bitwise_and_expr ::= shift_expr ('∧' shift_expr)*
 bitwise_xor_expr ::= bitwise_and_expr ('⊻' bitwise_and_expr)*
 shift_expr ::= range_expr (('⇐' | '⇒') range_expr)*
-unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜') unary_expr | MATH_WORD NO_NEWLINE unary_expr | rounding_expr | finge_expr | cast_expr
 ```
 
 ## Example

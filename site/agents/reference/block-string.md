@@ -18,16 +18,21 @@ the delimiter cannot occur unescaped inside the text. The block form
 `«...»` moves the delimiter to a pair that almost never appears in
 prose, so a double quote or an apostrophe is ordinary text and a literal may
 span several lines. It is the same `string` type as `"..."`:
-newlines in the source are newlines in the value, and `\ n`
-and `\ t` still decode. The first `»` closes the
-literal; a literal `»` is written `\ »`.
+newlines in the source are newlines in the value. Inside `«...»` a backslash
+is literal text and no escape applies, so embedded code keeps its `\n` and `\t`
+spellings; the glyph `↵` (U+21B5) writes a real line feed. Guillemets nest by
+balanced depth: the literal closes where the depth returns to zero. A `«`
+directly followed by a line break starts a dedented block whose interior lines
+lose the closing line's indent.
 
 ## Recommended Patterns
 
   - Write quoted prose and embedded code as
         `«he said "salve"»` instead of escaping.
   - Use a multi-line block for text that is naturally several lines, and
-        remember the continuation lines keep their own indentation.
+        remember the continuation lines keep their own indentation, unless the
+        `«` is directly followed by a line break, which starts a dedented block
+        instead.
   - Apply a template to the block like any string:
         `«hello, §»("me")`.
 
@@ -39,12 +44,13 @@ literal; a literal `»` is written `\ »`.
         expressions (`W0066`).
   - **Using other quote glyphs (`E0080`):** `❝...❞` is
         not a delimiter, so the lexer reports an unexpected character.
-  - **Nesting guillemets (`E0080`):** the first `»`
-        closes the literal, and the inner opener or closer that remains is an
-        unexpected character. An unclosed block is `E0067`.
-  - **Escaping a quote inside the block (`E0078`):**
-        `\ "` and `\ '` are unknown
-        escapes there; neither quote needs one.
+  - **Unbalanced guillemets (`E0067`):** nesting must balance;
+        an unmatched inner `«` is reported at that `«`, and an unclosed block
+        is `E0067`. Write an unbalanced `«` or `»` in `"..."` or through a `§`
+        hole.
+  - **Expecting escapes inside the block:**
+        `\"` inside `«...»` is a literal backslash followed by a quote; neither
+        quote needs escaping there, and a backslash never starts an escape.
 
 ## Grammar
 

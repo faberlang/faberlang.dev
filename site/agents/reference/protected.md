@@ -39,7 +39,7 @@ exemplum is a rejection test and is expected to fail.
 ## Grammar
 
 ```ebnf
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 ```
 
 ## Example

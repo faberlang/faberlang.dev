@@ -5,7 +5,7 @@ parameters (`<T>`), Faber supports:
 
 - **`<size N>`** — static dimension or capacity parameters (explicit call arguments carry `size`, e.g. `sum_tensor<size 3>(t)`).
 - **`<via P ∈ [a, b]>`** — compile-time policy-word parameters (e.g. sort direction `asc` / `desc`).
-- **Numeric-family parameters** — `<float F>`, `<signed S>`, `<unsigned U>`, `<bits B>`, and `<decimal D>`, which restrict the type argument to concrete widths of that family.
+- **Numeric-family parameters** — `<float F>`, `<signed S>`, `<unsigned U>`, `<bits B>`, `<decimal D>`, `<word W>`, and `<page P>`, which restrict the type argument to concrete widths of that family (a lone bare family keyword without a distinct parameter identifier warns `W0068`).
 
 ```faber locale=en
 import from "norma:console"
