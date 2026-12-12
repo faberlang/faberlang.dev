@@ -50,7 +50,7 @@ visible.
 ## Grammar
 
 ```ebnf
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 genus_member ::= annotation* (genus_field_decl | functio_method_decl) | kernel_decl | nondum_method_decl
 ```
 

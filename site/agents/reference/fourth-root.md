@@ -43,7 +43,7 @@ for `d64`. The formatter writes the glyph spaced from its operand.
 ## Grammar
 
 ```ebnf
-unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜') unary_expr | MATH_WORD NO_NEWLINE unary_expr | rounding_expr | finge_expr | cast_expr
 ```
 
 ## Example

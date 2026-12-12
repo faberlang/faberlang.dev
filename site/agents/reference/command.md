@@ -59,7 +59,7 @@ entry last.
 
 ```ebnf
 braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 ```
 
 ## Example

@@ -157,7 +157,6 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [modulus<u32>](modulus-u32.md) — Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
 - [modulus<u64>](modulus-u64.md) — Unsigned 64-bit modular-word arithmetic and bit-pattern edges.
 - [modulus<u8>](modulus-u8.md) — Unsigned 8-bit modular-word arithmetic and bit-pattern edges.
-- [non est](non-est.md) — Bitwise or and est-negation operators.
 - [or](or.md) — Combines boolean expressions with logical or.
 - [saturating<W, 0 ‥ ROWS>](saturating-w-0-range-rows.md) — A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
 - [saturating<W, lo ‥ hi>](saturating-w-lo-range-hi.md) — A range as the second argument of saturating: a store clamps into the range, not only into the width.
@@ -200,7 +199,7 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [∛](cbrt.md) — Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
 - [∜](fourth-root.md) — Prefix radicals √ ∛ ∜ on a float: square, cube and fourth root, sugar for .sqrt() and .cbrt().
 - [∧](bitwise-and.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
-- [∨](bitwise-or.md) — Bitwise or and est-negation operators.
+- [∨](bitwise-or.md) — Bitwise or and type-satisfaction operators.
 - [∴](therefore.md) — Compact statement bodies via ergo and valued-return bodies via ∴.
 - [∷](ascription.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
 - [∼](bitwise-not.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
@@ -231,8 +230,8 @@ Latin spellings are accepted lookups; the documented spelling is English.
 - [⊛](circled-asterisk.md) — Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
 - [⊜](circled-equals.md) — Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
 - [⊥](up-tack.md) — Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
-- [⊨](satisfies.md) — Bitwise or and est-negation operators.
-- [⊭](not-satisfies.md) — Bitwise or and est-negation operators.
+- [⊨](satisfies.md) — Bitwise or and type-satisfaction operators.
+- [⊭](not-satisfies.md) — Bitwise or and type-satisfaction operators.
 - [⊺](transpose.md) — Postfix ⊺ transpose: rank-2 tensor [M,N] becomes [N,M].
 - [⊻](bitwise-xor.md) — Bitwise and, or, xor, not, and shifts on `int` operands.
 - [⋅](middle-dot.md) — Glyph inner product: vector ⋅ vector reduces to a scalar dot product.

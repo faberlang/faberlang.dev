@@ -24,7 +24,8 @@ in new code.
 ## Device selection and execution tiers
 
 - `--device cpu|metal|cuda|amd` selects the execution device explicitly (`auto`
-  is GPU-only and never silently falls back to CPU).
+  is GPU-only and never silently falls back to CPU; `--device cuda` lowers PTX
+  directly from KIR and JIT-loads via `libcuda` without `clang`).
 - `--safe` lowers every kernel at the default tier (checked indexing, IEEE
   floats).
 - `--deterministic` pins FMA contraction and reduction ordering across device
@@ -33,7 +34,8 @@ in new code.
 `f64` is legal in a kernel. The CPU device and CUDA run it natively; Metal and
 WGSL refuse it by name, and AMD refuses it pending a verified native path.
 Nothing narrows `f64` silently; pass `--device cpu` when running without a
-compatible GPU.
+compatible GPU. Bare kernel numerics (`int`, `decimal`) require an explicit
+width (`i64`, `u64`, `d64`; otherwise `E1916`).
 
 ## Argument exclusivity
 

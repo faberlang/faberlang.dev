@@ -47,7 +47,7 @@ program still runs.
 ## Grammar
 
 ```ebnf
-nondum_annotation ::= '@' 'unstable' NON_NEWLINE_TOKEN* NEWLINE | '@' 'unstable' '{' annotation_field_list? '}'
+nondum_annotation ::= '@' 'unstable' (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?) | '@' 'unstable' '{' annotation_field_list? '}'
 braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
 ```
 

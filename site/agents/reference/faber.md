@@ -55,7 +55,7 @@ prints each diagnostic at its default severity. An error is never downgraded.
 ## Grammar
 
 ```ebnf
-faber_annotation ::= '@' 'faber' faber_directive NEWLINE
+faber_annotation ::= '@' 'faber' faber_directive NEWLINE?
 faber_deprecated_directive ::= 'deprecated' (STRING STRING? | '{' annotation_field_list? '}')?
 faber_diagnostic_directive ::= ('allow' | 'warn' | 'deny') '(' faber_diagnostic_target (',' faber_diagnostic_target)* ')'
 ```
