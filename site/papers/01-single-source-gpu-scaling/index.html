@@ -82,6 +82,23 @@
           "item": "https://faberlang.org/papers/01-single-source-gpu-scaling/"
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://faberlang.org/papers/01-single-source-gpu-scaling/#video",
+      "name": "Single-Source GPU Computing from Laptop to 8× B300 (Paper 01 Overview)",
+      "description": "1080p visual walkthrough of Paper 01 — single-source .fab execution across five hardware tiers from Apple M1 to 8× B300, static multi-GPU placement, four workloads, and honest faber 1.33.0 boundaries.",
+      "thumbnailUrl": "https://faberlang.org/papers/01-single-source-gpu-scaling/reel-poster.png",
+      "contentUrl": "https://faberlang.org/papers/01-single-source-gpu-scaling/reel.mp4",
+      "embedUrl": "https://faberlang.org/papers/01-single-source-gpu-scaling/",
+      "uploadDate": "2026-12-11T00:00:00Z",
+      "duration": "PT1M40S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 1080,
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
     }
   ]
 }
@@ -187,6 +204,7 @@
             <tr><th>Date</th><td>December 2026</td></tr>
             <tr><th>Author</th><td>Ian Zepp</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/01-single-source-gpu-scaling.pdf">Paper 01 PDF ↗</a></td></tr>
+            <tr><th>Brief</th><td><a href="/papers/01-single-source-gpu-scaling/brief.pdf">4-page brief PDF ↗</a></td></tr>
             <tr><th>Source</th><td><a href="https://github.com/faberlang/proof/tree/main/papers/01-single-source-gpu-scaling">proof/papers/01</a></td></tr>
             <tr><th>HF Dataset</th><td><a href="https://huggingface.co/datasets/faberlang/paper-01-gpu-scaling">paper-01-gpu-scaling</a></td></tr>
             <tr><th>Hardware Demos</th><td><a href="https://github.com/faberlang/demos/tree/main/2026/12">faberlang/demos</a></td></tr>
@@ -200,6 +218,17 @@
           </span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Technical brief overview">
+    <div class="paper-brief-row">
+      <div class="paper-brief-copy">
+        <span class="paper-brief-kicker">4-page technical brief · PDF</span>
+        <p class="paper-brief-title">View the Technical Brief overview</p>
+        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 01: unchanged <code>.fab</code> execution from Apple M1 to 8× NVIDIA B300, static placement, four benchmarked workloads, and reproduction commands.</p>
+      </div>
+      <a class="btn-secondary paper-brief-cta" href="/papers/01-single-source-gpu-scaling/brief.pdf">Open brief PDF ↗</a>
     </div>
   </section>
 
@@ -221,6 +250,34 @@
         <li data-sec="A">Complete Empirical Reference Tables</li>
         <li data-sec="B">Artifact Provenance and Reproduction Index</li>
     </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="overview-video-h">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="overview-video-h">Overview Video</h2>
+      <a class="sec-meta" href="/papers/01-single-source-gpu-scaling/reel.mp4">Open MP4 →</a>
+    </div>
+    <figure class="paper-reel">
+      <div class="paper-reel-frame">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="/papers/01-single-source-gpu-scaling/reel-poster.png"
+          width="1920"
+          height="1080"
+        >
+          <source src="/papers/01-single-source-gpu-scaling/reel.mp4" type="video/mp4">
+          <p class="paper-reel-fallback">
+            Your browser cannot play inline MP4 video.
+            <a href="/papers/01-single-source-gpu-scaling/reel.mp4">Download the 1080p overview video</a>.
+          </p>
+        </video>
+      </div>
+      <figcaption class="paper-reel-cap">
+        1080p visual walkthrough of Paper 01 — unchanged single-source scaling across five hardware tiers, static placement, four workloads, honest boundaries, and install paths.
+      </figcaption>
+    </figure>
   </section>
 
   <section class="sec" aria-labelledby="cite-h">
