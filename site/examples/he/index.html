@@ -192,17 +192,17 @@
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
-<span class="tok-kw">פונקציה</span> חלק(<span class="tok-ty">i32</span> מחולק, <span class="tok-ty">i32</span> מחלק) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">מחרוזת</span> {
-    <span class="tok-kw">אם</span> מחלק <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-kw">זרוק</span> <span class="tok-str">"חילוק באפס"</span>
-    <span class="tok-kw">החזר</span> מחולק <span class="tok-op">/</span> מחלק
+<span class="tok-kw">פונקציה</span> <span class="tok-id">חלק</span>(<span class="tok-ty">i32</span> <span class="tok-id">מחולק</span>, <span class="tok-ty">i32</span> <span class="tok-id">מחלק</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">מחרוזת</span> {
+    <span class="tok-kw">אם</span> <span class="tok-id">מחלק</span> <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-kw">זרוק</span> <span class="tok-str">"חילוק באפס"</span>
+    <span class="tok-kw">החזר</span> <span class="tok-id">מחולק</span> <span class="tok-op">/</span> <span class="tok-id">מחלק</span>
 }
 
 <span class="tok-kw">ראשי</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> תוצאת_חילוק <span class="tok-op">←</span> חלק(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> חלופה <span class="tok-op">←</span> חלק(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"תוצאת_חילוק = § · חלופה = § · עיגול_מטה = §\n"</span>(תוצאת_חילוק, חלופה, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">תוצאת_חילוק</span> <span class="tok-op">←</span> <span class="tok-id">חלק</span>(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">חלופה</span> <span class="tok-op">←</span> <span class="tok-id">חלק</span>(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"תוצאת_חילוק = § · חלופה = § · עיגול_מטה = §\n"</span>(<span class="tok-id">תוצאת_חילוק</span>, <span class="tok-id">חלופה</span>, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -225,40 +225,40 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
 <span class="tok-kw">מחלקה</span> <span class="tok-ty">גבולות</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> תחתון
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> עליון
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">u32</span> מונה_חסימה <span class="tok-op">=</span> <span class="tok-num">0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">תחתון</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">עליון</span>
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">u32</span> <span class="tok-id">מונה_חסימה</span> <span class="tok-op">=</span> <span class="tok-num">0</span>
 
-    <span class="tok-kw">פונקציה</span> חסום(<span class="tok-ty">i32</span> ערך) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">אם</span> ערך <span class="tok-op">≺</span> <span class="tok-ty">עצמי</span>.תחתון {
-            <span class="tok-ty">עצמי</span>.מונה_חסימה <span class="tok-op">↑</span>
-            <span class="tok-kw">החזר</span> <span class="tok-ty">עצמי</span>.תחתון
+    <span class="tok-kw">פונקציה</span> <span class="tok-id">חסום</span>(<span class="tok-ty">i32</span> <span class="tok-id">ערך</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+        <span class="tok-kw">אם</span> <span class="tok-id">ערך</span> <span class="tok-op">≺</span> <span class="tok-ty">עצמי</span>.<span class="tok-id">תחתון</span> {
+            <span class="tok-ty">עצמי</span>.<span class="tok-id">מונה_חסימה</span> <span class="tok-op">↑</span>
+            <span class="tok-kw">החזר</span> <span class="tok-ty">עצמי</span>.<span class="tok-id">תחתון</span>
         }
-        <span class="tok-kw">אם</span> ערך <span class="tok-op">≻</span> <span class="tok-ty">עצמי</span>.עליון {
-            <span class="tok-ty">עצמי</span>.מונה_חסימה <span class="tok-op">↑</span>
-            <span class="tok-kw">החזר</span> <span class="tok-ty">עצמי</span>.עליון
+        <span class="tok-kw">אם</span> <span class="tok-id">ערך</span> <span class="tok-op">≻</span> <span class="tok-ty">עצמי</span>.<span class="tok-id">עליון</span> {
+            <span class="tok-ty">עצמי</span>.<span class="tok-id">מונה_חסימה</span> <span class="tok-op">↑</span>
+            <span class="tok-kw">החזר</span> <span class="tok-ty">עצמי</span>.<span class="tok-id">עליון</span>
         }
-        <span class="tok-kw">החזר</span> ערך
+        <span class="tok-kw">החזר</span> <span class="tok-id">ערך</span>
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
 <span class="tok-kw">תאר</span> <span class="tok-str">"גבולות ושיטות רשימה"</span> {
     <span class="tok-kw">בדוק</span> <span class="tok-str">"חוסם ערכים ועוקב אחר חריגות מהטווח"</span> {
-        <span class="tok-kw">משתנה</span> <span class="tok-ty">גבולות</span> חלון <span class="tok-op">←</span> <span class="tok-ty">גבולות</span> { <span class="tok-kw">תחתון</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-kw">עליון</span> <span class="tok-op">←</span> <span class="tok-num">10</span> }
-        <span class="tok-kw">אשר</span> חלון.חסום(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">אשר</span> חלון.חסום(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
-        <span class="tok-kw">אשר</span> חלון.חסום(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
-        <span class="tok-kw">אשר</span> חלון.מונה_חסימה <span class="tok-op">≡</span> <span class="tok-num">2</span>
-        חלון.מונה_חסימה <span class="tok-op">←</span> <span class="tok-num">0</span>
-        <span class="tok-kw">אשר</span> חלון.מונה_חסימה <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">משתנה</span> <span class="tok-ty">גבולות</span> <span class="tok-id">חלון</span> <span class="tok-op">←</span> <span class="tok-ty">גבולות</span> { <span class="tok-kw">תחתון</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-kw">עליון</span> <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">אשר</span> <span class="tok-id">חלון</span>.<span class="tok-id">חסום</span>(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">חלון</span>.<span class="tok-id">חסום</span>(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">חלון</span>.<span class="tok-id">חסום</span>(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">חלון</span>.<span class="tok-id">מונה_חסימה</span> <span class="tok-op">≡</span> <span class="tok-num">2</span>
+        <span class="tok-id">חלון</span>.<span class="tok-id">מונה_חסימה</span> <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">חלון</span>.<span class="tok-id">מונה_חסימה</span> <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
     <span class="tok-kw">בדוק</span> <span class="tok-str">"ממיין ומסכם רשימה בת-שינוי"</span> {
-        <span class="tok-kw">משתנה</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> ציונים <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
-        ציונים.הוסף_בסוף(<span class="tok-num">1</span>)
-        <span class="tok-kw">אשר</span> ציונים.אורך() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">אשר</span> ציונים.ממוין().<span class="tok-kw">סכום</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">משתנה</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> <span class="tok-id">ציונים</span> <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        <span class="tok-id">ציונים</span>.<span class="tok-id">הוסף_בסוף</span>(<span class="tok-num">1</span>)
+        <span class="tok-kw">אשר</span> <span class="tok-id">ציונים</span>.<span class="tok-id">אורך</span>() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">ציונים</span>.<span class="tok-id">ממוין</span>().<span class="tok-kw">סכום</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -286,21 +286,21 @@ SPDX-License-Identifier: MIT
 מחשב את $\operatorname{כפליים}(נ) = נ + נ$ ומוכיח שקילות ל-$2נ$.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
-<span class="tok-kw">פונקציה</span> כפליים(<span class="tok-ty">i32</span> נ) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">החזר</span> נ <span class="tok-op">+</span> נ
+<span class="tok-kw">פונקציה</span> <span class="tok-id">כפליים</span>(<span class="tok-ty">i32</span> <span class="tok-id">נ</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+    <span class="tok-kw">החזר</span> <span class="tok-id">נ</span> <span class="tok-op">+</span> <span class="tok-id">נ</span>
 }
 
 <span class="tok-kw">ראשי</span> {
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(כפליים(<span class="tok-num">21</span>))
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-id">כפליים</span>(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
 <span class="tok-kw">תאר</span> <span class="tok-str">"כפליים"</span> {
     <span class="tok-kw">בדוק</span> <span class="tok-str">"מכפיל מספר שלם בשניים"</span> {
-        <span class="tok-kw">אשר</span> כפליים(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
+        <span class="tok-kw">אשר</span> <span class="tok-id">כפליים</span>(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
 
@@ -308,21 +308,21 @@ SPDX-License-Identifier: MIT
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> כפליים ((<span class="tok-kw">נ</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> נ נ))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> <span class="tok-id">כפליים</span> ((<span class="tok-kw">נ</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> <span class="tok-id">נ</span> <span class="tok-id">נ</span>))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> כפליים (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> <span class="tok-id">כפליים</span> (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
 (<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"כפליים"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
-<span class="tok-kw">def</span> כפליים (נ : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
-  נ + נ
+<span class="tok-kw">def</span> <span class="tok-id">כפליים</span> (<span class="tok-id">נ</span> : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
+  <span class="tok-id">נ</span> + <span class="tok-id">נ</span>
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> כפליים_שווה_פי_שניים (נ : <span class="tok-ty">Int</span>) : כפליים נ = 2 * נ := <span class="tok-kw">by</span>
-  <span class="tok-kw">unfold</span> כפליים
+<span class="tok-kw">theorem</span> <span class="tok-id">כפליים_שווה_פי_שניים</span> (<span class="tok-id">נ</span> : <span class="tok-ty">Int</span>) : <span class="tok-id">כפליים</span> <span class="tok-id">נ</span> = 2 * <span class="tok-id">נ</span> := <span class="tok-kw">by</span>
+  <span class="tok-kw">unfold</span> <span class="tok-id">כפליים</span>
   <span class="tok-kw">omega</span></code></pre>
       </div>
     </section>
@@ -343,41 +343,41 @@ SPDX-License-Identifier: MIT
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
 <span class="tok-kw">ראשי</span> {
     <span class="tok-cm"># קבוע π מדויק, זהות אוילר עם מספר מרוכב `ⅈ`, טריגונומטריה תחילית ושוויון מקורב `≈`.</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">cf64</span> אוילר <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).אקספוננט() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> אוילר_תקין <span class="tok-op">←</span> אוילר.ערך_מוחלט() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> טריגו_תקין <span class="tok-op">←</span> קוסינוס(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">cf64</span> <span class="tok-id">אוילר</span> <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).<span class="tok-id">אקספוננט</span>() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">אוילר_תקין</span> <span class="tok-op">←</span> <span class="tok-id">אוילר</span>.<span class="tok-id">ערך_מוחלט</span>() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">טריגו_תקין</span> <span class="tok-op">←</span> <span class="tok-id">קוסינוס</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># שורשים (`√`, `∛`), חילוק ממשי (`÷`), חסימה אינפיקסית (`⊔` מקסימום, `⊓` מינימום),</span>
     <span class="tok-cm"># וסוגרי עיגול (`⌊x⌋` רצפה, `⌈x⌉` תקרה, `⌊x⌉` קרוב לזוגי).</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> יתר <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> שורש_שלישי <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> מחצית <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> חסום <span class="tok-op">←</span> מחצית <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> רצפה <span class="tok-op">←</span> <span class="tok-op">⌊</span>מחצית<span class="tok-op">⌋</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> תקרה <span class="tok-op">←</span> <span class="tok-op">⌈</span>מחצית<span class="tok-op">⌉</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> קרוב <span class="tok-op">←</span> <span class="tok-op">⌊</span>מחצית<span class="tok-op">⌉</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">יתר</span> <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">שורש_שלישי</span> <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">מחצית</span> <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">חסום</span> <span class="tok-op">←</span> <span class="tok-id">מחצית</span> <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">רצפה</span> <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-id">מחצית</span><span class="tok-op">⌋</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">תקרה</span> <span class="tok-op">←</span> <span class="tok-op">⌈</span><span class="tok-id">מחצית</span><span class="tok-op">⌉</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">קרוב</span> <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-id">מחצית</span><span class="tok-op">⌉</span>
 
     <span class="tok-cm"># סמלי צמצום מתמטיים: סכום (`∑`), מכפלה (`∏`),</span>
     <span class="tok-cm"># כמת כולל (`∀`) וכמת ישי (`∃`).</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u32</span> סכום_ריבועים <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> מ <span class="tok-op">∴</span> מ <span class="tok-op">*</span> מ
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u32</span> עצרת_חמש <span class="tok-op">←</span> <span class="tok-kw">צמצם</span> <span class="tok-kw">דרך</span> <span class="tok-kw">מכפלה</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> כולם_חיוביים <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> מ <span class="tok-op">∴</span> מ <span class="tok-op">*</span> מ <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> יש_שש_עשרה <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> מ <span class="tok-op">∴</span> מ <span class="tok-op">*</span> מ <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u32</span> <span class="tok-id">סכום_ריבועים</span> <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> <span class="tok-id">מ</span> <span class="tok-op">∴</span> <span class="tok-id">מ</span> <span class="tok-op">*</span> <span class="tok-id">מ</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u32</span> <span class="tok-id">עצרת_חמש</span> <span class="tok-op">←</span> <span class="tok-kw">צמצם</span> <span class="tok-kw">דרך</span> <span class="tok-kw">מכפלה</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">כולם_חיוביים</span> <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> <span class="tok-id">מ</span> <span class="tok-op">∴</span> <span class="tok-id">מ</span> <span class="tok-op">*</span> <span class="tok-id">מ</span> <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">יש_שש_עשרה</span> <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">מתוך</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">יהי</span> <span class="tok-id">מ</span> <span class="tok-op">∴</span> <span class="tok-id">מ</span> <span class="tok-op">*</span> <span class="tok-id">מ</span> <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># אלגברה לינארית (`⋅` כפל מטריצות, `⊺` שחלוף, `⊙` הדמר), השוואת סריג מאוחדת (`⊑`),</span>
     <span class="tok-cm"># שייכות לטווח (`∈`) והכלת טווחים (`⊂`).</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] מטריצה_א <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] גראם <span class="tok-op">←</span> מטריצה_א <span class="tok-op">⋅</span> מטריצה_א.העתק_מוחלף()
-    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] ריבוע <span class="tok-op">←</span> מטריצה_א <span class="tok-op">⊙</span> מטריצה_א
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> סריג <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> גראם <span class="tok-kw">וגם</span> ריבוע <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> סך_הכל <span class="tok-op">←</span> רצפה <span class="tok-op">+</span> תקרה <span class="tok-op">+</span> קרוב
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> בתוך_הטווח <span class="tok-op">←</span> סך_הכל <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">וגם</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">מטריצה_א</span> <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">גראם</span> <span class="tok-op">←</span> <span class="tok-id">מטריצה_א</span> <span class="tok-op">⋅</span> <span class="tok-id">מטריצה_א</span>.<span class="tok-id">העתק_מוחלף</span>()
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">ריבוע</span> <span class="tok-op">←</span> <span class="tok-id">מטריצה_א</span> <span class="tok-op">⊙</span> <span class="tok-id">מטריצה_א</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">סריג</span> <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> <span class="tok-id">גראם</span> <span class="tok-kw">וגם</span> <span class="tok-id">ריבוע</span> <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">i32</span> <span class="tok-id">סך_הכל</span> <span class="tok-op">←</span> <span class="tok-id">רצפה</span> <span class="tok-op">+</span> <span class="tok-id">תקרה</span> <span class="tok-op">+</span> <span class="tok-id">קרוב</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">בתוך_הטווח</span> <span class="tok-op">←</span> <span class="tok-id">סך_הכל</span> <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">וגם</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"אוילר=§ · טריגו=§ · יתר=§ · שלישי=§ · חסום=§ · ∑מ²=§ · 5!=§ · ∀=§ · ∃=§ · סריג=§ · טווח=§\n"</span>(אוילר_תקין, טריגו_תקין, יתר, שורש_שלישי, חסום, סכום_ריבועים, עצרת_חמש, כולם_חיוביים, יש_שש_עשרה, סריג, בתוך_הטווח)
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"אוילר=§ · טריגו=§ · יתר=§ · שלישי=§ · חסום=§ · ∑מ²=§ · 5!=§ · ∀=§ · ∃=§ · סריג=§ · טווח=§\n"</span>(<span class="tok-id">אוילר_תקין</span>, <span class="tok-id">טריגו_תקין</span>, <span class="tok-id">יתר</span>, <span class="tok-id">שורש_שלישי</span>, <span class="tok-id">חסום</span>, <span class="tok-id">סכום_ריבועים</span>, <span class="tok-id">עצרת_חמש</span>, <span class="tok-id">כולם_חיוביים</span>, <span class="tok-id">יש_שש_עשרה</span>, <span class="tok-id">סריג</span>, <span class="tok-id">בתוך_הטווח</span>)
 }</code></pre>
       </div>
     </section>
@@ -398,30 +398,30 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
 <span class="tok-kw">ראשי</span> {
     <span class="tok-cm"># אריתמטיקת ביניים מדויקת: מדיניות הגלישה מופעלת פעם אחת בלבד בשמירה ליעד.</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u8</span> שמאל <span class="tok-op">←</span> <span class="tok-num">90</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u8</span> ימין <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> חסום <span class="tok-op">←</span> שמאל <span class="tok-op">+</span> ימין
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> חצי_פתוח <span class="tok-op">←</span> שמאל <span class="tok-op">+</span> ימין
-    <span class="tok-kw">יהי</span> <span class="tok-kw">עטיפה</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> גלול <span class="tok-op">←</span> שמאל <span class="tok-op">+</span> ימין <span class="tok-op">+</span> <span class="tok-num">200</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">לוכד</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> בדוק_טווח <span class="tok-op">↤</span> שמאל <span class="tok-op">+</span> ימין <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u8</span> <span class="tok-id">שמאל</span> <span class="tok-op">←</span> <span class="tok-num">90</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u8</span> <span class="tok-id">ימין</span> <span class="tok-op">←</span> <span class="tok-num">40</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">חסום</span> <span class="tok-op">←</span> <span class="tok-id">שמאל</span> <span class="tok-op">+</span> <span class="tok-id">ימין</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">חצי_פתוח</span> <span class="tok-op">←</span> <span class="tok-id">שמאל</span> <span class="tok-op">+</span> <span class="tok-id">ימין</span>
+    <span class="tok-kw">יהי</span> <span class="tok-kw">עטיפה</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">גלול</span> <span class="tok-op">←</span> <span class="tok-id">שמאל</span> <span class="tok-op">+</span> <span class="tok-id">ימין</span> <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">לוכד</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">בדוק_טווח</span> <span class="tok-op">↤</span> <span class="tok-id">שמאל</span> <span class="tok-op">+</span> <span class="tok-id">ימין</span> <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># מספרים צפים עם טווח נחסמים לתוך [תחתון, עליון] (כולל `0.0 … ∞`) ומסווגים ∞ ו-NaN.</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> הסתברות <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> אי_שלילי <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> יחידה <span class="tok-op">←</span> הסתברות
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> אינסוף_חיובי <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> אינו_מספר <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> תקן_צף <span class="tok-op">←</span> יחידה.סופי() <span class="tok-kw">וגם</span> אינסוף_חיובי.אינסופי() <span class="tok-kw">וגם</span> אינו_מספר.לא_מספר()
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> <span class="tok-id">הסתברות</span> <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> <span class="tok-id">אי_שלילי</span> <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">יחידה</span> <span class="tok-op">←</span> <span class="tok-id">הסתברות</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">אינסוף_חיובי</span> <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f64</span> <span class="tok-id">אינו_מספר</span> <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">בוליאני</span> <span class="tok-id">תקן_צף</span> <span class="tok-op">←</span> <span class="tok-id">יחידה</span>.<span class="tok-id">סופי</span>() <span class="tok-kw">וגם</span> <span class="tok-id">אינסוף_חיובי</span>.<span class="tok-id">אינסופי</span>() <span class="tok-kw">וגם</span> <span class="tok-id">אינו_מספר</span>.<span class="tok-id">לא_מספר</span>()
 
     <span class="tok-cm"># שלם בלתי מוגבל `inf` לפי בחירה (ללא גלישה שקטה); צמצום חזרה באמצעות `↦` ו-`⊥`.</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">inf</span> עצום <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u64</span> מצומצם <span class="tok-op">←</span> עצום <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">inf</span> <span class="tok-id">עצום</span> <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u64</span> <span class="tok-id">מצומצם</span> <span class="tok-op">←</span> <span class="tok-id">עצום</span> <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"חסום=§ · חצי_פתוח=§ · גלול=§ · בדוק=§ · הסתברות=§ · אי_שלילי=§ · תקן=§ · עצום=§ · מצומצם=§\n"</span>(חסום, חצי_פתוח, גלול, בדוק_טווח, הסתברות, אי_שלילי, תקן_צף, עצום, מצומצם)
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"חסום=§ · חצי_פתוח=§ · גלול=§ · בדוק=§ · הסתברות=§ · אי_שלילי=§ · תקן=§ · עצום=§ · מצומצם=§\n"</span>(<span class="tok-id">חסום</span>, <span class="tok-id">חצי_פתוח</span>, <span class="tok-id">גלול</span>, <span class="tok-id">בדוק_טווח</span>, <span class="tok-id">הסתברות</span>, <span class="tok-id">אי_שלילי</span>, <span class="tok-id">תקן_צף</span>, <span class="tok-id">עצום</span>, <span class="tok-id">מצומצם</span>)
 }</code></pre>
       </div>
     </section>
@@ -449,35 +449,35 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
 <span class="tok-cm"># הטיפוס `tf32[4]` הוא קיצור של `tensor&lt;f32, [4]&gt;` — טנזור של 4 איברי float32.</span>
 <span class="tok-cm"># גרעין זה מחשב `max(קנה_מידה * קלט[אינדקס] + הטיה[אינדקס], 0)` בנתיבים מקביליים,</span>
 <span class="tok-cm"># ופועל על חוטי CPU, Apple Metal או NVIDIA CUDA מאותו קוד מקור.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
-<span class="tok-kw">גרעין</span> שכבה_אפינית(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] קלט, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] הטיה, <span class="tok-kw">הפניה_משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] פלט, <span class="tok-ty">f32</span> קנה_מידה) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
-    <span class="tok-kw">עבור</span> <span class="tok-kw">מתוך</span> קלט <span class="tok-kw">ב</span> [אינדקס] <span class="tok-kw">חוט</span> lane <span class="tok-kw">יהי</span> איבר {
-        <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> לינארי <span class="tok-op">←</span> קנה_מידה <span class="tok-op">*</span> איבר <span class="tok-op">+</span> הטיה[אינדקס]
-        פלט[אינדקס] <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> לינארי <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">אז</span> לינארי <span class="tok-kw">אחרת</span> <span class="tok-num">0.0</span>
+<span class="tok-kw">גרעין</span> <span class="tok-id">שכבה_אפינית</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">קלט</span>, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">הטיה</span>, <span class="tok-kw">הפניה_משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">פלט</span>, <span class="tok-ty">f32</span> <span class="tok-id">קנה_מידה</span>) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
+    <span class="tok-kw">עבור</span> <span class="tok-kw">מתוך</span> <span class="tok-id">קלט</span> <span class="tok-kw">ב</span> [<span class="tok-id">אינדקס</span>] <span class="tok-kw">חוט</span> lane <span class="tok-kw">יהי</span> <span class="tok-id">איבר</span> {
+        <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> <span class="tok-id">לינארי</span> <span class="tok-op">←</span> <span class="tok-id">קנה_מידה</span> <span class="tok-op">*</span> <span class="tok-id">איבר</span> <span class="tok-op">+</span> <span class="tok-id">הטיה</span>[<span class="tok-id">אינדקס</span>]
+        <span class="tok-id">פלט</span>[<span class="tok-id">אינדקס</span>] <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> <span class="tok-id">לינארי</span> <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">אז</span> <span class="tok-id">לינארי</span> <span class="tok-kw">אחרת</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `טהור סטטי` מבטיח היעדר תופעות לוואי ואפס הקצאות ערימה.</span>
 <span class="tok-cm"># סגירות אינן לוכדות משתנים כברירת מחדל; סמל הסכום `∑` מקפל את הטנזור ישירות.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
-<span class="tok-kw">פונקציה</span> אנרגיית_ריבוע(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ערכים) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">יהי</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> ריבוע <span class="tok-op">←</span> <span class="tok-kw">פונקציה</span> (<span class="tok-ty">f32</span> ע) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> ע <span class="tok-op">*</span> ע
-    <span class="tok-kw">החזר</span> <span class="tok-op">∑</span> <span class="tok-kw">מתוך</span> ערכים <span class="tok-kw">יהי</span> ע <span class="tok-op">∴</span> ריבוע(ע)
+<span class="tok-kw">פונקציה</span> <span class="tok-id">אנרגיית_ריבוע</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">ערכים</span>) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
+    <span class="tok-kw">יהי</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-id">ריבוע</span> <span class="tok-op">←</span> <span class="tok-kw">פונקציה</span> (<span class="tok-ty">f32</span> <span class="tok-id">ע</span>) <span class="tok-kw">טהור</span> <span class="tok-kw">סטטי</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> <span class="tok-id">ע</span> <span class="tok-op">*</span> <span class="tok-id">ע</span>
+    <span class="tok-kw">החזר</span> <span class="tok-op">∑</span> <span class="tok-kw">מתוך</span> <span class="tok-id">ערכים</span> <span class="tok-kw">יהי</span> <span class="tok-id">ע</span> <span class="tok-op">∴</span> <span class="tok-id">ריבוע</span>(<span class="tok-id">ע</span>)
 }
 
 <span class="tok-kw">ראשי</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] קלט <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] הטיה <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] פלט <span class="tok-op">←</span> <span class="tok-kw">ריקון</span>
-    שכבה_אפינית(קלט, הטיה, <span class="tok-kw">הפניה_משתנה</span> פלט, <span class="tok-num">2.0</span>)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">קלט</span> <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">הטיה</span> <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">פלט</span> <span class="tok-op">←</span> <span class="tok-kw">ריקון</span>
+    <span class="tok-id">שכבה_אפינית</span>(<span class="tok-id">קלט</span>, <span class="tok-id">הטיה</span>, <span class="tok-kw">הפניה_משתנה</span> <span class="tok-id">פלט</span>, <span class="tok-num">2.0</span>)
 
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> אנרגיה <span class="tok-op">←</span> אנרגיית_ריבוע(פלט)
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"הפעלות = § · אנרגיה = §\n"</span>(פלט.שטח(), אנרגיה)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> <span class="tok-id">אנרגיה</span> <span class="tok-op">←</span> <span class="tok-id">אנרגיית_ריבוע</span>(<span class="tok-id">פלט</span>)
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"הפעלות = § · אנרגיה = §\n"</span>(<span class="tok-id">פלט</span>.<span class="tok-id">שטח</span>(), <span class="tok-id">אנרגיה</span>)
 }</code></pre>
         </div>
       </div>
@@ -497,42 +497,42 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 <span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># החוזים `@ Vertex`, `@ Fragment` ו-`@ Position` מוגדרים בספרייה</span>
 <span class="tok-cm"># `@faberlang/triga:shader`: הפקודה `faber emit -t wgsl-text` מורידה את שני השלבים ל-WGSL,</span>
 <span class="tok-cm"># ואילו `ראשי` מפעיל את אותו שלב פרגמנט ישירות על מעבד המארח.</span>
-<span class="tok-kw">מחלקה</span> קודקוד_מואר {
+<span class="tok-kw">מחלקה</span> <span class="tok-id">קודקוד_מואר</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] חיתוך
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] נורמל
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] צבע
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] <span class="tok-id">חיתוך</span>
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">נורמל</span>
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">צבע</span>
 }
 
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">פונקציה</span> שלב_קודקוד(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] מיקום, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] נורמל, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] צבע) <span class="tok-op">→</span> קודקוד_מואר {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] חיתוך <span class="tok-op">↤</span> [מיקום[<span class="tok-num">0</span>], מיקום[<span class="tok-num">1</span>], מיקום[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">החזר</span> קודקוד_מואר { חיתוך <span class="tok-op">←</span> חיתוך, נורמל <span class="tok-op">←</span> נורמל, צבע <span class="tok-op">←</span> צבע }
+<span class="tok-kw">פונקציה</span> <span class="tok-id">שלב_קודקוד</span>(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">מיקום</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">נורמל</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">צבע</span>) <span class="tok-op">→</span> <span class="tok-id">קודקוד_מואר</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] <span class="tok-id">חיתוך</span> <span class="tok-op">↤</span> [<span class="tok-id">מיקום</span>[<span class="tok-num">0</span>], <span class="tok-id">מיקום</span>[<span class="tok-num">1</span>], <span class="tok-id">מיקום</span>[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
+    <span class="tok-kw">החזר</span> <span class="tok-id">קודקוד_מואר</span> { <span class="tok-id">חיתוך</span> <span class="tok-op">←</span> <span class="tok-id">חיתוך</span>, <span class="tok-id">נורמל</span> <span class="tok-op">←</span> <span class="tok-id">נורמל</span>, <span class="tok-id">צבע</span> <span class="tok-op">←</span> <span class="tok-id">צבע</span> }
 }
 
 <span class="tok-kw">@</span> <span class="tok-kw">ציבורי</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
-<span class="tok-kw">פונקציה</span> שיידר_למברט(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] נורמל, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] צבע) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] אור <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+<span class="tok-kw">פונקציה</span> <span class="tok-id">שיידר_למברט</span>(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">נורמל</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">צבע</span>) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">אור</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># האופרטור `⋅` הוא מכפלה סקלרית מובנית לוקטורים; חוסמים תאורה מפוזרת לטווח [0, 1].</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> מפוזר <span class="tok-op">←</span> (נורמל <span class="tok-op">⋅</span> אור).המקסימום(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> עוצמת_אור <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> מפוזר
-    <span class="tok-kw">החזר</span> [צבע[<span class="tok-num">0</span>] <span class="tok-op">*</span> עוצמת_אור, צבע[<span class="tok-num">1</span>] <span class="tok-op">*</span> עוצמת_אור, צבע[<span class="tok-num">2</span>] <span class="tok-op">*</span> עוצמת_אור, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">וקטור</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> <span class="tok-id">מפוזר</span> <span class="tok-op">←</span> (<span class="tok-id">נורמל</span> <span class="tok-op">⋅</span> <span class="tok-id">אור</span>).<span class="tok-id">המקסימום</span>(<span class="tok-num">0.0</span>)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">f32</span> <span class="tok-id">עוצמת_אור</span> <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> <span class="tok-id">מפוזר</span>
+    <span class="tok-kw">החזר</span> [<span class="tok-id">צבע</span>[<span class="tok-num">0</span>] <span class="tok-op">*</span> <span class="tok-id">עוצמת_אור</span>, <span class="tok-id">צבע</span>[<span class="tok-num">1</span>] <span class="tok-op">*</span> <span class="tok-id">עוצמת_אור</span>, <span class="tok-id">צבע</span>[<span class="tok-num">2</span>] <span class="tok-op">*</span> <span class="tok-id">עוצמת_אור</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">וקטור</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">ראשי</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] לבן <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] מופנה <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] מרוחק <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"מופנה = § · מרוחק = §\n"</span>(שיידר_למברט(מופנה, לבן), שיידר_למברט(מרוחק, לבן))
+    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">לבן</span> <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">מופנה</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">מרוחק</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"מופנה = § · מרוחק = §\n"</span>(<span class="tok-id">שיידר_למברט</span>(<span class="tok-id">מופנה</span>, <span class="tok-id">לבן</span>), <span class="tok-id">שיידר_למברט</span>(<span class="tok-id">מרוחק</span>, <span class="tok-id">לבן</span>))
 }</code></pre>
         </div>
       </div>
@@ -552,41 +552,41 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">יהי</span> מפרש_גסון
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">יהי</span> עובד
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">יהי</span> דף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מפרש_גסון</span>
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">יהי</span> <span class="tok-id">עובד</span>
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">יהי</span> <span class="tok-id">דף</span>
 
 <span class="tok-cm"># ההערה `@ גסון` מייצרת קידוד ופענוח JSON מטיפוסים; הערות שדות ממפות שמות קו.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">גסון</span>
-<span class="tok-kw">מחלקה</span> מטען_פתק {
+<span class="tok-kw">מחלקה</span> <span class="tok-id">מטען_פתק</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">גסון</span> { <span class="tok-kw">שם</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">מחרוזת</span> כותרת
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">כותרת</span>
 }
 
-<span class="tok-kw">פונקציה</span> עבד_כרטיס(<span class="tok-ty">מחרוזת</span> כותרת) <span class="tok-op">→</span> <span class="tok-ty">מחרוזת</span> {
+<span class="tok-kw">פונקציה</span> <span class="tok-id">עבד_כרטיס</span>(<span class="tok-ty">מחרוזת</span> <span class="tok-id">כותרת</span>) <span class="tok-op">→</span> <span class="tok-ty">מחרוזת</span> {
     <span class="tok-cm"># `דף` בונה עצי HTML מטיפוסים ומבריחה טקסט בצורה בטוחה כברירת מחדל.</span>
-    <span class="tok-kw">יהי</span> דף.View גוף <span class="tok-op">←</span> דף.node(<span class="tok-str">"article"</span>, [דף.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [דף.node(<span class="tok-str">"h1"</span>, [], [דף.text_view(כותרת)])])
-    <span class="tok-kw">יהי</span> דף.Document מסמך <span class="tok-op">←</span> דף.document(<span class="tok-str">"he"</span>, [], [], [גוף])
-    <span class="tok-kw">החזר</span> דף.html_document(מסמך) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
+    <span class="tok-kw">יהי</span> <span class="tok-id">דף</span>.View <span class="tok-id">גוף</span> <span class="tok-op">←</span> <span class="tok-id">דף</span>.node(<span class="tok-str">"article"</span>, [<span class="tok-id">דף</span>.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [<span class="tok-id">דף</span>.node(<span class="tok-str">"h1"</span>, [], [<span class="tok-id">דף</span>.text_view(<span class="tok-id">כותרת</span>)])])
+    <span class="tok-kw">יהי</span> <span class="tok-id">דף</span>.Document <span class="tok-id">מסמך</span> <span class="tok-op">←</span> <span class="tok-id">דף</span>.document(<span class="tok-str">"he"</span>, [], [], [<span class="tok-id">גוף</span>])
+    <span class="tok-kw">החזר</span> <span class="tok-id">דף</span>.html_document(<span class="tok-id">מסמך</span>) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `ענה` מגדיר מטפל נתיב ל-Cloudflare Worker המהודר ישירות ל-WebAssembly.</span>
-<span class="tok-kw">ענה</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">מחרוזת</span> נתיב_גולמי) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> נתיב_בקשה <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> נתיב_גולמי.אורך() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> נתיב_גולמי <span class="tok-kw">אחרת</span> עובד.req_path()
+<span class="tok-kw">ענה</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">מחרוזת</span> <span class="tok-id">נתיב_גולמי</span>) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">נתיב_בקשה</span> <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> <span class="tok-id">נתיב_גולמי</span>.<span class="tok-id">אורך</span>() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-id">נתיב_גולמי</span> <span class="tok-kw">אחרת</span> <span class="tok-id">עובד</span>.req_path()
 
-    <span class="tok-kw">אם</span> עובד.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">וגם</span> נתיב_בקשה <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
+    <span class="tok-kw">אם</span> <span class="tok-id">עובד</span>.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">וגם</span> <span class="tok-id">נתיב_בקשה</span> <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">עשה</span> {
-            <span class="tok-kw">יהי</span> <span class="tok-kw">גסון</span> מפוענח <span class="tok-op">←</span> מפרש_גסון.parse(עובד.req_body())
-            <span class="tok-kw">יהי</span> מטען_פתק פתק <span class="tok-op">←</span> מפוענח <span class="tok-op">↦</span> מטען_פתק
-            עובד.respond_html(<span class="tok-num">200</span>, עבד_כרטיס(פתק.כותרת))
+            <span class="tok-kw">יהי</span> <span class="tok-kw">גסון</span> <span class="tok-id">מפוענח</span> <span class="tok-op">←</span> <span class="tok-id">מפרש_גסון</span>.parse(<span class="tok-id">עובד</span>.req_body())
+            <span class="tok-kw">יהי</span> <span class="tok-id">מטען_פתק</span> <span class="tok-id">פתק</span> <span class="tok-op">←</span> <span class="tok-id">מפוענח</span> <span class="tok-op">↦</span> <span class="tok-id">מטען_פתק</span>
+            <span class="tok-id">עובד</span>.respond_html(<span class="tok-num">200</span>, <span class="tok-id">עבד_כרטיס</span>(<span class="tok-id">פתק</span>.<span class="tok-id">כותרת</span>))
         }
         <span class="tok-kw">תפוס</span> <span class="tok-ty">שגיאה</span> {
-            עובד.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
+            <span class="tok-id">עובד</span>.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">החזר</span>
     }
 
-    עובד.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"לא נמצא: §"</span>(נתיב_בקשה))
+    <span class="tok-id">עובד</span>.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"לא נמצא: §"</span>(<span class="tok-id">נתיב_בקשה</span>))
 }
 
 <span class="tok-kw">ראשי</span> {
@@ -609,47 +609,47 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">יהי</span> הצפנה
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">יהי</span> <span class="tok-id">הצפנה</span>
 
 <span class="tok-kw">מחלקה</span> <span class="tok-ty">כותרת_מסגרת</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u16</span> קסם
-    <span class="tok-kw">יהי</span> <span class="tok-ty">מילים</span>[<span class="tok-num">1</span>] דגלים
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> עדיפות
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u16</span> <span class="tok-id">קסם</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">מילים</span>[<span class="tok-num">1</span>] <span class="tok-id">דגלים</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">עדיפות</span>
 }
 
 <span class="tok-cm"># פענוח כותרת בינארית בסדר בתים גדול: `דרך be` מפענח סדר רשת,</span>
 <span class="tok-cm"># `מילים[1]` מחזיק 32 סיביות דגל גולמיות, ו-`רווי&lt;u8&gt;` חוסם גלישה בעת השמירה.</span>
-<span class="tok-kw">פונקציה</span> פענח_כותרת(<span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> מסגרת) <span class="tok-op">→</span> <span class="tok-ty">כותרת_מסגרת</span> <span class="tok-op">⇥</span> <span class="tok-ty">מחרוזת</span> {
-    <span class="tok-kw">אם</span> מסגרת.אורך() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">אז</span> <span class="tok-kw">זרוק</span> <span class="tok-str">"מסגרת קטועה"</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">u16</span> קסם <span class="tok-op">←</span> מסגרת.פרוסה(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">דרך</span> <span class="tok-kw">be</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">מילים</span>[<span class="tok-num">1</span>] דגלים <span class="tok-op">←</span> (מסגרת.פרוסה(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">דרך</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> עדיפות <span class="tok-op">↤</span> (מסגרת[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
-    <span class="tok-kw">החזר</span> <span class="tok-ty">כותרת_מסגרת</span> { קסם <span class="tok-op">←</span> קסם, דגלים <span class="tok-op">←</span> דגלים, עדיפות <span class="tok-op">←</span> עדיפות }
+<span class="tok-kw">פונקציה</span> <span class="tok-id">פענח_כותרת</span>(<span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">מסגרת</span>) <span class="tok-op">→</span> <span class="tok-ty">כותרת_מסגרת</span> <span class="tok-op">⇥</span> <span class="tok-ty">מחרוזת</span> {
+    <span class="tok-kw">אם</span> <span class="tok-id">מסגרת</span>.<span class="tok-id">אורך</span>() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">אז</span> <span class="tok-kw">זרוק</span> <span class="tok-str">"מסגרת קטועה"</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">u16</span> <span class="tok-id">קסם</span> <span class="tok-op">←</span> <span class="tok-id">מסגרת</span>.<span class="tok-id">פרוסה</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">דרך</span> <span class="tok-kw">be</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">מילים</span>[<span class="tok-num">1</span>] <span class="tok-id">דגלים</span> <span class="tok-op">←</span> (<span class="tok-id">מסגרת</span>.<span class="tok-id">פרוסה</span>(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">דרך</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רווי</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">עדיפות</span> <span class="tok-op">↤</span> (<span class="tok-id">מסגרת</span>[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">החזר</span> <span class="tok-ty">כותרת_מסגרת</span> { <span class="tok-id">קסם</span> <span class="tok-op">←</span> <span class="tok-id">קסם</span>, <span class="tok-id">דגלים</span> <span class="tok-op">←</span> <span class="tok-id">דגלים</span>, <span class="tok-id">עדיפות</span> <span class="tok-op">←</span> <span class="tok-id">עדיפות</span> }
 }
 
 <span class="tok-cm"># נתיב שיחה מטיפוס: הקוראים שולחים בתים גולמיים ומקבלים סיכום מעוצב.</span>
-<span class="tok-kw">ענה</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> גולמי) <span class="tok-op">→</span> <span class="tok-ty">מחרוזת</span> {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">כותרת_מסגרת</span> כותרת <span class="tok-op">←</span> פענח_כותרת(גולמי) <span class="tok-op">⊥</span> <span class="tok-ty">כותרת_מסגרת</span> { קסם <span class="tok-op">←</span> <span class="tok-num">0</span>, דגלים <span class="tok-op">←</span> <span class="tok-num">0</span>, עדיפות <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">החזר</span> <span class="tok-str">"קסם=§ · דגלים=§ · עדיפות=§"</span>(כותרת.קסם, כותרת.דגלים <span class="tok-op">↦</span> <span class="tok-ty">אסקי</span>[<span class="tok-num">8</span>] <span class="tok-kw">דרך</span> <span class="tok-kw">הקס</span>, כותרת.עדיפות)
+<span class="tok-kw">ענה</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">גולמי</span>) <span class="tok-op">→</span> <span class="tok-ty">מחרוזת</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">כותרת_מסגרת</span> <span class="tok-id">כותרת</span> <span class="tok-op">←</span> <span class="tok-id">פענח_כותרת</span>(<span class="tok-id">גולמי</span>) <span class="tok-op">⊥</span> <span class="tok-ty">כותרת_מסגרת</span> { <span class="tok-id">קסם</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-id">דגלים</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-id">עדיפות</span> <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">החזר</span> <span class="tok-str">"קסם=§ · דגלים=§ · עדיפות=§"</span>(<span class="tok-id">כותרת</span>.<span class="tok-id">קסם</span>, <span class="tok-id">כותרת</span>.<span class="tok-id">דגלים</span> <span class="tok-op">↦</span> <span class="tok-ty">אסקי</span>[<span class="tok-num">8</span>] <span class="tok-kw">דרך</span> <span class="tok-kw">הקס</span>, <span class="tok-id">כותרת</span>.<span class="tok-id">עדיפות</span>)
 }
 
 <span class="tok-kw">ראשי</span> {
     <span class="tok-cm"># הקצאת חוצץ מיושר לדף של 4 KiB (`עמודים[1]` = 32 בלוקים של `מילים[32]`).</span>
-    <span class="tok-kw">משתנה</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מילים</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> בלוקים <span class="tok-op">←</span> []
+    <span class="tok-kw">משתנה</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מילים</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> <span class="tok-id">בלוקים</span> <span class="tok-op">←</span> []
     <span class="tok-kw">עבור</span> <span class="tok-kw">בלעדי</span> <span class="tok-num">32</span> {
-        בלוקים.הוסף_בסוף(<span class="tok-num">0</span>)
+        <span class="tok-id">בלוקים</span>.<span class="tok-id">הוסף_בסוף</span>(<span class="tok-num">0</span>)
     }
-    <span class="tok-kw">יהי</span> <span class="tok-ty">עמודים</span>[<span class="tok-num">1</span>] דף_זיכרון <span class="tok-op">↤</span> בלוקים
-    <span class="tok-kw">יהי</span> <span class="tok-ty">b32</span> מילה_ראשונה <span class="tok-op">←</span> דף_זיכרון[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">עמודים</span>[<span class="tok-num">1</span>] <span class="tok-id">דף_זיכרון</span> <span class="tok-op">↤</span> <span class="tok-id">בלוקים</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">b32</span> <span class="tok-id">מילה_ראשונה</span> <span class="tok-op">←</span> <span class="tok-id">דף_זיכרון</span>[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># מסגרת בת 7 בתים בסדר גדול: קסם 0xFA01, דגלים 0x0000000F, עדיפות 100 (+ 200 → 255).</span>
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> חבילה <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">ערוץ</span><span class="tok-op">&lt;</span><span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span> תעלה <span class="tok-op">←</span> <span class="tok-kw">קרא</span> <span class="tok-str">'@demo/frame:inspect'</span> (חבילה)
-    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> סיכום <span class="tok-op">←</span> תעלה <span class="tok-op">↦</span> <span class="tok-ty">מחרוזת</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">חבילה</span> <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">יהי</span> <span class="tok-ty">ערוץ</span><span class="tok-op">&lt;</span><span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span> <span class="tok-id">תעלה</span> <span class="tok-op">←</span> <span class="tok-kw">קרא</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-id">חבילה</span>)
+    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">סיכום</span> <span class="tok-op">←</span> <span class="tok-id">תעלה</span> <span class="tok-op">↦</span> <span class="tok-ty">מחרוזת</span>
 
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> תקציר <span class="tok-op">←</span> הצפנה.digest<span class="tok-op">&lt;</span><span class="tok-kw">דרך</span> sha256<span class="tok-op">&gt;</span>(חבילה) <span class="tok-op">⊥</span> []
-    מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · דף0=§ · sha256=§B\n"</span>(סיכום, מילה_ראשונה <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, תקציר.אורך())
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">תקציר</span> <span class="tok-op">←</span> <span class="tok-id">הצפנה</span>.digest<span class="tok-op">&lt;</span><span class="tok-kw">דרך</span> sha256<span class="tok-op">&gt;</span>(<span class="tok-id">חבילה</span>) <span class="tok-op">⊥</span> []
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · דף0=§ · sha256=§B\n"</span>(<span class="tok-id">סיכום</span>, <span class="tok-id">מילה_ראשונה</span> <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, <span class="tok-id">תקציר</span>.<span class="tok-id">אורך</span>())
 }</code></pre>
         </div>
       </div>
@@ -669,21 +669,21 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> מסוף
+<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
 
 <span class="tok-cm"># הערות CLI מאומתות-מהדר מייצרות ניתוח ארגומנטים, `--help` ו-`--version`.</span>
 <span class="tok-cm"># `ראשי ארגומנטים פרמטרים` קושר את הרשומה המטיפוסת ששדותיה תואמים כל שם `binding`.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">שם</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
 <span class="tok-kw">@</span> <span class="tok-kw">גרסה</span> <span class="tok-str">"0.1.0"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">תיאור</span> <span class="tok-str">"כלי שורת פקודה הצהרתי מאומת-מהדר ב-Faber"</span>
-<span class="tok-kw">@</span> <span class="tok-kw">אפשרות</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> הגדל, <span class="tok-kw">קצר</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">ארוך</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">בוליאני</span>, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"הדפס באותיות גדולות"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">אפשרות</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> ברכה, <span class="tok-kw">קצר</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">ארוך</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">מחרוזת</span>, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"מילת ברכה"</span>, <span class="tok-kw">החלף_ריק</span> <span class="tok-op">=</span> <span class="tok-str">"שלום"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">אופרנד</span> { <span class="tok-kw">שאר</span> <span class="tok-op">=</span> <span class="tok-kw">אמת</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> שמות, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"שמות לברך"</span> }
-<span class="tok-kw">ראשי</span> <span class="tok-kw">ארגומנטים</span> פרמטרים {
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span> יעדים <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> פרמטרים.שמות.אורך() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> פרמטרים.שמות <span class="tok-kw">אחרת</span> [<span class="tok-str">"עולם"</span>]
-    <span class="tok-kw">עבור</span> <span class="tok-kw">מתוך</span> יעדים <span class="tok-kw">יהי</span> נמען {
-        <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> הודעה <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(פרמטרים.ברכה, נמען)
-        מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">כאשר</span> פרמטרים.הגדל <span class="tok-kw">אז</span> הודעה.לאותיות_גדולות() <span class="tok-kw">אחרת</span> הודעה)
+<span class="tok-kw">@</span> <span class="tok-kw">אפשרות</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">הגדל</span>, <span class="tok-kw">קצר</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">ארוך</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">בוליאני</span>, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"הדפס באותיות גדולות"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">אפשרות</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">ברכה</span>, <span class="tok-kw">קצר</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">ארוך</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">מחרוזת</span>, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"מילת ברכה"</span>, <span class="tok-kw">החלף_ריק</span> <span class="tok-op">=</span> <span class="tok-str">"שלום"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">אופרנד</span> { <span class="tok-kw">שאר</span> <span class="tok-op">=</span> <span class="tok-kw">אמת</span>, <span class="tok-kw">טיפוס</span> <span class="tok-op">=</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">שמות</span>, <span class="tok-kw">תיאור</span> <span class="tok-op">=</span> <span class="tok-str">"שמות לברך"</span> }
+<span class="tok-kw">ראשי</span> <span class="tok-kw">ארגומנטים</span> <span class="tok-id">פרמטרים</span> {
+    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span> <span class="tok-id">יעדים</span> <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> <span class="tok-id">פרמטרים</span>.<span class="tok-id">שמות</span>.<span class="tok-id">אורך</span>() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-id">פרמטרים</span>.<span class="tok-id">שמות</span> <span class="tok-kw">אחרת</span> [<span class="tok-str">"עולם"</span>]
+    <span class="tok-kw">עבור</span> <span class="tok-kw">מתוך</span> <span class="tok-id">יעדים</span> <span class="tok-kw">יהי</span> <span class="tok-id">נמען</span> {
+        <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">הודעה</span> <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(<span class="tok-id">פרמטרים</span>.<span class="tok-id">ברכה</span>, <span class="tok-id">נמען</span>)
+        <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">כאשר</span> <span class="tok-id">פרמטרים</span>.<span class="tok-id">הגדל</span> <span class="tok-kw">אז</span> <span class="tok-id">הודעה</span>.<span class="tok-id">לאותיות_גדולות</span>() <span class="tok-kw">אחרת</span> <span class="tok-id">הודעה</span>)
     }
 }</code></pre>
         </div>

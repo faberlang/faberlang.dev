@@ -192,17 +192,17 @@
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
-<span class="tok-kw">دالة</span> اقسم(<span class="tok-ty">i32</span> المقسوم, <span class="tok-ty">i32</span> المقسوم_عليه) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
-    <span class="tok-kw">إذا</span> المقسوم_عليه <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">"القسمة على صفر"</span>
-    <span class="tok-kw">أعد</span> المقسوم <span class="tok-op">/</span> المقسوم_عليه
+<span class="tok-kw">دالة</span> <span class="tok-id">اقسم</span>(<span class="tok-ty">i32</span> <span class="tok-id">المقسوم</span>, <span class="tok-ty">i32</span> <span class="tok-id">المقسوم_عليه</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">إذا</span> <span class="tok-id">المقسوم_عليه</span> <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">"القسمة على صفر"</span>
+    <span class="tok-kw">أعد</span> <span class="tok-id">المقسوم</span> <span class="tok-op">/</span> <span class="tok-id">المقسوم_عليه</span>
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> خارج_القسمة <span class="tok-op">←</span> اقسم(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> البديل <span class="tok-op">←</span> اقسم(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"خارج_القسمة = § · البديل = § · الأرضية = §\n"</span>(خارج_القسمة, البديل, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">خارج_القسمة</span> <span class="tok-op">←</span> <span class="tok-id">اقسم</span>(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">البديل</span> <span class="tok-op">←</span> <span class="tok-id">اقسم</span>(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"خارج_القسمة = § · البديل = § · الأرضية = §\n"</span>(<span class="tok-id">خارج_القسمة</span>, <span class="tok-id">البديل</span>, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -225,40 +225,40 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
 <span class="tok-kw">صنف</span> <span class="tok-ty">حدود</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> أدنى
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> أعلى
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">u32</span> عدد_الحصر <span class="tok-op">=</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">أدنى</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">أعلى</span>
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">u32</span> <span class="tok-id">عدد_الحصر</span> <span class="tok-op">=</span> <span class="tok-num">0</span>
 
-    <span class="tok-kw">دالة</span> احصر(<span class="tok-ty">i32</span> القيمة) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">إذا</span> القيمة <span class="tok-op">≺</span> <span class="tok-ty">ذات</span>.أدنى {
-            <span class="tok-ty">ذات</span>.عدد_الحصر <span class="tok-op">↑</span>
-            <span class="tok-kw">أعد</span> <span class="tok-ty">ذات</span>.أدنى
+    <span class="tok-kw">دالة</span> <span class="tok-id">احصر</span>(<span class="tok-ty">i32</span> <span class="tok-id">القيمة</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+        <span class="tok-kw">إذا</span> <span class="tok-id">القيمة</span> <span class="tok-op">≺</span> <span class="tok-ty">ذات</span>.<span class="tok-id">أدنى</span> {
+            <span class="tok-ty">ذات</span>.<span class="tok-id">عدد_الحصر</span> <span class="tok-op">↑</span>
+            <span class="tok-kw">أعد</span> <span class="tok-ty">ذات</span>.<span class="tok-id">أدنى</span>
         }
-        <span class="tok-kw">إذا</span> القيمة <span class="tok-op">≻</span> <span class="tok-ty">ذات</span>.أعلى {
-            <span class="tok-ty">ذات</span>.عدد_الحصر <span class="tok-op">↑</span>
-            <span class="tok-kw">أعد</span> <span class="tok-ty">ذات</span>.أعلى
+        <span class="tok-kw">إذا</span> <span class="tok-id">القيمة</span> <span class="tok-op">≻</span> <span class="tok-ty">ذات</span>.<span class="tok-id">أعلى</span> {
+            <span class="tok-ty">ذات</span>.<span class="tok-id">عدد_الحصر</span> <span class="tok-op">↑</span>
+            <span class="tok-kw">أعد</span> <span class="tok-ty">ذات</span>.<span class="tok-id">أعلى</span>
         }
-        <span class="tok-kw">أعد</span> القيمة
+        <span class="tok-kw">أعد</span> <span class="tok-id">القيمة</span>
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
 <span class="tok-kw">مختبر</span> <span class="tok-str">"الحدود ودوال القوائم"</span> {
     <span class="tok-kw">اختبر</span> <span class="tok-str">"يحصر القيم ويتتبع مرات الخروج عن النطاق"</span> {
-        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">حدود</span> نافذة <span class="tok-op">←</span> <span class="tok-ty">حدود</span> { أدنى <span class="tok-op">←</span> <span class="tok-num">0</span>, أعلى <span class="tok-op">←</span> <span class="tok-num">10</span> }
-        <span class="tok-kw">أكد</span> نافذة.احصر(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">أكد</span> نافذة.احصر(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
-        <span class="tok-kw">أكد</span> نافذة.احصر(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
-        <span class="tok-kw">أكد</span> نافذة.عدد_الحصر <span class="tok-op">≡</span> <span class="tok-num">2</span>
-        نافذة.عدد_الحصر <span class="tok-op">←</span> <span class="tok-num">0</span>
-        <span class="tok-kw">أكد</span> نافذة.عدد_الحصر <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">حدود</span> <span class="tok-id">نافذة</span> <span class="tok-op">←</span> <span class="tok-ty">حدود</span> { <span class="tok-id">أدنى</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-id">أعلى</span> <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">أكد</span> <span class="tok-id">نافذة</span>.<span class="tok-id">احصر</span>(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">نافذة</span>.<span class="tok-id">احصر</span>(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">نافذة</span>.<span class="tok-id">احصر</span>(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">نافذة</span>.<span class="tok-id">عدد_الحصر</span> <span class="tok-op">≡</span> <span class="tok-num">2</span>
+        <span class="tok-id">نافذة</span>.<span class="tok-id">عدد_الحصر</span> <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">نافذة</span>.<span class="tok-id">عدد_الحصر</span> <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
     <span class="tok-kw">اختبر</span> <span class="tok-str">"يرتب قائمة قابلة للتغيير ويحسب مجموعها"</span> {
-        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> درجات <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
-        درجات.ألحق(<span class="tok-num">1</span>)
-        <span class="tok-kw">أكد</span> درجات.طول() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">أكد</span> درجات.مرتب().<span class="tok-kw">المجموع</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> <span class="tok-id">درجات</span> <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        <span class="tok-id">درجات</span>.<span class="tok-id">ألحق</span>(<span class="tok-num">1</span>)
+        <span class="tok-kw">أكد</span> <span class="tok-id">درجات</span>.<span class="tok-id">طول</span>() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">درجات</span>.<span class="tok-id">مرتب</span>().<span class="tok-kw">المجموع</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -286,21 +286,21 @@ SPDX-License-Identifier: MIT
 يحسب الدالة $\operatorname{ضاعف}(ن) = ن + ن$ ويثبت تكافؤها مع $2ن$.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
-<span class="tok-kw">دالة</span> ضاعف(<span class="tok-ty">i32</span> ن) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">أعد</span> ن <span class="tok-op">+</span> ن
+<span class="tok-kw">دالة</span> <span class="tok-id">ضاعف</span>(<span class="tok-ty">i32</span> <span class="tok-id">ن</span>) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+    <span class="tok-kw">أعد</span> <span class="tok-id">ن</span> <span class="tok-op">+</span> <span class="tok-id">ن</span>
 }
 
 <span class="tok-kw">بداية</span> {
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(ضاعف(<span class="tok-num">21</span>))
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-id">ضاعف</span>(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
 <span class="tok-kw">مختبر</span> <span class="tok-str">"ضاعف"</span> {
     <span class="tok-kw">اختبر</span> <span class="tok-str">"يضاعف عددًا صحيحًا"</span> {
-        <span class="tok-kw">أكد</span> ضاعف(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
+        <span class="tok-kw">أكد</span> <span class="tok-id">ضاعف</span>(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
 
@@ -308,21 +308,21 @@ SPDX-License-Identifier: MIT
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> ضاعف ((<span class="tok-kw">ن</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> ن ن))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> <span class="tok-id">ضاعف</span> ((<span class="tok-kw">ن</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> <span class="tok-id">ن</span> <span class="tok-id">ن</span>))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> ضاعف (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> <span class="tok-id">ضاعف</span> (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
 (<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"ضاعف"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
-<span class="tok-kw">def</span> ضاعف (ن : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
-  ن + ن
+<span class="tok-kw">def</span> <span class="tok-id">ضاعف</span> (<span class="tok-id">ن</span> : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
+  <span class="tok-id">ن</span> + <span class="tok-id">ن</span>
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> ضاعف_يساوي_ضعفين (ن : <span class="tok-ty">Int</span>) : ضاعف ن = 2 * ن := <span class="tok-kw">by</span>
-  <span class="tok-kw">unfold</span> ضاعف
+<span class="tok-kw">theorem</span> <span class="tok-id">ضاعف_يساوي_ضعفين</span> (<span class="tok-id">ن</span> : <span class="tok-ty">Int</span>) : <span class="tok-id">ضاعف</span> <span class="tok-id">ن</span> = 2 * <span class="tok-id">ن</span> := <span class="tok-kw">by</span>
+  <span class="tok-kw">unfold</span> <span class="tok-id">ضاعف</span>
   <span class="tok-kw">omega</span></code></pre>
       </div>
     </section>
@@ -343,41 +343,41 @@ SPDX-License-Identifier: MIT
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
 <span class="tok-kw">بداية</span> {
     <span class="tok-cm"># الثابت الدقيق π، ومتطابقة أويلر مع العدد المركب `ⅈ`، والدوال المثلثية البادئة، والمساواة التقريبية `≈`.</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">cf64</span> أويلر <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> صحة_أويلر <span class="tok-op">←</span> أويلر.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> صحة_المثلثات <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">cf64</span> <span class="tok-id">أويلر</span> <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">صحة_أويلر</span> <span class="tok-op">←</span> <span class="tok-id">أويلر</span>.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">صحة_المثلثات</span> <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># الجذور (`√`، `∛`)، القسمة الحقيقية (`÷`)، الحصر المباشر (`⊔` للأقصى، `⊓` للأدنى)،</span>
     <span class="tok-cm"># وأقواس التقريب (`⌊س⌋` للأرضية، `⌈س⌉` للسقف، `⌊س⌉` لأقرب زوجي).</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> وتر <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> جذر_تكعيبي <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> نصف <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> محصور <span class="tok-op">←</span> نصف <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> أرضية <span class="tok-op">←</span> <span class="tok-op">⌊</span>نصف<span class="tok-op">⌋</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> سقف <span class="tok-op">←</span> <span class="tok-op">⌈</span>نصف<span class="tok-op">⌉</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> أقرب <span class="tok-op">←</span> <span class="tok-op">⌊</span>نصف<span class="tok-op">⌉</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">وتر</span> <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">جذر_تكعيبي</span> <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">نصف</span> <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">محصور</span> <span class="tok-op">←</span> <span class="tok-id">نصف</span> <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">أرضية</span> <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-id">نصف</span><span class="tok-op">⌋</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">سقف</span> <span class="tok-op">←</span> <span class="tok-op">⌈</span><span class="tok-id">نصف</span><span class="tok-op">⌉</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">أقرب</span> <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-id">نصف</span><span class="tok-op">⌉</span>
 
     <span class="tok-cm"># رموز الاختزال الرياضية: المجموع (`∑`)، حاصل الضرب (`∏`)،</span>
     <span class="tok-cm"># المكمّم الشامل (`∀`)، والمكمّم الوجودي (`∃`).</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> مجموع_مربعات <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> ك <span class="tok-op">∴</span> ك <span class="tok-op">*</span> ك
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> مضروب_خمسة <span class="tok-op">←</span> <span class="tok-kw">اختزل</span> <span class="tok-kw">عبر</span> <span class="tok-kw">حاصل_الضرب</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> الكل_موجب <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> ك <span class="tok-op">∴</span> ك <span class="tok-op">*</span> ك <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> يحوي_ستة_عشر <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> ك <span class="tok-op">∴</span> ك <span class="tok-op">*</span> ك <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> <span class="tok-id">مجموع_مربعات</span> <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> <span class="tok-id">ك</span> <span class="tok-op">∴</span> <span class="tok-id">ك</span> <span class="tok-op">*</span> <span class="tok-id">ك</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> <span class="tok-id">مضروب_خمسة</span> <span class="tok-op">←</span> <span class="tok-kw">اختزل</span> <span class="tok-kw">عبر</span> <span class="tok-kw">حاصل_الضرب</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">الكل_موجب</span> <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> <span class="tok-id">ك</span> <span class="tok-op">∴</span> <span class="tok-id">ك</span> <span class="tok-op">*</span> <span class="tok-id">ك</span> <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">يحوي_ستة_عشر</span> <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> <span class="tok-id">ك</span> <span class="tok-op">∴</span> <span class="tok-id">ك</span> <span class="tok-op">*</span> <span class="tok-id">ك</span> <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># الجبر الخطي (`⋅` ضرب المصفوفات، `⊺` المنقول، `⊙` هادامار)، المقارنة الشاملة (`⊑`)،</span>
     <span class="tok-cm"># والانتماء للمجال (`∈`)، واحتواء المجالات (`⊂`).</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] مصفوفة_أ <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] غرام <span class="tok-op">←</span> مصفوفة_أ <span class="tok-op">⋅</span> مصفوفة_أ <span class="tok-op">⊺</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] مربع <span class="tok-op">←</span> مصفوفة_أ <span class="tok-op">⊙</span> مصفوفة_أ
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> شبكة <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> غرام <span class="tok-kw">و</span> مربع <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> إجمالي <span class="tok-op">←</span> أرضية <span class="tok-op">+</span> سقف <span class="tok-op">+</span> أقرب
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> ضمن_المجال <span class="tok-op">←</span> إجمالي <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">و</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">مصفوفة_أ</span> <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">غرام</span> <span class="tok-op">←</span> <span class="tok-id">مصفوفة_أ</span> <span class="tok-op">⋅</span> <span class="tok-id">مصفوفة_أ</span> <span class="tok-op">⊺</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] <span class="tok-id">مربع</span> <span class="tok-op">←</span> <span class="tok-id">مصفوفة_أ</span> <span class="tok-op">⊙</span> <span class="tok-id">مصفوفة_أ</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">شبكة</span> <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> <span class="tok-id">غرام</span> <span class="tok-kw">و</span> <span class="tok-id">مربع</span> <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-id">إجمالي</span> <span class="tok-op">←</span> <span class="tok-id">أرضية</span> <span class="tok-op">+</span> <span class="tok-id">سقف</span> <span class="tok-op">+</span> <span class="tok-id">أقرب</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">ضمن_المجال</span> <span class="tok-op">←</span> <span class="tok-id">إجمالي</span> <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">و</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"أويلر=§ · مثلثات=§ · وتر=§ · تكعيبي=§ · حصر=§ · ∑ك²=§ · 5!=§ · ∀=§ · ∃=§ · شبكة=§ · مجال=§\n"</span>(صحة_أويلر, صحة_المثلثات, وتر, جذر_تكعيبي, محصور, مجموع_مربعات, مضروب_خمسة, الكل_موجب, يحوي_ستة_عشر, شبكة, ضمن_المجال)
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"أويلر=§ · مثلثات=§ · وتر=§ · تكعيبي=§ · حصر=§ · ∑ك²=§ · 5!=§ · ∀=§ · ∃=§ · شبكة=§ · مجال=§\n"</span>(<span class="tok-id">صحة_أويلر</span>, <span class="tok-id">صحة_المثلثات</span>, <span class="tok-id">وتر</span>, <span class="tok-id">جذر_تكعيبي</span>, <span class="tok-id">محصور</span>, <span class="tok-id">مجموع_مربعات</span>, <span class="tok-id">مضروب_خمسة</span>, <span class="tok-id">الكل_موجب</span>, <span class="tok-id">يحوي_ستة_عشر</span>, <span class="tok-id">شبكة</span>, <span class="tok-id">ضمن_المجال</span>)
 }</code></pre>
       </div>
     </section>
@@ -398,30 +398,30 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
 <span class="tok-kw">بداية</span> {
     <span class="tok-cm"># حساب وسيط دقيق: تُطبّق سياسات الفيض مرة واحدة عند التخزين في الوجهة.</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> أول <span class="tok-op">←</span> <span class="tok-num">90</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> ثان <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> محصور <span class="tok-op">←</span> أول <span class="tok-op">+</span> ثان
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> نصف_مفتوح <span class="tok-op">←</span> أول <span class="tok-op">+</span> ثان
-    <span class="tok-kw">ليكن</span> <span class="tok-kw">حلقة</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ملتف <span class="tok-op">←</span> أول <span class="tok-op">+</span> ثان <span class="tok-op">+</span> <span class="tok-num">200</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">دقيق</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> مدقق <span class="tok-op">↤</span> أول <span class="tok-op">+</span> ثان <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> <span class="tok-id">أول</span> <span class="tok-op">←</span> <span class="tok-num">90</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> <span class="tok-id">ثان</span> <span class="tok-op">←</span> <span class="tok-num">40</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">محصور</span> <span class="tok-op">←</span> <span class="tok-id">أول</span> <span class="tok-op">+</span> <span class="tok-id">ثان</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">نصف_مفتوح</span> <span class="tok-op">←</span> <span class="tok-id">أول</span> <span class="tok-op">+</span> <span class="tok-id">ثان</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">حلقة</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">ملتف</span> <span class="tok-op">←</span> <span class="tok-id">أول</span> <span class="tok-op">+</span> <span class="tok-id">ثان</span> <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">دقيق</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> <span class="tok-id">مدقق</span> <span class="tok-op">↤</span> <span class="tok-id">أول</span> <span class="tok-op">+</span> <span class="tok-id">ثان</span> <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># تحصر الأعداد العشرية ذات المجال القيم داخل [أدنى، أعلى] (بما فيها `0.0 … ∞`) وتصنّف ∞ وNaN.</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> احتمال <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> غير_سالب <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> قيمة_وحدة <span class="tok-op">←</span> احتمال
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> موجب_لانهاية <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> ليس_رقما <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> معيار_عشري <span class="tok-op">←</span> قيمة_وحدة.محدود() <span class="tok-kw">و</span> موجب_لانهاية.لانهائي() <span class="tok-kw">و</span> ليس_رقما.nan()
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> <span class="tok-id">احتمال</span> <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> <span class="tok-id">غير_سالب</span> <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">قيمة_وحدة</span> <span class="tok-op">←</span> <span class="tok-id">احتمال</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">موجب_لانهاية</span> <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-id">ليس_رقما</span> <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> <span class="tok-id">معيار_عشري</span> <span class="tok-op">←</span> <span class="tok-id">قيمة_وحدة</span>.<span class="tok-id">محدود</span>() <span class="tok-kw">و</span> <span class="tok-id">موجب_لانهاية</span>.<span class="tok-id">لانهائي</span>() <span class="tok-kw">و</span> <span class="tok-id">ليس_رقما</span>.nan()
 
     <span class="tok-cm"># النوع الصحيح غير المحدود `inf` اختياريًا (دون فيض صامت)؛ والتضييق مجددًا عبر `↦` مع `⊥`.</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">inf</span> ضخم <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u64</span> مضيق <span class="tok-op">←</span> ضخم <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">inf</span> <span class="tok-id">ضخم</span> <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u64</span> <span class="tok-id">مضيق</span> <span class="tok-op">←</span> <span class="tok-id">ضخم</span> <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"محصور=§ · نصف_مفتوح=§ · ملتف=§ · مدقق=§ · احتمال=§ · غير_سالب=§ · معيار=§ · ضخم=§ · مضيق=§\n"</span>(محصور, نصف_مفتوح, ملتف, مدقق, احتمال, غير_سالب, معيار_عشري, ضخم, مضيق)
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"محصور=§ · نصف_مفتوح=§ · ملتف=§ · مدقق=§ · احتمال=§ · غير_سالب=§ · معيار=§ · ضخم=§ · مضيق=§\n"</span>(<span class="tok-id">محصور</span>, <span class="tok-id">نصف_مفتوح</span>, <span class="tok-id">ملتف</span>, <span class="tok-id">مدقق</span>, <span class="tok-id">احتمال</span>, <span class="tok-id">غير_سالب</span>, <span class="tok-id">معيار_عشري</span>, <span class="tok-id">ضخم</span>, <span class="tok-id">مضيق</span>)
 }</code></pre>
       </div>
     </section>
@@ -449,35 +449,35 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
 <span class="tok-cm"># النوع `tf32[4]` اختصار لـ `tensor&lt;f32, [4]&gt;` — موتر من 4 عناصر بنمط float32.</span>
 <span class="tok-cm"># تحسب هذه النواة `max(مقياس * مدخل[فهرس] + انحياز[فهرس], 0)` عبر مسارات متوازية،</span>
 <span class="tok-cm"># وتستهدف خيوط CPU أو Apple Metal أو NVIDIA CUDA من نفس الشيفرة.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
-<span class="tok-kw">نواة</span> تفعيل_خطي(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] مدخل, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] انحياز, <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ناتج, <span class="tok-ty">f32</span> مقياس) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
-    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> مدخل <span class="tok-kw">عند</span> [فهرس] <span class="tok-kw">خيط</span> lane <span class="tok-kw">ليكن</span> عنصر {
-        <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> خطي <span class="tok-op">←</span> مقياس <span class="tok-op">*</span> عنصر <span class="tok-op">+</span> انحياز[فهرس]
-        ناتج[فهرس] <span class="tok-op">←</span> <span class="tok-kw">عندما</span> خطي <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">إذن</span> خطي <span class="tok-kw">وإلا</span> <span class="tok-num">0.0</span>
+<span class="tok-kw">نواة</span> <span class="tok-id">تفعيل_خطي</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">مدخل</span>, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">انحياز</span>, <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">ناتج</span>, <span class="tok-ty">f32</span> <span class="tok-id">مقياس</span>) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
+    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> <span class="tok-id">مدخل</span> <span class="tok-kw">عند</span> [<span class="tok-id">فهرس</span>] <span class="tok-kw">خيط</span> lane <span class="tok-kw">ليكن</span> <span class="tok-id">عنصر</span> {
+        <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> <span class="tok-id">خطي</span> <span class="tok-op">←</span> <span class="tok-id">مقياس</span> <span class="tok-op">*</span> <span class="tok-id">عنصر</span> <span class="tok-op">+</span> <span class="tok-id">انحياز</span>[<span class="tok-id">فهرس</span>]
+        <span class="tok-id">ناتج</span>[<span class="tok-id">فهرس</span>] <span class="tok-op">←</span> <span class="tok-kw">عندما</span> <span class="tok-id">خطي</span> <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">إذن</span> <span class="tok-id">خطي</span> <span class="tok-kw">وإلا</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># تضمن الصفتان `نقي سكوني` انعدام الآثار الجانبية وعدم حجز أي ذاكرة كومة.</span>
 <span class="tok-cm"># الدوال المجهولة لا تلتقط متغيرات افتراضيًا؛ ويطوي رمز الجمع `∑` الموتر مباشرة.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
-<span class="tok-kw">دالة</span> طاقة_تربيعية(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] قيم) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">ليكن</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> تربيع <span class="tok-op">←</span> <span class="tok-kw">دالة</span> (<span class="tok-ty">f32</span> س) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> س <span class="tok-op">*</span> س
-    <span class="tok-kw">أعد</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> قيم <span class="tok-kw">ليكن</span> س <span class="tok-op">∴</span> تربيع(س)
+<span class="tok-kw">دالة</span> <span class="tok-id">طاقة_تربيعية</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">قيم</span>) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
+    <span class="tok-kw">ليكن</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-id">تربيع</span> <span class="tok-op">←</span> <span class="tok-kw">دالة</span> (<span class="tok-ty">f32</span> <span class="tok-id">س</span>) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> <span class="tok-id">س</span> <span class="tok-op">*</span> <span class="tok-id">س</span>
+    <span class="tok-kw">أعد</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> <span class="tok-id">قيم</span> <span class="tok-kw">ليكن</span> <span class="tok-id">س</span> <span class="tok-op">∴</span> <span class="tok-id">تربيع</span>(<span class="tok-id">س</span>)
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] مدخل <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] انحياز <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ناتج <span class="tok-op">←</span> <span class="tok-kw">فارغ</span>
-    تفعيل_خطي(مدخل, انحياز, <span class="tok-kw">قابل_للتغيير</span> ناتج, <span class="tok-num">2.0</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">مدخل</span> <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">انحياز</span> <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] <span class="tok-id">ناتج</span> <span class="tok-op">←</span> <span class="tok-kw">فارغ</span>
+    <span class="tok-id">تفعيل_خطي</span>(<span class="tok-id">مدخل</span>, <span class="tok-id">انحياز</span>, <span class="tok-kw">قابل_للتغيير</span> <span class="tok-id">ناتج</span>, <span class="tok-num">2.0</span>)
 
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> طاقة <span class="tok-op">←</span> طاقة_تربيعية(ناتج)
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"التفعيلات = § · الطاقة = §\n"</span>(ناتج.flatten(), طاقة)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> <span class="tok-id">طاقة</span> <span class="tok-op">←</span> <span class="tok-id">طاقة_تربيعية</span>(<span class="tok-id">ناتج</span>)
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"التفعيلات = § · الطاقة = §\n"</span>(<span class="tok-id">ناتج</span>.flatten(), <span class="tok-id">طاقة</span>)
 }</code></pre>
         </div>
       </div>
@@ -497,42 +497,42 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 <span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># العقود `@ Vertex` و`@ Fragment` و`@ Position` معرّفة داخل مكتبة</span>
 <span class="tok-cm"># `@faberlang/triga:shader`: يحوّل `faber emit -t wgsl-text` المرحلتين إلى WGSL،</span>
 <span class="tok-cm"># بينما تستدعي `بداية` مرحلة التظليل نفسها مباشرة على معالج المضيف.</span>
-<span class="tok-kw">صنف</span> رأس_مضاء {
+<span class="tok-kw">صنف</span> <span class="tok-id">رأس_مضاء</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] قص
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] عمودي
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] لون
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] <span class="tok-id">قص</span>
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">عمودي</span>
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">لون</span>
 }
 
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">دالة</span> مظلل_الرأس(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] موضع, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] عمودي, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] لون) <span class="tok-op">→</span> رأس_مضاء {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] قص <span class="tok-op">↤</span> [موضع[<span class="tok-num">0</span>], موضع[<span class="tok-num">1</span>], موضع[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">أعد</span> رأس_مضاء { قص <span class="tok-op">←</span> قص, عمودي <span class="tok-op">←</span> عمودي, لون <span class="tok-op">←</span> لون }
+<span class="tok-kw">دالة</span> <span class="tok-id">مظلل_الرأس</span>(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">موضع</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">عمودي</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">لون</span>) <span class="tok-op">→</span> <span class="tok-id">رأس_مضاء</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] <span class="tok-id">قص</span> <span class="tok-op">↤</span> [<span class="tok-id">موضع</span>[<span class="tok-num">0</span>], <span class="tok-id">موضع</span>[<span class="tok-num">1</span>], <span class="tok-id">موضع</span>[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
+    <span class="tok-kw">أعد</span> <span class="tok-id">رأس_مضاء</span> { <span class="tok-id">قص</span> <span class="tok-op">←</span> <span class="tok-id">قص</span>, <span class="tok-id">عمودي</span> <span class="tok-op">←</span> <span class="tok-id">عمودي</span>, <span class="tok-id">لون</span> <span class="tok-op">←</span> <span class="tok-id">لون</span> }
 }
 
 <span class="tok-kw">@</span> <span class="tok-kw">عام</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
-<span class="tok-kw">دالة</span> مظلل_لامبرت(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] عمودي, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] لون) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ضوء <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+<span class="tok-kw">دالة</span> <span class="tok-id">مظلل_لامبرت</span>(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">عمودي</span>, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">لون</span>) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">ضوء</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># العامل `⋅` هو الضرب النقطي المدمج للمتجهات؛ نحصر الإضاءة المنتشرة ضمن [0، 1].</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> منتشر <span class="tok-op">←</span> (عمودي <span class="tok-op">⋅</span> ضوء).<span class="tok-kw">الأقصى</span>(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> إضاءة <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> منتشر
-    <span class="tok-kw">أعد</span> [لون[<span class="tok-num">0</span>] <span class="tok-op">*</span> إضاءة, لون[<span class="tok-num">1</span>] <span class="tok-op">*</span> إضاءة, لون[<span class="tok-num">2</span>] <span class="tok-op">*</span> إضاءة, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">متجه</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> <span class="tok-id">منتشر</span> <span class="tok-op">←</span> (<span class="tok-id">عمودي</span> <span class="tok-op">⋅</span> <span class="tok-id">ضوء</span>).<span class="tok-kw">الأقصى</span>(<span class="tok-num">0.0</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> <span class="tok-id">إضاءة</span> <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> <span class="tok-id">منتشر</span>
+    <span class="tok-kw">أعد</span> [<span class="tok-id">لون</span>[<span class="tok-num">0</span>] <span class="tok-op">*</span> <span class="tok-id">إضاءة</span>, <span class="tok-id">لون</span>[<span class="tok-num">1</span>] <span class="tok-op">*</span> <span class="tok-id">إضاءة</span>, <span class="tok-id">لون</span>[<span class="tok-num">2</span>] <span class="tok-op">*</span> <span class="tok-id">إضاءة</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">متجه</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] أبيض <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] مواجه <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] مبتعد <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"مواجه = § · مبتعد = §\n"</span>(مظلل_لامبرت(مواجه, أبيض), مظلل_لامبرت(مبتعد, أبيض))
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">أبيض</span> <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">مواجه</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] <span class="tok-id">مبتعد</span> <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"مواجه = § · مبتعد = §\n"</span>(<span class="tok-id">مظلل_لامبرت</span>(<span class="tok-id">مواجه</span>, <span class="tok-id">أبيض</span>), <span class="tok-id">مظلل_لامبرت</span>(<span class="tok-id">مبتعد</span>, <span class="tok-id">أبيض</span>))
 }</code></pre>
         </div>
       </div>
@@ -552,41 +552,41 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">ليكن</span> محلل_جسون
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">ليكن</span> عامل
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">ليكن</span> صفحة_ويب
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">محلل_جسون</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">عامل</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">صفحة_ويب</span>
 
 <span class="tok-cm"># يولّد التعليق `@ جسون` ترميز وفك ترميز JSON منمّطًا؛ وتربط تعليقات الحقول أسماء الشبكة.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">جسون</span>
-<span class="tok-kw">صنف</span> حمولة_ملاحظة {
+<span class="tok-kw">صنف</span> <span class="tok-id">حمولة_ملاحظة</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">جسون</span> { <span class="tok-kw">اسم</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">نص</span> عنوان
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">نص</span> <span class="tok-id">عنوان</span>
 }
 
-<span class="tok-kw">دالة</span> ارسم_بطاقة(<span class="tok-ty">نص</span> عنوان) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
+<span class="tok-kw">دالة</span> <span class="tok-id">ارسم_بطاقة</span>(<span class="tok-ty">نص</span> <span class="tok-id">عنوان</span>) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
     <span class="tok-cm"># تبني `صفحة_ويب` أشجار HTML منمّطة وتُهرّب النص بأمان تلقائيًا.</span>
-    <span class="tok-kw">ليكن</span> صفحة_ويب.View محتوى <span class="tok-op">←</span> صفحة_ويب.node(<span class="tok-str">"article"</span>, [صفحة_ويب.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [صفحة_ويب.node(<span class="tok-str">"h1"</span>, [], [صفحة_ويب.text_view(عنوان)])])
-    <span class="tok-kw">ليكن</span> صفحة_ويب.Document مستند <span class="tok-op">←</span> صفحة_ويب.document(<span class="tok-str">"ar"</span>, [], [], [محتوى])
-    <span class="tok-kw">أعد</span> صفحة_ويب.html_document(مستند) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-id">صفحة_ويب</span>.View <span class="tok-id">محتوى</span> <span class="tok-op">←</span> <span class="tok-id">صفحة_ويب</span>.node(<span class="tok-str">"article"</span>, [<span class="tok-id">صفحة_ويب</span>.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [<span class="tok-id">صفحة_ويب</span>.node(<span class="tok-str">"h1"</span>, [], [<span class="tok-id">صفحة_ويب</span>.text_view(<span class="tok-id">عنوان</span>)])])
+    <span class="tok-kw">ليكن</span> <span class="tok-id">صفحة_ويب</span>.Document <span class="tok-id">مستند</span> <span class="tok-op">←</span> <span class="tok-id">صفحة_ويب</span>.document(<span class="tok-str">"ar"</span>, [], [], [<span class="tok-id">محتوى</span>])
+    <span class="tok-kw">أعد</span> <span class="tok-id">صفحة_ويب</span>.html_document(<span class="tok-id">مستند</span>) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># تعلن `أجب` معالج مسار لـ Cloudflare Worker يُترجم مباشرة إلى WebAssembly.</span>
-<span class="tok-kw">أجب</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">نص</span> مسار_خام) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> مسار_الطلب <span class="tok-op">←</span> <span class="tok-kw">عندما</span> مسار_خام.طول() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> مسار_خام <span class="tok-kw">وإلا</span> عامل.req_path()
+<span class="tok-kw">أجب</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">نص</span> <span class="tok-id">مسار_خام</span>) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> <span class="tok-id">مسار_الطلب</span> <span class="tok-op">←</span> <span class="tok-kw">عندما</span> <span class="tok-id">مسار_خام</span>.<span class="tok-id">طول</span>() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-id">مسار_خام</span> <span class="tok-kw">وإلا</span> <span class="tok-id">عامل</span>.req_path()
 
-    <span class="tok-kw">إذا</span> عامل.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">و</span> مسار_الطلب <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
+    <span class="tok-kw">إذا</span> <span class="tok-id">عامل</span>.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">و</span> <span class="tok-id">مسار_الطلب</span> <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">افعل</span> {
-            <span class="tok-kw">ليكن</span> <span class="tok-kw">جسون</span> محلل <span class="tok-op">←</span> محلل_جسون.parse(عامل.req_body())
-            <span class="tok-kw">ليكن</span> حمولة_ملاحظة ملاحظة <span class="tok-op">←</span> محلل <span class="tok-op">↦</span> حمولة_ملاحظة
-            عامل.respond_html(<span class="tok-num">200</span>, ارسم_بطاقة(ملاحظة.عنوان))
+            <span class="tok-kw">ليكن</span> <span class="tok-kw">جسون</span> <span class="tok-id">محلل</span> <span class="tok-op">←</span> <span class="tok-id">محلل_جسون</span>.parse(<span class="tok-id">عامل</span>.req_body())
+            <span class="tok-kw">ليكن</span> <span class="tok-id">حمولة_ملاحظة</span> <span class="tok-id">ملاحظة</span> <span class="tok-op">←</span> <span class="tok-id">محلل</span> <span class="tok-op">↦</span> <span class="tok-id">حمولة_ملاحظة</span>
+            <span class="tok-id">عامل</span>.respond_html(<span class="tok-num">200</span>, <span class="tok-id">ارسم_بطاقة</span>(<span class="tok-id">ملاحظة</span>.<span class="tok-id">عنوان</span>))
         }
-        <span class="tok-kw">التقط</span> عطل {
-            عامل.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
+        <span class="tok-kw">التقط</span> <span class="tok-id">عطل</span> {
+            <span class="tok-id">عامل</span>.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">أعد</span>
     }
 
-    عامل.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"غير موجود: §"</span>(مسار_الطلب))
+    <span class="tok-id">عامل</span>.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"غير موجود: §"</span>(<span class="tok-id">مسار_الطلب</span>))
 }
 
 <span class="tok-kw">بداية</span> {
@@ -609,47 +609,47 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">ليكن</span> تشفير
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">تشفير</span>
 
 <span class="tok-kw">صنف</span> <span class="tok-ty">ترويسة_إطار</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> رقم_سحري
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] أعلام
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> أولوية
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> <span class="tok-id">رقم_سحري</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] <span class="tok-id">أعلام</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">أولوية</span>
 }
 
 <span class="tok-cm"># تحليل ترويسة ثنائية بترتيب بايتات كبير: يفك `عبر be` ترتيب الشبكة،</span>
 <span class="tok-cm"># ويخزّن `كلمات[1]` 32 بتًا خامًا للأعلام، بينما يحصر `مشبع&lt;u8&gt;` الفيض عند التخزين.</span>
-<span class="tok-kw">دالة</span> حلل_الترويسة(<span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> إطار) <span class="tok-op">→</span> <span class="tok-ty">ترويسة_إطار</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
-    <span class="tok-kw">إذا</span> إطار.طول() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">"إطار مبتور"</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> رقم_سحري <span class="tok-op">←</span> إطار.شريحة(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] أعلام <span class="tok-op">←</span> (إطار.شريحة(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> أولوية <span class="tok-op">↤</span> (إطار[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
-    <span class="tok-kw">أعد</span> <span class="tok-ty">ترويسة_إطار</span> { رقم_سحري <span class="tok-op">←</span> رقم_سحري, أعلام <span class="tok-op">←</span> أعلام, أولوية <span class="tok-op">←</span> أولوية }
+<span class="tok-kw">دالة</span> <span class="tok-id">حلل_الترويسة</span>(<span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">إطار</span>) <span class="tok-op">→</span> <span class="tok-ty">ترويسة_إطار</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">إذا</span> <span class="tok-id">إطار</span>.<span class="tok-id">طول</span>() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">"إطار مبتور"</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> <span class="tok-id">رقم_سحري</span> <span class="tok-op">←</span> <span class="tok-id">إطار</span>.<span class="tok-id">شريحة</span>(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] <span class="tok-id">أعلام</span> <span class="tok-op">←</span> (<span class="tok-id">إطار</span>.<span class="tok-id">شريحة</span>(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> <span class="tok-id">أولوية</span> <span class="tok-op">↤</span> (<span class="tok-id">إطار</span>[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">أعد</span> <span class="tok-ty">ترويسة_إطار</span> { <span class="tok-id">رقم_سحري</span> <span class="tok-op">←</span> <span class="tok-id">رقم_سحري</span>, <span class="tok-id">أعلام</span> <span class="tok-op">←</span> <span class="tok-id">أعلام</span>, <span class="tok-id">أولوية</span> <span class="tok-op">←</span> <span class="tok-id">أولوية</span> }
 }
 
 <span class="tok-cm"># مسار محادثة منمّط: يرسل المستدعون بايتات خامًا ويتلقون ملخصًا منسقًا.</span>
-<span class="tok-kw">أجب</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> خام) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">ترويسة_إطار</span> ترويسة <span class="tok-op">←</span> حلل_الترويسة(خام) <span class="tok-op">⊥</span> <span class="tok-ty">ترويسة_إطار</span> { رقم_سحري <span class="tok-op">←</span> <span class="tok-num">0</span>, أعلام <span class="tok-op">←</span> <span class="tok-num">0</span>, أولوية <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">أعد</span> <span class="tok-str">"سحري=§ · أعلام=§ · أولوية=§"</span>(ترويسة.رقم_سحري, ترويسة.أعلام <span class="tok-op">↦</span> <span class="tok-ty">أسكي</span>[<span class="tok-num">8</span>] <span class="tok-kw">عبر</span> <span class="tok-kw">ست_عشري</span>, ترويسة.أولوية)
+<span class="tok-kw">أجب</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">خام</span>) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">ترويسة_إطار</span> <span class="tok-id">ترويسة</span> <span class="tok-op">←</span> <span class="tok-id">حلل_الترويسة</span>(<span class="tok-id">خام</span>) <span class="tok-op">⊥</span> <span class="tok-ty">ترويسة_إطار</span> { <span class="tok-id">رقم_سحري</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-id">أعلام</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-id">أولوية</span> <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">أعد</span> <span class="tok-str">"سحري=§ · أعلام=§ · أولوية=§"</span>(<span class="tok-id">ترويسة</span>.<span class="tok-id">رقم_سحري</span>, <span class="tok-id">ترويسة</span>.<span class="tok-id">أعلام</span> <span class="tok-op">↦</span> <span class="tok-ty">أسكي</span>[<span class="tok-num">8</span>] <span class="tok-kw">عبر</span> <span class="tok-kw">ست_عشري</span>, <span class="tok-id">ترويسة</span>.<span class="tok-id">أولوية</span>)
 }
 
 <span class="tok-kw">بداية</span> {
     <span class="tok-cm"># حجز مخزن محاذٍ لصفحة 4 كيلوبايت (`صفحات[1]` = 32 كتلة من `كلمات[32]`).</span>
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">كلمات</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> كتل <span class="tok-op">←</span> []
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">كلمات</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> <span class="tok-id">كتل</span> <span class="tok-op">←</span> []
     <span class="tok-kw">كرر</span> <span class="tok-kw">قبل</span> <span class="tok-num">32</span> {
-        كتل.ألحق(<span class="tok-num">0</span>)
+        <span class="tok-id">كتل</span>.<span class="tok-id">ألحق</span>(<span class="tok-num">0</span>)
     }
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">صفحات</span>[<span class="tok-num">1</span>] صفحة_ذاكرة <span class="tok-op">↤</span> كتل
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">b32</span> الكلمة_الأولى <span class="tok-op">←</span> صفحة_ذاكرة[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">صفحات</span>[<span class="tok-num">1</span>] <span class="tok-id">صفحة_ذاكرة</span> <span class="tok-op">↤</span> <span class="tok-id">كتل</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">b32</span> <span class="tok-id">الكلمة_الأولى</span> <span class="tok-op">←</span> <span class="tok-id">صفحة_ذاكرة</span>[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># إطار من 7 بايتات بترتيب كبير: الرقم السحري 0xFA01، الأعلام 0x0000000F، الأولوية 100 (+ 200 → 255).</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> بيانات_شبكة <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">قناة</span><span class="tok-op">&lt;</span><span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">نص</span><span class="tok-op">&gt;</span> مجرى <span class="tok-op">←</span> <span class="tok-kw">اتصل</span> <span class="tok-str">'@demo/frame:inspect'</span> (بيانات_شبكة)
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> ملخص <span class="tok-op">←</span> مجرى <span class="tok-op">↦</span> <span class="tok-ty">نص</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">بيانات_شبكة</span> <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قناة</span><span class="tok-op">&lt;</span><span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">نص</span><span class="tok-op">&gt;</span> <span class="tok-id">مجرى</span> <span class="tok-op">←</span> <span class="tok-kw">اتصل</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-id">بيانات_شبكة</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> <span class="tok-id">ملخص</span> <span class="tok-op">←</span> <span class="tok-id">مجرى</span> <span class="tok-op">↦</span> <span class="tok-ty">نص</span>
 
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> بصمة <span class="tok-op">←</span> تشفير.digest<span class="tok-op">&lt;</span><span class="tok-kw">عبر</span> sha256<span class="tok-op">&gt;</span>(بيانات_شبكة) <span class="tok-op">⊥</span> []
-    طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · صفحة0=§ · sha256=§B\n"</span>(ملخص, الكلمة_الأولى <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, بصمة.طول())
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">بصمة</span> <span class="tok-op">←</span> <span class="tok-id">تشفير</span>.digest<span class="tok-op">&lt;</span><span class="tok-kw">عبر</span> sha256<span class="tok-op">&gt;</span>(<span class="tok-id">بيانات_شبكة</span>) <span class="tok-op">⊥</span> []
+    <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · صفحة0=§ · sha256=§B\n"</span>(<span class="tok-id">ملخص</span>, <span class="tok-id">الكلمة_الأولى</span> <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, <span class="tok-id">بصمة</span>.<span class="tok-id">طول</span>())
 }</code></pre>
         </div>
       </div>
@@ -669,21 +669,21 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ar"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> طرفية
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">ليكن</span> <span class="tok-id">طرفية</span>
 
 <span class="tok-cm"># تولّد تعليقات CLI المدقّقة وقت الترجمة محلّل الوسائط و`--help` و`--version`.</span>
 <span class="tok-cm"># يربط `بداية وسائط وسيطات` السجل المنمّط الذي تطابق حقوله كل اسم `binding`.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">اسم</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
 <span class="tok-kw">@</span> <span class="tok-kw">إصدار</span> <span class="tok-str">"0.1.0"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">وصف</span> <span class="tok-str">"أداة سطر أوامر تصريحية مدققة بالمترجم بلغة فابر"</span>
-<span class="tok-kw">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> تكبير, <span class="tok-kw">مختصر</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">مفصل</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">منطقي</span>, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"طباعة بأحرف كبيرة"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> تحية, <span class="tok-kw">مختصر</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">مفصل</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">نص</span>, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"كلمة التحية"</span>, <span class="tok-kw">عوض</span> <span class="tok-op">=</span> <span class="tok-str">"مرحبا"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">معامل</span> { <span class="tok-kw">باقي</span> <span class="tok-op">=</span> <span class="tok-kw">صواب</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">نص</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> أسماء, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"الأسماء المراد تحيتها"</span> }
-<span class="tok-kw">بداية</span> <span class="tok-kw">وسائط</span> وسيطات {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">نص</span><span class="tok-op">&gt;</span> مستهدفون <span class="tok-op">←</span> <span class="tok-kw">عندما</span> وسيطات.أسماء.طول() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> وسيطات.أسماء <span class="tok-kw">وإلا</span> [<span class="tok-str">"العالم"</span>]
-    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> مستهدفون <span class="tok-kw">ليكن</span> الاسم {
-        <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> سطر <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(وسيطات.تحية, الاسم)
-        طرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">عندما</span> وسيطات.تكبير <span class="tok-kw">إذن</span> سطر.أحرف_كبيرة() <span class="tok-kw">وإلا</span> سطر)
+<span class="tok-kw">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">تكبير</span>, <span class="tok-kw">مختصر</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">مفصل</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">منطقي</span>, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"طباعة بأحرف كبيرة"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">تحية</span>, <span class="tok-kw">مختصر</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">مفصل</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">نص</span>, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"كلمة التحية"</span>, <span class="tok-kw">عوض</span> <span class="tok-op">=</span> <span class="tok-str">"مرحبا"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">معامل</span> { <span class="tok-kw">باقي</span> <span class="tok-op">=</span> <span class="tok-kw">صواب</span>, <span class="tok-kw">نمط</span> <span class="tok-op">=</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">نص</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> <span class="tok-id">أسماء</span>, <span class="tok-kw">وصف</span> <span class="tok-op">=</span> <span class="tok-str">"الأسماء المراد تحيتها"</span> }
+<span class="tok-kw">بداية</span> <span class="tok-kw">وسائط</span> <span class="tok-id">وسيطات</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span><span class="tok-op">&lt;</span><span class="tok-ty">نص</span><span class="tok-op">&gt;</span> <span class="tok-id">مستهدفون</span> <span class="tok-op">←</span> <span class="tok-kw">عندما</span> <span class="tok-id">وسيطات</span>.<span class="tok-id">أسماء</span>.<span class="tok-id">طول</span>() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-id">وسيطات</span>.<span class="tok-id">أسماء</span> <span class="tok-kw">وإلا</span> [<span class="tok-str">"العالم"</span>]
+    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> <span class="tok-id">مستهدفون</span> <span class="tok-kw">ليكن</span> <span class="tok-id">الاسم</span> {
+        <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> <span class="tok-id">سطر</span> <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(<span class="tok-id">وسيطات</span>.<span class="tok-id">تحية</span>, <span class="tok-id">الاسم</span>)
+        <span class="tok-id">طرفية</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">عندما</span> <span class="tok-id">وسيطات</span>.<span class="tok-id">تكبير</span> <span class="tok-kw">إذن</span> <span class="tok-id">سطر</span>.<span class="tok-id">أحرف_كبيرة</span>() <span class="tok-kw">وإلا</span> <span class="tok-id">سطر</span>)
     }
 }</code></pre>
         </div>
