@@ -155,21 +155,6 @@ def utf16_to_char_offsets(line: str) -> list[int]:
     return mapping
 
 
-def _highlight_lean_line(line: str) -> str:
-    out: list[str] = []
-    pos = 0
-    for match in LEAN_TOKEN_RE.finditer(line):
-        if match.start() > pos:
-            out.append(html.escape(line[pos:match.start()], quote=False))
-        word = match.group(0)
-        css = "tok-kw" if word in LEAN_KEYWORDS else "tok-ty"
-        out.append(f'<span class="{css}">{html.escape(word, quote=False)}</span>')
-        pos = match.end()
-    if pos < len(line):
-        out.append(html.escape(line[pos:], quote=False))
-    return "".join(out)
-
-
 def render_semantic_tokens(
     source: str,
     data: list[int],
@@ -204,13 +189,6 @@ def render_semantic_tokens(
             section = header[0] if header else "faber"
 
         spans = per_line[idx]
-        if not spans:
-            if section == "lean" and not line.startswith("+++ "):
-                rendered.append(_highlight_lean_line(line))
-            else:
-                rendered.append(html.escape(line, quote=False))
-            continue
-
         u16_map = utf16_to_char_offsets(line)
         max_u16 = len(u16_map) - 1
         char_spans: list[tuple[int, int, str]] = []
@@ -220,6 +198,13 @@ def render_semantic_tokens(
             s_ch, e_ch = u16_map[s_u16], u16_map[e_u16]
             if e_ch > s_ch:
                 char_spans.append((s_ch, e_ch, css))
+        if section == "lean" and not line.startswith("+++ "):
+            for match in LEAN_TOKEN_RE.finditer(line):
+                start, end = match.span()
+                if any(start < lsp_end and lsp_start < end for lsp_start, lsp_end, _ in char_spans):
+                    continue
+                css = "tok-kw" if match.group(0) in LEAN_KEYWORDS else "tok-ty"
+                char_spans.append((start, end, css))
         char_spans.sort(key=lambda item: (item[0], item[1]))
 
         parts: list[str] = []
