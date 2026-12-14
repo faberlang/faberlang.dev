@@ -230,14 +230,15 @@
 <span class="tok-cm"># Type precedes name everywhere; errors travel on an explicit second channel (⇥)</span>
 <span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> a, <span class="tok-ty">int</span> b) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
+
     <span class="tok-cm"># Integer / floors: -7 / 2 ≡ -4</span>
-    <span class="tok-kw">return</span> a / b
+    <span class="tok-kw">return</span> a <span class="tok-op">/</span> b
 }
 
 <span class="tok-kw">main</span> {
     <span class="tok-cm"># ⊥ supplies a fallback on error; § is the positional format placeholder</span>
     <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
+    console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>))
 }</code></pre>
       </div>
 
@@ -246,12 +247,12 @@
           <span class="code-title">First-class inline test declarations</span>
           <span class="code-caption">$ faber test divide.fab (Cranelift JIT)</span>
         </div>
-<pre class="code-pre"><code><span class="tok-kw">describe</span> <span class="tok-str">"division semantics"</span> {
+<pre class="code-pre" data-faber-lang="faber" data-faber-format="skip"><code><span class="tok-kw">describe</span> <span class="tok-str">"division semantics"</span> {
     <span class="tok-kw">test</span> <span class="tok-str">"floors negative quotients"</span> {
-        <span class="tok-kw">assert</span> (divide(-<span class="tok-num">7</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>) <span class="tok-op">≡</span> -<span class="tok-num">4</span>
+        <span class="tok-kw">assert</span> (divide(<span class="tok-op">-</span><span class="tok-num">7</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>) <span class="tok-op">≡</span> <span class="tok-op">-</span><span class="tok-num">4</span>
     }
     <span class="tok-kw">test</span> <span class="tok-str">"recovers through explicit error channel"</span> {
-        <span class="tok-kw">assert</span> (divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>) <span class="tok-op">≡</span> -<span class="tok-num">1</span>
+        <span class="tok-kw">assert</span> (divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> <span class="tok-op">-</span><span class="tok-num">1</span>) <span class="tok-op">≡</span> <span class="tok-op">-</span><span class="tok-num">1</span>
     }
 }</code></pre>
       </div>
@@ -286,85 +287,85 @@
           </div>
         </div>
 
-<pre class="code-pre" data-tab-panel="loc-en"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+<pre class="code-pre" data-tab-panel="loc-en" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
 
-<span class="tok-op">@</span> <span class="tok-kw">public</span>
+<span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">kernel</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
     <span class="tok-kw">for</span> <span class="tok-kw">from</span> x <span class="tok-kw">at</span> [i] <span class="tok-kw">thread</span> <span class="tok-kw">lane</span> <span class="tok-kw">let</span> v {
-        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
         out[i] <span class="tok-op">←</span> <span class="tok-kw">when</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">then</span> y <span class="tok-kw">else</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">empty</span>
     affine_relu(x, bias, <span class="tok-kw">mut</span> out, <span class="tok-num">2.0</span>)
     console.print(<span class="tok-str">"§"</span>(out.flatten()))
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="loc-zh" hidden><code>+++ toml
-locale = <span class="tok-str">"zh-Hans"</span>
+<pre class="code-pre" data-tab-panel="loc-zh" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hans"</span>
 
-+++ faber
+<span class="tok-kw">+++ faber</span>
 <span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
 
-<span class="tok-op">@</span> <span class="tok-kw">公开</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公开</span>
 <span class="tok-kw">内核</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
     <span class="tok-kw">遍历</span> <span class="tok-kw">取自</span> x <span class="tok-kw">在</span> [i] <span class="tok-kw">线程</span> lane <span class="tok-kw">设</span> v {
-        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        <span class="tok-kw">设</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
         out[i] <span class="tok-op">←</span> <span class="tok-kw">每当</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">则</span> y <span class="tok-kw">否则</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">空集</span>
     affine_relu(x, bias, <span class="tok-kw">可变</span> out, <span class="tok-num">2.0</span>)
     console.print(<span class="tok-str">"§"</span>(out.flatten()))
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="loc-es" hidden><code>+++ toml
-locale = <span class="tok-str">"es"</span>
+<pre class="code-pre" data-tab-panel="loc-es" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"es"</span>
 
-+++ faber
+<span class="tok-kw">+++ faber</span>
 <span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-str">"norma:console"</span>
 
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
 <span class="tok-kw">núcleo</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacío</span> {
     <span class="tok-kw">iterar</span> <span class="tok-kw">desde</span> x <span class="tok-kw">en</span> [i] <span class="tok-kw">hilo</span> lane <span class="tok-kw">sea</span> v {
-        <span class="tok-kw">sea</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+        <span class="tok-kw">sea</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
         out[i] <span class="tok-op">←</span> <span class="tok-kw">cuando</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">entonces</span> y <span class="tok-kw">sino</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">inicio</span> {
-    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacía</span>
     affine_relu(x, bias, <span class="tok-kw">mutable</span> out, <span class="tok-num">2.0</span>)
     console.print(<span class="tok-str">"§"</span>(out.flatten()))
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="loc-la" hidden><code>+++ toml
-locale = <span class="tok-str">"la"</span>
+<pre class="code-pre" data-tab-panel="loc-la" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
-+++ faber
+<span class="tok-kw">+++ faber</span>
 <span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"norma:console"</span>
 
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
 <span class="tok-kw">nucleum</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
-    <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> x <span class="tok-kw">apud</span> [i] <span class="tok-kw">filum</span> lane <span class="tok-kw">sit</span> v {
-        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale * v + bias[i]
+    <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> x <span class="tok-kw">apud</span> [i] <span class="tok-kw">filum</span> <span class="tok-kw">lane</span> <span class="tok-kw">sit</span> v {
+        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
         out[i] <span class="tok-op">←</span> <span class="tok-kw">ubi</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">ergo</span> y <span class="tok-kw">secus</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacua</span>
     affine_relu(x, bias, <span class="tok-kw">varia</span> out, <span class="tok-num">2.0</span>)
     console.print(<span class="tok-str">"§"</span>(out.flatten()))
@@ -385,7 +386,7 @@ locale = <span class="tok-str">"la"</span>
           </div>
         </div>
 
-<pre class="code-pre" data-tab-panel="tgt-ptx"><code><span class="tok-cm">// Excerpt from `faber emit --target ptx-text affine_relu.fab` (register decls &amp; lane setup omitted)</span>
+<pre class="code-pre" data-tab-panel="tgt-ptx" data-faber-lang="ptx"><code><span class="tok-cm">// Excerpt from `faber emit --target ptx-text affine_relu.fab` (register decls &amp; lane setup omitted)</span>
 <span class="tok-kw">.version</span> <span class="tok-num">7.8</span>
 <span class="tok-kw">.target</span> sm_80
 <span class="tok-kw">.visible .entry</span> kir_k0(
@@ -404,7 +405,7 @@ $L__BB2:
     <span class="tok-kw">ret</span>;
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="tgt-metal" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target metal-text affine_relu.fab`</span>
+<pre class="code-pre" data-tab-panel="tgt-metal" data-faber-lang="metal" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target metal-text affine_relu.fab`</span>
 <span class="tok-kw">#include</span> <span class="tok-str">&lt;metal_stdlib&gt;</span>
 <span class="tok-kw">using namespace</span> metal;
 
@@ -423,7 +424,7 @@ $L__BB2:
     b_b2[kir_global_lane_x] = (v12 &gt; <span class="tok-num">0.0f</span>) ? v12 : <span class="tok-num">0.0f</span>;
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="tgt-rust" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target rust affine_relu.fab` (module boilerplate omitted)</span>
+<pre class="code-pre" data-tab-panel="tgt-rust" data-faber-lang="rust" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target rust affine_relu.fab` (module boilerplate omitted)</span>
 <span class="tok-kw">fn</span> affine_relu(
     p_x: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
     p_bias: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,

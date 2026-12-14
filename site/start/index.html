@@ -187,14 +187,15 @@ run faber check hello.fab and faber run hello.fab, and report the exact output.<
 
 <span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> a, <span class="tok-ty">int</span> b) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
-    <span class="tok-kw">return</span> a / b
+    <span class="tok-kw">return</span> a <span class="tok-op">/</span> b
 }
 
 <span class="tok-kw">main</span> {
     <span class="tok-cm"># ⊥ supplies a fallback value when the error channel (⇥) fires</span>
     <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+
     <span class="tok-cm"># § is the positional format placeholder</span>
-    console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, -<span class="tok-num">7</span> / <span class="tok-num">2</span>))
+    console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>))
 }</code></pre>
       </div>
 

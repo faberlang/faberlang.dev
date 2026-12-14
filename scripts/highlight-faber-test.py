@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/highlight-faber.py (uses a stub `faber lsp` server, no real compiler)."""
+"""Unit tests for scripts/highlight-faber.py (uses a stub `faber` script, no real compiler)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,16 @@ import json
 import re
 import sys
 
-if sys.argv[1:] != ["lsp"]:
+args = sys.argv[1:]
+if args and args[0] == "format":
+    src_path = args[-1]
+    with open(src_path, encoding="utf-8") as handle:
+        src = handle.read()
+    # Normalize extra spaces around `←` to verify formatting ran.
+    sys.stdout.write(re.sub(r"[ ]+←[ ]+", " ← ", src))
+    sys.exit(0)
+
+if args != ["lsp"]:
     sys.exit(64)
 
 LEGEND = [
@@ -112,7 +121,6 @@ while True:
     elif method == "textDocument/didOpen":
         doc = msg["params"]["textDocument"]
         DOCS[doc["uri"]] = doc["text"]
-        # Emit an unsolicited publishDiagnostics notification to ensure client skips notifications.
         send({"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": doc["uri"], "diagnostics": []}})
     elif method == "textDocument/didClose":
         DOCS.pop(msg["params"]["textDocument"]["uri"], None)
@@ -137,10 +145,11 @@ class HighlightFaberTest(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def run_main(self, *argv: str) -> tuple[int, str, str]:
+    def run_main(self, *argv: str, site_dir: Path | None = None) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
+        kwargs = {"site_dir": site_dir} if site_dir is not None else {}
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            rc = MOD.main(list(argv))
+            rc = MOD.main(list(argv), **kwargs)
         return rc, out.getvalue(), err.getvalue()
 
     def test_highlights_multibyte_and_surrogate_pair_utf16_spans(self) -> None:
@@ -186,38 +195,57 @@ class HighlightFaberTest(unittest.TestCase):
 
         rc, out, err = self.run_main("--faber", str(self.stub), "--rehighlight", str(page))
         self.assertEqual((rc, err), (0, ""))
-        self.assertIn("Re-highlighted", out)
+        self.assertIn("Processed", out)
         self.assertIn('<span class="tok-kw">let</span>', page.read_text(encoding="utf-8"))
 
-    def test_rehighlight_html_updates_fab_blocks_and_skips_cli_blocks(self) -> None:
+    def test_format_and_skip_contract_with_site_discovery(self) -> None:
+        site = self.root / "site"
+        (site / "language").mkdir(parents=True)
+        (site / "i18n" / "zh-Hans").mkdir(parents=True)
         page = (
             '<div class="code-block">\n'
             '  <div class="code-head"><span class="code-title"><code>01-basics.fab</code></span></div>\n'
-            '<pre class="code-pre"><code>let i32 x ← 1</code></pre>\n'
+            '<pre class="code-pre"><code>let i32 x   ←   1</code></pre>\n'
             '</div>\n'
             '<div class="code-block">\n'
-            '  <div class="code-head"><span class="code-title">CLI</span></div>\n'
+            '  <div class="code-head"><span class="code-title"><code>02-raw.fab</code></span></div>\n'
+            '<pre class="code-pre" data-faber-format="skip"><code>let i32 y   ←   2</code></pre>\n'
+            '</div>\n'
+            '<div class="code-block">\n'
+            '  <div class="code-head"><span class="code-title">Tabbed</span></div>\n'
+            '<pre class="code-pre" data-faber-lang="faber"><code>let i32 z   ←   3</code></pre>\n'
             '<pre class="code-pre"><code>$ faber run 01-basics.fab</code></pre>\n'
             '</div>\n'
         )
-        page_path = self.root / "page.html"
-        page_path.write_text(page, encoding="utf-8")
+        lang_page = site / "language" / "index.html"
+        lang_page.write_text(page, encoding="utf-8")
+        # Redirect stub under i18n/ should be ignored by discover_site_pages.
+        (site / "i18n" / "zh-Hans" / "index.html").write_text(page, encoding="utf-8")
 
-        rc, out, err = self.run_main("--faber", str(self.stub), "--rehighlight", str(page_path), "--check")
+        rc, out, err = self.run_main(
+            "--faber", str(self.stub), "--rehighlight-site", "--format", "--check", site_dir=site
+        )
         self.assertEqual(rc, 1)
         self.assertIn("out of sync", err)
 
-        rc2, out2, err2 = self.run_main("--faber", str(self.stub), "--rehighlight", str(page_path))
+        rc2, out2, err2 = self.run_main(
+            "--faber", str(self.stub), "--rehighlight-site", "--format", site_dir=site
+        )
         self.assertEqual((rc2, err2), (0, ""))
-        self.assertIn("Re-highlighted 1 `.fab` block(s)", out2)
+        self.assertIn("Processed 3 `.fab` block(s) (2 formatted) across 1 page(s)", out2)
 
-        updated = page_path.read_text(encoding="utf-8")
+        updated = lang_page.read_text(encoding="utf-8")
+        # Block 1 and Block 3 were formatted + highlighted; Block 2 skipped format but got highlighted.
         self.assertIn('<span class="tok-kw">let</span> <span class="tok-ty">i32</span> x <span class="tok-op">←</span> <span class="tok-num">1</span>', updated)
+        self.assertIn('<span class="tok-kw">let</span> <span class="tok-ty">i32</span> y   <span class="tok-op">←</span>   <span class="tok-num">2</span>', updated)
+        self.assertIn('<span class="tok-kw">let</span> <span class="tok-ty">i32</span> z <span class="tok-op">←</span> <span class="tok-num">3</span>', updated)
         self.assertIn("<code>$ faber run 01-basics.fab</code>", updated)
 
-        rc3, out3, err3 = self.run_main("--faber", str(self.stub), "--rehighlight", str(page_path), "--check")
+        rc3, out3, err3 = self.run_main(
+            "--faber", str(self.stub), "--rehighlight-site", "--format", "--check", site_dir=site
+        )
         self.assertEqual((rc3, err3), (0, ""))
-        self.assertIn("OK: 1 page(s), 1 `.fab` block(s)", out3)
+        self.assertIn("OK: 1 page(s), 3 `.fab` block(s) (2 formatted)", out3)
 
 
 if __name__ == "__main__":

@@ -201,6 +201,35 @@ class SiteGenerationTest(unittest.TestCase):
             for u in urls:
                 self.assertIn(u, locs)
 
+    def test_highlighter_highlights_fab_blocks_only(self) -> None:
+        class FakeHighlighter:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def highlight(self, source: str, *, name: str = "reference.fab") -> str:
+                self.calls.append(source)
+                return f'<span class="tok-kw">{gen.h(source)}</span>'
+
+        fake = FakeHighlighter()
+        chapter_md = "# Language Overview\n\n```fab\nlet int x ← 1\n```\n\n```text\nplain output\n```\n"
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gen.generate_site(
+                out_dir=root,
+                version="1.15.1",
+                date="2026-04-06",
+                chapters_raw=[("language-overview", "Language Overview", chapter_md)],
+                export=sample_export(),
+                highlighter=fake,
+            )
+            guide_html = (root / "reference" / "current" / "guide" / "language-overview" / "index.html").read_text(
+                encoding="utf-8"
+            )
+            self.assertIn('<span class="tok-kw">let int x ← 1</span>', guide_html)
+            self.assertIn('<code class="language-text">plain output</code>', guide_html)
+            self.assertNotIn("plain output", fake.calls)
+            self.assertIn("let int x ← 1", fake.calls)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -188,7 +188,7 @@
           <span class="code-title"><code>01-basics.fab</code></span>
           <span class="code-caption">$ faber run 01-basics.fab → quotient = 5 · fallback = -1 · floor = -4</span>
         </div>
-<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
+<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
 
 <span class="tok-kw">fn</span> divide(<span class="tok-kw">signed</span>[<span class="tok-num">32</span>] dividend, <span class="tok-kw">signed</span>[<span class="tok-num">32</span>] divisor) <span class="tok-op">→</span> <span class="tok-kw">signed</span>[<span class="tok-num">32</span>] <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
@@ -335,7 +335,7 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
           <span class="code-title"><code>04-math.fab</code></span>
           <span class="code-caption">$ faber run 04-math.fab → euler=true · trig=true · hyp=5.0 · cube=3.0 · ∑k²=55 · 5!=120 · ∀=true · ∃=true</span>
         </div>
-<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 
 <span class="tok-kw">+++ faber</span>
@@ -419,9 +419,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
     <span class="tok-kw">let</span> <span class="tok-ty">inf</span> huge <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">let</span> <span class="tok-ty">u64</span> narrowed <span class="tok-op">←</span> huge <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"clamped=§ · half_open=§ · wrapped=§ · checked=§ · prob=§ · nonneg=§ · ieee=§ · huge=§ · narrowed=§\n"</span>(
-        clamped, half_open, wrapped, checked, prob, nonneg, ieee, huge, narrowed
-    )
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"clamped=§ · half_open=§ · wrapped=§ · checked=§ · prob=§ · nonneg=§ · ieee=§ · huge=§ · narrowed=§\n"</span>(clamped, half_open, wrapped, checked, prob, nonneg, ieee, huge, narrowed)
 }</code></pre>
       </div>
     </section>
@@ -467,7 +465,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">fn</span> l2_energy(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] values) <span class="tok-kw">pure</span> <span class="tok-kw">static</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
     <span class="tok-kw">let</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">pure</span> <span class="tok-kw">static</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> square <span class="tok-op">←</span> <span class="tok-kw">fn</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">pure</span> <span class="tok-kw">static</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v <span class="tok-op">*</span> v
-    <span class="tok-kw">return</span> <span class="tok-kw">reduce</span> <span class="tok-kw">via</span> <span class="tok-kw">sum</span> <span class="tok-kw">from</span> values <span class="tok-kw">let</span> v { <span class="tok-kw">return</span> square(v) }
+    <span class="tok-kw">return</span> <span class="tok-op">∑</span> <span class="tok-kw">from</span> values <span class="tok-kw">let</span> v <span class="tok-op">∴</span> square(v)
 }
 
 <span class="tok-kw">main</span> {
@@ -627,7 +625,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">fn</span> parse_header(<span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> frame) <span class="tok-op">→</span> <span class="tok-ty">FrameHeader</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> frame.length() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"truncated frame"</span>
     <span class="tok-kw">let</span> <span class="tok-ty">u16</span> magic <span class="tok-op">←</span> frame.slice(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>
-    <span class="tok-kw">let</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>] flags <span class="tok-op">←</span> (frame.slice(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>] flags <span class="tok-op">←</span> (frame.slice(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
     <span class="tok-kw">let</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> priority <span class="tok-op">↤</span> (frame[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
     <span class="tok-kw">return</span> <span class="tok-ty">FrameHeader</span> { magic <span class="tok-op">←</span> magic, flags <span class="tok-op">←</span> flags, priority <span class="tok-op">←</span> priority }
 }
@@ -641,7 +639,9 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">main</span> {
     <span class="tok-cm"># Allocate a 4 KiB page-aligned buffer (`pages[1]` = 32 blocks of `words[32]`).</span>
     <span class="tok-kw">mut</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">words</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> blocks <span class="tok-op">←</span> []
-    <span class="tok-kw">for</span> <span class="tok-kw">exclusive</span> <span class="tok-num">32</span> <span class="tok-kw">let</span> <span class="tok-op">?</span> { blocks.append(<span class="tok-num">0</span>) }
+    <span class="tok-kw">for</span> <span class="tok-kw">exclusive</span> <span class="tok-num">32</span> {
+        blocks.append(<span class="tok-num">0</span>)
+    }
     <span class="tok-kw">let</span> <span class="tok-ty">pages</span>[<span class="tok-num">1</span>] page <span class="tok-op">↤</span> blocks
     <span class="tok-kw">let</span> <span class="tok-ty">b32</span> first_word <span class="tok-op">←</span> page[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
@@ -679,7 +679,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">version</span> <span class="tok-str">"0.1.0"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">description</span> <span class="tok-str">"Declarative, compiler-checked CLI tool in Faber"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">option</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> shout, <span class="tok-kw">short</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">long</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">type</span> <span class="tok-op">=</span> <span class="tok-ty">bool</span>, <span class="tok-kw">description</span> <span class="tok-op">=</span> <span class="tok-str">"Print in uppercase"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">option</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> greeting, <span class="tok-kw">short</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">long</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">type</span> <span class="tok-op">=</span> <span class="tok-ty">string</span>, <span class="tok-kw">coalesce</span> <span class="tok-op">=</span> <span class="tok-str">"Hello"</span>, <span class="tok-kw">description</span> <span class="tok-op">=</span> <span class="tok-str">"Greeting word"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">option</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> greeting, <span class="tok-kw">short</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">long</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">type</span> <span class="tok-op">=</span> <span class="tok-ty">string</span>, <span class="tok-kw">description</span> <span class="tok-op">=</span> <span class="tok-str">"Greeting word"</span>, <span class="tok-kw">coalesce</span> <span class="tok-op">=</span> <span class="tok-str">"Hello"</span> }
 <span class="tok-kw">@</span> <span class="tok-kw">operand</span> { <span class="tok-kw">rest</span> <span class="tok-op">=</span> <span class="tok-kw">true</span>, <span class="tok-kw">type</span> <span class="tok-op">=</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">string</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> names, <span class="tok-kw">description</span> <span class="tok-op">=</span> <span class="tok-str">"Names to greet"</span> }
 <span class="tok-kw">main</span> <span class="tok-kw">args</span> cli {
     <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">string</span><span class="tok-op">&gt;</span> targets <span class="tok-op">←</span> <span class="tok-kw">when</span> cli.names.length() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> cli.names <span class="tok-kw">else</span> [<span class="tok-str">"world"</span>]
