@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faber بالعربية (ar) — عرض تعريفي مترجم</title>
-<meta name="description" content="مقدمة في لغة البرمجة Faber بالعربية (ar): صيغة بأنواع صريحة، قنوات أخطاء ظاهرة، اختبارات مدمجة وأنوية GPU من مصدر واحد.">
+<title>أمثلة فابر (ar) — اللغة، الرياضيات، السياسات الرقمية والمجالات</title>
+<meta name="description" content="أمثلة لغة فابر (Faber) المتحقق منها بالمترجم بالعربية (ar): الأنواع أولاً، ملفات .fab متعددة الأقسام، الرموز الرياضية، سياسات الأرقام، نوى GPU، مظللات الرسوميات، عمال WebAssembly، الأنظمة وأدوات CLI.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -31,8 +31,8 @@
 <link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Faber بالعربية (ar)">
-<meta property="og:description" content="مقدمة في لغة Faber بالعربية: صيغة النوع أولًا، قنوات الأخطاء الصريحة، الاختبارات المدمجة وأنوية GPU من مصدر واحد.">
+<meta property="og:title" content="أمثلة فابر (ar)">
+<meta property="og:description" content="أمثلة لغة فابر (Faber) المتحقق منها بالمترجم بالعربية (ar): الأنواع أولاً، ملفات .fab متعددة الأقسام، الرموز الرياضية، سياسات الأرقام، نوى GPU، مظللات الرسوميات، عمال WebAssembly، الأنظمة وأدوات CLI.">
 <meta property="og:url" content="https://faberlang.org/examples/ar/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -114,8 +114,18 @@
 
 <main class="doc" id="main">
 
+  <section class="doc-head" dir="rtl">
+    <p class="doc-kicker">اللغة: <code>ar</code> · العربية (من اليمين إلى اليسار)</p>
+    <h1>فابر بالأمثلة.</h1>
+    <p class="doc-lede">فابر لغة برمجة ذات تنميط ساكن تغطي حوسبة البطاقات الرسومية، مظللات الرسوميات، تطبيقات الويب والحافة، برمجة الأنظمة، وأدوات سطر الأوامر الأصلية. ملف تنفيذي واحد يترجم الشيفرة نفسها إلى CPU وApple Metal وNVIDIA PTX وWebAssembly وWGSL.</p>
+  </section>
+
+  <div class="locale-intro" dir="rtl">
+    <p class="prose">كل مثال أدناه متاح أيضًا بـ 14 لغة مدمجة — ليس مجرد ترجمة للشرح أو رسائل الخطأ، بل الكلمات المفتاحية والأنواع والشيفرة نفسها تُترجم وتُجمع عبر نفس شجرة AST القياسية.</p>
+  </div>
+
 <!-- i18n-grid:start -->
-  <nav class="locale-ledger" aria-label="Reader locales">
+  <nav class="locale-ledger" dir="ltr" aria-label="Reader locales">
     <div class="locale-ledger-head">
       <span class="locale-ledger-title">Reader locales</span>
       <span class="locale-ledger-meta">14 bundled · <code>faber convert --to &lt;locale&gt;</code> · <a href="/papers/04-sealed-locales/">Paper 04 →</a></span>
@@ -166,297 +176,540 @@
   <!-- i18n-grid:end -->
 
   <div class="i18n-localized" dir="rtl">
-    <section class="doc-head">
-      <p class="doc-kicker">اللغة المحلية: <code>ar</code> · العربية (Arabic)</p>
-      <h1>Faber بالعربية.</h1>
-      <p class="doc-lede">
-        Faber لغةٌ ذات أنواع ساكنة (statically typed) موجَّهة للبرمجة على مستوى النظام وحوسبة وحدات معالجة
-        الرسوميات (GPU). ملف تنفيذي واحد يُترجم الشيفرة المصدرية نفسها إلى شيفرة CPU أصلية و Apple Metal و
-        NVIDIA PTX — دون تثبيت أدوات CUDA. عند تعيين <code>locale = "ar"</code> تظهر الكلمات المفتاحية
-        والأنواع المدمجة والرسائل التشخيصية بالعربية، وتتشارك جميع اللغات المحلية الشجرة المجردة (AST)
-        نفسها.
-      </p>
-    </section>
-
-    <!-- 01: تصريحات النوع أولًا وقنوات الأخطاء الصريحة -->
+    <!-- 01: Type-first syntax & error channels -->
     <section class="sec" aria-labelledby="s01">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s01"><span class="sec-num">01</span> تصريحات النوع أولًا وقنوات الأخطاء الصريحة</h2>
-        <span class="sec-meta"><code>locale = "ar"</code></span>
+        <h2 class="sec-h" id="s01"><span class="sec-num">01</span> التصريحات ذات النوع أولاً وقنوات الأخطاء</h2>
+        <span class="sec-meta"><code>ar</code> · ملف <code>.fab</code> بسيط</span>
       </div>
-      <p class="prose">
-        يأتي النوع دائمًا قبل الاسم، ويستخدم الإسناد أثناء التنفيذ العامل <code>←</code>، وتُعلن الدوال التي قد
-        تفشل قناة خطأ صريحة عبر <code>⇥</code>. يلتقط المستدعي الخطأ بقيمة بديلة بعد <code>⊥</code>، وتتبع
-        القسمة على الأعداد الصحيحة التقريب الرياضي نحو الأسفل (<code>-7 / 2 ≡ -4</code>).
-      </p>
+      <p class="prose">تسبق الأنواع الأسماء في كل موضع، ويستخدم الإسناد <code>←</code>، بينما تصرّح الدوال القابلة للفشل بقناة خطأ صريحة عبر <code>⇥</code>. يتعافى المستدعي عبر <code>⊥</code>، وتُقرّب القسمة الصحيحة رياضيًا نحو الأسفل (<code>-7 / 2 ≡ -4</code>). الصيغة ذات العرض بين قوسين تطابق <code>i32</code> وتتيح أي عرض بتّي حتى 65,535 بتًا لحزم البتات والبروتوكولات الثنائية.</p>
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title"><code>01-basics.fab</code> (ar)</span>
-          <span class="code-caption">$ faber run 01-basics.fab → ناتج القسمة = 5 · البديل = -1 · التقريب للأسفل = -4</span>
+          <span class="code-title"><code>01-basics.fab</code></span>
+          <span class="code-caption">$ faber run 01-basics.fab → quotient = 5 · fallback = -1 · floor = -4</span>
         </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">"ar"</span>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">ليكن</span> الطرفية
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
 
-<span class="tok-kw">دالة</span> اقسم(<span class="tok-ty">عدد</span> المقسوم, <span class="tok-ty">عدد</span> المقسوم_عليه) <span class="tok-op">→</span> <span class="tok-ty">عدد</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
-    <span class="tok-kw">إذا</span> المقسوم_عليه <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">"القسمة على صفر"</span>
-    <span class="tok-kw">أعد</span> المقسوم / المقسوم_عليه
+<span class="tok-kw">دالة</span> divide(<span class="tok-ty">i32</span> dividend, <span class="tok-ty">i32</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">إذا</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">&quot;division by zero&quot;</span>
+    <span class="tok-kw">أعد</span> dividend / divisor
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">عدد</span> ناتج_القسمة <span class="tok-op">←</span> اقسم(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">عدد</span> البديل <span class="tok-op">←</span> اقسم(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    الطرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"ناتج القسمة = § · البديل = § · التقريب للأسفل = §\n"</span>(ناتج_القسمة, البديل, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> quotient <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;quotient = § · fallback = § · floor = §\n&quot;</span>(quotient, fallback, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
 
-    <!-- 02: الأصناف والأساليب المترجمة والاختبارات المدمجة -->
+    <!-- 02: Classes & co-located tests -->
     <section class="sec" aria-labelledby="s02">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> الأصناف والأساليب المترجمة والاختبارات المدمجة</h2>
-        <span class="sec-meta"><code>faber test</code></span>
+        <h2 class="sec-h" id="s02"><span class="sec-num">02</span> الأصناف والاختبارات المضمّنة</h2>
+        <span class="sec-meta"><code>+++ toml</code> · <code>+++ faber</code> · <code>+++ faber test</code></span>
       </div>
-      <p class="prose">
-        تتبع الأصناف وأساليب المستخدم وأساليب المجموعات المدمجة (<code>ألحق</code>، <code>طول</code>،
-        <code>مرتب</code>، <code>المجموع</code>) وكتل <code>مختبر</code> / <code>اختبر</code> /
-        <code>أكد</code> لغة القارئ المحلية. ينفّذ <code>faber test</code> هذه الكتل خلال أجزاء من
-        الثانية عبر Cranelift JIT — دون مشغّل خارجي.
-      </p>
+      <p class="prose">ينظّم ملف <code>.fab</code> البيانات الوصفية والتنفيذ والاختبارات في أقسام <code>+++</code> صريحة: يحدّد <code>+++ toml</code> اللغة المحلية، ويحوي <code>+++ faber</code> الصنف مع حقل قابل للتعديل، ويُبقي <code>+++ faber test</code> اختبارات الوحدة بجانب الشيفرة لتعمل عبر Cranelift JIT.</p>
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title"><code>02-tests.fab</code> (ar)</span>
+          <span class="code-title"><code>02-tests.fab</code></span>
           <span class="code-caption">$ faber test 02-tests.fab → 2 passed; 0 failed</span>
         </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">"ar"</span>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-<span class="tok-kw">صنف</span> الحدود {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">عدد</span> الأدنى
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">عدد</span> الأعلى
+<span class="tok-kw">+++ faber</span>
+<span class="tok-op">@</span> <span class="tok-kw">عام</span>
+<span class="tok-kw">صنف</span> Bounds {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> low
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> high
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">u32</span> clamped = <span class="tok-num">0</span>
 
-    <span class="tok-kw">دالة</span> قيد(<span class="tok-ty">عدد</span> القيمة) <span class="tok-op">→</span> <span class="tok-ty">عدد</span> {
-        <span class="tok-kw">إذا</span> القيمة <span class="tok-op">≺</span> <span class="tok-kw">ذات</span>.الأدنى <span class="tok-kw">إذن</span> <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.الأدنى
-        <span class="tok-kw">إذا</span> القيمة <span class="tok-op">≻</span> <span class="tok-kw">ذات</span>.الأعلى <span class="tok-kw">إذن</span> <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.الأعلى
-        <span class="tok-kw">أعد</span> القيمة
+    <span class="tok-kw">دالة</span> clamp(<span class="tok-ty">i32</span> value) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+        <span class="tok-kw">إذا</span> value <span class="tok-op">≺</span> <span class="tok-kw">ذات</span>.low {
+            <span class="tok-kw">ذات</span>.clamped <span class="tok-op">↑</span>
+            <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.low
+        }
+        <span class="tok-kw">إذا</span> value <span class="tok-op">≻</span> <span class="tok-kw">ذات</span>.high {
+            <span class="tok-kw">ذات</span>.clamped <span class="tok-op">↑</span>
+            <span class="tok-kw">أعد</span> <span class="tok-kw">ذات</span>.high
+        }
+        <span class="tok-kw">أعد</span> value
     }
 }
 
-<span class="tok-kw">مختبر</span> <span class="tok-str">"الحدود وأساليب القوائم"</span> {
-    <span class="tok-kw">اختبر</span> <span class="tok-str">"يقيّد القيم إلى النطاق المحدد"</span> {
-        <span class="tok-kw">ليكن</span> الحدود النطاق <span class="tok-op">←</span> الحدود { الأدنى <span class="tok-op">←</span> <span class="tok-num">0</span>, الأعلى <span class="tok-op">←</span> <span class="tok-num">10</span> }
-        <span class="tok-kw">أكد</span> النطاق.قيد(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">أكد</span> النطاق.قيد(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
-        <span class="tok-kw">أكد</span> النطاق.قيد(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+<span class="tok-kw">+++ faber test</span>
+<span class="tok-kw">مختبر</span> <span class="tok-str">&quot;bounds and list methods&quot;</span> {
+    <span class="tok-kw">اختبر</span> <span class="tok-str">&quot;clamps values and tracks out-of-range hits&quot;</span> {
+        <span class="tok-kw">قابل_للتغيير</span> Bounds window <span class="tok-op">←</span> Bounds { low <span class="tok-op">←</span> <span class="tok-num">0</span>, high <span class="tok-op">←</span> <span class="tok-num">10</span> }
+        <span class="tok-kw">أكد</span> window.clamp(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
+        <span class="tok-kw">أكد</span> window.clamp(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">أكد</span> window.clamp(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+        <span class="tok-kw">أكد</span> window.clamped <span class="tok-op">≡</span> <span class="tok-num">2</span>
+        window.clamped <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">أكد</span> window.clamped <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">اختبر</span> <span class="tok-str">"يرتب قائمة قابلة للتغيير ويجمع عناصرها"</span> {
-        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">عدد</span>&gt; الدرجات <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
-        الدرجات.ألحق(<span class="tok-num">1</span>)
-        <span class="tok-kw">أكد</span> الدرجات.طول() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">أكد</span> الدرجات.مرتب().المجموع() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+    <span class="tok-kw">اختبر</span> <span class="tok-str">&quot;sorts and sums a mutable list&quot;</span> {
+        <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">u32</span>&gt; scores <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        scores.ألحق(<span class="tok-num">1</span>)
+        <span class="tok-kw">أكد</span> scores.طول() <span class="tok-op">≡</span> <span class="tok-num">4</span>
+        <span class="tok-kw">أكد</span> scores.مرتب().<span class="tok-kw">المجموع</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
     </section>
 
-    <!-- 03: نواة GPU من مصدر واحد -->
+    <!-- 03: The .fab self-contained document format -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> أمثلة سريعة عبر المجالات</h2>
-        <a class="sec-meta" href="/domains/">جميع المجالات (EN) →</a>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> تنسيق مستند <code>.fab</code></h2>
+        <span class="sec-meta">شيفرة · توثيق · IR · براهين رسمية</span>
       </div>
-      <p class="prose">
-        يمتد نفس الملف التنفيذي للمصرّف ليشمل حوسبة GPU والرسوميات وتطبيقات الويب وبرمجة الأنظمة وأدوات سطر الأوامر. كل مقتطف أدناه قابل للتشغيل محلياً ويرتبط بدليل المجال الكامل بالإنجليزية.
-      </p>
+      <p class="prose">يحوّل نظام أقسام <code>+++</code> ملف <code>.fab</code> واحدًا إلى وثيقة هندسية مكتفية بذاتها: الرخصة، شرح LaTeX، الشيفرة، الاختبارات، المخرجات المتوقعة، لقطات IR مختصرة (<code>hir</code> و<code>mir</code> و<code>lir</code>؛ مخرجات <code>faber emit</code> الكاملة تحمل بصمة <code>sha256:</code>)، ونماذج وبراهين Lean الرسمية. المثال أدناه مختصر عمدًا لإبراز بنية الملف فقط.</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>03-sections.fab</code></span>
+          <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 passed</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
+
+<span class="tok-kw">+++ license mit</span>
+SPDX-License-Identifier: MIT
+
+<span class="tok-kw">+++ latex explain</span>
+Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
+
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
+
+<span class="tok-op">@</span> <span class="tok-kw">عام</span>
+<span class="tok-kw">دالة</span> double(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
+    <span class="tok-kw">أعد</span> n + n
+}
+
+<span class="tok-kw">بداية</span> {
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(double(<span class="tok-num">21</span>))
+}
+
+<span class="tok-kw">+++ faber test</span>
+<span class="tok-kw">مختبر</span> <span class="tok-str">&quot;double&quot;</span> {
+    <span class="tok-kw">اختبر</span> <span class="tok-str">&quot;doubles an integer&quot;</span> {
+        <span class="tok-kw">أكد</span> double(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
+    }
+}
+
+<span class="tok-kw">+++ text stdout</span>
+42
+
+<span class="tok-kw">+++ sexp hir</span>
+(hir (fn double ((n i32)) i32 (return (+ n n))))
+
+<span class="tok-kw">+++ sexp mir</span>
+(mir (schema 2) (fn double (bb0 (assign _0 (+ _1 _1)) (return))))
+
+<span class="tok-kw">+++ sexp lir</span>
+(lir (schema 1) (fn fn0 &quot;double&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+
+<span class="tok-kw">+++ lean model</span>
+<span class="tok-kw">def</span> double (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
+  n + n
+
+<span class="tok-kw">+++ lean proof</span>
+<span class="tok-kw">theorem</span> double_eq_two_mul (n : <span class="tok-ty">Int</span>) : double n = 2 * n := <span class="tok-kw">by</span>
+  <span class="tok-kw">unfold</span> double
+  <span class="tok-kw">omega</span></code></pre>
+      </div>
+    </section>
+
+    <!-- 04: Mathematical notation & reduction glyphs -->
+    <section class="sec" aria-labelledby="s04">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s04"><span class="sec-num">04</span> التدوين الرياضي ورموز الاختزال</h2>
+        <span class="sec-meta">رموز رياضية موحّدة عبر كل اللغات</span>
+      </div>
+      <p class="prose">التدوين الرياضي مدمج مباشرة في المترجم لكل لغة: الثابت الدقيق <code>π</code>، الأعداد المركبة (<code>ⅈ</code>)، الجذور (<code>√</code> و<code>∛</code>)، القسمة الحقيقية (<code>÷</code>)، أقواس التقريب (<code>⌊x⌋</code> و<code>⌈x⌉</code> و<code>⌊x⌉</code>)، الحصر المباشر (<code>⊔</code> و<code>⊓</code>)، رموز الاختزال والمكمّمات (<code>∑</code> و<code>∏</code> و<code>∀</code> و<code>∃</code>)، الجبر الخطي (<code>⋅</code> و<code>⊺</code> و<code>⊙</code>)، المقارنة الشاملة (<code>⊑</code>)، والانتماء والاحتواء للمجالات (<code>∈</code> و<code>⊂</code>).</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>04-math.fab</code></span>
+          <span class="code-caption">$ faber run 04-math.fab → euler=true · trig=true · hyp=5.0 · cube=3.0 · ∑k²=55 · 5!=120 · ∀=true · ∃=true</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
+
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-cm"># Exact π, Euler&#x27;s identity with complex `ⅈ`, prefix trig, and fuzzy equality `≈`.</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">cf64</span> euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).<span class="tok-kw">exp</span>() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> euler_ok <span class="tok-op">←</span> euler.<span class="tok-kw">abs</span>() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> trig_ok <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+
+    <span class="tok-cm"># Radicals (`√`, `∛`), true division (`÷`), infix clamp (`⊔` max, `⊓` min),</span>
+    <span class="tok-cm"># and rounding brackets (`⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` nearest half-even).</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> hyp <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> cube <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> <span class="tok-kw">half</span> <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> clamped <span class="tok-op">←</span> <span class="tok-kw">half</span> <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> lo <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-kw">half</span><span class="tok-op">⌋</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> hi <span class="tok-op">←</span> <span class="tok-op">⌈</span><span class="tok-kw">half</span><span class="tok-op">⌉</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> near <span class="tok-op">←</span> <span class="tok-op">⌊</span><span class="tok-kw">half</span><span class="tok-op">⌉</span>
+
+    <span class="tok-cm"># Mathematical reduction glyphs: summation (`∑`), product (`∏`),</span>
+    <span class="tok-cm"># universal quantifier (`∀`), and existential quantifier (`∃`).</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> sum_sq <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> k <span class="tok-op">∴</span> k * k
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u32</span> fact5 <span class="tok-op">←</span> <span class="tok-kw">اختزل</span> <span class="tok-kw">عبر</span> <span class="tok-kw">حاصل_الضرب</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> all_pos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> has_sixteen <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">من</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">ليكن</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≡</span> <span class="tok-num">16</span>
+
+    <span class="tok-cm"># Linear algebra (`⋅` matmul, `⊺` transpose, `⊙` Hadamard), fused lattice</span>
+    <span class="tok-cm"># comparison (`⊑`), range membership (`∈`), and range inclusion (`⊂`).</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] mat <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] gram <span class="tok-op">←</span> mat <span class="tok-op">⋅</span> mat <span class="tok-op">⊺</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] sq <span class="tok-op">←</span> mat <span class="tok-op">⊙</span> mat
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> lattice <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> gram <span class="tok-kw">و</span> sq <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">i32</span> <span class="tok-kw">total</span> <span class="tok-op">←</span> lo + hi + near
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> in_bounds <span class="tok-op">←</span> <span class="tok-kw">total</span> <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">و</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;euler=§ · trig=§ · hyp=§ · cube=§ · clamp=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · lattice=§ · range=§\n&quot;</span>(euler_ok, trig_ok, hyp, cube, clamped, sum_sq, fact5, all_pos, has_sixteen, lattice, in_bounds)
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 05: Numeric policies, ranges & infinity -->
+    <section class="sec" aria-labelledby="s05">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s05"><span class="sec-num">05</span> سياسات الأرقام، المجالات واللانهاية</h2>
+        <span class="sec-meta">الإشباع · الالتفاف · الفخ · <code>inf</code> · <code>∞</code></span>
+      </div>
+      <p class="prose">تحسب العمليات الصحيحة على المضيف القيمة الوسيطة بدقة وتطبّق سياسة الفيض مرة واحدة عند التخزين. حدّد الإشباع أو الالتفاف أو الفخ على مجالات مغلقة (<code>…</code>) أو نصف مفتوحة (<code>‥</code>) أو مفتوحة (<code>0.0 … ∞</code>)، وصنّف <code>∞</code> و<code>NaN</code>، أو اختر الأعداد الصحيحة غير المحدودة عبر <code>inf</code>.</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>05-numerics.fab</code></span>
+          <span class="code-caption">$ faber run 05-numerics.fab → clamped=100 · half_open=99 · wrapped=74 · prob=1.0 · nonneg=0.0 · ieee=true</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
+
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-cm"># Exact intermediate arithmetic: overflow policies apply once at the destination store.</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> lhs <span class="tok-op">←</span> <span class="tok-num">90</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u8</span> rhs <span class="tok-op">←</span> <span class="tok-num">40</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; clamped <span class="tok-op">←</span> lhs + rhs
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; half_open <span class="tok-op">←</span> lhs + rhs
+    <span class="tok-kw">ليكن</span> <span class="tok-kw">حلقة</span>&lt;<span class="tok-ty">u8</span>&gt; wrapped <span class="tok-op">←</span> lhs + rhs + <span class="tok-num">200</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">دقيق</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; checked <span class="tok-op">↤</span> lhs + rhs <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+
+    <span class="tok-cm"># Ranged floats clamp into [lo, hi] (including `0.0 … ∞`) and classify ∞ / NaN.</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; prob <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; nonneg <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> unit <span class="tok-op">←</span> prob
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> pos_inf <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f64</span> not_num <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">منطقي</span> ieee <span class="tok-op">←</span> unit.محدود() <span class="tok-kw">و</span> pos_inf.لانهائي() <span class="tok-kw">و</span> not_num.nan()
+
+    <span class="tok-cm"># Opt-in unbounded integer `inf` (no silent overflow); narrow back with `↦` + `⊥`.</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">inf</span> huge <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u64</span> narrowed <span class="tok-op">←</span> huge <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;clamped=§ · half_open=§ · wrapped=§ · checked=§ · prob=§ · nonneg=§ · ieee=§ · huge=§ · narrowed=§\n&quot;</span>(clamped, half_open, wrapped, checked, prob, nonneg, ieee, huge, narrowed)
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 06: Quick examples across domains -->
+    <section class="sec" aria-labelledby="s06">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s06"><span class="sec-num">06</span> أمثلة سريعة عبر المجالات</h2>
+        <a class="sec-meta" href="/domains/">كل المجالات (EN) →</a>
+      </div>
+      <p class="prose">يغطي المترجم نفسه حوسبة GPU، مظللات الرسوميات ثلاثية الأبعاد، تطبيقات الويب والحافة المنمّطة، ذاكرة الأنظمة، وأدوات سطر الأوامر التصريحية.</p>
+
       <div class="i18n-domain-block">
         <div class="i18n-domain-head">
           <h3 class="i18n-domain-title">الحوسبة وتعلّم الآلة</h3>
-          <a class="i18n-domain-link" href="/domains/compute/">دليل الحوسبة (EN) →</a>
+          <a class="i18n-domain-link" href="/domains/compute/">استكشف Compute (EN) →</a>
         </div>
-        <p class="prose">
-          الموتّرات (tensors) ذات الأشكال الساكنة ونوى الحوسبة عناصر أصيلة في اللغة. يُعلَّم المخزن المؤقت
-        القابل للتغيير في التوقيع وعند الاستدعاء معًا بـ <code>قابل_للتغيير</code>، ويعمل الملف نفسه على
-        CPU أو Apple Metal أو وحدات معالجة NVIDIA عبر <code>--device</code>.
-        </p>
+        <p class="prose">الموترات ذات الشكل الثابت (<code>tf32[4]</code>) والنوى المتوازية والدوال النقية الساكنة بلا حجز كومة والاختزالات المهيكلة تعمل على CPU أو Apple Metal أو NVIDIA CUDA عبر <code>--device</code>.</p>
         <div class="code-block">
-        <div class="code-head">
-          <span class="code-title"><code>03-kernel.fab</code> (ar)</span>
-          <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
-        </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">"ar"</span>
+          <div class="code-head">
+            <span class="code-title"><code>06-compute.fab</code></span>
+            <span class="code-caption">$ faber run --device cpu 06-compute.fab → activations = [0.0, 0.5, 5.0, 0.0] · energy = 25.25</span>
+          </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">"norma:console"</span> <span class="tok-kw">ليكن</span> الطرفية
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
 
+<span class="tok-cm"># `tf32[4]` is shorthand for `tensor&lt;f32, [4]&gt;` — a 4-element float32 tensor.</span>
+<span class="tok-cm"># This kernel computes `max(scale * input[i] + bias[i], 0)` across parallel lanes,</span>
+<span class="tok-cm"># targeting CPU threads, Apple Metal, or NVIDIA CUDA from the same source.</span>
 <span class="tok-op">@</span> <span class="tok-kw">عام</span>
-<span class="tok-kw">نواة</span> الخطي_المصحح(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] المدخل, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] الانحياز, <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] المخرج, <span class="tok-ty">f32</span> المقياس) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
-    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> المدخل <span class="tok-kw">عند</span> [فهرس] <span class="tok-kw">خيط</span> lane <span class="tok-kw">ليكن</span> عنصر {
-        <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> القيمة_الخطية <span class="tok-op">←</span> المقياس * عنصر + الانحياز[فهرس]
-        المخرج[فهرس] <span class="tok-op">←</span> <span class="tok-kw">عندما</span> القيمة_الخطية <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">إذن</span> القيمة_الخطية <span class="tok-kw">وإلا</span> <span class="tok-num">0.0</span>
+<span class="tok-kw">نواة</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] input, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] output, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
+    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> input <span class="tok-kw">عند</span> [idx] <span class="tok-kw">خيط</span> lane <span class="tok-kw">ليكن</span> elem {
+        <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> linear <span class="tok-op">←</span> scale * elem + bias[idx]
+        output[idx] <span class="tok-op">←</span> <span class="tok-kw">عندما</span> linear <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">إذن</span> linear <span class="tok-kw">وإلا</span> <span class="tok-num">0.0</span>
     }
+}
+
+<span class="tok-cm"># `pure static` guarantees no side effects and zero heap allocation.</span>
+<span class="tok-cm"># Closures are non-capturing by default; `reduce via sum` folds the tensor directly.</span>
+<span class="tok-op">@</span> <span class="tok-kw">عام</span>
+<span class="tok-kw">دالة</span> l2_energy(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] values) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
+    <span class="tok-kw">ليكن</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> square <span class="tok-op">←</span> <span class="tok-kw">دالة</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">نقي</span> <span class="tok-kw">سكوني</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v * v
+    <span class="tok-kw">أعد</span> <span class="tok-op">∑</span> <span class="tok-kw">من</span> values <span class="tok-kw">ليكن</span> v <span class="tok-op">∴</span> square(v)
 }
 
 <span class="tok-kw">بداية</span> {
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] المدخل <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] الانحياز <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] المخرج <span class="tok-op">←</span> <span class="tok-kw">فارغ</span>
-    الخطي_المصحح(المدخل, الانحياز, <span class="tok-kw">قابل_للتغيير</span> المخرج, <span class="tok-num">2.0</span>)
-    الطرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(المخرج.flatten())
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] input <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] output <span class="tok-op">←</span> <span class="tok-kw">فارغ</span>
+    affine_relu(input, bias, <span class="tok-kw">قابل_للتغيير</span> output, <span class="tok-num">2.0</span>)
+
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> energy <span class="tok-op">←</span> l2_energy(output)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;activations = § · energy = §\n&quot;</span>(output.flatten(), energy)
 }</code></pre>
+        </div>
       </div>
-      </div>
+
       <div class="i18n-domain-block">
         <div class="i18n-domain-head">
           <h3 class="i18n-domain-title">الرسوميات والهندسة</h3>
-          <a class="i18n-domain-link" href="/domains/graphics/">دليل الرسوميات · Triga (EN) →</a>
+          <a class="i18n-domain-link" href="/domains/graphics/">استكشف Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">
-          تحمل المتجهات أبعادها مباشرة في نظام الأنواع (<code>vf32[3]</code>) مع الضرب النقطي الأصلي (<code>⋅</code>)—وهو أساس مكتبة الرسوميات <a href="/domains/graphics/">Triga</a>.
-        </p>
+        <p class="prose">مع <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>)، تحدّد العقود (<code>@ Position</code> و<code>@ Vertex</code> و<code>@ Fragment</code>) مراحل التظليل فوق المتجهات (<code>vf32[3]</code> و<code>vf32[4]</code>) والضرب النقطي (<code>⋅</code>) مع توليد WGSL والاختبار المباشر على المعالج.</p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>04-graphics.fab</code> (ar)</span>
-            <span class="code-caption">$ faber run 04-graphics.fab → تقاطع=[0.0, 1.0, -2.5] · مقابلة=-1.0</span>
+            <span class="code-title"><code>07-graphics.fab</code></span>
+            <span class="code-caption">$ faber run 07-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">&quot;ar&quot;</span>
+<pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
 
-دالة نقطة_شعاع(vf32[<span class="tok-num">3</span>] أصل, vf32[<span class="tok-num">3</span>] اتجاه, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
-    أعد أصل + اتجاه * t
+<span class="tok-cm"># `@ Vertex`, `@ Fragment`, and `@ Position` are library-defined contracts</span>
+<span class="tok-cm"># from `@faberlang/triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,</span>
+<span class="tok-cm"># while `main` invokes the same fragment stage directly on the host CPU.</span>
+<span class="tok-kw">صنف</span> LitVertex {
+    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] clip
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color
 }
 
-بداية {
-    ليكن vf32[<span class="tok-num">3</span>] أصل <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
-    ليكن vf32[<span class="tok-num">3</span>] اتجاه <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    ليكن vf32[<span class="tok-num">3</span>] تقاطع <span class="tok-op">←</span> نقطة_شعاع(أصل, اتجاه, <span class="tok-num">2.5</span>)
-    ليكن f32 مقابلة <span class="tok-op">←</span> اتجاه <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> متجه&lt;f32, [<span class="tok-num">3</span>]&gt;)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;تقاطع=§ · مقابلة=§\n&quot;</span>(تقاطع, مقابلة)
+<span class="tok-op">@</span> <span class="tok-kw">عام</span>
+<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">دالة</span> lit_vertex(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] position, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> LitVertex {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] clip <span class="tok-op">↤</span> [position[<span class="tok-num">0</span>], position[<span class="tok-num">1</span>], position[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
+    <span class="tok-kw">أعد</span> LitVertex { clip <span class="tok-op">←</span> clip, normal <span class="tok-op">←</span> normal, color <span class="tok-op">←</span> color }
+}
+
+<span class="tok-op">@</span> <span class="tok-kw">عام</span>
+<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">دالة</span> lambert_fragment(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] light <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+
+    <span class="tok-cm"># `⋅` is the built-in vector dot product; clamp diffuse lighting to [0, 1].</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> diffuse <span class="tok-op">←</span> (normal <span class="tok-op">⋅</span> light).<span class="tok-kw">الأقصى</span>(<span class="tok-num">0.0</span>)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">f32</span> lit <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * diffuse
+    <span class="tok-kw">أعد</span> [color[<span class="tok-num">0</span>] * lit, color[<span class="tok-num">1</span>] * lit, color[<span class="tok-num">2</span>] * lit, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">متجه</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+}
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] white <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] facing <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] away <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;facing = § · away = §\n&quot;</span>(lambert_fragment(facing, white), lambert_fragment(away, white))
 }</code></pre>
         </div>
       </div>
+
       <div class="i18n-domain-block">
         <div class="i18n-domain-head">
           <h3 class="i18n-domain-title">الويب والحافة</h3>
-          <a class="i18n-domain-link" href="/domains/web/">دليل الويب · Pagina (EN) →</a>
+          <a class="i18n-domain-link" href="/domains/web/">استكشف Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">
-          تُمثَّل عروض HTML كقيم مُنمَّطة عادية تُصاغ بقوالب <code>«…»</code>، وتمتد من مكتبة <a href="/domains/web/">Pagina</a> إلى Cloudflare Workers عبر WebAssembly.
-        </p>
+        <p class="prose">ترجم معالجات الحافة المنمّطة مباشرة إلى WebAssembly بلا شيفرة JavaScript وسيطة: يربط <code>@ json</code> حقول JSON بالأصناف، وتبني <a href="/domains/web/">Pagina</a> أشجار HTML آمنة، ويوجّه <code>@faberlang/cloudflare:worker</code> طلبات HTTP عبر معالجات مسار مجهولة.</p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>05-web.fab</code> (ar)</span>
-            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+            <span class="code-title"><code>08-web.fab</code></span>
+            <span class="code-caption">$ faber check 08-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
           </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">&quot;ar&quot;</span>
+<pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:json&quot;</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">ليكن</span> cf
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span>
 
-صنف عرض {
-    ليكن نص وسم
-    ليكن نص محتوى
-
-    دالة تصيير() <span class="tok-op">→</span> نص {
-        أعد <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(ذات.وسم, ذات.محتوى, ذات.وسم)
-    }
+<span class="tok-cm"># `@ json` generates typed JSON encode/decode; field annotations map wire names.</span>
+<span class="tok-op">@</span> <span class="tok-kw">جسون</span>
+<span class="tok-kw">صنف</span> NotePayload {
+    <span class="tok-op">@</span> <span class="tok-kw">جسون</span> { <span class="tok-kw">اسم</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">نص</span> title
 }
 
-بداية {
-    ليكن عرض عنوان <span class="tok-op">←</span> عرض { وسم <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, محتوى <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(عنوان.تصيير())
+<span class="tok-kw">دالة</span> render_card(<span class="tok-ty">نص</span> title) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
+    <span class="tok-cm"># `pagina` builds typed HTML trees and escapes text fail-closed.</span>
+    <span class="tok-kw">ليكن</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">&quot;article&quot;</span>, [pagina.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [pagina.node(<span class="tok-str">&quot;h1&quot;</span>, [], [pagina.text_view(title)])])
+    <span class="tok-kw">ليكن</span> pagina.Document doc <span class="tok-op">←</span> pagina.document(<span class="tok-str">&quot;en&quot;</span>, [], [], [body])
+    <span class="tok-kw">أعد</span> pagina.html_document(doc) ⁇ <span class="tok-str">&quot;&quot;</span>
+}
+
+<span class="tok-cm"># `answer` declares a Cloudflare Worker route handler compiled directly to WebAssembly.</span>
+<span class="tok-kw">أجب</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">نص</span> raw_path) <span class="tok-op">→</span> <span class="tok-ty">فراغ</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> path <span class="tok-op">←</span> <span class="tok-kw">عندما</span> raw_path.طول() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> raw_path <span class="tok-kw">وإلا</span> cf.req_path()
+
+    <span class="tok-kw">إذا</span> cf.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">و</span> path <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+        <span class="tok-kw">افعل</span> {
+            <span class="tok-kw">ليكن</span> <span class="tok-kw">جسون</span> parsed <span class="tok-op">←</span> json.parse(cf.req_body())
+            <span class="tok-kw">ليكن</span> NotePayload <span class="tok-kw">note</span> <span class="tok-op">←</span> parsed <span class="tok-op">↦</span> NotePayload
+            cf.respond_html(<span class="tok-num">200</span>, render_card(<span class="tok-kw">note</span>.title))
+        }
+        <span class="tok-kw">التقط</span> err {
+            cf.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+        }
+        <span class="tok-kw">أعد</span>
+    }
+
+    cf.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;Not found: §&quot;</span>(path))
+}
+
+<span class="tok-kw">بداية</span> {
 }</code></pre>
         </div>
       </div>
+
       <div class="i18n-domain-block">
         <div class="i18n-domain-head">
           <h3 class="i18n-domain-title">برمجة الأنظمة</h3>
-          <a class="i18n-domain-link" href="/domains/systems/">دليل الأنظمة (EN) →</a>
+          <a class="i18n-domain-link" href="/domains/systems/">استكشف Systems (EN) →</a>
         </div>
-        <p class="prose">
-          تُحسب العمليات الصحيحة بدقة تامة وتطبّق سياسة التخزين—مثل <code>saturating&lt;u8&gt;</code>—مرة واحدة عند الإسناد، دون سلوك غير معرّف.
-        </p>
+        <p class="prose">تجمع فابر بين فك التشفير الثنائي بترتيب بايتات صريح (<code>via be</code> و<code>via hex</code>)، الإشباع عند التخزين، كلمات البتات، صفحات الذاكرة المحاذية بحجم 4&nbsp;كيلوبايت، المحادثات المنمّطة ومكتبة <code>faber:crypto</code>.</p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>06-systems.fab</code> (ar)</span>
-            <span class="code-caption">$ faber run 06-systems.fab → ساطع=255 · محصور=0</span>
+            <span class="code-title"><code>09-systems.fab</code></span>
+            <span class="code-caption">$ faber run 09-systems.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · sha256=32B</span>
           </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">&quot;ar&quot;</span>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:crypto&quot;</span>
 
-دالة مزج_قناة(u8 أساس, u8 تعزيز, u8 تضاؤل) <span class="tok-op">→</span> مشبع&lt;u8&gt; {
-    ليكن مشبع&lt;u8&gt; ناتج <span class="tok-op">←</span> أساس + تعزيز - تضاؤل
-    أعد ناتج
+<span class="tok-kw">صنف</span> FrameHeader {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> magic
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] flags
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">u8</span>&gt; priority
 }
 
-بداية {
-    ليكن مشبع&lt;u8&gt; ساطع <span class="tok-op">←</span> مزج_قناة(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
-    ليكن مشبع&lt;u8&gt; محصور <span class="tok-op">←</span> مزج_قناة(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;ساطع=§ · محصور=§\n&quot;</span>(ساطع, محصور)
+<span class="tok-cm"># Parse a big-endian binary header: `via be` decodes network byte order,</span>
+<span class="tok-cm"># `words[1]` holds 32 raw flag bits, and `saturating&lt;u8&gt;` clamps overflow at the store.</span>
+<span class="tok-kw">دالة</span> parse_header(<span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">b8</span>&gt; frame) <span class="tok-op">→</span> FrameHeader <span class="tok-op">⇥</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">إذا</span> frame.طول() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">إذن</span> <span class="tok-kw">ارم</span> <span class="tok-str">&quot;truncated frame&quot;</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">u16</span> magic <span class="tok-op">←</span> frame.شريحة(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">كلمات</span>[<span class="tok-num">1</span>] flags <span class="tok-op">←</span> (frame.شريحة(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">عبر</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">مشبع</span>&lt;<span class="tok-ty">u8</span>&gt; priority <span class="tok-op">↤</span> (frame[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
+    <span class="tok-kw">أعد</span> FrameHeader { magic <span class="tok-op">←</span> magic, flags <span class="tok-op">←</span> flags, priority <span class="tok-op">←</span> priority }
+}
+
+<span class="tok-cm"># Typed conversation route: callers send raw bytes and receive a formatted summary.</span>
+<span class="tok-kw">أجب</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">b8</span>&gt; raw) <span class="tok-op">→</span> <span class="tok-ty">نص</span> {
+    <span class="tok-kw">ليكن</span> FrameHeader hdr <span class="tok-op">←</span> parse_header(raw) <span class="tok-op">⊥</span> FrameHeader { magic <span class="tok-op">←</span> <span class="tok-num">0</span>, flags <span class="tok-op">←</span> <span class="tok-num">0</span>, priority <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">أعد</span> <span class="tok-str">&quot;magic=§ · flags=§ · prio=§&quot;</span>(hdr.magic, hdr.flags <span class="tok-op">↦</span> <span class="tok-ty">أسكي</span>[<span class="tok-num">8</span>] <span class="tok-kw">عبر</span> <span class="tok-kw">ست_عشري</span>, hdr.priority)
+}
+
+<span class="tok-kw">بداية</span> {
+    <span class="tok-cm"># Allocate a 4 KiB page-aligned buffer (`pages[1]` = 32 blocks of `words[32]`).</span>
+    <span class="tok-kw">قابل_للتغيير</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">كلمات</span>[<span class="tok-num">32</span>]&gt; blocks <span class="tok-op">←</span> []
+    <span class="tok-kw">كرر</span> <span class="tok-kw">قبل</span> <span class="tok-num">32</span> {
+        blocks.ألحق(<span class="tok-num">0</span>)
+    }
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">صفحات</span>[<span class="tok-num">1</span>] page <span class="tok-op">↤</span> blocks
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">b32</span> first_word <span class="tok-op">←</span> page[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
+
+    <span class="tok-cm"># 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).</span>
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">b8</span>&gt; wire <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قناة</span>&lt;<span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">نص</span>&gt; ch <span class="tok-op">←</span> <span class="tok-kw">اتصل</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (wire)
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> summary <span class="tok-op">←</span> ch <span class="tok-op">↦</span> <span class="tok-ty">نص</span>
+
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">b8</span>&gt; sha <span class="tok-op">←</span> crypto.digest&lt;<span class="tok-kw">عبر</span> sha256&gt;(wire) <span class="tok-op">⊥</span> []
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · page0=§ · sha256=§B\n&quot;</span>(summary, first_word <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, sha.طول())
 }</code></pre>
         </div>
       </div>
+
       <div class="i18n-domain-block">
         <div class="i18n-domain-head">
           <h3 class="i18n-domain-title">أدوات سطر الأوامر</h3>
-          <a class="i18n-domain-link" href="/domains/cli/">دليل CLI · Coreutils (EN) →</a>
+          <a class="i18n-domain-link" href="/domains/cli/">استكشف CLI / Coreutils (EN) →</a>
         </div>
-        <p class="prose">
-          تُبنى الملفات التنفيذية الأصلية المستقلة عبر <code>faber build -t clif</code> مع دعم مدمج لمعاملات سطر الأوامر وعامل الدمج الاختياري (<code>⁇</code>) ووحدة <code>norma:process</code>.
-        </p>
+        <p class="prose">تحليل الوسائط تصريحي ومُدقّق وقت الترجمة: تولّد <code>@ cli</code> و<code>@ version</code> و<code>@ description</code> و<code>@ option</code> و<code>@ operand</code> سجلات منمّطة مع <code>--help</code> و<code>--version</code> تلقائيًا.</p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>07-cli.fab</code> (ar)</span>
-            <span class="code-caption">$ faber run 07-cli.fab → مرحباً، عالم</span>
+            <span class="code-title"><code>10-cli.fab</code></span>
+            <span class="code-caption">$ faber run 10-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
           </div>
-<pre class="code-pre"><code>+++ toml
-locale = <span class="tok-str">&quot;ar&quot;</span>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;ar&quot;</span>
 
-+++ faber
-استورد من <span class="tok-str">&quot;norma:console&quot;</span>
-استورد من <span class="tok-str">&quot;norma:process&quot;</span>
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">استورد</span> <span class="tok-kw">من</span> <span class="tok-str">&quot;faber:console&quot;</span>
 
-بداية وسائط معاملات {
-    ليكن نص هدف <span class="tok-op">←</span> معاملات.اجلب(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;عالم&quot;</span>
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;مرحباً، §\n&quot;</span>(هدف)
-    process.exit_process(<span class="tok-num">0</span>)
+<span class="tok-cm"># Compiler-checked CLI annotations generate argument parsing, `--help`, and `--version`.</span>
+<span class="tok-cm"># `main args cli` binds the typed record whose fields match each `binding` name.</span>
+<span class="tok-op">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">اسم</span> = <span class="tok-str">&quot;salve&quot;</span> }
+<span class="tok-op">@</span> <span class="tok-kw">إصدار</span> <span class="tok-str">&quot;0.1.0&quot;</span>
+<span class="tok-op">@</span> <span class="tok-kw">وصف</span> <span class="tok-str">&quot;Declarative, compiler-checked CLI tool in Faber&quot;</span>
+<span class="tok-op">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> = shout, <span class="tok-kw">مختصر</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">مفصل</span> = <span class="tok-str">&quot;shout&quot;</span>, <span class="tok-kw">نمط</span> = <span class="tok-ty">منطقي</span>, <span class="tok-kw">وصف</span> = <span class="tok-str">&quot;Print in uppercase&quot;</span> }
+<span class="tok-op">@</span> <span class="tok-kw">خيار</span> { <span class="tok-kw">binding</span> = greeting, <span class="tok-kw">مختصر</span> = <span class="tok-str">&quot;g&quot;</span>, <span class="tok-kw">مفصل</span> = <span class="tok-str">&quot;greeting&quot;</span>, <span class="tok-kw">نمط</span> = <span class="tok-ty">نص</span>, <span class="tok-kw">وصف</span> = <span class="tok-str">&quot;Greeting word&quot;</span>, <span class="tok-kw">عوض</span> = <span class="tok-str">&quot;Hello&quot;</span> }
+<span class="tok-op">@</span> <span class="tok-kw">معامل</span> { <span class="tok-kw">باقي</span> = <span class="tok-kw">صواب</span>, <span class="tok-kw">نمط</span> = <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">نص</span>&gt;, <span class="tok-kw">binding</span> = names, <span class="tok-kw">وصف</span> = <span class="tok-str">&quot;Names to greet&quot;</span> }
+<span class="tok-kw">بداية</span> <span class="tok-kw">وسائط</span> <span class="tok-kw">cli</span> {
+    <span class="tok-kw">ليكن</span> <span class="tok-ty">قائمة</span>&lt;<span class="tok-ty">نص</span>&gt; targets <span class="tok-op">←</span> <span class="tok-kw">عندما</span> <span class="tok-kw">cli</span>.names.طول() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">إذن</span> <span class="tok-kw">cli</span>.names <span class="tok-kw">وإلا</span> [<span class="tok-str">&quot;world&quot;</span>]
+    <span class="tok-kw">كرر</span> <span class="tok-kw">من</span> targets <span class="tok-kw">ليكن</span> name {
+        <span class="tok-kw">ليكن</span> <span class="tok-ty">نص</span> line <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(<span class="tok-kw">cli</span>.greeting, name)
+        console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">عندما</span> <span class="tok-kw">cli</span>.shout <span class="tok-kw">إذن</span> line.أحرف_كبيرة() <span class="tok-kw">وإلا</span> line)
+    }
 }</code></pre>
         </div>
       </div>
     </section>
 
-    <!-- 04: جرِّب Faber بالعربية -->
-    <section class="sec" aria-labelledby="s04">
+    <!-- 07: Try it locally -->
+    <section class="sec" aria-labelledby="s07">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s04"><span class="sec-num">04</span> جرِّب Faber بالعربية على جهازك</h2>
-        <a class="sec-meta" href="/start/">ثبّت Faber →</a>
+        <h2 class="sec-h" id="s07"><span class="sec-num">07</span> جرّب فابر بالعربية</h2>
+        <a class="sec-meta" href="/start/">تثبيت فابر →</a>
       </div>
-      <p class="prose">
-        حزمة <code>ar</code> مدمجة في الملف التنفيذي للمترجم — دون تنزيلات إضافية. حوِّل أي ملف موجود إلى
-        العربية، أو اطلب الرسائل التشخيصية بـ <code>ar</code>، أو اقرأ
-        <a href="/language/">نظرة عامة على اللغة</a> و
-        <a href="/papers/04-sealed-locales/">الورقة 04: اللغات المحلية المختومة</a> (بالإنجليزية).
-      </p>
+      <p class="prose">حوّل أي ملف بين اللغات الـ 14 بلا فقدان في أي وقت، أو اقرأ <a href="/language/">النظرة العامة الكاملة للغة</a> و<a href="/papers/04-sealed-locales/">الورقة 04: اللغات المختومة</a>.</p>
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title">أوامر واجهة سطر الأوامر</span>
-          <span class="code-caption">التحقق والتشغيل والاختبار والتحويل</span>
+          <span class="code-title">أوامر سطر الأوامر</span>
+          <span class="code-caption">فحص، تشغيل، اختبار، تحويل وترجمة رسائل التشخيص</span>
         </div>
-<pre class="code-pre"><code>$ faber check --diagnostics-locale ar 01-basics.fab
-$ faber run 01-basics.fab
+<pre class="code-pre"><code>$ faber check 01-basics.fab
 $ faber test 02-tests.fab
-$ faber convert --to ar --stdout program.fab</code></pre>
+$ faber run 04-math.fab
+$ faber run 05-numerics.fab
+$ faber run --device cpu 06-compute.fab
+$ faber run 10-cli.fab -- --help
+$ faber convert --to ar --stdout 06-compute.fab
+$ faber check --diagnostics-locale ar 06-compute.fab</code></pre>
       </div>
     </section>
   </div>
@@ -466,12 +719,11 @@ $ faber convert --to ar --stdout program.fab</code></pre>
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org/examples/ar · MIT OR Apache-2.0</span>
-    <span>Locale: ar</span>
+    <span>اللغة: ar</span>
     <div class="foot-links">
       <a href="/">Home</a>
-      <a href="/examples/">All Locales</a>
+      <a href="/domains/">Domains</a>
       <a href="/language/">Language</a>
-      <a href="/examples/" aria-current="page">Examples</a>
       <a href="/start/">Get Started</a>
     </div>
   </div>
