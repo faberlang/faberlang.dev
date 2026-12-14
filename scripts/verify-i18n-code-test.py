@@ -143,6 +143,20 @@ class ExtractSnippetsTest(unittest.TestCase):
         snippets, _ = MOD.extract_snippets(html)
         self.assertEqual([(s.name, s.mode) for s in snippets], [("snippet-1.fab", "check")])
 
+    def test_external_mode_is_skipped(self) -> None:
+        html = page(
+            code_block("01-basics.fab", "$ faber run 01-basics.fab → ok", BASICS),
+            code_block(
+                "05-graphics.fab",
+                "$ faber run 05-graphics.fab → ok",
+                'import from "triga:shader"\nmain {}',
+                attrs=' data-faber-verify="external"',
+            ),
+        )
+        snippets, skipped = MOD.extract_snippets(html)
+        self.assertEqual([(s.name, s.mode) for s in snippets], [("01-basics.fab", "run")])
+        self.assertEqual(skipped, 1)
+
     def test_rejects_unknown_verify_mode(self) -> None:
         html = '<pre class="code-pre" data-faber-verify="execute"><code>main {}</code></pre>'
         with self.assertRaisesRegex(ValueError, "data-faber-verify='execute'"):

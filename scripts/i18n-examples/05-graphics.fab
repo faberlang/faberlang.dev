@@ -1,0 +1,43 @@
++++ toml
+locale = "en"
+
++++ faber
+import from "norma:console"
+import from "triga:shader"
+
+# `@ Vertex`, `@ Fragment`, and `@ Position` are library-defined contracts
+# from `triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,
+# while `main` invokes the same fragment stage directly on the host CPU.
+class LitVertex {
+    @ Position
+    mut vf32[4] clip
+    mut vf32[3] normal
+    mut vf32[3] color
+}
+
+@ public
+@ Vertex
+fn lit_vertex(vf32[3] position, vf32[3] normal, vf32[3] color) → LitVertex {
+    let vf32[4] clip ↤ [position[0], position[1], position[2], 1.0]
+    return LitVertex { clip ← clip, normal ← normal, color ← color }
+}
+
+@ public
+@ Fragment
+fn lambert_fragment(vf32[3] normal, vf32[3] color) → vf32[4] {
+    let vf32[3] light ↤ [0.0, 0.0, 1.0]
+    # `⋅` is the built-in vector dot product; clamp diffuse lighting to [0, 1].
+    let f32 diffuse ← (normal ⋅ light).maximum(0.0)
+    let f32 lit ← 0.2 + 0.8 * diffuse
+    return [color[0] * lit, color[1] * lit, color[2] * lit, 1.0] ↦ vf32[4]
+}
+
+main {
+    let vf32[3] white ↤ [1.0, 1.0, 1.0]
+    let vf32[3] facing ↤ [0.0, 0.0, 1.0]
+    let vf32[3] away ↤ [0.0, 0.0, -1.0]
+    console.out ⇇ "facing = § · away = §\n"(
+        lambert_fragment(facing, white),
+        lambert_fragment(away, white)
+    )
+}

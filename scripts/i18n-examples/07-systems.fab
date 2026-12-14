@@ -1,0 +1,45 @@
++++ toml
+locale = "en"
+
++++ faber
+import from "norma:console"
+import from "norma:fs"
+
+class FrameHeader {
+    let u16 magic
+    let words[1] flags
+    let saturating<u8> priority
+}
+
+# Parse a big-endian binary header: `via be` decodes network byte order,
+# `words[1]` holds 32 raw flag bits, and `saturating<u8>` clamps overflow at the store.
+fn parse_header(list<b8> frame) → FrameHeader ⇥ string {
+    if frame.length() ≺ 7 then throw "truncated frame"
+    let u16 magic ← frame.slice(0, 2) ↦ u16 via be
+    let words[1] flags ← (frame.slice(2, 6) ↦ u32 via be) ↦ words[1]
+    let saturating<u8> priority ↤ (frame[6] ↦ u8) + 200
+    return FrameHeader { magic ← magic, flags ← flags, priority ← priority }
+}
+
+# Typed conversation route: callers send raw bytes and receive a formatted summary.
+@ answer 'frame:inspect'
+fn on_frame(list<b8> raw) → string {
+    let FrameHeader hdr ← parse_header(raw) ⊥ FrameHeader { magic ← 0, flags ← 0, priority ← 0 }
+    return "magic=§ · flags=§ · prio=§"(hdr.magic, hdr.flags ↦ ascii[8] via hex, hdr.priority)
+}
+
+main {
+    # Allocate a 4 KiB page-aligned buffer (`pages[1]` = 32 blocks of `words[32]`).
+    mut list<words[32]> blocks ← []
+    for exclusive 32 let ? { blocks.append(0) }
+    let pages[1] page ↤ blocks
+    let b32 first_word ← page[0][0]
+
+    # 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).
+    let list<b8> wire ← [0xFA, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x64]
+    let channel<list<b8>, string> ch ← call 'frame:inspect' (wire)
+    let string summary ← ch ↦ string
+
+    let string snap_path ← fs.join([fs.temp_dir(), "faber-frame.bin"])
+    console.out ⇇ "§ · page0=§ · cached=§\n"(summary, first_word ≡ 0x00000000, fs.exists(snap_path))
+}
