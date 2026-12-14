@@ -6,21 +6,31 @@ locale = "en"
 class Bounds {
     let i32 low
     let i32 high
+    mut u32 clamped = 0
 
     fn clamp(i32 value) → i32 {
-        if value ≺ self.low then return self.low
-        if value ≻ self.high then return self.high
+        if value ≺ self.low {
+            self.clamped ↑
+            return self.low
+        }
+        if value ≻ self.high {
+            self.clamped ↑
+            return self.high
+        }
         return value
     }
 }
 
 +++ faber test
 describe "bounds and list methods" {
-    test "clamps values to the configured range" {
-        let Bounds window ← Bounds { low ← 0, high ← 10 }
+    test "clamps values and tracks out-of-range hits" {
+        mut Bounds window ← Bounds { low ← 0, high ← 10 }
         assert window.clamp(5) ≡ 5
         assert window.clamp(-3) ≡ 0
         assert window.clamp(42) ≡ 10
+        assert window.clamped ≡ 2
+        window.clamped ← 0
+        assert window.clamped ≡ 0
     }
 
     test "sorts and sums a mutable list" {
