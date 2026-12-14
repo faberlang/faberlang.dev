@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
 Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
 
 +++ faber
-import from "norma:console"
+import from "faber:console"
 
 @ public
 fn double(i32 n) → i32 {

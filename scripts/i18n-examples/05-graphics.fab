@@ -2,11 +2,11 @@
 locale = "en"
 
 +++ faber
-import from "norma:console"
-import from "triga:shader"
+import from "faber:console"
+import from "@faberlang/triga:shader"
 
 # `@ Vertex`, `@ Fragment`, and `@ Position` are library-defined contracts
-# from `triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,
+# from `@faberlang/triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,
 # while `main` invokes the same fragment stage directly on the host CPU.
 class LitVertex {
     @ Position

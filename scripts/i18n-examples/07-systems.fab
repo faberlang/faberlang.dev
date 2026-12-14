@@ -2,8 +2,8 @@
 locale = "en"
 
 +++ faber
-import from "norma:console"
-import from "norma:fs"
+import from "faber:console"
+import from "faber:fs"
 
 class FrameHeader {
     let u16 magic
@@ -22,8 +22,7 @@ fn parse_header(list<b8> frame) → FrameHeader ⇥ string {
 }
 
 # Typed conversation route: callers send raw bytes and receive a formatted summary.
-@ answer 'frame:inspect'
-fn on_frame(list<b8> raw) → string {
+answer '@demo/frame:inspect' (list<b8> raw) → string {
     let FrameHeader hdr ← parse_header(raw) ⊥ FrameHeader { magic ← 0, flags ← 0, priority ← 0 }
     return "magic=§ · flags=§ · prio=§"(hdr.magic, hdr.flags ↦ ascii[8] via hex, hdr.priority)
 }
@@ -37,7 +36,7 @@ main {
 
     # 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).
     let list<b8> wire ← [0xFA, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x64]
-    let channel<list<b8>, string> ch ← call 'frame:inspect' (wire)
+    let channel<list<b8>, string> ch ← call '@demo/frame:inspect' (wire)
     let string summary ← ch ↦ string
 
     let string snap_path ← fs.join([fs.temp_dir(), "faber-frame.bin"])
