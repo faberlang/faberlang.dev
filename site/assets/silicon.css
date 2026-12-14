@@ -257,7 +257,7 @@ textarea:focus-visible {
 .subbar-in {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 7px 28px;
+  padding: 9px 28px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -308,15 +308,19 @@ textarea:focus-visible {
   gap: 8px 24px;
   flex-wrap: wrap;
 }
+.subbar-links li {
+  display: flex;
+  align-items: center;
+}
 .subbar-links a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   color: var(--muted);
   text-decoration: none;
-  font: 500 12.5px/1.2 var(--mono);
-  padding: 3px 6px;
-  margin: -3px -6px;
+  font: 500 12.5px/1 var(--mono);
+  padding: 4px 6px;
+  margin: -4px -6px;
   border-radius: 3px;
   transition: color 120ms ease, background 120ms ease;
 }
@@ -1603,7 +1607,7 @@ a.btn-secondary {
 }
 @media (max-width: 720px) {
   .topbar-in { padding: 12px 18px 10px; }
-  .subbar-in { padding: 7px 18px; gap: 10px; }
+  .subbar-in { padding: 9px 18px; gap: 10px; }
   .menu-btn { display: inline-flex; align-items: center; }
   .nav-wrap { display: contents; }
   .topnav {
