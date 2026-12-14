@@ -51,11 +51,12 @@ EXAMPLE_MODES = {
     "02-tests.fab": "test",
     "03-kernel.fab": "run-cpu",
     "03-sections.fab": "run",
-    "04-compute.fab": "run-cpu",
-    "05-graphics.fab": EXTERNAL_MODE,
-    "06-web.fab": EXTERNAL_MODE,
-    "07-systems.fab": "run",
-    "08-cli.fab": "run",
+    "04-math.fab": "run",
+    "05-compute.fab": "run-cpu",
+    "06-graphics.fab": EXTERNAL_MODE,
+    "07-web.fab": EXTERNAL_MODE,
+    "08-systems.fab": "run",
+    "09-cli.fab": "run",
 }
 KERNEL_OUTPUT = "[0.0, 0.5, 5.0, 0.0]"
 TEST_OK_RE = re.compile(r"test result: ok\.")
