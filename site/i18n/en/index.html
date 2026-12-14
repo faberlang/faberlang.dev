@@ -315,10 +315,74 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
       </div>
     </section>
 
-    <!-- 04: Quick examples across domains -->
+    <!-- 04: Mathematical notation & reduction glyphs -->
     <section class="sec" aria-labelledby="s04">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Quick examples across domains</h2>
+        <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Mathematical notation &amp; reduction glyphs</h2>
+        <span class="sec-meta">Locale-invariant blackboard glyphs</span>
+      </div>
+      <p class="prose">
+        Mathematical notation is built directly into the compiler across every reader locale: exact <code>π</code>,
+        complex numbers (<code>ⅈ</code>), radicals (<code>√</code>, <code>∛</code>), true division (<code>÷</code>),
+        rounding brackets (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), infix lattice clamps
+        (<code>⊔</code>, <code>⊓</code>), reduction and quantifier glyphs (<code>∑</code>, <code>∏</code>,
+        <code>∀</code>, <code>∃</code>), linear algebra operators (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>),
+        fused all-element comparisons (<code>⊑</code>), and range membership/inclusion (<code>∈</code>, <code>⊂</code>).
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>04-math.fab</code></span>
+          <span class="code-caption">$ faber run 04-math.fab → euler=true · trig=true · hyp=5.0 · cube=3.0 · ∑k²=55 · 5!=120 · ∀=true · ∃=true</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
+
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">&quot;faber:console&quot;</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-cm"># Exact π, Euler&#x27;s identity with complex `ⅈ`, prefix trig, and fuzzy equality `≈`.</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">cf64</span> euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).<span class="tok-kw">exp</span>() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> euler_ok <span class="tok-op">←</span> euler.<span class="tok-kw">abs</span>() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> trig_ok <span class="tok-op">←</span> <span class="tok-kw">cos</span> <span class="tok-num">π</span> <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+
+    <span class="tok-cm"># Radicals (`√`, `∛`), true division (`÷`), infix clamp (`⊔` max, `⊓` min),</span>
+    <span class="tok-cm"># and rounding brackets (`⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` nearest half-even).</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> hyp <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> cube <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> half <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> clamped <span class="tok-op">←</span> half <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> lo <span class="tok-op">←</span> <span class="tok-op">⌊</span>half<span class="tok-op">⌋</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> hi <span class="tok-op">←</span> <span class="tok-op">⌈</span>half<span class="tok-op">⌉</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> near <span class="tok-op">←</span> <span class="tok-op">⌊</span>half<span class="tok-op">⌉</span>
+
+    <span class="tok-cm"># Mathematical reduction glyphs: summation (`∑`), product (`∏`),</span>
+    <span class="tok-cm"># universal quantifier (`∀`), and existential quantifier (`∃`).</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">u32</span> sum_sq <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">from</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">let</span> k <span class="tok-op">∴</span> k * k
+    <span class="tok-kw">let</span> <span class="tok-ty">u32</span> fact5 <span class="tok-op">←</span> <span class="tok-op">∏</span> <span class="tok-kw">from</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> all_pos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">from</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">let</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> has_sixteen <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">from</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">let</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≡</span> <span class="tok-num">16</span>
+
+    <span class="tok-cm"># Linear algebra (`⋅` matmul, `⊺` transpose, `⊙` Hadamard), fused lattice</span>
+    <span class="tok-cm"># comparison (`⊑`), range membership (`∈`), and range inclusion (`⊂`).</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] a <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] gram <span class="tok-op">←</span> a <span class="tok-op">⋅</span> a<span class="tok-op">⊺</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] sq <span class="tok-op">←</span> a <span class="tok-op">⊙</span> a
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> lattice <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">⊑</span> gram) <span class="tok-kw">and</span> (sq <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>)
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> total <span class="tok-op">←</span> lo + hi + near
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> in_bounds <span class="tok-op">←</span> (total <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span>) <span class="tok-kw">and</span> ((<span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span>) <span class="tok-op">⊂</span> (<span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>))
+
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;euler=§ · trig=§ · hyp=§ · cube=§ · clamp=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · lattice=§ · range=§\n&quot;</span>(
+        euler_ok, trig_ok, hyp, cube, clamped, sum_sq, fact5, all_pos, has_sixteen, lattice, in_bounds
+    )
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 05: Quick examples across domains -->
+    <section class="sec" aria-labelledby="s05">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s05"><span class="sec-num">05</span> Quick examples across domains</h2>
         <a class="sec-meta" href="/domains/">All domains →</a>
       </div>
       <p class="prose">
@@ -340,8 +404,8 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>04-compute.fab</code></span>
-            <span class="code-caption">$ faber run --device cpu 04-compute.fab → activations = [0.0, 0.5, 5.0, 0.0] · energy = 25.25</span>
+            <span class="code-title"><code>05-compute.fab</code></span>
+            <span class="code-caption">$ faber run --device cpu 05-compute.fab → activations = [0.0, 0.5, 5.0, 0.0] · energy = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -394,8 +458,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>05-graphics.fab</code></span>
-            <span class="code-caption">$ faber run 05-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
+            <span class="code-title"><code>06-graphics.fab</code></span>
+            <span class="code-caption">$ faber run 06-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -456,8 +520,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>06-web.fab</code></span>
-            <span class="code-caption">$ faber check 06-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
+            <span class="code-title"><code>07-web.fab</code></span>
+            <span class="code-caption">$ faber check 07-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -520,8 +584,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>07-systems.fab</code></span>
-            <span class="code-caption">$ faber run 07-systems.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · cached=false</span>
+            <span class="code-title"><code>08-systems.fab</code></span>
+            <span class="code-caption">$ faber run 08-systems.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · cached=false</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -583,8 +647,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>08-cli.fab</code></span>
-            <span class="code-caption">$ faber run 08-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
+            <span class="code-title"><code>09-cli.fab</code></span>
+            <span class="code-caption">$ faber run 09-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -611,10 +675,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
       </div>
     </section>
 
-    <!-- 05: Try it locally -->
-    <section class="sec" aria-labelledby="s05">
+    <!-- 06: Try it locally -->
+    <section class="sec" aria-labelledby="s06">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s05"><span class="sec-num">05</span> Try Faber in English</h2>
+        <h2 class="sec-h" id="s06"><span class="sec-num">06</span> Try Faber in English</h2>
         <a class="sec-meta" href="/start/">Install Faber →</a>
       </div>
       <p class="prose">
@@ -630,9 +694,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </div>
 <pre class="code-pre"><code>$ faber check 01-basics.fab
 $ faber test 02-tests.fab
-$ faber run --device cpu 04-compute.fab
-$ faber run 08-cli.fab -- --help
-$ faber convert --to pt-BR --stdout 04-compute.fab</code></pre>
+$ faber run 04-math.fab
+$ faber run --device cpu 05-compute.fab
+$ faber run 09-cli.fab -- --help
+$ faber convert --to pt-BR --stdout 05-compute.fab</code></pre>
       </div>
     </section>
   </div>
