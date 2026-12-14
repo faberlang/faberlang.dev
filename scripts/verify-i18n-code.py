@@ -37,7 +37,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
-I18N_DIR = REPO_ROOT / "site" / "i18n"
+I18N_DIR = REPO_ROOT / "site" / "examples"
 EXAMPLES_DIR = SCRIPTS_DIR / "i18n-examples"
 DEFAULT_FABER = "faber"
 HOME_FABER = Path.home() / ".faber" / "bin" / "faber"
@@ -284,7 +284,7 @@ def verify(
             if code not in sync_i18n.LOCALE_BY_CODE:
                 errors.append(f"unknown locale {code!r} (not registered in scripts/sync-i18n.py)")
             elif code not in live:
-                errors.append(f"locale {code!r} has no live {i18n_dir / code / 'index.html'}")
+                errors.append(f"locale {code!r} has no live {sync_i18n.locale_page_path(i18n_dir, code)}")
         live = {code for code in locales if code in live}
     if not live and not errors:
         errors.append(
@@ -302,7 +302,7 @@ def verify(
         workdir = Path(tmp)
         results.append(verify_page(faber, "examples", examples, skipped_examples, workdir))
         for code in sorted(live, key=locale_order.index):
-            page_path = i18n_dir / code / "index.html"
+            page_path = sync_i18n.locale_page_path(i18n_dir, code)
             try:
                 snippets, skipped = extract_snippets(page_path.read_text(encoding="utf-8"))
             except (OSError, ValueError) as exc:
