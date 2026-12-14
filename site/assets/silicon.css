@@ -674,6 +674,8 @@ code {
 .tok-str { color: var(--syn-str); }
 .tok-num { color: var(--syn-num); }
 .tok-cm { color: var(--faint); font-style: italic; }
+.tok-id { unicode-bidi: isolate; }
+.code-pre span { unicode-bidi: isolate; }
 
 /* ---------- Figure Frames & Captions (PDF Pages 1 & 3) ---------- */
 .figure {

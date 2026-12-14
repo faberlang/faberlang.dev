@@ -65,6 +65,9 @@ LSP_TYPE_TO_CSS: dict[str, str] = {
 
 LEAN_TOKEN_RE = re.compile(r"\b(def|theorem|by|unfold|omega|example|lemma|Int)\b")
 LEAN_KEYWORDS = frozenset({"def", "theorem", "by", "unfold", "omega", "example", "lemma"})
+RTL_CHAR_RE = re.compile(r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
+RTL_WORD_RE = re.compile(r"[\w\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+", re.U)
+PROSE_SECTIONS = frozenset({"latex", "license", "text"})
 
 PRE_CODE_RE = re.compile(
     r"(<pre\b[^>]*>\s*<code\b[^>]*>)(.*?)(</code>\s*</pre>)",
@@ -155,6 +158,25 @@ def utf16_to_char_offsets(line: str) -> list[int]:
     return mapping
 
 
+def _escape_code_gap(gap: str, *, isolate_rtl: bool) -> str:
+    """Escape an untokenized gap, isolating any RTL identifier words in `tok-id` spans."""
+    if not isolate_rtl or not RTL_CHAR_RE.search(gap):
+        return html.escape(gap, quote=False)
+    out: list[str] = []
+    pos = 0
+    for match in RTL_WORD_RE.finditer(gap):
+        word = match.group(0)
+        if not RTL_CHAR_RE.search(word):
+            continue
+        if match.start() > pos:
+            out.append(html.escape(gap[pos:match.start()], quote=False))
+        out.append(f'<span class="tok-id">{html.escape(word, quote=False)}</span>')
+        pos = match.end()
+    if pos < len(gap):
+        out.append(html.escape(gap[pos:], quote=False))
+    return "".join(out)
+
+
 def render_semantic_tokens(
     source: str,
     data: list[int],
@@ -165,8 +187,13 @@ def render_semantic_tokens(
     if not lines:
         return ""
 
+    has_rtl = bool(RTL_CHAR_RE.search(source))
+
     # Decode LSP delta-encoded 5-tuples into per-line (start_u16, end_u16, css_class) spans.
-    per_line: list[list[tuple[int, int, str]]] = [[] for _ in lines]
+    # Uncolored semantic tokens (identifiers, parameters, properties, functions, namespaces)
+    # are kept as `None` when the document contains RTL script so RTL tokens get `tok-id`
+    # BiDi isolation without altering LTR pages.
+    per_line: list[list[tuple[int, int, str | None]]] = [[] for _ in lines]
     line_idx = 0
     col_u16 = 0
     for i in range(0, len(data) - (len(data) % 5), 5):
@@ -178,7 +205,7 @@ def render_semantic_tokens(
         if type_idx < 0 or type_idx >= len(token_types):
             continue
         css = LSP_TYPE_TO_CSS.get(token_types[type_idx])
-        if css:
+        if css or has_rtl:
             per_line[line_idx].append((col_u16, col_u16 + length, css))
 
     section = "faber"
@@ -188,6 +215,7 @@ def render_semantic_tokens(
             header = line[4:].strip().split()
             section = header[0] if header else "faber"
 
+        isolate_rtl = has_rtl and section not in PROSE_SECTIONS and not line.startswith("+++ ")
         spans = per_line[idx]
         u16_map = utf16_to_char_offsets(line)
         max_u16 = len(u16_map) - 1
@@ -196,8 +224,12 @@ def render_semantic_tokens(
             s_u16 = max(0, min(start_u16, max_u16))
             e_u16 = max(s_u16, min(end_u16, max_u16))
             s_ch, e_ch = u16_map[s_u16], u16_map[e_u16]
-            if e_ch > s_ch:
+            if e_ch <= s_ch:
+                continue
+            if css is not None:
                 char_spans.append((s_ch, e_ch, css))
+            elif isolate_rtl and RTL_CHAR_RE.search(line[s_ch:e_ch]):
+                char_spans.append((s_ch, e_ch, "tok-id"))
         if section == "lean" and not line.startswith("+++ "):
             for match in LEAN_TOKEN_RE.finditer(line):
                 start, end = match.span()
@@ -213,11 +245,11 @@ def render_semantic_tokens(
             if s_ch < cursor:
                 continue
             if s_ch > cursor:
-                parts.append(html.escape(line[cursor:s_ch], quote=False))
+                parts.append(_escape_code_gap(line[cursor:s_ch], isolate_rtl=isolate_rtl))
             parts.append(f'<span class="{css}">{html.escape(line[s_ch:e_ch], quote=False)}</span>')
             cursor = e_ch
         if cursor < len(line):
-            parts.append(html.escape(line[cursor:], quote=False))
+            parts.append(_escape_code_gap(line[cursor:], isolate_rtl=isolate_rtl))
         rendered.append("".join(parts))
 
     return "\n".join(rendered)

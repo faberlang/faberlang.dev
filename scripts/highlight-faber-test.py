@@ -174,6 +174,42 @@ class HighlightFaberTest(unittest.TestCase):
         self.assertIn('<span class="tok-kw">设</span> <span class="tok-ty">布尔</span> 标志 <span class="tok-op">←</span> <span class="tok-str">"🎉"</span>', rendered)
         self.assertIn('<span class="tok-num">42</span>', rendered)
         self.assertIn('<span class="tok-kw">def</span> f (n : <span class="tok-ty">Int</span>)', rendered)
+        self.assertNotIn("tok-id", rendered)
+
+    def test_isolates_rtl_identifiers_in_code_but_not_latex_prose(self) -> None:
+        src = (
+            '+++ latex explain\n'
+            'تحسب الدالة ضعف العدد.\n'
+            '+++ faber\n'
+            'دالة اقسم(i32 المقسوم, i32 المقسوم_عليه) {\n'
+            '    أعد المقسوم / المقسوم_عليه\n'
+            '}\n'
+        )
+        # Render with synthetic LSP tokens: `دالة` (keyword), `اقسم` (function), `i32` (type), `/` (operator).
+        legend = ["keyword", "type", "function", "operator", "macro"]
+        data = [
+            0, 0, len("+++ latex explain"), 4, 0,
+            2, 0, len("+++ faber"), 4, 0,
+            1, 0, len("دالة"), 0, 0,
+            0, len("دالة "), len("اقسم"), 2, 0,
+            0, len("اقسم("), len("i32"), 1, 0,
+            1, 4, len("أعد"), 0, 0,
+            0, len("أعد المقسوم "), 1, 3, 0,
+        ]
+        rendered = MOD.render_semantic_tokens(src, data, legend)
+        self.assertIn(
+            '<span class="tok-kw">دالة</span> <span class="tok-id">اقسم</span>(<span class="tok-ty">i32</span> '
+            '<span class="tok-id">المقسوم</span>, i32 <span class="tok-id">المقسوم_عليه</span>)',
+            rendered,
+        )
+        self.assertIn(
+            '<span class="tok-kw">أعد</span> <span class="tok-id">المقسوم</span> '
+            '<span class="tok-op">/</span> <span class="tok-id">المقسوم_عليه</span>',
+            rendered,
+        )
+        # Prose in `+++ latex explain` stays unsplit so sentences flow naturally RTL.
+        self.assertIn("تحسب الدالة ضعف العدد.", rendered)
+        self.assertNotIn('<span class="tok-id">تحسب</span>', rendered)
 
     def test_lean_regex_skips_overlapping_lsp_spans(self) -> None:
         source = "+++ lean model\n😀 def f : Int := by omega & x\n+++ faber\ndef Int"
