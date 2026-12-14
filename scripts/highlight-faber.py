@@ -235,7 +235,7 @@ class FaberLspHighlighter:
                 try:
                     self._request("shutdown", None, proc=proc)
                     self._notify("exit", None, proc=proc)
-                except OSError:
+                except (OSError, RuntimeError):
                     pass
                 try:
                     proc.wait(timeout=3)
