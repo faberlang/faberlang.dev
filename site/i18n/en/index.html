@@ -227,15 +227,23 @@
     <!-- 03: Single-source GPU kernel -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Single-source GPU kernel</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Quick examples across domains</h2>
+        <a class="sec-meta" href="/domains/">All domains →</a>
       </div>
       <p class="prose">
-        Shaped tensors and compute kernels are first-class language constructs. Mutable output buffers are marked
+        The same compiler binary spans GPU compute, 3D graphics, typed web and edge apps, native systems code, and standalone CLI binaries. Each snippet below runs locally and links to its full domain guide.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Compute & ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">Explore Compute →</a>
+        </div>
+        <p class="prose">
+          Shaped tensors and compute kernels are first-class language constructs. Mutable output buffers are marked
         at both the signature and the call site, and the same file runs on CPU, Apple Metal, or NVIDIA GPUs via
         <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code></span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -257,6 +265,115 @@
     affine_relu(input, bias, <span class="tok-kw">mut</span> output, <span class="tok-num">2.0</span>)
     console.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(output.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Graphics & Geometry</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">Explore Graphics (Triga) →</a>
+        </div>
+        <p class="prose">
+          Vectors carry rank and element width directly in the type system (<code>vf32[3]</code>), with native dot products (<code>⋅</code>) and explicit conversions—the foundation of the <a href="/domains/graphics/">Triga</a> graphics library.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code></span>
+            <span class="code-caption">$ faber run 04-graphics.fab → hit=[0.0, 1.0, -2.5] · facing=-1.0</span>
+          </div>
+<pre class="code-pre"><code>import from <span class="tok-str">&quot;norma:console&quot;</span>
+
+fn ray_point(vf32[<span class="tok-num">3</span>] origin, vf32[<span class="tok-num">3</span>] dir, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    return origin + dir * t
+}
+
+main {
+    let vf32[<span class="tok-num">3</span>] origin <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    let vf32[<span class="tok-num">3</span>] dir <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    let vf32[<span class="tok-num">3</span>] hit <span class="tok-op">←</span> ray_point(origin, dir, <span class="tok-num">2.5</span>)
+    let f32 facing <span class="tok-op">←</span> dir <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> vf32[<span class="tok-num">3</span>])
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;hit=§ · facing=§\n&quot;</span>(hit, facing)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web & Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">Explore Web & Edge (Pagina · Cloudflare) →</a>
+        </div>
+        <p class="prose">
+          HTML and SVG views are plain typed values formatted with raw guillemet templates (<code>«…»</code>), scaling from SSR views in <a href="/domains/web/">Pagina</a> to WebAssembly Cloudflare Workers.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code></span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>import from <span class="tok-str">&quot;norma:console&quot;</span>
+
+class View {
+    let string tag
+    let string text
+
+    fn render() <span class="tok-op">→</span> string {
+        return <span class="tok-str">«&lt;§&gt;§&lt;/§&gt;»</span>(self.tag, self.text, self.tag)
+    }
+}
+
+main {
+    let View title <span class="tok-op">←</span> View { tag <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, text <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(title.render())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Systems</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">Explore Systems →</a>
+        </div>
+        <p class="prose">
+          Host integer arithmetic is exact across intermediate widths and applies destination policies—such as <code>saturating&lt;u8&gt;</code>—once at the store, eliminating C integer undefined behavior.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code></span>
+            <span class="code-caption">$ faber run 06-systems.fab → bright=255 · clamped=0</span>
+          </div>
+<pre class="code-pre"><code>import from <span class="tok-str">&quot;norma:console&quot;</span>
+
+fn mix_channel(u8 base, u8 boost, u8 decay) <span class="tok-op">→</span> saturating&lt;u8&gt; {
+    let saturating&lt;u8&gt; out <span class="tok-op">←</span> base + boost - decay
+    return out
+}
+
+main {
+    let saturating&lt;u8&gt; bright <span class="tok-op">←</span> mix_channel(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    let saturating&lt;u8&gt; clamped <span class="tok-op">←</span> mix_channel(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;bright=§ · clamped=§\n&quot;</span>(bright, clamped)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Command-Line Tools</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">Explore CLI (Coreutils) →</a>
+        </div>
+        <p class="prose">
+          Standalone native executables compile via <code>faber build -t clif</code> with built-in <code>main args</code>, optional coalescing (<code>⁇</code>), and <code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code></span>
+            <span class="code-caption">$ faber run 07-cli.fab → hello, world</span>
+          </div>
+<pre class="code-pre"><code>import from <span class="tok-str">&quot;norma:console&quot;</span>
+import from <span class="tok-str">&quot;norma:process&quot;</span>
+
+main args args {
+    let string target <span class="tok-op">←</span> args.get(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;world&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;hello, §\n&quot;</span>(target)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

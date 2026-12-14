@@ -1,0 +1,13 @@
+import from "norma:console"
+
+fn ray_point(vf32[3] origin, vf32[3] dir, f32 t) → vf32[3] {
+    return origin + dir * t
+}
+
+main {
+    let vf32[3] origin ↤ [0.0, 1.0, 0.0]
+    let vf32[3] dir ↤ [0.0, 0.0, -1.0]
+    let vf32[3] hit ← ray_point(origin, dir, 2.5)
+    let f32 facing ← dir ⋅ ([0.0, 0.0, 1.0] ↦ vf32[3])
+    console.out ⇇ "hit=§ · facing=§\n"(hit, facing)
+}

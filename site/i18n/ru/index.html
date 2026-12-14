@@ -237,15 +237,23 @@ locale = <span class="tok-str">"ru"</span>
     <!-- 03: Вычислительное ядро GPU из единого исходного кода -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Вычислительное ядро GPU из единого исходного кода</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Краткие примеры по областям</h2>
+        <a class="sec-meta" href="/domains/">Все области (EN) →</a>
       </div>
       <p class="prose">
-        Тензоры со статической формой и вычислительные ядра — встроенные конструкции языка. Изменяемый
+        Один бинарный файл компилятора охватывает GPU-вычисления, 3D-графику, типизированные веб- и edge-приложения, системное программирование и автономные CLI-утилиты. Каждый пример запускается локально и ведёт на полный раздел на английском.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">GPU-вычисления и ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">Раздел Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          Тензоры со статической формой и вычислительные ядра — встроенные конструкции языка. Изменяемый
         выходной буфер помечается модификатором <code>изменяемый</code> и в сигнатуре, и в месте вызова;
         один и тот же код запускается на CPU, Apple Metal или GPU NVIDIA через <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (ru)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -271,6 +279,131 @@ locale = <span class="tok-str">"ru"</span>
     аффинная_активация(вход, смещение, <span class="tok-kw">изменяемый</span> выход, <span class="tok-num">2.0</span>)
     консоль.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(выход.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Графика и геометрия</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">Раздел Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          Размерность векторов задаётся прямо в системе типов (<code>vf32[3]</code>) вместе со встроенным скалярным произведением (<code>⋅</code>)—основой библиотеки <a href="/domains/graphics/">Triga</a>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (ru)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → попадание=[0.0, 1.0, -2.5] · ориентация=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ru&quot;</span>
+
++++ faber
+импорт из <span class="tok-str">&quot;norma:console&quot;</span>
+
+функция точка_луча(vf32[<span class="tok-num">3</span>] начало, vf32[<span class="tok-num">3</span>] направление, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    верни начало + направление * t
+}
+
+начало {
+    пусть vf32[<span class="tok-num">3</span>] начало <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    пусть vf32[<span class="tok-num">3</span>] направление <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    пусть vf32[<span class="tok-num">3</span>] попадание <span class="tok-op">←</span> точка_луча(начало, направление, <span class="tok-num">2.5</span>)
+    пусть f32 ориентация <span class="tok-op">←</span> направление <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> вектор&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;попадание=§ · ориентация=§\n&quot;</span>(попадание, ориентация)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web и Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">Раздел Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          HTML-представления — это обычные типизированные значения с шаблонами <code>«…»</code>, от библиотеки <a href="/domains/web/">Pagina</a> до Cloudflare Workers на WebAssembly.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (ru)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ru&quot;</span>
+
++++ faber
+импорт из <span class="tok-str">&quot;norma:console&quot;</span>
+
+класс Вид {
+    пусть текст тег
+    пусть текст содержимое
+
+    функция отрисовать() <span class="tok-op">→</span> текст {
+        верни <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(сам.тег, сам.содержимое, сам.тег)
+    }
+}
+
+начало {
+    пусть Вид заголовок <span class="tok-op">←</span> Вид { тег <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, содержимое <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(заголовок.отрисовать())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Системное программирование</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">Раздел Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          Целочисленная арифметика точна на промежуточных шагах и применяет политику назначения—например, <code>saturating&lt;u8&gt;</code>—один раз при записи, без неопределённого поведения C.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (ru)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → яркий=255 · предел=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ru&quot;</span>
+
++++ faber
+импорт из <span class="tok-str">&quot;norma:console&quot;</span>
+
+функция смешать_канал(u8 база, u8 прирост, u8 спад) <span class="tok-op">→</span> насыщаемое&lt;u8&gt; {
+    пусть насыщаемое&lt;u8&gt; итог <span class="tok-op">←</span> база + прирост - спад
+    верни итог
+}
+
+начало {
+    пусть насыщаемое&lt;u8&gt; яркий <span class="tok-op">←</span> смешать_канал(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    пусть насыщаемое&lt;u8&gt; предел <span class="tok-op">←</span> смешать_канал(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;яркий=§ · предел=§\n&quot;</span>(яркий, предел)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Утилиты командной строки</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">Раздел CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          Автономные нативные бинарники собираются через <code>faber build -t clif</code> со встроенной обработкой аргументов, оператором умолчания (<code>⁇</code>) и <code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (ru)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → привет, мир</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ru&quot;</span>
+
++++ faber
+импорт из <span class="tok-str">&quot;norma:console&quot;</span>
+импорт из <span class="tok-str">&quot;norma:process&quot;</span>
+
+начало аргументы аргументы {
+    пусть текст цель <span class="tok-op">←</span> аргументы.получи(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;мир&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;привет, §\n&quot;</span>(цель)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 
