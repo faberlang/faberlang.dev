@@ -317,6 +317,104 @@ class VerifyWithStubFaberTest(unittest.TestCase):
         rc, _, err = self.run_main("--faber", str(self.root / "missing-faber"))
         self.assertEqual((rc, err.strip()), (2, f"ERROR: faber binary not found: {self.root / 'missing-faber'}"))
 
+    def test_flags_untranslated_english_identifiers_comments_and_strings_on_non_en_pages(self) -> None:
+        self.write_example(
+            "01-basics.fab",
+            '# Exact arithmetic with explicit error channel.\n'
+            'fn divide(i32 dividend, i32 divisor) → i32 ⇥ string {\n'
+            '    if divisor ≡ 0 then throw "division by zero"\n'
+            '    return dividend / divisor\n'
+            '}\n'
+            'main { let bool euler_ok ← true }\n',
+        )
+        self.write_example(
+            "07-graphics.fab",
+            '# Shader contract comment in English.\n'
+            'class LitVertex { mut vf32[4] clip }\n',
+        )
+        # Non-English page that ran `faber convert` (keywords translated) but skipped Pass 2.
+        self.write_page(
+            "zh-Hans",
+            page(
+                code_block(
+                    "01-basics.fab",
+                    "$ faber run 01-basics.fab → ok",
+                    '# Exact arithmetic with explicit error channel.\n'
+                    '函数 divide(i32 dividend, i32 divisor) → i32 ⇥ 文本 {\n'
+                    '    如果 divisor ≡ 0 则 抛错 "division by zero"\n'
+                    '    返回 dividend / divisor\n'
+                    '}\n'
+                    '入口 { 设 布尔 euler_ok ← 真 }\n',
+                ),
+                code_block("02-tests.fab", "$ faber test 02-tests.fab → ok", TESTS),
+                code_block("03-kernel.fab", "$ faber run --device cpu 03-kernel.fab → ok", KERNEL),
+                code_block(
+                    "07-graphics.fab",
+                    "$ faber run 07-graphics.fab → ok",
+                    '# Shader contract comment in English.\n类 LitVertex { 可变 vf32[4] clip }\n',
+                    attrs=' data-faber-verify="external"',
+                ),
+            ),
+        )
+        rc, _, err = self.run_main("--faber", str(self.stub), "--locale", "zh-Hans")
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL zh-Hans/01-basics.fab [localize]:", err)
+        self.assertIn("untranslated English comment(s)", err)
+        self.assertIn("untranslated English string(s)", err)
+        self.assertIn("untranslated canonical declaration(s): divide", err)
+        self.assertIn("untranslated canonical binding(s): euler_ok", err)
+        self.assertIn("FAIL zh-Hans/07-graphics.fab [localize]:", err)
+        self.assertIn("LitVertex", err)
+        self.assertIn("scripts/generate-i18n.py", err)
+
+        # Once localized in Pass 2, the same page passes cleanly.
+        self.write_page(
+            "zh-Hans",
+            page(
+                code_block(
+                    "01-basics.fab",
+                    "$ faber run 01-basics.fab → ok",
+                    '# 显式错误通道与精确整数运算。\n'
+                    '函数 相除(i32 被除数, i32 除数) → i32 ⇥ 文本 {\n'
+                    '    如果 除数 ≡ 0 则 抛错 "不能除以零"\n'
+                    '    返回 被除数 / 除数\n'
+                    '}\n'
+                    '入口 { 设 布尔 欧拉通过 ← 真 }\n',
+                ),
+                code_block("02-tests.fab", "$ faber test 02-tests.fab → ok", TESTS),
+                code_block("03-kernel.fab", "$ faber run --device cpu 03-kernel.fab → ok", KERNEL),
+                code_block(
+                    "07-graphics.fab",
+                    "$ faber run 07-graphics.fab → ok",
+                    '# 着色器阶段契约注释。\n类 光照顶点 { 可变 vf32[4] 裁剪 }\n',
+                    attrs=' data-faber-verify="external"',
+                ),
+            ),
+        )
+        rc2, out2, err2 = self.run_main("--faber", str(self.stub), "--locale", "zh-Hans")
+        self.assertEqual((rc2, err2), (0, ""))
+        self.assertIn("OK    zh-Hans", out2)
+
+    def test_library_home_checks_external_snippets(self) -> None:
+        self.write_page(
+            "en",
+            page(
+                code_block("01-basics.fab", "$ faber run 01-basics.fab → ok", BASICS),
+                code_block("02-tests.fab", "$ faber test 02-tests.fab → ok", TESTS),
+                code_block("03-kernel.fab", "$ faber run --device cpu 03-kernel.fab → ok", KERNEL),
+                code_block(
+                    "07-graphics.fab",
+                    "$ faber run 07-graphics.fab → ok",
+                    "main {}",
+                    attrs=' data-faber-verify="external"',
+                ),
+            ),
+        )
+        rc, out, err = self.run_main("--faber", str(self.stub), "--locale", "en", "--library-home", "/libs")
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("07-graphics.fab(external)", out)
+        self.assertTrue(any("--library-home /libs" in call for call in self.stub_calls()))
+
 
 if __name__ == "__main__":
     unittest.main()
