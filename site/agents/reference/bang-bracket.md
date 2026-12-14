@@ -42,7 +42,7 @@ where something else already guarantees presence.
 ## Grammar
 
 ```ebnf
-non_null_suffix ::= '!' IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
+non_null_suffix ::= '!' NO_NEWLINE IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
 ```
 
 ## Example

@@ -26,8 +26,8 @@ This file is the generated keyword catalog, not the writing guide.
 
 ## Generated explain reference
 
-- Compiler version: 1.35.0
-- Canonical term pages: 275
+- Compiler version: 1.36.0
+- Canonical term pages: 274
 - Alias spellings: 88
 - Legacy redirects: 21
 - Categories: 36
@@ -59,7 +59,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - kernel (3) — `faber explain --category kernel`
 - list (3) — `faber explain --category list`
 - literal (9) — `faber explain --category literal`
-- logic (13) — `faber explain --category logic`
+- logic (12) — `faber explain --category logic`
 - loop (6) — `faber explain --category loop`
 - map (1) — `faber explain --category map`
 - package (5) — `faber explain --category package`
@@ -82,7 +82,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - keyword: 126
 - literal: 3
 - modifier: 4
-- operator: 99
+- operator: 98
 - type: 17
 
 ### Canonical terms
@@ -399,18 +399,6 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Page: https://faberlang.org/agents/reference/bench.md
 - Source: `faber explain --export` (embedded in the binary)
 
-#### `bits`
-
-- Canonical: `bits`
-- Kind: concept
-- Category: generic
-- Summary: A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
-- Syntax: `fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64`
-- Aliases: none
-- Related: none
-- Page: https://faberlang.org/agents/reference/bits.md
-- Source: `faber explain --export` (embedded in the binary)
-
 #### `Bits`
 
 - Canonical: `Bits`
@@ -421,6 +409,18 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Aliases: `Bits hint`
 - Related: `↦`, `float`, `list<b8>`
 - Page: https://faberlang.org/agents/reference/bits-conversion.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `bits`
+
+- Canonical: `bits`
+- Kind: concept
+- Category: generic
+- Summary: A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
+- Syntax: `fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.org/agents/reference/bits.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `block-string`
@@ -1127,7 +1127,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Summary: Tests whether a value's runtime type is a given type.
 - Syntax: `<expression> ⊨ <type>`
 - Aliases: none
-- Related: `non est`, `≡`
+- Related: `⊭`, `≡`
 - Page: https://faberlang.org/agents/reference/is.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1357,18 +1357,6 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Aliases: none
 - Related: `panic`, `exit`
 - Page: https://faberlang.org/agents/reference/never.md
-- Source: `faber explain --export` (embedded in the binary)
-
-#### `non est`
-
-- Canonical: `non est`
-- Kind: operator
-- Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
-- Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
-- Page: https://faberlang.org/agents/reference/non-est.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `none`
@@ -2469,9 +2457,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unary negation, logical not, sign comparisons, and optional presence tests.
-- Syntax: `-<expr> | not <expr> | <expr> > 0 | <expr> is none`
+- Syntax: `-<expr> | ¬ <expr> | <expr> ≻ 0 | <expr> ⊨ none | <expr> ⊭ none`
 - Aliases: none
-- Related: `not`, `is`, `non est`
+- Related: `¬`, `∼`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/logical-not.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2876,10 +2864,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∨`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/bitwise-or.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -3272,10 +3260,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊨`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/satisfies.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -3284,10 +3272,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊭`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/not-satisfies.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -3397,7 +3385,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - `===` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Legacy equality spelling; use ≡ in Faber source.
 - `>=` → `≽` (`https://faberlang.org/agents/reference/gt-eq.md`) — Legacy greater-than-or-equal spelling; use ≽ in Faber source.
 - `ab pipeline` → `list` (`https://faberlang.org/agents/reference/list.md`) — Retired collection pipeline syntax; use ordinary collection methods and closures.
-- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (`E0297`).
+- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (PARSE010 future_annotation_retired).
 - `negativum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value < 0.
 - `nonnihil` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).
 - `nonnulla` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).
@@ -3420,7 +3408,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
   - https://faberlang.org/papers/01-single-source-gpu-scaling/ — Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300
   - https://faberlang.org/papers/11-binary-is-the-documentation/ — Paper 11 (Frozen): The Binary Is the Documentation
 - https://faberlang.org/for-agents/ — Designing a systems language for coding agents (closed offline compiler loop & diff review)
-- https://faberlang.org/language/ — Type-first syntax, glyph law, 13 sealed reader locales & host interop
+- https://faberlang.org/language/ — Type-first syntax, glyph law, 14 sealed reader locales & host interop
 - https://faberlang.org/start/ — Human onboarding, installation & embedded binary docs (`faber doc`, `faber explain`, `faber skill`, `faber corpus`)
 - https://faberlang.org/releases/ — Latest compiler release, direct archives & exhaustive release history
 - https://faberlang.org/about/ — Plain-English licensing plan, pluggable emitters & roadmap to 2.0

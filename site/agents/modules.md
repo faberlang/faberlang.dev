@@ -50,6 +50,7 @@ binds `text`). Explicit forms rename or select members:
 - `import from "./greet" let g` — bind the namespace as `g`.
 - `import from "./greet" let { greet, format_name as fmt }` — selective member import.
 - `import from "./greet" public let { greet }` — re-export from the current module.
+- `import from "@owner/pkg:mod"` — portable scoped library import (resolved from `~/.faber/libraries/@owner/pkg`, or aliased via `[dependencies]` in `faber.toml`).
 
 The older trailing-name form (`import from "./greet" greet` without `let`) is
 retired (`W0059`).

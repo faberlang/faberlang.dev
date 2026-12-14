@@ -15,16 +15,16 @@ These are the forms the other pages check.
 - Bounded capacities use brackets: `list<T, [N]>`, `list<T, [lo … hi]>`, `string[N]`, `ascii[N]`, `queue<T, [N]>`, `stack<T, [N]>`. Empty collections take `empty` in a typed slot.
 - Numeric widths include `signed[W]` / `unsigned[W]` / `bits[W]` up to 65535 (`i8`..`i512`, `u8`..`u512`, `b8`..`b512`), `float[S, E, M]` (`f16`, `bf16`, `f32`, `f64`), `decimal[W, S]` (`d64`), `complex<T>` (`cf32`, `cf64`, `ⅈ`), `inf`, and ranged `trapping` / `saturating` / `wrapping` cells.
 - A conversion is `↦` (or `↤` into a typed place). A float or decimal to an integer names its rounding: `x ↦ int via floor|ceil|trunc|half_even`.
-- Strings containing quotes use guillemets `«she said "hi"»`; formatting uses `"Hello, §!"(name)`.
+- Strings containing quotes use guillemets `«she said "hi"»` (backslash-raw, balanced nesting, `↵` newline glyph); formatting uses `"Hello, §!"(name)`.
 - A recoverable error channel is `→ T ⇥ E`, thrown with `throw`, guarded with `require` / `reject`, handled with `do` / `catch`, `trap { }`, or inline `⊥ default`. Unrecoverable faults use `panic` and `assert`.
 - Parameter markers `ref`, `mut`, `own`, and `copy` sit before the type; calls repeat `mut`, `own`, and `copy` (`E1550`). Copying a non-duplicable channel or `Closable` value is `E1663`; acquiring a bounded buffer from a named place without `copy`/`own`/`ref` is `E1666`.
 - Closures use `fn (T x) capture → R` (capturing) or `fn (T x) static → R` (allocation-free).
 - Async functions write `async` before `→`. Call from `main async` or another `async` function and bind with `let T x ↢ fut`, `let T x ← await fut`, `return await fut`, or `yield await fut`.
-- Imports are `import from "./greet"` and `import from "norma:text"` (or `let alias` / `let { member }`). Exported declarations carry `@ public`.
+- Imports are `import from "./greet"`, `import from "norma:text"`, and scoped `@<owner>/<pkg>:<module>` (or `let alias` / `let { member }`). Exported declarations carry `@ public`.
 - Generic parameters include `<T>`, `<size N>`, `<via P ∈ […]>`, `<float F>`, `<signed S>`, `<unsigned U>`, `<bits B>`, and `<decimal D>`.
 - Kernels are `kernel name(...) [relaxed|unsafe] → R { … }` (`fragment` is retired: `E0350`).
 - A comment is a `#` line by itself, or a `#` after a complete statement or an opening `{` on the same line.
-- A file may label its parts with whole-line markers: `+++ toml` (header), `+++ faber` (program), `+++ faber test` (tests), `+++ text stdout` (expected output). A file with no markers is all program.
+- A file may label its parts with whole-line markers: `+++ toml` (header), `+++ license <type>`, `+++ faber` (program), `+++ faber test` (tests), `+++ text stdout` (expected output), and `+++ sexp hir|air|mir|kir|lir` (IR sections). A file with no markers is all program.
 
 Do not write `name: T`. Do not write `int?`. Do not write `//`. Do not put `#` inside an unfinished expression.
 

@@ -1,9 +1,9 @@
 # Faber
 
-Faber (current release: `faber 1.35.0`) is a statically typed systems and GPU
+Faber (current release: `faber 1.36.0`) is a statically typed systems and GPU
 programming language: one single binary compiles unchanged `.fab` source to
 native CPU (Cranelift), Apple Metal, and NVIDIA PTX without a CUDA toolkit,
-with thirteen sealed reader languages over one canonical AST, explicit error
+with fourteen sealed reader languages over one canonical AST, explicit error
 channels, and first-class tensors and compute kernels.
 
 To install the CLI and onboard autonomously, fetch
@@ -16,7 +16,7 @@ coding agents (100% offline — see Paper 11):
 
 - `faber skill list` / `faber skill read <name>` — embedded guides (`faber`,
   `faber-types`, `faber-collections`, `faber-packages`, `faber-errors`,
-  `faber-norma`, `faber-kernels`, `canonical-faber`)
+  `faber-norma`, `faber-kernels`)
 - `faber doc norma` / `faber doc norma:<module>` — live standard-library APIs
   (46 modules across 28 top-level namespaces)
 - `faber corpus search <words>` / `faber corpus show <id>` — 593 verified

@@ -1,13 +1,13 @@
 # ⊭
 
-Bitwise or and est-negation operators.
+Bitwise or and type-satisfaction operators.
 
 **Term** `⊭` · **Kind** `operator` · **Category** `logic`
 
 ## Syntax
 
 ```
-<expression> ∨ <expression> | <expression> not is <expression>
+<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>
 ```
 
 ## Model
@@ -70,6 +70,6 @@ main {
 }
 ```
 
-See also: [`∧`](bitwise-and.md), [`⊻`](bitwise-xor.md), [`∼`](bitwise-not.md), [`and`](and.md), [`or`](or.md), [`coalesce`](coalesce.md), [`non est`](non-est.md), [`is`](is.md).
+See also: [`∧`](bitwise-and.md), [`⊻`](bitwise-xor.md), [`∼`](bitwise-not.md), [`and`](and.md), [`or`](or.md), [`coalesce`](coalesce.md), [`⊨`](satisfies.md), [`⊭`](not-satisfies.md).
 
 Fetch list: https://faberlang.org/agents/index.md

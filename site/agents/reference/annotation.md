@@ -57,7 +57,7 @@ show annotated code.
 
 ```ebnf
 annotation ::= nucleum_annotation | faber_annotation | radix_annotation | braced_annotation | annotation_sugar
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
 ```
 

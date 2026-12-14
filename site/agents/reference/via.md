@@ -64,7 +64,7 @@ start it is an ordinary name, as in `let int via ← 7`.
 ## Grammar
 
 ```ebnf
-via_clause ::= 'via' IDENTIFIER
+via_clause ::= NO_NEWLINE 'via' NO_NEWLINE IDENTIFIER
 conversio_tail ::= '↦' type_annotation via_clause? inline_default?
 inline_default ::= '⊥' unary_expr
 policy_param ::= 'via' IDENTIFIER generic_policy_domain? generic_policy_default?

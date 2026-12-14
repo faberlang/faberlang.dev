@@ -7,7 +7,7 @@ Unary negation, logical not, sign comparisons, and optional presence tests.
 ## Syntax
 
 ```
--<expr> | not <expr> | <expr> > 0 | <expr> is none
+-<expr> | ¬ <expr> | <expr> ≻ 0 | <expr> ⊨ none | <expr> ⊭ none
 ```
 
 ## Model
@@ -46,7 +46,7 @@ read with a type test, `x ⊨ none` or `x ⊭ none`.
 ## Grammar
 
 ```ebnf
-unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜') unary_expr | MATH_WORD NO_NEWLINE unary_expr | rounding_expr | finge_expr | cast_expr
 equality_tail ::= ('≡' | '≢' | '≅' | '≇' | '≈' | '≉') comparison | ('⊨' | '⊭') type_annotation
 ```
 
@@ -80,6 +80,6 @@ main {
 }
 ```
 
-See also: [`not`](not.md), [`is`](is.md), [`non est`](non-est.md).
+See also: [`¬`](logical-not.md), [`∼`](bitwise-not.md), [`⊨`](satisfies.md), [`⊭`](not-satisfies.md).
 
 Fetch list: https://faberlang.org/agents/index.md

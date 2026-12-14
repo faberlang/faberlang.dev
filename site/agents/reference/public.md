@@ -42,7 +42,7 @@ is the one marker a module needs to share something.
 
 ```ebnf
 publica ::= 'public'
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 ```
 
 ## Example

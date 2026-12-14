@@ -20,7 +20,7 @@ faber_section ::= FABER_MARKER NEWLINE program
 # [005] faber_test_section
 faber_test_section ::= FABER_TEST_MARKER NEWLINE statement*
 # [006] file_section
-file_section ::= stream_section | sexp_ir_section | latex_explain_section | lean_section
+file_section ::= stream_section | sexp_ir_section | latex_explain_section | lean_section | license_section
 # [007] stream_section
 stream_section ::= STREAM_MARKER NEWLINE STREAM_LINES
 # [008] program
@@ -172,7 +172,7 @@ annotation_field_list ::= annotation_field (',' annotation_field)*
 # [081] annotation_field
 annotation_field ::= ANNOTATION_FIELD_NAME '=' (expression | concrete_type)
 # [082] annotation_sugar
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 # [083] nucleum_annotation
 nucleum_annotation ::= nucleum_sugar | nucleum_braced
 # [084] nucleum_sugar
@@ -184,7 +184,7 @@ nucleum_modifier ::= nucleum_tier
 # [087] nucleum_tier
 nucleum_tier ::= 'relaxed' | 'unsafe'
 # [088] faber_annotation
-faber_annotation ::= '@' 'faber' faber_directive NEWLINE
+faber_annotation ::= '@' 'faber' faber_directive NEWLINE?
 # [089] faber_directive
 faber_directive ::= faber_deprecated_directive | faber_diagnostic_directive | radix_directive
 # [090] faber_deprecated_directive
@@ -194,13 +194,13 @@ faber_diagnostic_directive ::= ('allow' | 'warn' | 'deny') '(' faber_diagnostic_
 # [092] faber_diagnostic_target
 faber_diagnostic_target ::= IDENTIFIER ('-' IDENTIFIER)*
 # [093] radix_annotation
-radix_annotation ::= '@' 'radix' radix_directive NEWLINE
+radix_annotation ::= '@' 'radix' radix_directive NEWLINE?
 # [094] radix_directive
 radix_directive ::= 'lane' STRING | 'backward' STRING | 'contract' STRING | 'type' IDENTIFIER 'mut' concrete_type+
 # [095] ad_annotation
 ad_annotation ::= '@' 'answer' ASCII_STRING NEWLINE
 # [096] nondum_annotation
-nondum_annotation ::= '@' 'unstable' NON_NEWLINE_TOKEN* NEWLINE | '@' 'unstable' '{' annotation_field_list? '}'
+nondum_annotation ::= '@' 'unstable' (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?) | '@' 'unstable' '{' annotation_field_list? '}'
 # [097] implendum_decl
 implendum_decl ::= 'interface' IDENTIFIER generic_params? '{' (implendum_size_decl | implendum_method_decl)* '}'
 # [098] implendum_size_decl
@@ -470,7 +470,7 @@ vel_rhs ::= unary_expr vel_range_tail?
 # [230] vel_range_tail
 vel_range_tail ::= ('‥' | '…') unary_expr ('step' unary_expr)?
 # [231] unary_expr
-unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜') unary_expr | MATH_WORD NO_NEWLINE unary_expr | rounding_expr | finge_expr | cast_expr
 # [232] rounding_expr
 rounding_expr ::= '⌊' expression ('⌋' | '⌉') | '⌈' expression '⌉'
 # [233] gradient_expr
@@ -486,7 +486,7 @@ conversio_expr ::= conversio_tail
 # [238] conversio_tail
 conversio_tail ::= '↦' type_annotation via_clause? inline_default?
 # [239] via_clause
-via_clause ::= 'via' IDENTIFIER
+via_clause ::= NO_NEWLINE 'via' NO_NEWLINE IDENTIFIER
 # [240] inline_default
 inline_default ::= '⊥' unary_expr
 # [241] call_expr
@@ -500,9 +500,9 @@ transpose_suffix ::= '⊺'
 # [245] imaginary_suffix
 imaginary_suffix ::= 'ⅈ'
 # [246] optional_suffix
-optional_suffix ::= '?' IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
+optional_suffix ::= '?' NO_NEWLINE IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
 # [247] non_null_suffix
-non_null_suffix ::= '!' IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
+non_null_suffix ::= '!' NO_NEWLINE IDENTIFIER | '![' expression ']' | '!(' argument_list ')'
 # [248] argument_list
 argument_list ::= (argument (',' argument)*)?
 # [249] argument
@@ -514,7 +514,7 @@ template_argument ::= 'spread'? IDENTIFIER ':' expression
 # [252] literal
 literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
 # [253] regex_literal
-regex_literal ::= REGEX_TYPE_WORD REGEX_BODY | '_' REGEX_BODY
+regex_literal ::= REGEX_TYPE_WORD NO_NEWLINE REGEX_BODY | '_' NO_NEWLINE REGEX_BODY
 # [254] primary
 primary ::= IDENTIFIER | literal | regex_literal | 'self' | array_literal | json_literal | typed_constructor | iuncta_expr | ad_expr | clausura_expr | praefixum_expr | scriptum_expr | lege_expr | reducta_expr | carried_reducta_expr | mapa_expr | scan_expr | sort_expr | capta_expr | '(' expression ')'
 # [255] ad_expr
@@ -542,7 +542,7 @@ field_init ::= (field_key ('←' | '=') expression) | (field_key '↤' expressio
 # [266] field_key
 field_key ::= IDENTIFIER | STRING | '[' expression ']'
 # [267] construction_source
-construction_source ::= 'from' call_expr
+construction_source ::= NO_NEWLINE 'from' call_expr
 # [268] json_value
 json_value ::= json_object | json_array | json_string | json_number | 'true' | 'false' | 'null'
 # [269] json_object
@@ -630,86 +630,94 @@ fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause? ('while' expression)?
 # [310] fac_modifier
 fac_modifier ::= 'all' | 'batch' | 'device' | 'eligible' | 'pure' | 'readonly' | 'static'
 # [311] sexp_ir_section
-sexp_ir_section ::= (SEXP_HIR_MARKER | SEXP_MIR_MARKER | SEXP_KIR_MARKER) NEWLINE SEXP_IR_LINES
+sexp_ir_section ::= (SEXP_HIR_MARKER | SEXP_MIR_MARKER | SEXP_KIR_MARKER | SEXP_LIR_MARKER) NEWLINE SEXP_IR_LINES
 # [312] latex_explain_section
 latex_explain_section ::= LATEX_EXPLAIN_MARKER NEWLINE LATEX_EXPLAIN_LINES
 # [313] lean_section
 lean_section ::= (LEAN_MODEL_MARKER | LEAN_PROOF_MARKER) NEWLINE LEAN_LINES
-# [314] IDENTIFIER
+# [314] license_section
+license_section ::= LICENSE_MARKER NEWLINE LICENSE_LINES
+# [315] IDENTIFIER
 IDENTIFIER ::=
-# [315] MATH_WORD
+# [316] MATH_WORD
 MATH_WORD ::=
-# [316] NUMBER
+# [317] NUMBER
 NUMBER ::=
-# [317] NATURAL
+# [318] NATURAL
 NATURAL ::=
-# [318] STRING
+# [319] STRING
 STRING ::=
-# [319] ASCII_STRING
+# [320] ASCII_STRING
 ASCII_STRING ::=
-# [320] BACKTICK_STRING
+# [321] BACKTICK_STRING
 BACKTICK_STRING ::=
-# [321] OCTETI_STRING
+# [322] OCTETI_STRING
 OCTETI_STRING ::=
-# [322] REGEX_TYPE_WORD
+# [323] REGEX_TYPE_WORD
 REGEX_TYPE_WORD ::=
-# [323] REGEX_BODY
+# [324] REGEX_BODY
 REGEX_BODY ::=
-# [324] NEWLINE
+# [325] NEWLINE
 NEWLINE ::=
-# [325] WIDTH_MARKER
+# [326] WIDTH_MARKER
 WIDTH_MARKER ::=
-# [326] COMPLEX_WIDTH_SUGAR
+# [327] COMPLEX_WIDTH_SUGAR
 COMPLEX_WIDTH_SUGAR ::=
-# [327] LISTA_WIDTH_SUGAR
+# [328] LISTA_WIDTH_SUGAR
 LISTA_WIDTH_SUGAR ::=
-# [328] TENSOR_WIDTH_SUGAR
+# [329] TENSOR_WIDTH_SUGAR
 TENSOR_WIDTH_SUGAR ::=
-# [329] SPARSA_WIDTH_SUGAR
+# [330] SPARSA_WIDTH_SUGAR
 SPARSA_WIDTH_SUGAR ::=
-# [330] VECTOR_WIDTH_SUGAR
+# [331] VECTOR_WIDTH_SUGAR
 VECTOR_WIDTH_SUGAR ::=
-# [331] MATRIX_WIDTH_SUGAR
+# [332] MATRIX_WIDTH_SUGAR
 MATRIX_WIDTH_SUGAR ::=
-# [332] FRONTMATTER_DELIMITER
+# [333] FRONTMATTER_DELIMITER
 FRONTMATTER_DELIMITER ::=
-# [333] TOML_LINES
+# [334] TOML_LINES
 TOML_LINES ::=
-# [334] TOML_MARKER
+# [335] TOML_MARKER
 TOML_MARKER ::=
-# [335] FABER_MARKER
+# [336] FABER_MARKER
 FABER_MARKER ::=
-# [336] FABER_TEST_MARKER
+# [337] FABER_TEST_MARKER
 FABER_TEST_MARKER ::=
-# [337] STREAM_MARKER
+# [338] STREAM_MARKER
 STREAM_MARKER ::=
-# [338] STREAM_LINES
+# [339] STREAM_LINES
 STREAM_LINES ::=
-# [339] LATEX_EXPLAIN_MARKER
+# [340] LICENSE_MARKER
+LICENSE_MARKER ::=
+# [341] LICENSE_LINES
+LICENSE_LINES ::=
+# [342] LATEX_EXPLAIN_MARKER
 LATEX_EXPLAIN_MARKER ::=
-# [340] LATEX_EXPLAIN_LINES
+# [343] LATEX_EXPLAIN_LINES
 LATEX_EXPLAIN_LINES ::=
-# [341] SEXP_HIR_MARKER
+# [344] SEXP_HIR_MARKER
 SEXP_HIR_MARKER ::=
-# [342] SEXP_MIR_MARKER
+# [345] SEXP_MIR_MARKER
 SEXP_MIR_MARKER ::=
-# [343] SEXP_KIR_MARKER
+# [346] SEXP_KIR_MARKER
 SEXP_KIR_MARKER ::=
-# [344] SEXP_IR_LINES
+# [347] SEXP_LIR_MARKER
+SEXP_LIR_MARKER ::=
+# [348] SEXP_IR_LINES
 SEXP_IR_LINES ::=
-# [345] LEAN_MODEL_MARKER
+# [349] LEAN_MODEL_MARKER
 LEAN_MODEL_MARKER ::=
-# [346] LEAN_PROOF_MARKER
+# [350] LEAN_PROOF_MARKER
 LEAN_PROOF_MARKER ::=
-# [347] LEAN_LINES
+# [351] LEAN_LINES
 LEAN_LINES ::=
-# [348] ANNOTATION_NAME
+# [352] ANNOTATION_NAME
 ANNOTATION_NAME ::=
-# [349] ANNOTATION_FIELD_NAME
+# [353] ANNOTATION_FIELD_NAME
 ANNOTATION_FIELD_NAME ::=
-# [350] NON_NEWLINE_TOKEN
+# [354] NON_NEWLINE_TOKEN
 NON_NEWLINE_TOKEN ::=
-# [351] NO_NEWLINE
+# [355] NO_NEWLINE
 NO_NEWLINE ::=
 ```
 
