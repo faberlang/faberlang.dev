@@ -379,10 +379,62 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
       </div>
     </section>
 
-    <!-- 05: Quick examples across domains -->
+    <!-- 05: Numeric policies, ranges & infinity -->
     <section class="sec" aria-labelledby="s05">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s05"><span class="sec-num">05</span> Quick examples across domains</h2>
+        <h2 class="sec-h" id="s05"><span class="sec-num">05</span> Numeric policies, ranges &amp; infinity</h2>
+        <span class="sec-meta"><code>saturating</code> · <code>wrapping</code> · <code>trapping</code> · <code>inf</code> · <code>∞</code></span>
+      </div>
+      <p class="prose">
+        Host integer arithmetic computes the exact intermediate value and enforces overflow policy once at the
+        destination store — never mid-expression. Declare <code>saturating</code>, <code>wrapping</code>, or
+        <code>trapping</code> over inclusive (<code>…</code>), half-open (<code>‥</code>), or open-ended
+        (<code>0.0 … ∞</code>) ranges; classify IEEE <code>∞</code> and <code>NaN</code> with
+        <code>.finite()</code>, <code>.infinite()</code>, and <code>.nan()</code>; or opt into arbitrary-precision
+        integers with <code>inf</code>.
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title"><code>05-numerics.fab</code></span>
+          <span class="code-caption">$ faber run 05-numerics.fab → clamped=100 · half_open=99 · wrapped=74 · prob=1.0 · nonneg=0.0 · ieee=true</span>
+        </div>
+<pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
+locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
+
+<span class="tok-kw">+++ faber</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">&quot;faber:console&quot;</span>
+
+<span class="tok-kw">main</span> {
+    <span class="tok-cm"># Exact intermediate arithmetic: overflow policies apply once at the destination store.</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">u8</span> a <span class="tok-op">←</span> <span class="tok-num">90</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">u8</span> b <span class="tok-op">←</span> <span class="tok-num">40</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; clamped <span class="tok-op">←</span> a + b
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; half_open <span class="tok-op">←</span> a + b
+    <span class="tok-kw">let</span> <span class="tok-ty">wrapping</span>&lt;<span class="tok-ty">u8</span>&gt; wrapped <span class="tok-op">←</span> a + b + <span class="tok-num">200</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">trapping</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; checked <span class="tok-op">↤</span> a + b <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+
+    <span class="tok-cm"># Ranged floats clamp into [lo, hi] (including `0.0 … ∞`) and classify ∞ / NaN.</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; prob <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; nonneg <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> pos_inf <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f64</span> not_num <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> ieee <span class="tok-op">←</span> prob.finite() <span class="tok-kw">and</span> pos_inf.infinite() <span class="tok-kw">and</span> not_num.nan()
+
+    <span class="tok-cm"># Opt-in unbounded integer `inf` (no silent overflow); narrow back with `↦` + `⊥`.</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">inf</span> huge <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">u64</span> narrowed <span class="tok-op">←</span> huge <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;clamped=§ · half_open=§ · wrapped=§ · checked=§ · prob=§ · nonneg=§ · ieee=§ · huge=§ · narrowed=§\n&quot;</span>(
+        clamped, half_open, wrapped, checked, prob, nonneg, ieee, huge, narrowed
+    )
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 06: Quick examples across domains -->
+    <section class="sec" aria-labelledby="s06">
+      <div class="sec-title-row">
+        <h2 class="sec-h" id="s06"><span class="sec-num">06</span> Quick examples across domains</h2>
         <a class="sec-meta" href="/domains/">All domains →</a>
       </div>
       <p class="prose">
@@ -404,8 +456,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>05-compute.fab</code></span>
-            <span class="code-caption">$ faber run --device cpu 05-compute.fab → activations = [0.0, 0.5, 5.0, 0.0] · energy = 25.25</span>
+            <span class="code-title"><code>06-compute.fab</code></span>
+            <span class="code-caption">$ faber run --device cpu 06-compute.fab → activations = [0.0, 0.5, 5.0, 0.0] · energy = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -458,8 +510,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>06-graphics.fab</code></span>
-            <span class="code-caption">$ faber run 06-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
+            <span class="code-title"><code>07-graphics.fab</code></span>
+            <span class="code-caption">$ faber run 07-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -520,8 +572,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>07-web.fab</code></span>
-            <span class="code-caption">$ faber check 07-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
+            <span class="code-title"><code>08-web.fab</code></span>
+            <span class="code-caption">$ faber check 08-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -584,8 +636,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>08-systems.fab</code></span>
-            <span class="code-caption">$ faber run 08-systems.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · cached=false</span>
+            <span class="code-title"><code>09-systems.fab</code></span>
+            <span class="code-caption">$ faber run 09-systems.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · cached=false</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -647,8 +699,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         </p>
         <div class="code-block">
           <div class="code-head">
-            <span class="code-title"><code>09-cli.fab</code></span>
-            <span class="code-caption">$ faber run 09-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
+            <span class="code-title"><code>10-cli.fab</code></span>
+            <span class="code-caption">$ faber run 10-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -675,10 +727,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
       </div>
     </section>
 
-    <!-- 06: Try it locally -->
-    <section class="sec" aria-labelledby="s06">
+    <!-- 07: Try it locally -->
+    <section class="sec" aria-labelledby="s07">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s06"><span class="sec-num">06</span> Try Faber in English</h2>
+        <h2 class="sec-h" id="s07"><span class="sec-num">07</span> Try Faber in English</h2>
         <a class="sec-meta" href="/start/">Install Faber →</a>
       </div>
       <p class="prose">
@@ -695,9 +747,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
 <pre class="code-pre"><code>$ faber check 01-basics.fab
 $ faber test 02-tests.fab
 $ faber run 04-math.fab
-$ faber run --device cpu 05-compute.fab
-$ faber run 09-cli.fab -- --help
-$ faber convert --to pt-BR --stdout 05-compute.fab</code></pre>
+$ faber run 05-numerics.fab
+$ faber run --device cpu 06-compute.fab
+$ faber run 10-cli.fab -- --help
+$ faber convert --to pt-BR --stdout 06-compute.fab</code></pre>
       </div>
     </section>
   </div>
