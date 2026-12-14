@@ -71,9 +71,15 @@ class SyncI18nTest(unittest.TestCase):
             self.assertEqual(errors, [])
             self.assertEqual(len(changed), 3)
 
+            hub_html = (i18n_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn('class="i18n-ledger"', hub_html)
+            self.assertIn('class="i18n-ledger-row i18n-pending"', hub_html)
+            self.assertIn('Latin · diacritics', hub_html)
+
             pt_html = (i18n_dir / "pt-BR" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('class="i18n-strip"', pt_html)
             self.assertIn('href="/i18n/pt-BR/" hreflang="pt-BR" title="Portuguese (Brazil) (pt-BR)" aria-current="page"', pt_html)
-            self.assertIn('class="i18n-tile i18n-pending"', pt_html)
+            self.assertIn('class="i18n-strip-pending"', pt_html)
             self.assertIn('hreflang="pt-BR" href="https://faberlang.org/i18n/pt-BR/"', pt_html)
 
             changed2, errors2 = sync_i18n.sync_or_check(i18n_dir, sitemap, check_only=True)

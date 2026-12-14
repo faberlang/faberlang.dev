@@ -115,27 +115,24 @@
 <main class="doc" id="main">
 
 <!-- i18n-grid:start -->
-  <nav class="i18n-switcher" aria-label="Localized showcase pages">
-    <div class="i18n-switcher-head">
-      <h2 class="i18n-switcher-title">Reader locales</h2>
-      <span class="i18n-switcher-meta"><a href="/i18n/">All locales</a> · 14 of 14 live · <code>faber convert --to &lt;locale&gt;</code></span>
-    </div>
-    <div class="i18n-grid">
-      <a class="i18n-tile" href="/i18n/en/" hreflang="en" title="English (en)"><span class="i18n-flag" aria-hidden="true">🇺🇸</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">en</span></span><span class="i18n-name" lang="en">English</span></span></a>
-      <a class="i18n-tile" href="/i18n/ar/" hreflang="ar" title="Arabic (ar)"><span class="i18n-flag" aria-hidden="true">🌐</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">ar</span></span><span class="i18n-name" lang="ar">العربية</span></span></a>
-      <a class="i18n-tile" href="/i18n/de/" hreflang="de" title="German (de)"><span class="i18n-flag" aria-hidden="true">🇩🇪</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">de</span></span><span class="i18n-name" lang="de">Deutsch</span></span></a>
-      <a class="i18n-tile" href="/i18n/es/" hreflang="es" title="Spanish (es)"><span class="i18n-flag" aria-hidden="true">🇪🇸</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">es</span></span><span class="i18n-name" lang="es">Español</span></span></a>
-      <a class="i18n-tile" href="/i18n/fr/" hreflang="fr" title="French (fr)"><span class="i18n-flag" aria-hidden="true">🇫🇷</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">fr</span></span><span class="i18n-name" lang="fr">Français</span></span></a>
-      <a class="i18n-tile" href="/i18n/he/" hreflang="he" title="Hebrew (he)"><span class="i18n-flag" aria-hidden="true">🇮🇱</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">he</span></span><span class="i18n-name" lang="he">עברית</span></span></a>
-      <a class="i18n-tile" href="/i18n/hi/" hreflang="hi" title="Hindi (hi)"><span class="i18n-flag" aria-hidden="true">🇮🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">hi</span></span><span class="i18n-name" lang="hi">हिन्दी</span></span></a>
-      <a class="i18n-tile" href="/i18n/la/" hreflang="la" title="Latin (la)"><span class="i18n-flag" aria-hidden="true">🏛️</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">la</span></span><span class="i18n-name" lang="la">Latina</span></span></a>
-      <a class="i18n-tile" href="/i18n/pt-BR/" hreflang="pt-BR" title="Portuguese (Brazil) (pt-BR)"><span class="i18n-flag" aria-hidden="true">🇧🇷</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">pt-BR</span></span><span class="i18n-name" lang="pt-BR">Português (BR)</span></span></a>
-      <a class="i18n-tile" href="/i18n/ru/" hreflang="ru" title="Russian (ru)" aria-current="page"><span class="i18n-flag" aria-hidden="true">🇷🇺</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">ru</span></span><span class="i18n-name" lang="ru">Русский</span></span></a>
-      <a class="i18n-tile" href="/i18n/th-TH/" hreflang="th-TH" title="Thai (th-TH)"><span class="i18n-flag" aria-hidden="true">🇹🇭</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">th-TH</span></span><span class="i18n-name" lang="th-TH">ภาษาไทย</span></span></a>
-      <a class="i18n-tile" href="/i18n/vi/" hreflang="vi" title="Vietnamese (vi)"><span class="i18n-flag" aria-hidden="true">🇻🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">vi</span></span><span class="i18n-name" lang="vi">Tiếng Việt</span></span></a>
-      <a class="i18n-tile" href="/i18n/zh-Hans/" hreflang="zh-Hans" title="Chinese (Simplified) (zh-Hans)"><span class="i18n-flag" aria-hidden="true">🇨🇳</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">zh-Hans</span></span><span class="i18n-name" lang="zh-Hans">简体中文</span></span></a>
-      <a class="i18n-tile" href="/i18n/zh-Hant/" hreflang="zh-Hant" title="Chinese (Traditional) (zh-Hant)"><span class="i18n-flag" aria-hidden="true">🇹🇼</span><span class="i18n-tile-text"><span class="i18n-code-row"><span class="i18n-code">zh-Hant</span></span><span class="i18n-name" lang="zh-Hant">繁體中文</span></span></a>
-    </div>
+  <nav class="i18n-strip" aria-label="Localized showcase pages">
+    <a class="i18n-strip-all" href="/i18n/">← All 14 locales</a>
+    <ul class="i18n-strip-codes">
+      <li><a href="/i18n/en/" hreflang="en" title="English (en)">en</a></li>
+      <li><a href="/i18n/ar/" hreflang="ar" title="Arabic (ar)">ar</a></li>
+      <li><a href="/i18n/de/" hreflang="de" title="German (de)">de</a></li>
+      <li><a href="/i18n/es/" hreflang="es" title="Spanish (es)">es</a></li>
+      <li><a href="/i18n/fr/" hreflang="fr" title="French (fr)">fr</a></li>
+      <li><a href="/i18n/he/" hreflang="he" title="Hebrew (he)">he</a></li>
+      <li><a href="/i18n/hi/" hreflang="hi" title="Hindi (hi)">hi</a></li>
+      <li><a href="/i18n/la/" hreflang="la" title="Latin (la)">la</a></li>
+      <li><a href="/i18n/pt-BR/" hreflang="pt-BR" title="Portuguese (Brazil) (pt-BR)">pt-BR</a></li>
+      <li><a href="/i18n/ru/" hreflang="ru" title="Russian (ru)" aria-current="page">ru</a></li>
+      <li><a href="/i18n/th-TH/" hreflang="th-TH" title="Thai (th-TH)">th-TH</a></li>
+      <li><a href="/i18n/vi/" hreflang="vi" title="Vietnamese (vi)">vi</a></li>
+      <li><a href="/i18n/zh-Hans/" hreflang="zh-Hans" title="Chinese (Simplified) (zh-Hans)">zh-Hans</a></li>
+      <li><a href="/i18n/zh-Hant/" hreflang="zh-Hant" title="Chinese (Traditional) (zh-Hant)">zh-Hant</a></li>
+    </ul>
   </nav>
   <!-- i18n-grid:end -->
 

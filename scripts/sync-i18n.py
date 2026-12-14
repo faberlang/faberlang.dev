@@ -89,46 +89,71 @@ def render_hreflang_block(live_codes: set[str]) -> str:
 def render_grid_block(live_codes: set[str], active_code: str | None) -> str:
     live_count = len(live_codes)
     total_count = len(LOCALES)
-    hub_link = (
-        '<a href="/i18n/">All locales</a> · '
-        if active_code is not None
-        else ""
+    count_label = (
+        f"{live_count} locales"
+        if live_count == total_count
+        else f"{live_count} of {total_count} live"
     )
+
+    if active_code is not None:
+        lines = [
+            GRID_START,
+            '  <nav class="i18n-strip" aria-label="Localized showcase pages">',
+            f'    <a class="i18n-strip-all" href="/i18n/">← All {live_count} locales</a>',
+            '    <ul class="i18n-strip-codes">',
+        ]
+        for loc in LOCALES:
+            code_esc = html.escape(loc.code, quote=True)
+            en_esc = html.escape(loc.english_name, quote=True)
+            if loc.code in live_codes:
+                cur = ' aria-current="page"' if loc.code == active_code else ""
+                lines.append(
+                    f'      <li><a href="/i18n/{code_esc}/" hreflang="{code_esc}" '
+                    f'title="{en_esc} ({code_esc})"{cur}>{code_esc}</a></li>'
+                )
+            else:
+                lines.append(
+                    f'      <li><span class="i18n-strip-pending" aria-disabled="true" '
+                    f'title="{en_esc} ({code_esc}) — translation in progress">{code_esc}</span></li>'
+                )
+        lines.extend([
+            '    </ul>',
+            '  </nav>',
+            f'  {GRID_END}',
+        ])
+        return "\n".join(lines)
+
     lines = [
         GRID_START,
-        '  <nav class="i18n-switcher" aria-label="Localized showcase pages">',
-        '    <div class="i18n-switcher-head">',
-        '      <h2 class="i18n-switcher-title">Reader locales</h2>',
-        f'      <span class="i18n-switcher-meta">{hub_link}{live_count} of {total_count} live · <code>faber convert --to &lt;locale&gt;</code></span>',
+        '  <nav class="i18n-ledger" aria-label="Localized showcase pages">',
+        '    <div class="i18n-ledger-head">',
+        '      <h2 class="i18n-ledger-title">Reader locales</h2>',
+        f'      <span class="i18n-ledger-meta">{count_label} · <code>faber convert --to &lt;locale&gt;</code></span>',
         '    </div>',
-        '    <div class="i18n-grid">',
+        '    <div class="i18n-ledger-grid">',
     ]
     for loc in LOCALES:
         code_esc = html.escape(loc.code, quote=True)
         native_esc = html.escape(loc.native_name, quote=True)
         en_esc = html.escape(loc.english_name, quote=True)
-        flag_esc = html.escape(loc.flag, quote=True)
+        axis_esc = html.escape(loc.script_axis, quote=True)
         if loc.code in live_codes:
-            cur = ' aria-current="page"' if loc.code == active_code else ""
             lines.append(
-                f'      <a class="i18n-tile" href="/i18n/{code_esc}/" hreflang="{code_esc}" '
-                f'title="{en_esc} ({code_esc})"{cur}>'
-                f'<span class="i18n-flag" aria-hidden="true">{flag_esc}</span>'
-                f'<span class="i18n-tile-text">'
-                f'<span class="i18n-code-row"><span class="i18n-code">{code_esc}</span></span>'
-                f'<span class="i18n-name" lang="{code_esc}">{native_esc}</span>'
-                f'</span></a>'
+                f'      <a class="i18n-ledger-row" href="/i18n/{code_esc}/" hreflang="{code_esc}" '
+                f'title="{en_esc} ({code_esc})">'
+                f'<span class="i18n-ledger-code">{code_esc}</span>'
+                f'<span class="i18n-ledger-name" lang="{code_esc}">{native_esc}</span>'
+                f'<span class="i18n-ledger-axis">{axis_esc}</span>'
+                f'</a>'
             )
         else:
             lines.append(
-                f'      <span class="i18n-tile i18n-pending" aria-disabled="true" '
+                f'      <span class="i18n-ledger-row i18n-pending" aria-disabled="true" '
                 f'title="{en_esc} ({code_esc}) — translation in progress">'
-                f'<span class="i18n-flag" aria-hidden="true">{flag_esc}</span>'
-                f'<span class="i18n-tile-text">'
-                f'<span class="i18n-code-row"><span class="i18n-code">{code_esc}</span>'
-                f'<span class="i18n-soon">Soon</span></span>'
-                f'<span class="i18n-name" lang="{code_esc}">{native_esc}</span>'
-                f'</span></span>'
+                f'<span class="i18n-ledger-code">{code_esc}</span>'
+                f'<span class="i18n-ledger-name" lang="{code_esc}">{native_esc}</span>'
+                f'<span class="i18n-ledger-axis">Soon</span>'
+                f'</span>'
             )
     lines.extend([
         '    </div>',
