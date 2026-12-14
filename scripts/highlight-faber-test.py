@@ -83,13 +83,13 @@ def tokenize(text):
             start = len(line) - len(line.lstrip())
             emit(line_i, u16_len(line[:start]), u16_len(line[start:]), "comment")
             continue
-        for m in re.finditer(r'"[^"]*"|\b(?:let|设|入口|fn)\b|\b(?:i32|布尔|Bounds)\b|←|\b\d+\b', line):
+        for m in re.finditer(r'"[^"]*"|\b(?:let|设|入口|fn)\b|\b(?:i32|布尔|Bounds|Int)\b|←|\b\d+\b', line):
             tok = m.group(0)
             if tok.startswith('"'):
                 kind = "string"
             elif tok in ("let", "设", "入口", "fn"):
                 kind = "keyword"
-            elif tok in ("i32", "布尔"):
+            elif tok in ("i32", "布尔", "Int"):
                 kind = "type"
             elif tok == "Bounds":
                 kind = "class"
@@ -174,6 +174,13 @@ class HighlightFaberTest(unittest.TestCase):
         self.assertIn('<span class="tok-kw">设</span> <span class="tok-ty">布尔</span> 标志 <span class="tok-op">←</span> <span class="tok-str">"🎉"</span>', rendered)
         self.assertIn('<span class="tok-num">42</span>', rendered)
         self.assertIn('<span class="tok-kw">def</span> f (n : <span class="tok-ty">Int</span>)', rendered)
+
+    def test_lean_regex_skips_overlapping_lsp_spans(self) -> None:
+        source = "+++ lean model\n😀 def f : Int := by omega & x\n+++ faber\ndef Int"
+        # The comment covers part of def; the type covers Int, after a UTF-16 surrogate pair.
+        data = [1, 4, 2, 0, 0, 0, 7, 3, 1, 0]
+        rendered = MOD.render_semantic_tokens(source, data, ["comment", "type"])
+        self.assertEqual(rendered, '+++ lean model\n😀 d<span class="tok-cm">ef</span> f : <span class="tok-ty">Int</span> := <span class="tok-kw">by</span> <span class="tok-kw">omega</span> &amp; x\n+++ faber\ndef Int')
 
     def test_shutdown_error_preserves_success_and_reaps_server(self) -> None:
         self.stub.write_text(STUB_FABER.replace(
