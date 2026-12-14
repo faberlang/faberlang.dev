@@ -11,7 +11,7 @@ This file is the generated keyword catalog, not the writing guide.
 ## Start here
 
 1. Fetch https://faberlang.org/agents/index.md and follow it.
-2. Host: https://faberlang.org. `/` is the overview; `/compute/`, `/papers/`, `/for-agents/`, `/language/`, `/start/`, `/releases/`, and `/about/` cover each domain.
+2. Host: https://faberlang.org. `/` is the overview; `/domains/` (with `/domains/compute/`, `/domains/graphics/`, `/domains/web/`, `/domains/systems/`, `/domains/cli/`), `/papers/`, `/for-agents/`, `/language/`, `/start/`, `/releases/`, and `/about/` cover each area.
 3. The records below are a term lookup. They are not the writing guide.
 4. Install the CLI by following https://faberlang.org/install.md.
 
@@ -3414,7 +3414,12 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 ## Documentation map
 
 - https://faberlang.org/ — Overview (single-source native & GPU computing)
-- https://faberlang.org/compute/ — Single-source GPU scaling, four-IR spine, Gradus ML & demos
+- https://faberlang.org/domains/ — Execution domains hub (Compute, Graphics, Web & Edge, Systems, CLI)
+  - https://faberlang.org/domains/compute/ — Single-source GPU scaling, four-IR spine, Gradus ML & demos (also aliased from `/compute/`)
+  - https://faberlang.org/domains/graphics/ — Triga graphics & geometry library (typed vectors/matrices, CPU & Metal path tracing)
+  - https://faberlang.org/domains/web/ — Pagina typed HTML/SVG views & pure-Faber Cloudflare Workers + D1 over WASM
+  - https://faberlang.org/domains/systems/ — Cranelift AOT/JIT, destination-owned numerics, arenas, and multi-target host emission
+  - https://faberlang.org/domains/cli/ — Standalone native CLI binaries, POSIX.1-2024 Coreutils, and Redigo source rewriter
 - https://faberlang.org/papers/ — Categorized technical papers (10 PDFs live: 00 Living, 01 & 11 Frozen, 03–05 & 07–10 Drafts) and demo repos
   - https://faberlang.org/papers/00-introducing-faber/ — Paper 00 (Living): Introducing Faber
   - https://faberlang.org/papers/01-single-source-gpu-scaling/ — Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300

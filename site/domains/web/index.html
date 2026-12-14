@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web & Edge Applications (Pagina & Cloudflare) — Domains — Faber</title>
+<meta name="description" content="Build fail-closed typed HTML/SVG web views with Pagina and pure-Faber Cloudflare Workers + D1 applications compiled to WebAssembly.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/domains/web/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Web & Edge Applications (Pagina & Cloudflare) — Domains — Faber">
+<meta property="og:description" content="Build fail-closed typed HTML/SVG web views with Pagina and pure-Faber Cloudflare Workers + D1 applications compiled to WebAssembly.">
+<meta property="og:url" content="https://faberlang.org/domains/web/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<link rel="stylesheet" href="/assets/silicon.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">Domains · Web & Edge</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/domains/" aria-current="page">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/i18n/">i18n</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc" id="main">
+
+  <nav class="domain-strip" aria-label="Execution domains">
+    <a class="domain-strip-all" href="/domains/">← All domains</a>
+    <ul class="domain-strip-links">
+      <li><a href="/domains/compute/">Compute</a></li>
+      <li><a href="/domains/graphics/">Graphics</a></li>
+      <li><a href="/domains/web/" aria-current="page">Web &amp; Edge</a></li>
+      <li><a href="/domains/systems/">Systems</a></li>
+      <li><a href="/domains/cli/">CLI</a></li>
+    </ul>
+  </nav>
+
+  <section class="doc-head">
+    <p class="doc-kicker">Domain 03 · Web &amp; edge applications</p>
+    <h1>Fail-closed typed views and pure-Faber Cloudflare Workers.</h1>
+    <p class="doc-lede">
+      <a href="https://github.com/faberlang/pagina">Pagina</a> (Latin: <em>page</em>) models HTML, SVG, and CSS
+      as plain typed values validated at the serializer boundary, with no raw-markup escape hatch in the ordinary
+      path. Paired with <a href="https://github.com/faberlang/cloudflare">faberlang/cloudflare</a>, complete
+      Cloudflare Workers + D1 applications compile from <code>.fab</code> directly to WebAssembly 1.0.
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="w01">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="w01"><span class="sec-num">01</span> Pure-Faber Worker + Pagina SSR + D1</h2>
+      <a class="sec-meta" href="https://github.com/faberlang/cloudflare/blob/main/apps/hello-worker/src/main.fab">hello-worker/src/main.fab →</a>
+    </div>
+    <p class="prose">
+      <code>faber-cloudflare build</code> compiles your Faber package to <code>dist/app.wasm</code> and emits the
+      thin runtime shim for <code>wrangler dev</code> and <code>wrangler deploy</code>—so request handling,
+      parameterized D1 SQL, cookie/origin checks, and typed HTML/SVG rendering stay 100% in <code>.fab</code>.
+    </p>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="code-title"><code>apps/hello-worker/src/main.fab</code> (excerpt)</span>
+        <span class="code-caption">Verbatim from faberlang/cloudflare · cloudflare:worker + cloudflare:d1 + pagina:pagina</span>
+      </div>
+<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:worker"</span> <span class="tok-kw">let</span> cf
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:d1"</span> <span class="tok-kw">let</span> d1
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:pagina"</span> <span class="tok-kw">let</span> pagina
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:route"</span> <span class="tok-kw">let</span> route
+
+<span class="tok-kw">fn</span> render_home(<span class="tok-ty">string</span> app_name, <span class="tok-ty">string</span> user_name, <span class="tok-ty">bool</span> same_origin) <span class="tok-op">→</span> <span class="tok-ty">string</span> {
+    <span class="tok-kw">let</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">"main"</span>, [pagina.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"shell"</span>)], [
+        pagina.node(<span class="tok-str">"h1"</span>, [], [pagina.text_view(app_name)]),
+        pagina.node(<span class="tok-str">"p"</span>, [], [pagina.text_view(<span class="tok-str">«User=@§ · same_origin=§»</span>(user_name, same_origin))])
+    ])
+    <span class="tok-kw">let</span> pagina.Document doc <span class="tok-op">←</span> pagina.document(<span class="tok-str">"en"</span>, [pagina.node(<span class="tok-str">"title"</span>, [], [pagina.text_view(app_name)])], [], [body])
+    <span class="tok-kw">return</span> pagina.html_document(doc) <span class="tok-kw">coalesce</span> <span class="tok-str">""</span>
+}
+
+<span class="tok-kw">fn</span> handle_notes_post() <span class="tok-op">→</span> <span class="tok-ty">void</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> body <span class="tok-op">←</span> cf.req_body()
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> title <span class="tok-op">←</span> cf.json_get(body, <span class="tok-str">"title"</span>).trim()
+    <span class="tok-kw">if</span> title.length() <span class="tok-op">≡</span> <span class="tok-num">0</span> {
+        cf.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"title is required"}»</span>)
+        <span class="tok-kw">return</span>
+    }
+    <span class="tok-kw">let</span> <span class="tok-ty">bool</span> has_tag <span class="tok-op">←</span> cf.json_has(body, <span class="tok-str">"tag"</span>)
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> tag_json <span class="tok-op">←</span> <span class="tok-kw">when</span> has_tag <span class="tok-kw">then</span> cf.json_quote(cf.json_get(body, <span class="tok-str">"tag"</span>)) <span class="tok-kw">else</span> <span class="tok-str">"null"</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> params <span class="tok-op">←</span> <span class="tok-str">«[§,§]»</span>(cf.json_quote(title), tag_json)
+    d1.exec_json(<span class="tok-str">"INSERT INTO notes (title, tag) VALUES (?, ?)"</span>, params, <span class="tok-str">"notes:created"</span>)
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="w02">
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="w02"><span class="sec-num">02</span> Pagina &amp; Cloudflare module surface</h2>
+      <a class="sec-meta" href="https://github.com/faberlang/pagina">github.com/faberlang/pagina →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Package</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-mono"><code>pagina:pagina</code></td>
+            <td class="td-mono td-muted">pagina</td>
+            <td class="td-muted">Typed <code>View</code>, themes, tokens, deterministic cascade assembly, and HTML/CSS serialization.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><code>pagina:validate</code></td>
+            <td class="td-mono td-muted">pagina</td>
+            <td class="td-muted">Fail-closed lexical and namespace validation at the serializer boundary; invalid markup is rejected.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><code>pagina:browser</code> / <code>dom</code> / <code>canvas2d</code></td>
+            <td class="td-mono td-muted">pagina</td>
+            <td class="td-muted">Browser mount/update/dispose lifecycle, DOM bindings, and Canvas2D drawing-surface contract.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><code>cloudflare:worker</code></td>
+            <td class="td-mono td-muted">cloudflare</td>
+            <td class="td-muted">Request/response inspection, async outbound <code>fetch</code>, Web Crypto bridge, CSPRNG, and canonical JSON.</td>
+          </tr>
+          <tr>
+            <td class="td-mono"><code>cloudflare:d1</code></td>
+            <td class="td-mono td-muted">cloudflare</td>
+            <td class="td-muted">Parameterized Cloudflare D1 SQL queries, typed JSON-array params, and <code>db.batch</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/domains/web · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/domains/">Domains</a>
+      <a href="/papers/">Papers</a>
+      <a href="/for-agents/">For Agents</a>
+      <a href="/start/">Get Started</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
