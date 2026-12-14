@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → 商 = 5 · 回退 = -1 · 向下取整 = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
 <span class="tok-kw">函式</span> 相除(<span class="tok-ty">i32</span> 被除數, <span class="tok-ty">i32</span> 除數) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">文字</span> {
-    <span class="tok-kw">若</span> 除數 <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> <span class="tok-kw">拋出</span> <span class="tok-str">&quot;不可除以零&quot;</span>
-    <span class="tok-kw">傳回</span> 被除數 / 除數
+    <span class="tok-kw">若</span> 除數 <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> <span class="tok-kw">拋出</span> <span class="tok-str">"不可除以零"</span>
+    <span class="tok-kw">傳回</span> 被除數 <span class="tok-op">/</span> 除數
 }
 
 <span class="tok-kw">入口</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 商 <span class="tok-op">←</span> 相除(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 回退 <span class="tok-op">←</span> 相除(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;商 = § · 回退 = § · 向下取整 = §\n&quot;</span>(商, 回退, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 回退 <span class="tok-op">←</span> 相除(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"商 = § · 回退 = § · 向下取整 = §\n"</span>(商, 回退, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
           <span class="code-caption">$ faber test 02-tests.fab → 2 項通過；0 項失敗</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
-<span class="tok-kw">類型</span> 邊界 {
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">類型</span> <span class="tok-ty">邊界</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 下限
     <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 上限
-    <span class="tok-kw">可變</span> <span class="tok-ty">u32</span> 已夾限 = <span class="tok-num">0</span>
+    <span class="tok-kw">可變</span> <span class="tok-ty">u32</span> 已夾限 <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">函式</span> 夾限(<span class="tok-ty">i32</span> 數值) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">若</span> 數值 <span class="tok-op">≺</span> <span class="tok-kw">自身</span>.下限 {
-            <span class="tok-kw">自身</span>.已夾限 <span class="tok-op">↑</span>
-            <span class="tok-kw">傳回</span> <span class="tok-kw">自身</span>.下限
+        <span class="tok-kw">若</span> 數值 <span class="tok-op">≺</span> <span class="tok-ty">自身</span>.下限 {
+            <span class="tok-ty">自身</span>.已夾限 <span class="tok-op">↑</span>
+            <span class="tok-kw">傳回</span> <span class="tok-ty">自身</span>.下限
         }
-        <span class="tok-kw">若</span> 數值 <span class="tok-op">≻</span> <span class="tok-kw">自身</span>.上限 {
-            <span class="tok-kw">自身</span>.已夾限 <span class="tok-op">↑</span>
-            <span class="tok-kw">傳回</span> <span class="tok-kw">自身</span>.上限
+        <span class="tok-kw">若</span> 數值 <span class="tok-op">≻</span> <span class="tok-ty">自身</span>.上限 {
+            <span class="tok-ty">自身</span>.已夾限 <span class="tok-op">↑</span>
+            <span class="tok-kw">傳回</span> <span class="tok-ty">自身</span>.上限
         }
         <span class="tok-kw">傳回</span> 數值
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">測試規格</span> <span class="tok-str">&quot;邊界與列表方法&quot;</span> {
-    <span class="tok-kw">測試</span> <span class="tok-str">&quot;夾限數值並統計越界次數&quot;</span> {
-        <span class="tok-kw">可變</span> 邊界 視窗 <span class="tok-op">←</span> 邊界 { 下限 <span class="tok-op">←</span> <span class="tok-num">0</span>, 上限 <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">測試規格</span> <span class="tok-str">"邊界與列表方法"</span> {
+    <span class="tok-kw">測試</span> <span class="tok-str">"夾限數值並統計越界次數"</span> {
+        <span class="tok-kw">可變</span> <span class="tok-ty">邊界</span> 視窗 <span class="tok-op">←</span> <span class="tok-ty">邊界</span> { 下限 <span class="tok-op">←</span> <span class="tok-num">0</span>, 上限 <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">斷言</span> 視窗.夾限(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">斷言</span> 視窗.夾限(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">斷言</span> 視窗.夾限(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">斷言</span> 視窗.夾限(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">斷言</span> 視窗.已夾限 <span class="tok-op">≡</span> <span class="tok-num">2</span>
         視窗.已夾限 <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">斷言</span> 視窗.已夾限 <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">測試</span> <span class="tok-str">&quot;對可變列表排序並求和&quot;</span> {
-        <span class="tok-kw">可變</span> <span class="tok-ty">列表</span>&lt;<span class="tok-ty">u32</span>&gt; 分數 <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">測試</span> <span class="tok-str">"對可變列表排序並求和"</span> {
+        <span class="tok-kw">可變</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> 分數 <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         分數.附加(<span class="tok-num">1</span>)
         <span class="tok-kw">斷言</span> 分數.長度() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">斷言</span> 分數.已排序().求和() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">斷言</span> 分數.已排序().<span class="tok-kw">求和</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 項通過</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 計算 $\operatorname{翻倍}(n) = n + n$，並證明其等價於 $2n$。
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
 <span class="tok-kw">函式</span> 翻倍(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">傳回</span> n + n
+    <span class="tok-kw">傳回</span> n <span class="tok-op">+</span> n
 }
 
 <span class="tok-kw">入口</span> {
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(翻倍(<span class="tok-num">21</span>))
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(翻倍(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">測試規格</span> <span class="tok-str">&quot;翻倍&quot;</span> {
-    <span class="tok-kw">測試</span> <span class="tok-str">&quot;將整數翻倍&quot;</span> {
+<span class="tok-kw">測試規格</span> <span class="tok-str">"翻倍"</span> {
+    <span class="tok-kw">測試</span> <span class="tok-str">"將整數翻倍"</span> {
         <span class="tok-kw">斷言</span> 翻倍(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ SPDX-License-Identifier: MIT
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn 翻倍 ((n i32)) i32 (return (+ n n))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> 翻倍 ((<span class="tok-kw">n</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> n n))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn 翻倍 (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> 翻倍 (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;翻倍&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"翻倍"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> 翻倍 (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   n + n
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> 翻倍_等於_二倍 (n : <span class="tok-ty">Int</span>) : 翻倍 n = <span class="tok-num">2</span> * n := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> 翻倍_等於_二倍 (n : <span class="tok-ty">Int</span>) : 翻倍 n = 2 * n := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> 翻倍
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ SPDX-License-Identifier: MIT
           <span class="code-caption">$ faber run 04-math.fab → 歐拉=真 · 三角=真 · 斜邊=5.0 · 立方根=3.0 · ∑k²=55 · 5!=120 · ∀=真 · ∃=真</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
 <span class="tok-kw">入口</span> {
     <span class="tok-cm"># 精確的 π、以複數 `ⅈ` 表示的歐拉恆等式、前綴三角函式與近似相等 `≈`。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">cf64</span> 歐拉值 <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">cf64</span> 歐拉值 <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 歐拉通過 <span class="tok-op">←</span> 歐拉值.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 三角通過 <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 三角通過 <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># 根號（`√`、`∛`）、實數除法（`÷`）、中綴夾限（`⊔` 取大、`⊓` 取小），</span>
     <span class="tok-cm"># 以及取整括號（`⌊x⌋` 向下、`⌈x⌉` 向上、`⌊x⌉` 銀行家捨入）。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 斜邊 <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 斜邊 <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 立方根 <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 半值 <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 夾限值 <span class="tok-op">←</span> 半值 <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
 
     <span class="tok-cm"># 數學歸約符號：求和（`∑`）、求積（`∏`）、</span>
     <span class="tok-cm"># 全稱量詞（`∀`）與存在量詞（`∃`）。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">u32</span> 平方和 <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k * k
+    <span class="tok-kw">設為</span> <span class="tok-ty">u32</span> 平方和 <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k
     <span class="tok-kw">設為</span> <span class="tok-ty">u32</span> 階乘5 <span class="tok-op">←</span> <span class="tok-kw">歸約</span> <span class="tok-kw">經由</span> <span class="tok-kw">求積</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 全為正 <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 含十六 <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 全為正 <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 含十六 <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">取自</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">設為</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># 線性代數（`⋅` 矩陣乘法、`⊺` 轉置、`⊙` 哈達瑪積）、融合格比較</span>
     <span class="tok-cm"># （`⊑`）、區間成員判定（`∈`）與區間包含關係（`⊂`）。</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
     <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] 格拉姆陣 <span class="tok-op">←</span> 方陣 <span class="tok-op">⋅</span> 方陣 <span class="tok-op">⊺</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] 逐元素平方 <span class="tok-op">←</span> 方陣 <span class="tok-op">⊙</span> 方陣
     <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 格序通過 <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> 格拉姆陣 <span class="tok-kw">且</span> 逐元素平方 <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 總和 <span class="tok-op">←</span> 下取整 + 上取整 + 近取整
+    <span class="tok-kw">設為</span> <span class="tok-ty">i32</span> 總和 <span class="tok-op">←</span> 下取整 <span class="tok-op">+</span> 上取整 <span class="tok-op">+</span> 近取整
     <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 在界內 <span class="tok-op">←</span> 總和 <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">且</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;歐拉=§ · 三角=§ · 斜邊=§ · 立方根=§ · 夾限=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · 格序=§ · 區間=§\n&quot;</span>(歐拉通過, 三角通過, 斜邊, 立方根, 夾限值, 平方和, 階乘5, 全為正, 含十六, 格序通過, 在界內)
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"歐拉=§ · 三角=§ · 斜邊=§ · 立方根=§ · 夾限=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · 格序=§ · 區間=§\n"</span>(歐拉通過, 三角通過, 斜邊, 立方根, 夾限值, 平方和, 階乘5, 全為正, 含十六, 格序通過, 在界內)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
           <span class="code-caption">$ faber run 05-numerics.fab → 飽和=100 · 半開=99 · 迴繞=74 · 機率=1.0 · 非負=0.0 · 校驗=真</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
 <span class="tok-kw">入口</span> {
     <span class="tok-cm"># 精確中間運算：溢位策略僅於寫入目標欄位時套用一次。</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">u8</span> 左值 <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">u8</span> 右值 <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; 飽和值 <span class="tok-op">←</span> 左值 + 右值
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; 半開值 <span class="tok-op">←</span> 左值 + 右值
-    <span class="tok-kw">設為</span> <span class="tok-kw">模數</span>&lt;<span class="tok-ty">u8</span>&gt; 迴繞值 <span class="tok-op">←</span> 左值 + 右值 + <span class="tok-num">200</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">精確</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; 檢查值 <span class="tok-op">↤</span> 左值 + 右值 <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> 飽和值 <span class="tok-op">←</span> 左值 <span class="tok-op">+</span> 右值
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> 半開值 <span class="tok-op">←</span> 左值 <span class="tok-op">+</span> 右值
+    <span class="tok-kw">設為</span> <span class="tok-kw">模數</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> 迴繞值 <span class="tok-op">←</span> 左值 <span class="tok-op">+</span> 右值 <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">精確</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> 檢查值 <span class="tok-op">↤</span> 左值 <span class="tok-op">+</span> 右值 <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># 帶區間浮點數夾限至 [lo, hi]（含 `0.0 … ∞`），並分類 ∞ / NaN。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; 機率 <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; 非負值 <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> 機率 <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> 非負值 <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 單位值 <span class="tok-op">←</span> 機率
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 正無窮 <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f64</span> 非數 <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">布林</span> 浮點校驗 <span class="tok-op">←</span> 單位值.有限() <span class="tok-kw">且</span> 正無窮.無窮() <span class="tok-kw">且</span> 非數.nan()
 
     <span class="tok-cm"># 顯式啟用的任意精度整數 `inf`（無靜默溢位）；以 `↦` + `⊥` 窄化回定寬型別。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">inf</span> 大整數 <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">設為</span> <span class="tok-ty">inf</span> 大整數 <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">u64</span> 窄化值 <span class="tok-op">←</span> 大整數 <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;飽和=§ · 半開=§ · 迴繞=§ · 檢查=§ · 機率=§ · 非負=§ · 校驗=§ · 大整數=§ · 窄化=§\n&quot;</span>(飽和值, 半開值, 迴繞值, 檢查值, 機率, 非負值, 浮點校驗, 大整數, 窄化值)
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"飽和=§ · 半開=§ · 迴繞=§ · 檢查=§ · 機率=§ · 非負=§ · 校驗=§ · 大整數=§ · 窄化=§\n"</span>(飽和值, 半開值, 迴繞值, 檢查值, 機率, 非負值, 浮點校驗, 大整數, 窄化值)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → 激活值 = [0.0, 0.5, 5.0, 0.0] · 能量 = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
 <span class="tok-cm"># `tf32[4]` 是 `tensor&lt;f32, [4]&gt;` 的簡寫——4 元素 float32 張量。</span>
 <span class="tok-cm"># 此核心跨平行通道計算 `max(縮放 * 輸入[i] + 偏置[i], 0)`，</span>
 <span class="tok-cm"># 同一原始碼可編譯至 CPU 執行緒、Apple Metal 或 NVIDIA CUDA。</span>
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
 <span class="tok-kw">內核</span> 仿射激活(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 輸入, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 偏置, <span class="tok-kw">可變</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 輸出, <span class="tok-ty">f32</span> 縮放) <span class="tok-op">→</span> <span class="tok-ty">空值</span> {
     <span class="tok-kw">遍歷</span> <span class="tok-kw">取自</span> 輸入 <span class="tok-kw">在</span> [索引] <span class="tok-kw">執行緒</span> lane <span class="tok-kw">設為</span> 元素 {
-        <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 線性值 <span class="tok-op">←</span> 縮放 * 元素 + 偏置[索引]
+        <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 線性值 <span class="tok-op">←</span> 縮放 <span class="tok-op">*</span> 元素 <span class="tok-op">+</span> 偏置[索引]
         輸出[索引] <span class="tok-op">←</span> <span class="tok-kw">每當</span> 線性值 <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">則</span> 線性值 <span class="tok-kw">否則</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `純 靜態` 保證無副作用且零堆積配置。</span>
 <span class="tok-cm"># 閉包預設不擷取環境；`∑` 直接對張量執行求和歸約。</span>
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
 <span class="tok-kw">函式</span> 二範能量(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 數值) <span class="tok-kw">純</span> <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">設為</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">純</span> <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> 平方 <span class="tok-op">←</span> <span class="tok-kw">函式</span> (<span class="tok-ty">f32</span> 值) <span class="tok-kw">純</span> <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> 值 * 值
-    <span class="tok-kw">傳回</span> <span class="tok-op">∑</span> <span class="tok-kw">取自</span> 數值 <span class="tok-kw">設為</span> 值 <span class="tok-op">∴</span> 平方(值)
+    <span class="tok-kw">設為</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">純</span> <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> 平方 <span class="tok-op">←</span> <span class="tok-kw">函式</span> (<span class="tok-ty">f32</span> 值) <span class="tok-kw">純</span> <span class="tok-kw">靜態</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> 值 <span class="tok-op">*</span> 值
+    <span class="tok-kw">傳回</span> <span class="tok-op">∑</span> <span class="tok-kw">取自</span> 數值 <span class="tok-kw">設為</span> <span class="tok-ty">值</span> <span class="tok-op">∴</span> 平方(<span class="tok-ty">值</span>)
 }
 
 <span class="tok-kw">入口</span> {
-    <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 輸入 <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 偏置 <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 輸入 <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">設為</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 偏置 <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">可變</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] 輸出 <span class="tok-op">←</span> <span class="tok-kw">空集</span>
     仿射激活(輸入, 偏置, <span class="tok-kw">可變</span> 輸出, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 能量 <span class="tok-op">←</span> 二範能量(輸出)
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;激活值 = § · 能量 = §\n&quot;</span>(輸出.flatten(), 能量)
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"激活值 = § · 能量 = §\n"</span>(輸出.flatten(), 能量)
 }</code></pre>
         </div>
       </div>
@@ -494,45 +494,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
             <span class="code-caption">$ faber run 07-graphics.fab (with triga) → 迎光 = [1.0, 1.0, 1.0, 1.0] · 背光 = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`、`@ Fragment` 與 `@ Position` 是 `@faberlang/triga:shader` 定義的函式庫契約：</span>
 <span class="tok-cm"># `faber emit -t wgsl-text` 將兩個階段降階為 WGSL，</span>
 <span class="tok-cm"># 同時 `入口` 可在主機 CPU 上直接呼叫同一片元階段。</span>
 <span class="tok-kw">類型</span> 光照頂點 {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">可變</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] 裁剪座標
     <span class="tok-kw">可變</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 法線
     <span class="tok-kw">可變</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 顏色
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
 <span class="tok-kw">函式</span> 建構光照頂點(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 位置, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 法線, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 顏色) <span class="tok-op">→</span> 光照頂點 {
     <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] 裁剪座標 <span class="tok-op">↤</span> [位置[<span class="tok-num">0</span>], 位置[<span class="tok-num">1</span>], 位置[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
     <span class="tok-kw">傳回</span> 光照頂點 { 裁剪座標 <span class="tok-op">←</span> 裁剪座標, 法線 <span class="tok-op">←</span> 法線, 顏色 <span class="tok-op">←</span> 顏色 }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">公開</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">公開</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">函式</span> 蘭伯特片元(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 法線, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 顏色) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 光源 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># `⋅` 為內建向量內積；將漫反射光照夾限至 [0, 1]。</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 漫反射 <span class="tok-op">←</span> (法線 <span class="tok-op">⋅</span> 光源).最大值(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 亮度 <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * 漫反射
-    <span class="tok-kw">傳回</span> [顏色[<span class="tok-num">0</span>] * 亮度, 顏色[<span class="tok-num">1</span>] * 亮度, 顏色[<span class="tok-num">2</span>] * 亮度, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">向量</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+    <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 亮度 <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> 漫反射
+    <span class="tok-kw">傳回</span> [顏色[<span class="tok-num">0</span>] <span class="tok-op">*</span> 亮度, 顏色[<span class="tok-num">1</span>] <span class="tok-op">*</span> 亮度, 顏色[<span class="tok-num">2</span>] <span class="tok-op">*</span> 亮度, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">向量</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">入口</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 白色 <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 迎光 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 背光 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;迎光 = § · 背光 = §\n&quot;</span>(蘭伯特片元(迎光, 白色), 蘭伯特片元(背光, 白色))
+    <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 背光 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"迎光 = § · 背光 = §\n"</span>(蘭伯特片元(迎光, 白色), 蘭伯特片元(背光, 白色))
 }</code></pre>
         </div>
       </div>
@@ -549,44 +549,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
             <span class="code-caption">$ faber check 08-web.fab (with cloudflare + pagina) → WebAssembly 邊緣 Worker</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">設為</span> 解析器
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">設為</span> 邊緣
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">設為</span> 頁面
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">設為</span> 解析器
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">設為</span> 邊緣
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">設為</span> 頁面
 
 <span class="tok-cm"># `@ JSON` 產生強型別 JSON 編解碼器；欄位註解映射線協定名稱。</span>
-<span class="tok-op">@</span> <span class="tok-kw">JSON</span>
+<span class="tok-kw">@</span> <span class="tok-kw">JSON</span>
 <span class="tok-kw">類型</span> 筆記載荷 {
-    <span class="tok-op">@</span> <span class="tok-kw">JSON</span> { <span class="tok-kw">名稱</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+    <span class="tok-kw">@</span> <span class="tok-kw">JSON</span> { <span class="tok-kw">名稱</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">可變</span> <span class="tok-ty">文字</span> 標題
 }
 
 <span class="tok-kw">函式</span> 渲染卡片(<span class="tok-ty">文字</span> 標題) <span class="tok-op">→</span> <span class="tok-ty">文字</span> {
     <span class="tok-cm"># `頁面` 建構強型別 HTML 樹，並對文字執行失效關閉式跳脫。</span>
-    <span class="tok-kw">設為</span> 頁面.View 主體 <span class="tok-op">←</span> 頁面.node(<span class="tok-str">&quot;article&quot;</span>, [頁面.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [頁面.node(<span class="tok-str">&quot;h1&quot;</span>, [], [頁面.text_view(標題)])])
-    <span class="tok-kw">設為</span> 頁面.Document 文件 <span class="tok-op">←</span> 頁面.document(<span class="tok-str">&quot;zh-Hant&quot;</span>, [], [], [主體])
-    <span class="tok-kw">傳回</span> 頁面.html_document(文件) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">設為</span> 頁面.View 主體 <span class="tok-op">←</span> 頁面.node(<span class="tok-str">"article"</span>, [頁面.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [頁面.node(<span class="tok-str">"h1"</span>, [], [頁面.text_view(標題)])])
+    <span class="tok-kw">設為</span> 頁面.Document 文件 <span class="tok-op">←</span> 頁面.document(<span class="tok-str">"zh-Hant"</span>, [], [], [主體])
+    <span class="tok-kw">傳回</span> 頁面.html_document(文件) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `應答` 宣告直接編譯為 WebAssembly 的 Cloudflare Worker 路由處理器。</span>
-<span class="tok-kw">應答</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">文字</span> 原始路徑) <span class="tok-op">→</span> <span class="tok-ty">空值</span> {
+<span class="tok-kw">應答</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">文字</span> 原始路徑) <span class="tok-op">→</span> <span class="tok-ty">空值</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 路徑 <span class="tok-op">←</span> <span class="tok-kw">每當</span> 原始路徑.長度() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> 原始路徑 <span class="tok-kw">否則</span> 邊緣.req_path()
 
-    <span class="tok-kw">若</span> 邊緣.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">且</span> 路徑 <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">若</span> 邊緣.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">且</span> 路徑 <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">執行</span> {
             <span class="tok-kw">設為</span> <span class="tok-kw">JSON</span> 已解析 <span class="tok-op">←</span> 解析器.parse(邊緣.req_body())
             <span class="tok-kw">設為</span> 筆記載荷 筆記 <span class="tok-op">←</span> 已解析 <span class="tok-op">↦</span> 筆記載荷
             邊緣.respond_html(<span class="tok-num">200</span>, 渲染卡片(筆記.標題))
         }
         <span class="tok-kw">捕捉</span> 異常 {
-            邊緣.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+            邊緣.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">傳回</span>
     }
 
-    邊緣.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;找不到：§&quot;</span>(路徑))
+    邊緣.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"找不到：§"</span>(路徑))
 }
 
 <span class="tok-kw">入口</span> {
@@ -606,37 +606,37 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
             <span class="code-caption">$ faber run 09-systems.fab → 魔數=64001 · 旗標=0000000f · 優先級=255 · 首字為零=真 · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">設為</span> 加密
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">設為</span> 加密
 
-<span class="tok-kw">類型</span> 訊框標頭 {
+<span class="tok-kw">類型</span> <span class="tok-ty">訊框標頭</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">u16</span> 魔數
     <span class="tok-kw">設為</span> <span class="tok-kw">詞</span>[<span class="tok-num">1</span>] 旗標
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">u8</span>&gt; 優先級
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> 優先級
 }
 
 <span class="tok-cm"># 解析大端序二進位標頭：`經由 大端` 按網路位元組序解碼，</span>
 <span class="tok-cm"># `詞[1]` 保存 32 位元原始旗標，`飽和&lt;u8&gt;` 於寫入時夾限溢位。</span>
-<span class="tok-kw">函式</span> 解析標頭(<span class="tok-ty">列表</span>&lt;<span class="tok-ty">b8</span>&gt; 訊框) <span class="tok-op">→</span> 訊框標頭 <span class="tok-op">⇥</span> <span class="tok-ty">文字</span> {
-    <span class="tok-kw">若</span> 訊框.長度() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">則</span> <span class="tok-kw">拋出</span> <span class="tok-str">&quot;訊框遭截斷&quot;</span>
+<span class="tok-kw">函式</span> 解析標頭(<span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 訊框) <span class="tok-op">→</span> <span class="tok-ty">訊框標頭</span> <span class="tok-op">⇥</span> <span class="tok-ty">文字</span> {
+    <span class="tok-kw">若</span> 訊框.長度() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">則</span> <span class="tok-kw">拋出</span> <span class="tok-str">"訊框遭截斷"</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">u16</span> 魔數 <span class="tok-op">←</span> 訊框.切片(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">經由</span> <span class="tok-kw">大端</span>
     <span class="tok-kw">設為</span> <span class="tok-kw">詞</span>[<span class="tok-num">1</span>] 旗標 <span class="tok-op">←</span> (訊框.切片(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">經由</span> <span class="tok-kw">大端</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span>&lt;<span class="tok-ty">u8</span>&gt; 優先級 <span class="tok-op">↤</span> (訊框[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">傳回</span> 訊框標頭 { 魔數 <span class="tok-op">←</span> 魔數, 旗標 <span class="tok-op">←</span> 旗標, 優先級 <span class="tok-op">←</span> 優先級 }
+    <span class="tok-kw">設為</span> <span class="tok-ty">飽和</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> 優先級 <span class="tok-op">↤</span> (訊框[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">傳回</span> <span class="tok-ty">訊框標頭</span> { 魔數 <span class="tok-op">←</span> 魔數, 旗標 <span class="tok-op">←</span> 旗標, 優先級 <span class="tok-op">←</span> 優先級 }
 }
 
 <span class="tok-cm"># 強型別會話路由：呼叫端傳送原始位元組並接收格式化摘要。</span>
-<span class="tok-kw">應答</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">列表</span>&lt;<span class="tok-ty">b8</span>&gt; 原始位元組) <span class="tok-op">→</span> <span class="tok-ty">文字</span> {
-    <span class="tok-kw">設為</span> 訊框標頭 標頭 <span class="tok-op">←</span> 解析標頭(原始位元組) <span class="tok-op">⊥</span> 訊框標頭 { 魔數 <span class="tok-op">←</span> <span class="tok-num">0</span>, 旗標 <span class="tok-op">←</span> <span class="tok-num">0</span>, 優先級 <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">傳回</span> <span class="tok-str">&quot;魔數=§ · 旗標=§ · 優先級=§&quot;</span>(標頭.魔數, 標頭.旗標 <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">經由</span> <span class="tok-kw">十六進位</span>, 標頭.優先級)
+<span class="tok-kw">應答</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 原始位元組) <span class="tok-op">→</span> <span class="tok-ty">文字</span> {
+    <span class="tok-kw">設為</span> <span class="tok-ty">訊框標頭</span> 標頭 <span class="tok-op">←</span> 解析標頭(原始位元組) <span class="tok-op">⊥</span> <span class="tok-ty">訊框標頭</span> { 魔數 <span class="tok-op">←</span> <span class="tok-num">0</span>, 旗標 <span class="tok-op">←</span> <span class="tok-num">0</span>, 優先級 <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">傳回</span> <span class="tok-str">"魔數=§ · 旗標=§ · 優先級=§"</span>(標頭.魔數, 標頭.旗標 <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">經由</span> <span class="tok-kw">十六進位</span>, 標頭.優先級)
 }
 
 <span class="tok-kw">入口</span> {
     <span class="tok-cm"># 配置 4 KiB 頁對齊緩衝區（`頁[1]` = 32 個 `詞[32]` 區塊）。</span>
-    <span class="tok-kw">可變</span> <span class="tok-ty">列表</span>&lt;<span class="tok-kw">詞</span>[<span class="tok-num">32</span>]&gt; 區塊列表 <span class="tok-op">←</span> []
+    <span class="tok-kw">可變</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-kw">詞</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> 區塊列表 <span class="tok-op">←</span> []
     <span class="tok-kw">遍歷</span> <span class="tok-kw">之前</span> <span class="tok-num">32</span> {
         區塊列表.附加(<span class="tok-num">0</span>)
     }
@@ -644,12 +644,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
     <span class="tok-kw">設為</span> <span class="tok-ty">b32</span> 首字 <span class="tok-op">←</span> 記憶體頁[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># 7 位元組大端訊框：魔數 0xFA01，旗標 0x0000000F，優先級 100（+ 200 → 255）。</span>
-    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span>&lt;<span class="tok-ty">b8</span>&gt; 線位元組 <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">設為</span> <span class="tok-ty">通道</span>&lt;<span class="tok-ty">列表</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">文字</span>&gt; 會話 <span class="tok-op">←</span> <span class="tok-kw">端點</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (線位元組)
+    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 線位元組 <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">設為</span> <span class="tok-ty">通道</span><span class="tok-op">&lt;</span><span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">文字</span><span class="tok-op">&gt;</span> 會話 <span class="tok-op">←</span> <span class="tok-kw">端點</span> <span class="tok-str">'@demo/frame:inspect'</span> (線位元組)
     <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 摘要 <span class="tok-op">←</span> 會話 <span class="tok-op">↦</span> <span class="tok-ty">文字</span>
 
-    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span>&lt;<span class="tok-ty">b8</span>&gt; 雜湊 <span class="tok-op">←</span> 加密.digest&lt;<span class="tok-kw">經由</span> sha256&gt;(線位元組) <span class="tok-op">⊥</span> []
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · 首字為零=§ · sha256=§B\n&quot;</span>(摘要, 首字 <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, 雜湊.長度())
+    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 雜湊 <span class="tok-op">←</span> 加密.digest<span class="tok-op">&lt;</span><span class="tok-kw">經由</span> sha256<span class="tok-op">&gt;</span>(線位元組) <span class="tok-op">⊥</span> []
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · 首字為零=§ · sha256=§B\n"</span>(摘要, 首字 <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, 雜湊.長度())
 }</code></pre>
         </div>
       </div>
@@ -666,24 +666,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</
             <span class="code-caption">$ faber run 10-cli.fab -- -s -g Salve Ada → SALVE, ADA! · 自動產生 --help</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;zh-Hant&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">設為</span> 終端
+<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
 
 <span class="tok-cm"># 經編譯器檢查的 CLI 註解自動產生引數解析、`--help` 與 `--version`。</span>
 <span class="tok-cm"># `入口 引數 選項集` 繫結強型別記錄，其欄位與各 `binding` 名稱一一對應。</span>
-<span class="tok-op">@</span> <span class="tok-kw">命令行</span> { <span class="tok-kw">名稱</span> = <span class="tok-str">&quot;salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">版本</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">描述</span> <span class="tok-str">&quot;Faber 宣告式、編譯期檢查的命令列工具&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">選項</span> { <span class="tok-kw">binding</span> = 大寫輸出, <span class="tok-kw">簡</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">詳</span> = <span class="tok-str">&quot;shout&quot;</span>, <span class="tok-kw">型別</span> = <span class="tok-ty">布林</span>, <span class="tok-kw">描述</span> = <span class="tok-str">&quot;以大寫形式輸出&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">選項</span> { <span class="tok-kw">binding</span> = 問候語, <span class="tok-kw">簡</span> = <span class="tok-str">&quot;g&quot;</span>, <span class="tok-kw">詳</span> = <span class="tok-str">&quot;greeting&quot;</span>, <span class="tok-kw">型別</span> = <span class="tok-ty">文字</span>, <span class="tok-kw">描述</span> = <span class="tok-str">&quot;問候用語&quot;</span>, <span class="tok-kw">或取</span> = <span class="tok-str">&quot;你好&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">操作數</span> { <span class="tok-kw">其餘</span> = <span class="tok-kw">真</span>, <span class="tok-kw">型別</span> = <span class="tok-ty">列表</span>&lt;<span class="tok-ty">文字</span>&gt;, <span class="tok-kw">binding</span> = 名稱列表, <span class="tok-kw">描述</span> = <span class="tok-str">&quot;要問候的姓名&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">命令行</span> { <span class="tok-kw">名稱</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">版本</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">描述</span> <span class="tok-str">"Faber 宣告式、編譯期檢查的命令列工具"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">選項</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> 大寫輸出, <span class="tok-kw">簡</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">詳</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">型別</span> <span class="tok-op">=</span> <span class="tok-ty">布林</span>, <span class="tok-kw">描述</span> <span class="tok-op">=</span> <span class="tok-str">"以大寫形式輸出"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">選項</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> 問候語, <span class="tok-kw">簡</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">詳</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">型別</span> <span class="tok-op">=</span> <span class="tok-ty">文字</span>, <span class="tok-kw">描述</span> <span class="tok-op">=</span> <span class="tok-str">"問候用語"</span>, <span class="tok-kw">或取</span> <span class="tok-op">=</span> <span class="tok-str">"你好"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">操作數</span> { <span class="tok-kw">其餘</span> <span class="tok-op">=</span> <span class="tok-kw">真</span>, <span class="tok-kw">型別</span> <span class="tok-op">=</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">文字</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> 名稱列表, <span class="tok-kw">描述</span> <span class="tok-op">=</span> <span class="tok-str">"要問候的姓名"</span> }
 <span class="tok-kw">入口</span> <span class="tok-kw">引數</span> 選項集 {
-    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span>&lt;<span class="tok-ty">文字</span>&gt; 目標列表 <span class="tok-op">←</span> <span class="tok-kw">每當</span> 選項集.名稱列表.長度() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> 選項集.名稱列表 <span class="tok-kw">否則</span> [<span class="tok-str">&quot;世界&quot;</span>]
+    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">文字</span><span class="tok-op">&gt;</span> 目標列表 <span class="tok-op">←</span> <span class="tok-kw">每當</span> 選項集.名稱列表.長度() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> 選項集.名稱列表 <span class="tok-kw">否則</span> [<span class="tok-str">"世界"</span>]
     <span class="tok-kw">遍歷</span> <span class="tok-kw">取自</span> 目標列表 <span class="tok-kw">設為</span> 姓名 {
-        <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 輸出行 <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(選項集.問候語, 姓名)
-        終端.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">每當</span> 選項集.大寫輸出 <span class="tok-kw">則</span> 輸出行.大寫() <span class="tok-kw">否則</span> 輸出行)
+        <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 輸出行 <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(選項集.問候語, 姓名)
+        終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">每當</span> 選項集.大寫輸出 <span class="tok-kw">則</span> 輸出行.大寫() <span class="tok-kw">否則</span> 輸出行)
     }
 }</code></pre>
         </div>

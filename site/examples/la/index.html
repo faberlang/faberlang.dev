@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → quotiens = 5 · subsidium = -1 · pavimentum = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
 <span class="tok-kw">functio</span> dividere(<span class="tok-ty">i32</span> dividendum, <span class="tok-ty">i32</span> partitor) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">textus</span> {
-    <span class="tok-kw">si</span> partitor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">ergo</span> <span class="tok-kw">iace</span> <span class="tok-str">&quot;divisio per zero&quot;</span>
-    <span class="tok-kw">redde</span> dividendum / partitor
+    <span class="tok-kw">si</span> partitor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">ergo</span> <span class="tok-kw">iace</span> <span class="tok-str">"divisio per zero"</span>
+    <span class="tok-kw">redde</span> dividendum <span class="tok-op">/</span> partitor
 }
 
 <span class="tok-kw">incipit</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> quotiens <span class="tok-op">←</span> dividere(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> subsidium <span class="tok-op">←</span> dividere(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;quotiens = § · subsidium = § · pavimentum = §\n&quot;</span>(quotiens, subsidium, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> subsidium <span class="tok-op">←</span> dividere(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"quotiens = § · subsidium = § · pavimentum = §\n"</span>(quotiens, subsidium, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
           <span class="code-caption">$ faber test 02-tests.fab → 2 probatae; 0 falsae</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
-<span class="tok-kw">genus</span> Limites {
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">genus</span> <span class="tok-ty">Limites</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> infimus
     <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> summus
-    <span class="tok-kw">varia</span> <span class="tok-ty">u32</span> cohibiti = <span class="tok-num">0</span>
+    <span class="tok-kw">varia</span> <span class="tok-ty">u32</span> cohibiti <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">functio</span> cohibe(<span class="tok-ty">i32</span> valor) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">si</span> valor <span class="tok-op">≺</span> <span class="tok-kw">ego</span>.infimus {
-            <span class="tok-kw">ego</span>.cohibiti <span class="tok-op">↑</span>
-            <span class="tok-kw">redde</span> <span class="tok-kw">ego</span>.infimus
+        <span class="tok-kw">si</span> valor <span class="tok-op">≺</span> <span class="tok-ty">ego</span>.infimus {
+            <span class="tok-ty">ego</span>.cohibiti <span class="tok-op">↑</span>
+            <span class="tok-kw">redde</span> <span class="tok-ty">ego</span>.infimus
         }
-        <span class="tok-kw">si</span> valor <span class="tok-op">≻</span> <span class="tok-kw">ego</span>.summus {
-            <span class="tok-kw">ego</span>.cohibiti <span class="tok-op">↑</span>
-            <span class="tok-kw">redde</span> <span class="tok-kw">ego</span>.summus
+        <span class="tok-kw">si</span> valor <span class="tok-op">≻</span> <span class="tok-ty">ego</span>.summus {
+            <span class="tok-ty">ego</span>.cohibiti <span class="tok-op">↑</span>
+            <span class="tok-kw">redde</span> <span class="tok-ty">ego</span>.summus
         }
         <span class="tok-kw">redde</span> valor
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">probandum</span> <span class="tok-str">&quot;limites et methodi listae&quot;</span> {
-    <span class="tok-kw">proba</span> <span class="tok-str">&quot;valores cohibet et excessus numerat&quot;</span> {
-        <span class="tok-kw">varia</span> Limites fenestra <span class="tok-op">←</span> Limites { infimus <span class="tok-op">←</span> <span class="tok-num">0</span>, summus <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">probandum</span> <span class="tok-str">"limites et methodi listae"</span> {
+    <span class="tok-kw">proba</span> <span class="tok-str">"valores cohibet et excessus numerat"</span> {
+        <span class="tok-kw">varia</span> <span class="tok-ty">Limites</span> fenestra <span class="tok-op">←</span> <span class="tok-ty">Limites</span> { infimus <span class="tok-op">←</span> <span class="tok-num">0</span>, summus <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">adfirma</span> fenestra.cohibe(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">adfirma</span> fenestra.cohibe(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">adfirma</span> fenestra.cohibe(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">adfirma</span> fenestra.cohibe(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">adfirma</span> fenestra.cohibiti <span class="tok-op">≡</span> <span class="tok-num">2</span>
         fenestra.cohibiti <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">adfirma</span> fenestra.cohibiti <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">proba</span> <span class="tok-str">&quot;listam mutabilem ordinat et summat&quot;</span> {
-        <span class="tok-kw">varia</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">u32</span>&gt; puncta <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">proba</span> <span class="tok-str">"listam mutabilem ordinat et summat"</span> {
+        <span class="tok-kw">varia</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> puncta <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         puncta.appende(<span class="tok-num">1</span>)
         <span class="tok-kw">adfirma</span> puncta.longitudo() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">adfirma</span> puncta.ordinata().summa() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">adfirma</span> puncta.<span class="tok-kw">ordinata</span>().<span class="tok-kw">summa</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 probata</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 Computat $\operatorname{duplica}(n) = n + n$ et aequivalentiam cum $2n$ demonstrat.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
 <span class="tok-kw">functio</span> duplica(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">redde</span> n + n
+    <span class="tok-kw">redde</span> n <span class="tok-op">+</span> n
 }
 
 <span class="tok-kw">incipit</span> {
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(duplica(<span class="tok-num">21</span>))
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(duplica(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">probandum</span> <span class="tok-str">&quot;duplica&quot;</span> {
-    <span class="tok-kw">proba</span> <span class="tok-str">&quot;numerum integrum duplicat&quot;</span> {
+<span class="tok-kw">probandum</span> <span class="tok-str">"duplica"</span> {
+    <span class="tok-kw">proba</span> <span class="tok-str">"numerum integrum duplicat"</span> {
         <span class="tok-kw">adfirma</span> duplica(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ Computat $\operatorname{duplica}(n) = n + n$ et aequivalentiam cum $2n$ demonstr
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn duplica ((n i32)) i32 (return (+ n n))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> duplica ((<span class="tok-kw">n</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> n n))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn duplica (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> duplica (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;duplica&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"duplica"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> duplica (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   n + n
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> duplica_eq_bis_mul (n : <span class="tok-ty">Int</span>) : duplica n = <span class="tok-num">2</span> * n := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> duplica_eq_bis_mul (n : <span class="tok-ty">Int</span>) : duplica n = 2 * n := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> duplica
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ Computat $\operatorname{duplica}(n) = n + n$ et aequivalentiam cum $2n$ demonstr
           <span class="code-caption">$ faber run 04-math.fab → eulerus=verum · trig=verum · hyp=5.0 · cub=3.0 · ∑k²=55 · 5!=120 · ∀=verum · ∃=verum</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
 <span class="tok-kw">incipit</span> {
     <span class="tok-cm"># Exactum π, identitas Euleri cum numero complexo `ⅈ`, trigonometria praefixa et aequalitas approximata `≈`.</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">cf64</span> eulerus <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">sit</span> <span class="tok-ty">cf64</span> eulerus <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> eulerus_rectus <span class="tok-op">←</span> eulerus.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> trig_recta <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> trig_recta <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># Radices (`√`, `∛`), divisio vera (`÷`), cohibitio infixa (`⊔` max, `⊓` min),</span>
     <span class="tok-cm"># et unci rotundationis (`⌊x⌋` pavimentum, `⌈x⌉` tectum, `⌊x⌉` proximum par).</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> hypotenusa <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> hypotenusa <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> radix_cubica <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> dimidium <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> cohibitum <span class="tok-op">←</span> dimidium <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
 
     <span class="tok-cm"># Signa reductionis mathematica: summa (`∑`), factum (`∏`),</span>
     <span class="tok-cm"># quantificator universalis (`∀`) et quantificator existentialis (`∃`).</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">u32</span> summa_quad <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k * k
+    <span class="tok-kw">sit</span> <span class="tok-ty">u32</span> summa_quad <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k
     <span class="tok-kw">sit</span> <span class="tok-ty">u32</span> factoriale5 <span class="tok-op">←</span> <span class="tok-kw">reducta</span> <span class="tok-kw">via</span> <span class="tok-kw">factum</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> omnes_pos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> habet_sedecim <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> omnes_pos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> habet_sedecim <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">ex</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">sit</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># Algebra linearis (`⋅` productum matricum, `⊺` transposita, `⊙` Hadamard), comparatio fusa (`⊑`),</span>
     <span class="tok-cm"># pertinentia intervalli (`∈`) et inclusio intervallorum (`⊂`).</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] gramiana <span class="tok-op">←</span> matrix_a <span class="tok-op">⋅</span> matrix_a <span class="tok-op">⊺</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] quadrata <span class="tok-op">←</span> matrix_a <span class="tok-op">⊙</span> matrix_a
     <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> reticulum <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> gramiana <span class="tok-kw">et</span> quadrata <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> totum <span class="tok-op">←</span> pavimentum + tectum + proximum
+    <span class="tok-kw">sit</span> <span class="tok-ty">i32</span> totum <span class="tok-op">←</span> pavimentum <span class="tok-op">+</span> tectum <span class="tok-op">+</span> proximum
     <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> intra_fines <span class="tok-op">←</span> totum <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">et</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;eulerus=§ · trig=§ · hyp=§ · cub=§ · cohib=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · reticulum=§ · fines=§\n&quot;</span>(eulerus_rectus, trig_recta, hypotenusa, radix_cubica, cohibitum, summa_quad, factoriale5, omnes_pos, habet_sedecim, reticulum, intra_fines)
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"eulerus=§ · trig=§ · hyp=§ · cub=§ · cohib=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · reticulum=§ · fines=§\n"</span>(eulerus_rectus, trig_recta, hypotenusa, radix_cubica, cohibitum, summa_quad, factoriale5, omnes_pos, habet_sedecim, reticulum, intra_fines)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
           <span class="code-caption">$ faber run 05-numerics.fab → cohibitus=100 · semiapertus=99 · rotatus=74 · prob=1.0 · nonneg=0.0 · ieee=verum</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
 <span class="tok-kw">incipit</span> {
     <span class="tok-cm"># Arithmetica intermedia exacta: leges excessus semel in repositione adhibentur.</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">u8</span> sinister <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">u8</span> dexter <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; cohibitus <span class="tok-op">←</span> sinister + dexter
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; semiapertus <span class="tok-op">←</span> sinister + dexter
-    <span class="tok-kw">sit</span> <span class="tok-ty">modulus</span>&lt;<span class="tok-ty">u8</span>&gt; rotatus <span class="tok-op">←</span> sinister + dexter + <span class="tok-num">200</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">exactus</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; probatus <span class="tok-op">↤</span> sinister + dexter <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> cohibitus <span class="tok-op">←</span> sinister <span class="tok-op">+</span> dexter
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> semiapertus <span class="tok-op">←</span> sinister <span class="tok-op">+</span> dexter
+    <span class="tok-kw">sit</span> <span class="tok-kw">modulus</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> rotatus <span class="tok-op">←</span> sinister <span class="tok-op">+</span> dexter <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">sit</span> exactus<span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> probatus <span class="tok-op">↤</span> sinister <span class="tok-op">+</span> dexter <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># Numeri fracti limitati intra [lo, hi] cohibentur (etiam `0.0 … ∞`) et ∞ / NaN classificant.</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; probabilitas <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; non_negativus <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> probabilitas <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> non_negativus <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> unitas <span class="tok-op">←</span> probabilitas
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> inf_pos <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">f64</span> non_num <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">bivalens</span> norma_ieee <span class="tok-op">←</span> unitas.finite() <span class="tok-kw">et</span> inf_pos.infinite() <span class="tok-kw">et</span> non_num.nan()
 
     <span class="tok-cm"># Integer arbitrarius electivus `inf` (sine excessu tacito); per `↦` + `⊥` angustatur.</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">inf</span> ingens <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">sit</span> <span class="tok-ty">inf</span> ingens <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">u64</span> angustatus <span class="tok-op">←</span> ingens <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;cohibitus=§ · semiapertus=§ · rotatus=§ · probatus=§ · prob=§ · nonneg=§ · ieee=§ · ingens=§ · angustatus=§\n&quot;</span>(cohibitus, semiapertus, rotatus, probatus, probabilitas, non_negativus, norma_ieee, ingens, angustatus)
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"cohibitus=§ · semiapertus=§ · rotatus=§ · probatus=§ · prob=§ · nonneg=§ · ieee=§ · ingens=§ · angustatus=§\n"</span>(cohibitus, semiapertus, rotatus, probatus, probabilitas, non_negativus, norma_ieee, ingens, angustatus)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → activationes = [0.0, 0.5, 5.0, 0.0] · energia = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
 <span class="tok-cm"># `tf32[4]` est compendium pro `tensor&lt;f32, [4]&gt;` — tensor quattuor elementorum f32.</span>
 <span class="tok-cm"># Hic nucleus `max(scala * ingressus[i] + inclinatio[i], 0)` per fila parallela computat,</span>
 <span class="tok-cm"># ex eodem fonte in CPU, Apple Metal vel NVIDIA CUDA compilatus.</span>
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
 <span class="tok-kw">nucleum</span> affinis_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ingressus, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] inclinatio, <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] egressus, <span class="tok-ty">f32</span> scala) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
     <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> ingressus <span class="tok-kw">apud</span> [index] <span class="tok-kw">filum</span> <span class="tok-kw">lane</span> <span class="tok-kw">sit</span> elementum {
-        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> linearis <span class="tok-op">←</span> scala * elementum + inclinatio[index]
+        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> linearis <span class="tok-op">←</span> scala <span class="tok-op">*</span> elementum <span class="tok-op">+</span> inclinatio[index]
         egressus[index] <span class="tok-op">←</span> <span class="tok-kw">ubi</span> linearis <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">ergo</span> linearis <span class="tok-kw">secus</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `purus generis` nullos effectus laterales nec allocationem in cumulo praestat.</span>
 <span class="tok-cm"># Clausurae sine captura sunt; `∑` tensorem directe contrahit.</span>
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
 <span class="tok-kw">functio</span> energia_l2(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] valores) <span class="tok-kw">purus</span> <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">sit</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">purus</span> <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> quadratum <span class="tok-op">←</span> <span class="tok-kw">functio</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">purus</span> <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v * v
+    <span class="tok-kw">sit</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">purus</span> <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> quadratum <span class="tok-op">←</span> <span class="tok-kw">functio</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">purus</span> <span class="tok-kw">generis</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v <span class="tok-op">*</span> v
     <span class="tok-kw">redde</span> <span class="tok-op">∑</span> <span class="tok-kw">ex</span> valores <span class="tok-kw">sit</span> v <span class="tok-op">∴</span> quadratum(v)
 }
 
 <span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ingressus <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] inclinatio <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ingressus <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] inclinatio <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] egressus <span class="tok-op">←</span> <span class="tok-kw">vacua</span>
     affinis_relu(ingressus, inclinatio, <span class="tok-kw">varia</span> egressus, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> energia <span class="tok-op">←</span> energia_l2(egressus)
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;activationes = § · energia = §\n&quot;</span>(egressus.flatten(), energia)
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"activationes = § · energia = §\n"</span>(egressus.flatten(), energia)
 }</code></pre>
         </div>
       </div>
@@ -494,44 +494,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
             <span class="code-caption">$ faber run 07-graphics.fab (cum triga) → adversus = [1.0, 1.0, 1.0, 1.0] · aversus = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` et `@ Position` sunt contractus bibliothecae</span>
 <span class="tok-cm"># ex `@faberlang/triga:shader`: `faber emit -t wgsl-text` ambos gradus ad WGSL demittit,</span>
 <span class="tok-cm"># dum `incipit` eundem gradum fragmenti recta in CPU hospitis vocat.</span>
-<span class="tok-kw">genus</span> VertexIlluminatus {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+<span class="tok-kw">genus</span> <span class="tok-ty">VertexIlluminatus</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">varia</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] proiectio
     <span class="tok-kw">varia</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normalis
     <span class="tok-kw">varia</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">functio</span> vertex_illuminatus(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] situs, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normalis, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> VertexIlluminatus {
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">functio</span> vertex_illuminatus(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] situs, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normalis, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> <span class="tok-ty">VertexIlluminatus</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] proiectio <span class="tok-op">↤</span> [situs[<span class="tok-num">0</span>], situs[<span class="tok-num">1</span>], situs[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">redde</span> VertexIlluminatus { proiectio <span class="tok-op">←</span> proiectio, normalis <span class="tok-op">←</span> normalis, color <span class="tok-op">←</span> color }
+    <span class="tok-kw">redde</span> <span class="tok-ty">VertexIlluminatus</span> { proiectio <span class="tok-op">←</span> proiectio, normalis <span class="tok-op">←</span> normalis, color <span class="tok-op">←</span> color }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">publica</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">functio</span> fragmentum_lambert(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normalis, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] lux <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-cm"># `⋅` est productum scalare vectorum; lucem diffusam intra [0, 1] cohibe.</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> diffusa <span class="tok-op">←</span> (normalis <span class="tok-op">⋅</span> lux).maximus(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> lumen <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * diffusa
-    <span class="tok-kw">redde</span> [color[<span class="tok-num">0</span>] * lumen, color[<span class="tok-num">1</span>] * lumen, color[<span class="tok-num">2</span>] * lumen, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> lumen <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> diffusa
+    <span class="tok-kw">redde</span> [color[<span class="tok-num">0</span>] <span class="tok-op">*</span> lumen, color[<span class="tok-num">1</span>] <span class="tok-op">*</span> lumen, color[<span class="tok-num">2</span>] <span class="tok-op">*</span> lumen, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>]
 }
 
 <span class="tok-kw">incipit</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] albus <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] adversus <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] aversus <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;adversus = § · aversus = §\n&quot;</span>(
+    <span class="tok-kw">sit</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] aversus <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"adversus = § · aversus = §\n"</span>(
         fragmentum_lambert(adversus, albus),
         fragmentum_lambert(aversus, albus)
     )
@@ -551,44 +551,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
             <span class="code-caption">$ faber check 08-web.fab (cum cloudflare + pagina) → Operarius WebAssembly</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">sit</span> codex_json
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">sit</span> operarius
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">sit</span> charta
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">sit</span> codex_json
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">sit</span> operarius
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">sit</span> charta
 
 <span class="tok-cm"># `@ json` codificationem et decodificationem JSON typatam generat; annotationes camporum nomina retis mappant.</span>
-<span class="tok-op">@</span> <span class="tok-ty">json</span>
-<span class="tok-kw">genus</span> OnusNotulae {
-    <span class="tok-op">@</span> <span class="tok-ty">json</span> { <span class="tok-kw">nomen</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">json</span>
+<span class="tok-kw">genus</span> <span class="tok-ty">OnusNotulae</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">json</span> { <span class="tok-kw">nomen</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">varia</span> <span class="tok-ty">textus</span> titulus
 }
 
 <span class="tok-kw">functio</span> redde_schedam(<span class="tok-ty">textus</span> titulus) <span class="tok-op">→</span> <span class="tok-ty">textus</span> {
     <span class="tok-cm"># `charta` arbores HTML typatas struit et textum tuto effugit.</span>
-    <span class="tok-kw">sit</span> charta.View corpus <span class="tok-op">←</span> charta.node(<span class="tok-str">&quot;article&quot;</span>, [charta.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [charta.node(<span class="tok-str">&quot;h1&quot;</span>, [], [charta.text_view(titulus)])])
-    <span class="tok-kw">sit</span> charta.Document documentum <span class="tok-op">←</span> charta.document(<span class="tok-str">&quot;la&quot;</span>, [], [], [corpus])
-    <span class="tok-kw">redde</span> charta.html_document(documentum) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">sit</span> charta.View corpus <span class="tok-op">←</span> charta.node(<span class="tok-str">"article"</span>, [charta.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [charta.node(<span class="tok-str">"h1"</span>, [], [charta.text_view(titulus)])])
+    <span class="tok-kw">sit</span> charta.Document documentum <span class="tok-op">←</span> charta.document(<span class="tok-str">"la"</span>, [], [], [corpus])
+    <span class="tok-kw">redde</span> charta.html_document(documentum) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `responsum` tractatorem itineris Cloudflare Worker recta in WebAssembly compilatum declarat.</span>
-<span class="tok-kw">responsum</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">textus</span> via_cruda) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
+<span class="tok-kw">responsum</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">textus</span> via_cruda) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">textus</span> semita <span class="tok-op">←</span> <span class="tok-kw">ubi</span> via_cruda.longitudo() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ergo</span> via_cruda <span class="tok-kw">secus</span> operarius.req_path()
 
-    <span class="tok-kw">si</span> operarius.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">et</span> semita <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">si</span> operarius.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">et</span> semita <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">fac</span> {
-            <span class="tok-kw">sit</span> <span class="tok-ty">json</span> resolutum <span class="tok-op">←</span> codex_json.parse(operarius.req_body())
-            <span class="tok-kw">sit</span> OnusNotulae notula <span class="tok-op">←</span> resolutum <span class="tok-op">↦</span> OnusNotulae
+            <span class="tok-kw">sit</span> <span class="tok-kw">json</span> resolutum <span class="tok-op">←</span> codex_json.parse(operarius.req_body())
+            <span class="tok-kw">sit</span> <span class="tok-ty">OnusNotulae</span> notula <span class="tok-op">←</span> resolutum <span class="tok-op">↦</span> <span class="tok-ty">OnusNotulae</span>
             operarius.respond_html(<span class="tok-num">200</span>, redde_schedam(notula.titulus))
         }
         <span class="tok-kw">cape</span> error {
-            operarius.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+            operarius.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">redde</span>
     }
 
-    operarius.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;Non inventum: §&quot;</span>(semita))
+    operarius.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"Non inventum: §"</span>(semita))
 }
 
 <span class="tok-kw">incipit</span> {
@@ -608,50 +608,50 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
             <span class="code-caption">$ faber run 09-systems.fab → signum=64001 · vexilla=0000000f · prio=255 · folium0=verum · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">sit</span> crypta
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">sit</span> crypta
 
-<span class="tok-kw">genus</span> CaputTramae {
+<span class="tok-kw">genus</span> <span class="tok-ty">CaputTramae</span> {
     <span class="tok-kw">sit</span> <span class="tok-ty">u16</span> signum
-    <span class="tok-kw">sit</span> <span class="tok-ty">verba</span>[<span class="tok-num">1</span>] vexilla
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">u8</span>&gt; prioritas
+    <span class="tok-kw">sit</span> verba[<span class="tok-num">1</span>] vexilla
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> prioritas
 }
 
 <span class="tok-cm"># Caput binarium ordine retis lege: `via be` octetos decodificat,</span>
 <span class="tok-cm"># `verba[1]` triginta duo signa binaria tenet, et `saturatus&lt;u8&gt;` excessum in repositione cohibet.</span>
-<span class="tok-kw">functio</span> lege_caput(<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; trama) <span class="tok-op">→</span> CaputTramae <span class="tok-op">⇥</span> <span class="tok-ty">textus</span> {
-    <span class="tok-kw">si</span> trama.longitudo() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">ergo</span> <span class="tok-kw">iace</span> <span class="tok-str">&quot;trama truncata&quot;</span>
+<span class="tok-kw">functio</span> lege_caput(<span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> trama) <span class="tok-op">→</span> <span class="tok-ty">CaputTramae</span> <span class="tok-op">⇥</span> <span class="tok-ty">textus</span> {
+    <span class="tok-kw">si</span> trama.longitudo() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">ergo</span> <span class="tok-kw">iace</span> <span class="tok-str">"trama truncata"</span>
     <span class="tok-kw">sit</span> <span class="tok-ty">u16</span> signum <span class="tok-op">←</span> trama.sectio(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">verba</span>[<span class="tok-num">1</span>] vexilla <span class="tok-op">←</span> (trama.sectio(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">saturatus</span>&lt;<span class="tok-ty">u8</span>&gt; prioritas <span class="tok-op">↤</span> (trama[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">redde</span> CaputTramae { signum <span class="tok-op">←</span> signum, vexilla <span class="tok-op">←</span> vexilla, prioritas <span class="tok-op">←</span> prioritas }
+    <span class="tok-kw">sit</span> verba[<span class="tok-num">1</span>] vexilla <span class="tok-op">←</span> (trama.sectio(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
+    <span class="tok-kw">sit</span> saturatus<span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> prioritas <span class="tok-op">↤</span> (trama[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">redde</span> <span class="tok-ty">CaputTramae</span> { signum <span class="tok-op">←</span> signum, vexilla <span class="tok-op">←</span> vexilla, prioritas <span class="tok-op">←</span> prioritas }
 }
 
 <span class="tok-cm"># Iter sermonis typatum: vocantes octetos crudos mittunt et summarium formatum accipiunt.</span>
-<span class="tok-kw">responsum</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; cruda) <span class="tok-op">→</span> <span class="tok-ty">textus</span> {
-    <span class="tok-kw">sit</span> CaputTramae caput <span class="tok-op">←</span> lege_caput(cruda) <span class="tok-op">⊥</span> CaputTramae { signum <span class="tok-op">←</span> <span class="tok-num">0</span>, vexilla <span class="tok-op">←</span> <span class="tok-num">0</span>, prioritas <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">redde</span> <span class="tok-str">&quot;signum=§ · vexilla=§ · prio=§&quot;</span>(caput.signum, caput.vexilla <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">via</span> <span class="tok-kw">hex</span>, caput.prioritas)
+<span class="tok-kw">responsum</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> cruda) <span class="tok-op">→</span> <span class="tok-ty">textus</span> {
+    <span class="tok-kw">sit</span> <span class="tok-ty">CaputTramae</span> caput <span class="tok-op">←</span> lege_caput(cruda) <span class="tok-op">⊥</span> <span class="tok-ty">CaputTramae</span> { signum <span class="tok-op">←</span> <span class="tok-num">0</span>, vexilla <span class="tok-op">←</span> <span class="tok-num">0</span>, prioritas <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">redde</span> <span class="tok-str">"signum=§ · vexilla=§ · prio=§"</span>(caput.signum, caput.vexilla <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">via</span> <span class="tok-kw">hex</span>, caput.prioritas)
 }
 
 <span class="tok-kw">incipit</span> {
     <span class="tok-cm"># Memoriam 4 KiB ad paginam ordinatam para (`paginae[1]` = 32 massae ex `verba[32]`).</span>
-    <span class="tok-kw">varia</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">verba</span>[<span class="tok-num">32</span>]&gt; massae <span class="tok-op">←</span> []
+    <span class="tok-kw">varia</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span>verba[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> massae <span class="tok-op">←</span> []
     <span class="tok-kw">itera</span> <span class="tok-kw">ante</span> <span class="tok-num">32</span> {
         massae.appende(<span class="tok-num">0</span>)
     }
-    <span class="tok-kw">sit</span> <span class="tok-ty">paginae</span>[<span class="tok-num">1</span>] folium <span class="tok-op">↤</span> massae
+    <span class="tok-kw">sit</span> paginae[<span class="tok-num">1</span>] folium <span class="tok-op">↤</span> massae
     <span class="tok-kw">sit</span> <span class="tok-ty">b32</span> primum_verbum <span class="tok-op">←</span> folium[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># Trama septem octetorum ordine be: signum 0xFA01, vexilla 0x0000000F, prioritas 100 (+ 200 → 255).</span>
-    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; octeti <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">sit</span> <span class="tok-ty">sermo</span>&lt;<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">textus</span>&gt; canalis <span class="tok-op">←</span> <span class="tok-kw">ad</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (octeti)
+    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> octeti <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">sit</span> sermo<span class="tok-op">&lt;</span><span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">textus</span><span class="tok-op">&gt;</span> canalis <span class="tok-op">←</span> <span class="tok-kw">ad</span> <span class="tok-str">'@demo/frame:inspect'</span> (octeti)
     <span class="tok-kw">sit</span> <span class="tok-ty">textus</span> summarium <span class="tok-op">←</span> canalis <span class="tok-op">↦</span> <span class="tok-ty">textus</span>
 
-    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; digestum <span class="tok-op">←</span> crypta.digest&lt;<span class="tok-kw">via</span> <span class="tok-kw">sha256</span>&gt;(octeti) <span class="tok-op">⊥</span> []
-    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · folium0=§ · sha256=§B\n&quot;</span>(summarium, primum_verbum <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, digestum.longitudo())
+    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> digestum <span class="tok-op">←</span> crypta.digest<span class="tok-op">&lt;</span><span class="tok-kw">via</span> sha256<span class="tok-op">&gt;</span>(octeti) <span class="tok-op">⊥</span> []
+    consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · folium0=§ · sha256=§B\n"</span>(summarium, primum_verbum <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, digestum.longitudo())
 }</code></pre>
         </div>
       </div>
@@ -668,24 +668,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
             <span class="code-caption">$ faber run 10-cli.fab -- -c -s Ave Ada → AVE, ADA! · --help sponte generatum</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;la&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">sit</span> consolum
+<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sit</span> consolum
 
 <span class="tok-cm"># Annotationes CLI a compilatore probatae analysin argumentorum, `--help` et `--version` generant.</span>
 <span class="tok-cm"># `incipit argumenta mandata` tabulam typatam ligat cuius campi singulis nominibus `binding` respondent.</span>
-<span class="tok-op">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">nomen</span> = <span class="tok-str">&quot;salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">versio</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">descriptio</span> <span class="tok-str">&quot;Instrumentum CLI declarativum a compilatore probatum in Faber&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">optio</span> { <span class="tok-kw">binding</span> = clama, <span class="tok-kw">brevis</span> = <span class="tok-str">&quot;c&quot;</span>, <span class="tok-kw">longum</span> = <span class="tok-str">&quot;clama&quot;</span>, <span class="tok-ty">typus</span> = <span class="tok-ty">bivalens</span>, <span class="tok-kw">descriptio</span> = <span class="tok-str">&quot;Litteris maiusculis imprime&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">optio</span> { <span class="tok-kw">binding</span> = salutatio, <span class="tok-kw">brevis</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">longum</span> = <span class="tok-str">&quot;salutatio&quot;</span>, <span class="tok-ty">typus</span> = <span class="tok-ty">textus</span>, <span class="tok-kw">descriptio</span> = <span class="tok-str">&quot;Verbum salutationis&quot;</span>, <span class="tok-kw">vel</span> = <span class="tok-str">&quot;Salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">operandus</span> { <span class="tok-kw">ceteri</span> = <span class="tok-kw">verum</span>, <span class="tok-ty">typus</span> = <span class="tok-ty">lista</span>&lt;<span class="tok-ty">textus</span>&gt;, <span class="tok-kw">binding</span> = nomina, <span class="tok-kw">descriptio</span> = <span class="tok-str">&quot;Nomina salutanda&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">nomen</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">versio</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">descriptio</span> <span class="tok-str">"Instrumentum CLI declarativum a compilatore probatum in Faber"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">optio</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> clama, <span class="tok-kw">brevis</span> <span class="tok-op">=</span> <span class="tok-str">"c"</span>, <span class="tok-kw">longum</span> <span class="tok-op">=</span> <span class="tok-str">"clama"</span>, <span class="tok-kw">typus</span> <span class="tok-op">=</span> <span class="tok-ty">bivalens</span>, <span class="tok-kw">descriptio</span> <span class="tok-op">=</span> <span class="tok-str">"Litteris maiusculis imprime"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">optio</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> salutatio, <span class="tok-kw">brevis</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">longum</span> <span class="tok-op">=</span> <span class="tok-str">"salutatio"</span>, <span class="tok-kw">typus</span> <span class="tok-op">=</span> <span class="tok-ty">textus</span>, <span class="tok-kw">descriptio</span> <span class="tok-op">=</span> <span class="tok-str">"Verbum salutationis"</span>, <span class="tok-kw">vel</span> <span class="tok-op">=</span> <span class="tok-str">"Salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">operandus</span> { <span class="tok-kw">ceteri</span> <span class="tok-op">=</span> <span class="tok-kw">verum</span>, <span class="tok-kw">typus</span> <span class="tok-op">=</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">textus</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> nomina, <span class="tok-kw">descriptio</span> <span class="tok-op">=</span> <span class="tok-str">"Nomina salutanda"</span> }
 <span class="tok-kw">incipit</span> <span class="tok-kw">argumenta</span> mandata {
-    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">textus</span>&gt; destinatarii <span class="tok-op">←</span> <span class="tok-kw">ubi</span> mandata.nomina.longitudo() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ergo</span> mandata.nomina <span class="tok-kw">secus</span> [<span class="tok-str">&quot;orbis&quot;</span>]
+    <span class="tok-kw">sit</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">textus</span><span class="tok-op">&gt;</span> destinatarii <span class="tok-op">←</span> <span class="tok-kw">ubi</span> mandata.nomina.longitudo() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ergo</span> mandata.nomina <span class="tok-kw">secus</span> [<span class="tok-str">"orbis"</span>]
     <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> destinatarii <span class="tok-kw">sit</span> appellatio {
-        <span class="tok-kw">sit</span> <span class="tok-ty">textus</span> versus <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(mandata.salutatio, appellatio)
-        consolum.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">ubi</span> mandata.clama <span class="tok-kw">ergo</span> versus.maiuscula() <span class="tok-kw">secus</span> versus)
+        <span class="tok-kw">sit</span> <span class="tok-ty">textus</span> versus <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(mandata.salutatio, appellatio)
+        consolum.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">ubi</span> mandata.clama <span class="tok-kw">ergo</span> versus.maiuscula() <span class="tok-kw">secus</span> versus)
     }
 }</code></pre>
         </div>

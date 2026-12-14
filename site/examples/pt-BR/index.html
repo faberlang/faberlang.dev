@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → quociente = 5 · reserva = -1 · piso = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-kw">função</span> dividir(<span class="tok-ty">i32</span> dividendo, <span class="tok-ty">i32</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">texto</span> {
-    <span class="tok-kw">se</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">&quot;divisão por zero&quot;</span>
-    <span class="tok-kw">retorne</span> dividendo / divisor
+    <span class="tok-kw">se</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">"divisão por zero"</span>
+    <span class="tok-kw">retorne</span> dividendo <span class="tok-op">/</span> divisor
 }
 
 <span class="tok-kw">principal</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> quociente <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> reserva <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;quociente = § · reserva = § · piso = §\n&quot;</span>(quociente, reserva, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> reserva <span class="tok-op">←</span> dividir(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"quociente = § · reserva = § · piso = §\n"</span>(quociente, reserva, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
           <span class="code-caption">$ faber test 02-tests.fab → 2 aprovados; 0 falharam</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
-<span class="tok-kw">classe</span> Limites {
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">classe</span> <span class="tok-ty">Limites</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> inferior
     <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> superior
-    <span class="tok-kw">mutável</span> <span class="tok-ty">u32</span> ajustados = <span class="tok-num">0</span>
+    <span class="tok-kw">mutável</span> <span class="tok-ty">u32</span> ajustados <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">função</span> restringir(<span class="tok-ty">i32</span> valor) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">se</span> valor <span class="tok-op">≺</span> <span class="tok-kw">próprio</span>.inferior {
-            <span class="tok-kw">próprio</span>.ajustados <span class="tok-op">↑</span>
-            <span class="tok-kw">retorne</span> <span class="tok-kw">próprio</span>.inferior
+        <span class="tok-kw">se</span> valor <span class="tok-op">≺</span> <span class="tok-ty">próprio</span>.inferior {
+            <span class="tok-ty">próprio</span>.ajustados <span class="tok-op">↑</span>
+            <span class="tok-kw">retorne</span> <span class="tok-ty">próprio</span>.inferior
         }
-        <span class="tok-kw">se</span> valor <span class="tok-op">≻</span> <span class="tok-kw">próprio</span>.superior {
-            <span class="tok-kw">próprio</span>.ajustados <span class="tok-op">↑</span>
-            <span class="tok-kw">retorne</span> <span class="tok-kw">próprio</span>.superior
+        <span class="tok-kw">se</span> valor <span class="tok-op">≻</span> <span class="tok-ty">próprio</span>.superior {
+            <span class="tok-ty">próprio</span>.ajustados <span class="tok-op">↑</span>
+            <span class="tok-kw">retorne</span> <span class="tok-ty">próprio</span>.superior
         }
         <span class="tok-kw">retorne</span> valor
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">descreva</span> <span class="tok-str">&quot;limites e métodos de lista&quot;</span> {
-    <span class="tok-kw">teste</span> <span class="tok-str">&quot;restringe valores e conta excessos fora dos limites&quot;</span> {
-        <span class="tok-kw">mutável</span> Limites janela <span class="tok-op">←</span> Limites { inferior <span class="tok-op">←</span> <span class="tok-num">0</span>, superior <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">descreva</span> <span class="tok-str">"limites e métodos de lista"</span> {
+    <span class="tok-kw">teste</span> <span class="tok-str">"restringe valores e conta excessos fora dos limites"</span> {
+        <span class="tok-kw">mutável</span> <span class="tok-ty">Limites</span> janela <span class="tok-op">←</span> <span class="tok-ty">Limites</span> { <span class="tok-kw">inferior</span> <span class="tok-op">←</span> <span class="tok-num">0</span>, <span class="tok-kw">superior</span> <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">afirme</span> janela.restringir(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">afirme</span> janela.restringir(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">afirme</span> janela.restringir(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">afirme</span> janela.restringir(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">afirme</span> janela.ajustados <span class="tok-op">≡</span> <span class="tok-num">2</span>
         janela.ajustados <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">afirme</span> janela.ajustados <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">teste</span> <span class="tok-str">&quot;ordena e soma uma lista mutável&quot;</span> {
-        <span class="tok-kw">mutável</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">u32</span>&gt; pontos <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">teste</span> <span class="tok-str">"ordena e soma uma lista mutável"</span> {
+        <span class="tok-kw">mutável</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> pontos <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         pontos.anexe(<span class="tok-num">1</span>)
         <span class="tok-kw">afirme</span> pontos.comprimento() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">afirme</span> pontos.ordenado().soma() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">afirme</span> pontos.ordenado().<span class="tok-kw">soma</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 aprovado</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 Calcula $\operatorname{dobrar}(n) = n + n$ e prova a equivalência com $2n$.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
 <span class="tok-kw">função</span> dobrar(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">retorne</span> n + n
+    <span class="tok-kw">retorne</span> n <span class="tok-op">+</span> n
 }
 
 <span class="tok-kw">principal</span> {
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(dobrar(<span class="tok-num">21</span>))
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(dobrar(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">descreva</span> <span class="tok-str">&quot;dobrar&quot;</span> {
-    <span class="tok-kw">teste</span> <span class="tok-str">&quot;dobra um número inteiro&quot;</span> {
+<span class="tok-kw">descreva</span> <span class="tok-str">"dobrar"</span> {
+    <span class="tok-kw">teste</span> <span class="tok-str">"dobra um número inteiro"</span> {
         <span class="tok-kw">afirme</span> dobrar(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ Calcula $\operatorname{dobrar}(n) = n + n$ e prova a equivalência com $2n$.
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn dobrar ((n i32)) i32 (return (+ n n))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> dobrar ((<span class="tok-kw">n</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> n n))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn dobrar (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> dobrar (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;dobrar&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"dobrar"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> dobrar (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   n + n
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> dobrar_eq_dois_mul (n : <span class="tok-ty">Int</span>) : dobrar n = <span class="tok-num">2</span> * n := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> dobrar_eq_dois_mul (n : <span class="tok-ty">Int</span>) : dobrar n = 2 * n := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> dobrar
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ Calcula $\operatorname{dobrar}(n) = n + n$ e prova a equivalência com $2n$.
           <span class="code-caption">$ faber run 04-math.fab → euler=verdadeiro · trig=verdadeiro · hip=5.0 · cub=3.0 · ∑k²=55 · 5!=120 · ∀=verdadeiro · ∃=verdadeiro</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-kw">principal</span> {
     <span class="tok-cm"># π exato, identidade de Euler com complexo `ⅈ`, trigonometria prefixa e igualdade aproximada `≈`.</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">cf64</span> identidade_euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">cf64</span> identidade_euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> euler_válido <span class="tok-op">←</span> identidade_euler.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> trig_válida <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> trig_válida <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># Radicais (`√`, `∛`), divisão real (`÷`), limite infixo (`⊔` máx, `⊓` mín),</span>
     <span class="tok-cm"># e colchetes de arredondamento (`⌊x⌋` piso, `⌈x⌉` teto, `⌊x⌉` mais próximo par).</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> hipotenusa <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> hipotenusa <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> raiz_cúbica <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> metade <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> restringido <span class="tok-op">←</span> metade <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
 
     <span class="tok-cm"># Glifos matemáticos de redução: somatório (`∑`), produtório (`∏`),</span>
     <span class="tok-cm"># quantificador universal (`∀`) e quantificador existencial (`∃`).</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">u32</span> soma_quad <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k * k
+    <span class="tok-kw">seja</span> <span class="tok-ty">u32</span> soma_quad <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k
     <span class="tok-kw">seja</span> <span class="tok-ty">u32</span> fatorial5 <span class="tok-op">←</span> <span class="tok-kw">reduza</span> <span class="tok-kw">via</span> <span class="tok-kw">produto</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> todos_positivos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> contém_dezesseis <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k * k <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> todos_positivos <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> contém_dezesseis <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">de</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">seja</span> k <span class="tok-op">∴</span> k <span class="tok-op">*</span> k <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># Álgebra linear (`⋅` produto matricial, `⊺` transposta, `⊙` Hadamard), comparação fundida (`⊑`),</span>
     <span class="tok-cm"># pertinência (`∈`) e inclusão de intervalos (`⊂`).</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
     <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] gramiana <span class="tok-op">←</span> matriz_a <span class="tok-op">⋅</span> matriz_a <span class="tok-op">⊺</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] quadrados <span class="tok-op">←</span> matriz_a <span class="tok-op">⊙</span> matriz_a
     <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> reticulado <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> gramiana <span class="tok-kw">e</span> quadrados <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> soma_arred <span class="tok-op">←</span> piso + teto + próximo
+    <span class="tok-kw">seja</span> <span class="tok-ty">i32</span> soma_arred <span class="tok-op">←</span> piso <span class="tok-op">+</span> teto <span class="tok-op">+</span> próximo
     <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> no_intervalo <span class="tok-op">←</span> soma_arred <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">e</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;euler=§ · trig=§ · hip=§ · cub=§ · restr=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · ret=§ · interv=§\n&quot;</span>(euler_válido, trig_válida, hipotenusa, raiz_cúbica, restringido, soma_quad, fatorial5, todos_positivos, contém_dezesseis, reticulado, no_intervalo)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"euler=§ · trig=§ · hip=§ · cub=§ · restr=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · ret=§ · interv=§\n"</span>(euler_válido, trig_válida, hipotenusa, raiz_cúbica, restringido, soma_quad, fatorial5, todos_positivos, contém_dezesseis, reticulado, no_intervalo)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
           <span class="code-caption">$ faber run 05-numerics.fab → saturado=100 · semiaberto=99 · envolto=74 · prob=1.0 · nneg=0.0 · ieee=verdadeiro</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-kw">principal</span> {
     <span class="tok-cm"># Aritmética intermediária exata: políticas de estouro aplicam-se uma única vez no armazenamento.</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">u8</span> esq <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">u8</span> dir <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; saturado <span class="tok-op">←</span> esq + dir
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; semiaberto <span class="tok-op">←</span> esq + dir
-    <span class="tok-kw">seja</span> <span class="tok-ty">modular</span>&lt;<span class="tok-ty">u8</span>&gt; envolto <span class="tok-op">←</span> esq + dir + <span class="tok-num">200</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">exato</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; verificado <span class="tok-op">↤</span> esq + dir <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> saturado <span class="tok-op">←</span> esq <span class="tok-op">+</span> dir
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> semiaberto <span class="tok-op">←</span> esq <span class="tok-op">+</span> dir
+    <span class="tok-kw">seja</span> <span class="tok-kw">modular</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> envolto <span class="tok-op">←</span> esq <span class="tok-op">+</span> dir <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">exato</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> verificado <span class="tok-op">↤</span> esq <span class="tok-op">+</span> dir <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># Flutuantes com intervalo saturam em [lo, hi] (incluindo `0.0 … ∞`) e classificam ∞ / NaN.</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; probabilidade <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; não_negativo <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> probabilidade <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> não_negativo <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> unidade <span class="tok-op">←</span> probabilidade
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> inf_positivo <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">f64</span> não_número <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">booleano</span> norma_ieee <span class="tok-op">←</span> unidade.finito() <span class="tok-kw">e</span> inf_positivo.infinito() <span class="tok-kw">e</span> não_número.nan()
 
     <span class="tok-cm"># Inteiro arbitrário opcional `inf` (sem estouro silencioso); estreite de volta com `↦` + `⊥`.</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">inf</span> enorme <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">inf</span> enorme <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">u64</span> estreitado <span class="tok-op">←</span> enorme <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;saturado=§ · semiaberto=§ · envolto=§ · verificado=§ · prob=§ · nneg=§ · ieee=§ · enorme=§ · estreitado=§\n&quot;</span>(saturado, semiaberto, envolto, verificado, probabilidade, não_negativo, norma_ieee, enorme, estreitado)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"saturado=§ · semiaberto=§ · envolto=§ · verificado=§ · prob=§ · nneg=§ · ieee=§ · enorme=§ · estreitado=§\n"</span>(saturado, semiaberto, envolto, verificado, probabilidade, não_negativo, norma_ieee, enorme, estreitado)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → ativações = [0.0, 0.5, 5.0, 0.0] · energia = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-cm"># `tf32[4]` abrevia `tensor&lt;f32, [4]&gt;` — um tensor de 4 elementos float32.</span>
 <span class="tok-cm"># Este núcleo calcula `max(escala * entrada[i] + viés[i], 0)` em paralelo,</span>
 <span class="tok-cm"># compilando o mesmo código para CPU, Apple Metal ou NVIDIA CUDA.</span>
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
-<span class="tok-kw">núcleo</span> afim_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés, <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado, <span class="tok-ty">f32</span> escala) <span class="tok-op">→</span> <span class="tok-ty">vazio</span> {
-    <span class="tok-kw">para</span> <span class="tok-kw">de</span> entrada <span class="tok-kw">em</span> [índice] <span class="tok-kw">fio</span> <span class="tok-kw">lane</span> <span class="tok-kw">seja</span> elem {
-        <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> termo_linear <span class="tok-op">←</span> escala * elem + viés[índice]
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">núcleo</span> afim_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés, <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado, <span class="tok-ty">f32</span> escala) <span class="tok-op">→</span> <span class="tok-kw">vazio</span> {
+    <span class="tok-kw">para</span> <span class="tok-kw">de</span> entrada <span class="tok-kw">em</span> [índice] <span class="tok-kw">fio</span> lane <span class="tok-kw">seja</span> elem {
+        <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> termo_linear <span class="tok-op">←</span> escala <span class="tok-op">*</span> elem <span class="tok-op">+</span> viés[índice]
         resultado[índice] <span class="tok-op">←</span> <span class="tok-kw">quando</span> termo_linear <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">então</span> termo_linear <span class="tok-kw">senão</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `puro estático` garante ausência de efeitos colaterais e zero alocação em heap.</span>
 <span class="tok-cm"># Closures não capturam por padrão; `∑` reduz o tensor diretamente.</span>
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
 <span class="tok-kw">função</span> energia_l2(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] valores) <span class="tok-kw">puro</span> <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">seja</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">puro</span> <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> quadrado <span class="tok-op">←</span> <span class="tok-kw">função</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">puro</span> <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v * v
+    <span class="tok-kw">seja</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">puro</span> <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> quadrado <span class="tok-op">←</span> <span class="tok-kw">função</span> (<span class="tok-ty">f32</span> v) <span class="tok-kw">puro</span> <span class="tok-kw">estático</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> v <span class="tok-op">*</span> v
     <span class="tok-kw">retorne</span> <span class="tok-op">∑</span> <span class="tok-kw">de</span> valores <span class="tok-kw">seja</span> v <span class="tok-op">∴</span> quadrado(v)
 }
 
 <span class="tok-kw">principal</span> {
-    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado <span class="tok-op">←</span> <span class="tok-ty">vazio</span>
+    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] entrada <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">seja</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] viés <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">mutável</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] resultado <span class="tok-op">←</span> <span class="tok-kw">vazio</span>
     afim_relu(entrada, viés, <span class="tok-kw">mutável</span> resultado, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> energia <span class="tok-op">←</span> energia_l2(resultado)
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;ativações = § · energia = §\n&quot;</span>(resultado.flatten(), energia)
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"ativações = § · energia = §\n"</span>(resultado.flatten(), energia)
 }</code></pre>
         </div>
       </div>
@@ -494,45 +494,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
             <span class="code-caption">$ faber run 07-graphics.fab (com triga) → de_frente = [1.0, 1.0, 1.0, 1.0] · de_costas = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` e `@ Position` são contratos definidos pela biblioteca</span>
 <span class="tok-cm"># `@faberlang/triga:shader`: `faber emit -t wgsl-text` gera WGSL para ambos os estágios,</span>
 <span class="tok-cm"># enquanto `principal` executa o mesmo fragment shader diretamente na CPU do host.</span>
-<span class="tok-kw">classe</span> VérticeIluminado {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+<span class="tok-kw">classe</span> <span class="tok-ty">VérticeIluminado</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">mutável</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] recorte
     <span class="tok-kw">mutável</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal
     <span class="tok-kw">mutável</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] cor
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">função</span> vértice_iluminado(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] posição, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] cor) <span class="tok-op">→</span> VérticeIluminado {
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">função</span> vértice_iluminado(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] posição, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] cor) <span class="tok-op">→</span> <span class="tok-ty">VérticeIluminado</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] recorte <span class="tok-op">↤</span> [posição[<span class="tok-num">0</span>], posição[<span class="tok-num">1</span>], posição[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">retorne</span> VérticeIluminado { recorte <span class="tok-op">←</span> recorte, normal <span class="tok-op">←</span> normal, cor <span class="tok-op">←</span> cor }
+    <span class="tok-kw">retorne</span> <span class="tok-ty">VérticeIluminado</span> { recorte <span class="tok-op">←</span> recorte, normal <span class="tok-op">←</span> normal, cor <span class="tok-op">←</span> cor }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">público</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">público</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">função</span> fragmento_lambert(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] cor) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] luz <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># `⋅` é o produto escalar nativo entre vetores; limite a luz difusa ao intervalo [0, 1].</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> difusa <span class="tok-op">←</span> (normal <span class="tok-op">⋅</span> luz).máximo(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> iluminado <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * difusa
-    <span class="tok-kw">retorne</span> [cor[<span class="tok-num">0</span>] * iluminado, cor[<span class="tok-num">1</span>] * iluminado, cor[<span class="tok-num">2</span>] * iluminado, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vetor</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+    <span class="tok-kw">seja</span> <span class="tok-ty">f32</span> iluminado <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> difusa
+    <span class="tok-kw">retorne</span> [cor[<span class="tok-num">0</span>] <span class="tok-op">*</span> iluminado, cor[<span class="tok-num">1</span>] <span class="tok-op">*</span> iluminado, cor[<span class="tok-num">2</span>] <span class="tok-op">*</span> iluminado, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vetor</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">principal</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] branco <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] de_frente <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] de_costas <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;de_frente = § · de_costas = §\n&quot;</span>(fragmento_lambert(de_frente, branco), fragmento_lambert(de_costas, branco))
+    <span class="tok-kw">seja</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] de_costas <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"de_frente = § · de_costas = §\n"</span>(fragmento_lambert(de_frente, branco), fragmento_lambert(de_costas, branco))
 }</code></pre>
         </div>
       </div>
@@ -549,44 +549,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
             <span class="code-caption">$ faber check 08-web.fab (com cloudflare + pagina) → Worker WebAssembly</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">seja</span> leitor_json
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">seja</span> borda
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">seja</span> folha
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">seja</span> leitor_json
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">seja</span> borda
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">seja</span> folha
 
 <span class="tok-cm"># `@ json` gera serialização e desserialização JSON tipadas; anotações de campo mapeiam nomes na rede.</span>
-<span class="tok-op">@</span> <span class="tok-ty">json</span>
-<span class="tok-kw">classe</span> CargaNota {
-    <span class="tok-op">@</span> <span class="tok-ty">json</span> { <span class="tok-kw">nome</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">json</span>
+<span class="tok-kw">classe</span> <span class="tok-ty">CargaNota</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">json</span> { <span class="tok-kw">nome</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">mutável</span> <span class="tok-ty">texto</span> título
 }
 
 <span class="tok-kw">função</span> renderizar_cartão(<span class="tok-ty">texto</span> título) <span class="tok-op">→</span> <span class="tok-ty">texto</span> {
     <span class="tok-cm"># `folha` constrói árvores HTML tipadas e escapa texto com segurança por padrão.</span>
-    <span class="tok-kw">seja</span> folha.View corpo <span class="tok-op">←</span> folha.node(<span class="tok-str">&quot;article&quot;</span>, [folha.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [folha.node(<span class="tok-str">&quot;h1&quot;</span>, [], [folha.text_view(título)])])
-    <span class="tok-kw">seja</span> folha.Document doc <span class="tok-op">←</span> folha.document(<span class="tok-str">&quot;pt-BR&quot;</span>, [], [], [corpo])
-    <span class="tok-kw">retorne</span> folha.html_document(doc) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">seja</span> folha.View corpo <span class="tok-op">←</span> folha.node(<span class="tok-str">"article"</span>, [folha.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [folha.node(<span class="tok-str">"h1"</span>, [], [folha.text_view(título)])])
+    <span class="tok-kw">seja</span> folha.Document doc <span class="tok-op">←</span> folha.document(<span class="tok-str">"pt-BR"</span>, [], [], [corpo])
+    <span class="tok-kw">retorne</span> folha.html_document(doc) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `responda` declara um handler de rota Cloudflare Worker compilado diretamente para WebAssembly.</span>
-<span class="tok-kw">responda</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">texto</span> caminho_bruto) <span class="tok-op">→</span> <span class="tok-ty">vazio</span> {
+<span class="tok-kw">responda</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">texto</span> caminho_bruto) <span class="tok-op">→</span> <span class="tok-kw">vazio</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">texto</span> caminho <span class="tok-op">←</span> <span class="tok-kw">quando</span> caminho_bruto.comprimento() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> caminho_bruto <span class="tok-kw">senão</span> borda.req_path()
 
-    <span class="tok-kw">se</span> borda.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">e</span> caminho <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">se</span> borda.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">e</span> caminho <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">faça</span> {
-            <span class="tok-kw">seja</span> <span class="tok-ty">json</span> analisado <span class="tok-op">←</span> leitor_json.parse(borda.req_body())
-            <span class="tok-kw">seja</span> CargaNota anotação <span class="tok-op">←</span> analisado <span class="tok-op">↦</span> CargaNota
-            borda.respond_html(<span class="tok-num">200</span>, renderizar_cartão(anotação.título))
+            <span class="tok-kw">seja</span> <span class="tok-kw">json</span> analisado <span class="tok-op">←</span> leitor_json.parse(borda.req_body())
+            <span class="tok-kw">seja</span> <span class="tok-ty">CargaNota</span> <span class="tok-kw">anotação</span> <span class="tok-op">←</span> analisado <span class="tok-op">↦</span> <span class="tok-ty">CargaNota</span>
+            borda.respond_html(<span class="tok-num">200</span>, renderizar_cartão(<span class="tok-kw">anotação</span>.título))
         }
-        <span class="tok-kw">capture</span> erro {
-            borda.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+        <span class="tok-kw">capture</span> <span class="tok-ty">erro</span> {
+            borda.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">retorne</span>
     }
 
-    borda.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;Não encontrado: §&quot;</span>(caminho))
+    borda.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"Não encontrado: §"</span>(caminho))
 }
 
 <span class="tok-kw">principal</span> {
@@ -606,37 +606,37 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
             <span class="code-caption">$ faber run 09-systems.fab → assinatura=64001 · sinais=0000000f · prio=255 · pag0=verdadeiro · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">seja</span> cripto
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">seja</span> cripto
 
-<span class="tok-kw">classe</span> CabeçalhoQuadro {
+<span class="tok-kw">classe</span> <span class="tok-ty">CabeçalhoQuadro</span> {
     <span class="tok-kw">seja</span> <span class="tok-ty">u16</span> assinatura
     <span class="tok-kw">seja</span> <span class="tok-ty">palavras</span>[<span class="tok-num">1</span>] sinalizadores
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">u8</span>&gt; prioridade
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> prioridade
 }
 
 <span class="tok-cm"># Decodifica um cabeçalho binário big-endian: `via be` lê em ordem de rede,</span>
 <span class="tok-cm"># `palavras[1]` guarda 32 bits brutos e `saturante&lt;u8&gt;` limita estouros no armazenamento.</span>
-<span class="tok-kw">função</span> decodificar_cabeçalho(<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; quadro) <span class="tok-op">→</span> CabeçalhoQuadro <span class="tok-op">⇥</span> <span class="tok-ty">texto</span> {
-    <span class="tok-kw">se</span> quadro.comprimento() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">&quot;quadro truncado&quot;</span>
+<span class="tok-kw">função</span> decodificar_cabeçalho(<span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> quadro) <span class="tok-op">→</span> <span class="tok-ty">CabeçalhoQuadro</span> <span class="tok-op">⇥</span> <span class="tok-ty">texto</span> {
+    <span class="tok-kw">se</span> quadro.comprimento() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">então</span> <span class="tok-kw">lance</span> <span class="tok-str">"quadro truncado"</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">u16</span> assinatura <span class="tok-op">←</span> quadro.fatie(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>
     <span class="tok-kw">seja</span> <span class="tok-ty">palavras</span>[<span class="tok-num">1</span>] sinalizadores <span class="tok-op">←</span> (quadro.fatie(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span>&lt;<span class="tok-ty">u8</span>&gt; prioridade <span class="tok-op">↤</span> (quadro[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">retorne</span> CabeçalhoQuadro { assinatura <span class="tok-op">←</span> assinatura, sinalizadores <span class="tok-op">←</span> sinalizadores, prioridade <span class="tok-op">←</span> prioridade }
+    <span class="tok-kw">seja</span> <span class="tok-ty">saturante</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> prioridade <span class="tok-op">↤</span> (quadro[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">retorne</span> <span class="tok-ty">CabeçalhoQuadro</span> { assinatura <span class="tok-op">←</span> assinatura, sinalizadores <span class="tok-op">←</span> sinalizadores, prioridade <span class="tok-op">←</span> prioridade }
 }
 
 <span class="tok-cm"># Rota de conversa tipada: chamadores enviam bytes brutos e recebem um resumo formatado.</span>
-<span class="tok-kw">responda</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; bruto) <span class="tok-op">→</span> <span class="tok-ty">texto</span> {
-    <span class="tok-kw">seja</span> CabeçalhoQuadro cab <span class="tok-op">←</span> decodificar_cabeçalho(bruto) <span class="tok-op">⊥</span> CabeçalhoQuadro { assinatura <span class="tok-op">←</span> <span class="tok-num">0</span>, sinalizadores <span class="tok-op">←</span> <span class="tok-num">0</span>, prioridade <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">retorne</span> <span class="tok-str">&quot;assinatura=§ · sinais=§ · prio=§&quot;</span>(cab.assinatura, cab.sinalizadores <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">via</span> <span class="tok-kw">hexa</span>, cab.prioridade)
+<span class="tok-kw">responda</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> bruto) <span class="tok-op">→</span> <span class="tok-ty">texto</span> {
+    <span class="tok-kw">seja</span> <span class="tok-ty">CabeçalhoQuadro</span> cab <span class="tok-op">←</span> decodificar_cabeçalho(bruto) <span class="tok-op">⊥</span> <span class="tok-ty">CabeçalhoQuadro</span> { assinatura <span class="tok-op">←</span> <span class="tok-num">0</span>, sinalizadores <span class="tok-op">←</span> <span class="tok-num">0</span>, prioridade <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">retorne</span> <span class="tok-str">"assinatura=§ · sinais=§ · prio=§"</span>(cab.assinatura, cab.sinalizadores <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">via</span> <span class="tok-kw">hexa</span>, cab.prioridade)
 }
 
 <span class="tok-kw">principal</span> {
     <span class="tok-cm"># Aloca um buffer alinhado de 4 KiB (`páginas[1]` = 32 blocos de `palavras[32]`).</span>
-    <span class="tok-kw">mutável</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">palavras</span>[<span class="tok-num">32</span>]&gt; blocos <span class="tok-op">←</span> []
+    <span class="tok-kw">mutável</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">palavras</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> blocos <span class="tok-op">←</span> []
     <span class="tok-kw">para</span> <span class="tok-kw">exclusivo</span> <span class="tok-num">32</span> {
         blocos.anexe(<span class="tok-num">0</span>)
     }
@@ -644,12 +644,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
     <span class="tok-kw">seja</span> <span class="tok-ty">b32</span> primeira_palavra <span class="tok-op">←</span> folha_mem[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># Quadro big-endian de 7 bytes: assinatura 0xFA01, sinais 0x0000000F, prioridade 100 (+ 200 → 255).</span>
-    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; pacote <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">seja</span> <span class="tok-ty">canal</span>&lt;<span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">texto</span>&gt; rota <span class="tok-op">←</span> <span class="tok-kw">chame</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (pacote)
+    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> pacote <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">seja</span> <span class="tok-ty">canal</span><span class="tok-op">&lt;</span><span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">texto</span><span class="tok-op">&gt;</span> rota <span class="tok-op">←</span> <span class="tok-kw">chame</span> <span class="tok-str">'@demo/frame:inspect'</span> (pacote)
     <span class="tok-kw">seja</span> <span class="tok-ty">texto</span> resumo <span class="tok-op">←</span> rota <span class="tok-op">↦</span> <span class="tok-ty">texto</span>
 
-    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">b8</span>&gt; resumo_sha <span class="tok-op">←</span> cripto.digest&lt;<span class="tok-kw">via</span> <span class="tok-kw">sha256</span>&gt;(pacote) <span class="tok-op">⊥</span> []
-    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · pag0=§ · sha256=§B\n&quot;</span>(resumo, primeira_palavra <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, resumo_sha.comprimento())
+    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> resumo_sha <span class="tok-op">←</span> cripto.digest<span class="tok-op">&lt;</span><span class="tok-kw">via</span> sha256<span class="tok-op">&gt;</span>(pacote) <span class="tok-op">⊥</span> []
+    terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · pag0=§ · sha256=§B\n"</span>(resumo, primeira_palavra <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, resumo_sha.comprimento())
 }</code></pre>
         </div>
       </div>
@@ -666,24 +666,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</sp
             <span class="code-caption">$ faber run 10-cli.fab -- -g -s Salve Ada → SALVE, ADA! · --help gerado automaticamente</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;pt-BR&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"pt-BR"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">seja</span> terminal
+<span class="tok-kw">importe</span> <span class="tok-kw">de</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">seja</span> terminal
 
 <span class="tok-cm"># Anotações CLI verificadas pelo compilador geram análise de argumentos, `--help` e `--version`.</span>
 <span class="tok-cm"># `principal argumentos entrada` vincula o registro tipado cujos campos correspondem a cada `binding`.</span>
-<span class="tok-op">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">nome</span> = <span class="tok-str">&quot;salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">versão</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">descrição</span> <span class="tok-str">&quot;Ferramenta CLI declarativa verificada pelo compilador em Faber&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">opção</span> { <span class="tok-kw">binding</span> = gritar, <span class="tok-kw">curto</span> = <span class="tok-str">&quot;g&quot;</span>, <span class="tok-kw">longo</span> = <span class="tok-str">&quot;gritar&quot;</span>, <span class="tok-ty">tipo</span> = <span class="tok-ty">booleano</span>, <span class="tok-kw">descrição</span> = <span class="tok-str">&quot;Imprimir em maiúsculas&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">opção</span> { <span class="tok-kw">binding</span> = saudação, <span class="tok-kw">curto</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">longo</span> = <span class="tok-str">&quot;saudação&quot;</span>, <span class="tok-ty">tipo</span> = <span class="tok-ty">texto</span>, <span class="tok-kw">descrição</span> = <span class="tok-str">&quot;Palavra de saudação&quot;</span>, <span class="tok-kw">coalesça</span> = <span class="tok-str">&quot;Olá&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">operando</span> { <span class="tok-kw">resto</span> = <span class="tok-kw">verdadeiro</span>, <span class="tok-ty">tipo</span> = <span class="tok-ty">lista</span>&lt;<span class="tok-ty">texto</span>&gt;, <span class="tok-kw">binding</span> = nomes, <span class="tok-kw">descrição</span> = <span class="tok-str">&quot;Nomes para saudar&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">nome</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">versão</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">descrição</span> <span class="tok-str">"Ferramenta CLI declarativa verificada pelo compilador em Faber"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">opção</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> gritar, <span class="tok-kw">curto</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">longo</span> <span class="tok-op">=</span> <span class="tok-str">"gritar"</span>, <span class="tok-kw">tipo</span> <span class="tok-op">=</span> <span class="tok-ty">booleano</span>, <span class="tok-kw">descrição</span> <span class="tok-op">=</span> <span class="tok-str">"Imprimir em maiúsculas"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">opção</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> saudação, <span class="tok-kw">curto</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">longo</span> <span class="tok-op">=</span> <span class="tok-str">"saudação"</span>, <span class="tok-kw">tipo</span> <span class="tok-op">=</span> <span class="tok-ty">texto</span>, <span class="tok-kw">descrição</span> <span class="tok-op">=</span> <span class="tok-str">"Palavra de saudação"</span>, <span class="tok-kw">coalesça</span> <span class="tok-op">=</span> <span class="tok-str">"Olá"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">operando</span> { <span class="tok-kw">resto</span> <span class="tok-op">=</span> <span class="tok-kw">verdadeiro</span>, <span class="tok-kw">tipo</span> <span class="tok-op">=</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">texto</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> nomes, <span class="tok-kw">descrição</span> <span class="tok-op">=</span> <span class="tok-str">"Nomes para saudar"</span> }
 <span class="tok-kw">principal</span> <span class="tok-kw">argumentos</span> entrada {
-    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span>&lt;<span class="tok-ty">texto</span>&gt; alvos <span class="tok-op">←</span> <span class="tok-kw">quando</span> entrada.nomes.comprimento() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> entrada.nomes <span class="tok-kw">senão</span> [<span class="tok-str">&quot;mundo&quot;</span>]
+    <span class="tok-kw">seja</span> <span class="tok-ty">lista</span><span class="tok-op">&lt;</span><span class="tok-ty">texto</span><span class="tok-op">&gt;</span> alvos <span class="tok-op">←</span> <span class="tok-kw">quando</span> entrada.nomes.comprimento() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">então</span> entrada.nomes <span class="tok-kw">senão</span> [<span class="tok-str">"mundo"</span>]
     <span class="tok-kw">para</span> <span class="tok-kw">de</span> alvos <span class="tok-kw">seja</span> destinatário {
-        <span class="tok-kw">seja</span> <span class="tok-ty">texto</span> frase <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(entrada.saudação, destinatário)
-        terminal.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">quando</span> entrada.gritar <span class="tok-kw">então</span> frase.maiúsculas() <span class="tok-kw">senão</span> frase)
+        <span class="tok-kw">seja</span> <span class="tok-ty">texto</span> frase <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(entrada.saudação, destinatário)
+        terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">quando</span> entrada.gritar <span class="tok-kw">então</span> frase.maiúsculas() <span class="tok-kw">senão</span> frase)
     }
 }</code></pre>
         </div>

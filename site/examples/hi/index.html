@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → भागफल = 5 · विकल्प_मान = -1 · निम्नतम = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
 <span class="tok-kw">फलन</span> भाग_करो(<span class="tok-ty">i32</span> भाज्य, <span class="tok-ty">i32</span> भाजक) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">पाठ</span> {
-    <span class="tok-kw">यदि</span> भाजक <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> <span class="tok-kw">इधरफेंको</span> <span class="tok-str">&quot;शून्य से विभाजन&quot;</span>
-    <span class="tok-kw">लौटाओ</span> भाज्य / भाजक
+    <span class="tok-kw">यदि</span> भाजक <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> <span class="tok-kw">इधरफेंको</span> <span class="tok-str">"शून्य से विभाजन"</span>
+    <span class="tok-kw">लौटाओ</span> भाज्य <span class="tok-op">/</span> भाजक
 }
 
 <span class="tok-kw">आरंभ</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> भागफल <span class="tok-op">←</span> भाग_करो(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> विकल्प_मान <span class="tok-op">←</span> भाग_करो(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;भागफल = § · विकल्प_मान = § · निम्नतम = §\n&quot;</span>(भागफल, विकल्प_मान, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> विकल्प_मान <span class="tok-op">←</span> भाग_करो(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"भागफल = § · विकल्प_मान = § · निम्नतम = §\n"</span>(भागफल, विकल्प_मान, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
           <span class="code-caption">$ faber test 02-tests.fab → 2 उत्तीर्ण; 0 असफल</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
-<span class="tok-kw">वर्ग</span> परिधि {
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">वर्ग</span> <span class="tok-ty">परिधि</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> न्यून
     <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> उच्च
-    <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">u32</span> सीमित_गिनती = <span class="tok-num">0</span>
+    <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">u32</span> सीमित_गिनती <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">फलन</span> सीमित_करो(<span class="tok-ty">i32</span> मान) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">यदि</span> मान <span class="tok-op">≺</span> <span class="tok-kw">मैं</span>.न्यून {
-            <span class="tok-kw">मैं</span>.सीमित_गिनती <span class="tok-op">↑</span>
-            <span class="tok-kw">लौटाओ</span> <span class="tok-kw">मैं</span>.न्यून
+        <span class="tok-kw">यदि</span> मान <span class="tok-op">≺</span> <span class="tok-ty">मैं</span>.न्यून {
+            <span class="tok-ty">मैं</span>.सीमित_गिनती <span class="tok-op">↑</span>
+            <span class="tok-kw">लौटाओ</span> <span class="tok-ty">मैं</span>.न्यून
         }
-        <span class="tok-kw">यदि</span> मान <span class="tok-op">≻</span> <span class="tok-kw">मैं</span>.उच्च {
-            <span class="tok-kw">मैं</span>.सीमित_गिनती <span class="tok-op">↑</span>
-            <span class="tok-kw">लौटाओ</span> <span class="tok-kw">मैं</span>.उच्च
+        <span class="tok-kw">यदि</span> मान <span class="tok-op">≻</span> <span class="tok-ty">मैं</span>.उच्च {
+            <span class="tok-ty">मैं</span>.सीमित_गिनती <span class="tok-op">↑</span>
+            <span class="tok-kw">लौटाओ</span> <span class="tok-ty">मैं</span>.उच्च
         }
         <span class="tok-kw">लौटाओ</span> मान
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">परीक्षणसमूह</span> <span class="tok-str">&quot;परिधि और सूची विधियाँ&quot;</span> {
-    <span class="tok-kw">परीक्षण</span> <span class="tok-str">&quot;मानों को सीमित करता है और सीमा से बाहर प्रविष्टियाँ गिनता है&quot;</span> {
-        <span class="tok-kw">परिवर्तनीय</span> परिधि दायरा <span class="tok-op">←</span> परिधि { न्यून <span class="tok-op">←</span> <span class="tok-num">0</span>, उच्च <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">परीक्षणसमूह</span> <span class="tok-str">"परिधि और सूची विधियाँ"</span> {
+    <span class="tok-kw">परीक्षण</span> <span class="tok-str">"मानों को सीमित करता है और सीमा से बाहर प्रविष्टियाँ गिनता है"</span> {
+        <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">परिधि</span> दायरा <span class="tok-op">←</span> <span class="tok-ty">परिधि</span> { न्यून <span class="tok-op">←</span> <span class="tok-num">0</span>, उच्च <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">पुष्टि</span> दायरा.सीमित_करो(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">पुष्टि</span> दायरा.सीमित_करो(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">पुष्टि</span> दायरा.सीमित_करो(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">पुष्टि</span> दायरा.सीमित_करो(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">पुष्टि</span> दायरा.सीमित_गिनती <span class="tok-op">≡</span> <span class="tok-num">2</span>
         दायरा.सीमित_गिनती <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">पुष्टि</span> दायरा.सीमित_गिनती <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">परीक्षण</span> <span class="tok-str">&quot;परिवर्तनीय सूची को क्रमबद्ध कर योग निकालता है&quot;</span> {
-        <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">सूची</span>&lt;<span class="tok-ty">u32</span>&gt; अंक <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">परीक्षण</span> <span class="tok-str">"परिवर्तनीय सूची को क्रमबद्ध कर योग निकालता है"</span> {
+        <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> अंक <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         अंक.पीछे_जोड़ो(<span class="tok-num">1</span>)
         <span class="tok-kw">पुष्टि</span> अंक.लंबाई() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">पुष्टि</span> अंक.क्रमबद्ध().योग() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">पुष्टि</span> अंक.क्रमबद्ध().<span class="tok-kw">योग</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 उत्तीर्ण</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 $\operatorname{दुगुना}(n) = n + n$ की गणना करता है और $2n$ के साथ तुल्यता सिद्ध करता है।
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
 <span class="tok-kw">फलन</span> दुगुना(<span class="tok-ty">i32</span> मान) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">लौटाओ</span> मान + मान
+    <span class="tok-kw">लौटाओ</span> मान <span class="tok-op">+</span> मान
 }
 
 <span class="tok-kw">आरंभ</span> {
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(दुगुना(<span class="tok-num">21</span>))
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(दुगुना(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">परीक्षणसमूह</span> <span class="tok-str">&quot;दुगुना&quot;</span> {
-    <span class="tok-kw">परीक्षण</span> <span class="tok-str">&quot;पूर्णांक को दुगुना करता है&quot;</span> {
+<span class="tok-kw">परीक्षणसमूह</span> <span class="tok-str">"दुगुना"</span> {
+    <span class="tok-kw">परीक्षण</span> <span class="tok-str">"पूर्णांक को दुगुना करता है"</span> {
         <span class="tok-kw">पुष्टि</span> दुगुना(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ $\operatorname{दुगुना}(n) = n + n$ की गणना करता 
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn दुगुना ((मान i32)) i32 (return (+ मान मान))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> दुगुना ((<span class="tok-kw">मान</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> मान मान))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn दुगुना (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> दुगुना (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;दुगुना&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"दुगुना"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> दुगुना (मान : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   मान + मान
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> दुगुना_दो_गुना (मान : <span class="tok-ty">Int</span>) : दुगुना मान = <span class="tok-num">2</span> * मान := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> दुगुना_दो_गुना (मान : <span class="tok-ty">Int</span>) : दुगुना मान = 2 * मान := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> दुगुना
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ $\operatorname{दुगुना}(n) = n + n$ की गणना करता 
           <span class="code-caption">$ faber run 04-math.fab → यूलर=सत्य · त्रिकोण=सत्य · कर्ण=5.0 · घनमूल=3.0 · ∑क²=55 · 5!=120 · ∀=सत्य · ∃=सत्य</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
 <span class="tok-kw">आरंभ</span> {
     <span class="tok-cm"># सटीक π, सम्मिश्र `ⅈ` के साथ यूलर सर्वसमिका, उपसर्ग त्रिकोणमिति और सन्निकट समानता `≈`।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">cf64</span> यूलर <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">cf64</span> यूलर <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> यूलर_सही <span class="tok-op">←</span> यूलर.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> त्रिकोण_सही <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> त्रिकोण_सही <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># मूल (`√`, `∛`), वास्तविक भाग (`÷`), इनफ़िक्स क्लैंप (`⊔` अधिकतम, `⊓` न्यूनतम),</span>
     <span class="tok-cm"># और राउंडिंग कोष्ठक (`⌊x⌋` फ़्लोर, `⌈x⌉` सील, `⌊x⌉` निकटतम सम)।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> कर्ण <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> कर्ण <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> घनमूल <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> अर्ध <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> सीमित <span class="tok-op">←</span> अर्ध <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
 
     <span class="tok-cm"># गणितीय रिडक्शन चिह्न: योगफल (`∑`), गुणनफल (`∏`),</span>
     <span class="tok-cm"># सार्वत्रिक क्वांटिफ़ायर (`∀`) और अस्तित्वगत क्वांटिफ़ायर (`∃`)।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">u32</span> वर्ग_योग <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क * क
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">u32</span> वर्ग_योग <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क <span class="tok-op">*</span> क
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u32</span> क्रमगुणित5 <span class="tok-op">←</span> <span class="tok-kw">समेटो</span> <span class="tok-kw">द्वारा</span> <span class="tok-kw">गुणनफल</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> सभी_धन <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क * क <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> सोलह_मौजूद <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क * क <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> सभी_धन <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क <span class="tok-op">*</span> क <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> सोलह_मौजूद <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">सेवन</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">बैठा</span> क <span class="tok-op">∴</span> क <span class="tok-op">*</span> क <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># रैखिक बीजगणित (`⋅` गुणन, `⊺` परिवर्त, `⊙` हैडामार्ड), समेकित तुलना (`⊑`),</span>
     <span class="tok-cm"># श्रेणी सदस्यता (`∈`) और श्रेणी समावेश (`⊂`)।</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] ग्राम <span class="tok-op">←</span> मैट्रिक्स <span class="tok-op">⋅</span> मैट्रिक्स <span class="tok-op">⊺</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] वर्गफल <span class="tok-op">←</span> मैट्रिक्स <span class="tok-op">⊙</span> मैट्रिक्स
     <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> जालक <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> ग्राम <span class="tok-kw">और</span> वर्गफल <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> कुल_योग <span class="tok-op">←</span> निचला + ऊपरी + निकटतम
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">i32</span> कुल_योग <span class="tok-op">←</span> निचला <span class="tok-op">+</span> ऊपरी <span class="tok-op">+</span> निकटतम
     <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> सीमा_में <span class="tok-op">←</span> कुल_योग <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">और</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;यूलर=§ · त्रिकोण=§ · कर्ण=§ · घनमूल=§ · सीमित=§ · ∑क²=§ · 5!=§ · ∀=§ · ∃=§ · जालक=§ · श्रेणी=§\n&quot;</span>(यूलर_सही, त्रिकोण_सही, कर्ण, घनमूल, सीमित, वर्ग_योग, क्रमगुणित5, सभी_धन, सोलह_मौजूद, जालक, सीमा_में)
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"यूलर=§ · त्रिकोण=§ · कर्ण=§ · घनमूल=§ · सीमित=§ · ∑क²=§ · 5!=§ · ∀=§ · ∃=§ · जालक=§ · श्रेणी=§\n"</span>(यूलर_सही, त्रिकोण_सही, कर्ण, घनमूल, सीमित, वर्ग_योग, क्रमगुणित5, सभी_धन, सोलह_मौजूद, जालक, सीमा_में)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
           <span class="code-caption">$ faber run 05-numerics.fab → सीमित=100 · अर्ध_खुला=99 · लिपटा=74 · प्रायिकता=1.0 · अऋणात्मक=0.0 · आईईईई=सत्य</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
 <span class="tok-kw">आरंभ</span> {
     <span class="tok-cm"># सटीक मध्यवर्ती अंकगणित: ओवरफ़्लो नीतियाँ गंतव्य संग्रहण पर केवल एक बार लागू होती हैं।</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u8</span> बायाँ <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u8</span> दायाँ <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; सीमित <span class="tok-op">←</span> बायाँ + दायाँ
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; अर्ध_खुला <span class="tok-op">←</span> बायाँ + दायाँ
-    <span class="tok-kw">बैठा</span> <span class="tok-kw">मॉड्यूल</span>&lt;<span class="tok-ty">u8</span>&gt; लिपटा <span class="tok-op">←</span> बायाँ + दायाँ + <span class="tok-num">200</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">सटीक</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; जाँचा <span class="tok-op">↤</span> बायाँ + दायाँ <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> सीमित <span class="tok-op">←</span> बायाँ <span class="tok-op">+</span> दायाँ
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> अर्ध_खुला <span class="tok-op">←</span> बायाँ <span class="tok-op">+</span> दायाँ
+    <span class="tok-kw">बैठा</span> <span class="tok-kw">मॉड्यूल</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> लिपटा <span class="tok-op">←</span> बायाँ <span class="tok-op">+</span> दायाँ <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">सटीक</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> जाँचा <span class="tok-op">↤</span> बायाँ <span class="tok-op">+</span> दायाँ <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># श्रेणीबद्ध फ़्लोट [lo, hi] में सीमित होते हैं (`0.0 … ∞` सहित) और ∞ / NaN का वर्गीकरण करते हैं।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; प्रायिकता <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; अऋणात्मक <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> प्रायिकता <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> अऋणात्मक <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> इकाई <span class="tok-op">←</span> प्रायिकता
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> धन_अनंत <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f64</span> असंख्या <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">तार्किक</span> आईईईई <span class="tok-op">←</span> इकाई.परिमित() <span class="tok-kw">और</span> धन_अनंत.अनंत() <span class="tok-kw">और</span> असंख्या.nan()
 
     <span class="tok-cm"># ऐच्छिक असीमित पूर्णांक `inf` (कोई मौन ओवरफ़्लो नहीं); `↦` + `⊥` से वापस संकीर्ण करें।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">inf</span> विशाल <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">inf</span> विशाल <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u64</span> संकीर्ण <span class="tok-op">←</span> विशाल <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;सीमित=§ · अर्ध_खुला=§ · लिपटा=§ · जाँचा=§ · प्रायिकता=§ · अऋणात्मक=§ · आईईईई=§ · विशाल=§ · संकीर्ण=§\n&quot;</span>(सीमित, अर्ध_खुला, लिपटा, जाँचा, प्रायिकता, अऋणात्मक, आईईईई, विशाल, संकीर्ण)
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"सीमित=§ · अर्ध_खुला=§ · लिपटा=§ · जाँचा=§ · प्रायिकता=§ · अऋणात्मक=§ · आईईईई=§ · विशाल=§ · संकीर्ण=§\n"</span>(सीमित, अर्ध_खुला, लिपटा, जाँचा, प्रायिकता, अऋणात्मक, आईईईई, विशाल, संकीर्ण)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → सक्रियण = [0.0, 0.5, 5.0, 0.0] · ऊर्जा = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
 <span class="tok-cm"># `tf32[4]`, `टेंसर&lt;f32, [4]&gt;` का संक्षिप्त रूप है — 4 तत्वों का float32 टेंसर।</span>
 <span class="tok-cm"># यह कर्नेल समानांतर लेनों में `max(गुणक * निवेश[i] + पक्षपात[i], 0)` की गणना करता है,</span>
 <span class="tok-cm"># और एक ही सोर्स से CPU थ्रेड, Apple Metal या NVIDIA CUDA को लक्षित करता है।</span>
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
 <span class="tok-kw">कर्नेल</span> अफ़ाइन_रेलू(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] निवेश, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] पक्षपात, <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] निर्गम_मान, <span class="tok-ty">f32</span> गुणक) <span class="tok-op">→</span> <span class="tok-ty">रिक्त</span> {
     <span class="tok-kw">दोहराओ</span> <span class="tok-kw">सेवन</span> निवेश <span class="tok-kw">पर</span> [सूचकांक] <span class="tok-kw">धागा</span> lane <span class="tok-kw">बैठा</span> तत्व {
-        <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> रैखिक <span class="tok-op">←</span> गुणक * तत्व + पक्षपात[सूचकांक]
+        <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> रैखिक <span class="tok-op">←</span> गुणक <span class="tok-op">*</span> तत्व <span class="tok-op">+</span> पक्षपात[सूचकांक]
         निर्गम_मान[सूचकांक] <span class="tok-op">←</span> <span class="tok-kw">जब</span> रैखिक <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">अतः</span> रैखिक <span class="tok-kw">अन्यथा</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `शुद्ध स्थैतिक` बिना किसी दुष्प्रभाव और शून्य हीप आवंटन की गारंटी देता है।</span>
 <span class="tok-cm"># क्लोज़र डिफ़ॉल्ट रूप से नॉन-कैप्चरिंग हैं; `∑` सीधे टेंसर को समेटता है।</span>
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
 <span class="tok-kw">फलन</span> एल2_ऊर्जा(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] मान_सूची) <span class="tok-kw">शुद्ध</span> <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">बैठा</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">शुद्ध</span> <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> वर्ग_फलन <span class="tok-op">←</span> <span class="tok-kw">फलन</span> (<span class="tok-ty">f32</span> मान) <span class="tok-kw">शुद्ध</span> <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> मान * मान
-    <span class="tok-kw">लौटाओ</span> <span class="tok-op">∑</span> <span class="tok-kw">सेवन</span> मान_सूची <span class="tok-kw">बैठा</span> मान <span class="tok-op">∴</span> वर्ग_फलन(मान)
+    <span class="tok-kw">बैठा</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">शुद्ध</span> <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> वर्ग_फलन <span class="tok-op">←</span> <span class="tok-kw">फलन</span> (<span class="tok-ty">f32</span> मान) <span class="tok-kw">शुद्ध</span> <span class="tok-kw">स्थैतिक</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> मान <span class="tok-op">*</span> मान
+    <span class="tok-kw">लौटाओ</span> <span class="tok-op">∑</span> <span class="tok-kw">सेवन</span> मान_सूची <span class="tok-kw">बैठा</span> <span class="tok-ty">मान</span> <span class="tok-op">∴</span> वर्ग_फलन(<span class="tok-ty">मान</span>)
 }
 
 <span class="tok-kw">आरंभ</span> {
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] निवेश <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] पक्षपात <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] निवेश <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] पक्षपात <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] निर्गम_मान <span class="tok-op">←</span> <span class="tok-kw">खाली</span>
     अफ़ाइन_रेलू(निवेश, पक्षपात, <span class="tok-kw">परिवर्तनीय</span> निर्गम_मान, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> ऊर्जा <span class="tok-op">←</span> एल2_ऊर्जा(निर्गम_मान)
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;सक्रियण = § · ऊर्जा = §\n&quot;</span>(निर्गम_मान.flatten(), ऊर्जा)
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"सक्रियण = § · ऊर्जा = §\n"</span>(निर्गम_मान.flatten(), ऊर्जा)
 }</code></pre>
         </div>
       </div>
@@ -494,45 +494,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
             <span class="code-caption">$ faber run 07-graphics.fab (triga सहित) → सम्मुख = [1.0, 1.0, 1.0, 1.0] · विमुख = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` और `@ Position`, `@faberlang/triga:shader` के लाइब्रेरी अनुबंध हैं:</span>
 <span class="tok-cm"># `faber emit -t wgsl-text` दोनों चरणों को WGSL में बदलता है,</span>
 <span class="tok-cm"># जबकि `आरंभ` वही फ़्रैगमेंट चरण सीधे होस्ट CPU पर चलाता है।</span>
 <span class="tok-kw">वर्ग</span> प्रकाशित_शीर्ष {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] क्लिप
     <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] अभिलंब
     <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] रंग
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
 <span class="tok-kw">फलन</span> शीर्ष_चरण(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] अवस्थिति, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] अभिलंब, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] रंग) <span class="tok-op">→</span> प्रकाशित_शीर्ष {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] क्लिप <span class="tok-op">↤</span> [अवस्थिति[<span class="tok-num">0</span>], अवस्थिति[<span class="tok-num">1</span>], अवस्थिति[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
     <span class="tok-kw">लौटाओ</span> प्रकाशित_शीर्ष { क्लिप <span class="tok-op">←</span> क्लिप, अभिलंब <span class="tok-op">←</span> अभिलंब, रंग <span class="tok-op">←</span> रंग }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">सार्वजनिक</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">सार्वजनिक</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">फलन</span> लैम्बर्ट_खंड(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] अभिलंब, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] रंग) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] प्रकाश <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># `⋅` अंतर्निहित सदिश डॉट उत्पाद है; विसरित प्रकाश को [0, 1] में सीमित करें।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> विसरित <span class="tok-op">←</span> (अभिलंब <span class="tok-op">⋅</span> प्रकाश).अधिकतम(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> दीप्ति <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * विसरित
-    <span class="tok-kw">लौटाओ</span> [रंग[<span class="tok-num">0</span>] * दीप्ति, रंग[<span class="tok-num">1</span>] * दीप्ति, रंग[<span class="tok-num">2</span>] * दीप्ति, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">सदिश</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> विसरित <span class="tok-op">←</span> (अभिलंब <span class="tok-op">⋅</span> प्रकाश).<span class="tok-kw">अधिकतम</span>(<span class="tok-num">0.0</span>)
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">f32</span> दीप्ति <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> विसरित
+    <span class="tok-kw">लौटाओ</span> [रंग[<span class="tok-num">0</span>] <span class="tok-op">*</span> दीप्ति, रंग[<span class="tok-num">1</span>] <span class="tok-op">*</span> दीप्ति, रंग[<span class="tok-num">2</span>] <span class="tok-op">*</span> दीप्ति, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">सदिश</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">आरंभ</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] श्वेत <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] सम्मुख <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] विमुख <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;सम्मुख = § · विमुख = §\n&quot;</span>(लैम्बर्ट_खंड(सम्मुख, श्वेत), लैम्बर्ट_खंड(विमुख, श्वेत))
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] विमुख <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"सम्मुख = § · विमुख = §\n"</span>(लैम्बर्ट_खंड(सम्मुख, श्वेत), लैम्बर्ट_खंड(विमुख, श्वेत))
 }</code></pre>
         </div>
       </div>
@@ -549,44 +549,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
             <span class="code-caption">$ faber check 08-web.fab (cloudflare + pagina सहित) → WebAssembly वर्कर</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">बैठा</span> जेसन
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">बैठा</span> क्लाउडफ्लेयर
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">बैठा</span> पृष्ठिका
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">बैठा</span> जेसन
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">बैठा</span> क्लाउडफ्लेयर
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">बैठा</span> पृष्ठिका
 
 <span class="tok-cm"># `@ json` टाइप्ड JSON एनकोड/डिकोड बनाता है; फ़ील्ड एनोटेशन वायर नाम मैप करते हैं।</span>
-<span class="tok-op">@</span> <span class="tok-ty">json</span>
+<span class="tok-kw">@</span> <span class="tok-kw">json</span>
 <span class="tok-kw">वर्ग</span> टिप्पणी_भार {
-    <span class="tok-op">@</span> <span class="tok-ty">json</span> { <span class="tok-kw">नाम</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+    <span class="tok-kw">@</span> <span class="tok-kw">json</span> { <span class="tok-kw">नाम</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">पाठ</span> शीर्षक
 }
 
 <span class="tok-kw">फलन</span> कार्ड_रेंडर(<span class="tok-ty">पाठ</span> शीर्षक) <span class="tok-op">→</span> <span class="tok-ty">पाठ</span> {
     <span class="tok-cm"># `पृष्ठिका` टाइप्ड HTML ट्री बनाता है और टेक्स्ट को सुरक्षित रूप से एस्केप करता है।</span>
-    <span class="tok-kw">बैठा</span> पृष्ठिका.View मुख्य_भाग <span class="tok-op">←</span> पृष्ठिका.node(<span class="tok-str">&quot;article&quot;</span>, [पृष्ठिका.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [पृष्ठिका.node(<span class="tok-str">&quot;h1&quot;</span>, [], [पृष्ठिका.text_view(शीर्षक)])])
-    <span class="tok-kw">बैठा</span> पृष्ठिका.Document दस्तावेज़ <span class="tok-op">←</span> पृष्ठिका.document(<span class="tok-str">&quot;hi&quot;</span>, [], [], [मुख्य_भाग])
-    <span class="tok-kw">लौटाओ</span> पृष्ठिका.html_document(दस्तावेज़) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">बैठा</span> पृष्ठिका.View मुख्य_भाग <span class="tok-op">←</span> पृष्ठिका.node(<span class="tok-str">"article"</span>, [पृष्ठिका.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [पृष्ठिका.node(<span class="tok-str">"h1"</span>, [], [पृष्ठिका.text_view(शीर्षक)])])
+    <span class="tok-kw">बैठा</span> पृष्ठिका.Document दस्तावेज़ <span class="tok-op">←</span> पृष्ठिका.document(<span class="tok-str">"hi"</span>, [], [], [मुख्य_भाग])
+    <span class="tok-kw">लौटाओ</span> पृष्ठिका.html_document(दस्तावेज़) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `उत्तर` सीधे WebAssembly में कंपाइल होने वाला Cloudflare Worker रूट हैंडलर घोषित करता है।</span>
-<span class="tok-kw">उत्तर</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">पाठ</span> कच्चा_पथ) <span class="tok-op">→</span> <span class="tok-ty">रिक्त</span> {
+<span class="tok-kw">उत्तर</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">पाठ</span> कच्चा_पथ) <span class="tok-op">→</span> <span class="tok-ty">रिक्त</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> मार्ग <span class="tok-op">←</span> <span class="tok-kw">जब</span> कच्चा_पथ.लंबाई() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> कच्चा_पथ <span class="tok-kw">अन्यथा</span> क्लाउडफ्लेयर.req_path()
 
-    <span class="tok-kw">यदि</span> क्लाउडफ्लेयर.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">और</span> मार्ग <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">यदि</span> क्लाउडफ्लेयर.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">और</span> मार्ग <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">करो</span> {
-            <span class="tok-kw">बैठा</span> <span class="tok-ty">json</span> विश्लेषित <span class="tok-op">←</span> जेसन.parse(क्लाउडफ्लेयर.req_body())
+            <span class="tok-kw">बैठा</span> <span class="tok-kw">json</span> विश्लेषित <span class="tok-op">←</span> जेसन.parse(क्लाउडफ्लेयर.req_body())
             <span class="tok-kw">बैठा</span> टिप्पणी_भार टिप्पणी <span class="tok-op">←</span> विश्लेषित <span class="tok-op">↦</span> टिप्पणी_भार
             क्लाउडफ्लेयर.respond_html(<span class="tok-num">200</span>, कार्ड_रेंडर(टिप्पणी.शीर्षक))
         }
         <span class="tok-kw">पकड़ो</span> चूक {
-            क्लाउडफ्लेयर.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+            क्लाउडफ्लेयर.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">लौटाओ</span>
     }
 
-    क्लाउडफ्लेयर.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;नहीं मिला: §&quot;</span>(मार्ग))
+    क्लाउडफ्लेयर.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"नहीं मिला: §"</span>(मार्ग))
 }
 
 <span class="tok-kw">आरंभ</span> {
@@ -606,37 +606,37 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
             <span class="code-caption">$ faber run 09-systems.fab → जादुई=64001 · ध्वज=0000000f · प्राथ=255 · पृष्ठ0=सत्य · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">बैठा</span> क्रिप्टो
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">बैठा</span> क्रिप्टो
 
-<span class="tok-kw">वर्ग</span> फ़्रेम_शीर्ष {
+<span class="tok-kw">वर्ग</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u16</span> जादुई
     <span class="tok-kw">बैठा</span> <span class="tok-kw">शब्द</span>[<span class="tok-num">1</span>] ध्वज
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">u8</span>&gt; प्राथमिकता
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> प्राथमिकता
 }
 
 <span class="tok-cm"># बिग-एंडियन बाइनरी हेडर पार्स करें: `द्वारा be` नेटवर्क बाइट क्रम डिकोड करता है,</span>
 <span class="tok-cm"># `शब्द[1]` में 32 रॉ फ़्लैग बिट रहते हैं और `संतृप्त&lt;u8&gt;` संग्रहण पर ओवरफ़्लो सीमित करता है।</span>
-<span class="tok-kw">फलन</span> शीर्ष_पार्स(<span class="tok-ty">सूची</span>&lt;<span class="tok-ty">b8</span>&gt; फ़्रेम) <span class="tok-op">→</span> फ़्रेम_शीर्ष <span class="tok-op">⇥</span> <span class="tok-ty">पाठ</span> {
-    <span class="tok-kw">यदि</span> फ़्रेम.लंबाई() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">अतः</span> <span class="tok-kw">इधरफेंको</span> <span class="tok-str">&quot;अधूरा फ़्रेम&quot;</span>
+<span class="tok-kw">फलन</span> शीर्ष_पार्स(<span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> फ़्रेम) <span class="tok-op">→</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> <span class="tok-op">⇥</span> <span class="tok-ty">पाठ</span> {
+    <span class="tok-kw">यदि</span> फ़्रेम.लंबाई() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">अतः</span> <span class="tok-kw">इधरफेंको</span> <span class="tok-str">"अधूरा फ़्रेम"</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u16</span> जादुई <span class="tok-op">←</span> फ़्रेम.टुकड़ा(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">द्वारा</span> <span class="tok-kw">be</span>
     <span class="tok-kw">बैठा</span> <span class="tok-kw">शब्द</span>[<span class="tok-num">1</span>] ध्वज <span class="tok-op">←</span> (फ़्रेम.टुकड़ा(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">द्वारा</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span>&lt;<span class="tok-ty">u8</span>&gt; प्राथमिकता <span class="tok-op">↤</span> (फ़्रेम[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">लौटाओ</span> फ़्रेम_शीर्ष { जादुई <span class="tok-op">←</span> जादुई, ध्वज <span class="tok-op">←</span> ध्वज, प्राथमिकता <span class="tok-op">←</span> प्राथमिकता }
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">संतृप्त</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> प्राथमिकता <span class="tok-op">↤</span> (फ़्रेम[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">लौटाओ</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> { जादुई <span class="tok-op">←</span> जादुई, ध्वज <span class="tok-op">←</span> ध्वज, प्राथमिकता <span class="tok-op">←</span> प्राथमिकता }
 }
 
 <span class="tok-cm"># टाइप्ड संवाद रूट: कॉलर रॉ बाइट भेजते हैं और स्वरूपित सारांश प्राप्त करते हैं।</span>
-<span class="tok-kw">उत्तर</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">सूची</span>&lt;<span class="tok-ty">b8</span>&gt; कच्चे_बाइट) <span class="tok-op">→</span> <span class="tok-ty">पाठ</span> {
-    <span class="tok-kw">बैठा</span> फ़्रेम_शीर्ष शीर्षक <span class="tok-op">←</span> शीर्ष_पार्स(कच्चे_बाइट) <span class="tok-op">⊥</span> फ़्रेम_शीर्ष { जादुई <span class="tok-op">←</span> <span class="tok-num">0</span>, ध्वज <span class="tok-op">←</span> <span class="tok-num">0</span>, प्राथमिकता <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">लौटाओ</span> <span class="tok-str">&quot;जादुई=§ · ध्वज=§ · प्राथ=§&quot;</span>(शीर्षक.जादुई, शीर्षक.ध्वज <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">द्वारा</span> <span class="tok-kw">hex</span>, शीर्षक.प्राथमिकता)
+<span class="tok-kw">उत्तर</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> कच्चे_बाइट) <span class="tok-op">→</span> <span class="tok-ty">पाठ</span> {
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> शीर्षक <span class="tok-op">←</span> शीर्ष_पार्स(कच्चे_बाइट) <span class="tok-op">⊥</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> { जादुई <span class="tok-op">←</span> <span class="tok-num">0</span>, ध्वज <span class="tok-op">←</span> <span class="tok-num">0</span>, प्राथमिकता <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">लौटाओ</span> <span class="tok-str">"जादुई=§ · ध्वज=§ · प्राथ=§"</span>(शीर्षक.जादुई, शीर्षक.ध्वज <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">द्वारा</span> <span class="tok-kw">hex</span>, शीर्षक.प्राथमिकता)
 }
 
 <span class="tok-kw">आरंभ</span> {
     <span class="tok-cm"># 4 KiB पेज-संरेखित बफ़र आवंटित करें (`पृष्ठ[1]` = `शब्द[32]` के 32 ब्लॉक)।</span>
-    <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">सूची</span>&lt;<span class="tok-kw">शब्द</span>[<span class="tok-num">32</span>]&gt; ब्लॉक <span class="tok-op">←</span> []
+    <span class="tok-kw">परिवर्तनीय</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-kw">शब्द</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> ब्लॉक <span class="tok-op">←</span> []
     <span class="tok-kw">दोहराओ</span> <span class="tok-kw">पहले</span> <span class="tok-num">32</span> {
         ब्लॉक.पीछे_जोड़ो(<span class="tok-num">0</span>)
     }
@@ -644,12 +644,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">b32</span> पहला_शब्द <span class="tok-op">←</span> पन्ना[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># 7-बाइट बिग-एंडियन फ़्रेम: जादुई 0xFA01, ध्वज 0x0000000F, प्राथमिकता 100 (+ 200 → 255)।</span>
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span>&lt;<span class="tok-ty">b8</span>&gt; तार_डेटा <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">चैनल</span>&lt;<span class="tok-ty">सूची</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">पाठ</span>&gt; संपर्क <span class="tok-op">←</span> <span class="tok-kw">सेवा</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (तार_डेटा)
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> तार_डेटा <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">चैनल</span><span class="tok-op">&lt;</span><span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">पाठ</span><span class="tok-op">&gt;</span> संपर्क <span class="tok-op">←</span> <span class="tok-kw">सेवा</span> <span class="tok-str">'@demo/frame:inspect'</span> (तार_डेटा)
     <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> सारांश <span class="tok-op">←</span> संपर्क <span class="tok-op">↦</span> <span class="tok-ty">पाठ</span>
 
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span>&lt;<span class="tok-ty">b8</span>&gt; हैश <span class="tok-op">←</span> क्रिप्टो.digest&lt;<span class="tok-kw">द्वारा</span> sha256&gt;(तार_डेटा) <span class="tok-op">⊥</span> []
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · पृष्ठ0=§ · sha256=§B\n&quot;</span>(सारांश, पहला_शब्द <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, हैश.लंबाई())
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> हैश <span class="tok-op">←</span> क्रिप्टो.digest<span class="tok-op">&lt;</span><span class="tok-kw">द्वारा</span> sha256<span class="tok-op">&gt;</span>(तार_डेटा) <span class="tok-op">⊥</span> []
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · पृष्ठ0=§ · sha256=§B\n"</span>(सारांश, पहला_शब्द <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, हैश.लंबाई())
 }</code></pre>
         </div>
       </div>
@@ -666,24 +666,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
             <span class="code-caption">$ faber run 10-cli.fab -- -s -g Namaste Ada → NAMASTE, ADA! · --help स्वतः निर्मित</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;hi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">बैठा</span> कंसोल
+<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
 
 <span class="tok-cm"># कंपाइलर-जाँचे गए CLI एनोटेशन आर्ग्युमेंट पार्सिंग, `--help` और `--version` स्वतः बनाते हैं।</span>
 <span class="tok-cm"># `आरंभ तर्क आदेश_मान` टाइप्ड अभिलेख बाँधता है जिसके फ़ील्ड हर `binding` नाम से मेल खाते हैं।</span>
-<span class="tok-op">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">नाम</span> = <span class="tok-str">&quot;salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">संस्करण</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">विवरण</span> <span class="tok-str">&quot;Faber में घोषणात्मक, कंपाइलर-जाँचा गया CLI उपकरण&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">विकल्प</span> { <span class="tok-kw">binding</span> = बड़े_में, <span class="tok-kw">संक्षिप्त</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">विस्तृत</span> = <span class="tok-str">&quot;shout&quot;</span>, <span class="tok-ty">प्रकार</span> = <span class="tok-ty">तार्किक</span>, <span class="tok-kw">विवरण</span> = <span class="tok-str">&quot;बड़े अक्षरों में प्रिंट करें&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">विकल्प</span> { <span class="tok-kw">binding</span> = अभिवादन, <span class="tok-kw">संक्षिप्त</span> = <span class="tok-str">&quot;g&quot;</span>, <span class="tok-kw">विस्तृत</span> = <span class="tok-str">&quot;greeting&quot;</span>, <span class="tok-ty">प्रकार</span> = <span class="tok-ty">पाठ</span>, <span class="tok-kw">विवरण</span> = <span class="tok-str">&quot;अभिवादन शब्द&quot;</span>, <span class="tok-kw">डिफ़ॉल्ट</span> = <span class="tok-str">&quot;नमस्ते&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">ऑपरेंड</span> { <span class="tok-kw">बाकी</span> = <span class="tok-kw">सत्य</span>, <span class="tok-ty">प्रकार</span> = <span class="tok-ty">सूची</span>&lt;<span class="tok-ty">पाठ</span>&gt;, <span class="tok-kw">binding</span> = नाम_सूची, <span class="tok-kw">विवरण</span> = <span class="tok-str">&quot;अभिवादन के लिए नाम&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">नाम</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">संस्करण</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">विवरण</span> <span class="tok-str">"Faber में घोषणात्मक, कंपाइलर-जाँचा गया CLI उपकरण"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">विकल्प</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> बड़े_में, <span class="tok-kw">संक्षिप्त</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">विस्तृत</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">प्रकार</span> <span class="tok-op">=</span> <span class="tok-ty">तार्किक</span>, <span class="tok-kw">विवरण</span> <span class="tok-op">=</span> <span class="tok-str">"बड़े अक्षरों में प्रिंट करें"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">विकल्प</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> अभिवादन, <span class="tok-kw">संक्षिप्त</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">विस्तृत</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">प्रकार</span> <span class="tok-op">=</span> <span class="tok-ty">पाठ</span>, <span class="tok-kw">विवरण</span> <span class="tok-op">=</span> <span class="tok-str">"अभिवादन शब्द"</span>, <span class="tok-kw">डिफ़ॉल्ट</span> <span class="tok-op">=</span> <span class="tok-str">"नमस्ते"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">ऑपरेंड</span> { <span class="tok-kw">बाकी</span> <span class="tok-op">=</span> <span class="tok-kw">सत्य</span>, <span class="tok-kw">प्रकार</span> <span class="tok-op">=</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">पाठ</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> नाम_सूची, <span class="tok-kw">विवरण</span> <span class="tok-op">=</span> <span class="tok-str">"अभिवादन के लिए नाम"</span> }
 <span class="tok-kw">आरंभ</span> <span class="tok-kw">तर्क</span> आदेश_मान {
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span>&lt;<span class="tok-ty">पाठ</span>&gt; लक्ष्य <span class="tok-op">←</span> <span class="tok-kw">जब</span> आदेश_मान.नाम_सूची.लंबाई() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> आदेश_मान.नाम_सूची <span class="tok-kw">अन्यथा</span> [<span class="tok-str">&quot;संसार&quot;</span>]
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">पाठ</span><span class="tok-op">&gt;</span> लक्ष्य <span class="tok-op">←</span> <span class="tok-kw">जब</span> आदेश_मान.नाम_सूची.लंबाई() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> आदेश_मान.नाम_सूची <span class="tok-kw">अन्यथा</span> [<span class="tok-str">"संसार"</span>]
     <span class="tok-kw">दोहराओ</span> <span class="tok-kw">सेवन</span> लक्ष्य <span class="tok-kw">बैठा</span> व्यक्ति {
-        <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> संदेश <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(आदेश_मान.अभिवादन, व्यक्ति)
-        कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">जब</span> आदेश_मान.बड़े_में <span class="tok-kw">अतः</span> संदेश.बड़े_अक्षर() <span class="tok-kw">अन्यथा</span> संदेश)
+        <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> संदेश <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(आदेश_मान.अभिवादन, व्यक्ति)
+        कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">जब</span> आदेश_मान.बड़े_में <span class="tok-kw">अतः</span> संदेश.बड़े_अक्षर() <span class="tok-kw">अन्यथा</span> संदेश)
     }
 }</code></pre>
         </div>

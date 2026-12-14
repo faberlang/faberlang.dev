@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → частное = 5 · запасное = -1 · вниз = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
 <span class="tok-kw">функция</span> разделить(<span class="tok-ty">i32</span> делимое, <span class="tok-ty">i32</span> делитель) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">текст</span> {
-    <span class="tok-kw">если</span> делитель <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> <span class="tok-kw">брось</span> <span class="tok-str">&quot;деление на ноль&quot;</span>
-    <span class="tok-kw">верни</span> делимое / делитель
+    <span class="tok-kw">если</span> делитель <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> <span class="tok-kw">брось</span> <span class="tok-str">"деление на ноль"</span>
+    <span class="tok-kw">верни</span> делимое <span class="tok-op">/</span> делитель
 }
 
 <span class="tok-kw">начало</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> частное <span class="tok-op">←</span> разделить(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> запасное <span class="tok-op">←</span> разделить(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;частное = § · запасное = § · вниз = §\n&quot;</span>(частное, запасное, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> запасное <span class="tok-op">←</span> разделить(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"частное = § · запасное = § · вниз = §\n"</span>(частное, запасное, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
           <span class="code-caption">$ faber test 02-tests.fab → 2 пройдено; 0 провалено</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
-<span class="tok-kw">класс</span> Границы {
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">класс</span> <span class="tok-ty">Границы</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> нижняя
     <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> верхняя
-    <span class="tok-kw">изменяемый</span> <span class="tok-ty">u32</span> обрезано = <span class="tok-num">0</span>
+    <span class="tok-kw">изменяемый</span> <span class="tok-ty">u32</span> обрезано <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">функция</span> ограничить(<span class="tok-ty">i32</span> значение) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">если</span> значение <span class="tok-op">≺</span> <span class="tok-kw">сам</span>.нижняя {
-            <span class="tok-kw">сам</span>.обрезано <span class="tok-op">↑</span>
-            <span class="tok-kw">верни</span> <span class="tok-kw">сам</span>.нижняя
+        <span class="tok-kw">если</span> значение <span class="tok-op">≺</span> <span class="tok-ty">сам</span>.нижняя {
+            <span class="tok-ty">сам</span>.обрезано <span class="tok-op">↑</span>
+            <span class="tok-kw">верни</span> <span class="tok-ty">сам</span>.нижняя
         }
-        <span class="tok-kw">если</span> значение <span class="tok-op">≻</span> <span class="tok-kw">сам</span>.верхняя {
-            <span class="tok-kw">сам</span>.обрезано <span class="tok-op">↑</span>
-            <span class="tok-kw">верни</span> <span class="tok-kw">сам</span>.верхняя
+        <span class="tok-kw">если</span> значение <span class="tok-op">≻</span> <span class="tok-ty">сам</span>.верхняя {
+            <span class="tok-ty">сам</span>.обрезано <span class="tok-op">↑</span>
+            <span class="tok-kw">верни</span> <span class="tok-ty">сам</span>.верхняя
         }
         <span class="tok-kw">верни</span> значение
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">опиши</span> <span class="tok-str">&quot;границы и методы списка&quot;</span> {
-    <span class="tok-kw">тест</span> <span class="tok-str">&quot;ограничивает значения и считает выходы за пределы&quot;</span> {
-        <span class="tok-kw">изменяемый</span> Границы окно <span class="tok-op">←</span> Границы { нижняя <span class="tok-op">←</span> <span class="tok-num">0</span>, верхняя <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">опиши</span> <span class="tok-str">"границы и методы списка"</span> {
+    <span class="tok-kw">тест</span> <span class="tok-str">"ограничивает значения и считает выходы за пределы"</span> {
+        <span class="tok-kw">изменяемый</span> <span class="tok-ty">Границы</span> окно <span class="tok-op">←</span> <span class="tok-ty">Границы</span> { нижняя <span class="tok-op">←</span> <span class="tok-num">0</span>, верхняя <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">утверди</span> окно.ограничить(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">утверди</span> окно.ограничить(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">утверди</span> окно.ограничить(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">утверди</span> окно.ограничить(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">утверди</span> окно.обрезано <span class="tok-op">≡</span> <span class="tok-num">2</span>
         окно.обрезано <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">утверди</span> окно.обрезано <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">тест</span> <span class="tok-str">&quot;сортирует и суммирует изменяемый список&quot;</span> {
-        <span class="tok-kw">изменяемый</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">u32</span>&gt; баллы <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">тест</span> <span class="tok-str">"сортирует и суммирует изменяемый список"</span> {
+        <span class="tok-kw">изменяемый</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> баллы <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         баллы.допиши(<span class="tok-num">1</span>)
         <span class="tok-kw">утверди</span> баллы.длина() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">утверди</span> баллы.отсортированный().сумма() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">утверди</span> баллы.отсортированный().<span class="tok-kw">сумма</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 пройден</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 Вычисляет $\operatorname{удвоить}(n) = n + n$ и доказывает эквивалентность выражению $2n$.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
 <span class="tok-kw">функция</span> удвоить(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">верни</span> n + n
+    <span class="tok-kw">верни</span> n <span class="tok-op">+</span> n
 }
 
 <span class="tok-kw">начало</span> {
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(удвоить(<span class="tok-num">21</span>))
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(удвоить(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">опиши</span> <span class="tok-str">&quot;удвоить&quot;</span> {
-    <span class="tok-kw">тест</span> <span class="tok-str">&quot;удваивает целое число&quot;</span> {
+<span class="tok-kw">опиши</span> <span class="tok-str">"удвоить"</span> {
+    <span class="tok-kw">тест</span> <span class="tok-str">"удваивает целое число"</span> {
         <span class="tok-kw">утверди</span> удвоить(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ SPDX-License-Identifier: MIT
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn удвоить ((n i32)) i32 (return (+ n n))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> удвоить ((<span class="tok-kw">n</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> n n))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn удвоить (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> удвоить (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;удвоить&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"удвоить"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> удвоить (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   n + n
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> удвоить_равно_два_умн (n : <span class="tok-ty">Int</span>) : удвоить n = <span class="tok-num">2</span> * n := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> удвоить_равно_два_умн (n : <span class="tok-ty">Int</span>) : удвоить n = 2 * n := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> удвоить
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ SPDX-License-Identifier: MIT
           <span class="code-caption">$ faber run 04-math.fab → эйлер=истина · триг=истина · гип=5.0 · куб=3.0 · ∑k²=55 · 5!=120 · ∀=истина · ∃=истина</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
 <span class="tok-kw">начало</span> {
     <span class="tok-cm"># Точное π, тождество Эйлера с комплексным `ⅈ`, префиксная тригонометрия и нечёткое равенство `≈`.</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">cf64</span> эйлер <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">cf64</span> эйлер <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> эйлер_верен <span class="tok-op">←</span> эйлер.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> триг_верна <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> триг_верна <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># Корни (`√`, `∛`), истинное деление (`÷`), инфиксное ограничение (`⊔` макс, `⊓` мин),</span>
     <span class="tok-cm"># и скобки округления (`⌊x⌋` вниз, `⌈x⌉` вверх, `⌊x⌉` к ближайшему чётному).</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> гипотенуза <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> гипотенуза <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> куб_корень <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> половина <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> ограничено <span class="tok-op">←</span> половина <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
 
     <span class="tok-cm"># Математические глифы редукций: сумма (`∑`), произведение (`∏`),</span>
     <span class="tok-cm"># квантор всеобщности (`∀`) и квантор существования (`∃`).</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">u32</span> сумма_кв <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к * к
+    <span class="tok-kw">пусть</span> <span class="tok-ty">u32</span> сумма_кв <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к <span class="tok-op">*</span> к
     <span class="tok-kw">пусть</span> <span class="tok-ty">u32</span> факториал5 <span class="tok-op">←</span> <span class="tok-kw">свертка</span> <span class="tok-kw">через</span> <span class="tok-kw">произведение</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> все_полож <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к * к <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> есть_шестнадцать <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к * к <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> все_полож <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к <span class="tok-op">*</span> к <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> есть_шестнадцать <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">из</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">пусть</span> к <span class="tok-op">∴</span> к <span class="tok-op">*</span> к <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># Линейная алгебра (`⋅` матричное произведение, `⊺` транспонирование, `⊙` Адамар),</span>
     <span class="tok-cm"># сравнение решётки (`⊑`), принадлежность (`∈`) и включение диапазонов (`⊂`).</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] грамиан <span class="tok-op">←</span> матрица_а <span class="tok-op">⋅</span> матрица_а <span class="tok-op">⊺</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] квадраты <span class="tok-op">←</span> матрица_а <span class="tok-op">⊙</span> матрица_а
     <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> решётка <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> грамиан <span class="tok-kw">и</span> квадраты <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> всего <span class="tok-op">←</span> пол + потолок + ближайшее
+    <span class="tok-kw">пусть</span> <span class="tok-ty">i32</span> всего <span class="tok-op">←</span> пол <span class="tok-op">+</span> потолок <span class="tok-op">+</span> ближайшее
     <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> в_пределах <span class="tok-op">←</span> всего <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">и</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;эйлер=§ · триг=§ · гип=§ · куб=§ · огр=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · решётка=§ · диап=§\n&quot;</span>(эйлер_верен, триг_верна, гипотенуза, куб_корень, ограничено, сумма_кв, факториал5, все_полож, есть_шестнадцать, решётка, в_пределах)
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"эйлер=§ · триг=§ · гип=§ · куб=§ · огр=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · решётка=§ · диап=§\n"</span>(эйлер_верен, триг_верна, гипотенуза, куб_корень, ограничено, сумма_кв, факториал5, все_полож, есть_шестнадцать, решётка, в_пределах)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
           <span class="code-caption">$ faber run 05-numerics.fab → насыщ=100 · полуоткр=99 · сверн=74 · вер=1.0 · неотр=0.0 · ieee=истина</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
 <span class="tok-kw">начало</span> {
     <span class="tok-cm"># Точная промежуточная арифметика: политики переполнения применяются один раз при записи.</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">u8</span> левое <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">u8</span> правое <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; насыщенное <span class="tok-op">←</span> левое + правое
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; полуоткрытое <span class="tok-op">←</span> левое + правое
-    <span class="tok-kw">пусть</span> <span class="tok-ty">циклический</span>&lt;<span class="tok-ty">u8</span>&gt; свёрнутое <span class="tok-op">←</span> левое + правое + <span class="tok-num">200</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">строгое</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; проверенное <span class="tok-op">↤</span> левое + правое <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> насыщенное <span class="tok-op">←</span> левое <span class="tok-op">+</span> правое
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> полуоткрытое <span class="tok-op">←</span> левое <span class="tok-op">+</span> правое
+    <span class="tok-kw">пусть</span> <span class="tok-kw">циклический</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> свёрнутое <span class="tok-op">←</span> левое <span class="tok-op">+</span> правое <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">строгое</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> проверенное <span class="tok-op">↤</span> левое <span class="tok-op">+</span> правое <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># Вещественные с диапазоном насыщаются в [lo, hi] (включая `0.0 … ∞`) и различают ∞ / NaN.</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; вероятность <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; неотрицательное <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> вероятность <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> неотрицательное <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> единица <span class="tok-op">←</span> вероятность
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> плюс_беск <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">f64</span> не_число <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">булево</span> проверка_чисел <span class="tok-op">←</span> единица.конечное() <span class="tok-kw">и</span> плюс_беск.бесконечное() <span class="tok-kw">и</span> не_число.нечисло()
 
     <span class="tok-cm"># Неограниченное целое `inf` (без скрытого переполнения); сужение обратно через `↦` + `⊥`.</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">inf</span> огромное <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">inf</span> огромное <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">u64</span> суженное <span class="tok-op">←</span> огромное <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;насыщ=§ · полуоткр=§ · сверн=§ · пров=§ · вер=§ · неотр=§ · ieee=§ · огромн=§ · сужен=§\n&quot;</span>(насыщенное, полуоткрытое, свёрнутое, проверенное, вероятность, неотрицательное, проверка_чисел, огромное, суженное)
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"насыщ=§ · полуоткр=§ · сверн=§ · пров=§ · вер=§ · неотр=§ · ieee=§ · огромн=§ · сужен=§\n"</span>(насыщенное, полуоткрытое, свёрнутое, проверенное, вероятность, неотрицательное, проверка_чисел, огромное, суженное)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → активации = [0.0, 0.5, 5.0, 0.0] · энергия = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
 <span class="tok-cm"># `tf32[4]` — сокращение для `tensor&lt;f32, [4]&gt;` (тензор из 4 элементов float32).</span>
 <span class="tok-cm"># Это ядро вычисляет `max(масштаб * вход[i] + смещение[i], 0)` параллельно</span>
 <span class="tok-cm"># на потоках CPU, Apple Metal или NVIDIA CUDA из одного исходника.</span>
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
 <span class="tok-kw">ядро</span> аффинный_релу(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] вход, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] смещение, <span class="tok-kw">изменяемый</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] результат, <span class="tok-ty">f32</span> масштаб) <span class="tok-op">→</span> <span class="tok-ty">пустота</span> {
-    <span class="tok-kw">для</span> <span class="tok-kw">из</span> вход <span class="tok-kw">при</span> [индекс] <span class="tok-kw">поток</span> <span class="tok-kw">lane</span> <span class="tok-kw">пусть</span> элемент {
-        <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> линейное <span class="tok-op">←</span> масштаб * элемент + смещение[индекс]
+    <span class="tok-kw">для</span> <span class="tok-kw">из</span> вход <span class="tok-kw">при</span> [индекс] <span class="tok-kw">поток</span> lane <span class="tok-kw">пусть</span> элемент {
+        <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> линейное <span class="tok-op">←</span> масштаб <span class="tok-op">*</span> элемент <span class="tok-op">+</span> смещение[индекс]
         результат[индекс] <span class="tok-op">←</span> <span class="tok-kw">когда</span> линейное <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">тогда</span> линейное <span class="tok-kw">иначе</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `чистый статический` гарантирует отсутствие побочных эффектов и выделений в куче.</span>
 <span class="tok-cm"># Замыкания по умолчанию не захватывают окружение; `∑` сворачивает тензор напрямую.</span>
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
 <span class="tok-kw">функция</span> энергия_л2(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] значения) <span class="tok-kw">чистый</span> <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">пусть</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">чистый</span> <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> квадрат <span class="tok-op">←</span> <span class="tok-kw">функция</span> (<span class="tok-ty">f32</span> зн) <span class="tok-kw">чистый</span> <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> зн * зн
+    <span class="tok-kw">пусть</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">чистый</span> <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> квадрат <span class="tok-op">←</span> <span class="tok-kw">функция</span> (<span class="tok-ty">f32</span> зн) <span class="tok-kw">чистый</span> <span class="tok-kw">статический</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> зн <span class="tok-op">*</span> зн
     <span class="tok-kw">верни</span> <span class="tok-op">∑</span> <span class="tok-kw">из</span> значения <span class="tok-kw">пусть</span> зн <span class="tok-op">∴</span> квадрат(зн)
 }
 
 <span class="tok-kw">начало</span> {
-    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] вход <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] смещение <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] вход <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">пусть</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] смещение <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">изменяемый</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] результат <span class="tok-op">←</span> <span class="tok-kw">пусто</span>
     аффинный_релу(вход, смещение, <span class="tok-kw">изменяемый</span> результат, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> энергия <span class="tok-op">←</span> энергия_л2(результат)
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;активации = § · энергия = §\n&quot;</span>(результат.flatten(), энергия)
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"активации = § · энергия = §\n"</span>(результат.flatten(), энергия)
 }</code></pre>
         </div>
       </div>
@@ -494,45 +494,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
             <span class="code-caption">$ faber run 07-graphics.fab (с triga) → к_свету = [1.0, 1.0, 1.0, 1.0] · от_света = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` и `@ Position` — библиотечные контракты из `@faberlang/triga:shader`:</span>
 <span class="tok-cm"># `faber emit -t wgsl-text` транслирует обе стадии в WGSL,</span>
 <span class="tok-cm"># а `начало` вызывает тот же фрагментный шейдер напрямую на CPU хоста.</span>
-<span class="tok-kw">класс</span> ОсвещённаяВершина {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+<span class="tok-kw">класс</span> <span class="tok-ty">ОсвещённаяВершина</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">изменяемый</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] отсечение
     <span class="tok-kw">изменяемый</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] нормаль
     <span class="tok-kw">изменяемый</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] цвет
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">функция</span> освещённая_вершина(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] позиция, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] нормаль, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] цвет) <span class="tok-op">→</span> ОсвещённаяВершина {
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">функция</span> освещённая_вершина(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] позиция, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] нормаль, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] цвет) <span class="tok-op">→</span> <span class="tok-ty">ОсвещённаяВершина</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] отсечение <span class="tok-op">↤</span> [позиция[<span class="tok-num">0</span>], позиция[<span class="tok-num">1</span>], позиция[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">верни</span> ОсвещённаяВершина { отсечение <span class="tok-op">←</span> отсечение, нормаль <span class="tok-op">←</span> нормаль, цвет <span class="tok-op">←</span> цвет }
+    <span class="tok-kw">верни</span> <span class="tok-ty">ОсвещённаяВершина</span> { отсечение <span class="tok-op">←</span> отсечение, нормаль <span class="tok-op">←</span> нормаль, цвет <span class="tok-op">←</span> цвет }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">публичный</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">публичный</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">функция</span> фрагмент_ламберта(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] нормаль, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] цвет) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] свет <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># `⋅` — встроенное скалярное произведение векторов; ограничиваем диффузный свет на [0, 1].</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> рассеянный <span class="tok-op">←</span> (нормаль <span class="tok-op">⋅</span> свет).максимум(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> яркость <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * рассеянный
-    <span class="tok-kw">верни</span> [цвет[<span class="tok-num">0</span>] * яркость, цвет[<span class="tok-num">1</span>] * яркость, цвет[<span class="tok-num">2</span>] * яркость, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">вектор</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+    <span class="tok-kw">пусть</span> <span class="tok-ty">f32</span> яркость <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> рассеянный
+    <span class="tok-kw">верни</span> [цвет[<span class="tok-num">0</span>] <span class="tok-op">*</span> яркость, цвет[<span class="tok-num">1</span>] <span class="tok-op">*</span> яркость, цвет[<span class="tok-num">2</span>] <span class="tok-op">*</span> яркость, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">вектор</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">начало</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] белый <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] к_свету <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] от_света <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;к_свету = § · от_света = §\n&quot;</span>(фрагмент_ламберта(к_свету, белый), фрагмент_ламберта(от_света, белый))
+    <span class="tok-kw">пусть</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] от_света <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"к_свету = § · от_света = §\n"</span>(фрагмент_ламберта(к_свету, белый), фрагмент_ламберта(от_света, белый))
 }</code></pre>
         </div>
       </div>
@@ -549,44 +549,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
             <span class="code-caption">$ faber check 08-web.fab (с cloudflare + pagina) → WebAssembly-воркер</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">пусть</span> кодек
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">пусть</span> воркер
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">пусть</span> разметка
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">пусть</span> кодек
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">пусть</span> воркер
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">пусть</span> разметка
 
 <span class="tok-cm"># `@ джейсон` генерирует типизированное кодирование и декодирование JSON; аннотации полей задают сетевые имена.</span>
-<span class="tok-op">@</span> <span class="tok-kw">джейсон</span>
-<span class="tok-kw">класс</span> ЗаметкаЗапрос {
-    <span class="tok-op">@</span> <span class="tok-kw">джейсон</span> { <span class="tok-kw">имя</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">джейсон</span>
+<span class="tok-kw">класс</span> <span class="tok-ty">ЗаметкаЗапрос</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">джейсон</span> { <span class="tok-kw">имя</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">изменяемый</span> <span class="tok-ty">текст</span> заголовок
 }
 
 <span class="tok-kw">функция</span> собрать_карточку(<span class="tok-ty">текст</span> заголовок) <span class="tok-op">→</span> <span class="tok-ty">текст</span> {
     <span class="tok-cm"># `разметка` строит типизированные HTML-деревья и безопасно экранирует текст.</span>
-    <span class="tok-kw">пусть</span> разметка.View тело <span class="tok-op">←</span> разметка.node(<span class="tok-str">&quot;article&quot;</span>, [разметка.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [разметка.node(<span class="tok-str">&quot;h1&quot;</span>, [], [разметка.text_view(заголовок)])])
-    <span class="tok-kw">пусть</span> разметка.Document документ <span class="tok-op">←</span> разметка.document(<span class="tok-str">&quot;ru&quot;</span>, [], [], [тело])
-    <span class="tok-kw">верни</span> разметка.html_document(документ) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">пусть</span> разметка.View тело <span class="tok-op">←</span> разметка.node(<span class="tok-str">"article"</span>, [разметка.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [разметка.node(<span class="tok-str">"h1"</span>, [], [разметка.text_view(заголовок)])])
+    <span class="tok-kw">пусть</span> разметка.Document документ <span class="tok-op">←</span> разметка.document(<span class="tok-str">"ru"</span>, [], [], [тело])
+    <span class="tok-kw">верни</span> разметка.html_document(документ) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `ответ` объявляет обработчик маршрута Cloudflare Worker, компилируемый напрямую в WebAssembly.</span>
-<span class="tok-kw">ответ</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">текст</span> исходный_путь) <span class="tok-op">→</span> <span class="tok-ty">пустота</span> {
+<span class="tok-kw">ответ</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">текст</span> исходный_путь) <span class="tok-op">→</span> <span class="tok-ty">пустота</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> путь <span class="tok-op">←</span> <span class="tok-kw">когда</span> исходный_путь.длина() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> исходный_путь <span class="tok-kw">иначе</span> воркер.req_path()
 
-    <span class="tok-kw">если</span> воркер.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">и</span> путь <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">если</span> воркер.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">и</span> путь <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">делай</span> {
             <span class="tok-kw">пусть</span> <span class="tok-kw">джейсон</span> разобрано <span class="tok-op">←</span> кодек.parse(воркер.req_body())
-            <span class="tok-kw">пусть</span> ЗаметкаЗапрос заметка <span class="tok-op">←</span> разобрано <span class="tok-op">↦</span> ЗаметкаЗапрос
+            <span class="tok-kw">пусть</span> <span class="tok-ty">ЗаметкаЗапрос</span> заметка <span class="tok-op">←</span> разобрано <span class="tok-op">↦</span> <span class="tok-ty">ЗаметкаЗапрос</span>
             воркер.respond_html(<span class="tok-num">200</span>, собрать_карточку(заметка.заголовок))
         }
-        <span class="tok-kw">поймай</span> ошибка {
-            воркер.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+        <span class="tok-kw">поймай</span> <span class="tok-ty">ошибка</span> {
+            воркер.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">верни</span>
     }
 
-    воркер.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;Не найдено: §&quot;</span>(путь))
+    воркер.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"Не найдено: §"</span>(путь))
 }
 
 <span class="tok-kw">начало</span> {
@@ -606,37 +606,37 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
             <span class="code-caption">$ faber run 09-systems.fab → сигнатура=64001 · флаги=0000000f · приор=255 · стр0=истина · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">пусть</span> крипто
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">пусть</span> крипто
 
-<span class="tok-kw">класс</span> ЗаголовокКадра {
+<span class="tok-kw">класс</span> <span class="tok-ty">ЗаголовокКадра</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">u16</span> сигнатура
     <span class="tok-kw">пусть</span> <span class="tok-ty">слова</span>[<span class="tok-num">1</span>] флаги
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">u8</span>&gt; приоритет
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> приоритет
 }
 
 <span class="tok-cm"># Разбор бинарного заголовка big-endian: `через старший` читает сетевой порядок байтов,</span>
 <span class="tok-cm"># `слова[1]` хранит 32 сырых бита флагов, а `насыщаемое&lt;u8&gt;` ограничивает переполнение при записи.</span>
-<span class="tok-kw">функция</span> разобрать_заголовок(<span class="tok-ty">список</span>&lt;<span class="tok-ty">b8</span>&gt; кадр) <span class="tok-op">→</span> ЗаголовокКадра <span class="tok-op">⇥</span> <span class="tok-ty">текст</span> {
-    <span class="tok-kw">если</span> кадр.длина() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">тогда</span> <span class="tok-kw">брось</span> <span class="tok-str">&quot;усечённый кадр&quot;</span>
+<span class="tok-kw">функция</span> разобрать_заголовок(<span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> кадр) <span class="tok-op">→</span> <span class="tok-ty">ЗаголовокКадра</span> <span class="tok-op">⇥</span> <span class="tok-ty">текст</span> {
+    <span class="tok-kw">если</span> кадр.длина() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">тогда</span> <span class="tok-kw">брось</span> <span class="tok-str">"усечённый кадр"</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">u16</span> сигнатура <span class="tok-op">←</span> кадр.срез(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">через</span> <span class="tok-kw">старший</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">слова</span>[<span class="tok-num">1</span>] флаги <span class="tok-op">←</span> (кадр.срез(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">через</span> <span class="tok-kw">старший</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span>&lt;<span class="tok-ty">u8</span>&gt; приоритет <span class="tok-op">↤</span> (кадр[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">верни</span> ЗаголовокКадра { сигнатура <span class="tok-op">←</span> сигнатура, флаги <span class="tok-op">←</span> флаги, приоритет <span class="tok-op">←</span> приоритет }
+    <span class="tok-kw">пусть</span> <span class="tok-ty">насыщаемое</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> приоритет <span class="tok-op">↤</span> (кадр[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">верни</span> <span class="tok-ty">ЗаголовокКадра</span> { сигнатура <span class="tok-op">←</span> сигнатура, флаги <span class="tok-op">←</span> флаги, приоритет <span class="tok-op">←</span> приоритет }
 }
 
 <span class="tok-cm"># Типизированный маршрут диалога: вызывающий отправляет сырые байты и получает форматированную сводку.</span>
-<span class="tok-kw">ответ</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">список</span>&lt;<span class="tok-ty">b8</span>&gt; сырой) <span class="tok-op">→</span> <span class="tok-ty">текст</span> {
-    <span class="tok-kw">пусть</span> ЗаголовокКадра заг <span class="tok-op">←</span> разобрать_заголовок(сырой) <span class="tok-op">⊥</span> ЗаголовокКадра { сигнатура <span class="tok-op">←</span> <span class="tok-num">0</span>, флаги <span class="tok-op">←</span> <span class="tok-num">0</span>, приоритет <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">верни</span> <span class="tok-str">&quot;сигнатура=§ · флаги=§ · приор=§&quot;</span>(заг.сигнатура, заг.флаги <span class="tok-op">↦</span> <span class="tok-ty">аски</span>[<span class="tok-num">8</span>] <span class="tok-kw">через</span> <span class="tok-kw">шестнадцатеричный</span>, заг.приоритет)
+<span class="tok-kw">ответ</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> сырой) <span class="tok-op">→</span> <span class="tok-ty">текст</span> {
+    <span class="tok-kw">пусть</span> <span class="tok-ty">ЗаголовокКадра</span> заг <span class="tok-op">←</span> разобрать_заголовок(сырой) <span class="tok-op">⊥</span> <span class="tok-ty">ЗаголовокКадра</span> { сигнатура <span class="tok-op">←</span> <span class="tok-num">0</span>, флаги <span class="tok-op">←</span> <span class="tok-num">0</span>, приоритет <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">верни</span> <span class="tok-str">"сигнатура=§ · флаги=§ · приор=§"</span>(заг.сигнатура, заг.флаги <span class="tok-op">↦</span> <span class="tok-ty">аски</span>[<span class="tok-num">8</span>] <span class="tok-kw">через</span> <span class="tok-kw">шестнадцатеричный</span>, заг.приоритет)
 }
 
 <span class="tok-kw">начало</span> {
     <span class="tok-cm"># Выделяем выровненный буфер на 4 КиБ (`страницы[1]` = 32 блока из `слова[32]`).</span>
-    <span class="tok-kw">изменяемый</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">слова</span>[<span class="tok-num">32</span>]&gt; блоки <span class="tok-op">←</span> []
+    <span class="tok-kw">изменяемый</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">слова</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> блоки <span class="tok-op">←</span> []
     <span class="tok-kw">для</span> <span class="tok-kw">исключая</span> <span class="tok-num">32</span> {
         блоки.допиши(<span class="tok-num">0</span>)
     }
@@ -644,12 +644,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">b32</span> первое_слово <span class="tok-op">←</span> буфер[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># 7-байтовый кадр big-endian: сигнатура 0xFA01, флаги 0x0000000F, приоритет 100 (+ 200 → 255).</span>
-    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">b8</span>&gt; пакет <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">пусть</span> <span class="tok-ty">канал</span>&lt;<span class="tok-ty">список</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">текст</span>&gt; маршрут <span class="tok-op">←</span> <span class="tok-kw">вызов</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (пакет)
+    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> пакет <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">пусть</span> <span class="tok-ty">канал</span><span class="tok-op">&lt;</span><span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">текст</span><span class="tok-op">&gt;</span> маршрут <span class="tok-op">←</span> <span class="tok-kw">вызов</span> <span class="tok-str">'@demo/frame:inspect'</span> (пакет)
     <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> сводка <span class="tok-op">←</span> маршрут <span class="tok-op">↦</span> <span class="tok-ty">текст</span>
 
-    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">b8</span>&gt; хэш <span class="tok-op">←</span> крипто.digest&lt;<span class="tok-kw">через</span> <span class="tok-kw">sha256</span>&gt;(пакет) <span class="tok-op">⊥</span> []
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · стр0=§ · sha256=§B\n&quot;</span>(сводка, первое_слово <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, хэш.длина())
+    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> хэш <span class="tok-op">←</span> крипто.digest<span class="tok-op">&lt;</span><span class="tok-kw">через</span> sha256<span class="tok-op">&gt;</span>(пакет) <span class="tok-op">⊥</span> []
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · стр0=§ · sha256=§B\n"</span>(сводка, первое_слово <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, хэш.длина())
 }</code></pre>
         </div>
       </div>
@@ -666,24 +666,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
             <span class="code-caption">$ faber run 10-cli.fab -- -г -п Салют Ада → САЛЮТ, АДА! · --help создаётся автоматически</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;ru&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">пусть</span> терминал
+<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
 
 <span class="tok-cm"># Проверяемые компилятором CLI-аннотации генерируют разбор аргументов, `--help` и `--version`.</span>
 <span class="tok-cm"># `начало аргументы ввод` связывает типизированную запись с полями по каждому имени `binding`.</span>
-<span class="tok-op">@</span> <span class="tok-kw">консоль</span> { <span class="tok-kw">имя</span> = <span class="tok-str">&quot;привет&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">версия</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">описание</span> <span class="tok-str">&quot;Декларативная CLI-утилита на Faber с проверкой компилятором&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">опция</span> { <span class="tok-kw">binding</span> = громко, <span class="tok-kw">краткий</span> = <span class="tok-str">&quot;г&quot;</span>, <span class="tok-kw">длинный</span> = <span class="tok-str">&quot;громко&quot;</span>, <span class="tok-ty">тип</span> = <span class="tok-ty">булево</span>, <span class="tok-kw">описание</span> = <span class="tok-str">&quot;Вывести заглавными буквами&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">опция</span> { <span class="tok-kw">binding</span> = приветствие, <span class="tok-kw">краткий</span> = <span class="tok-str">&quot;п&quot;</span>, <span class="tok-kw">длинный</span> = <span class="tok-str">&quot;привет&quot;</span>, <span class="tok-ty">тип</span> = <span class="tok-ty">текст</span>, <span class="tok-kw">описание</span> = <span class="tok-str">&quot;Слово приветствия&quot;</span>, <span class="tok-kw">либо</span> = <span class="tok-str">&quot;Привет&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">операнд</span> { <span class="tok-kw">остаток</span> = <span class="tok-kw">истина</span>, <span class="tok-ty">тип</span> = <span class="tok-ty">список</span>&lt;<span class="tok-ty">текст</span>&gt;, <span class="tok-kw">binding</span> = имена, <span class="tok-kw">описание</span> = <span class="tok-str">&quot;Имена для приветствия&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">консоль</span> { <span class="tok-kw">имя</span> <span class="tok-op">=</span> <span class="tok-str">"привет"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">версия</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">описание</span> <span class="tok-str">"Декларативная CLI-утилита на Faber с проверкой компилятором"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">опция</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> громко, <span class="tok-kw">краткий</span> <span class="tok-op">=</span> <span class="tok-str">"г"</span>, <span class="tok-kw">длинный</span> <span class="tok-op">=</span> <span class="tok-str">"громко"</span>, <span class="tok-kw">тип</span> <span class="tok-op">=</span> <span class="tok-ty">булево</span>, <span class="tok-kw">описание</span> <span class="tok-op">=</span> <span class="tok-str">"Вывести заглавными буквами"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">опция</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> приветствие, <span class="tok-kw">краткий</span> <span class="tok-op">=</span> <span class="tok-str">"п"</span>, <span class="tok-kw">длинный</span> <span class="tok-op">=</span> <span class="tok-str">"привет"</span>, <span class="tok-kw">тип</span> <span class="tok-op">=</span> <span class="tok-ty">текст</span>, <span class="tok-kw">описание</span> <span class="tok-op">=</span> <span class="tok-str">"Слово приветствия"</span>, <span class="tok-kw">либо</span> <span class="tok-op">=</span> <span class="tok-str">"Привет"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">операнд</span> { <span class="tok-kw">остаток</span> <span class="tok-op">=</span> <span class="tok-kw">истина</span>, <span class="tok-kw">тип</span> <span class="tok-op">=</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">текст</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> имена, <span class="tok-kw">описание</span> <span class="tok-op">=</span> <span class="tok-str">"Имена для приветствия"</span> }
 <span class="tok-kw">начало</span> <span class="tok-kw">аргументы</span> ввод {
-    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span>&lt;<span class="tok-ty">текст</span>&gt; адресаты <span class="tok-op">←</span> <span class="tok-kw">когда</span> ввод.имена.длина() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> ввод.имена <span class="tok-kw">иначе</span> [<span class="tok-str">&quot;мир&quot;</span>]
+    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">текст</span><span class="tok-op">&gt;</span> адресаты <span class="tok-op">←</span> <span class="tok-kw">когда</span> ввод.имена.длина() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> ввод.имена <span class="tok-kw">иначе</span> [<span class="tok-str">"мир"</span>]
     <span class="tok-kw">для</span> <span class="tok-kw">из</span> адресаты <span class="tok-kw">пусть</span> адресат {
-        <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> фраза <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(ввод.приветствие, адресат)
-        терминал.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">когда</span> ввод.громко <span class="tok-kw">тогда</span> фраза.прописные() <span class="tok-kw">иначе</span> фраза)
+        <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> фраза <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(ввод.приветствие, адресат)
+        терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">когда</span> ввод.громко <span class="tok-kw">тогда</span> фраза.прописные() <span class="tok-kw">иначе</span> фраза)
     }
 }</code></pre>
         </div>
