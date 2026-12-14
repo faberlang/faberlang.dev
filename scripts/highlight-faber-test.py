@@ -166,6 +166,29 @@ class HighlightFaberTest(unittest.TestCase):
         self.assertIn('<span class="tok-num">42</span>', rendered)
         self.assertIn('<span class="tok-kw">def</span> f (n : <span class="tok-ty">Int</span>)', rendered)
 
+    def test_shutdown_error_preserves_success_and_reaps_server(self) -> None:
+        self.stub.write_text(STUB_FABER.replace(
+            'send({"jsonrpc": "2.0", "id": rid, "result": None})',
+            'send({"jsonrpc": "2.0", "id": rid, "error": {"code": -32603, "message": "shutdown failed"}})',
+        ), encoding="utf-8")
+        page = self.root / "page.html"
+        page.write_text('<div class="code-block">\n'
+                        '  <div class="code-head"><span class="code-title"><code>example.fab</code></span></div>\n'
+                        '<pre class="code-pre"><code>let i32 x ← 1</code></pre>\n'
+                        '</div>\n', encoding="utf-8")
+        highlighter = MOD.FaberLspHighlighter(str(self.stub))
+        with highlighter:
+            proc = highlighter._proc
+            rendered = highlighter.highlight('let i32 x ← 1', name='example.fab')
+        self.assertIn('<span class="tok-kw">let</span>', rendered)
+        self.assertIsNotNone(proc.returncode)
+        self.assertIsNone(highlighter._proc)
+
+        rc, out, err = self.run_main("--faber", str(self.stub), "--rehighlight", str(page))
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("Re-highlighted", out)
+        self.assertIn('<span class="tok-kw">let</span>', page.read_text(encoding="utf-8"))
+
     def test_rehighlight_html_updates_fab_blocks_and_skips_cli_blocks(self) -> None:
         page = (
             '<div class="code-block">\n'
