@@ -15,9 +15,11 @@ and verified with `faber check --deny-warnings`. Blocks are additionally execute
 every inline test passing), and `run-cpu` (faber run --device cpu, must exit 0 and print
 [0.0, 0.5, 5.0, 0.0]). The canonical scripts/i18n-examples/*.fab files are verified the same way.
 
-A block's mode comes from an explicit data-faber-verify="check|run|test|run-cpu" attribute on the
-<pre>/<code> element, else from the `$ faber <command>` caption in its code-block header. Blocks
-whose text starts with `$ ` (CLI command blocks) or that carry no `.fab` title are skipped.
+A block's mode comes from an explicit data-faber-verify="check|run|test|run-cpu|external"
+attribute on the <pre>/<code> element, else from the `$ faber <command>` caption in its
+code-block header. Blocks whose text starts with `$ ` (CLI command blocks), that carry no `.fab`
+title, or that declare `data-faber-verify="external"` (external library packages such as Triga,
+Pagina, or Cloudflare Workers) are skipped by standalone verification.
 """
 
 from __future__ import annotations
@@ -41,16 +43,19 @@ DEFAULT_FABER = "faber"
 HOME_FABER = Path.home() / ".faber" / "bin" / "faber"
 
 CHECK_MODE = "check"
+EXTERNAL_MODE = "external"
 EXEC_MODES = ("run", "test", "run-cpu")
-MODES = (CHECK_MODE, *EXEC_MODES)
+MODES = (CHECK_MODE, *EXEC_MODES, EXTERNAL_MODE)
 EXAMPLE_MODES = {
     "01-basics.fab": "run",
     "02-tests.fab": "test",
     "03-kernel.fab": "run-cpu",
-    "04-graphics.fab": "run",
-    "05-web.fab": "run",
-    "06-systems.fab": "run",
-    "07-cli.fab": "run",
+    "03-sections.fab": "run",
+    "04-compute.fab": "run-cpu",
+    "05-graphics.fab": EXTERNAL_MODE,
+    "06-web.fab": EXTERNAL_MODE,
+    "07-systems.fab": "run",
+    "08-cli.fab": "run",
 }
 KERNEL_OUTPUT = "[0.0, 0.5, 5.0, 0.0]"
 TEST_OK_RE = re.compile(r"test result: ok\.")
@@ -149,6 +154,9 @@ def extract_snippets(page_html: str) -> tuple[list[Snippet], int]:
                 raise ValueError(
                     f"block {index}: data-faber-verify={mode!r} must be one of {', '.join(MODES)}"
                 )
+            if mode == EXTERNAL_MODE:
+                skipped += 1
+                continue
         elif source.lstrip().startswith("$ ") or title is None:
             skipped += 1
             continue
@@ -237,17 +245,22 @@ def verify_page(faber: str, page: str, snippets: list[Snippet], skipped: int, wo
     return result
 
 
-def example_snippets(examples_dir: Path) -> list[Snippet]:
+def example_snippets(examples_dir: Path) -> tuple[list[Snippet], int]:
     snippets: list[Snippet] = []
+    skipped = 0
     for path in sorted(examples_dir.glob("*.fab")):
+        mode = EXAMPLE_MODES.get(path.name, CHECK_MODE)
+        if mode == EXTERNAL_MODE:
+            skipped += 1
+            continue
         snippets.append(
             Snippet(
                 name=path.name,
-                mode=EXAMPLE_MODES.get(path.name, CHECK_MODE),
+                mode=mode,
                 source=path.read_text(encoding="utf-8"),
             )
         )
-    return snippets
+    return snippets, skipped
 
 
 def verify(
@@ -275,7 +288,7 @@ def verify(
         errors.append(
             f"no live locale pages found in {i18n_dir} (discovered via scripts/sync-i18n.py LOCALES)"
         )
-    examples = example_snippets(examples_dir) if examples_dir.is_dir() else []
+    examples, skipped_examples = example_snippets(examples_dir) if examples_dir.is_dir() else ([], 0)
     if not examples:
         errors.append(f"no *.fab examples found in {examples_dir}")
     if errors:
@@ -285,7 +298,7 @@ def verify(
     results: list[PageResult] = []
     with tempfile.TemporaryDirectory(prefix="faber-i18n-verify-") as tmp:
         workdir = Path(tmp)
-        results.append(verify_page(faber, "examples", examples, 0, workdir))
+        results.append(verify_page(faber, "examples", examples, skipped_examples, workdir))
         for code in sorted(live, key=locale_order.index):
             page_path = i18n_dir / code / "index.html"
             try:
