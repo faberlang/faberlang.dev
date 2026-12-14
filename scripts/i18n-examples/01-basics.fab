@@ -1,4 +1,4 @@
-import from "norma:console"
+import from "faber:console"
 
 fn divide(signed[32] dividend, signed[32] divisor) → signed[32] ⇥ string {
     if divisor ≡ 0 then throw "division by zero"

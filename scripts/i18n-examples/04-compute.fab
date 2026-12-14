@@ -2,7 +2,7 @@
 locale = "en"
 
 +++ faber
-import from "norma:console"
+import from "faber:console"
 
 # `tf32[4]` is shorthand for `tensor<f32, [4]>` — a 4-element float32 tensor.
 # This kernel computes `max(scale * input[i] + bias[i], 0)` across parallel lanes,

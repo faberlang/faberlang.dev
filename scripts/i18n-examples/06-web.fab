@@ -2,9 +2,9 @@
 locale = "en"
 
 +++ faber
-import from "norma:json"
-import from "cloudflare:worker" let cf
-import from "pagina:pagina" let pagina
+import from "faber:json"
+import from "@faberlang/cloudflare:worker" let cf
+import from "@faberlang/pagina:pagina" let pagina
 
 # `@ json` generates typed JSON encode/decode; field annotations map wire names.
 @ json
@@ -22,9 +22,8 @@ fn render_card(string title) → string {
     return pagina.html_document(doc) coalesce ""
 }
 
-# `@ answer` wires a Cloudflare Worker route compiled directly to WebAssembly.
-@ answer 'http:request'
-fn on_request(string raw_path) → void {
+# `answer` declares a Cloudflare Worker route handler compiled directly to WebAssembly.
+answer '@faberlang/cloudflare:http/request' (string raw_path) → void {
     let string path ← when raw_path.length() ≻ 0 then raw_path else cf.req_path()
 
     if cf.req_method() ≡ "POST" and path ≡ "/notes" {
