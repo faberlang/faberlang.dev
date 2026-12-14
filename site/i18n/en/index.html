@@ -157,7 +157,10 @@
       <p class="prose">
         Types precede names everywhere, runtime assignment uses <code>←</code>, and failable functions declare an
         explicit second error channel with <code>⇥</code>. Callers recover with <code>⊥</code> or handle errors
-        explicitly; integer division floors mathematically (<code>-7 / 2 ≡ -4</code>).
+        explicitly; integer division floors mathematically (<code>-7 / 2 ≡ -4</code>). Here <code>signed[32]</code>
+        is identical to the <code>i32</code> shorthand — the bracketed <code>signed[W]</code> / <code>unsigned[W]</code>
+        form generalizes to arbitrary bit widths (up to 65,535 bits), which is useful for bit-packing and exact wire
+        layouts.
       </p>
       <div class="code-block">
         <div class="code-head">
@@ -204,21 +207,31 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
 <span class="tok-kw">class</span> Bounds {
     <span class="tok-kw">let</span> <span class="tok-ty">i32</span> low
     <span class="tok-kw">let</span> <span class="tok-ty">i32</span> high
+    <span class="tok-kw">mut</span> <span class="tok-ty">u32</span> clamped = <span class="tok-num">0</span>
 
     <span class="tok-kw">fn</span> clamp(<span class="tok-ty">i32</span> value) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">if</span> value <span class="tok-op">≺</span> <span class="tok-kw">self</span>.low <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">self</span>.low
-        <span class="tok-kw">if</span> value <span class="tok-op">≻</span> <span class="tok-kw">self</span>.high <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">self</span>.high
+        <span class="tok-kw">if</span> value <span class="tok-op">≺</span> <span class="tok-kw">self</span>.low {
+            <span class="tok-kw">self</span>.clamped <span class="tok-op">↑</span>
+            <span class="tok-kw">return</span> <span class="tok-kw">self</span>.low
+        }
+        <span class="tok-kw">if</span> value <span class="tok-op">≻</span> <span class="tok-kw">self</span>.high {
+            <span class="tok-kw">self</span>.clamped <span class="tok-op">↑</span>
+            <span class="tok-kw">return</span> <span class="tok-kw">self</span>.high
+        }
         <span class="tok-kw">return</span> value
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
 <span class="tok-kw">describe</span> <span class="tok-str">&quot;bounds and list methods&quot;</span> {
-    <span class="tok-kw">test</span> <span class="tok-str">&quot;clamps values to the configured range&quot;</span> {
-        <span class="tok-kw">let</span> Bounds window <span class="tok-op">←</span> Bounds { low <span class="tok-op">←</span> <span class="tok-num">0</span>, high <span class="tok-op">←</span> <span class="tok-num">10</span> }
+    <span class="tok-kw">test</span> <span class="tok-str">&quot;clamps values and tracks out-of-range hits&quot;</span> {
+        <span class="tok-kw">mut</span> Bounds window <span class="tok-op">←</span> Bounds { low <span class="tok-op">←</span> <span class="tok-num">0</span>, high <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">assert</span> window.clamp(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
         <span class="tok-kw">assert</span> window.clamp(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">assert</span> window.clamp(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
+        <span class="tok-kw">assert</span> window.clamped <span class="tok-op">≡</span> <span class="tok-num">2</span>
+        window.clamped <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">assert</span> window.clamped <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
     <span class="tok-kw">test</span> <span class="tok-str">&quot;sorts and sums a mutable list&quot;</span> {
@@ -239,10 +252,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
       </div>
       <p class="prose">
         The <code>+++</code> section system turns a single <code>.fab</code> file into a self-contained engineering
-        artifact: license metadata, LaTeX explanation, source, co-located tests, expected output, compiler HIR
-        snapshots, and formal Lean models and proofs all travel together in one file (cryptographic signature sections
-        are planned as well). The example below is intentionally bare-bones — it exists solely to showcase the file
-        anatomy, not idiomatic Faber code.
+        artifact: license metadata, LaTeX explanation, source, co-located tests, expected output, compiler IR
+        snapshots (<code>hir</code>, <code>mir</code>, <code>lir</code> — shown abbreviated here; real
+        <code>faber emit</code> artifacts carry full trees with a <code>sha256:</code> digest), and formal Lean
+        models and proofs all travel together in one file (cryptographic signature sections are planned as well).
+        The example below is intentionally bare-bones — it exists solely to showcase the file anatomy, not
+        idiomatic Faber code.
       </p>
       <div class="code-block">
         <div class="code-head">
@@ -282,6 +297,12 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
 
 <span class="tok-kw">+++ sexp hir</span>
 (hir (fn double ((n i32)) i32 (return (+ n n))))
+
+<span class="tok-kw">+++ sexp mir</span>
+(mir (schema 2) (fn double (bb0 (assign _0 (+ _1 _1)) (return))))
+
+<span class="tok-kw">+++ sexp lir</span>
+(lir (schema 1) (fn fn0 &quot;double&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> double (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=

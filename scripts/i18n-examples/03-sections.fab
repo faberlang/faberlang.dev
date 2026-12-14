@@ -32,6 +32,12 @@ describe "double" {
 +++ sexp hir
 (hir (fn double ((n i32)) i32 (return (+ n n))))
 
++++ sexp mir
+(mir (schema 2) (fn double (bb0 (assign _0 (+ _1 _1)) (return))))
+
++++ sexp lir
+(lir (schema 1) (fn fn0 "double" (sig (params i32) (rets i32)) (block bb0 ...)))
+
 +++ lean model
 def double (n : Int) : Int :=
   n + n
