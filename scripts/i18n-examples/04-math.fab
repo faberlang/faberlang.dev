@@ -29,9 +29,9 @@ main {
 
     # Linear algebra (`⋅` matmul, `⊺` transpose, `⊙` Hadamard), fused lattice
     # comparison (`⊑`), range membership (`∈`), and range inclusion (`⊂`).
-    let tf32[2, 2] a ↤ [[1.0, 2.0], [3.0, 4.0]]
-    let tf32[2, 2] gram ← a ⋅ a⊺
-    let tf32[2, 2] sq ← a ⊙ a
+    let tf32[2, 2] mat ↤ [[1.0, 2.0], [3.0, 4.0]]
+    let tf32[2, 2] gram ← mat ⋅ mat⊺
+    let tf32[2, 2] sq ← mat ⊙ mat
     let bool lattice ← (0.0 ⊑ gram) and (sq ⊑ 20.0)
     let i32 total ← lo + hi + near
     let bool in_bounds ← (total ∈ 1 … 20) and ((1 … 4) ⊂ (0 … 5))

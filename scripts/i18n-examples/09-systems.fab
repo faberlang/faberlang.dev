@@ -3,7 +3,7 @@ locale = "en"
 
 +++ faber
 import from "faber:console"
-import from "faber:fs"
+import from "faber:crypto"
 
 class FrameHeader {
     let u16 magic
@@ -39,6 +39,6 @@ main {
     let channel<list<b8>, string> ch ← call '@demo/frame:inspect' (wire)
     let string summary ← ch ↦ string
 
-    let string snap_path ← fs.join([fs.temp_dir(), "faber-frame.bin"])
-    console.out ⇇ "§ · page0=§ · cached=§\n"(summary, first_word ≡ 0x00000000, fs.exists(snap_path))
+    let list<b8> sha ← crypto.digest<via sha256>(wire) ⊥ []
+    console.out ⇇ "§ · page0=§ · sha256=§B\n"(summary, first_word ≡ 0x00000000, sha.length())
 }

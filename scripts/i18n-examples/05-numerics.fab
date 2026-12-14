@@ -6,19 +6,20 @@ import from "faber:console"
 
 main {
     # Exact intermediate arithmetic: overflow policies apply once at the destination store.
-    let u8 a ← 90
-    let u8 b ← 40
-    let saturating<u8, 0 … 100> clamped ← a + b
-    let saturating<u8, 0 ‥ 100> half_open ← a + b
-    let wrapping<u8> wrapped ← a + b + 200
-    let trapping<u8, 0 … 100> checked ↤ a + b ⊥ 100
+    let u8 lhs ← 90
+    let u8 rhs ← 40
+    let saturating<u8, 0 … 100> clamped ← lhs + rhs
+    let saturating<u8, 0 ‥ 100> half_open ← lhs + rhs
+    let wrapping<u8> wrapped ← lhs + rhs + 200
+    let trapping<u8, 0 … 100> checked ↤ lhs + rhs ⊥ 100
 
     # Ranged floats clamp into [lo, hi] (including `0.0 … ∞`) and classify ∞ / NaN.
     let saturating<f64, 0.0 … 1.0> prob ← 1.5
     let saturating<f64, 0.0 … ∞> nonneg ← -2.5
+    let f64 unit ← prob
     let f64 pos_inf ← 1.0 ÷ 0.0
     let f64 not_num ← 0.0 ÷ 0.0
-    let bool ieee ← prob.finite() and pos_inf.infinite() and not_num.nan()
+    let bool ieee ← unit.finite() and pos_inf.infinite() and not_num.nan()
 
     # Opt-in unbounded integer `inf` (no silent overflow); narrow back with `↦` + `⊥`.
     let inf huge ← 1000000000000000000000000 + 42

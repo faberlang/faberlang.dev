@@ -118,7 +118,7 @@ def render_grid_block(live_codes: set[str], active_code: str | None) -> str:
 
     lines = [
         GRID_START,
-        '  <nav class="locale-ledger" aria-label="Reader locales">',
+        '  <nav class="locale-ledger" dir="ltr" aria-label="Reader locales">',
         '    <div class="locale-ledger-head">',
         '      <span class="locale-ledger-title">Reader locales</span>',
         f'      <span class="locale-ledger-meta">{count_label} · <code>faber convert --to &lt;locale&gt;</code> · <a href="/papers/04-sealed-locales/">Paper 04 →</a></span>',

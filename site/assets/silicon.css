@@ -2331,10 +2331,22 @@ table.booktabs tbody:first-child tr:first-child {
 }
 
 /* ---------- Examples & Reader Locales (/examples/) ---------- */
+.locale-intro {
+  margin-top: -20px;
+}
+.locale-intro[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+.doc-head[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
 .locale-ledger {
   border-top: 1.5px solid var(--border-strong);
   display: flex;
   flex-direction: column;
+  margin-top: -16px;
 }
 .locale-ledger-head {
   display: flex;
