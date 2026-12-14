@@ -82,10 +82,21 @@ CAPTION_TO_MODE = {"run --device cpu": "run-cpu", "run": "run", "test": "test", 
 ENGLISH_COMMENT_WORDS_RE = re.compile(r"\b[A-Za-z]{3,}\b")
 QUOTED_STRING_OR_GUILLEMET_RE = re.compile(r'«[^»]*»|"(?:\\.|[^"\\])*"')
 CANONICAL_DECL_RE = re.compile(r"^\s*(?:fn|kernel|class)\s+([A-Za-z][A-Za-z0-9_]{2,})\b", re.M)
-CANONICAL_SNAKE_BIND_RE = re.compile(
-    r"\b(?:let|mut)\s+[^\n←↤=]+?\b([a-z][a-z0-9]*_[a-z0-9_]+)\s*(?:←|↤|=)",
+CANONICAL_BIND_RE = re.compile(
+    r"\b(?:let|mut)\s+[^\n←↤=]+?\b([a-z][a-z0-9_]*)\s*(?:←|↤|=)",
 )
 CANONICAL_PARAM_SNAKE_RE = re.compile(r"\b(?:string|i32|u32|f32|f64|list<[^>]+>)\s+([a-z][a-z0-9]*_[a-z0-9_]+)\b")
+# Names and abbreviations that are also idiomatic in these locales, or universal
+# technical labels. Keep exceptions scoped to the canonical snippet and locale.
+SHARED_OUTPUT_LABELS = {
+    "04-math.fab": {"de": {"euler", "hyp", "trig"}, "es": {"euler", "trig"},
+                    "fr": {"euler", "hyp", "trig"}, "la": {"hyp", "trig"},
+                    "pt-BR": {"euler", "trig"}, "vi": {"euler"}},
+    "05-numerics.fab": {"*": {"ieee"}, "la": {"prob", "nonneg"}, "pt-BR": {"prob"}},
+    "09-systems.fab": {"*": {"sha256"}, "es": {"prio"}, "fr": {"prio"},
+                       "la": {"prio"}, "pt-BR": {"prio"}},
+}
+SHARED_BINDINGS = {("pt-BR", "08-web.fab"): {"doc"}}
 LOCALIZATION_HINT = (
     "run Pass 2 native-language localization (user-defined identifiers, comments, and strings; "
     "see `scripts/generate-i18n.py`)"
@@ -267,6 +278,22 @@ def _extract_prose_strings(source: str) -> set[str]:
     return strings
 
 
+def _extract_output_labels(source: str) -> set[str]:
+    labels: set[str] = set()
+    for line in _faber_section_lines(source):
+        if line.strip().startswith("#"):
+            continue
+        for match in QUOTED_STRING_OR_GUILLEMET_RE.finditer(line):
+            value = match.group(0)[1:-1]
+            if "§" in value:
+                labels.update(re.findall(r"(?<![\w])([A-Za-z][A-Za-z0-9_]{1,})\s*=\s*§", value))
+                # Also compare prose prefixes, not just key=value labels.
+                prefix = value.split("§", 1)[0].strip()
+                if len(prefix) >= 4 and len(ENGLISH_WORD_RE.findall(prefix)) >= 2:
+                    labels.add(prefix)
+    return labels
+
+
 def check_snippet_localization(page: str, snippet: Snippet, canonical_source: str) -> list[Failure]:
     """Verify a non-English snippet completed Pass-2 native-language localization."""
     if page in ("en", "examples"):
@@ -287,6 +314,12 @@ def check_snippet_localization(page: str, snippet: Snippet, canonical_source: st
         sample = ", ".join(repr(s) for s in untranslated_strings[:3])
         problems.append(f"untranslated English string(s): {sample}")
 
+    shared_labels = SHARED_OUTPUT_LABELS.get(snippet.name, {})
+    labels = sorted((_extract_output_labels(canonical_source) & _extract_output_labels(snippet.source))
+                    - shared_labels.get("*", set()) - shared_labels.get(page, set()))
+    if labels:
+        problems.append(f"untranslated output label(s): {', '.join(labels)}")
+
     canon_faber = "\n".join(_faber_section_lines(canonical_source))
     page_faber = "\n".join(_faber_section_lines(snippet.source))
 
@@ -305,8 +338,8 @@ def check_snippet_localization(page: str, snippet: Snippet, canonical_source: st
         problems.append(f"untranslated canonical declaration(s): {', '.join(leftover_decls)}")
 
     canon_bindings = sorted(
-        (set(CANONICAL_SNAKE_BIND_RE.findall(canon_faber)) | set(CANONICAL_PARAM_SNAKE_RE.findall(canon_faber)))
-        - set(canon_decls)
+        (set(CANONICAL_BIND_RE.findall(canon_faber)) | set(CANONICAL_PARAM_SNAKE_RE.findall(canon_faber)))
+        - set(canon_decls) - SHARED_BINDINGS.get((page, snippet.name), set())
     )
     leftover_bindings = [
         name for name in canon_bindings if re.search(rf"(?<![.\w]){re.escape(name)}(?![\w])", code_only)
