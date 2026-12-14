@@ -10,14 +10,12 @@ import from "norma:console"
 @ version "0.1.0"
 @ description "Declarative, compiler-checked CLI tool in Faber"
 @ option { binding = shout, short = "s", long = "shout", type = bool, description = "Print in uppercase" }
-@ option { binding = times, short = "n", long = "times", type = int, coalesce = 1, description = "Repeat count" }
+@ option { binding = greeting, short = "g", long = "greeting", type = string, coalesce = "Hello", description = "Greeting word" }
 @ operand { rest = true, type = list<string>, binding = names, description = "Names to greet" }
 main args cli {
     let list<string> targets ← when cli.names.length() ≻ 0 then cli.names else ["world"]
-    for exclusive cli.times let ? {
-        for from targets let name {
-            let string greeting ← "Hello, §!"(name)
-            console.out ⇇ "§\n"(when cli.shout then greeting.uppercase() else greeting)
-        }
+    for from targets let name {
+        let string line ← "§, §!"(cli.greeting, name)
+        console.out ⇇ "§\n"(when cli.shout then line.uppercase() else line)
     }
 }

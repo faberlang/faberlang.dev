@@ -166,14 +166,14 @@
         </div>
 <pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">&quot;norma:console&quot;</span>
 
-<span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> dividend, <span class="tok-ty">int</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
+<span class="tok-kw">fn</span> divide(<span class="tok-ty">signed</span>[<span class="tok-num">32</span>] dividend, <span class="tok-ty">signed</span>[<span class="tok-num">32</span>] divisor) <span class="tok-op">→</span> <span class="tok-ty">signed</span>[<span class="tok-num">32</span>] <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">&quot;division by zero&quot;</span>
     <span class="tok-kw">return</span> dividend / divisor
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> quotient <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">signed</span>[<span class="tok-num">32</span>] quotient <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">signed</span>[<span class="tok-num">32</span>] fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>
     console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;quotient = § · fallback = § · floor = §\n&quot;</span>(quotient, fallback, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
 }</code></pre>
       </div>
@@ -202,10 +202,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
 <span class="tok-kw">+++ faber</span>
 <span class="tok-op">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">class</span> Bounds {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> low
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> high
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> low
+    <span class="tok-kw">let</span> <span class="tok-ty">i32</span> high
 
-    <span class="tok-kw">fn</span> clamp(<span class="tok-ty">int</span> value) <span class="tok-op">→</span> <span class="tok-ty">int</span> {
+    <span class="tok-kw">fn</span> clamp(<span class="tok-ty">i32</span> value) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
         <span class="tok-kw">if</span> value <span class="tok-op">≺</span> <span class="tok-kw">self</span>.low <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">self</span>.low
         <span class="tok-kw">if</span> value <span class="tok-op">≻</span> <span class="tok-kw">self</span>.high <span class="tok-kw">then</span> <span class="tok-kw">return</span> <span class="tok-kw">self</span>.high
         <span class="tok-kw">return</span> value
@@ -222,7 +222,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
     }
 
     <span class="tok-kw">test</span> <span class="tok-str">&quot;sorts and sums a mutable list&quot;</span> {
-        <span class="tok-kw">mut</span> <span class="tok-ty">list</span>&lt;<span class="tok-ty">int</span>&gt; scores <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+        <span class="tok-kw">mut</span> <span class="tok-ty">list</span>&lt;<span class="tok-ty">u32</span>&gt; scores <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         scores.append(<span class="tok-num">1</span>)
         <span class="tok-kw">assert</span> scores.length() <span class="tok-op">≡</span> <span class="tok-num">4</span>
         <span class="tok-kw">assert</span> scores.sorted().sum() <span class="tok-op">≡</span> <span class="tok-num">19</span>
@@ -262,7 +262,7 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">&quot;norma:console&quot;</span>
 
 <span class="tok-op">@</span> <span class="tok-kw">public</span>
-<span class="tok-kw">fn</span> double(<span class="tok-ty">int</span> n) <span class="tok-op">→</span> <span class="tok-ty">int</span> {
+<span class="tok-kw">fn</span> double(<span class="tok-ty">i32</span> n) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
     <span class="tok-kw">return</span> n + n
 }
 
@@ -281,7 +281,7 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn double ((n int)) int (return (+ n n))))
+(hir (fn double ((n i32)) i32 (return (+ n n))))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> double (n : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
@@ -564,7 +564,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-cli.fab</code></span>
-            <span class="code-caption">$ faber run 08-cli.fab -- -s -n 2 Ada → HELLO, ADA! (×2) · --help auto-generated</span>
+            <span class="code-caption">$ faber run 08-cli.fab -- -s -g Salve Ada → SALVE, ADA! · --help auto-generated</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
@@ -578,15 +578,13 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;en&quot;</span>
 <span class="tok-op">@</span> <span class="tok-kw">version</span> <span class="tok-str">&quot;0.1.0&quot;</span>
 <span class="tok-op">@</span> <span class="tok-kw">description</span> <span class="tok-str">&quot;Declarative, compiler-checked CLI tool in Faber&quot;</span>
 <span class="tok-op">@</span> <span class="tok-kw">option</span> { binding = shout, short = <span class="tok-str">&quot;s&quot;</span>, long = <span class="tok-str">&quot;shout&quot;</span>, type = <span class="tok-ty">bool</span>, <span class="tok-kw">description</span> = <span class="tok-str">&quot;Print in uppercase&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">option</span> { binding = times, short = <span class="tok-str">&quot;n&quot;</span>, long = <span class="tok-str">&quot;times&quot;</span>, type = <span class="tok-ty">int</span>, <span class="tok-kw">coalesce</span> = <span class="tok-num">1</span>, <span class="tok-kw">description</span> = <span class="tok-str">&quot;Repeat count&quot;</span> }
+<span class="tok-op">@</span> <span class="tok-kw">option</span> { binding = greeting, short = <span class="tok-str">&quot;g&quot;</span>, long = <span class="tok-str">&quot;greeting&quot;</span>, type = <span class="tok-ty">string</span>, <span class="tok-kw">coalesce</span> = <span class="tok-str">&quot;Hello&quot;</span>, <span class="tok-kw">description</span> = <span class="tok-str">&quot;Greeting word&quot;</span> }
 <span class="tok-op">@</span> <span class="tok-kw">operand</span> { rest = true, type = <span class="tok-ty">list</span>&lt;<span class="tok-ty">string</span>&gt;, binding = names, <span class="tok-kw">description</span> = <span class="tok-str">&quot;Names to greet&quot;</span> }
 <span class="tok-kw">main</span> <span class="tok-kw">args</span> <span class="tok-kw">cli</span> {
     <span class="tok-kw">let</span> <span class="tok-ty">list</span>&lt;<span class="tok-ty">string</span>&gt; targets <span class="tok-op">←</span> <span class="tok-kw">when</span> <span class="tok-kw">cli</span>.names.length() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">cli</span>.names <span class="tok-kw">else</span> [<span class="tok-str">&quot;world&quot;</span>]
-    <span class="tok-kw">for</span> <span class="tok-kw">exclusive</span> <span class="tok-kw">cli</span>.times <span class="tok-kw">let</span> ? {
-        <span class="tok-kw">for</span> <span class="tok-kw">from</span> targets <span class="tok-kw">let</span> name {
-            <span class="tok-kw">let</span> <span class="tok-ty">string</span> greeting <span class="tok-op">←</span> <span class="tok-str">&quot;Hello, §!&quot;</span>(name)
-            console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">when</span> <span class="tok-kw">cli</span>.shout <span class="tok-kw">then</span> greeting.uppercase() <span class="tok-kw">else</span> greeting)
-        }
+    <span class="tok-kw">for</span> <span class="tok-kw">from</span> targets <span class="tok-kw">let</span> name {
+        <span class="tok-kw">let</span> <span class="tok-ty">string</span> line <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(<span class="tok-kw">cli</span>.greeting, name)
+        console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">when</span> <span class="tok-kw">cli</span>.shout <span class="tok-kw">then</span> line.uppercase() <span class="tok-kw">else</span> line)
     }
 }</code></pre>
         </div>
