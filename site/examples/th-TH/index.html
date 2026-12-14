@@ -201,8 +201,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 
 <span class="tok-kw">เริ่ม</span> {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ผลหาร <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ค่าสำรอง <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
-    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"ผลหาร = § · ค่าสำรอง = § · ปัดลง = §\n"</span>(ผลหาร, ค่าสำรอง, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ค่าสํารอง <span class="tok-op">←</span> หาร(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"ผลหาร = § · ค่าสำรอง = § · ปัดลง = §\n"</span>(ผลหาร, ค่าสํารอง, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -227,15 +227,15 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-kw">ชนิด</span> <span class="tok-ty">ขอบเขต</span> {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ขอบล่าง
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ขอบบน
-    <span class="tok-kw">แก้ไขได้</span> <span class="tok-ty">u32</span> จำนวนที่หนีบ <span class="tok-op">=</span> <span class="tok-num">0</span>
+    <span class="tok-kw">แก้ไขได้</span> <span class="tok-ty">u32</span> จํานวนที่หนีบ <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">ฟังก์ชัน</span> หนีบค่า(<span class="tok-ty">i32</span> ค่า) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
         <span class="tok-kw">ถ้า</span> ค่า <span class="tok-op">≺</span> <span class="tok-ty">ตัวฉัน</span>.ขอบล่าง {
-            <span class="tok-ty">ตัวฉัน</span>.จำนวนที่หนีบ <span class="tok-op">↑</span>
+            <span class="tok-ty">ตัวฉัน</span>.จํานวนที่หนีบ <span class="tok-op">↑</span>
             <span class="tok-kw">คืน</span> <span class="tok-ty">ตัวฉัน</span>.ขอบล่าง
         }
         <span class="tok-kw">ถ้า</span> ค่า <span class="tok-op">≻</span> <span class="tok-ty">ตัวฉัน</span>.ขอบบน {
-            <span class="tok-ty">ตัวฉัน</span>.จำนวนที่หนีบ <span class="tok-op">↑</span>
+            <span class="tok-ty">ตัวฉัน</span>.จํานวนที่หนีบ <span class="tok-op">↑</span>
             <span class="tok-kw">คืน</span> <span class="tok-ty">ตัวฉัน</span>.ขอบบน
         }
         <span class="tok-kw">คืน</span> ค่า
@@ -363,7 +363,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 
     <span class="tok-cm"># สัญลักษณ์ลดรูปทางคณิตศาสตร์: ผลรวม (`∑`) ผลคูณ (`∏`)</span>
     <span class="tok-cm"># ตัวบ่งปริมาณทั้งหมด (`∀`) และตัวบ่งปริมาณมีอย่างน้อยหนึ่ง (`∃`)</span>
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">u32</span> รวมกำลังสอง <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">ออก</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">กำหนด</span> ก <span class="tok-op">∴</span> ก <span class="tok-op">*</span> ก
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">u32</span> รวมกําลังสอง <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">ออก</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">กำหนด</span> ก <span class="tok-op">∴</span> ก <span class="tok-op">*</span> ก
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">u32</span> แฟกทอเรียล5 <span class="tok-op">←</span> <span class="tok-kw">ลดรูป</span> <span class="tok-kw">ผ่านทาง</span> <span class="tok-kw">ผลคูณ</span> <span class="tok-kw">ออก</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">ตรรกะ</span> บวกทั้งหมด <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">ออก</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">กำหนด</span> ก <span class="tok-op">∴</span> ก <span class="tok-op">*</span> ก <span class="tok-op">≻</span> <span class="tok-num">0</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">ตรรกะ</span> มีสิบหก <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">ออก</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">กำหนด</span> ก <span class="tok-op">∴</span> ก <span class="tok-op">*</span> ก <span class="tok-op">≡</span> <span class="tok-num">16</span>
@@ -372,12 +372,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
     <span class="tok-cm"># การเป็นสมาชิกของช่วง (`∈`) และการเป็นสับเซตของช่วง (`⊂`)</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] ตารางเลข <span class="tok-op">↤</span> [[<span class="tok-num">1.0</span>, <span class="tok-num">2.0</span>], [<span class="tok-num">3.0</span>, <span class="tok-num">4.0</span>]]
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] แกรม <span class="tok-op">←</span> ตารางเลข <span class="tok-op">⋅</span> ตารางเลข <span class="tok-op">⊺</span>
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] กำลังสอง <span class="tok-op">←</span> ตารางเลข <span class="tok-op">⊙</span> ตารางเลข
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ตรรกะ</span> แลตทิซ <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> แกรม <span class="tok-kw">และ</span> กำลังสอง <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] กําลังสอง <span class="tok-op">←</span> ตารางเลข <span class="tok-op">⊙</span> ตารางเลข
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ตรรกะ</span> แลตทิซ <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> แกรม <span class="tok-kw">และ</span> กําลังสอง <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">i32</span> ยอดรวม <span class="tok-op">←</span> ปัดลง <span class="tok-op">+</span> ปัดขึ้น <span class="tok-op">+</span> ใกล้สุด
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">ตรรกะ</span> อยู่ในช่วง <span class="tok-op">←</span> ยอดรวม <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">และ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"ออยเลอร์=§ · ตรีโกณ=§ · ด้านฉาก=§ · รากที่สาม=§ · หนีบ=§ · ∑ก²=§ · 5!=§ · ∀=§ · ∃=§ · แลตทิซ=§ · ช่วง=§\n"</span>(ออยเลอร์ถูก, ตรีโกณถูก, ด้านฉาก, รากที่สาม, ค่าหนีบ, รวมกำลังสอง, แฟกทอเรียล5, บวกทั้งหมด, มีสิบหก, แลตทิซ, อยู่ในช่วง)
+    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"ออยเลอร์=§ · ตรีโกณ=§ · ด้านฉาก=§ · รากที่สาม=§ · หนีบ=§ · ∑ก²=§ · 5!=§ · ∀=§ · ∃=§ · แลตทิซ=§ · ช่วง=§\n"</span>(ออยเลอร์ถูก, ตรีโกณถูก, ด้านฉาก, รากที่สาม, ค่าหนีบ, รวมกําลังสอง, แฟกทอเรียล5, บวกทั้งหมด, มีสิบหก, แลตทิซ, อยู่ในช่วง)
 }</code></pre>
       </div>
     </section>
@@ -466,8 +466,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-cm"># โคลเชอร์ไม่จับตัวแปรโดยค่าเริ่มต้น; `∑` ลดรูปเทนเซอร์โดยตรง</span>
 <span class="tok-kw">@</span> <span class="tok-kw">สาธารณะ</span>
 <span class="tok-kw">ฟังก์ชัน</span> พลังงาน_แอล2(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] ชุดค่า) <span class="tok-kw">บริสุทธิ์</span> <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">กำหนด</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">บริสุทธิ์</span> <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> กำลังสอง <span class="tok-op">←</span> <span class="tok-kw">ฟังก์ชัน</span> (<span class="tok-ty">f32</span> ค่า) <span class="tok-kw">บริสุทธิ์</span> <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> ค่า <span class="tok-op">*</span> ค่า
-    <span class="tok-kw">คืน</span> <span class="tok-op">∑</span> <span class="tok-kw">ออก</span> ชุดค่า <span class="tok-kw">กำหนด</span> <span class="tok-ty">ค่า</span> <span class="tok-op">∴</span> กำลังสอง(<span class="tok-ty">ค่า</span>)
+    <span class="tok-kw">กำหนด</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">บริสุทธิ์</span> <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> กําลังสอง <span class="tok-op">←</span> <span class="tok-kw">ฟังก์ชัน</span> (<span class="tok-ty">f32</span> ค่า) <span class="tok-kw">บริสุทธิ์</span> <span class="tok-kw">สถิต</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> ค่า <span class="tok-op">*</span> ค่า
+    <span class="tok-kw">คืน</span> <span class="tok-op">∑</span> <span class="tok-kw">ออก</span> ชุดค่า <span class="tok-kw">กำหนด</span> <span class="tok-ty">ค่า</span> <span class="tok-op">∴</span> กําลังสอง(<span class="tok-ty">ค่า</span>)
 }
 
 <span class="tok-kw">เริ่ม</span> {
@@ -615,7 +615,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-kw">ชนิด</span> <span class="tok-ty">ส่วนหัวเฟรม</span> {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">u16</span> รหัสเมจิก
     <span class="tok-kw">กำหนด</span> <span class="tok-kw">คำ</span>[<span class="tok-num">1</span>] แฟล็ก
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">อิ่มตัว</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ความสำคัญ
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">อิ่มตัว</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ความสําคัญ
 }
 
 <span class="tok-cm"># แยกวิเคราะห์ส่วนหัวไบนารีแบบบิ๊กเอนเดียน: `ผ่านทาง be` ถอดรหัสลำดับไบต์เครือข่าย</span>
@@ -624,14 +624,14 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
     <span class="tok-kw">ถ้า</span> เฟรม.ความยาว() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">ดังนั้น</span> <span class="tok-kw">โยน</span> <span class="tok-str">"เฟรมถูกตัดขาด"</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">u16</span> รหัสเมจิก <span class="tok-op">←</span> เฟรม.ตัดช่วง(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">ผ่านทาง</span> <span class="tok-kw">be</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-kw">คำ</span>[<span class="tok-num">1</span>] แฟล็ก <span class="tok-op">←</span> (เฟรม.ตัดช่วง(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">ผ่านทาง</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">อิ่มตัว</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ความสำคัญ <span class="tok-op">↤</span> (เฟรม[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
-    <span class="tok-kw">คืน</span> <span class="tok-ty">ส่วนหัวเฟรม</span> { รหัสเมจิก <span class="tok-op">←</span> รหัสเมจิก, แฟล็ก <span class="tok-op">←</span> แฟล็ก, ความสำคัญ <span class="tok-op">←</span> ความสำคัญ }
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">อิ่มตัว</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ความสําคัญ <span class="tok-op">↤</span> (เฟรม[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">คืน</span> <span class="tok-ty">ส่วนหัวเฟรม</span> { รหัสเมจิก <span class="tok-op">←</span> รหัสเมจิก, แฟล็ก <span class="tok-op">←</span> แฟล็ก, ความสําคัญ <span class="tok-op">←</span> ความสําคัญ }
 }
 
 <span class="tok-cm"># เส้นทางสนทนาแบบมีชนิด: ผู้เรียกส่งไบต์ดิบและรับข้อความสรุปกลับไป</span>
 <span class="tok-kw">ตอบ</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> ไบต์ดิบ) <span class="tok-op">→</span> <span class="tok-ty">ข้อความ</span> {
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ส่วนหัวเฟรม</span> ส่วนหัว <span class="tok-op">←</span> แยกส่วนหัว(ไบต์ดิบ) <span class="tok-op">⊥</span> <span class="tok-ty">ส่วนหัวเฟรม</span> { รหัสเมจิก <span class="tok-op">←</span> <span class="tok-num">0</span>, แฟล็ก <span class="tok-op">←</span> <span class="tok-num">0</span>, ความสำคัญ <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">คืน</span> <span class="tok-str">"เมจิก=§ · แฟล็ก=§ · สำคัญ=§"</span>(ส่วนหัว.รหัสเมจิก, ส่วนหัว.แฟล็ก <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">ผ่านทาง</span> <span class="tok-kw">ฐานสิบหก</span>, ส่วนหัว.ความสำคัญ)
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ส่วนหัวเฟรม</span> ส่วนหัว <span class="tok-op">←</span> แยกส่วนหัว(ไบต์ดิบ) <span class="tok-op">⊥</span> <span class="tok-ty">ส่วนหัวเฟรม</span> { รหัสเมจิก <span class="tok-op">←</span> <span class="tok-num">0</span>, แฟล็ก <span class="tok-op">←</span> <span class="tok-num">0</span>, ความสําคัญ <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">คืน</span> <span class="tok-str">"เมจิก=§ · แฟล็ก=§ · สำคัญ=§"</span>(ส่วนหัว.รหัสเมจิก, ส่วนหัว.แฟล็ก <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">ผ่านทาง</span> <span class="tok-kw">ฐานสิบหก</span>, ส่วนหัว.ความสําคัญ)
 }
 
 <span class="tok-kw">เริ่ม</span> {
@@ -640,8 +640,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
     <span class="tok-kw">วน</span> <span class="tok-kw">ก่อน</span> <span class="tok-num">32</span> {
         บล็อก.ต่อท้าย(<span class="tok-num">0</span>)
     }
-    <span class="tok-kw">กำหนด</span> <span class="tok-kw">หน้า</span>[<span class="tok-num">1</span>] หน้าหน่วยความจำ <span class="tok-op">↤</span> บล็อก
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">b32</span> คำแรก <span class="tok-op">←</span> หน้าหน่วยความจำ[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
+    <span class="tok-kw">กำหนด</span> <span class="tok-kw">หน้า</span>[<span class="tok-num">1</span>] หน้าหน่วยความจํา <span class="tok-op">↤</span> บล็อก
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">b32</span> คําแรก <span class="tok-op">←</span> หน้าหน่วยความจํา[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># เฟรมบิ๊กเอนเดียน 7 ไบต์: เมจิก 0xFA01, แฟล็ก 0x0000000F, ความสำคัญ 100 (+ 200 → 255)</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> ข้อมูลสาย <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
@@ -649,7 +649,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> สรุปผล <span class="tok-op">←</span> สายสนทนา <span class="tok-op">↦</span> <span class="tok-ty">ข้อความ</span>
 
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> แฮช <span class="tok-op">←</span> คริปโต.digest<span class="tok-op">&lt;</span><span class="tok-kw">ผ่านทาง</span> sha256<span class="tok-op">&gt;</span>(ข้อมูลสาย) <span class="tok-op">⊥</span> []
-    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · หน้า0=§ · sha256=§B\n"</span>(สรุปผล, คำแรก <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, แฮช.ความยาว())
+    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · หน้า0=§ · sha256=§B\n"</span>(สรุปผล, คําแรก <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, แฮช.ความยาว())
 }</code></pre>
         </div>
       </div>
@@ -677,13 +677,13 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">เวอร์ชัน</span> <span class="tok-str">"0.1.0"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">คำอธิบาย</span> <span class="tok-str">"เครื่องมือ CLI แบบประกาศที่ตรวจสอบโดยคอมไพเลอร์ใน Faber"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">ตัวเลือก</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> ตัวใหญ่, <span class="tok-kw">สั้น</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">ยาว</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">ชนิดนามแฝง</span> <span class="tok-op">=</span> <span class="tok-ty">ตรรกะ</span>, <span class="tok-kw">คำอธิบาย</span> <span class="tok-op">=</span> <span class="tok-str">"พิมพ์เป็นตัวพิมพ์ใหญ่"</span> }
-<span class="tok-kw">@</span> <span class="tok-kw">ตัวเลือก</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> คำทักทาย, <span class="tok-kw">สั้น</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">ยาว</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">ชนิดนามแฝง</span> <span class="tok-op">=</span> <span class="tok-ty">ข้อความ</span>, <span class="tok-kw">คำอธิบาย</span> <span class="tok-op">=</span> <span class="tok-str">"คำทักทาย"</span>, <span class="tok-kw">หรือว่าง</span> <span class="tok-op">=</span> <span class="tok-str">"สวัสดี"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">ตัวเลือก</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> คําทักทาย, <span class="tok-kw">สั้น</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">ยาว</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">ชนิดนามแฝง</span> <span class="tok-op">=</span> <span class="tok-ty">ข้อความ</span>, <span class="tok-kw">คำอธิบาย</span> <span class="tok-op">=</span> <span class="tok-str">"คำทักทาย"</span>, <span class="tok-kw">หรือว่าง</span> <span class="tok-op">=</span> <span class="tok-str">"สวัสดี"</span> }
 <span class="tok-kw">@</span> <span class="tok-kw">ตัวถูกดำเนินการ</span> { <span class="tok-kw">ที่เหลือ</span> <span class="tok-op">=</span> <span class="tok-kw">จริง</span>, <span class="tok-kw">ชนิดนามแฝง</span> <span class="tok-op">=</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">ข้อความ</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> รายชื่อ, <span class="tok-kw">คำอธิบาย</span> <span class="tok-op">=</span> <span class="tok-str">"รายชื่อที่จะทักทาย"</span> }
-<span class="tok-kw">เริ่ม</span> <span class="tok-kw">อาร์กิวเมนต์</span> คำสั่งรับ {
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">ข้อความ</span><span class="tok-op">&gt;</span> เป้าหมาย <span class="tok-op">←</span> <span class="tok-kw">เมื่อ</span> คำสั่งรับ.รายชื่อ.ความยาว() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ดังนั้น</span> คำสั่งรับ.รายชื่อ <span class="tok-kw">มิฉะนั้น</span> [<span class="tok-str">"โลก"</span>]
+<span class="tok-kw">เริ่ม</span> <span class="tok-kw">อาร์กิวเมนต์</span> คําสั่งรับ {
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">ข้อความ</span><span class="tok-op">&gt;</span> เป้าหมาย <span class="tok-op">←</span> <span class="tok-kw">เมื่อ</span> คําสั่งรับ.รายชื่อ.ความยาว() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ดังนั้น</span> คําสั่งรับ.รายชื่อ <span class="tok-kw">มิฉะนั้น</span> [<span class="tok-str">"โลก"</span>]
     <span class="tok-kw">วน</span> <span class="tok-kw">ออก</span> เป้าหมาย <span class="tok-kw">กำหนด</span> ผู้รับ {
-        <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> ข้อความทัก <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(คำสั่งรับ.คำทักทาย, ผู้รับ)
-        คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">เมื่อ</span> คำสั่งรับ.ตัวใหญ่ <span class="tok-kw">ดังนั้น</span> ข้อความทัก.ตัวพิมพ์ใหญ่() <span class="tok-kw">มิฉะนั้น</span> ข้อความทัก)
+        <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> ข้อความทัก <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(คําสั่งรับ.คําทักทาย, ผู้รับ)
+        คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">เมื่อ</span> คําสั่งรับ.ตัวใหญ่ <span class="tok-kw">ดังนั้น</span> ข้อความทัก.ตัวพิมพ์ใหญ่() <span class="tok-kw">มิฉะนั้น</span> ข้อความทัก)
     }
 }</code></pre>
         </div>

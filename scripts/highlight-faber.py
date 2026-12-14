@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Highlight `.fab` source using the compiler's built-in `faber lsp` semantic tokens.
+"""Standardized format + `faber lsp` semantic-highlighting pipeline for `.fab` site snippets.
 
 Zero external dependencies (stdlib Python 3.11+).
 
 Usage:
-  python3 scripts/highlight-faber.py path/to/file.fab           # print highlighted <pre><code> HTML
-  python3 scripts/highlight-faber.py - < snippet.fab            # read from stdin
-  python3 scripts/highlight-faber.py --rehighlight-examples     # re-highlight all /examples/ pages in place
-  python3 scripts/highlight-faber.py --rehighlight site/examples/zh-Hans/index.html
-  python3 scripts/highlight-faber.py --rehighlight-examples --check
+  python3 scripts/highlight-faber.py path/to/file.fab                    # highlight one .fab file
+  python3 scripts/highlight-faber.py --format path/to/file.fab           # format (preserve) + highlight
+  python3 scripts/highlight-faber.py --rehighlight-examples              # highlight all /examples/ pages
+  python3 scripts/highlight-faber.py --rehighlight-site                  # highlight all site .fab blocks
+  python3 scripts/highlight-faber.py --rehighlight-site --format         # format + highlight site-wide
+  python3 scripts/highlight-faber.py --rehighlight-site --format --check # verify zero format/highlight drift
 
-Starts one `faber lsp` subprocess over stdio (LSP 3.17 JSON-RPC with Content-Length
-framing) and queries `textDocument/semanticTokens/full` for each `.fab` document.
-This uses the compiler's live locale-aware lexer and HIR semantic layer across all
-bundled reader locales (`en`, `ar`, `de`, `es`, `fr`, `he`, `hi`, `la`, `pt-BR`,
-`ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`) and multi-section `.fab` files (`+++ toml`,
-`+++ faber`, `+++ faber test`, `+++ sexp`).
+Pipeline per `.fab` block:
+  1. Optional `--format` pass: runs `faber format` (default `preserve` style, optional
+     `--width N`, optional `--library-home DIR`) to normalize indentation and vertical
+     rhythm while keeping authored syntax intact. Blocks carrying `data-faber-format="skip"`
+     (deliberate surface-syntax demos or incomplete fragments) or `data-faber-verify="external"`
+     without `--library-home` skip formatting while still being highlighted.
+  2. Highlight pass: spawns one `faber lsp` subprocess over stdio (LSP 3.17 JSON-RPC) and
+     queries `textDocument/semanticTokens/full` for compiler-exact multi-locale highlighting
+     across all 14 reader locales and multi-section `.fab` files (`+++ toml`, `+++ faber`,
+     `+++ faber test`, `+++ sexp`, plus lightweight `+++ lean` highlighting).
 """
 
 from __future__ import annotations
@@ -28,13 +33,16 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
-EXAMPLES_DIR = REPO_ROOT / "site" / "examples"
+SITE_DIR = REPO_ROOT / "site"
+EXAMPLES_DIR = SITE_DIR / "examples"
 DEFAULT_FABER = "faber"
 HOME_FABER = Path.home() / ".faber" / "bin" / "faber"
+FORMAT_TIMEOUT_S = 60
 
 # Map `faber lsp` semantic token legend types to `site/assets/silicon.css` classes.
 # Semantic roles intentionally left unmapped (variables, parameters, fields, functions,
@@ -64,7 +72,16 @@ PRE_CODE_RE = re.compile(
 )
 TAG_RE = re.compile(r"<[^>]+>")
 DATA_VERIFY_RE = re.compile(r'\bdata-faber-verify="([^"]*)"')
+DATA_LANG_RE = re.compile(r'\bdata-faber-lang="([^"]*)"')
+DATA_FORMAT_RE = re.compile(r'\bdata-faber-format="([^"]*)"')
 FAB_NAME_RE = re.compile(r"\b([A-Za-z0-9_.-]+\.fab)\b")
+
+SITE_SKIP_PREFIXES: tuple[str, ...] = (
+    "i18n/",
+    "examples/en/",
+    "compute/",
+    "reference/current/",
+)
 
 
 def load_sync_i18n():
@@ -92,6 +109,39 @@ def resolve_faber(explicit: str | None) -> str:
     if HOME_FABER.is_file():
         return str(HOME_FABER)
     raise FileNotFoundError("faber binary not found on PATH or at ~/.faber/bin/faber; pass --faber <path>")
+
+
+def format_faber_source(
+    faber: str,
+    source: str,
+    *,
+    name: str = "snippet.fab",
+    width: int | None = None,
+    library_home: str | None = None,
+) -> str:
+    """Format one complete `.fab` source unit with `faber format` (default `preserve` style)."""
+    safe_name = re.sub(r"[^A-Za-z0-9_.-]", "_", name)
+    if not safe_name.endswith(".fab"):
+        safe_name += ".fab"
+    with tempfile.TemporaryDirectory(prefix="faber-format-") as tmp:
+        path = Path(tmp) / safe_name
+        path.write_text(source.rstrip("\n") + "\n", encoding="utf-8")
+        cmd: list[str] = [faber, "format", "--stdout"]
+        if width is not None:
+            cmd.extend(["--width", str(width)])
+        if library_home:
+            cmd.extend(["--library-home", library_home])
+        cmd.append(str(path))
+        try:
+            proc = subprocess.run(
+                cmd, capture_output=True, text=True, errors="replace", timeout=FORMAT_TIMEOUT_S
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"`faber format` timed out on {name}") from exc
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout).replace(str(path), name).strip()
+            raise RuntimeError(f"`faber format` failed on {name} (exit {proc.returncode}):\n{detail}")
+        return proc.stdout.rstrip("\n")
 
 
 def utf16_to_char_offsets(line: str) -> list[int]:
@@ -339,17 +389,50 @@ def _strip_tags(markup: str) -> str:
     return html.unescape(TAG_RE.sub("", markup))
 
 
-def rehighlight_html(page_html: str, highlighter: FaberLspHighlighter) -> tuple[str, int]:
-    """Re-highlight every `.fab` `<pre><code>` block in an HTML page using `faber lsp`.
+def _is_faber_block(open_tags: str, context: str, source: str) -> tuple[bool, str, str | None, str | None]:
+    """Identify whether a `<pre><code>` block is Faber code.
 
-    Returns `(updated_html, highlighted_block_count)`. Non-Faber blocks (CLI commands
-    starting with `$ ` or blocks without a `.fab` title / `data-faber-verify` attribute)
-    are left untouched.
+    Returns `(is_faber, filename, verify_mode, format_mode)`.
+    """
+    lang_match = DATA_LANG_RE.search(open_tags)
+    verify_match = DATA_VERIFY_RE.search(open_tags)
+    format_match = DATA_FORMAT_RE.search(open_tags)
+    title = FAB_NAME_RE.search(context)
+
+    verify_mode = verify_match.group(1) if verify_match else None
+    format_mode = format_match.group(1) if format_match else None
+
+    if lang_match is not None:
+        is_fab = lang_match.group(1) in ("fab", "faber")
+    elif verify_mode is not None:
+        is_fab = True
+    elif title is not None and not source.lstrip().startswith("$ "):
+        is_fab = True
+    else:
+        is_fab = False
+
+    name = title.group(1) if title else "snippet.fab"
+    return is_fab, name, verify_mode, format_mode
+
+
+def rehighlight_html(
+    page_html: str,
+    highlighter: FaberLspHighlighter,
+    *,
+    faber: str | None = None,
+    format_code: bool = False,
+    width: int | None = None,
+    library_home: str | None = None,
+) -> tuple[str, int, int]:
+    """Format (optional) and re-highlight every `.fab` block in an HTML page.
+
+    Returns `(updated_html, highlighted_block_count, formatted_block_count)`.
     """
     out: list[str] = []
     cursor = 0
     prev_end = 0
-    count = 0
+    highlighted_count = 0
+    formatted_count = 0
     for match in PRE_CODE_RE.finditer(page_html):
         open_tags, inner, close_tags = match.group(1), match.group(2), match.group(3)
         head_start = page_html.rfind('class="code-block"', 0, match.start())
@@ -358,22 +441,28 @@ def rehighlight_html(page_html: str, highlighter: FaberLspHighlighter) -> tuple[
         prev_end = match.end()
 
         source = _strip_tags(inner)
-        explicit = DATA_VERIFY_RE.search(open_tags)
-        title = FAB_NAME_RE.search(context)
-
-        is_fab = (explicit is not None) or (title is not None and not source.lstrip().startswith("$ "))
+        is_fab, name, verify_mode, format_mode = _is_faber_block(open_tags, context, source)
         if not is_fab:
             continue
 
-        name = title.group(1) if title else "snippet.fab"
+        if format_code and faber is not None:
+            skip_format = (format_mode == "skip") or (
+                verify_mode == "external" and not library_home
+            )
+            if not skip_format:
+                source = format_faber_source(
+                    faber, source, name=name, width=width, library_home=library_home
+                )
+                formatted_count += 1
+
         highlighted = highlighter.highlight(source, name=name)
         out.append(page_html[cursor:match.start()])
         out.append(open_tags + highlighted + close_tags)
         cursor = match.end()
-        count += 1
+        highlighted_count += 1
 
     out.append(page_html[cursor:])
-    return "".join(out), count
+    return "".join(out), highlighted_count, formatted_count
 
 
 def discover_example_pages(examples_dir: Path = EXAMPLES_DIR) -> list[Path]:
@@ -386,14 +475,37 @@ def discover_example_pages(examples_dir: Path = EXAMPLES_DIR) -> list[Path]:
     ]
 
 
+def discover_site_pages(site_dir: Path = SITE_DIR) -> list[Path]:
+    """Return every static HTML page under `site/` that contains at least one `.fab` block."""
+    pages: list[Path] = []
+    for path in sorted(site_dir.rglob("*.html")):
+        rel = path.relative_to(site_dir).as_posix()
+        if any(rel.startswith(prefix) for prefix in SITE_SKIP_PREFIXES):
+            continue
+        text = path.read_text(encoding="utf-8")
+        prev_end = 0
+        for match in PRE_CODE_RE.finditer(text):
+            open_tags, inner = match.group(1), match.group(2)
+            head_start = text.rfind('class="code-block"', 0, match.start())
+            in_code_block = head_start > prev_end
+            context = _strip_tags(text[head_start:match.start()]) if in_code_block else ""
+            prev_end = match.end()
+            is_fab, _, _, _ = _is_faber_block(open_tags, context, _strip_tags(inner))
+            if is_fab:
+                pages.append(path)
+                break
+    return pages
+
+
 def main(
     argv: list[str] | None = None,
     *,
     examples_dir: Path = EXAMPLES_DIR,
+    site_dir: Path = SITE_DIR,
 ) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__.split("\n\n", 1)[0],
-        epilog="Uses `faber lsp` (`textDocument/semanticTokens/full`) for compiler-exact HTML syntax highlighting.",
+        epilog="Runs optional `faber format` (preserve style) + `faber lsp` semantic highlighting.",
     )
     parser.add_argument(
         "source",
@@ -416,20 +528,47 @@ def main(
         help="re-highlight all live `/examples/` locale pages in place",
     )
     parser.add_argument(
+        "--rehighlight-site",
+        action="store_true",
+        help="re-highlight all static site pages with `.fab` blocks (`/examples/`, `/domains/`, `/language/`, `/start/`)",
+    )
+    parser.add_argument(
+        "--format",
+        action="store_true",
+        help="run `faber format` (default `preserve` style) before highlighting (skips `data-faber-format=\"skip\"`)",
+    )
+    parser.add_argument(
+        "--width",
+        type=int,
+        default=None,
+        metavar="N",
+        help="optional display-column wrap width passed to `faber format` when `--format` is enabled",
+    )
+    parser.add_argument(
+        "--library-home",
+        default=None,
+        metavar="DIR",
+        help="optional provider directory passed to `faber format` for `data-faber-verify=\"external\"` blocks",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
-        help="with --rehighlight/--rehighlight-examples, exit 1 if any page differs without modifying files",
+        help="with --rehighlight*/--rehighlight-site, exit 1 if any page differs without modifying files",
     )
     args = parser.parse_args(argv)
 
     rehighlight_targets: list[Path] = []
-    if args.rehighlight_examples:
+    if args.rehighlight_site:
+        rehighlight_targets.extend(discover_site_pages(site_dir))
+    elif args.rehighlight_examples:
         rehighlight_targets.extend(discover_example_pages(examples_dir))
     if args.rehighlight:
-        rehighlight_targets.extend(args.rehighlight)
+        for p in args.rehighlight:
+            if p not in rehighlight_targets:
+                rehighlight_targets.append(p)
 
     if not rehighlight_targets and not args.source:
-        parser.error("provide a `.fab` file (or `-`), --rehighlight, or --rehighlight-examples")
+        parser.error("provide a `.fab` file (or `-`), --rehighlight, --rehighlight-examples, or --rehighlight-site")
 
     try:
         faber = resolve_faber(args.faber)
@@ -442,26 +581,39 @@ def main(
             if rehighlight_targets:
                 changed: list[Path] = []
                 total_blocks = 0
+                total_formatted = 0
                 for page_path in rehighlight_targets:
                     original = page_path.read_text(encoding="utf-8")
-                    updated, blocks = rehighlight_html(original, highlighter)
+                    updated, blocks, formatted = rehighlight_html(
+                        original,
+                        highlighter,
+                        faber=faber,
+                        format_code=args.format,
+                        width=args.width,
+                        library_home=args.library_home,
+                    )
                     total_blocks += blocks
+                    total_formatted += formatted
                     if updated != original:
                         changed.append(page_path)
                         if not args.check:
                             page_path.write_text(updated, encoding="utf-8")
+                fmt_note = f" ({total_formatted} formatted)" if args.format else ""
                 if args.check:
                     if changed:
                         for p in changed:
-                            print(f"ERROR: {p}: syntax highlighting out of sync with `faber lsp`", file=sys.stderr)
+                            print(
+                                f"ERROR: {p}: `.fab` block formatting/highlighting out of sync",
+                                file=sys.stderr,
+                            )
                         return 1
                     print(
-                        f"OK: {len(rehighlight_targets)} page(s), {total_blocks} `.fab` block(s) "
-                        "match `faber lsp` semantic highlighting."
+                        f"OK: {len(rehighlight_targets)} page(s), {total_blocks} `.fab` block(s){fmt_note} "
+                        "match the Faber snippet pipeline."
                     )
                     return 0
                 print(
-                    f"Re-highlighted {total_blocks} `.fab` block(s) across {len(rehighlight_targets)} page(s) "
+                    f"Processed {total_blocks} `.fab` block(s){fmt_note} across {len(rehighlight_targets)} page(s) "
                     f"({len(changed)} file(s) updated)."
                 )
                 return 0
@@ -473,6 +625,10 @@ def main(
                 path = Path(args.source)
                 src = path.read_text(encoding="utf-8")
                 name = path.name
+            if args.format:
+                src = format_faber_source(
+                    faber, src, name=name, width=args.width, library_home=args.library_home
+                )
             print(f'<pre class="code-pre"><code>{highlighter.highlight(src, name=name)}</code></pre>')
             return 0
     except (OSError, RuntimeError) as exc:

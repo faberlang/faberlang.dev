@@ -138,13 +138,13 @@
 
 <span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> dividend, <span class="tok-ty">int</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">if</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
-    <span class="tok-kw">return</span> dividend / divisor
+    <span class="tok-kw">return</span> dividend <span class="tok-op">/</span> divisor
 }
 
 <span class="tok-kw">main</span> {
     <span class="tok-kw">let</span> <span class="tok-ty">int</span> quotient <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> -<span class="tok-num">1</span>
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"quotient = § · fallback = § · floor = §\n"</span>(quotient, fallback, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">let</span> <span class="tok-ty">int</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"quotient = § · fallback = § · floor = §\n"</span>(quotient, fallback, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
     </div>
   </section>

@@ -24,18 +24,36 @@ from __future__ import annotations
 import argparse
 import datetime
 import html
+import importlib.util
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
 BASE_URL = "https://faberlang.org"
 REF_PREFIX = "/reference/current"
 PDF_FILENAME = "faber-language-reference.pdf"
+_ACTIVE_HIGHLIGHTER: object | None = None
+
+
+def _load_highlight_faber():
+    mod = sys.modules.get("highlight_faber")
+    if mod is not None:
+        return mod
+    path = SCRIPTS_DIR / "highlight-faber.py"
+    spec = importlib.util.spec_from_file_location("highlight_faber", path)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["highlight_faber"] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 # Part I chapters in canonical compendium order: (skill, file, url_slug, fallback_title).
 CHAPTER_SPECS: tuple[tuple[str, str, str, str], ...] = (
@@ -297,12 +315,18 @@ def code_block_html(code_lines: list[str], caption: str = "", lang: str = "fab")
     code = "\n".join(line.expandtabs(4).rstrip() for line in code_lines).strip("\n")
     head_label = caption or lang or "code"
     cls = f' class="language-{h(lang)}"' if lang else ""
+    rendered = h(code)
+    if _ACTIVE_HIGHLIGHTER is not None and lang.lower() in ("fab", "faber"):
+        try:
+            rendered = _ACTIVE_HIGHLIGHTER.highlight(code, name="reference.fab")
+        except (OSError, RuntimeError):
+            rendered = h(code)
     return (
         '<div class="code-block ref-code-block">\n'
         '  <div class="code-head">\n'
         f'    <span class="code-title">{h(head_label)}</span>\n'
         "  </div>\n"
-        f'  <pre class="code-pre"><code{cls}>{h(code)}</code></pre>\n'
+        f'  <pre class="code-pre"><code{cls}>{rendered}</code></pre>\n'
         "</div>"
     )
 
@@ -1667,8 +1691,36 @@ def generate_site(
     export: dict,
     pdf_filename: str = PDF_FILENAME,
     sitemap_path: Path | None = None,
+    highlighter: object | None = None,
 ) -> list[str]:
     """Generate the entire `/reference/` tree into `out_dir` and return all generated canonical URLs."""
+    global _ACTIVE_HIGHLIGHTER
+    prev_highlighter = _ACTIVE_HIGHLIGHTER
+    _ACTIVE_HIGHLIGHTER = highlighter
+    try:
+        return _generate_site_impl(
+            out_dir=out_dir,
+            version=version,
+            date=date,
+            chapters_raw=chapters_raw,
+            export=export,
+            pdf_filename=pdf_filename,
+            sitemap_path=sitemap_path,
+        )
+    finally:
+        _ACTIVE_HIGHLIGHTER = prev_highlighter
+
+
+def _generate_site_impl(
+    *,
+    out_dir: Path,
+    version: str,
+    date: str,
+    chapters_raw: list[tuple[str, str, str]],
+    export: dict,
+    pdf_filename: str = PDF_FILENAME,
+    sitemap_path: Path | None = None,
+) -> list[str]:
     locale = export.get("locale", "en")
     ref_root = out_dir / "reference"
     current = ref_root / "current"
@@ -1783,15 +1835,27 @@ def main(argv: list[str] | None = None) -> int:
         for skill, filename, slug, fallback_title in CHAPTER_SPECS
     ]
 
-    urls = generate_site(
-        out_dir=Path(args.out),
-        version=version,
-        date=generation_date(),
-        chapters_raw=chapters_raw,
-        export=export,
-        pdf_filename=args.pdf_name,
-        sitemap_path=Path(args.sitemap) if args.sitemap else None,
-    )
+    highlighter_ctx = nullcontext(None)
+    hl_mod = _load_highlight_faber()
+    if hl_mod is not None:
+        try:
+            hl = hl_mod.FaberLspHighlighter(args.faber)
+            hl.start()
+            highlighter_ctx = hl
+        except (OSError, RuntimeError) as exc:
+            print(f"note: faber lsp highlighting unavailable ({exc}); falling back to plain code blocks", file=sys.stderr)
+
+    with highlighter_ctx as highlighter:
+        urls = generate_site(
+            out_dir=Path(args.out),
+            version=version,
+            date=generation_date(),
+            chapters_raw=chapters_raw,
+            export=export,
+            pdf_filename=args.pdf_name,
+            sitemap_path=Path(args.sitemap) if args.sitemap else None,
+            highlighter=highlighter,
+        )
     print(
         f"wrote {len(urls)} reference pages under {Path(args.out) / 'reference' / 'current'} "
         f"(Faber {version}, {len(export.get('entries', []))} entries, {len(export.get('grammar', []))} productions)"

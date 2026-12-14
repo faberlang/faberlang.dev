@@ -134,10 +134,10 @@
         <span class="code-title"><code>apps/hello-worker/src/main.fab</code> (excerpt)</span>
         <span class="code-caption">Verbatim from faberlang/cloudflare · cloudflare:worker + cloudflare:d1 + pagina:pagina</span>
       </div>
-<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:worker"</span> <span class="tok-kw">let</span> cf
+<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:worker"</span> <span class="tok-kw">let</span> cf
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:d1"</span> <span class="tok-kw">let</span> d1
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:pagina"</span> <span class="tok-kw">let</span> pagina
-<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:route"</span> <span class="tok-kw">let</span> route
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:route"</span> <span class="tok-kw">let</span> <span class="tok-kw">route</span>
 
 <span class="tok-kw">fn</span> render_home(<span class="tok-ty">string</span> app_name, <span class="tok-ty">string</span> user_name, <span class="tok-ty">bool</span> same_origin) <span class="tok-op">→</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">let</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">"main"</span>, [pagina.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"shell"</span>)], [

@@ -134,16 +134,16 @@
         <span class="code-title"><code>exempla/triga-basics.fab</code></span>
         <span class="code-caption">Verbatim from faberlang/triga · math, colors, and validated material facts</span>
       </div>
-<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"triga:math"</span>
+<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"triga:math"</span>
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"triga:material/base"</span>
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"triga:material/basic"</span>
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">vector</span>&lt;<span class="tok-ty">f32</span>, <span class="tok-kw">size</span> <span class="tok-num">3</span>&gt; origin <span class="tok-op">←</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vector</span>&lt;<span class="tok-ty">f32</span>, <span class="tok-kw">size</span> <span class="tok-num">3</span>&gt;
-    <span class="tok-kw">let</span> <span class="tok-ty">matrix</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>, <span class="tok-num">4</span>]&gt; matrix <span class="tok-op">←</span> math.matrix_identity()
+    <span class="tok-kw">let</span> <span class="tok-ty">vector</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, <span class="tok-kw">size</span> <span class="tok-num">3</span><span class="tok-op">&gt;</span> origin <span class="tok-op">←</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vector</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, <span class="tok-kw">size</span> <span class="tok-num">3</span><span class="tok-op">&gt;</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">matrix</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>, <span class="tok-num">4</span>]<span class="tok-op">&gt;</span> <span class="tok-ty">matrix</span> <span class="tok-op">←</span> math.matrix_identity()
 
     <span class="tok-kw">let</span> base.Material base_material <span class="tok-op">←</span> base.material_from_name(<span class="tok-str">"hello-voxel"</span>)
-    <span class="tok-kw">let</span> _ unlit_color <span class="tok-op">←</span> math.Color {r = <span class="tok-num">1.0</span>, g = <span class="tok-num">0.5</span>, b = <span class="tok-num">0.0</span>}
+    <span class="tok-kw">let</span> <span class="tok-kw">_</span> unlit_color <span class="tok-op">←</span> math.Color {r <span class="tok-op">=</span> <span class="tok-num">1.0</span>, g <span class="tok-op">=</span> <span class="tok-num">0.5</span>, b <span class="tok-op">=</span> <span class="tok-num">0.0</span>}
     <span class="tok-kw">let</span> basic.UnlitMaterial <span class="tok-op">∪</span> <span class="tok-ty">none</span> unlit <span class="tok-op">←</span> basic.basic_material(<span class="tok-str">"hello-voxel-unlit"</span>, unlit_color)
     <span class="tok-kw">assert</span> unlit <span class="tok-op">⊭</span> <span class="tok-ty">none</span>
     <span class="tok-kw">print</span> base_material.pipeline_facts()
@@ -166,13 +166,13 @@
         <span class="code-title"><code>exempla/cornell.fab</code> (excerpt)</span>
         <span class="code-caption">Rank-two GPU kernel generating a periodic trefoil surface in Triga</span>
       </div>
-<pre class="code-pre"><code><span class="tok-op">@</span> <span class="tok-kw">public</span>
-<span class="tok-kw">kernel</span> trefoil&lt;<span class="tok-kw">size</span> U, <span class="tok-kw">size</span> V&gt;(<span class="tok-ty">tf32</span>[<span class="tok-num">2</span>] shape, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[U, V] x, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[U, V] y, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[U, V] z) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
+<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">@</span> <span class="tok-kw">public</span>
+<span class="tok-kw">kernel</span> trefoil<span class="tok-op">&lt;</span><span class="tok-kw">size</span> <span class="tok-ty">U</span>, <span class="tok-kw">size</span> <span class="tok-ty">V</span><span class="tok-op">&gt;</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">2</span>] shape, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] x, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] y, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] z) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
     <span class="tok-kw">for</span> <span class="tok-kw">from</span> x <span class="tok-kw">at</span> [i, j] <span class="tok-kw">thread</span> <span class="tok-kw">lane</span> {
-        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> t <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> * (i <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) / (U <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
-        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> a <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> * (j <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) / (V <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
-        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> phase <span class="tok-op">←</span> <span class="tok-num">2.0</span> * t + <span class="tok-num">0.17</span>
-        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> r <span class="tok-op">←</span> <span class="tok-num">2.0</span> + cos (<span class="tok-num">3.0</span> * t)
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> t <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> <span class="tok-op">*</span> (i <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) <span class="tok-op">/</span> (<span class="tok-ty">U</span> <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> a <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> <span class="tok-op">*</span> (j <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) <span class="tok-op">/</span> (<span class="tok-ty">V</span> <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> phase <span class="tok-op">←</span> <span class="tok-num">2.0</span> <span class="tok-op">*</span> t <span class="tok-op">+</span> <span class="tok-num">0.17</span>
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> r <span class="tok-op">←</span> <span class="tok-num">2.0</span> <span class="tok-op">+</span> cos (<span class="tok-num">3.0</span> <span class="tok-op">*</span> t)
     }
 }</code></pre>
     </div>
