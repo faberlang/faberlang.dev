@@ -395,7 +395,7 @@ def build_llm_prompt(
         f"   - `python3 -B scripts/update-releases.py --from-json {RELEASES_JSON} --check`",
         "   - `python3 -B scripts/build-reference-html-test.py` and `python3 -B scripts/build-reference-compendium-test.py`",
         f"   - Build `/reference/current/` HTML into a temporary directory outside the repo using `{FABER_BIN}` to confirm `faber explain --export` and the reference generator work cleanly.",
-        f"   - Run `python3 -B scripts/verify-i18n-code.py --faber {FABER_BIN}` to check/run/test every `scripts/i18n-examples/*.fab` and every Faber block on the live `/i18n/` pages against `{FABER_TAG}`; if a snippet drifted, regenerate it with `faber convert --to <locale>`, re-localize user-defined identifiers, and update the page.",
+        f"   - Run `python3 -B scripts/verify-i18n-code.py --faber {FABER_BIN}` to check/run/test every `scripts/i18n-examples/*.fab` and every Faber block on the live `/examples/` pages against `{FABER_TAG}`; if a snippet drifted, regenerate Pass 1 with `python3 -B scripts/generate-i18n.py --faber {FABER_BIN} --locale <locale>`, then complete Pass 2 (native-language localization of user-defined identifiers, comments, strings, and captions) and update the page.",
         "   - Validate `site/sitemap.xml` and `site/feed.xml` parse cleanly as XML.",
         "   - Confirm `git status` contains NO files under `site/reference/current/`, NO `__pycache__/`, and NO local paths/hostnames.",
         "5. Do NOT run `git commit`, `git push`, `git tag`, or `gh` commands — the outer workflow handles git push, PR creation, CI checks, merge, deploy tagging, and issue updates.",
