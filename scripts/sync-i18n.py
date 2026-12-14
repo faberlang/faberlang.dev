@@ -38,6 +38,173 @@ REGIONS: tuple[str, ...] = (
 
 
 @dataclass(frozen=True)
+class LedgerStrings:
+    title: str
+    bundled_fmt: str
+    live_fmt: str
+    paper_label: str
+    regions: dict[str, str]
+
+
+LEDGER_STRINGS: dict[str, LedgerStrings] = {
+    "en": LedgerStrings(
+        title="Reader locales",
+        bundled_fmt="{n} bundled",
+        live_fmt="{live} of {total} live",
+        paper_label="Paper 04 →",
+        regions={
+            "Europe & Americas": "Europe & Americas",
+            "Middle East & South Asia": "Middle East & South Asia",
+            "East & Southeast Asia": "East & Southeast Asia",
+        },
+    ),
+    "de": LedgerStrings(
+        title="Sprachumgebungen",
+        bundled_fmt="{n} integriert",
+        live_fmt="{live} von {total} aktiv",
+        paper_label="Paper 04 →",
+        regions={
+            "Europe & Americas": "Europa & Amerika",
+            "Middle East & South Asia": "Naher Osten & Südasien",
+            "East & Southeast Asia": "Ost- & Südostasien",
+        },
+    ),
+    "es": LedgerStrings(
+        title="Locales de lectura",
+        bundled_fmt="{n} integrados",
+        live_fmt="{live} de {total} activos",
+        paper_label="Artículo 04 →",
+        regions={
+            "Europe & Americas": "Europa y América",
+            "Middle East & South Asia": "Medio Oriente y Sur de Asia",
+            "East & Southeast Asia": "Asia Oriental y Sudeste",
+        },
+    ),
+    "fr": LedgerStrings(
+        title="Locales de lecture",
+        bundled_fmt="{n} intégrées",
+        live_fmt="{live} sur {total} actives",
+        paper_label="Article 04 →",
+        regions={
+            "Europe & Americas": "Europe et Amériques",
+            "Middle East & South Asia": "Moyen-Orient et Asie du Sud",
+            "East & Southeast Asia": "Asie de l'Est et du Sud-Est",
+        },
+    ),
+    "la": LedgerStrings(
+        title="Sermones lectoris",
+        bundled_fmt="{n} inclusi",
+        live_fmt="{live} ex {total} vivi",
+        paper_label="Commentarius 04 →",
+        regions={
+            "Europe & Americas": "Europa et America",
+            "Middle East & South Asia": "Oriens Medius et Asia Australis",
+            "East & Southeast Asia": "Asia Orientalis",
+        },
+    ),
+    "pt-BR": LedgerStrings(
+        title="Idiomas de leitura",
+        bundled_fmt="{n} integrados",
+        live_fmt="{live} de {total} ativos",
+        paper_label="Artigo 04 →",
+        regions={
+            "Europe & Americas": "Europa e Américas",
+            "Middle East & South Asia": "Oriente Médio e Sul da Ásia",
+            "East & Southeast Asia": "Leste e Sudeste Asiático",
+        },
+    ),
+    "ru": LedgerStrings(
+        title="Языковые локали",
+        bundled_fmt="{n} встроено",
+        live_fmt="{live} из {total} доступно",
+        paper_label="Статья 04 →",
+        regions={
+            "Europe & Americas": "Европа и Америка",
+            "Middle East & South Asia": "Ближний Восток и Южная Азия",
+            "East & Southeast Asia": "Восточная и Юго-Вост. Азия",
+        },
+    ),
+    "ar": LedgerStrings(
+        title="لغات القراءة",
+        bundled_fmt="{n} مدمجة",
+        live_fmt="{live} من {total} متاحة",
+        paper_label="الورقة 04 ←",
+        regions={
+            "Europe & Americas": "أوروبا والأمريكتان",
+            "Middle East & South Asia": "الشرق الأوسط وجنوب آسيا",
+            "East & Southeast Asia": "شرق وجنوب شرق آسيا",
+        },
+    ),
+    "he": LedgerStrings(
+        title="שפות קריאה",
+        bundled_fmt="{n} מובנות",
+        live_fmt="{live} מתוך {total} זמינות",
+        paper_label="מאמר 04 ←",
+        regions={
+            "Europe & Americas": "אירופה ואמריקה",
+            "Middle East & South Asia": "המזרח התיכון ודרום אסיה",
+            "East & Southeast Asia": "מזרח ודרום-מזרח אסיה",
+        },
+    ),
+    "hi": LedgerStrings(
+        title="पठन लोकेल",
+        bundled_fmt="{n} अंतर्निहित",
+        live_fmt="{total} में से {live} सक्रिय",
+        paper_label="शोधपत्र 04 →",
+        regions={
+            "Europe & Americas": "यूरोप और अमेरिका",
+            "Middle East & South Asia": "मध्य पूर्व और दक्षिण एशिया",
+            "East & Southeast Asia": "पूर्व और दक्षिण-पूर्व एशिया",
+        },
+    ),
+    "th-TH": LedgerStrings(
+        title="ภาษาการอ่าน",
+        bundled_fmt="ในตัว {n} ภาษา",
+        live_fmt="พร้อมใช้ {live} จาก {total}",
+        paper_label="เอกสาร 04 →",
+        regions={
+            "Europe & Americas": "ยุโรปและอเมริกา",
+            "Middle East & South Asia": "ตะวันออกกลางและเอเชียใต้",
+            "East & Southeast Asia": "เอเชียตะวันออกและอาเซียน",
+        },
+    ),
+    "vi": LedgerStrings(
+        title="Ngôn ngữ đọc",
+        bundled_fmt="{n} tích hợp",
+        live_fmt="{live}/{total} khả dụng",
+        paper_label="Bài viết 04 →",
+        regions={
+            "Europe & Americas": "Châu Âu & Châu Mỹ",
+            "Middle East & South Asia": "Trung Đông & Nam Á",
+            "East & Southeast Asia": "Đông Á & Đông Nam Á",
+        },
+    ),
+    "zh-Hans": LedgerStrings(
+        title="阅读语言",
+        bundled_fmt="内置 {n} 种",
+        live_fmt="已上线 {live}/{total}",
+        paper_label="论文 04 →",
+        regions={
+            "Europe & Americas": "欧洲与美洲",
+            "Middle East & South Asia": "中东与南亚",
+            "East & Southeast Asia": "东亚与东南亚",
+        },
+    ),
+    "zh-Hant": LedgerStrings(
+        title="閱讀語言",
+        bundled_fmt="內建 {n} 種",
+        live_fmt="已上線 {live}/{total}",
+        paper_label="論文 04 →",
+        regions={
+            "Europe & Americas": "歐洲與美洲",
+            "Middle East & South Asia": "中東與南亞",
+            "East & Southeast Asia": "東亞與東南亞",
+        },
+    ),
+}
+
+
+@dataclass(frozen=True)
 class LocaleSpec:
     code: str
     native_name: str
@@ -110,18 +277,21 @@ def render_hreflang_block(live_codes: set[str]) -> str:
 def render_grid_block(live_codes: set[str], active_code: str | None) -> str:
     live_count = len(live_codes)
     total_count = len(LOCALES)
+    active_loc = LOCALE_BY_CODE.get(active_code or "en", LOCALE_BY_CODE["en"])
+    strings = LEDGER_STRINGS.get(active_loc.code, LEDGER_STRINGS["en"])
+    direction = active_loc.direction
     count_label = (
-        f"{live_count} bundled"
+        strings.bundled_fmt.format(n=live_count)
         if live_count == total_count
-        else f"{live_count} of {total_count} live"
+        else strings.live_fmt.format(live=live_count, total=total_count)
     )
 
     lines = [
         GRID_START,
-        '  <nav class="locale-ledger" dir="ltr" aria-label="Reader locales">',
+        f'  <nav class="locale-ledger" dir="{direction}" aria-label="{html.escape(strings.title, quote=True)}">',
         '    <div class="locale-ledger-head">',
-        '      <span class="locale-ledger-title">Reader locales</span>',
-        f'      <span class="locale-ledger-meta">{count_label} · <code>faber convert --to &lt;locale&gt;</code> · <a href="/papers/04-sealed-locales/">Paper 04 →</a></span>',
+        f'      <span class="locale-ledger-title">{html.escape(strings.title)}</span>',
+        f'      <span class="locale-ledger-meta">{html.escape(count_label)} · <code>faber convert --to &lt;locale&gt;</code> · <a href="/papers/04-sealed-locales/">{html.escape(strings.paper_label)}</a></span>',
         '    </div>',
         '    <dl class="locale-ledger-rows">',
     ]
@@ -130,8 +300,9 @@ def render_grid_block(live_codes: set[str], active_code: str | None) -> str:
         members = [loc for loc in LOCALES if loc.region == region]
         if not members:
             continue
+        region_label = strings.regions.get(region, region)
         lines.append('      <div class="locale-ledger-row">')
-        lines.append(f'        <dt class="locale-ledger-region">{html.escape(region)}</dt>')
+        lines.append(f'        <dt class="locale-ledger-region">{html.escape(region_label)}</dt>')
         lines.append('        <dd class="locale-ledger-codes">')
         for idx, loc in enumerate(members):
             if idx > 0:
@@ -186,7 +357,9 @@ def validate_page_metadata(path: Path, text: str, locale: LocaleSpec) -> list[st
     if '<a href="/examples/" aria-current="page">Examples</a>' not in text:
         errors.append(f"{path}: expected active /examples/ link in topnav")
 
-    if locale.direction == "rtl" and 'dir="rtl"' not in text:
+    if locale.direction == "rtl" and not re.search(
+        r'<div\b[^>]*class="[^"]*\bi18n-localized\b[^"]*"[^>]*\bdir="rtl"', text
+    ):
         errors.append(f'{path}: RTL locale {locale.code} must set dir="rtl" on localized content')
 
     return errors

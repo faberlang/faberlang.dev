@@ -77,6 +77,11 @@ class SyncI18nTest(unittest.TestCase):
 
             pt_html = (examples_dir / "pt-BR" / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="locale-ledger"', pt_html)
+            self.assertIn('Idiomas de leitura', pt_html)
+            self.assertIn('Europa e Américas', pt_html)
+            self.assertIn('Oriente Médio e Sul da Ásia', pt_html)
+            self.assertIn('Leste e Sudeste Asiático', pt_html)
+            self.assertIn('Artigo 04 →', pt_html)
             self.assertIn('href="/examples/pt-BR/" hreflang="pt-BR"', pt_html)
             self.assertIn('aria-current="page">pt-BR</a>', pt_html)
             self.assertIn('hreflang="pt-BR" href="https://faberlang.org/examples/pt-BR/"', pt_html)
@@ -84,6 +89,18 @@ class SyncI18nTest(unittest.TestCase):
             changed2, errors2 = sync_i18n.sync_or_check(examples_dir, sitemap, check_only=True)
             self.assertEqual(changed2, [])
             self.assertEqual(errors2, [])
+
+    def test_every_registered_locale_has_ledger_translations_and_rtl_dir(self) -> None:
+        for loc in sync_i18n.LOCALES:
+            self.assertIn(loc.code, sync_i18n.LEDGER_STRINGS)
+            strings = sync_i18n.LEDGER_STRINGS[loc.code]
+            for region in sync_i18n.REGIONS:
+                self.assertIn(region, strings.regions)
+        ar_block = sync_i18n.render_grid_block({"en", "ar"}, "ar")
+        self.assertIn('<nav class="locale-ledger" dir="rtl"', ar_block)
+        self.assertIn("لغات القراءة", ar_block)
+        self.assertIn("أوروبا والأمريكتان", ar_block)
+        self.assertIn("الورقة 04 ←", ar_block)
 
     def test_rtl_locale_requires_dir_rtl(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
