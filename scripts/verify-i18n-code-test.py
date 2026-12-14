@@ -194,8 +194,12 @@ class VerifyWithStubFaberTest(unittest.TestCase):
         (self.examples / name).write_text(source, encoding="utf-8")
 
     def write_page(self, locale: str, html: str) -> None:
-        (self.i18n / locale).mkdir(parents=True, exist_ok=True)
-        (self.i18n / locale / "index.html").write_text(html, encoding="utf-8")
+        if locale == "en":
+            self.i18n.mkdir(parents=True, exist_ok=True)
+            (self.i18n / "index.html").write_text(html, encoding="utf-8")
+        else:
+            (self.i18n / locale).mkdir(parents=True, exist_ok=True)
+            (self.i18n / locale / "index.html").write_text(html, encoding="utf-8")
 
     def run_main(self, *argv: str) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()

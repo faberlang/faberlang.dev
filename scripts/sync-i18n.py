@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Synchronize and validate the /i18n/ locale selector grid, hreflang tags, and sitemap.
+"""Synchronize and validate the /examples/ reader-locale ledger, hreflang tags, and sitemap.
 
 Zero external dependencies (stdlib Python 3.11+).
 
 Usage:
-  python3 scripts/sync-i18n.py          # Sync grid + hreflang blocks across site/i18n/
-  python3 scripts/sync-i18n.py --check  # Verify all /i18n/ pages and sitemap.xml are in sync
+  python3 scripts/sync-i18n.py          # Sync ledger + hreflang blocks across site/examples/
+  python3 scripts/sync-i18n.py --check  # Verify all /examples/ pages and sitemap.xml are in sync
 """
 
 from __future__ import annotations
@@ -21,13 +21,20 @@ from xml.etree import ElementTree as ET
 BASE_URL = "https://faberlang.org"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = REPO_ROOT / "site"
-I18N_DIR = SITE_DIR / "i18n"
+EXAMPLES_DIR = SITE_DIR / "examples"
+I18N_DIR = EXAMPLES_DIR  # compatibility alias for sibling scripts/tests
 SITEMAP_PATH = SITE_DIR / "sitemap.xml"
 
 GRID_START = "<!-- i18n-grid:start -->"
 GRID_END = "<!-- i18n-grid:end -->"
 HREFLANG_START = "<!-- i18n-hreflang:start -->"
 HREFLANG_END = "<!-- i18n-hreflang:end -->"
+
+REGIONS: tuple[str, ...] = (
+    "Europe & Americas",
+    "Middle East & South Asia",
+    "East & Southeast Asia",
+)
 
 
 @dataclass(frozen=True)
@@ -38,35 +45,49 @@ class LocaleSpec:
     flag: str
     direction: str = "ltr"
     script_axis: str = ""
+    region: str = "Europe & Americas"
 
 
-# Canonical order for the /i18n/ locale selector grid.
-# Adding a new locale: append its LocaleSpec here, create site/i18n/<code>/index.html,
+# Canonical order for the /examples/ reader-locale ledger.
+# Adding a new locale: append its LocaleSpec here, create site/examples/<code>/index.html,
 # add its URL to site/sitemap.xml, and run `python3 scripts/sync-i18n.py`.
 LOCALES: tuple[LocaleSpec, ...] = (
-    LocaleSpec("en", "English", "English", "🇺🇸", "ltr", "Latin · base"),
-    LocaleSpec("ar", "العربية", "Arabic", "🌐", "rtl", "Arabic · RTL bidi"),
-    LocaleSpec("de", "Deutsch", "German", "🇩🇪", "ltr", "Latin · compounds"),
-    LocaleSpec("es", "Español", "Spanish", "🇪🇸", "ltr", "Latin · diacritics"),
-    LocaleSpec("fr", "Français", "French", "🇫🇷", "ltr", "Latin · diacritics"),
-    LocaleSpec("he", "עברית", "Hebrew", "🇮🇱", "rtl", "Hebrew · RTL bidi"),
-    LocaleSpec("hi", "हिन्दी", "Hindi", "🇮🇳", "ltr", "Devanagari · grapheme"),
-    LocaleSpec("la", "Latina", "Latin", "🏛️", "ltr", "Latin · canonical keys"),
-    LocaleSpec("pt-BR", "Português (BR)", "Portuguese (Brazil)", "🇧🇷", "ltr", "Latin · diacritics"),
-    LocaleSpec("ru", "Русский", "Russian", "🇷🇺", "ltr", "Cyrillic"),
-    LocaleSpec("th-TH", "ภาษาไทย", "Thai", "🇹🇭", "ltr", "Thai · unspaced"),
-    LocaleSpec("vi", "Tiếng Việt", "Vietnamese", "🇻🇳", "ltr", "Latin · stacked tones"),
-    LocaleSpec("zh-Hans", "简体中文", "Chinese (Simplified)", "🇨🇳", "ltr", "Simplified Han"),
-    LocaleSpec("zh-Hant", "繁體中文", "Chinese (Traditional)", "🇹🇼", "ltr", "Traditional Han"),
+    LocaleSpec("en", "English", "English", "🇺🇸", "ltr", "Latin · base", "Europe & Americas"),
+    LocaleSpec("de", "Deutsch", "German", "🇩🇪", "ltr", "Latin · compounds", "Europe & Americas"),
+    LocaleSpec("es", "Español", "Spanish", "🇪🇸", "ltr", "Latin · diacritics", "Europe & Americas"),
+    LocaleSpec("fr", "Français", "French", "🇫🇷", "ltr", "Latin · diacritics", "Europe & Americas"),
+    LocaleSpec("la", "Latina", "Latin", "🏛️", "ltr", "Latin · canonical keys", "Europe & Americas"),
+    LocaleSpec("pt-BR", "Português (BR)", "Portuguese (Brazil)", "🇧🇷", "ltr", "Latin · diacritics", "Europe & Americas"),
+    LocaleSpec("ru", "Русский", "Russian", "🇷🇺", "ltr", "Cyrillic", "Europe & Americas"),
+    LocaleSpec("ar", "العربية", "Arabic", "🌐", "rtl", "Arabic · RTL bidi", "Middle East & South Asia"),
+    LocaleSpec("he", "עברית", "Hebrew", "🇮🇱", "rtl", "Hebrew · RTL bidi", "Middle East & South Asia"),
+    LocaleSpec("hi", "हिन्दी", "Hindi", "🇮🇳", "ltr", "Devanagari · grapheme", "Middle East & South Asia"),
+    LocaleSpec("th-TH", "ภาษาไทย", "Thai", "🇹🇭", "ltr", "Thai · unspaced", "East & Southeast Asia"),
+    LocaleSpec("vi", "Tiếng Việt", "Vietnamese", "🇻🇳", "ltr", "Latin · stacked tones", "East & Southeast Asia"),
+    LocaleSpec("zh-Hans", "简体中文", "Chinese (Simplified)", "🇨🇳", "ltr", "Simplified Han", "East & Southeast Asia"),
+    LocaleSpec("zh-Hant", "繁體中文", "Chinese (Traditional)", "🇹🇼", "ltr", "Traditional Han", "East & Southeast Asia"),
 )
 
 LOCALE_BY_CODE: dict[str, LocaleSpec] = {loc.code: loc for loc in LOCALES}
 
 
-def discover_live_locales(i18n_dir: Path) -> set[str]:
+def locale_href(code: str) -> str:
+    """Site-relative URL for a locale showcase (English is canonical at /examples/)."""
+    return "/examples/" if code == "en" else f"/examples/{code}/"
+
+
+def locale_canonical(code: str) -> str:
+    return f"{BASE_URL}{locale_href(code)}"
+
+
+def locale_page_path(examples_dir: Path, code: str) -> Path:
+    return (examples_dir / "index.html") if code == "en" else (examples_dir / code / "index.html")
+
+
+def discover_live_locales(examples_dir: Path) -> set[str]:
     live: set[str] = set()
     for loc in LOCALES:
-        if (i18n_dir / loc.code / "index.html").is_file():
+        if locale_page_path(examples_dir, loc.code).is_file():
             live.add(loc.code)
     return live
 
@@ -74,13 +95,13 @@ def discover_live_locales(i18n_dir: Path) -> set[str]:
 def render_hreflang_block(live_codes: set[str]) -> str:
     lines = [
         HREFLANG_START,
-        f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}/i18n/">',
+        f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}/examples/">',
     ]
     for loc in LOCALES:
         if loc.code in live_codes:
             lines.append(
                 f'<link rel="alternate" hreflang="{html.escape(loc.code, quote=True)}" '
-                f'href="{BASE_URL}/i18n/{html.escape(loc.code, quote=True)}/">'
+                f'href="{html.escape(locale_canonical(loc.code), quote=True)}">'
             )
     lines.append(HREFLANG_END)
     return "\n".join(lines)
@@ -90,73 +111,52 @@ def render_grid_block(live_codes: set[str], active_code: str | None) -> str:
     live_count = len(live_codes)
     total_count = len(LOCALES)
     count_label = (
-        f"{live_count} locales"
+        f"{live_count} bundled"
         if live_count == total_count
         else f"{live_count} of {total_count} live"
     )
 
-    if active_code is not None:
-        lines = [
-            GRID_START,
-            '  <nav class="i18n-strip" aria-label="Localized showcase pages">',
-            f'    <a class="i18n-strip-all" href="/i18n/">← All {live_count} locales</a>',
-            '    <ul class="i18n-strip-codes">',
-        ]
-        for loc in LOCALES:
+    lines = [
+        GRID_START,
+        '  <nav class="locale-ledger" aria-label="Reader locales">',
+        '    <div class="locale-ledger-head">',
+        '      <span class="locale-ledger-title">Reader locales</span>',
+        f'      <span class="locale-ledger-meta">{count_label} · <code>faber convert --to &lt;locale&gt;</code> · <a href="/papers/04-sealed-locales/">Paper 04 →</a></span>',
+        '    </div>',
+        '    <dl class="locale-ledger-rows">',
+    ]
+
+    for region in REGIONS:
+        members = [loc for loc in LOCALES if loc.region == region]
+        if not members:
+            continue
+        lines.append('      <div class="locale-ledger-row">')
+        lines.append(f'        <dt class="locale-ledger-region">{html.escape(region)}</dt>')
+        lines.append('        <dd class="locale-ledger-codes">')
+        for idx, loc in enumerate(members):
+            if idx > 0:
+                lines.append('          <span class="locale-ledger-sep" aria-hidden="true">·</span>')
             code_esc = html.escape(loc.code, quote=True)
-            en_esc = html.escape(loc.english_name, quote=True)
+            href_esc = html.escape(locale_href(loc.code), quote=True)
+            tooltip = f"{loc.native_name} — {loc.english_name} ({loc.code})"
+            if loc.script_axis:
+                tooltip += f" · {loc.script_axis}"
             if loc.code in live_codes:
                 cur = ' aria-current="page"' if loc.code == active_code else ""
                 lines.append(
-                    f'      <li><a href="/i18n/{code_esc}/" hreflang="{code_esc}" '
-                    f'title="{en_esc} ({code_esc})"{cur}>{code_esc}</a></li>'
+                    f'          <a href="{href_esc}" hreflang="{code_esc}" '
+                    f'title="{html.escape(tooltip, quote=True)}"{cur}>{code_esc}</a>'
                 )
             else:
                 lines.append(
-                    f'      <li><span class="i18n-strip-pending" aria-disabled="true" '
-                    f'title="{en_esc} ({code_esc}) — translation in progress">{code_esc}</span></li>'
+                    f'          <span class="locale-ledger-pending" aria-disabled="true" '
+                    f'title="{html.escape(tooltip + " — translation in progress", quote=True)}">{code_esc}</span>'
                 )
-        lines.extend([
-            '    </ul>',
-            '  </nav>',
-            f'  {GRID_END}',
-        ])
-        return "\n".join(lines)
+        lines.append('        </dd>')
+        lines.append('      </div>')
 
-    lines = [
-        GRID_START,
-        '  <nav class="i18n-ledger" aria-label="Localized showcase pages">',
-        '    <div class="i18n-ledger-head">',
-        '      <h2 class="i18n-ledger-title">Reader locales</h2>',
-        f'      <span class="i18n-ledger-meta">{count_label} · <code>faber convert --to &lt;locale&gt;</code></span>',
-        '    </div>',
-        '    <div class="i18n-ledger-grid">',
-    ]
-    for loc in LOCALES:
-        code_esc = html.escape(loc.code, quote=True)
-        native_esc = html.escape(loc.native_name, quote=True)
-        en_esc = html.escape(loc.english_name, quote=True)
-        axis_esc = html.escape(loc.script_axis, quote=True)
-        if loc.code in live_codes:
-            lines.append(
-                f'      <a class="i18n-ledger-row" href="/i18n/{code_esc}/" hreflang="{code_esc}" '
-                f'title="{en_esc} ({code_esc})">'
-                f'<span class="i18n-ledger-code">{code_esc}</span>'
-                f'<span class="i18n-ledger-name" lang="{code_esc}">{native_esc}</span>'
-                f'<span class="i18n-ledger-axis">{axis_esc}</span>'
-                f'</a>'
-            )
-        else:
-            lines.append(
-                f'      <span class="i18n-ledger-row i18n-pending" aria-disabled="true" '
-                f'title="{en_esc} ({code_esc}) — translation in progress">'
-                f'<span class="i18n-ledger-code">{code_esc}</span>'
-                f'<span class="i18n-ledger-name" lang="{code_esc}">{native_esc}</span>'
-                f'<span class="i18n-ledger-axis">Soon</span>'
-                f'</span>'
-            )
     lines.extend([
-        '    </div>',
+        '    </dl>',
         '  </nav>',
         f'  {GRID_END}',
     ])
@@ -173,24 +173,21 @@ def replace_marked_block(text: str, start_marker: str, end_marker: str, replacem
     return pattern.sub(lambda _: replacement, text, count=1)
 
 
-def validate_page_metadata(path: Path, text: str, locale: LocaleSpec | None) -> list[str]:
+def validate_page_metadata(path: Path, text: str, locale: LocaleSpec) -> list[str]:
     errors: list[str] = []
-    expected_lang = locale.code if locale else "en"
+    expected_lang = locale.code
     if f'<html lang="{expected_lang}">' not in text:
-        errors.append(f"{path}: expected <html lang=\"{expected_lang}\">")
+        errors.append(f'{path}: expected <html lang="{expected_lang}">')
 
-    expected_canonical = (
-        f'{BASE_URL}/i18n/{locale.code}/' if locale else f'{BASE_URL}/i18n/'
-    )
+    expected_canonical = locale_canonical(locale.code)
     if f'<link rel="canonical" href="{expected_canonical}">' not in text:
         errors.append(f"{path}: expected canonical {expected_canonical}")
 
-    if '<a href="/i18n/" aria-current="page">i18n</a>' not in text:
-        errors.append(f"{path}: expected active /i18n/ link in topnav")
+    if '<a href="/examples/" aria-current="page">Examples</a>' not in text:
+        errors.append(f"{path}: expected active /examples/ link in topnav")
 
-    if locale and locale.direction == "rtl":
-        if 'dir="rtl"' not in text:
-            errors.append(f"{path}: RTL locale {locale.code} must set dir=\"rtl\" on localized content")
+    if locale.direction == "rtl" and 'dir="rtl"' not in text:
+        errors.append(f'{path}: RTL locale {locale.code} must set dir="rtl" on localized content')
 
     return errors
 
@@ -202,9 +199,7 @@ def check_sitemap(sitemap_path: Path, live_codes: set[str]) -> list[str]:
     tree = ET.parse(sitemap_path)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text}
-    required = [f"{BASE_URL}/i18n/"] + [
-        f"{BASE_URL}/i18n/{loc.code}/" for loc in LOCALES if loc.code in live_codes
-    ]
+    required = [locale_canonical(loc.code) for loc in LOCALES if loc.code in live_codes]
     for url in required:
         if url not in locs:
             errors.append(f"{sitemap_path}: missing <loc>{url}</loc>")
@@ -212,28 +207,29 @@ def check_sitemap(sitemap_path: Path, live_codes: set[str]) -> list[str]:
 
 
 def sync_or_check(
-    i18n_dir: Path = I18N_DIR,
+    examples_dir: Path = EXAMPLES_DIR,
     sitemap_path: Path = SITEMAP_PATH,
     check_only: bool = False,
 ) -> tuple[list[Path], list[str]]:
     changed: list[Path] = []
     errors: list[str] = []
 
-    if not i18n_dir.is_dir():
-        return changed, [f"Missing directory: {i18n_dir}"]
+    if not examples_dir.is_dir():
+        return changed, [f"Missing directory: {examples_dir}"]
 
-    # Catch unknown locale directories not registered in LOCALES.
-    for child in sorted(i18n_dir.iterdir()):
+    # Catch unknown locale directories not registered in LOCALES (en/ is an optional redirect stub).
+    for child in sorted(examples_dir.iterdir()):
         if child.is_dir() and (child / "index.html").is_file() and child.name not in LOCALE_BY_CODE:
             errors.append(f"{child}: locale directory is not registered in scripts/sync-i18n.py LOCALES")
 
-    live_codes = discover_live_locales(i18n_dir)
+    live_codes = discover_live_locales(examples_dir)
     hreflang_block = render_hreflang_block(live_codes)
 
-    targets: list[tuple[Path, LocaleSpec | None]] = [(i18n_dir / "index.html", None)]
-    for loc in LOCALES:
-        if loc.code in live_codes:
-            targets.append((i18n_dir / loc.code / "index.html", loc))
+    targets: list[tuple[Path, LocaleSpec]] = [
+        (locale_page_path(examples_dir, loc.code), loc)
+        for loc in LOCALES
+        if loc.code in live_codes
+    ]
 
     for page_path, loc in targets:
         if not page_path.is_file():
@@ -242,7 +238,7 @@ def sync_or_check(
         original = page_path.read_text(encoding="utf-8")
         try:
             updated = replace_marked_block(original, HREFLANG_START, HREFLANG_END, hreflang_block)
-            grid_block = render_grid_block(live_codes, loc.code if loc else None)
+            grid_block = render_grid_block(live_codes, loc.code)
             updated = replace_marked_block(updated, GRID_START, GRID_END, grid_block)
         except ValueError as exc:
             errors.append(f"{page_path}: {exc}")
@@ -266,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify /i18n/ pages and sitemap.xml without modifying files.",
+        help="Verify /examples/ pages and sitemap.xml without modifying files.",
     )
     args = parser.parse_args(argv)
 
@@ -276,10 +272,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {err}", file=sys.stderr)
         return 1
     if args.check:
-        live = sorted(discover_live_locales(I18N_DIR))
-        print(f"OK: /i18n/ in sync ({len(live)}/{len(LOCALES)} live: {', '.join(live)})")
+        live = sorted(discover_live_locales(EXAMPLES_DIR))
+        print(f"OK: /examples/ in sync ({len(live)}/{len(LOCALES)} live: {', '.join(live)})")
     else:
-        print(f"Synced /i18n/ ({len(changed)} file(s) updated).")
+        print(f"Synced /examples/ ({len(changed)} file(s) updated).")
     return 0
 
 

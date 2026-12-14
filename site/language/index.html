@@ -39,11 +39,11 @@
       <nav class="topnav" aria-label="Primary">
         <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
         <a href="/language/" aria-current="page">Language</a>
+        <a href="/examples/">Examples</a>
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
         <a href="/for-agents/">For Agents</a>
-        <a href="/i18n/">i18n</a>
         <a href="/start/">Get Started</a>
       </nav>
       <div class="nav-controls">
@@ -129,7 +129,7 @@
           Syntax uses mathematical symbols (<code>←</code>, <code>→</code>, <code>⇥</code>, <code>≡</code>,
           <code>⊥</code>, <code>§</code>) with no ASCII operator aliases. The assumption is direct: coding agents
           write the source and humans read the diffs, with <code>faber explain &lt;glyph&gt;</code> documenting every
-          sign. Thirteen reader languages share one canonical AST (<a href="/i18n/">explore localized pages</a>), and
+          sign. Fourteen reader languages share one canonical AST (<a href="/examples/">explore localized examples</a>), and
           optional backends emit Rust, C, Go, TypeScript, Swift, Python, or WebAssembly.
         </p>
       </div>
@@ -145,7 +145,7 @@
             <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×)</td></tr>
             <tr><th>In progress</th><td>16–256 GPUs · AMD</td></tr>
             <tr><th>Host targets</th><td>Rust · C · Go · TS · Swift · Py · WASM</td></tr>
-            <tr><th>Locales</th><td>13 reader languages (<a href="/i18n/">/i18n/</a>)</td></tr>
+            <tr><th>Locales</th><td>14 reader languages (<a href="/examples/">/examples/</a>)</td></tr>
             <tr><th>License</th><td>MIT OR Apache-2.0</td></tr>
             <tr><th>Install</th><td><a href="/start/">Get Started</a></td></tr>
             <tr><th>Datasets</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
@@ -262,7 +262,7 @@
   <section class="sec" aria-labelledby="l03">
     <div class="sec-title-row">
       <h2 class="sec-h" id="l03"><span class="sec-num">03</span> Single-source kernel, locales &amp; emitted targets</h2>
-      <a class="sec-meta" href="/i18n/">Full localized showcase (/i18n/) →</a>
+      <a class="sec-meta" href="/examples/">Full localized examples (/examples/) →</a>
     </div>
     <p class="prose">
       Below is a complete, runnable program (<code>faber run --device cpu</code> prints <code>[0.0, 0.5, 5.0, 0.0]</code>).
@@ -496,12 +496,12 @@ $L__BB2:
   <section class="sec" aria-labelledby="l05">
     <div class="sec-title-row">
       <h2 class="sec-h" id="l05"><span class="sec-num">05</span> Thirteen sealed reader locales</h2>
-      <a class="sec-meta" href="/i18n/">Browse localized pages (/i18n/) →</a>
+      <a class="sec-meta" href="/examples/">Browse localized examples (/examples/) →</a>
     </div>
     <p class="prose">
       Every file declares one sealed locale pack over the same canonical Latin-keyed AST. Keywords, built-in types,
       and compiler diagnostics render natively—allowing a Chinese GPU engineer or Brazilian systems developer to
-      work in their native language with zero semantic drift. Visit <a href="/i18n/">/i18n/</a> for native-language
+      work in their native language with zero semantic drift. Visit <a href="/examples/">/examples/</a> for native-language
       introductory pages and localized code examples, or read <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.
     </p>
     <div class="table-wrap">
@@ -601,7 +601,6 @@ $L__BB2:
       <a href="/">Home</a>
       <a href="/domains/">Domains</a>
       <a href="/papers/">Papers</a>
-      <a href="/i18n/">i18n</a>
       <a href="/start/">Get Started</a>
       <a href="/about/">About</a>
       <a href="/feed.xml">Feed</a>
