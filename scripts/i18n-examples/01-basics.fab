@@ -1,12 +1,12 @@
 import from "norma:console"
 
-fn divide(int dividend, int divisor) → int ⇥ string {
+fn divide(signed[32] dividend, signed[32] divisor) → signed[32] ⇥ string {
     if divisor ≡ 0 then throw "division by zero"
     return dividend / divisor
 }
 
 main {
-    let int quotient ← divide(10, 2) ⊥ 0
-    let int fallback ← divide(10, 0) ⊥ -1
+    let signed[32] quotient ← divide(10, 2) ⊥ 0
+    let signed[32] fallback ← divide(10, 0) ⊥ -1
     console.out ⇇ "quotient = § · fallback = § · floor = §\n"(quotient, fallback, -7 / 2)
 }

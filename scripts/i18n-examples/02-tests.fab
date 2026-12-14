@@ -4,10 +4,10 @@ locale = "en"
 +++ faber
 @ public
 class Bounds {
-    let int low
-    let int high
+    let i32 low
+    let i32 high
 
-    fn clamp(int value) → int {
+    fn clamp(i32 value) → i32 {
         if value ≺ self.low then return self.low
         if value ≻ self.high then return self.high
         return value
@@ -24,7 +24,7 @@ describe "bounds and list methods" {
     }
 
     test "sorts and sums a mutable list" {
-        mut list<int> scores ← [9, 3, 6]
+        mut list<u32> scores ← [9, 3, 6]
         scores.append(1)
         assert scores.length() ≡ 4
         assert scores.sorted().sum() ≡ 19

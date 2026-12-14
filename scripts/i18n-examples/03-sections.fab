@@ -11,7 +11,7 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
 import from "norma:console"
 
 @ public
-fn double(int n) → int {
+fn double(i32 n) → i32 {
     return n + n
 }
 
@@ -30,7 +30,7 @@ describe "double" {
 42
 
 +++ sexp hir
-(hir (fn double ((n int)) int (return (+ n n))))
+(hir (fn double ((n i32)) i32 (return (+ n n))))
 
 +++ lean model
 def double (n : Int) : Int :=
