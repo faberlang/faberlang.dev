@@ -2384,11 +2384,27 @@ table.booktabs tbody:first-child tr:first-child {
 }
 .locale-ledger-row {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px 20px;
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
+}
+.locale-ledger[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+.locale-ledger[dir="rtl"] .locale-ledger-title {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.locale-ledger[dir="rtl"] code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.locale-ledger[dir="rtl"] .locale-ledger-codes {
+  direction: ltr;
+  justify-content: flex-end;
 }
 .locale-ledger-region {
   margin: 0;
@@ -2454,6 +2470,10 @@ table.booktabs tbody:first-child tr:first-child {
 }
 .i18n-localized[dir="rtl"] .code-head {
   direction: rtl;
+}
+.i18n-localized[dir="rtl"] .code-caption {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .i18n-domain-block {
