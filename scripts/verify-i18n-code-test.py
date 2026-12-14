@@ -395,6 +395,41 @@ class VerifyWithStubFaberTest(unittest.TestCase):
         self.assertEqual((rc2, err2), (0, ""))
         self.assertIn("OK    zh-Hans", out2)
 
+    def test_interpolated_labels_and_single_word_bindings(self) -> None:
+        canonical = ('let list<i32> scores ← []\n'
+                     'let i32 clamped ← 1\n'
+                     'console.out ⇇ "scores=§ · clamped=§\\n"(scores, clamped)\n')
+
+        def check(source: str, page: str = "fr") -> str:
+            failures = MOD.check_snippet_localization(page, MOD.Snippet("sample.fab", "run", source), canonical)
+            return failures[0].detail if failures else ""
+
+        detail = check('设 list<i32> scores ← []\n设 i32 valeur ← 1\n'
+                       'console.out ⇇ "scores=§ · borné=§\\n"(scores, valeur)')
+        self.assertIn("untranslated output label(s): scores", detail)
+        self.assertIn("untranslated canonical binding(s): scores", detail)
+        self.assertIn("untranslated output label(s): clamped", check('"résultats=§ · clamped=§"'))
+        self.assertIn("untranslated canonical binding(s): clamped", check('设 i32 clamped ← 1'))
+        self.assertEqual(check('设 i32 valeur ← 1\n"résultats=§ · borné=§"(valeur)'), "")
+        self.assertEqual(check('# scores\n"scores"\nobject.scores\nscorestable'), "")
+        self.assertEqual(check(canonical, "en"), "")
+
+    def test_interpolated_prose_prefix_and_guillemets(self) -> None:
+        canonical = 'console.out ⇇ «Total scores: §»(scores)'
+        snippet = MOD.Snippet("sample.fab", "run", 'console.out ⇇ «Total scores: §»(valeur)')
+        failures = MOD.check_snippet_localization("fr", snippet, canonical)
+        self.assertIn("Total scores:", failures[0].detail)
+        translated = MOD.Snippet("sample.fab", "run", 'console.out ⇇ «Score total : §»(valeur)')
+        self.assertEqual(MOD.check_snippet_localization("fr", translated, canonical), [])
+
+    def test_shared_output_labels_are_scoped(self) -> None:
+        canonical = 'console.out ⇇ "euler=§ · clamped=§ · sha256=§"(a,b,c)'
+        source = 'console.out ⇇ "euler=§ · clamped=§ · sha256=§"(a,b,c)'
+        failures = MOD.check_snippet_localization("de", MOD.Snippet("04-math.fab", "run", source), canonical)
+        self.assertIn("clamped", failures[0].detail)
+        self.assertNotIn("euler", failures[0].detail)
+        self.assertIn("sha256", failures[0].detail)
+
     def test_library_home_checks_external_snippets(self) -> None:
         self.write_page(
             "en",
