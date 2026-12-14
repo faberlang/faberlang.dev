@@ -1,0 +1,8 @@
+import from "norma:console"
+import from "norma:process"
+
+main args args {
+    let string target ← args.get(1) ⁇ "world"
+    console.out ⇇ "hello, §\n"(target)
+    process.exit_process(0)
+}

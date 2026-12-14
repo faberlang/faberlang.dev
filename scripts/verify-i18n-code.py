@@ -43,7 +43,15 @@ HOME_FABER = Path.home() / ".faber" / "bin" / "faber"
 CHECK_MODE = "check"
 EXEC_MODES = ("run", "test", "run-cpu")
 MODES = (CHECK_MODE, *EXEC_MODES)
-EXAMPLE_MODES = {"01-basics.fab": "run", "02-tests.fab": "test", "03-kernel.fab": "run-cpu"}
+EXAMPLE_MODES = {
+    "01-basics.fab": "run",
+    "02-tests.fab": "test",
+    "03-kernel.fab": "run-cpu",
+    "04-graphics.fab": "run",
+    "05-web.fab": "run",
+    "06-systems.fab": "run",
+    "07-cli.fab": "run",
+}
 KERNEL_OUTPUT = "[0.0, 0.5, 5.0, 0.0]"
 TEST_OK_RE = re.compile(r"test result: ok\.")
 COMMAND_TIMEOUT_S = 180

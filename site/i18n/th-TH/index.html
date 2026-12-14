@@ -234,15 +234,23 @@ locale = &quot;th-TH&quot;
     <!-- 03: เคอร์เนล GPU จากซอร์สโค้ดเดียว -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> เคอร์เนล GPU จากซอร์สโค้ดเดียว</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> ตัวอย่างสั้นตามสายงาน</h2>
+        <a class="sec-meta" href="/domains/">ดูทุกสายงาน (EN) →</a>
       </div>
       <p class="prose">
-        เทนเซอร์ที่มีรูปทรงคงที่และเคอร์เนลคำนวณเป็นโครงสร้างระดับภาษา บัฟเฟอร์เอาต์พุตที่แก้ไขได้ถูกทำเครื่องหมาย
+        คอมไพเลอร์ไบนารีเดียวรองรับทั้งงานคำนวณ GPU กราฟิก 3 มิติ เว็บและ Edge ที่ตรวจสอบชนิดข้อมูล งานระบบ และเครื่องมือ CLI แบบสแตนด์อโลน ทุกตัวอย่างรันได้ทันทีและลิงก์ไปยังหน้าสายงานฉบับเต็มภาษาอังกฤษ
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">GPU Compute และ ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">ดูหน้า Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          เทนเซอร์ที่มีรูปทรงคงที่และเคอร์เนลคำนวณเป็นโครงสร้างระดับภาษา บัฟเฟอร์เอาต์พุตที่แก้ไขได้ถูกทำเครื่องหมาย
         <code>แก้ไขได้</code> ทั้งในลายเซ็นและจุดเรียกใช้ และไฟล์เดียวกันรันได้ทั้งบน CPU, Apple Metal หรือ GPU ของ NVIDIA
         ผ่าน <code>--device</code>
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (th-TH)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -268,6 +276,131 @@ locale = &quot;th-TH&quot;
     แอฟฟินรีลู(อินพุต, อคติ, <span class="tok-kw">แก้ไขได้</span> เอาต์พุต, <span class="tok-num">2.0</span>)
     คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(เอาต์พุต.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">กราฟิกและเรขาคณิต</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">ดูหน้า Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          เวกเตอร์เก็บมิติไว้ในระบบชนิดข้อมูลโดยตรง (<code>vf32[3]</code>) พร้อมผลคูณจุดในตัว (<code>⋅</code>) ซึ่งเป็นพื้นฐานของไลบรารี <a href="/domains/graphics/">Triga</a>
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (th-TH)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → จุดกระทบ=[0.0, 1.0, -2.5] · มุมหัน=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;th-TH&quot;</span>
+
++++ faber
+นำเข้า ออก <span class="tok-str">&quot;norma:console&quot;</span>
+
+ฟังก์ชัน จุดลําแสง(vf32[<span class="tok-num">3</span>] จุดเริ่มต้น, vf32[<span class="tok-num">3</span>] ทิศทาง, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    คืน จุดเริ่มต้น + ทิศทาง * t
+}
+
+เริ่ม {
+    กำหนด vf32[<span class="tok-num">3</span>] จุดเริ่มต้น <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    กำหนด vf32[<span class="tok-num">3</span>] ทิศทาง <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    กำหนด vf32[<span class="tok-num">3</span>] จุดกระทบ <span class="tok-op">←</span> จุดลําแสง(จุดเริ่มต้น, ทิศทาง, <span class="tok-num">2.5</span>)
+    กำหนด f32 มุมหัน <span class="tok-op">←</span> ทิศทาง <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> เวกเตอร์&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;จุดกระทบ=§ · มุมหัน=§\n&quot;</span>(จุดกระทบ, มุมหัน)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web และ Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">ดูหน้า Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          วิว HTML เป็นค่าที่มีชนิดข้อมูลชัดเจน จัดรูปแบบด้วยเทมเพลต <code>«…»</code> ตั้งแต่ <a href="/domains/web/">Pagina</a> จนถึง Cloudflare Workers บน WebAssembly
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (th-TH)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;th-TH&quot;</span>
+
++++ faber
+นำเข้า ออก <span class="tok-str">&quot;norma:console&quot;</span>
+
+ชนิด มุมมอง {
+    กำหนด ข้อความ แท็ก
+    กำหนด ข้อความ เนื้อหา
+
+    ฟังก์ชัน แสดงผล() <span class="tok-op">→</span> ข้อความ {
+        คืน <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(ตัวฉัน.แท็ก, ตัวฉัน.เนื้อหา, ตัวฉัน.แท็ก)
+    }
+}
+
+เริ่ม {
+    กำหนด มุมมอง หัวข้อ <span class="tok-op">←</span> มุมมอง { แท็ก <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, เนื้อหา <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(หัวข้อ.แสดงผล())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">การเขียนโปรแกรมระบบ</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">ดูหน้า Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          การคำนวณจำนวนเต็มแม่นยำในขั้นกลางและใช้นโยบายปลายทางเช่น <code>saturating&lt;u8&gt;</code> เพียงครั้งเดียวตอนจัดเก็บ ช่วยตัดพฤติกรรมไม่แน่นอนแบบภาษา C
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (th-TH)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → สว่าง=255 · จำกัดค่า=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;th-TH&quot;</span>
+
++++ faber
+นำเข้า ออก <span class="tok-str">&quot;norma:console&quot;</span>
+
+ฟังก์ชัน ผสมช่องสี(u8 ค่าตั้งต้น, u8 เพิ่มค่า, u8 ลดค่า) <span class="tok-op">→</span> อิ่มตัว&lt;u8&gt; {
+    กำหนด อิ่มตัว&lt;u8&gt; ผลลัพธ์ <span class="tok-op">←</span> ค่าตั้งต้น + เพิ่มค่า - ลดค่า
+    คืน ผลลัพธ์
+}
+
+เริ่ม {
+    กำหนด อิ่มตัว&lt;u8&gt; สว่าง <span class="tok-op">←</span> ผสมช่องสี(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    กำหนด อิ่มตัว&lt;u8&gt; จํากัดค่า <span class="tok-op">←</span> ผสมช่องสี(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;สว่าง=§ · จำกัดค่า=§\n&quot;</span>(สว่าง, จํากัดค่า)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">เครื่องมือบรรทัดคำสั่ง (CLI)</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">ดูหน้า CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          สร้างไบนารีเนทีฟแบบสแตนด์อโลนด้วย <code>faber build -t clif</code> พร้อมอาร์กิวเมนต์ในตัว ตัวดำเนินการค่าสำรอง (<code>⁇</code>) และ <code>norma:process</code>
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (th-TH)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → สวัสดี, โลก</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;th-TH&quot;</span>
+
++++ faber
+นำเข้า ออก <span class="tok-str">&quot;norma:console&quot;</span>
+นำเข้า ออก <span class="tok-str">&quot;norma:process&quot;</span>
+
+เริ่ม อาร์กิวเมนต์ อาร์กิวเมนต์ {
+    กำหนด ข้อความ เป้าหมาย <span class="tok-op">←</span> อาร์กิวเมนต์.ดึง(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;โลก&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;สวัสดี, §\n&quot;</span>(เป้าหมาย)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

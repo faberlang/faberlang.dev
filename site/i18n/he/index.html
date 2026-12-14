@@ -238,15 +238,23 @@ locale = <span class="tok-str">"he"</span>
     <!-- 03: ליבת GPU ממקור יחיד -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> ליבת GPU ממקור יחיד</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> דוגמאות מהירות לפי תחום</h2>
+        <a class="sec-meta" href="/domains/">כל התחומים (EN) →</a>
       </div>
       <p class="prose">
-        טנזורים בעלי צורה סטטית וגרעיני חישוב הם רכיבים מובנים בשפה. החוצץ הניתן לשינוי
+        אותו קובץ מהדר יחיד מכסה חישוב GPU, גרפיקה תלת-ממדית, יישומי Web ו-Edge מטופסים, תכנות מערכות וכלי CLI עצמאיים. כל דוגמה רצה מקומית ומקשרת למדריך המלא באנגלית.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">חישוב GPU ולמידת מכונה</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">למדריך Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          טנזורים בעלי צורה סטטית וגרעיני חישוב הם רכיבים מובנים בשפה. החוצץ הניתן לשינוי
         מסומן כ־<code>הפניה_משתנה</code> בחתימה ובקריאה, וכהצהרת <code>משתנה</code> מקומית,
         ואותו קובץ רץ על CPU, Apple Metal או יחידות NVIDIA דרך <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (he)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -272,6 +280,131 @@ locale = <span class="tok-str">"he"</span>
     ליניארי_מתוקן(קלט, הטיה, <span class="tok-kw">הפניה_משתנה</span> פלט, <span class="tok-num">2.0</span>)
     מסוף.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(פלט.שטח())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">גרפיקה וגאומטריה</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">למדריך Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          וקטורים נושאים את הממד ישירות במערכת הטיפוסים (<code>vf32[3]</code>) עם מכפלה סקלרית מובנית (<code>⋅</code>)—הבסיס לספריית הגרפיקה <a href="/domains/graphics/">Triga</a>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (he)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → פגיעה=[0.0, 1.0, -2.5] · הטלה=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;he&quot;</span>
+
++++ faber
+ייבא מתוך <span class="tok-str">&quot;norma:console&quot;</span>
+
+פונקציה נקודת_קרן(vf32[<span class="tok-num">3</span>] מוצא, vf32[<span class="tok-num">3</span>] כיוון, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    החזר מוצא + כיוון * t
+}
+
+ראשי {
+    יהי vf32[<span class="tok-num">3</span>] מוצא <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    יהי vf32[<span class="tok-num">3</span>] כיוון <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    יהי vf32[<span class="tok-num">3</span>] פגיעה <span class="tok-op">←</span> נקודת_קרן(מוצא, כיוון, <span class="tok-num">2.5</span>)
+    יהי f32 הטלה <span class="tok-op">←</span> כיוון <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> וקטור&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;פגיעה=§ · הטלה=§\n&quot;</span>(פגיעה, הטלה)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web ו-Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">למדריך Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          תצוגות HTML הן ערכים מטופסים פשוטים עם תבניות <code>«…»</code>—מספריית <a href="/domains/web/">Pagina</a> ועד Cloudflare Workers ב-WebAssembly.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (he)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;he&quot;</span>
+
++++ faber
+ייבא מתוך <span class="tok-str">&quot;norma:console&quot;</span>
+
+מחלקה תצוגה {
+    יהי מחרוזת תגית
+    יהי מחרוזת תוכן
+
+    פונקציה עיבוד() <span class="tok-op">→</span> מחרוזת {
+        החזר <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(עצמי.תגית, עצמי.תוכן, עצמי.תגית)
+    }
+}
+
+ראשי {
+    יהי תצוגה כותרת <span class="tok-op">←</span> תצוגה { תגית <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, תוכן <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(כותרת.עיבוד())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">תכנות מערכות</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">למדריך Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          אריתמטיקה שלמה מחושבת במדויק ומחילה מדיניות יעד—כגון <code>saturating&lt;u8&gt;</code>—פעם אחת בעת ההשמה, ללא התנהגות לא מוגדרת.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (he)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → בהיר=255 · חסום=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;he&quot;</span>
+
++++ faber
+ייבא מתוך <span class="tok-str">&quot;norma:console&quot;</span>
+
+פונקציה ערבוב_ערוץ(u8 בסיס, u8 חיזוק, u8 דעיכה) <span class="tok-op">→</span> רווי&lt;u8&gt; {
+    יהי רווי&lt;u8&gt; פלט <span class="tok-op">←</span> בסיס + חיזוק - דעיכה
+    החזר פלט
+}
+
+ראשי {
+    יהי רווי&lt;u8&gt; בהיר <span class="tok-op">←</span> ערבוב_ערוץ(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    יהי רווי&lt;u8&gt; חסום <span class="tok-op">←</span> ערבוב_ערוץ(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;בהיר=§ · חסום=§\n&quot;</span>(בהיר, חסום)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">כלי שורת פקודה</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">למדריך CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          קובצי הרצה עצמאיים נבנים עם <code>faber build -t clif</code>, עם גישה מובנית לארגומנטים, ברירת מחדל אופציונלית (<code>⁇</code>) ו-<code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (he)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → שלום, עולם</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;he&quot;</span>
+
++++ faber
+ייבא מתוך <span class="tok-str">&quot;norma:console&quot;</span>
+ייבא מתוך <span class="tok-str">&quot;norma:process&quot;</span>
+
+ראשי ארגומנטים ארגומנטים {
+    יהי מחרוזת יעד <span class="tok-op">←</span> ארגומנטים.קבל(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;עולם&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;שלום, §\n&quot;</span>(יעד)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

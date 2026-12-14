@@ -237,15 +237,23 @@ locale = &quot;vi&quot;
     <!-- 03: Nhân GPU từ một nguồn duy nhất -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Nhân GPU từ một nguồn duy nhất</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Ví dụ nhanh theo từng lĩnh vực</h2>
+        <a class="sec-meta" href="/domains/">Tất cả lĩnh vực (EN) →</a>
       </div>
       <p class="prose">
-        Tensor có hình dạng tĩnh và nhân tính toán là cấu trúc ngôn ngữ hạng nhất. Bộ đệm đầu ra khả biến được đánh
+        Cùng một tệp nhị phân trình biên dịch phục vụ tính toán GPU, đồ họa 3D, ứng dụng web và edge định kiểu, lập trình hệ thống và công cụ CLI độc lập. Mỗi đoạn mã bên dưới đều chạy trực tiếp và liên kết tới trang chi tiết bằng tiếng Anh.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Tính toán GPU & ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">Xem Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          Tensor có hình dạng tĩnh và nhân tính toán là cấu trúc ngôn ngữ hạng nhất. Bộ đệm đầu ra khả biến được đánh
         dấu <code>khả_biến</code> cả ở chữ ký lẫn nơi gọi, và cùng một tệp chạy trên CPU, Apple Metal hoặc GPU NVIDIA
         qua <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (vi)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -271,6 +279,131 @@ locale = &quot;vi&quot;
     relu_tuyến_tính(đầu_vào, độ_lệch, <span class="tok-kw">khả_biến</span> đầu_ra, <span class="tok-num">2.0</span>)
     bảng_điều_khiển.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(đầu_ra.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Đồ họa & hình học</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">Xem Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          Vector mang sẵn số chiều trong hệ thống kiểu (<code>vf32[3]</code>) cùng tích vô hướng tích hợp (<code>⋅</code>)—nền tảng của thư viện đồ họa <a href="/domains/graphics/">Triga</a>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (vi)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → giao_diem=[0.0, 1.0, -2.5] · huong_mat=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;vi&quot;</span>
+
++++ faber
+nhập từ <span class="tok-str">&quot;norma:console&quot;</span>
+
+hàm diem_tia(vf32[<span class="tok-num">3</span>] goc_tia, vf32[<span class="tok-num">3</span>] huong_tia, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    trả goc_tia + huong_tia * t
+}
+
+bắt_đầu {
+    đặt vf32[<span class="tok-num">3</span>] goc_tia <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    đặt vf32[<span class="tok-num">3</span>] huong_tia <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    đặt vf32[<span class="tok-num">3</span>] giao_diem <span class="tok-op">←</span> diem_tia(goc_tia, huong_tia, <span class="tok-num">2.5</span>)
+    đặt f32 huong_mat <span class="tok-op">←</span> huong_tia <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> vectơ&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;giao_diem=§ · huong_mat=§\n&quot;</span>(giao_diem, huong_mat)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web & Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">Xem Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          Giao diện HTML là các giá trị định kiểu thuần túy kết xuất bằng mẫu <code>«…»</code>, từ thư viện <a href="/domains/web/">Pagina</a> tới Cloudflare Workers chạy WebAssembly.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (vi)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;vi&quot;</span>
+
++++ faber
+nhập từ <span class="tok-str">&quot;norma:console&quot;</span>
+
+kiểu KhungHienThi {
+    đặt văn_bản the_html
+    đặt văn_bản noi_dung
+
+    hàm ket_xuat() <span class="tok-op">→</span> văn_bản {
+        trả <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(tôi.the_html, tôi.noi_dung, tôi.the_html)
+    }
+}
+
+bắt_đầu {
+    đặt KhungHienThi tieu_de <span class="tok-op">←</span> KhungHienThi { the_html <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, noi_dung <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(tieu_de.ket_xuat())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Lập trình hệ thống</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">Xem Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          Số học nguyên chính xác ở bước trung gian và chỉ áp dụng chính sách đích—như <code>saturating&lt;u8&gt;</code>—một lần khi lưu, loại bỏ hành vi bất định kiểu C.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (vi)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → sang=255 · gioi_han=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;vi&quot;</span>
+
++++ faber
+nhập từ <span class="tok-str">&quot;norma:console&quot;</span>
+
+hàm tron_kenh(u8 nen, u8 tang, u8 giam) <span class="tok-op">→</span> bão_hòa&lt;u8&gt; {
+    đặt bão_hòa&lt;u8&gt; dau_ra <span class="tok-op">←</span> nen + tang - giam
+    trả dau_ra
+}
+
+bắt_đầu {
+    đặt bão_hòa&lt;u8&gt; sang <span class="tok-op">←</span> tron_kenh(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    đặt bão_hòa&lt;u8&gt; gioi_han <span class="tok-op">←</span> tron_kenh(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;sang=§ · gioi_han=§\n&quot;</span>(sang, gioi_han)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Công cụ dòng lệnh (CLI)</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">Xem CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          Biên dịch tệp thực thi native độc lập bằng <code>faber build -t clif</code> với tham số tích hợp, toán tử giá trị mặc định (<code>⁇</code>) và <code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (vi)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → xin chao, the gioi</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;vi&quot;</span>
+
++++ faber
+nhập từ <span class="tok-str">&quot;norma:console&quot;</span>
+nhập từ <span class="tok-str">&quot;norma:process&quot;</span>
+
+bắt_đầu đối_số tham_so {
+    đặt văn_bản muc_tieu <span class="tok-op">←</span> tham_so.lấy(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;the gioi&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;xin chao, §\n&quot;</span>(muc_tieu)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

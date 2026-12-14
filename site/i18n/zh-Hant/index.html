@@ -233,14 +233,22 @@ locale = <span class="tok-str">"zh-Hant"</span>
     <!-- 03: 單源 GPU 計算核心 -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> 單源 GPU 計算核心</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> 各領域快速範例</h2>
+        <a class="sec-meta" href="/domains/">全部領域 (EN) →</a>
       </div>
       <p class="prose">
-        帶靜態形狀的張量與計算核心是語言原生特性。可變輸出緩衝區在函式簽章與呼叫點均需顯式標註
-        <code>可變</code>；同一份程式碼可透過 <code>--device</code> 在 CPU、Apple Metal 或 NVIDIA GPU 上直接執行。
+        同一個編譯器二進位檔涵蓋 GPU 計算、3D 圖形、強型別 Web 與邊緣應用、系統程式設計及獨立 CLI 工具。下方每個範例皆可本機執行，並連結至英文完整領域頁。
       </p>
-      <div class="code-block">
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">GPU 計算與機器學習</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">查看 Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          帶靜態形狀的張量與計算核心是語言原生特性。可變輸出緩衝區在函式簽章與呼叫點均需顯式標註
+        <code>可變</code>；同一份程式碼可透過 <code>--device</code> 在 CPU、Apple Metal 或 NVIDIA GPU 上直接執行。
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (zh-Hant)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -266,6 +274,131 @@ locale = <span class="tok-str">"zh-Hant"</span>
     仿射激活(輸入, 偏置, <span class="tok-kw">可變</span> 輸出, <span class="tok-num">2.0</span>)
     終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(輸出.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">圖形與幾何</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">查看 Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          向量在型別系統中直接攜帶維度（<code>vf32[3]</code>），內建點積運算（<code>⋅</code>），這正是 <a href="/domains/graphics/">Triga</a> 圖形函式庫的基礎。
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (zh-Hant)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → 交點=[0.0, 1.0, -2.5] · 朝向=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;zh-Hant&quot;</span>
+
++++ faber
+匯入 取自 <span class="tok-str">&quot;norma:console&quot;</span>
+
+函式 射線點(vf32[<span class="tok-num">3</span>] 起點, vf32[<span class="tok-num">3</span>] 方向, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    傳回 起點 + 方向 * t
+}
+
+入口 {
+    設為 vf32[<span class="tok-num">3</span>] 起點 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    設為 vf32[<span class="tok-num">3</span>] 方向 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    設為 vf32[<span class="tok-num">3</span>] 交點 <span class="tok-op">←</span> 射線點(起點, 方向, <span class="tok-num">2.5</span>)
+    設為 f32 朝向 <span class="tok-op">←</span> 方向 <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> 向量&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;交點=§ · 朝向=§\n&quot;</span>(交點, 朝向)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web 與邊緣計算</h3>
+          <a class="i18n-domain-link" href="/domains/web/">查看 Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          HTML 視圖是一般強型別值，透過 <code>«…»</code> 範本確定性序列化，從 <a href="/domains/web/">Pagina</a> 延伸至 WebAssembly Cloudflare Workers。
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (zh-Hant)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;zh-Hant&quot;</span>
+
++++ faber
+匯入 取自 <span class="tok-str">&quot;norma:console&quot;</span>
+
+類型 視圖 {
+    設為 文字 標籤
+    設為 文字 內容
+
+    函式 渲染() <span class="tok-op">→</span> 文字 {
+        傳回 <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(自身.標籤, 自身.內容, 自身.標籤)
+    }
+}
+
+入口 {
+    設為 視圖 標題 <span class="tok-op">←</span> 視圖 { 標籤 <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, 內容 <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(標題.渲染())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">系統程式設計</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">查看 Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          整數中間運算維持精確，並於寫入目標時一次性套用策略（如 <code>saturating&lt;u8&gt;</code>），徹底消除 C 整數未定義行為。
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (zh-Hant)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → 高亮=255 · 截斷=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;zh-Hant&quot;</span>
+
++++ faber
+匯入 取自 <span class="tok-str">&quot;norma:console&quot;</span>
+
+函式 混合通道(u8 基值, u8 增益, u8 衰減) <span class="tok-op">→</span> 飽和&lt;u8&gt; {
+    設為 飽和&lt;u8&gt; 結果 <span class="tok-op">←</span> 基值 + 增益 - 衰減
+    傳回 結果
+}
+
+入口 {
+    設為 飽和&lt;u8&gt; 高亮 <span class="tok-op">←</span> 混合通道(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    設為 飽和&lt;u8&gt; 截斷 <span class="tok-op">←</span> 混合通道(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;高亮=§ · 截斷=§\n&quot;</span>(高亮, 截斷)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">命令列工具</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">查看 CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          透過 <code>faber build -t clif</code> 直接編譯獨立原生執行檔，內建命令列參數、空值合併（<code>⁇</code>）與 <code>norma:process</code>。
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (zh-Hant)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → 你好，世界</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;zh-Hant&quot;</span>
+
++++ faber
+匯入 取自 <span class="tok-str">&quot;norma:console&quot;</span>
+匯入 取自 <span class="tok-str">&quot;norma:process&quot;</span>
+
+入口 引數 參數列表 {
+    設為 文字 目標 <span class="tok-op">←</span> 參數列表.取得(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;世界&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;你好，§\n&quot;</span>(目標)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

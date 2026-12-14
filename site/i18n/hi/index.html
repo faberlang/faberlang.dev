@@ -236,15 +236,23 @@ locale = <span class="tok-str">"hi"</span>
     <!-- 03: एक ही स्रोत से GPU कंप्यूट कर्नल -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> एक ही स्रोत से GPU कंप्यूट कर्नल</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> प्रमुख क्षेत्रों के त्वरित उदाहरण</h2>
+        <a class="sec-meta" href="/domains/">सभी क्षेत्र (EN) →</a>
       </div>
       <p class="prose">
-        स्थिर आकार वाले टेंसर और कंप्यूट कर्नल भाषा का मूल हिस्सा हैं। परिवर्तनीय आउटपुट बफ़र को फलन के हस्ताक्षर और
+        एक ही कंपाइलर बाइनरी GPU कंप्यूट, 3D ग्राफ़िक्स, टाइप्ड वेब और एज ऐप्स, सिस्टम प्रोग्रामिंग और स्टैंडअलोन CLI टूल्स को संभालता है। नीचे हर उदाहरण स्थानीय रूप से चलता है और अंग्रेज़ी में पूरे अनुभाग से जुड़ता है।
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">GPU कंप्यूट और ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">Compute देखें (EN) →</a>
+        </div>
+        <p class="prose">
+          स्थिर आकार वाले टेंसर और कंप्यूट कर्नल भाषा का मूल हिस्सा हैं। परिवर्तनीय आउटपुट बफ़र को फलन के हस्ताक्षर और
         कॉल — दोनों जगह <code>परिवर्तनीय</code> लिखकर स्पष्ट रूप से चिह्नित करना होता है; वही कोड
         <code>--device</code> बदलकर CPU, Apple Metal या NVIDIA GPU पर सीधे चलता है।
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (hi)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -270,6 +278,131 @@ locale = <span class="tok-str">"hi"</span>
     एफ़िन_रीलू(इनपुट, बायस, <span class="tok-kw">परिवर्तनीय</span> आउटपुट, <span class="tok-num">2.0</span>)
     कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(आउटपुट.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">ग्राफ़िक्स और ज्यामिति</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">Graphics · Triga देखें (EN) →</a>
+        </div>
+        <p class="prose">
+          वेक्टर अपने आयाम को सीधे टाइप सिस्टम (<code>vf32[3]</code>) में रखते हैं और नेटिव डॉट प्रोडक्ट (<code>⋅</code>) देते हैं—यही <a href="/domains/graphics/">Triga</a> लाइब्रेरी की नींव है।
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (hi)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → टक्कर=[0.0, 1.0, -2.5] · मुख=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;hi&quot;</span>
+
++++ faber
+आयात सेवन <span class="tok-str">&quot;norma:console&quot;</span>
+
+फलन किरण_बिंदु(vf32[<span class="tok-num">3</span>] मूल, vf32[<span class="tok-num">3</span>] दिशा, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    लौटाओ मूल + दिशा * t
+}
+
+आरंभ {
+    बैठा vf32[<span class="tok-num">3</span>] मूल <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    बैठा vf32[<span class="tok-num">3</span>] दिशा <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    बैठा vf32[<span class="tok-num">3</span>] टक्कर <span class="tok-op">←</span> किरण_बिंदु(मूल, दिशा, <span class="tok-num">2.5</span>)
+    बैठा f32 मुख <span class="tok-op">←</span> दिशा <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> सदिश&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;टक्कर=§ · मुख=§\n&quot;</span>(टक्कर, मुख)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">वेब और एज</h3>
+          <a class="i18n-domain-link" href="/domains/web/">Web · Pagina देखें (EN) →</a>
+        </div>
+        <p class="prose">
+          HTML व्यू सादे टाइप्ड मान होते हैं जिन्हें <code>«…»</code> टेम्पलेट से रेंडर किया जाता है—<a href="/domains/web/">Pagina</a> से WebAssembly Cloudflare Workers तक।
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (hi)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;hi&quot;</span>
+
++++ faber
+आयात सेवन <span class="tok-str">&quot;norma:console&quot;</span>
+
+वर्ग दृश्य {
+    बैठा पाठ टैग
+    बैठा पाठ विषय
+
+    फलन रेंडर() <span class="tok-op">→</span> पाठ {
+        लौटाओ <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(मैं.टैग, मैं.विषय, मैं.टैग)
+    }
+}
+
+आरंभ {
+    बैठा दृश्य शीर्षक <span class="tok-op">←</span> दृश्य { टैग <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, विषय <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(शीर्षक.रेंडर())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">सिस्टम प्रोग्रामिंग</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">Systems देखें (EN) →</a>
+        </div>
+        <p class="prose">
+          पूर्णांक अंकगणित मध्यवर्ती चरणों में सटीक रहता है और <code>saturating&lt;u8&gt;</code> जैसी नीति केवल स्टोरेज पर लागू होती है, जिससे C जैसी अनिर्धारित त्रुटियाँ नहीं होतीं।
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (hi)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → उज्ज्वल=255 · सीमित=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;hi&quot;</span>
+
++++ faber
+आयात सेवन <span class="tok-str">&quot;norma:console&quot;</span>
+
+फलन चैनल_मिश्रण(u8 आधार, u8 वृद्धि, u8 कमी) <span class="tok-op">→</span> संतृप्त&lt;u8&gt; {
+    बैठा संतृप्त&lt;u8&gt; परिणाम <span class="tok-op">←</span> आधार + वृद्धि - कमी
+    लौटाओ परिणाम
+}
+
+आरंभ {
+    बैठा संतृप्त&lt;u8&gt; उज्ज्वल <span class="tok-op">←</span> चैनल_मिश्रण(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    बैठा संतृप्त&lt;u8&gt; सीमित <span class="tok-op">←</span> चैनल_मिश्रण(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;उज्ज्वल=§ · सीमित=§\n&quot;</span>(उज्ज्वल, सीमित)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">कमांड-लाइन टूल्स</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">CLI · Coreutils देखें (EN) →</a>
+        </div>
+        <p class="prose">
+          <code>faber build -t clif</code> से स्वतंत्र नेटिव बाइनरी बनते हैं, जिनमें बिल्ट-इन आर्ग्युमेंट, वैकल्पिक डिफ़ॉल्ट (<code>⁇</code>) और <code>norma:process</code> शामिल हैं।
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (hi)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → नमस्ते, दुनिया</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;hi&quot;</span>
+
++++ faber
+आयात सेवन <span class="tok-str">&quot;norma:console&quot;</span>
+आयात सेवन <span class="tok-str">&quot;norma:process&quot;</span>
+
+आरंभ तर्क तर्क {
+    बैठा पाठ लक्ष्य <span class="tok-op">←</span> तर्क.पाओ(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;दुनिया&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;नमस्ते, §\n&quot;</span>(लक्ष्य)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

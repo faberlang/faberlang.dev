@@ -236,15 +236,23 @@ locale = <span class="tok-str">"pt-BR"</span>
     <!-- 03: Núcleo de GPU em fonte única -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Núcleo de GPU em código-fonte único</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> Exemplos rápidos por domínio</h2>
+        <a class="sec-meta" href="/domains/">Todos os domínios (EN) →</a>
       </div>
       <p class="prose">
-        Tensores com forma estática e núcleos de computação fazem parte nativa da linguagem. Buffers mutáveis de
+        O mesmo binário do compilador cobre computação em GPU, gráficos 3D, aplicações web e edge tipadas, sistemas nativos e ferramentas CLI. Cada trecho abaixo executa localmente e aponta para a seção completa em inglês.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Computação GPU e ML</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">Explorar Compute (EN) →</a>
+        </div>
+        <p class="prose">
+          Tensores com forma estática e núcleos de computação fazem parte nativa da linguagem. Buffers mutáveis de
         saída são marcados com <code>mutável</code> tanto na assinatura quanto na chamada, e o mesmo arquivo executa
         em CPU, Apple Metal ou GPUs NVIDIA com a flag <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (pt-BR)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -270,6 +278,131 @@ locale = <span class="tok-str">"pt-BR"</span>
     afim_relu(entrada, viés, <span class="tok-kw">mutável</span> resultado, <span class="tok-num">2.0</span>)
     terminal.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(resultado.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Gráficos e geometria</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">Explorar Graphics · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          Vetores carregam dimensão e tipo diretamente no sistema de tipos (<code>vf32[3]</code>), com produto escalar nativo (<code>⋅</code>)—a base da biblioteca gráfica <a href="/domains/graphics/">Triga</a>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (pt-BR)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → acerto=[0.0, 1.0, -2.5] · orientacao=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;pt-BR&quot;</span>
+
++++ faber
+importe de <span class="tok-str">&quot;norma:console&quot;</span>
+
+função ponto_raio(vf32[<span class="tok-num">3</span>] origem, vf32[<span class="tok-num">3</span>] direcao, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    retorne origem + direcao * t
+}
+
+principal {
+    seja vf32[<span class="tok-num">3</span>] origem <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    seja vf32[<span class="tok-num">3</span>] direcao <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    seja vf32[<span class="tok-num">3</span>] acerto <span class="tok-op">←</span> ponto_raio(origem, direcao, <span class="tok-num">2.5</span>)
+    seja f32 orientacao <span class="tok-op">←</span> direcao <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> vetor&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;acerto=§ · orientacao=§\n&quot;</span>(acerto, orientacao)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Web e Edge</h3>
+          <a class="i18n-domain-link" href="/domains/web/">Explorar Web · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          Views HTML e SVG são valores tipados formatados com blocos <code>«…»</code>, escalando da biblioteca <a href="/domains/web/">Pagina</a> até Cloudflare Workers em WebAssembly.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (pt-BR)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;pt-BR&quot;</span>
+
++++ faber
+importe de <span class="tok-str">&quot;norma:console&quot;</span>
+
+classe Visao {
+    seja texto etiqueta
+    seja texto conteudo
+
+    função renderizar() <span class="tok-op">→</span> texto {
+        retorne <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(próprio.etiqueta, próprio.conteudo, próprio.etiqueta)
+    }
+}
+
+principal {
+    seja Visao titulo <span class="tok-op">←</span> Visao { etiqueta <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, conteudo <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(titulo.renderizar())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Programação de sistemas</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">Explorar Systems (EN) →</a>
+        </div>
+        <p class="prose">
+          A aritmética inteira é exata nos passos intermediários e aplica políticas de destino—como <code>saturating&lt;u8&gt;</code>—uma única vez no armazenamento, eliminando comportamento indefinido.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (pt-BR)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → brilho=255 · limite=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;pt-BR&quot;</span>
+
++++ faber
+importe de <span class="tok-str">&quot;norma:console&quot;</span>
+
+função misturar_canal(u8 base_val, u8 ganho, u8 queda) <span class="tok-op">→</span> saturante&lt;u8&gt; {
+    seja saturante&lt;u8&gt; resultado <span class="tok-op">←</span> base_val + ganho - queda
+    retorne resultado
+}
+
+principal {
+    seja saturante&lt;u8&gt; brilho <span class="tok-op">←</span> misturar_canal(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    seja saturante&lt;u8&gt; limite <span class="tok-op">←</span> misturar_canal(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;brilho=§ · limite=§\n&quot;</span>(brilho, limite)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">Ferramentas de linha de comando</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">Explorar CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          Binários nativos independentes são gerados com <code>faber build -t clif</code>, com argumentos integrados, coalescência opcional (<code>⁇</code>) e <code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (pt-BR)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → olá, mundo</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;pt-BR&quot;</span>
+
++++ faber
+importe de <span class="tok-str">&quot;norma:console&quot;</span>
+importe de <span class="tok-str">&quot;norma:process&quot;</span>
+
+principal argumentos argumentos {
+    seja texto alvo <span class="tok-op">←</span> argumentos.obtenha(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;mundo&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;olá, §\n&quot;</span>(alvo)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 

@@ -237,15 +237,23 @@ locale = <span class="tok-str">"ar"</span>
     <!-- 03: نواة GPU من مصدر واحد -->
     <section class="sec" aria-labelledby="s03">
       <div class="sec-title-row">
-        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> نواة GPU من مصدر واحد</h2>
-        <span class="sec-meta">CPU · Metal · NVIDIA PTX</span>
+        <h2 class="sec-h" id="s03"><span class="sec-num">03</span> أمثلة سريعة عبر المجالات</h2>
+        <a class="sec-meta" href="/domains/">جميع المجالات (EN) →</a>
       </div>
       <p class="prose">
-        الموتّرات (tensors) ذات الأشكال الساكنة ونوى الحوسبة عناصر أصيلة في اللغة. يُعلَّم المخزن المؤقت
+        يمتد نفس الملف التنفيذي للمصرّف ليشمل حوسبة GPU والرسوميات وتطبيقات الويب وبرمجة الأنظمة وأدوات سطر الأوامر. كل مقتطف أدناه قابل للتشغيل محلياً ويرتبط بدليل المجال الكامل بالإنجليزية.
+      </p>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">الحوسبة وتعلّم الآلة</h3>
+          <a class="i18n-domain-link" href="/domains/compute/">دليل الحوسبة (EN) →</a>
+        </div>
+        <p class="prose">
+          الموتّرات (tensors) ذات الأشكال الساكنة ونوى الحوسبة عناصر أصيلة في اللغة. يُعلَّم المخزن المؤقت
         القابل للتغيير في التوقيع وعند الاستدعاء معًا بـ <code>قابل_للتغيير</code>، ويعمل الملف نفسه على
         CPU أو Apple Metal أو وحدات معالجة NVIDIA عبر <code>--device</code>.
-      </p>
-      <div class="code-block">
+        </p>
+        <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-kernel.fab</code> (ar)</span>
           <span class="code-caption">$ faber run --device cpu 03-kernel.fab → [0.0, 0.5, 5.0, 0.0]</span>
@@ -271,6 +279,131 @@ locale = <span class="tok-str">"ar"</span>
     الخطي_المصحح(المدخل, الانحياز, <span class="tok-kw">قابل_للتغيير</span> المخرج, <span class="tok-num">2.0</span>)
     الطرفية.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(المخرج.flatten())
 }</code></pre>
+      </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">الرسوميات والهندسة</h3>
+          <a class="i18n-domain-link" href="/domains/graphics/">دليل الرسوميات · Triga (EN) →</a>
+        </div>
+        <p class="prose">
+          تحمل المتجهات أبعادها مباشرة في نظام الأنواع (<code>vf32[3]</code>) مع الضرب النقطي الأصلي (<code>⋅</code>)—وهو أساس مكتبة الرسوميات <a href="/domains/graphics/">Triga</a>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>04-graphics.fab</code> (ar)</span>
+            <span class="code-caption">$ faber run 04-graphics.fab → تقاطع=[0.0, 1.0, -2.5] · مقابلة=-1.0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ar&quot;</span>
+
++++ faber
+استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+
+دالة نقطة_شعاع(vf32[<span class="tok-num">3</span>] أصل, vf32[<span class="tok-num">3</span>] اتجاه, f32 t) <span class="tok-op">→</span> vf32[<span class="tok-num">3</span>] {
+    أعد أصل + اتجاه * t
+}
+
+بداية {
+    ليكن vf32[<span class="tok-num">3</span>] أصل <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.0</span>]
+    ليكن vf32[<span class="tok-num">3</span>] اتجاه <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
+    ليكن vf32[<span class="tok-num">3</span>] تقاطع <span class="tok-op">←</span> نقطة_شعاع(أصل, اتجاه, <span class="tok-num">2.5</span>)
+    ليكن f32 مقابلة <span class="tok-op">←</span> اتجاه <span class="tok-op">⋅</span> ([<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> متجه&lt;f32, [<span class="tok-num">3</span>]&gt;)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;تقاطع=§ · مقابلة=§\n&quot;</span>(تقاطع, مقابلة)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">الويب والحافة</h3>
+          <a class="i18n-domain-link" href="/domains/web/">دليل الويب · Pagina (EN) →</a>
+        </div>
+        <p class="prose">
+          تُمثَّل عروض HTML كقيم مُنمَّطة عادية تُصاغ بقوالب <code>«…»</code>، وتمتد من مكتبة <a href="/domains/web/">Pagina</a> إلى Cloudflare Workers عبر WebAssembly.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>05-web.fab</code> (ar)</span>
+            <span class="code-caption">$ faber run 05-web.fab → &lt;h1&gt;Faber&lt;/h1&gt;</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ar&quot;</span>
+
++++ faber
+استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+
+صنف عرض {
+    ليكن نص وسم
+    ليكن نص محتوى
+
+    دالة تصيير() <span class="tok-op">→</span> نص {
+        أعد <span class="tok-str">&quot;&lt;§&gt;§&lt;/§&gt;&quot;</span>(ذات.وسم, ذات.محتوى, ذات.وسم)
+    }
+}
+
+بداية {
+    ليكن عرض عنوان <span class="tok-op">←</span> عرض { وسم <span class="tok-op">←</span> <span class="tok-str">&quot;h1&quot;</span>, محتوى <span class="tok-op">←</span> <span class="tok-str">&quot;Faber&quot;</span> }
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(عنوان.تصيير())
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">برمجة الأنظمة</h3>
+          <a class="i18n-domain-link" href="/domains/systems/">دليل الأنظمة (EN) →</a>
+        </div>
+        <p class="prose">
+          تُحسب العمليات الصحيحة بدقة تامة وتطبّق سياسة التخزين—مثل <code>saturating&lt;u8&gt;</code>—مرة واحدة عند الإسناد، دون سلوك غير معرّف.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>06-systems.fab</code> (ar)</span>
+            <span class="code-caption">$ faber run 06-systems.fab → ساطع=255 · محصور=0</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ar&quot;</span>
+
++++ faber
+استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+
+دالة مزج_قناة(u8 أساس, u8 تعزيز, u8 تضاؤل) <span class="tok-op">→</span> مشبع&lt;u8&gt; {
+    ليكن مشبع&lt;u8&gt; ناتج <span class="tok-op">←</span> أساس + تعزيز - تضاؤل
+    أعد ناتج
+}
+
+بداية {
+    ليكن مشبع&lt;u8&gt; ساطع <span class="tok-op">←</span> مزج_قناة(<span class="tok-num">250</span>, <span class="tok-num">200</span>, <span class="tok-num">100</span>)
+    ليكن مشبع&lt;u8&gt; محصور <span class="tok-op">←</span> مزج_قناة(<span class="tok-num">20</span>, <span class="tok-num">10</span>, <span class="tok-num">80</span>)
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;ساطع=§ · محصور=§\n&quot;</span>(ساطع, محصور)
+}</code></pre>
+        </div>
+      </div>
+      <div class="i18n-domain-block">
+        <div class="i18n-domain-head">
+          <h3 class="i18n-domain-title">أدوات سطر الأوامر</h3>
+          <a class="i18n-domain-link" href="/domains/cli/">دليل CLI · Coreutils (EN) →</a>
+        </div>
+        <p class="prose">
+          تُبنى الملفات التنفيذية الأصلية المستقلة عبر <code>faber build -t clif</code> مع دعم مدمج لمعاملات سطر الأوامر وعامل الدمج الاختياري (<code>⁇</code>) ووحدة <code>norma:process</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-title"><code>07-cli.fab</code> (ar)</span>
+            <span class="code-caption">$ faber run 07-cli.fab → مرحباً، عالم</span>
+          </div>
+<pre class="code-pre"><code>+++ toml
+locale = <span class="tok-str">&quot;ar&quot;</span>
+
++++ faber
+استورد من <span class="tok-str">&quot;norma:console&quot;</span>
+استورد من <span class="tok-str">&quot;norma:process&quot;</span>
+
+بداية وسائط معاملات {
+    ليكن نص هدف <span class="tok-op">←</span> معاملات.اجلب(<span class="tok-num">1</span>) <span class="tok-op">⁇</span> <span class="tok-str">&quot;عالم&quot;</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;مرحباً، §\n&quot;</span>(هدف)
+    process.exit_process(<span class="tok-num">0</span>)
+}</code></pre>
+        </div>
       </div>
     </section>
 
