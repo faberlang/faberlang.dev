@@ -6,7 +6,6 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
-import json
 import stat
 import sys
 import tempfile
@@ -22,6 +21,7 @@ SPEC.loader.exec_module(MOD)
 
 STUB_FABER = r'''#!/usr/bin/env python3
 import json
+import re
 import sys
 
 args = sys.argv[1:]
@@ -34,15 +34,62 @@ if cmd == "convert":
         src = handle.read()
     sys.stdout.write(f'+++ toml\nlocale = "{locale}"\n\n+++ faber\n{src}')
     sys.exit(0)
-if cmd == "explain":
-    payload = {
-        "entries": [
-            {"term": "设", "kind": "keyword", "category": "binding"},
-            {"term": "入口", "kind": "keyword", "category": "function"},
-            {"term": "布尔", "kind": "type", "category": "type"},
-        ]
-    }
-    sys.stdout.write(json.dumps(payload, ensure_ascii=False))
+if cmd == "lsp":
+    LEGEND = ["keyword", "type", "operator", "string", "number", "comment", "macro"]
+    IDX = {name: i for i, name in enumerate(LEGEND)}
+    DOCS = {}
+    def send(msg):
+        body = json.dumps(msg, ensure_ascii=False).encode("utf-8")
+        sys.stdout.buffer.write(f"Content-Length: {len(body)}\r\n\r\n".encode("ascii") + body)
+        sys.stdout.buffer.flush()
+    def recv():
+        headers = {}
+        while True:
+            raw = sys.stdin.buffer.readline()
+            if not raw:
+                return None
+            if raw in (b"\r\n", b"\n"):
+                break
+            k, v = raw.decode("ascii").split(":", 1)
+            headers[k.strip().lower()] = v.strip()
+        return json.loads(sys.stdin.buffer.read(int(headers["content-length"])).decode("utf-8"))
+    def u16(s):
+        return len(s.encode("utf-16-le")) // 2
+    while True:
+        msg = recv()
+        if msg is None:
+            break
+        m = msg.get("method")
+        rid = msg.get("id")
+        if m == "initialize":
+            send({"jsonrpc": "2.0", "id": rid, "result": {"capabilities": {"semanticTokensProvider": {"legend": {"tokenTypes": LEGEND, "tokenModifiers": []}}}}})
+        elif m == "textDocument/didOpen":
+            d = msg["params"]["textDocument"]
+            DOCS[d["uri"]] = d["text"]
+        elif m == "textDocument/didClose":
+            DOCS.pop(msg["params"]["textDocument"]["uri"], None)
+        elif m == "textDocument/semanticTokens/full":
+            text = DOCS[msg["params"]["textDocument"]["uri"]]
+            data, pl, pc = [], 0, 0
+            for li, line in enumerate(text.splitlines()):
+                if line.startswith("+++ "):
+                    dl, dc = li - pl, 0
+                    data.extend([dl, dc, u16(line), IDX["macro"], 0])
+                    pl, pc = li, 0
+                    continue
+                for hit in re.finditer(r'设|入口|布尔', line):
+                    tok = hit.group(0)
+                    col = u16(line[:hit.start()])
+                    dl = li - pl
+                    dc = col - pc if dl == 0 else col
+                    kind = "type" if tok == "布尔" else "keyword"
+                    data.extend([dl, dc, u16(tok), IDX[kind], 0])
+                    pl, pc = li, col
+            send({"jsonrpc": "2.0", "id": rid, "result": {"data": data}})
+        elif m == "shutdown":
+            send({"jsonrpc": "2.0", "id": rid, "result": None})
+        elif m == "exit":
+            break
     sys.exit(0)
 sys.exit(64)
 '''
@@ -79,6 +126,7 @@ class GenerateI18nTest(unittest.TestCase):
         self.assertTrue((out_dir / "zh-Hans" / "01-basics.fab").is_file())
         self.assertTrue((out_dir / "zh-Hans" / "04-math.fab").is_file())
         self.assertIn("SECOND (LLM) LOCALIZATION PASS REQUIRED", err)
+        self.assertIn("highlight-faber.py", err)
         self.assertIn("verify-i18n-code.py", err)
         self.assertIn("zh-Hans", err)
 
@@ -90,7 +138,7 @@ class GenerateI18nTest(unittest.TestCase):
         self.assertIn("=== zh-Hans/01-basics.fab ===", out)
         self.assertIn('locale = "zh-Hans"', out)
 
-    def test_html_format_highlights_locale_tokens(self) -> None:
+    def test_html_format_highlights_via_faber_lsp(self) -> None:
         rc, out, err = self.run_main(
             "--faber", str(self.stub), "--locale", "zh-Hans", "--example", "01-basics.fab", "--format", "html"
         )

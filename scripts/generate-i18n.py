@@ -10,25 +10,25 @@ Usage:
   python3 scripts/generate-i18n.py --locale zh-Hans --example 04-math.fab --format html
 
 Pass 1 runs `faber convert --to <locale> --stdout` over the canonical English
-`scripts/i18n-examples/*.fab` files. Automatic compiler conversion translates
-keywords, built-in types, and localized built-in method names, but intentionally
-preserves user-defined identifiers, comments, and string literals.
+`scripts/i18n-examples/*.fab` files (and uses `faber lsp` via `scripts/highlight-faber.py`
+when `--format html` is requested). Automatic compiler conversion translates keywords,
+built-in types, and localized built-in method names, but intentionally preserves
+user-defined identifiers, comments, and string literals.
 
 Always follow Pass 1 with Pass 2 (native-language localization of user-defined
-identifiers, comments, strings, and captions), then verify with
+identifiers, comments, strings, and captions), re-highlight with
+`python3 scripts/highlight-faber.py --rehighlight-examples`, and verify with
 `python3 scripts/verify-i18n-code.py`.
 """
 
 from __future__ import annotations
 
 import argparse
-import html
 import importlib.util
-import json
-import re
 import shutil
 import subprocess
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -38,48 +38,29 @@ DEFAULT_FABER = "faber"
 HOME_FABER = Path.home() / ".faber" / "bin" / "faber"
 COMMAND_TIMEOUT_S = 120
 
-FIXED_TYPES: frozenset[str] = frozenset({
-    "i8", "i16", "i32", "i64", "i128", "i256", "i512",
-    "u8", "u16", "u32", "u64", "u128", "u256", "u512",
-    "f16", "bf16", "f32", "f64", "cf32", "cf64", "d64",
-    "b8", "b16", "b32", "b64", "b128", "b256", "b512",
-    "tf32", "tf64", "vf32", "vf64", "inf", "json", "Int",
-})
 
-LEAN_KEYWORDS: frozenset[str] = frozenset({
-    "def", "theorem", "by", "unfold", "omega", "example", "lemma",
-})
-
-OPERATORS: tuple[str, ...] = (
-    "←", "↤", "→", "⇥", "⊥", "⇇", "≡", "≢", "≺", "≻", "≼", "≽",
-    "≤", "≥", "≈", "≉", "≅", "≇", "√", "∛", "∜", "÷", "⊔", "⊓",
-    "⌊", "⌋", "⌈", "⌉", "∑", "∏", "∀", "∃", "⋅", "⊺", "⊙", "⊑",
-    "⊏", "⊐", "⊒", "∈", "∉", "⊂", "⊆", "⊃", "⊇", "…", "‥", "∴",
-    "↦", "↑", "↓", "⁇", "ⅈ", "¬", "∼", "@",
-)
-
-OP_RE = re.compile("|".join(re.escape(op) for op in OPERATORS))
-TOKEN_RE = re.compile(
-    r"(?P<str>\"(?:\\.|[^\"\\])*\"|«[^»]*»|'(?:\\.|[^'\\])*')"
-    r"|(?P<num>\b0x[0-9A-Fa-f]+\b|\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b|π|∞)"
-    r"|(?P<op>" + "|".join(re.escape(op) for op in OPERATORS) + r")"
-    r"|(?P<word>[^\W\d_][\w\u0300-\u036F\u0900-\u097F\u0E00-\u0E7F\u0590-\u05FF\u0600-\u06FF\u4E00-\u9FFF\u3400-\u4DBF\u00C0-\u024F\u1E00-\u1EFF]*)",
-    re.U,
-)
+def _load_sibling(module_name: str, filename: str):
+    mod = sys.modules.get(module_name)
+    if mod is not None:
+        return mod
+    path = SCRIPTS_DIR / filename
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def load_sync_i18n():
     """Import scripts/sync-i18n.py for the canonical LOCALES registry."""
-    mod = sys.modules.get("sync_i18n")
-    if mod is not None:
-        return mod
-    spec = importlib.util.spec_from_file_location("sync_i18n", SCRIPTS_DIR / "sync-i18n.py")
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"cannot load {SCRIPTS_DIR / 'sync-i18n.py'}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["sync_i18n"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return _load_sibling("sync_i18n", "sync-i18n.py")
+
+
+def load_highlight_faber():
+    """Import scripts/highlight-faber.py for `faber lsp` semantic highlighting."""
+    return _load_sibling("highlight_faber", "highlight-faber.py")
 
 
 def resolve_faber(explicit: str | None) -> str:
@@ -110,147 +91,6 @@ def convert_example(faber: str, example_path: Path, locale: str) -> str:
             f"`faber convert --to {locale} {example_path.name}` exited {proc.returncode}:\n{detail}"
         )
     return proc.stdout
-
-
-def load_locale_vocab(faber: str, locale: str) -> tuple[frozenset[str], frozenset[str]]:
-    """Query `faber explain --locale <locale> --export` for keyword and type token sets."""
-    cmd = (faber, "explain", "--locale", locale, "--export")
-    try:
-        proc = subprocess.run(
-            cmd, capture_output=True, text=True, errors="replace", timeout=COMMAND_TIMEOUT_S
-        )
-    except (subprocess.TimeoutExpired, OSError):
-        return frozenset(), FIXED_TYPES
-    if proc.returncode != 0:
-        return frozenset(), FIXED_TYPES
-    try:
-        data = json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return frozenset(), FIXED_TYPES
-
-    keywords: set[str] = set()
-    types: set[str] = set(FIXED_TYPES)
-    word_only = re.compile(
-        r"^[^\W\d_][\w\u0300-\u036F\u0900-\u097F\u0E00-\u0E7F\u0590-\u05FF\u0600-\u06FF\u4E00-\u9FFF\u3400-\u4DBF\u00C0-\u024F\u1E00-\u1EFF]*$",
-        re.U,
-    )
-    for entry in data.get("entries", []):
-        term = entry.get("term", "")
-        if not isinstance(term, str) or not word_only.match(term):
-            continue
-        kind = entry.get("kind", "")
-        category = entry.get("category", "")
-        if kind == "type" or category == "type":
-            types.add(term)
-        elif kind in ("keyword", "annotation", "modifier", "literal", "conversion", "operator", "concept"):
-            keywords.add(term)
-    # Include quoted single-word terminals from the live grammar projection.
-    grammar_blob = json.dumps(data.get("grammar", ""), ensure_ascii=False)
-    for m in re.finditer(r"'([^'\\]{1,32})'", grammar_blob):
-        tok = m.group(1)
-        if word_only.match(tok) and tok not in types:
-            keywords.add(tok)
-    # Remove any accidental English identifier collisions on non-English locales.
-    if locale != "en":
-        keywords -= {"alias", "faber", "half", "total", "note", "line", "name", "page", "unit"}
-    return frozenset(keywords), frozenset(types)
-
-
-def highlight_faber_line(
-    line: str,
-    section: str,
-    keywords: frozenset[str],
-    types: frozenset[str],
-) -> str:
-    """Syntax-highlight one line of a `.fab` document using `silicon.css` token spans."""
-    if line.startswith("+++ "):
-        return f'<span class="tok-kw">{html.escape(line)}</span>'
-    if section in ("license", "latex", "text", "sexp"):
-        return html.escape(line)
-    if section == "toml":
-        if "=" in line:
-            lhs, rhs = line.split("=", 1)
-            return (
-                f"{html.escape(lhs)}"
-                f'<span class="tok-op">=</span>'
-                f"{highlight_faber_line(rhs, 'faber', frozenset(), frozenset())}"
-            )
-        return html.escape(line)
-
-    # Split trailing `#` comment outside quotes for faber sections.
-    code_part = line
-    comment_part = ""
-    if section == "faber":
-        in_str: str | None = None
-        escaped = False
-        for i, ch in enumerate(line):
-            if escaped:
-                escaped = False
-                continue
-            if in_str == '"' and ch == "\\":
-                escaped = True
-                continue
-            if in_str is None:
-                if ch in ('"', "'"):
-                    in_str = ch
-                elif ch == "«":
-                    in_str = "«"
-                elif ch == "#":
-                    code_part, comment_part = line[:i], line[i:]
-                    break
-            else:
-                if (in_str == "«" and ch == "»") or (in_str in ('"', "'") and ch == in_str):
-                    in_str = None
-
-    active_kw = LEAN_KEYWORDS if section == "lean" else keywords
-    active_ty = frozenset({"Int"}) if section == "lean" else types
-
-    out: list[str] = []
-    pos = 0
-    for match in TOKEN_RE.finditer(code_part):
-        if match.start() > pos:
-            out.append(html.escape(code_part[pos:match.start()]))
-        tok = match.group(0)
-        esc = html.escape(tok)
-        kind = match.lastgroup
-        if kind == "str":
-            out.append(f'<span class="tok-str">{esc}</span>')
-        elif kind == "num":
-            out.append(f'<span class="tok-num">{esc}</span>')
-        elif kind == "op":
-            out.append(f'<span class="tok-op">{esc}</span>')
-        elif kind == "word":
-            prev_ch = code_part[match.start() - 1] if match.start() > 0 else ""
-            if tok in active_ty and prev_ch != ".":
-                out.append(f'<span class="tok-ty">{esc}</span>')
-            elif tok in active_kw and prev_ch != ".":
-                out.append(f'<span class="tok-kw">{esc}</span>')
-            else:
-                out.append(esc)
-        pos = match.end()
-    if pos < len(code_part):
-        out.append(html.escape(code_part[pos:]))
-    if comment_part:
-        out.append(f'<span class="tok-cm">{html.escape(comment_part)}</span>')
-    return "".join(out)
-
-
-def highlight_faber(
-    source: str,
-    keywords: frozenset[str],
-    types: frozenset[str],
-) -> str:
-    """Syntax-highlight a complete `.fab` source document into HTML spans."""
-    section = "faber"
-    rendered: list[str] = []
-    for line in source.rstrip("\n").splitlines():
-        if line.startswith("+++ "):
-            header = line[4:].strip().split()
-            section = header[0] if header else "faber"
-            rendered.append(f'<span class="tok-kw">{html.escape(line)}</span>')
-        else:
-            rendered.append(highlight_faber_line(line, section, keywords, types))
-    return "\n".join(rendered)
 
 
 def format_post_conversion_notice(locales: list[str], count: int) -> str:
@@ -291,10 +131,12 @@ def format_post_conversion_notice(locales: list[str], count: int) -> str:
         "    - Fixed-width numeric shorthands (`i32`, `u32`, `f64`, `cf64`, `tf32`,\n"
         "      `vf32`, `b8`, `b32`, `inf`)\n"
         "\n"
-        "  VERIFY AFTER PASS 2:\n"
+        "  HIGHLIGHT & VERIFY AFTER PASS 2:\n"
+        "    python3 scripts/highlight-faber.py --rehighlight-examples\n"
         "    python3 scripts/verify-i18n-code.py\n"
         "    python3 scripts/sync-i18n.py --check\n"
-        "  (`verify-i18n-code.py` enforces `--deny-warnings`, runtime/test/CPU checks,\n"
+        "  (`highlight-faber.py` highlights every `.fab` block via `faber lsp`;\n"
+        "  `verify-i18n-code.py` enforces `--deny-warnings`, runtime/test/CPU checks,\n"
         "  and flags any untranslated English comments, declarations, or bindings.)\n"
         "================================================================================\n"
     )
@@ -328,30 +170,34 @@ def generate(
     if not examples:
         raise FileNotFoundError(f"no *.fab examples found in {examples_dir}")
 
+    highlighter_ctx = (
+        load_highlight_faber().FaberLspHighlighter(faber)
+        if output_format == "html"
+        else nullcontext(None)
+    )
+
     results: dict[str, dict[str, str]] = {}
-    for locale in locales:
-        vocab: tuple[frozenset[str], frozenset[str]] | None = None
-        if output_format == "html":
-            vocab = load_locale_vocab(faber, locale)
-        locale_map: dict[str, str] = {}
-        for example_path in examples:
-            converted = convert_example(faber, example_path, locale)
-            if output_format == "html":
-                assert vocab is not None
-                rendered = (
-                    '<pre class="code-pre"><code>'
-                    + highlight_faber(converted, vocab[0], vocab[1])
-                    + "</code></pre>\n"
-                )
-            else:
-                rendered = converted
-            locale_map[example_path.name] = rendered
-            if output_dir is not None:
-                dest_dir = output_dir / locale
-                dest_dir.mkdir(parents=True, exist_ok=True)
-                ext_name = example_path.name + (".html" if output_format == "html" else "")
-                (dest_dir / ext_name).write_text(rendered, encoding="utf-8")
-        results[locale] = locale_map
+    with highlighter_ctx as highlighter:
+        for locale in locales:
+            locale_map: dict[str, str] = {}
+            for example_path in examples:
+                converted = convert_example(faber, example_path, locale)
+                if output_format == "html":
+                    assert highlighter is not None
+                    rendered = (
+                        '<pre class="code-pre"><code>'
+                        + highlighter.highlight(converted, name=example_path.name)
+                        + "</code></pre>\n"
+                    )
+                else:
+                    rendered = converted
+                locale_map[example_path.name] = rendered
+                if output_dir is not None:
+                    dest_dir = output_dir / locale
+                    dest_dir.mkdir(parents=True, exist_ok=True)
+                    ext_name = example_path.name + (".html" if output_format == "html" else "")
+                    (dest_dir / ext_name).write_text(rendered, encoding="utf-8")
+            results[locale] = locale_map
     return results
 
 
@@ -386,7 +232,7 @@ def main(
         "--format",
         choices=("fab", "html"),
         default="fab",
-        help="emit raw `.fab` source (default) or syntax-highlighted `<pre><code>` HTML",
+        help="emit raw `.fab` source (default) or `faber lsp`-highlighted `<pre><code>` HTML",
     )
     parser.add_argument(
         "--no-notice",

@@ -189,20 +189,20 @@
           <span class="code-caption">$ faber run 01-basics.fab → thương = 5 · dự_phòng = -1 · làm_tròn_xuống = -4</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
 <span class="tok-kw">hàm</span> chia_nguyên(<span class="tok-ty">i32</span> số_bị_chia, <span class="tok-ty">i32</span> số_chia) <span class="tok-op">→</span> <span class="tok-ty">i32</span> <span class="tok-op">⇥</span> <span class="tok-ty">văn_bản</span> {
-    <span class="tok-kw">nếu</span> số_chia <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">ném</span> <span class="tok-str">&quot;chia cho không&quot;</span>
-    <span class="tok-kw">trả</span> số_bị_chia / số_chia
+    <span class="tok-kw">nếu</span> số_chia <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">ném</span> <span class="tok-str">"chia cho không"</span>
+    <span class="tok-kw">trả</span> số_bị_chia <span class="tok-op">/</span> số_chia
 }
 
 <span class="tok-kw">bắt_đầu</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> thương <span class="tok-op">←</span> chia_nguyên(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> dự_phòng <span class="tok-op">←</span> chia_nguyên(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (-<span class="tok-num">1</span>)
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;thương = § · dự_phòng = § · làm_tròn_xuống = §\n&quot;</span>(thương, dự_phòng, -<span class="tok-num">7</span> / <span class="tok-num">2</span>)
+    <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> dự_phòng <span class="tok-op">←</span> chia_nguyên(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"thương = § · dự_phòng = § · làm_tròn_xuống = §\n"</span>(thương, dự_phòng, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
 }</code></pre>
       </div>
     </section>
@@ -220,45 +220,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
           <span class="code-caption">$ faber test 02-tests.fab → 2 đạt; 0 lỗi</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
-<span class="tok-kw">kiểu</span> GiớiHạn {
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">kiểu</span> <span class="tok-ty">GiớiHạn</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> thấp
     <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> cao
-    <span class="tok-kw">khả_biến</span> <span class="tok-ty">u32</span> số_lần_kẹp = <span class="tok-num">0</span>
+    <span class="tok-kw">khả_biến</span> <span class="tok-ty">u32</span> số_lần_kẹp <span class="tok-op">=</span> <span class="tok-num">0</span>
 
     <span class="tok-kw">hàm</span> kẹp_giá_trị(<span class="tok-ty">i32</span> giá_trị) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-        <span class="tok-kw">nếu</span> giá_trị <span class="tok-op">≺</span> <span class="tok-kw">tôi</span>.thấp {
-            <span class="tok-kw">tôi</span>.số_lần_kẹp <span class="tok-op">↑</span>
-            <span class="tok-kw">trả</span> <span class="tok-kw">tôi</span>.thấp
+        <span class="tok-kw">nếu</span> giá_trị <span class="tok-op">≺</span> <span class="tok-ty">tôi</span>.thấp {
+            <span class="tok-ty">tôi</span>.số_lần_kẹp <span class="tok-op">↑</span>
+            <span class="tok-kw">trả</span> <span class="tok-ty">tôi</span>.thấp
         }
-        <span class="tok-kw">nếu</span> giá_trị <span class="tok-op">≻</span> <span class="tok-kw">tôi</span>.cao {
-            <span class="tok-kw">tôi</span>.số_lần_kẹp <span class="tok-op">↑</span>
-            <span class="tok-kw">trả</span> <span class="tok-kw">tôi</span>.cao
+        <span class="tok-kw">nếu</span> giá_trị <span class="tok-op">≻</span> <span class="tok-ty">tôi</span>.cao {
+            <span class="tok-ty">tôi</span>.số_lần_kẹp <span class="tok-op">↑</span>
+            <span class="tok-kw">trả</span> <span class="tok-ty">tôi</span>.cao
         }
         <span class="tok-kw">trả</span> giá_trị
     }
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">đối_tượng_kiểm_thử</span> <span class="tok-str">&quot;giới hạn và phương thức danh sách&quot;</span> {
-    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">&quot;kẹp giá trị và đếm số lần vượt biên&quot;</span> {
-        <span class="tok-kw">khả_biến</span> GiớiHạn khung_giới_hạn <span class="tok-op">←</span> GiớiHạn { thấp <span class="tok-op">←</span> <span class="tok-num">0</span>, cao <span class="tok-op">←</span> <span class="tok-num">10</span> }
+<span class="tok-kw">đối_tượng_kiểm_thử</span> <span class="tok-str">"giới hạn và phương thức danh sách"</span> {
+    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">"kẹp giá trị và đếm số lần vượt biên"</span> {
+        <span class="tok-kw">khả_biến</span> <span class="tok-ty">GiớiHạn</span> khung_giới_hạn <span class="tok-op">←</span> <span class="tok-ty">GiớiHạn</span> { thấp <span class="tok-op">←</span> <span class="tok-num">0</span>, cao <span class="tok-op">←</span> <span class="tok-num">10</span> }
         <span class="tok-kw">khẳng_định</span> khung_giới_hạn.kẹp_giá_trị(<span class="tok-num">5</span>) <span class="tok-op">≡</span> <span class="tok-num">5</span>
-        <span class="tok-kw">khẳng_định</span> khung_giới_hạn.kẹp_giá_trị(-<span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
+        <span class="tok-kw">khẳng_định</span> khung_giới_hạn.kẹp_giá_trị(<span class="tok-op">-</span><span class="tok-num">3</span>) <span class="tok-op">≡</span> <span class="tok-num">0</span>
         <span class="tok-kw">khẳng_định</span> khung_giới_hạn.kẹp_giá_trị(<span class="tok-num">42</span>) <span class="tok-op">≡</span> <span class="tok-num">10</span>
         <span class="tok-kw">khẳng_định</span> khung_giới_hạn.số_lần_kẹp <span class="tok-op">≡</span> <span class="tok-num">2</span>
         khung_giới_hạn.số_lần_kẹp <span class="tok-op">←</span> <span class="tok-num">0</span>
         <span class="tok-kw">khẳng_định</span> khung_giới_hạn.số_lần_kẹp <span class="tok-op">≡</span> <span class="tok-num">0</span>
     }
 
-    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">&quot;sắp xếp và tính tổng danh sách khả biến&quot;</span> {
-        <span class="tok-kw">khả_biến</span> <span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">u32</span>&gt; điểm_số <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
+    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">"sắp xếp và tính tổng danh sách khả biến"</span> {
+        <span class="tok-kw">khả_biến</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">u32</span><span class="tok-op">&gt;</span> điểm_số <span class="tok-op">←</span> [<span class="tok-num">9</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>]
         điểm_số.nối_đuôi(<span class="tok-num">1</span>)
         <span class="tok-kw">khẳng_định</span> điểm_số.độ_dài() <span class="tok-op">≡</span> <span class="tok-num">4</span>
-        <span class="tok-kw">khẳng_định</span> điểm_số.đã_sắp_xếp().tổng() <span class="tok-op">≡</span> <span class="tok-num">19</span>
+        <span class="tok-kw">khẳng_định</span> điểm_số.đã_sắp_xếp().<span class="tok-kw">tổng</span>() <span class="tok-op">≡</span> <span class="tok-num">19</span>
     }
 }</code></pre>
       </div>
@@ -277,7 +277,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
           <span class="code-caption">$ faber run 03-sections.fab → 42 · $ faber test 03-sections.fab → 1 đạt</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ license mit</span>
 SPDX-License-Identifier: MIT
@@ -286,20 +286,20 @@ SPDX-License-Identifier: MIT
 Tính $\operatorname{gấp\_đôi}(n) = n + n$ và chứng minh tương đương với $2n$.
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
 <span class="tok-kw">hàm</span> gấp_đôi(<span class="tok-ty">i32</span> giá_trị) <span class="tok-op">→</span> <span class="tok-ty">i32</span> {
-    <span class="tok-kw">trả</span> giá_trị + giá_trị
+    <span class="tok-kw">trả</span> giá_trị <span class="tok-op">+</span> giá_trị
 }
 
 <span class="tok-kw">bắt_đầu</span> {
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(gấp_đôi(<span class="tok-num">21</span>))
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(gấp_đôi(<span class="tok-num">21</span>))
 }
 
 <span class="tok-kw">+++ faber test</span>
-<span class="tok-kw">đối_tượng_kiểm_thử</span> <span class="tok-str">&quot;gấp_đôi&quot;</span> {
-    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">&quot;nhân đôi một số nguyên&quot;</span> {
+<span class="tok-kw">đối_tượng_kiểm_thử</span> <span class="tok-str">"gấp_đôi"</span> {
+    <span class="tok-kw">kiểm_thử</span> <span class="tok-str">"nhân đôi một số nguyên"</span> {
         <span class="tok-kw">khẳng_định</span> gấp_đôi(<span class="tok-num">21</span>) <span class="tok-op">≡</span> <span class="tok-num">42</span>
     }
 }
@@ -308,20 +308,20 @@ Tính $\operatorname{gấp\_đôi}(n) = n + n$ và chứng minh tương đương
 42
 
 <span class="tok-kw">+++ sexp hir</span>
-(hir (fn gấp_đôi ((giá_trị i32)) i32 (return (+ giá_trị giá_trị))))
+(<span class="tok-kw">hir</span> (<span class="tok-kw">fn</span> gấp_đôi ((<span class="tok-kw">giá_trị</span> i32)) i32 (<span class="tok-kw">return</span> (<span class="tok-kw">+</span> giá_trị giá_trị))))
 
 <span class="tok-kw">+++ sexp mir</span>
-(mir (schema 2) (fn gấp_đôi (bb0 (assign _0 (+ _1 _1)) (return))))
+(<span class="tok-kw">mir</span> (<span class="tok-kw">schema</span> <span class="tok-num">2</span>) (<span class="tok-kw">fn</span> gấp_đôi (<span class="tok-kw">bb0</span> (<span class="tok-kw">assign</span> _0 (<span class="tok-kw">+</span> _1 _1)) (<span class="tok-kw">return</span>))))
 
 <span class="tok-kw">+++ sexp lir</span>
-(lir (schema 1) (fn fn0 &quot;gấp_đôi&quot; (sig (params i32) (rets i32)) (block bb0 ...)))
+(<span class="tok-kw">lir</span> (<span class="tok-kw">schema</span> <span class="tok-num">1</span>) (<span class="tok-kw">fn</span> fn0 <span class="tok-str">"gấp_đôi"</span> (<span class="tok-kw">sig</span> (<span class="tok-kw">params</span> i32) (<span class="tok-kw">rets</span> i32)) (<span class="tok-kw">block</span> bb0 ...)))
 
 <span class="tok-kw">+++ lean model</span>
 <span class="tok-kw">def</span> gấp_đôi (giá_trị : <span class="tok-ty">Int</span>) : <span class="tok-ty">Int</span> :=
   giá_trị + giá_trị
 
 <span class="tok-kw">+++ lean proof</span>
-<span class="tok-kw">theorem</span> gấp_đôi_bằng_hai_lần (giá_trị : <span class="tok-ty">Int</span>) : gấp_đôi giá_trị = <span class="tok-num">2</span> * giá_trị := <span class="tok-kw">by</span>
+<span class="tok-kw">theorem</span> gấp_đôi_bằng_hai_lần (giá_trị : <span class="tok-ty">Int</span>) : gấp_đôi giá_trị = 2 * giá_trị := <span class="tok-kw">by</span>
   <span class="tok-kw">unfold</span> gấp_đôi
   <span class="tok-kw">omega</span></code></pre>
       </div>
@@ -340,20 +340,20 @@ Tính $\operatorname{gấp\_đôi}(n) = n + n$ và chứng minh tương đương
           <span class="code-caption">$ faber run 04-math.fab → euler=đúng · lượng_giác=đúng · cạnh_huyền=5.0 · căn_bậc_ba=3.0 · ∑k²=55 · 5!=120 · ∀=đúng · ∃=đúng</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
 <span class="tok-kw">bắt_đầu</span> {
     <span class="tok-cm"># Hằng π chính xác, đồng nhất thức Euler với số phức `ⅈ`, lượng giác tiền tố và xấp xỉ `≈`.</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">cf64</span> số_euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> + <span class="tok-num">π</span> <span class="tok-op">ⅈ</span>).exp() + <span class="tok-num">1.0</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">cf64</span> số_euler <span class="tok-op">←</span> (<span class="tok-num">0.0</span> <span class="tok-op">+</span> <span class="tok-num">π</span> <span class="tok-kw">ⅈ</span>).exp() <span class="tok-op">+</span> <span class="tok-num">1.0</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> euler_đúng <span class="tok-op">←</span> số_euler.abs() <span class="tok-op">≺</span> <span class="tok-num">1e-12</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> lượng_giác_đúng <span class="tok-op">←</span> <span class="tok-kw">cos</span>(<span class="tok-num">π</span>) <span class="tok-op">≈</span> -<span class="tok-num">1.0</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> lượng_giác_đúng <span class="tok-op">←</span> cos(<span class="tok-num">π</span>) <span class="tok-op">≈</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
 
     <span class="tok-cm"># Căn thức (`√`, `∛`), phép chia thực (`÷`), kẹp trung tố (`⊔` lớn nhất, `⊓` nhỏ nhất),</span>
     <span class="tok-cm"># và ngoặc làm tròn (`⌊x⌋` sàn, `⌈x⌉` trần, `⌊x⌉` gần nhất chẵn).</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> cạnh_huyền <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> * <span class="tok-num">3.0</span> + <span class="tok-num">4.0</span> * <span class="tok-num">4.0</span>)
+    <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> cạnh_huyền <span class="tok-op">←</span> <span class="tok-op">√</span> (<span class="tok-num">3.0</span> <span class="tok-op">*</span> <span class="tok-num">3.0</span> <span class="tok-op">+</span> <span class="tok-num">4.0</span> <span class="tok-op">*</span> <span class="tok-num">4.0</span>)
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> căn_bậc_ba <span class="tok-op">←</span> <span class="tok-op">∛</span> <span class="tok-num">27.0</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> một_nửa <span class="tok-op">←</span> <span class="tok-num">7</span> <span class="tok-op">÷</span> <span class="tok-num">2</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> đã_kẹp <span class="tok-op">←</span> một_nửa <span class="tok-op">⊔</span> <span class="tok-num">0.0</span> <span class="tok-op">⊓</span> <span class="tok-num">3.0</span>
@@ -363,10 +363,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
 
     <span class="tok-cm"># Ký hiệu rút gọn toán học: tổng (`∑`), tích (`∏`),</span>
     <span class="tok-cm"># lượng từ phổ quát (`∀`) và lượng từ tồn tại (`∃`).</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">u32</span> tổng_bình_phương <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số * chỉ_số
+    <span class="tok-kw">đặt</span> <span class="tok-ty">u32</span> tổng_bình_phương <span class="tok-op">←</span> <span class="tok-op">∑</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số <span class="tok-op">*</span> chỉ_số
     <span class="tok-kw">đặt</span> <span class="tok-ty">u32</span> giai_thừa_5 <span class="tok-op">←</span> <span class="tok-kw">rút_gọn</span> <span class="tok-kw">thông_qua</span> <span class="tok-kw">tích</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> đều_dương <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số * chỉ_số <span class="tok-op">≻</span> <span class="tok-num">0</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> có_mười_sáu <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số * chỉ_số <span class="tok-op">≡</span> <span class="tok-num">16</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> đều_dương <span class="tok-op">←</span> <span class="tok-op">∀</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số <span class="tok-op">*</span> chỉ_số <span class="tok-op">≻</span> <span class="tok-num">0</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> có_mười_sáu <span class="tok-op">←</span> <span class="tok-op">∃</span> <span class="tok-kw">từ</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">5</span> <span class="tok-kw">đặt</span> chỉ_số <span class="tok-op">∴</span> chỉ_số <span class="tok-op">*</span> chỉ_số <span class="tok-op">≡</span> <span class="tok-num">16</span>
 
     <span class="tok-cm"># Đại số tuyến tính (`⋅` nhân ma trận, `⊺` chuyển vị, `⊙` Hadamard), so sánh hợp nhất (`⊑`),</span>
     <span class="tok-cm"># thuộc khoảng (`∈`) và bao hàm khoảng (`⊂`).</span>
@@ -374,10 +374,10 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] ma_trận_gram <span class="tok-op">←</span> bảng_số <span class="tok-op">⋅</span> bảng_số <span class="tok-op">⊺</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">2</span>, <span class="tok-num">2</span>] bình_phương <span class="tok-op">←</span> bảng_số <span class="tok-op">⊙</span> bảng_số
     <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> dàn_so_sánh <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">⊑</span> ma_trận_gram <span class="tok-kw">và</span> bình_phương <span class="tok-op">⊑</span> <span class="tok-num">20.0</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> tổng_cộng <span class="tok-op">←</span> sàn + trần + gần_nhất
+    <span class="tok-kw">đặt</span> <span class="tok-ty">i32</span> tổng_cộng <span class="tok-op">←</span> sàn <span class="tok-op">+</span> trần <span class="tok-op">+</span> gần_nhất
     <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> trong_khoảng <span class="tok-op">←</span> tổng_cộng <span class="tok-op">∈</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">20</span> <span class="tok-kw">và</span> <span class="tok-num">1</span> <span class="tok-op">…</span> <span class="tok-num">4</span> <span class="tok-op">⊂</span> <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">5</span>
 
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;euler=§ · lượng_giác=§ · cạnh_huyền=§ · căn_bậc_ba=§ · kẹp=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · dàn=§ · khoảng=§\n&quot;</span>(euler_đúng, lượng_giác_đúng, cạnh_huyền, căn_bậc_ba, đã_kẹp, tổng_bình_phương, giai_thừa_5, đều_dương, có_mười_sáu, dàn_so_sánh, trong_khoảng)
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"euler=§ · lượng_giác=§ · cạnh_huyền=§ · căn_bậc_ba=§ · kẹp=§ · ∑k²=§ · 5!=§ · ∀=§ · ∃=§ · dàn=§ · khoảng=§\n"</span>(euler_đúng, lượng_giác_đúng, cạnh_huyền, căn_bậc_ba, đã_kẹp, tổng_bình_phương, giai_thừa_5, đều_dương, có_mười_sáu, dàn_so_sánh, trong_khoảng)
 }</code></pre>
       </div>
     </section>
@@ -395,33 +395,33 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
           <span class="code-caption">$ faber run 05-numerics.fab → bão_hòa=100 · nửa_mở=99 · quay_vòng=74 · xác_suất=1.0 · không_âm=0.0 · ieee=đúng</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
 <span class="tok-kw">bắt_đầu</span> {
     <span class="tok-cm"># Số học trung gian chính xác: chính sách tràn chỉ áp dụng một lần khi lưu đích.</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">u8</span> vế_trái <span class="tok-op">←</span> <span class="tok-num">90</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">u8</span> vế_phải <span class="tok-op">←</span> <span class="tok-num">40</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; đã_bão_hòa <span class="tok-op">←</span> vế_trái + vế_phải
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span>&gt; nửa_mở <span class="tok-op">←</span> vế_trái + vế_phải
-    <span class="tok-kw">đặt</span> <span class="tok-kw">môđun</span>&lt;<span class="tok-ty">u8</span>&gt; quay_vòng <span class="tok-op">←</span> vế_trái + vế_phải + <span class="tok-num">200</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">chính_xác</span>&lt;<span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span>&gt; đã_kiểm_tra <span class="tok-op">↤</span> vế_trái + vế_phải <span class="tok-op">⊥</span> <span class="tok-num">100</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> đã_bão_hòa <span class="tok-op">←</span> vế_trái <span class="tok-op">+</span> vế_phải
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">‥</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> nửa_mở <span class="tok-op">←</span> vế_trái <span class="tok-op">+</span> vế_phải
+    <span class="tok-kw">đặt</span> <span class="tok-kw">môđun</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> quay_vòng <span class="tok-op">←</span> vế_trái <span class="tok-op">+</span> vế_phải <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">chính_xác</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span>, <span class="tok-num">0</span> <span class="tok-op">…</span> <span class="tok-num">100</span><span class="tok-op">&gt;</span> đã_kiểm_tra <span class="tok-op">↤</span> vế_trái <span class="tok-op">+</span> vế_phải <span class="tok-op">⊥</span> <span class="tok-num">100</span>
 
     <span class="tok-cm"># Số thực có khoảng kẹp vào [lo, hi] (gồm `0.0 … ∞`) và phân loại ∞ / NaN.</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span>&gt; xác_suất <span class="tok-op">←</span> <span class="tok-num">1.5</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span>&gt; không_âm <span class="tok-op">←</span> -<span class="tok-num">2.5</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">1.0</span><span class="tok-op">&gt;</span> xác_suất <span class="tok-op">←</span> <span class="tok-num">1.5</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">f64</span>, <span class="tok-num">0.0</span> <span class="tok-op">…</span> <span class="tok-num">∞</span><span class="tok-op">&gt;</span> không_âm <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">2.5</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> đơn_vị <span class="tok-op">←</span> xác_suất
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> dương_vô_cực <span class="tok-op">←</span> <span class="tok-num">1.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">f64</span> không_phải_số <span class="tok-op">←</span> <span class="tok-num">0.0</span> <span class="tok-op">÷</span> <span class="tok-num">0.0</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">logic</span> chuẩn_ieee <span class="tok-op">←</span> đơn_vị.huuhan() <span class="tok-kw">và</span> dương_vô_cực.vohan() <span class="tok-kw">và</span> không_phải_số.nan()
 
     <span class="tok-cm"># Số nguyên không giới hạn tùy chọn `inf` (không tràn âm thầm); thu hẹp bằng `↦` + `⊥`.</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">inf</span> số_rất_lớn <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> + <span class="tok-num">42</span>
+    <span class="tok-kw">đặt</span> <span class="tok-ty">inf</span> số_rất_lớn <span class="tok-op">←</span> <span class="tok-num">1000000000000000000000000</span> <span class="tok-op">+</span> <span class="tok-num">42</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">u64</span> đã_thu_hẹp <span class="tok-op">←</span> số_rất_lớn <span class="tok-op">↦</span> <span class="tok-ty">u64</span> <span class="tok-op">⊥</span> <span class="tok-num">0</span>
 
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;bão_hòa=§ · nửa_mở=§ · quay_vòng=§ · kiểm_tra=§ · xác_suất=§ · không_âm=§ · ieee=§ · rất_lớn=§ · thu_hẹp=§\n&quot;</span>(đã_bão_hòa, nửa_mở, quay_vòng, đã_kiểm_tra, xác_suất, không_âm, chuẩn_ieee, số_rất_lớn, đã_thu_hẹp)
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"bão_hòa=§ · nửa_mở=§ · quay_vòng=§ · kiểm_tra=§ · xác_suất=§ · không_âm=§ · ieee=§ · rất_lớn=§ · thu_hẹp=§\n"</span>(đã_bão_hòa, nửa_mở, quay_vòng, đã_kiểm_tra, xác_suất, không_âm, chuẩn_ieee, số_rất_lớn, đã_thu_hẹp)
 }</code></pre>
       </div>
     </section>
@@ -446,38 +446,38 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
             <span class="code-caption">$ faber run --device cpu 06-compute.fab → kích_hoạt = [0.0, 0.5, 5.0, 0.0] · năng_lượng = 25.25</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
 <span class="tok-cm"># `tf32[4]` là viết tắt của `ten_xo&lt;f32, [4]&gt;` — tensor float32 gồm 4 phần tử.</span>
 <span class="tok-cm"># Hạt nhân này tính `max(tỉ_lệ * đầu_vào[i] + độ_lệch[i], 0)` trên các làn song song,</span>
 <span class="tok-cm"># chạy trên luồng CPU, Apple Metal hoặc NVIDIA CUDA từ cùng một mã nguồn.</span>
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
 <span class="tok-kw">hạt_nhân</span> tuyến_tính_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] đầu_vào, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] độ_lệch, <span class="tok-kw">khả_biến</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] đầu_ra, <span class="tok-ty">f32</span> tỉ_lệ) <span class="tok-op">→</span> <span class="tok-ty">trống</span> {
     <span class="tok-kw">lặp</span> <span class="tok-kw">từ</span> đầu_vào <span class="tok-kw">tại</span> [vị_trí] <span class="tok-kw">sợi</span> lane <span class="tok-kw">đặt</span> phần_tử {
-        <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> tuyến_tính <span class="tok-op">←</span> tỉ_lệ * phần_tử + độ_lệch[vị_trí]
+        <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> tuyến_tính <span class="tok-op">←</span> tỉ_lệ <span class="tok-op">*</span> phần_tử <span class="tok-op">+</span> độ_lệch[vị_trí]
         đầu_ra[vị_trí] <span class="tok-op">←</span> <span class="tok-kw">khi</span> tuyến_tính <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">do_đó</span> tuyến_tính <span class="tok-kw">khác</span> <span class="tok-num">0.0</span>
     }
 }
 
 <span class="tok-cm"># `thuần tĩnh` bảo đảm không tác dụng phụ và không cấp phát heap.</span>
 <span class="tok-cm"># Closure mặc định không bắt biến; `∑` rút gọn trực tiếp trên tensor.</span>
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
 <span class="tok-kw">hàm</span> năng_lượng_l2(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] các_giá_trị) <span class="tok-kw">thuần</span> <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> {
-    <span class="tok-kw">đặt</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">thuần</span> <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> bình_phương <span class="tok-op">←</span> <span class="tok-kw">hàm</span> (<span class="tok-ty">f32</span> giá_trị) <span class="tok-kw">thuần</span> <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> giá_trị * giá_trị
-    <span class="tok-kw">trả</span> <span class="tok-op">∑</span> <span class="tok-kw">từ</span> các_giá_trị <span class="tok-kw">đặt</span> giá_trị <span class="tok-op">∴</span> bình_phương(giá_trị)
+    <span class="tok-kw">đặt</span> (<span class="tok-ty">f32</span>) <span class="tok-kw">thuần</span> <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> bình_phương <span class="tok-op">←</span> <span class="tok-kw">hàm</span> (<span class="tok-ty">f32</span> giá_trị) <span class="tok-kw">thuần</span> <span class="tok-kw">tĩnh</span> <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">∴</span> giá_trị <span class="tok-op">*</span> giá_trị
+    <span class="tok-kw">trả</span> <span class="tok-op">∑</span> <span class="tok-kw">từ</span> các_giá_trị <span class="tok-kw">đặt</span> <span class="tok-ty">giá_trị</span> <span class="tok-op">∴</span> bình_phương(<span class="tok-ty">giá_trị</span>)
 }
 
 <span class="tok-kw">bắt_đầu</span> {
-    <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] đầu_vào <span class="tok-op">↤</span> [-<span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, -<span class="tok-num">0.25</span>]
-    <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] độ_lệch <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, -<span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
+    <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] đầu_vào <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
+    <span class="tok-kw">đặt</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] độ_lệch <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] đầu_ra <span class="tok-op">←</span> <span class="tok-kw">tập_rỗng</span>
     tuyến_tính_relu(đầu_vào, độ_lệch, <span class="tok-kw">khả_biến</span> đầu_ra, <span class="tok-num">2.0</span>)
 
     <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> năng_lượng <span class="tok-op">←</span> năng_lượng_l2(đầu_ra)
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;kích_hoạt = § · năng_lượng = §\n&quot;</span>(đầu_ra.flatten(), năng_lượng)
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"kích_hoạt = § · năng_lượng = §\n"</span>(đầu_ra.flatten(), năng_lượng)
 }</code></pre>
         </div>
       </div>
@@ -494,45 +494,45 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
             <span class="code-caption">$ faber run 07-graphics.fab (với triga) → hướng_tới = [1.0, 1.0, 1.0, 1.0] · hướng_ra = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;@faberlang/triga:shader&quot;</span>
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` và `@ Position` là giao ước từ `@faberlang/triga:shader`:</span>
 <span class="tok-cm"># `faber emit -t wgsl-text` hạ cả hai giai đoạn xuống WGSL,</span>
 <span class="tok-cm"># trong khi `bắt_đầu` gọi trực tiếp giai đoạn fragment ngay trên CPU.</span>
-<span class="tok-kw">kiểu</span> ĐỉnhChiếuSáng {
-    <span class="tok-op">@</span> <span class="tok-kw">Position</span>
+<span class="tok-kw">kiểu</span> <span class="tok-ty">ĐỉnhChiếuSáng</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] tọa_độ_cắt
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] pháp_tuyến
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_sắc
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
-<span class="tok-op">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">hàm</span> đỉnh_chiếu_sáng(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] tọa_độ, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] pháp_tuyến, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_sắc) <span class="tok-op">→</span> ĐỉnhChiếuSáng {
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
+<span class="tok-kw">hàm</span> đỉnh_chiếu_sáng(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] tọa_độ, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] pháp_tuyến, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_sắc) <span class="tok-op">→</span> <span class="tok-ty">ĐỉnhChiếuSáng</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] tọa_độ_cắt <span class="tok-op">↤</span> [tọa_độ[<span class="tok-num">0</span>], tọa_độ[<span class="tok-num">1</span>], tọa_độ[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
-    <span class="tok-kw">trả</span> ĐỉnhChiếuSáng { tọa_độ_cắt <span class="tok-op">←</span> tọa_độ_cắt, pháp_tuyến <span class="tok-op">←</span> pháp_tuyến, màu_sắc <span class="tok-op">←</span> màu_sắc }
+    <span class="tok-kw">trả</span> <span class="tok-ty">ĐỉnhChiếuSáng</span> { tọa_độ_cắt <span class="tok-op">←</span> tọa_độ_cắt, pháp_tuyến <span class="tok-op">←</span> pháp_tuyến, màu_sắc <span class="tok-op">←</span> màu_sắc }
 }
 
-<span class="tok-op">@</span> <span class="tok-kw">công_khai</span>
-<span class="tok-op">@</span> <span class="tok-kw">Fragment</span>
+<span class="tok-kw">@</span> <span class="tok-kw">công_khai</span>
+<span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">hàm</span> mảnh_lambert(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] pháp_tuyến, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_sắc) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ánh_sáng <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
     <span class="tok-cm"># `⋅` là tích vô hướng vectơ tích hợp; kẹp ánh sáng khuếch tán vào [0, 1].</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> khuếch_tán <span class="tok-op">←</span> (pháp_tuyến <span class="tok-op">⋅</span> ánh_sáng).lớn_nhất(<span class="tok-num">0.0</span>)
-    <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> độ_sáng <span class="tok-op">←</span> <span class="tok-num">0.2</span> + <span class="tok-num">0.8</span> * khuếch_tán
-    <span class="tok-kw">trả</span> [màu_sắc[<span class="tok-num">0</span>] * độ_sáng, màu_sắc[<span class="tok-num">1</span>] * độ_sáng, màu_sắc[<span class="tok-num">2</span>] * độ_sáng, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vectơ</span>&lt;<span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]&gt;
+    <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> khuếch_tán <span class="tok-op">←</span> (pháp_tuyến <span class="tok-op">⋅</span> ánh_sáng).<span class="tok-kw">lớn_nhất</span>(<span class="tok-num">0.0</span>)
+    <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> độ_sáng <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> khuếch_tán
+    <span class="tok-kw">trả</span> [màu_sắc[<span class="tok-num">0</span>] <span class="tok-op">*</span> độ_sáng, màu_sắc[<span class="tok-num">1</span>] <span class="tok-op">*</span> độ_sáng, màu_sắc[<span class="tok-num">2</span>] <span class="tok-op">*</span> độ_sáng, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vectơ</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
 }
 
 <span class="tok-kw">bắt_đầu</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_trắng <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] hướng_tới <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
-    <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] hướng_ra <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, -<span class="tok-num">1.0</span>]
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;hướng_tới = § · hướng_ra = §\n&quot;</span>(mảnh_lambert(hướng_tới, màu_trắng), mảnh_lambert(hướng_ra, màu_trắng))
+    <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] hướng_ra <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"hướng_tới = § · hướng_ra = §\n"</span>(mảnh_lambert(hướng_tới, màu_trắng), mảnh_lambert(hướng_ra, màu_trắng))
 }</code></pre>
         </div>
       </div>
@@ -549,44 +549,44 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
             <span class="code-caption">$ faber check 08-web.fab (với cloudflare + pagina) → Worker WebAssembly</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:json&quot;</span> <span class="tok-kw">đặt</span> bộ_json
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;@faberlang/cloudflare:worker&quot;</span> <span class="tok-kw">đặt</span> máy_chủ_biên
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;@faberlang/pagina:pagina&quot;</span> <span class="tok-kw">đặt</span> trang_html
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:json"</span> <span class="tok-kw">đặt</span> bộ_json
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">đặt</span> máy_chủ_biên
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">đặt</span> trang_html
 
 <span class="tok-cm"># `@ json` sinh mã hóa/giải mã JSON có kiểu; chú thích trường ánh xạ tên dây truyền.</span>
-<span class="tok-op">@</span> <span class="tok-ty">json</span>
-<span class="tok-kw">kiểu</span> TảiTrọngGhiChú {
-    <span class="tok-op">@</span> <span class="tok-ty">json</span> { <span class="tok-kw">tên</span> = <span class="tok-str">&quot;wire_title&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">json</span>
+<span class="tok-kw">kiểu</span> <span class="tok-ty">TảiTrọngGhiChú</span> {
+    <span class="tok-kw">@</span> <span class="tok-kw">json</span> { <span class="tok-kw">tên</span> <span class="tok-op">=</span> <span class="tok-str">"wire_title"</span> }
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">văn_bản</span> tiêu_đề
 }
 
 <span class="tok-kw">hàm</span> kết_xuất_thẻ(<span class="tok-ty">văn_bản</span> tiêu_đề) <span class="tok-op">→</span> <span class="tok-ty">văn_bản</span> {
     <span class="tok-cm"># `trang_html` xây dựng cây HTML có kiểu và thoát chuỗi an toàn.</span>
-    <span class="tok-kw">đặt</span> trang_html.View nội_dung <span class="tok-op">←</span> trang_html.node(<span class="tok-str">&quot;article&quot;</span>, [trang_html.attr(<span class="tok-str">&quot;class&quot;</span>, <span class="tok-str">&quot;note&quot;</span>)], [trang_html.node(<span class="tok-str">&quot;h1&quot;</span>, [], [trang_html.text_view(tiêu_đề)])])
-    <span class="tok-kw">đặt</span> trang_html.Document tài_liệu <span class="tok-op">←</span> trang_html.document(<span class="tok-str">&quot;vi&quot;</span>, [], [], [nội_dung])
-    <span class="tok-kw">trả</span> trang_html.html_document(tài_liệu) <span class="tok-op">⁇</span> <span class="tok-str">&quot;&quot;</span>
+    <span class="tok-kw">đặt</span> trang_html.View nội_dung <span class="tok-op">←</span> trang_html.node(<span class="tok-str">"article"</span>, [trang_html.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [trang_html.node(<span class="tok-str">"h1"</span>, [], [trang_html.text_view(tiêu_đề)])])
+    <span class="tok-kw">đặt</span> trang_html.Document tài_liệu <span class="tok-op">←</span> trang_html.document(<span class="tok-str">"vi"</span>, [], [], [nội_dung])
+    <span class="tok-kw">trả</span> trang_html.html_document(tài_liệu) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
 <span class="tok-cm"># `trả_lời` khai báo bộ xử lý tuyến Cloudflare Worker biên dịch thẳng sang WebAssembly.</span>
-<span class="tok-kw">trả_lời</span> <span class="tok-str">&#x27;@faberlang/cloudflare:http/request&#x27;</span> (<span class="tok-ty">văn_bản</span> đường_dẫn_thô) <span class="tok-op">→</span> <span class="tok-ty">trống</span> {
+<span class="tok-kw">trả_lời</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">văn_bản</span> đường_dẫn_thô) <span class="tok-op">→</span> <span class="tok-ty">trống</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> đường_dẫn <span class="tok-op">←</span> <span class="tok-kw">khi</span> đường_dẫn_thô.độ_dài() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> đường_dẫn_thô <span class="tok-kw">khác</span> máy_chủ_biên.req_path()
 
-    <span class="tok-kw">nếu</span> máy_chủ_biên.req_method() <span class="tok-op">≡</span> <span class="tok-str">&quot;POST&quot;</span> <span class="tok-kw">và</span> đường_dẫn <span class="tok-op">≡</span> <span class="tok-str">&quot;/notes&quot;</span> {
+    <span class="tok-kw">nếu</span> máy_chủ_biên.req_method() <span class="tok-op">≡</span> <span class="tok-str">"POST"</span> <span class="tok-kw">và</span> đường_dẫn <span class="tok-op">≡</span> <span class="tok-str">"/notes"</span> {
         <span class="tok-kw">làm</span> {
-            <span class="tok-kw">đặt</span> <span class="tok-ty">json</span> đã_phân_tích <span class="tok-op">←</span> bộ_json.parse(máy_chủ_biên.req_body())
-            <span class="tok-kw">đặt</span> TảiTrọngGhiChú mẩu_ghi_chú <span class="tok-op">←</span> đã_phân_tích <span class="tok-op">↦</span> TảiTrọngGhiChú
+            <span class="tok-kw">đặt</span> <span class="tok-kw">json</span> đã_phân_tích <span class="tok-op">←</span> bộ_json.parse(máy_chủ_biên.req_body())
+            <span class="tok-kw">đặt</span> <span class="tok-ty">TảiTrọngGhiChú</span> mẩu_ghi_chú <span class="tok-op">←</span> đã_phân_tích <span class="tok-op">↦</span> <span class="tok-ty">TảiTrọngGhiChú</span>
             máy_chủ_biên.respond_html(<span class="tok-num">200</span>, kết_xuất_thẻ(mẩu_ghi_chú.tiêu_đề))
         }
         <span class="tok-kw">bắt</span> sự_cố {
-            máy_chủ_biên.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid payload&quot;}»</span>)
+            máy_chủ_biên.respond_json(<span class="tok-num">400</span>, <span class="tok-str">«{"ok":false,"error":"invalid payload"}»</span>)
         }
         <span class="tok-kw">trả</span>
     }
 
-    máy_chủ_biên.respond_text(<span class="tok-num">404</span>, <span class="tok-str">&quot;Không tìm thấy: §&quot;</span>(đường_dẫn))
+    máy_chủ_biên.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"Không tìm thấy: §"</span>(đường_dẫn))
 }
 
 <span class="tok-kw">bắt_đầu</span> {
@@ -606,37 +606,37 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
             <span class="code-caption">$ faber run 09-systems.fab → mã=64001 · cờ=0000000f · ưu_tiên=255 · trang0=đúng · sha256=32B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:crypto&quot;</span> <span class="tok-kw">đặt</span> mật_mã
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">đặt</span> mật_mã
 
-<span class="tok-kw">kiểu</span> ĐầuKhung {
+<span class="tok-kw">kiểu</span> <span class="tok-ty">ĐầuKhung</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">u16</span> mã_khung
     <span class="tok-kw">đặt</span> <span class="tok-kw">từ_máy</span>[<span class="tok-num">1</span>] cờ_bit
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">u8</span>&gt; ưu_tiên
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ưu_tiên
 }
 
 <span class="tok-cm"># Phân tích phần đầu nhị phân big-endian: `thông_qua be` giải mã thứ tự byte mạng,</span>
 <span class="tok-cm"># `từ_máy[1]` giữ 32 bit cờ thô và `bão_hòa&lt;u8&gt;` kẹp tràn ngay khi lưu.</span>
-<span class="tok-kw">hàm</span> đọc_đầu_khung(<span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">b8</span>&gt; khung) <span class="tok-op">→</span> ĐầuKhung <span class="tok-op">⇥</span> <span class="tok-ty">văn_bản</span> {
-    <span class="tok-kw">nếu</span> khung.độ_dài() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">ném</span> <span class="tok-str">&quot;khung bị cắt cụt&quot;</span>
+<span class="tok-kw">hàm</span> đọc_đầu_khung(<span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> khung) <span class="tok-op">→</span> <span class="tok-ty">ĐầuKhung</span> <span class="tok-op">⇥</span> <span class="tok-ty">văn_bản</span> {
+    <span class="tok-kw">nếu</span> khung.độ_dài() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">do_đó</span> <span class="tok-kw">ném</span> <span class="tok-str">"khung bị cắt cụt"</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">u16</span> mã_khung <span class="tok-op">←</span> khung.cắt(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">thông_qua</span> <span class="tok-kw">be</span>
     <span class="tok-kw">đặt</span> <span class="tok-kw">từ_máy</span>[<span class="tok-num">1</span>] cờ_bit <span class="tok-op">←</span> (khung.cắt(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">thông_qua</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">b32</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span>&lt;<span class="tok-ty">u8</span>&gt; ưu_tiên <span class="tok-op">↤</span> (khung[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) + <span class="tok-num">200</span>
-    <span class="tok-kw">trả</span> ĐầuKhung { mã_khung <span class="tok-op">←</span> mã_khung, cờ_bit <span class="tok-op">←</span> cờ_bit, ưu_tiên <span class="tok-op">←</span> ưu_tiên }
+    <span class="tok-kw">đặt</span> <span class="tok-ty">bão_hòa</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> ưu_tiên <span class="tok-op">↤</span> (khung[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">trả</span> <span class="tok-ty">ĐầuKhung</span> { mã_khung <span class="tok-op">←</span> mã_khung, cờ_bit <span class="tok-op">←</span> cờ_bit, ưu_tiên <span class="tok-op">←</span> ưu_tiên }
 }
 
 <span class="tok-cm"># Tuyến hội thoại có kiểu: bên gọi gửi byte thô và nhận bản tóm tắt định dạng.</span>
-<span class="tok-kw">trả_lời</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (<span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">b8</span>&gt; dữ_liệu_thô) <span class="tok-op">→</span> <span class="tok-ty">văn_bản</span> {
-    <span class="tok-kw">đặt</span> ĐầuKhung phần_đầu <span class="tok-op">←</span> đọc_đầu_khung(dữ_liệu_thô) <span class="tok-op">⊥</span> ĐầuKhung { mã_khung <span class="tok-op">←</span> <span class="tok-num">0</span>, cờ_bit <span class="tok-op">←</span> <span class="tok-num">0</span>, ưu_tiên <span class="tok-op">←</span> <span class="tok-num">0</span> }
-    <span class="tok-kw">trả</span> <span class="tok-str">&quot;mã=§ · cờ=§ · ưu_tiên=§&quot;</span>(phần_đầu.mã_khung, phần_đầu.cờ_bit <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">thông_qua</span> <span class="tok-kw">thập_lục_phân</span>, phần_đầu.ưu_tiên)
+<span class="tok-kw">trả_lời</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> dữ_liệu_thô) <span class="tok-op">→</span> <span class="tok-ty">văn_bản</span> {
+    <span class="tok-kw">đặt</span> <span class="tok-ty">ĐầuKhung</span> phần_đầu <span class="tok-op">←</span> đọc_đầu_khung(dữ_liệu_thô) <span class="tok-op">⊥</span> <span class="tok-ty">ĐầuKhung</span> { mã_khung <span class="tok-op">←</span> <span class="tok-num">0</span>, cờ_bit <span class="tok-op">←</span> <span class="tok-num">0</span>, ưu_tiên <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">trả</span> <span class="tok-str">"mã=§ · cờ=§ · ưu_tiên=§"</span>(phần_đầu.mã_khung, phần_đầu.cờ_bit <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">thông_qua</span> <span class="tok-kw">thập_lục_phân</span>, phần_đầu.ưu_tiên)
 }
 
 <span class="tok-kw">bắt_đầu</span> {
     <span class="tok-cm"># Cấp phát bộ đệm căn trang 4 KiB (`trang[1]` = 32 khối của `từ_máy[32]`).</span>
-    <span class="tok-kw">khả_biến</span> <span class="tok-ty">danh_sách</span>&lt;<span class="tok-kw">từ_máy</span>[<span class="tok-num">32</span>]&gt; các_khối <span class="tok-op">←</span> []
+    <span class="tok-kw">khả_biến</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-kw">từ_máy</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> các_khối <span class="tok-op">←</span> []
     <span class="tok-kw">lặp</span> <span class="tok-kw">trước</span> <span class="tok-num">32</span> {
         các_khối.nối_đuôi(<span class="tok-num">0</span>)
     }
@@ -644,12 +644,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">b32</span> từ_đầu_tiên <span class="tok-op">←</span> trang_nhớ[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
 
     <span class="tok-cm"># Khung big-endian 7 byte: mã nhận diện 0xFA01, cờ 0x0000000F, ưu tiên 100 (+ 200 → 255).</span>
-    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">b8</span>&gt; khung_truyền <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">đặt</span> <span class="tok-ty">kênh</span>&lt;<span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">b8</span>&gt;, <span class="tok-ty">văn_bản</span>&gt; đường_kênh <span class="tok-op">←</span> <span class="tok-kw">gọi</span> <span class="tok-str">&#x27;@demo/frame:inspect&#x27;</span> (khung_truyền)
+    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> khung_truyền <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">đặt</span> <span class="tok-ty">kênh</span><span class="tok-op">&lt;</span><span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">văn_bản</span><span class="tok-op">&gt;</span> đường_kênh <span class="tok-op">←</span> <span class="tok-kw">gọi</span> <span class="tok-str">'@demo/frame:inspect'</span> (khung_truyền)
     <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> tóm_tắt <span class="tok-op">←</span> đường_kênh <span class="tok-op">↦</span> <span class="tok-ty">văn_bản</span>
 
-    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">b8</span>&gt; mã_băm <span class="tok-op">←</span> mật_mã.digest&lt;<span class="tok-kw">thông_qua</span> sha256&gt;(khung_truyền) <span class="tok-op">⊥</span> []
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§ · trang0=§ · sha256=§B\n&quot;</span>(tóm_tắt, từ_đầu_tiên <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, mã_băm.độ_dài())
+    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> mã_băm <span class="tok-op">←</span> mật_mã.digest<span class="tok-op">&lt;</span><span class="tok-kw">thông_qua</span> sha256<span class="tok-op">&gt;</span>(khung_truyền) <span class="tok-op">⊥</span> []
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · trang0=§ · sha256=§B\n"</span>(tóm_tắt, từ_đầu_tiên <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, mã_băm.độ_dài())
 }</code></pre>
         </div>
       </div>
@@ -666,24 +666,24 @@ locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
             <span class="code-caption">$ faber run 10-cli.fab -- -s -g Chào An → CHÀO, AN! · tự sinh --help</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">&quot;vi&quot;</span>
+locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">&quot;faber:console&quot;</span> <span class="tok-kw">đặt</span> bảng_lệnh
+<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
 
 <span class="tok-cm"># Chú thích CLI do trình biên dịch kiểm tra tự sinh bộ phân tích đối số, `--help` và `--version`.</span>
 <span class="tok-cm"># `bắt_đầu đối_số tham_số_lệnh` gắn bản ghi có kiểu với các trường khớp từng tên `binding`.</span>
-<span class="tok-op">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">tên</span> = <span class="tok-str">&quot;salve&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">phiên_bản</span> <span class="tok-str">&quot;0.1.0&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">mô_tả</span> <span class="tok-str">&quot;Công cụ CLI khai báo, kiểm tra lúc biên dịch bằng Faber&quot;</span>
-<span class="tok-op">@</span> <span class="tok-kw">tùy_chọn</span> { <span class="tok-kw">binding</span> = viết_hoa, <span class="tok-kw">ngắn</span> = <span class="tok-str">&quot;s&quot;</span>, <span class="tok-kw">dài</span> = <span class="tok-str">&quot;shout&quot;</span>, <span class="tok-ty">kiểu_tên</span> = <span class="tok-ty">logic</span>, <span class="tok-kw">mô_tả</span> = <span class="tok-str">&quot;In bằng chữ in hoa&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">tùy_chọn</span> { <span class="tok-kw">binding</span> = lời_chào, <span class="tok-kw">ngắn</span> = <span class="tok-str">&quot;g&quot;</span>, <span class="tok-kw">dài</span> = <span class="tok-str">&quot;greeting&quot;</span>, <span class="tok-ty">kiểu_tên</span> = <span class="tok-ty">văn_bản</span>, <span class="tok-kw">mô_tả</span> = <span class="tok-str">&quot;Từ chào hỏi&quot;</span>, <span class="tok-kw">hoặc_nếu_rỗng</span> = <span class="tok-str">&quot;Xin chào&quot;</span> }
-<span class="tok-op">@</span> <span class="tok-kw">toán_hạng</span> { <span class="tok-kw">còn_lại</span> = <span class="tok-kw">đúng</span>, <span class="tok-ty">kiểu_tên</span> = <span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">văn_bản</span>&gt;, <span class="tok-kw">binding</span> = danh_tính, <span class="tok-kw">mô_tả</span> = <span class="tok-str">&quot;Danh sách tên cần chào&quot;</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">cli</span> { <span class="tok-kw">tên</span> <span class="tok-op">=</span> <span class="tok-str">"salve"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">phiên_bản</span> <span class="tok-str">"0.1.0"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">mô_tả</span> <span class="tok-str">"Công cụ CLI khai báo, kiểm tra lúc biên dịch bằng Faber"</span>
+<span class="tok-kw">@</span> <span class="tok-kw">tùy_chọn</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> viết_hoa, <span class="tok-kw">ngắn</span> <span class="tok-op">=</span> <span class="tok-str">"s"</span>, <span class="tok-kw">dài</span> <span class="tok-op">=</span> <span class="tok-str">"shout"</span>, <span class="tok-kw">kiểu_tên</span> <span class="tok-op">=</span> <span class="tok-ty">logic</span>, <span class="tok-kw">mô_tả</span> <span class="tok-op">=</span> <span class="tok-str">"In bằng chữ in hoa"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">tùy_chọn</span> { <span class="tok-kw">binding</span> <span class="tok-op">=</span> lời_chào, <span class="tok-kw">ngắn</span> <span class="tok-op">=</span> <span class="tok-str">"g"</span>, <span class="tok-kw">dài</span> <span class="tok-op">=</span> <span class="tok-str">"greeting"</span>, <span class="tok-kw">kiểu_tên</span> <span class="tok-op">=</span> <span class="tok-ty">văn_bản</span>, <span class="tok-kw">mô_tả</span> <span class="tok-op">=</span> <span class="tok-str">"Từ chào hỏi"</span>, <span class="tok-kw">hoặc_nếu_rỗng</span> <span class="tok-op">=</span> <span class="tok-str">"Xin chào"</span> }
+<span class="tok-kw">@</span> <span class="tok-kw">toán_hạng</span> { <span class="tok-kw">còn_lại</span> <span class="tok-op">=</span> <span class="tok-kw">đúng</span>, <span class="tok-kw">kiểu_tên</span> <span class="tok-op">=</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">văn_bản</span><span class="tok-op">&gt;</span>, <span class="tok-kw">binding</span> <span class="tok-op">=</span> danh_tính, <span class="tok-kw">mô_tả</span> <span class="tok-op">=</span> <span class="tok-str">"Danh sách tên cần chào"</span> }
 <span class="tok-kw">bắt_đầu</span> <span class="tok-kw">đối_số</span> tham_số_lệnh {
-    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span>&lt;<span class="tok-ty">văn_bản</span>&gt; người_nhận <span class="tok-op">←</span> <span class="tok-kw">khi</span> tham_số_lệnh.danh_tính.độ_dài() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> tham_số_lệnh.danh_tính <span class="tok-kw">khác</span> [<span class="tok-str">&quot;thế giới&quot;</span>]
+    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">văn_bản</span><span class="tok-op">&gt;</span> người_nhận <span class="tok-op">←</span> <span class="tok-kw">khi</span> tham_số_lệnh.danh_tính.độ_dài() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> tham_số_lệnh.danh_tính <span class="tok-kw">khác</span> [<span class="tok-str">"thế giới"</span>]
     <span class="tok-kw">lặp</span> <span class="tok-kw">từ</span> người_nhận <span class="tok-kw">đặt</span> tên_người {
-        <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> câu_chào <span class="tok-op">←</span> <span class="tok-str">&quot;§, §!&quot;</span>(tham_số_lệnh.lời_chào, tên_người)
-        bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">&quot;§\n&quot;</span>(<span class="tok-kw">khi</span> tham_số_lệnh.viết_hoa <span class="tok-kw">do_đó</span> câu_chào.chữ_hoa() <span class="tok-kw">khác</span> câu_chào)
+        <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> câu_chào <span class="tok-op">←</span> <span class="tok-str">"§, §!"</span>(tham_số_lệnh.lời_chào, tên_người)
+        bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(<span class="tok-kw">khi</span> tham_số_lệnh.viết_hoa <span class="tok-kw">do_đó</span> câu_chào.chữ_hoa() <span class="tok-kw">khác</span> câu_chào)
     }
 }</code></pre>
         </div>
