@@ -13,53 +13,85 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 
 ## Current release
 
-- **Version:** 1.35.0
-- **Tag:** `faber-v1.35.0`
-- **Published:** 2026-12-10
-- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.35.0
+- **Version:** 1.38.0
+- **Tag:** `faber-v1.38.0`
+- **Published:** 2026-12-15
+- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.38.0
 - **License:** MIT OR Apache-2.0
 
 ## Archives
 
 | Platform | Archive | Checksum |
 |---|---|---|
-| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-aarch64-apple-darwin.tar.gz.sha256 |
-| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
+| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256 |
+| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
 
-The archive ships one file, `bin/faber`; all thirteen reader packs, the
-embedded skills and corpus, and the Norma standard library are built into the
-binary. These are the only two archives published. On any other platform, stop
-and tell the human.
+The archive ships `bin/faber`; all fourteen reader packs, the embedded skills
+and reference corpus, built-in `faber lsp` / `faber mcp serve`, and the Norma
+standard library are built into the binary. These are the only two platforms
+published. On any other platform, stop and tell the human.
 
 ## Procedure
 
-Install with the official installer. It downloads the archive for your
-platform, verifies the checksum, and installs a versioned `faber-<version>`
-binary alongside both the `faber` link (managed by `faber update` and
-`faber versions`) and the `fsh -> faber` script-runner symlink:
+Prefer a package manager when available:
+
+### Homebrew (recommended on macOS arm64 & Linux x64)
+
+Installs `faber`, `fsh`, and the matching `faber-device-runtime`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/faberlang/faber/9d71181be98b8bc0e29684611c9721f9c429c18e/install.sh \
-  | sh -s -- --version 1.35.0
+brew install faberlang/tap/faber
+faber --version
+faber explain E0877
+```
+
+### npm / npx
+
+Exposes `faber` and `fsh`:
+
+```bash
+npx faberlang --version
+npm install -g faberlang
+faber --version
+```
+
+### uv / PyPI
+
+Exposes `faberlang` and `fsh`:
+
+```bash
+uvx faberlang --version
+uv tool install faberlang
+faberlang --version
+```
+
+### Shell installer (backup)
+
+When no package manager is available, run the official shell installer. It
+downloads the latest release for your platform, verifies SHA-256, and installs
+`faber`, `fsh`, and the matching `faber-device-runtime` into `~/.faber/`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version
 faber explain E0877
 ```
 
-`faber --version` prints the CLI version and `faber explain E0877` (or
-`faber explain fn`) prints a reference entry. If `faber` is not found,
-`~/.faber/bin` is not on `PATH`; add the `export` line to your shell profile.
-Pass `--prefix <DIR>` to the installer (`sh -s -- --prefix <DIR>`) to install
-somewhere else.
+Pass `--version <X.Y.Z>` or `--prefix <DIR>` to `sh -s -- ...` to pin a
+version or pick a custom directory.
 
-### Other install channels
+### Optional external emitters & device runtime
 
-Prebuilt binaries are also distributed through:
+To install external host and GPU emitter plugins (`metal`, `cuda`, `amd`,
+`rust`, `c`, `go`, `python`, `swift`, `ts`) or verify your toolchain:
 
-- **Homebrew** (macOS Apple silicon / Linux x64): `brew install faberlang/tap/faber`
-- **npm** (exposes `faber` and `fsh`): `npx faberlang --version` or `npm install -g faberlang`
-- **PyPI**: `uvx faberlang --version`
-- **Cargo binstall**: `cargo binstall faber`
+```bash
+faber update --with-emitters all
+# Or install a single plugin:
+faber library install @faberlang/faber-emit-metal
+faber doctor
+```
 
 ### Manual install
 
@@ -79,9 +111,9 @@ runs, but `faber update` and `faber versions` cannot manage it.
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-aarch64-apple-darwin.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-aarch64-apple-darwin.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(shasum -a 256 faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"
@@ -99,9 +131,9 @@ faber --version
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-x86_64-unknown-linux-gnu.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.35.0/faber-v1.35.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(sha256sum faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"
@@ -162,7 +194,7 @@ For a real package (manifest, dependencies, `--library-home`), use the
 ## Notes
 
 - **Cranelift JIT vs. MIR interpreter:** Official release binaries execute `faber run`, `faber test`, and `fsh` (`faber shell`) on the **Cranelift JIT (`clif-jit`)** and omit the MIR interpreter. `--device interpreter`, `faber repl`, and `faber -c` require a source build with `--features interpreter`; on release binaries, use `fsh -c` or `fsh -e` for inline snippets.
-- Prefer prebuilts. Building from https://github.com/faberlang/faber (`cargo build --release -p faber`) gives the open-source compiler front end and MIR runner (add `--features interpreter` if you need the interpreter or `repl`). The release binaries also include the Cranelift JIT and target code generators.
+- Prefer prebuilts. Building from https://github.com/faberlang/faber (`cargo build --release --locked -p faber`) builds the open-source compiler, Cranelift JIT/AOT, AIR/KIR lowering, Norma stdlib, and LSP/MCP servers (add `--features interpreter` if you need the MIR interpreter or `repl`). External emitter plugins and `faber-device-runtime` are distributed through `faberlang/releases`.
 - Write the verify commands as shown. Do not run the archive's contents before the checksum passes.
 - After install, use `faber skill read faber` or fetch https://faberlang.org/agents/index.md and follow only the links that page names.
 

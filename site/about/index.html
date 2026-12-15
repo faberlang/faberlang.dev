@@ -101,10 +101,11 @@
     <p class="doc-kicker">Licensing, architecture &amp; governance</p>
     <h1>Open-core today, pluggable by design, headed to open source by 2.0.</h1>
     <p class="doc-lede">
-      Faber's core compiler, standard library, grammar, locale packs, and native host runtime are open source under
-      <code>MIT OR Apache-2.0</code>. During experimental <code>1.x</code> development, first-party GPU backends and
-      compile-time autodiff ship in official prebuilt binaries—with the stated intent to open-source them by or before
-      Faber 2.0.
+      Faber's core compiler, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR lowering, standard library,
+      grammar, 14 locale packs, LSP/MCP servers, and 13 pure-Faber emitters are open source under
+      <code>MIT OR Apache-2.0</code>. During experimental <code>1.x</code> development, the multi-backend device
+      runtime (<code>faber-device-runtime</code>) and first-party external emitter plugins ship as prebuilt binaries
+      through <code>faberlang/releases</code>—with the stated intent to open-source them by or before Faber 2.0.
     </p>
   </section>
 
@@ -126,19 +127,19 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Core compiler &amp; native runtime</strong></td>
+            <td><strong>Core compiler, IRs &amp; native runtime</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a></td>
-            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 13 locale packs, Norma stdlib, Cranelift JIT/AOT runtime, EBNF grammar, corpus, and S-expression IR boundaries.</td>
+            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 14 locale packs, 60 Norma stdlib modules, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR/LIR lowering, built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code>, EBNF grammar, corpus, and 13 pure-Faber emitters under <code>emitters/</code>.</td>
           </tr>
           <tr>
-            <td><strong>Libraries, papers, demos &amp; plugins</strong></td>
-            <td class="td-mono"><a href="https://github.com/faberlang">gradus · proof · demos · faber-emit</a></td>
+            <td><strong>Libraries, papers &amp; demos</strong></td>
+            <td class="td-mono"><a href="https://github.com/faberlang">gradus · proof · demos · redigo</a></td>
             <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>); Hugging Face benchmark datasets published under <code>CC-BY-4.0</code>.</td>
           </tr>
           <tr>
-            <td><strong>First-party GPU backends &amp; AIR autodiff</strong></td>
+            <td><strong>Device runtime &amp; external emitter plugins</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang/releases">faberlang/releases</a></td>
-            <td class="td-muted">Included in official prebuilt <code>faber</code> binaries during <code>1.x</code> (Metal MSL, NVIDIA PTX, compile-time AIR autodiff). Intended to be open-sourced by or before <strong>Faber 2.0</strong> when the language stabilizes.</td>
+            <td class="td-muted">Prebuilt <code>faber-device-runtime</code> (CPU, Metal, CUDA, AMD) and protocol-v1 external emitter plugins (<code>metal</code>, <code>cuda</code>, <code>amd</code>, <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>) distributed via Homebrew, <code>install.sh</code>, and <code>faber library install</code> during <code>1.x</code>. Intended to be open-sourced by or before <strong>Faber 2.0</strong>.</td>
           </tr>
         </tbody>
       </table>
@@ -159,9 +160,11 @@
     <p class="prose">
       In practice, that means no one is blocked on first-party backends: if you want to write your own NVIDIA PTX
       emitter, a custom GPU target, or a host emitter for another language, you can plug a standalone
-      <code>faber-emit-&lt;name&gt;</code> binary straight into the open-source compiler today. Working pure-Faber
-      reference plugins (<code>odin</code>, <code>basic</code>, <code>evm</code>, <code>cobol</code>) live in
-      <a href="https://github.com/faberlang/faber-emit"><code>faberlang/faber-emit</code></a>.
+      <code>faber-emit-&lt;name&gt;</code> binary straight into the open-source compiler today. Thirteen working
+      pure-Faber reference emitters (<code>wasm</code>, <code>wgsl</code>, <code>isa</code>, <code>stablehlo</code>,
+      <code>python</code>, <code>odin</code>, <code>haskell</code>, <code>fortran</code>, <code>cobol</code>,
+      <code>pascal</code>, <code>basic</code>, <code>evm</code>, <code>sexp</code>) live directly in
+      <a href="https://github.com/faberlang/faber/tree/main/emitters"><code>faberlang/faber/emitters/</code></a>.
     </p>
   </section>
 
@@ -187,9 +190,9 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Language, 13 locales &amp; Norma stdlib</strong></td>
+            <td><strong>Language, 14 locales &amp; Norma stdlib</strong></td>
             <td><span class="badge badge-living">Active 1.x</span></td>
-            <td class="td-muted">346 EBNF productions, 46 <code>norma:*</code> modules, 593 embedded corpus programs verified on <code>faber 1.33.0</code>.</td>
+            <td class="td-muted">Formal EBNF grammar, 14 bundled reader locales, 60 <code>norma:*</code> modules, and embedded reference corpus (Paper 01/11 benchmarks pinned to <code>faber 1.33.0</code>).</td>
           </tr>
           <tr>
             <td><strong>Single-node CPU, Metal &amp; 8× CUDA PTX</strong></td>
@@ -202,9 +205,9 @@
             <td class="td-muted">Cranelift currently uses a process root arena plus selective host tensor recycling (<a href="/papers/09-values-arenas-conversations/">Paper 09</a>); child arena scopes for long-lived daemons are not yet shipped.</td>
           </tr>
           <tr>
-            <td><strong>Editor tooling &amp; LSP</strong></td>
-            <td><span class="badge badge-soon">Partial</span></td>
-            <td class="td-muted">Tree-sitter syntax highlighting ships in <a href="https://github.com/faberlang/tree-sitter-faber"><code>tree-sitter-faber</code></a>; LSP and glyph-input plugins are not yet shipped.</td>
+            <td><strong>Editor tooling, LSP &amp; MCP</strong></td>
+            <td><span class="badge badge-living">Active 1.x</span></td>
+            <td class="td-muted">Built-in <code>faber lsp</code> (diagnostics, hover, semantic tokens) and read-only <code>faber mcp serve</code> ship inside the CLI alongside <a href="https://github.com/faberlang/tree-sitter-faber"><code>tree-sitter-faber</code></a>.</td>
           </tr>
           <tr>
             <td><strong>Multi-node GPU clusters (16–256 GPUs)</strong></td>

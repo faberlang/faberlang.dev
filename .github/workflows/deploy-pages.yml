@@ -106,7 +106,7 @@ jobs:
           if [ -n "$REQUESTED_TAG" ]; then
             FABER_BIN="$(download_tag "$REQUESTED_TAG")"
           else
-            LATEST_TAG="$(gh release list --repo faberlang/releases --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
+            LATEST_TAG="$(gh release list --repo faberlang/releases --exclude-pre-releases --limit 50 --json tagName --jq '[.[] | select(.tagName | test("^faber-v[0-9]+\\.[0-9]+\\.[0-9]+$"))][0].tagName')"
             CANDIDATE="$(download_tag "$LATEST_TAG")"
             if "$CANDIDATE" explain --export >/dev/null 2>&1; then
               FABER_BIN="$CANDIDATE"

@@ -101,10 +101,11 @@
     <p class="doc-kicker">Onboarding &amp; installation</p>
     <h1>Get started with Faber in 60 seconds.</h1>
     <p class="doc-lede">
-      Faber ships as a single SHA-256-verified binary (<code>45 MiB</code> macOS arm64 / <code>52 MiB</code> Linux
-      x64 compressed archive, exposing <code>faber</code> and <code>fsh</code>). Cranelift JIT/AOT, Metal and PTX
-      GPU emitters, all 46 Norma stdlib modules, thirteen reader locales, embedded skills, and 593 reference
-      examples are bundled inside.
+      Faber ships as a SHA-256-verified binary (<code>48.7 MiB</code> macOS arm64 / <code>49.9 MiB</code> Linux
+      x64 compressed archive, exposing <code>faber</code> and <code>fsh</code>) alongside the matching
+      <code>faber-device-runtime</code>. Cranelift JIT/AOT, compile-time AIR autodiff, KIR lowering, all 60 Norma
+      stdlib modules, 14 reader locales, built-in LSP &amp; MCP servers, embedded skills, and the reference corpus
+      are bundled inside.
     </p>
   </section>
 
@@ -118,33 +119,34 @@
     <div class="code-stack">
       <div class="code-block" data-tab-group>
         <div class="code-head">
-          <span class="code-title">Install <code>faber 1.35.0</code></span>
+          <span class="code-title">Install <code>faber 1.38.0</code></span>
           <div class="code-right">
-            <span class="code-caption" data-cmd-target>Downloads, verifies SHA-256, installs into ~/.faber/bin</span>
+            <span class="code-caption" data-cmd-target>Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)</span>
             <div class="tab-strip" role="tablist" aria-label="Install method">
-              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-sh" data-cmd-note="Downloads, verifies SHA-256, installs into ~/.faber/bin">Shell script</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-brew" data-cmd-note="Homebrew tap for macOS arm64 &amp; Linux x64">Homebrew</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-pkg" data-cmd-note="npm, PyPI (uvx), or Cargo binstall">npm / uvx / Cargo</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-brew" data-cmd-note="Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)">Homebrew</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-npm" data-cmd-note="npm / npx (exposes faber and fsh)">npm / npx</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-uv" data-cmd-note="uv / PyPI (exposes faberlang and fsh)">uv / PyPI</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-sh" data-cmd-note="Backup shell installer · SHA-256 verified · installs into ~/.faber">Shell (backup)</button>
             </div>
           </div>
         </div>
 
-<pre class="code-pre" data-tab-panel="inst-sh"><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/9d71181be98b8bc0e29684611c9721f9c429c18e/install.sh \
-  | sh -s -- --version 1.35.0
+<pre class="code-pre" data-tab-panel="inst-brew"><code>brew install faberlang/tap/faber
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-npm" hidden><code><span class="tok-cm"># Run immediately with npx, or install globally</span>
+npx faberlang --version
+npm install -g faberlang
+faber --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-uv" hidden><code><span class="tok-cm"># Run immediately with uvx, or install as a persistent tool</span>
+uvx faberlang --version
+uv tool install faberlang
+faberlang --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-sh" hidden><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
 export PATH="$HOME/.faber/bin:$PATH"
 faber --version</code></pre>
-
-<pre class="code-pre" data-tab-panel="inst-brew" hidden><code>brew install faberlang/tap/faber
-faber --version</code></pre>
-
-<pre class="code-pre" data-tab-panel="inst-pkg" hidden><code><span class="tok-cm"># npm (exposes faber and fsh)</span>
-npm install -g faberlang
-
-<span class="tok-cm"># PyPI / uv</span>
-uvx faberlang --version
-
-<span class="tok-cm"># Cargo binstall</span>
-cargo binstall faber</code></pre>
       </div>
 
       <div class="code-block secondary">
@@ -218,22 +220,33 @@ $ fsh -e $<span class="tok-str">'import from "norma:console"\nmain { console.pri
     </div>
   </section>
 
-  <!-- 03: GPU Execution -->
+  <!-- 03: GPU Execution & External Emitters -->
   <section class="sec" aria-labelledby="g03">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="g03"><span class="sec-num">03</span> Run on Apple Metal or NVIDIA CUDA</h2>
+      <h2 class="sec-h" id="g03"><span class="sec-num">03</span> Run on Apple Metal or NVIDIA CUDA &amp; add emitters</h2>
       <a class="sec-meta" href="https://github.com/faberlang/demos">Reproducible GPU demos →</a>
     </div>
+    <p class="prose">
+      Homebrew and the shell installer include <code>faber-device-runtime</code> alongside <code>faber</code>.
+      Install any host or GPU emitter plugin (<code>metal</code>, <code>cuda</code>, <code>amd</code>,
+      <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>)
+      on demand with <code>faber library install</code> or sync all of them at once.
+    </p>
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title">Direct GPU execution &amp; emission</span>
+        <span class="code-title">Install emitter plugins &amp; run on GPU hardware</span>
         <span class="code-caption">Zero nvcc, CUDA toolkit, MPI, or PyTorch required</span>
       </div>
-<pre class="code-pre"><code><span class="tok-cm"># Inspect KIR-lowered GPU source directly</span>
-$ faber emit --target metal-text affine_relu.fab
+<pre class="code-pre"><code><span class="tok-cm"># Install GPU/host emitter plugins (or pick one: faber library install @faberlang/faber-emit-metal)</span>
+$ faber update --with-emitters all
+$ faber doctor
+
+<span class="tok-cm"># Inspect KIR-lowered GPU source directly</span>
+$ faber emit --target metal affine_relu.fab
 $ faber emit --target ptx-text affine_relu.fab
 
-<span class="tok-cm"># Execute directly on GPU hardware (fail-closed; never silently falls back to CPU)</span>
+<span class="tok-cm"># Execute directly on CPU or GPU hardware (fail-closed; never silently falls back to CPU)</span>
+$ faber run --device cpu affine_relu.fab
 $ faber run --device metal affine_relu.fab
 $ faber run --device cuda affine_relu.fab
 $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
@@ -259,12 +272,13 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for syntax, types, errors, Norma stdlib, and GPU kernels.</td></tr>
-          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 46 embedded <code>norma:*</code> modules.</td></tr>
+          <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for syntax, types, errors, Norma stdlib, GPU kernels, and IDE/LSP setup.</td></tr>
+          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 60 embedded <code>norma:*</code> modules.</td></tr>
           <tr><td class="td-mono">faber explain &lt;term|glyph|E####&gt;</td><td class="td-muted">Exact grammar rules, operator laws, and diagnostic manuals (e.g., <code>faber explain E0877</code>).</td></tr>
-          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the 593-program embedded reference corpus.</td></tr>
-          <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly converts any <code>.fab</code> file across all 13 sealed reader locales.</td></tr>
-          <tr><td class="td-mono">faber targets</td><td class="td-muted">Capability table for every host and GPU target in the installed binary.</td></tr>
+          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the embedded reference corpus.</td></tr>
+          <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly converts any <code>.fab</code> file across all 14 bundled reader locales.</td></tr>
+          <tr><td class="td-mono">faber lsp / faber mcp serve</td><td class="td-muted">Built-in Language Server Protocol server and read-only MCP server for editors and agents.</td></tr>
+          <tr><td class="td-mono">faber targets / faber doctor</td><td class="td-muted">Capability table and installed plugin/device health check for your toolchain.</td></tr>
         </tbody>
       </table>
     </div>
@@ -279,7 +293,7 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
             <tr><th>Complete keyword list</th><td><a href="/llms-full.txt">/llms-full.txt</a></td></tr>
             <tr><th>Web writing canon</th><td><a href="/agents/index.md">/agents/index.md</a></td></tr>
             <tr><th>Agent skills JSON</th><td><a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a></td></tr>
-            <tr><th>Editor highlighting</th><td><a href="https://github.com/faberlang/tree-sitter-faber">tree-sitter-faber</a> (no LSP yet)</td></tr>
+            <tr><th>Editor &amp; IDE support</th><td>Built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code> · <a href="https://github.com/faberlang/tree-sitter-faber">tree-sitter-faber</a></td></tr>
             <tr><th>Releases &amp; changelogs</th><td><a href="/releases/">/releases/</a></td></tr>
             <tr><th>Licensing &amp; roadmap</th><td><a href="/about/">/about/</a> · <a href="/feed.xml">/feed.xml</a></td></tr>
           </tbody>
@@ -315,7 +329,7 @@ $ faber run --device cuda --partitions 8 stencil.fab</code></pre>
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org/start · MIT OR Apache-2.0</span>
-    <span>faber 1.35.0</span>
+    <span>faber 1.38.0</span>
     <div class="foot-links">
       <a href="/">Home</a>
       <a href="/domains/">Domains</a>
