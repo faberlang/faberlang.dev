@@ -163,16 +163,30 @@
     </p>
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title"><code>exempla/cornell.fab</code> (excerpt)</span>
+        <span class="code-title"><code>exempla/cornell.fab</code></span>
         <span class="code-caption">Rank-two GPU kernel generating a periodic trefoil surface in Triga</span>
       </div>
-<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">@</span> <span class="tok-kw">public</span>
+<pre class="code-pre" data-faber-lang="faber" data-faber-format="skip"><code><span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">kernel</span> trefoil<span class="tok-op">&lt;</span><span class="tok-kw">size</span> <span class="tok-ty">U</span>, <span class="tok-kw">size</span> <span class="tok-ty">V</span><span class="tok-op">&gt;</span>(<span class="tok-ty">tf32</span>[<span class="tok-num">2</span>] shape, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] x, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] y, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-ty">U</span>, <span class="tok-ty">V</span>] z) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
     <span class="tok-kw">for</span> <span class="tok-kw">from</span> x <span class="tok-kw">at</span> [i, j] <span class="tok-kw">thread</span> <span class="tok-kw">lane</span> {
         <span class="tok-kw">let</span> <span class="tok-ty">f32</span> t <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> <span class="tok-op">*</span> (i <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) <span class="tok-op">/</span> (<span class="tok-ty">U</span> <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
         <span class="tok-kw">let</span> <span class="tok-ty">f32</span> a <span class="tok-op">←</span> <span class="tok-num">6.28318530718</span> <span class="tok-op">*</span> (j <span class="tok-op">↦</span> <span class="tok-ty">f32</span>) <span class="tok-op">/</span> (<span class="tok-ty">V</span> <span class="tok-op">↦</span> <span class="tok-ty">f32</span>)
         <span class="tok-kw">let</span> <span class="tok-ty">f32</span> phase <span class="tok-op">←</span> <span class="tok-num">2.0</span> <span class="tok-op">*</span> t <span class="tok-op">+</span> <span class="tok-num">0.17</span>
         <span class="tok-kw">let</span> <span class="tok-ty">f32</span> r <span class="tok-op">←</span> <span class="tok-num">2.0</span> <span class="tok-op">+</span> cos (<span class="tok-num">3.0</span> <span class="tok-op">*</span> t)
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> dr <span class="tok-op">←</span> <span class="tok-op">-</span><span class="tok-num">3.0</span> <span class="tok-op">*</span> sin (<span class="tok-num">3.0</span> <span class="tok-op">*</span> t)
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> sn <span class="tok-op">←</span> sin phase
+        <span class="tok-kw">let</span> <span class="tok-ty">f32</span> cs <span class="tok-op">←</span> cos phase
+        <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] center <span class="tok-op">←</span> [r <span class="tok-op">*</span> sn, r <span class="tok-op">*</span> cs, sin (<span class="tok-num">3.0</span> <span class="tok-op">*</span> t)] <span class="tok-op">↦</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>]
+        <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] velocity <span class="tok-op">←</span> [dr <span class="tok-op">*</span> sn <span class="tok-op">+</span> <span class="tok-num">2.0</span> <span class="tok-op">*</span> r <span class="tok-op">*</span> cs, dr <span class="tok-op">*</span> cs <span class="tok-op">-</span> <span class="tok-num">2.0</span> <span class="tok-op">*</span> r <span class="tok-op">*</span> sn, <span class="tok-num">3.0</span> <span class="tok-op">*</span> cos (<span class="tok-num">3.0</span> <span class="tok-op">*</span> t)] <span class="tok-op">↦</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>]
+        <span class="tok-kw">let</span> <span class="tok-kw">_</span> tangent <span class="tok-op">←</span> velocity <span class="tok-op">/</span> <span class="tok-op">√</span> (velocity <span class="tok-op">⋅</span> velocity)
+        <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] axis <span class="tok-op">←</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>]
+        <span class="tok-kw">let</span> <span class="tok-kw">_</span> normal <span class="tok-op">←</span> axis <span class="tok-op">×</span> tangent
+        <span class="tok-kw">let</span> <span class="tok-kw">_</span> u <span class="tok-op">←</span> normal <span class="tok-op">/</span> <span class="tok-op">√</span> (normal <span class="tok-op">⋅</span> normal)
+        <span class="tok-kw">let</span> <span class="tok-kw">_</span> v <span class="tok-op">←</span> tangent <span class="tok-op">×</span> u
+        <span class="tok-kw">let</span> <span class="tok-kw">_</span> point <span class="tok-op">←</span> (center <span class="tok-op">+</span> (u <span class="tok-op">*</span> cos a <span class="tok-op">+</span> v <span class="tok-op">*</span> sin a) <span class="tok-op">*</span> shape[[<span class="tok-num">0</span>]]) <span class="tok-op">*</span> shape[[<span class="tok-num">1</span>]]
+        x[[i, j]] <span class="tok-op">←</span> point[<span class="tok-num">0</span>]
+        y[[i, j]] <span class="tok-op">←</span> point[<span class="tok-num">1</span>]
+        z[[i, j]] <span class="tok-op">←</span> point[<span class="tok-num">2</span>]
     }
 }</code></pre>
     </div>
@@ -190,12 +204,12 @@
     <span>faberlang.org/domains/graphics · MIT OR Apache-2.0</span>
     <span>Faber Language</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/domains/">Domains</a>
-      <a href="/papers/">Papers</a>
-      <a href="/for-agents/">For Agents</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>

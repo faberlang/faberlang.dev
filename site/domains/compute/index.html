@@ -118,6 +118,26 @@
     </p>
   </section>
 
+  <!-- Headline Metric Strip (pinned faber 1.33.0 / Paper 01 Rev. 2) -->
+  <div class="metric-strip" aria-label="Pinned GPU compute highlights">
+    <div class="metric-cell">
+      <div class="metric-val">423×</div>
+      <div class="metric-lbl">M1 → 8× B300 scaling</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val">15.10 TB/s</div>
+      <div class="metric-lbl">8× EXL3 loop_gpu</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val">7.98×</div>
+      <div class="metric-lbl">8-GPU NVLink stencil</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val">0</div>
+      <div class="metric-lbl">silent CPU fallbacks</div>
+    </div>
+  </div>
+
   <!-- Opening Visual Anchor: Paired (a) & (b) Benchmark Charts (PDF Page 3 style) -->
   <figure class="figure">
     <div class="figure-frame">
@@ -295,33 +315,30 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
     </ul>
   </section>
 
-  <!-- 03: Four-IR Spine & Gradus -->
+  <!-- 03: AIR/KIR Compute Pipeline & Gradus -->
   <section class="sec" aria-labelledby="c03">
-    <h2 class="sec-h" id="c03"><span class="sec-num">03</span> Four-IR compiler spine &amp; Gradus ML</h2>
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="c03"><span class="sec-num">03</span> AIR autodiff, KIR kernels &amp; Gradus ML</h2>
+      <a class="sec-meta" href="/language/#l01">Full 4-IR architecture (/language/) →</a>
+    </div>
+    <p class="prose">
+      Compute workloads sit on the two tensor/GPU tiers of Faber's four-IR spine (<a href="/language/#l01">HIR/AIR/MIR/KIR</a>,
+      detailed in <a href="/papers/05-four-purpose-built-irs/">Paper 05</a>):
+    </p>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
           <tr>
-            <th>IR Layer</th>
+            <th>Compute IR</th>
             <th>Responsibility</th>
             <th>Downstream Targets</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="td-mono"><strong>HIR</strong></td>
-            <td class="td-muted">Typed high-level IR, canonical Latin-keyed AST, thirteen sealed locale packs, and lossless <code>faber convert</code>.</td>
-            <td class="td-mono td-muted">Rust, C, Go, TS, Swift, Python</td>
-          </tr>
-          <tr>
             <td class="td-mono"><strong>AIR</strong></td>
-            <td class="td-muted">Pure-functional tensor SSA graph (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>) and compile-time reverse-mode autograd (<code>@ faber { lane = "air" }</code>).</td>
+            <td class="td-muted">Pure-functional tensor SSA graph (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>) and compile-time reverse-mode autograd.</td>
             <td class="td-mono td-muted">MIR lowering, StableHLO MLIR</td>
-          </tr>
-          <tr>
-            <td class="td-mono"><strong>MIR</strong></td>
-            <td class="td-muted">Checked mid-level IR, exact destination-owned numerics, arena lifecycle, and kernel dispatch handoff.</td>
-            <td class="td-mono td-muted">Cranelift JIT/AOT, WebAssembly</td>
           </tr>
           <tr class="highlight">
             <td class="td-mono td-accent"><strong>KIR</strong></td>
@@ -356,22 +373,20 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
 
   <!-- 04: Hardware Scope -->
   <section class="sec" aria-labelledby="c04">
-    <h2 class="sec-h" id="c04"><span class="sec-num">04</span> Hardware scope: proven today vs. active development</h2>
+    <div class="sec-title-row">
+      <h2 class="sec-h" id="c04"><span class="sec-num">04</span> GPU &amp; cluster hardware scope</h2>
+      <a class="sec-meta" href="/about/#ab03">Full 2.0 roadmap (/about/) →</a>
+    </div>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
           <tr>
-            <th>Execution Target</th>
+            <th>GPU / Cluster Target</th>
             <th>Status</th>
             <th>Details</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="td-mono">CPU (Cranelift JIT &amp; AOT)</td>
-            <td class="td-mono td-ok">Proven</td>
-            <td class="td-muted">Default <code>faber run</code>, <code>faber test</code>, <code>fsh</code>, and standalone native binaries on macOS arm64 &amp; Linux x64.</td>
-          </tr>
           <tr>
             <td class="td-mono">Apple Silicon (Metal MSL)</td>
             <td class="td-mono td-ok">Proven</td>
@@ -402,14 +417,14 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org/domains/compute · MIT OR Apache-2.0</span>
-    <span>faber 1.33.0</span>
+    <span>Paper 01 Rev. 2 (faber 1.33.0)</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/papers/">Papers</a>
-      <a href="/for-agents/">For Agents</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
       <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>

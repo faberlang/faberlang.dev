@@ -121,57 +121,85 @@
 
   <section class="sec" aria-labelledby="s01">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Explicit failure channels &amp; total integer semantics</h2>
+      <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Wire framing, page-aligned memory &amp; typed conversations</h2>
       <a class="sec-meta" href="/papers/07-destination-owned-numerics/">Paper 07: Numerics →</a>
     </div>
     <p class="prose">
-      Failable functions declare a second error channel directly in their signature with <code>⇥</code>, callers
-      handle or recover explicitly with <code>⊥</code>, and integer division uses exact mathematical flooring
-      (<code>-7 / 2 ≡ -4</code>) with explicit destination-owned conversions instead of silent C narrowing.
+      Systems code needs deterministic byte order, bit-packed flags, page-aligned buffers, saturating stores, and
+      structured message passing—without C integer undefined behavior or shared-memory races.
     </p>
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title"><code>01-basics.fab</code></span>
-        <span class="code-caption">$ faber run 01-basics.fab → quotient = 5 · fallback = -1 · floor = -4</span>
+        <span class="code-title"><code>frame_inspect.fab</code></span>
+        <span class="code-caption">$ faber run frame_inspect.fab → magic=64001 · flags=0000000f · prio=255 · page0=true · sha256=32B</span>
       </div>
-<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+<pre class="code-pre" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:crypto"</span>
 
-<span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> dividend, <span class="tok-ty">int</span> divisor) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
-    <span class="tok-kw">if</span> divisor <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
-    <span class="tok-kw">return</span> dividend <span class="tok-op">/</span> divisor
+<span class="tok-kw">class</span> <span class="tok-ty">FrameHeader</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">u16</span> magic
+    <span class="tok-kw">let</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>] flags
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> priority
+}
+
+<span class="tok-cm"># Parse a big-endian binary header: `via be` decodes network byte order,</span>
+<span class="tok-cm"># `words[1]` holds 32 raw flag bits, and `saturating&lt;u8&gt;` clamps overflow at the store.</span>
+<span class="tok-kw">fn</span> parse_header(<span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> frame) <span class="tok-op">→</span> <span class="tok-ty">FrameHeader</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
+    <span class="tok-kw">if</span> frame.length() <span class="tok-op">≺</span> <span class="tok-num">7</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"truncated frame"</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">u16</span> magic <span class="tok-op">←</span> frame.slice(<span class="tok-num">0</span>, <span class="tok-num">2</span>) <span class="tok-op">↦</span> <span class="tok-ty">u16</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>] flags <span class="tok-op">←</span> (frame.slice(<span class="tok-num">2</span>, <span class="tok-num">6</span>) <span class="tok-op">↦</span> <span class="tok-ty">u32</span> <span class="tok-kw">via</span> <span class="tok-kw">be</span>) <span class="tok-op">↦</span> <span class="tok-ty">words</span>[<span class="tok-num">1</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> priority <span class="tok-op">↤</span> (frame[<span class="tok-num">6</span>] <span class="tok-op">↦</span> <span class="tok-ty">u8</span>) <span class="tok-op">+</span> <span class="tok-num">200</span>
+    <span class="tok-kw">return</span> <span class="tok-ty">FrameHeader</span> { magic <span class="tok-op">←</span> magic, flags <span class="tok-op">←</span> flags, priority <span class="tok-op">←</span> priority }
+}
+
+<span class="tok-cm"># Typed conversation route: callers send raw bytes and receive a formatted summary.</span>
+<span class="tok-kw">answer</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> raw) <span class="tok-op">→</span> <span class="tok-ty">string</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">FrameHeader</span> hdr <span class="tok-op">←</span> parse_header(raw) <span class="tok-op">⊥</span> <span class="tok-ty">FrameHeader</span> { magic <span class="tok-op">←</span> <span class="tok-num">0</span>, flags <span class="tok-op">←</span> <span class="tok-num">0</span>, priority <span class="tok-op">←</span> <span class="tok-num">0</span> }
+    <span class="tok-kw">return</span> <span class="tok-str">"magic=§ · flags=§ · prio=§"</span>(hdr.magic, hdr.flags <span class="tok-op">↦</span> <span class="tok-ty">ascii</span>[<span class="tok-num">8</span>] <span class="tok-kw">via</span> <span class="tok-kw">hex</span>, hdr.priority)
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> quotient <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> fallback <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> (<span class="tok-op">-</span><span class="tok-num">1</span>)
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"quotient = § · fallback = § · floor = §\n"</span>(quotient, fallback, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>)
+    <span class="tok-cm"># Allocate a 4 KiB page-aligned buffer (`pages[1]` = 32 blocks of `words[32]`).</span>
+    <span class="tok-kw">mut</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">words</span>[<span class="tok-num">32</span>]<span class="tok-op">&gt;</span> blocks <span class="tok-op">←</span> []
+    <span class="tok-kw">for</span> <span class="tok-kw">exclusive</span> <span class="tok-num">32</span> {
+        blocks.append(<span class="tok-num">0</span>)
+    }
+    <span class="tok-kw">let</span> <span class="tok-ty">pages</span>[<span class="tok-num">1</span>] page <span class="tok-op">↤</span> blocks
+    <span class="tok-kw">let</span> <span class="tok-ty">b32</span> first_word <span class="tok-op">←</span> page[<span class="tok-num">0</span>][<span class="tok-num">0</span>]
+
+    <span class="tok-cm"># 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> wire <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
+    <span class="tok-kw">let</span> <span class="tok-ty">channel</span><span class="tok-op">&lt;</span><span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">string</span><span class="tok-op">&gt;</span> ch <span class="tok-op">←</span> <span class="tok-kw">call</span> <span class="tok-str">'@demo/frame:inspect'</span> (wire)
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> summary <span class="tok-op">←</span> ch <span class="tok-op">↦</span> <span class="tok-ty">string</span>
+
+    <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> sha <span class="tok-op">←</span> crypto.digest<span class="tok-op">&lt;</span><span class="tok-kw">via</span> sha256<span class="tok-op">&gt;</span>(wire) <span class="tok-op">⊥</span> []
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · page0=§ · sha256=§B\n"</span>(summary, first_word <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, sha.length())
 }</code></pre>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="s02">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Systems foundations &amp; host interop</h2>
+      <h2 class="sec-h" id="s02"><span class="sec-num">02</span> Memory, numeric &amp; concurrency contracts</h2>
       <a class="sec-meta" href="/papers/09-values-arenas-conversations/">Paper 09: Values &amp; Arenas →</a>
     </div>
+    <p class="prose">
+      For the complete host-target capability matrix (Cranelift, C11, Rust, Go, Swift, TypeScript, Python, WASM),
+      see <a href="/language/#l06">Language Overview: Native &amp; Host Interop</a>.
+    </p>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
           <tr>
-            <th>Capability</th>
+            <th>Contract</th>
             <th>Mechanism</th>
-            <th>Reference</th>
+            <th>Paper</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="td-mono"><strong>Native AOT &amp; JIT</strong></td>
-            <td class="td-muted">MIR lowers directly to Cranelift machine code (macOS arm64, Linux x64) with millisecond edit-test cycles.</td>
-            <td class="td-mono"><a href="/papers/05-four-purpose-built-irs/">Paper 05</a></td>
-          </tr>
-          <tr>
             <td class="td-mono"><strong>Destination-owned numerics</strong></td>
-            <td class="td-muted">Explicit width conversions and total overflow/division semantics eliminate C integer undefined behavior.</td>
+            <td class="td-muted">Exact host intermediates, explicit width/endian conversions (<code>↦ ... via be|le</code>), and declared store policies (<code>trapping</code> / <code>saturating</code> / <code>wrapping</code>).</td>
             <td class="td-mono"><a href="/papers/07-destination-owned-numerics/">Paper 07</a></td>
           </tr>
           <tr>
@@ -181,13 +209,8 @@
           </tr>
           <tr>
             <td class="td-mono"><strong>Values, arenas &amp; conversations</strong></td>
-            <td class="td-muted">Value semantics by default, explicit arena allocation, and structured message passing without shared-memory races.</td>
+            <td class="td-muted">Value semantics by default, page/word-aligned storage, explicit arena lifecycle, and typed <code>call</code> / <code>answer</code> routes without shared mutable state.</td>
             <td class="td-mono"><a href="/papers/09-values-arenas-conversations/">Paper 09</a></td>
-          </tr>
-          <tr>
-            <td class="td-mono"><strong>Host-language emission</strong></td>
-            <td class="td-muted">Optional emitters generate clean Rust, C, Go, TypeScript, Swift, Python, and WebAssembly packages from HIR/MIR.</td>
-            <td class="td-mono"><a href="/language/">/language/</a></td>
           </tr>
         </tbody>
       </table>
@@ -200,12 +223,12 @@
     <span>faberlang.org/domains/systems · MIT OR Apache-2.0</span>
     <span>Faber Language</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/domains/">Domains</a>
-      <a href="/papers/">Papers</a>
-      <a href="/for-agents/">For Agents</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>
