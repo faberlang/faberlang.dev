@@ -199,11 +199,11 @@
         <table class="kv-table">
           <tbody>
             <tr><th>Install bootstrap</th><td><a href="/install.md">/install.md</a></td></tr>
-            <tr><th>Compact index</th><td><a href="/llms.txt">/llms.txt</a></td></tr>
+            <tr><th>Compact index</th><td><a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a></td></tr>
             <tr><th>Web canon</th><td><a href="/agents/index.md">/agents/index.md</a></td></tr>
             <tr><th>Skill catalog</th><td><a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/</a></td></tr>
+            <tr><th>Editor &amp; MCP</th><td>Built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code> · <a href="https://github.com/faberlang/tree-sitter-faber">tree-sitter</a></td></tr>
             <tr><th>Empirical study</th><td><a href="/papers/11-binary-is-the-documentation/">Paper 11</a> · <a href="/papers/#agentic-authoring">Paper 12</a></td></tr>
-            <tr><th>Semiotics report</th><td><a href="/papers/03-lexical-semiotics/">Paper 03</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -239,6 +239,26 @@ $ faber check --deny-warnings sim/stencil.fab
 $ faber explain <span class="tok-kw">E0877</span>
 $ faber test sim/stencil.fab                                <span class="tok-cm"># inline tests via Cranelift JIT</span>
 $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"># direct PTX · no nvcc / MPI / NCCL</span></code></pre>
+    </div>
+
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Built-in CLI Command</th>
+            <th>What It Returns Offline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for syntax, types, errors, Norma stdlib, GPU kernels, and IDE/LSP setup.</td></tr>
+          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 60 embedded <code>norma:*</code> modules.</td></tr>
+          <tr><td class="td-mono">faber explain &lt;term|glyph|E####&gt;</td><td class="td-muted">Exact grammar rules, operator laws, and diagnostic manuals (e.g., <code>faber explain E0877</code>).</td></tr>
+          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the embedded reference corpus.</td></tr>
+          <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly converts any <code>.fab</code> file across all 14 bundled reader locales.</td></tr>
+          <tr><td class="td-mono">faber lsp / faber mcp serve</td><td class="td-muted">Built-in Language Server Protocol server and read-only MCP server for editors and agents.</td></tr>
+          <tr><td class="td-mono">faber targets / faber doctor</td><td class="td-muted">Capability table and installed plugin/device health check for your toolchain.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -287,11 +307,10 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
 
   <!-- 04: Why Human Review Improves -->
   <section class="sec" aria-labelledby="a04">
-    <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Human auditability across math and native languages</h2>
+    <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Autonomous onboarding &amp; human review</h2>
     <ul class="obs-list">
-      <li><strong>One sign, one job (<a href="/papers/03-lexical-semiotics/">Paper 03</a>):</strong> Runtime arrows (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel) never collide with compile-time declarations (<code>=</code>, <code>:</code>), separating mutation from type definitions at a glance.</li>
-      <li><strong>Native-language diff review (<a href="/papers/04-sealed-locales/">Paper 04</a>):</strong> Because all fourteen reader locales map onto one canonical AST, reviewers can inspect agent-generated code in their preferred language via <code>faber convert</code>.</li>
-      <li><strong>Autonomous onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.org/install.md</code></a> lets the agent install the binary, read embedded skills, and verify a program locally. Human setup steps are on <a href="/start/">Get Started</a>.</li>
+      <li><strong>Autonomous onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.org/install.md</code></a> lets the agent install the binary, read embedded skills, and verify a program locally. Human setup steps live on <a href="/start/">Get Started</a>.</li>
+      <li><strong>Readable diffs in your language:</strong> Mathematical glyph laws (<a href="/language/#l04">Language Overview</a>) separate mutation from declarations at a glance, and <code>faber convert</code> renders any file into any of the <a href="/examples/">14 bundled reader locales</a> for native-language code review.</li>
     </ul>
   </section>
 
@@ -302,12 +321,12 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
     <span>faberlang.org/for-agents · MIT OR Apache-2.0</span>
     <span>Papers 03, 11, 12</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/domains/">Domains</a>
-      <a href="/papers/">Papers</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
       <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>

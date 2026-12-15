@@ -145,112 +145,60 @@
     </a>
   </nav>
 
-  <!-- 01: GPU Compute & ML -->
-  <section class="sec" id="compute" aria-labelledby="d01">
+  <!-- 01: Side-by-side Domain Matrix (replaces duplicated per-domain echoes) -->
+  <section class="sec" aria-labelledby="d-matrix">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="d01"><span class="sec-num">01</span> GPU Compute &amp; ML</h2>
-      <a class="sec-meta" href="/domains/compute/">Explore Compute →</a>
+      <h2 class="sec-h" id="d-matrix"><span class="sec-num">01</span> Domain comparison matrix</h2>
+      <a class="sec-meta" href="/examples/">Runnable teasers in 14 locales (/examples/) →</a>
     </div>
     <p class="prose">
-      Shaped tensors, compile-time reverse-mode autograd (AIR), and explicit GPU kernels (KIR) are built directly
-      into the language. One <code>.fab</code> file scales from an M1 Mac Mini to an 8× NVIDIA B300 NVLink pod
-      without <code>nvcc</code>, MPI, or NCCL, paired with <a href="https://github.com/faberlang/gradus">Gradus</a>
-      for pure-Faber neural primitives and 30 quantization modules.
+      Each domain below has a dedicated deep-dive page with real-world code and verification receipts. See
+      <a href="/language/">Language Overview</a> for the shared four-IR compiler spine and target matrix.
     </p>
-    <table class="kv-table">
-      <tbody>
-        <tr><th>Targets</th><td>CPU (Cranelift) · Apple Metal MSL · NVIDIA PTX (1×–8× pod) · AMD (active)</td></tr>
-        <tr><th>Flagship library</th><td><a href="https://github.com/faberlang/gradus">faberlang/gradus</a> · <a href="https://github.com/faberlang/demos">faberlang/demos</a> · <a href="/papers/01-single-source-gpu-scaling/">Paper 01</a> &amp; <a href="/papers/10-autodiff-and-gradus/">Paper 10</a></td></tr>
-        <tr><th>Dedicated tree</th><td><a href="/domains/compute/">/domains/compute/</a> — benchmarks, four-IR spine, and hardware scope</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 02: Graphics & Geometry -->
-  <section class="sec" id="graphics" aria-labelledby="d02">
-    <div class="sec-title-row">
-      <h2 class="sec-h" id="d02"><span class="sec-num">02</span> Graphics &amp; Geometry</h2>
-      <a class="sec-meta" href="/domains/graphics/">Explore Graphics →</a>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Primary Targets</th>
+            <th>Flagship Packages &amp; Papers</th>
+            <th>Key Constructs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="td-nowrap"><a href="/domains/compute/"><strong>GPU Compute &amp; ML</strong></a></td>
+            <td class="td-mono td-muted">Metal · PTX (1×–8×) · CPU</td>
+            <td class="td-muted"><a href="https://github.com/faberlang/gradus">Gradus</a> · <a href="https://github.com/faberlang/demos">Demos</a> · <a href="/papers/01-single-source-gpu-scaling/">Paper 01</a> &amp; <a href="/papers/10-autodiff-and-gradus/">Paper 10</a></td>
+            <td class="td-muted">Shaped tensors, <code>kernel</code> loops, AIR autograd, <code>--partitions N</code></td>
+          </tr>
+          <tr>
+            <td class="td-nowrap"><a href="/domains/graphics/"><strong>Graphics &amp; Geometry</strong></a></td>
+            <td class="td-mono td-muted">CPU · Metal MSL</td>
+            <td class="td-muted"><a href="https://github.com/faberlang/triga">Triga</a> (BVH, materials, Cornell path tracer)</td>
+            <td class="td-muted"><code>vector&lt;f32, size N&gt;</code>, <code>matrix&lt;f32, [R, C]&gt;</code>, <code>⋅</code> / <code>×</code></td>
+          </tr>
+          <tr>
+            <td class="td-nowrap"><a href="/domains/web/"><strong>Web &amp; Edge</strong></a></td>
+            <td class="td-mono td-muted">WebAssembly 1.0 · TS</td>
+            <td class="td-muted"><a href="https://github.com/faberlang/pagina">Pagina</a> · <a href="https://github.com/faberlang/cloudflare">Cloudflare Workers + D1</a></td>
+            <td class="td-muted">Typed HTML/SVG/CSS values, fail-closed serializer, zero hand-written JS</td>
+          </tr>
+          <tr>
+            <td class="td-nowrap"><a href="/domains/systems/"><strong>Systems</strong></a></td>
+            <td class="td-mono td-muted">Cranelift AOT/JIT · Host emit</td>
+            <td class="td-muted"><a href="/papers/07-destination-owned-numerics/">Paper 07</a> · <a href="/papers/08-local-static-facts/">Paper 08</a> · <a href="/papers/09-values-arenas-conversations/">Paper 09</a></td>
+            <td class="td-muted"><code>via be</code> framing, <code>pages[N]</code>, <code>saturating&lt;T&gt;</code>, <code>answer</code>/<code>call</code></td>
+          </tr>
+          <tr>
+            <td class="td-nowrap"><a href="/domains/cli/"><strong>Command-Line Tools</strong></a></td>
+            <td class="td-mono td-muted">Cranelift AOT binaries</td>
+            <td class="td-muted"><a href="https://github.com/faberlang/coreutils">Coreutils</a> · <a href="https://github.com/faberlang/redigo">Redigo</a></td>
+            <td class="td-muted"><code>@ cli</code> / <code>@ option</code> annotations, inline <code>test</code>, POSIX diff parity</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <p class="prose">
-      <a href="https://github.com/faberlang/triga">Triga</a> (Latin: <em>three-horse chariot</em>) is Faber’s
-      first-class graphics and geometry library. Dimension lives in types (<code>vector&lt;f32, size N&gt;</code>,
-      <code>matrix&lt;f32, [R, C]&gt;</code>, <code>Box&lt;N&gt;</code>), industry nouns stay
-      (<code>Mesh</code>, <code>Ray</code>, <code>PerspectiveCamera</code>), and the same scene kernels render on
-      CPU or Apple Metal.
-    </p>
-    <table class="kv-table">
-      <tbody>
-        <tr><th>Targets</th><td>CPU path tracer · Apple Metal MSL · Typed host/GPU vertex &amp; shader contracts</td></tr>
-        <tr><th>Flagship library</th><td><a href="https://github.com/faberlang/triga">faberlang/triga</a> — geometry, BVH, materials, wavefront, and Cornell box path tracer</td></tr>
-        <tr><th>Dedicated tree</th><td><a href="/domains/graphics/">/domains/graphics/</a> — typed math, materials, and GPU kernel geometry examples</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 03: Web & Edge -->
-  <section class="sec" id="web" aria-labelledby="d03">
-    <div class="sec-title-row">
-      <h2 class="sec-h" id="d03"><span class="sec-num">03</span> Web &amp; Edge Applications</h2>
-      <a class="sec-meta" href="/domains/web/">Explore Web &amp; Edge →</a>
-    </div>
-    <p class="prose">
-      <a href="https://github.com/faberlang/pagina">Pagina</a> treats HTML, SVG, and CSS as plain typed values
-      with fail-closed validation at the serializer boundary and an explicit browser DOM seam. Paired with
-      <a href="https://github.com/faberlang/cloudflare">faberlang/cloudflare</a>, entire Cloudflare Workers + D1
-      applications compile from 100% <code>.fab</code> source to WebAssembly 1.0 with zero hand-written JavaScript.
-    </p>
-    <table class="kv-table">
-      <tbody>
-        <tr><th>Targets</th><td>WebAssembly 1.0 (Cloudflare Workers + D1) · Browser DOM &amp; Canvas2D · TypeScript emit</td></tr>
-        <tr><th>Flagship libraries</th><td><a href="https://github.com/faberlang/pagina">faberlang/pagina</a> · <a href="https://github.com/faberlang/cloudflare">faberlang/cloudflare</a></td></tr>
-        <tr><th>Dedicated tree</th><td><a href="/domains/web/">/domains/web/</a> — typed views, fail-closed CSS assembly, and pure-Faber Workers</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 04: Systems -->
-  <section class="sec" id="systems" aria-labelledby="d04">
-    <div class="sec-title-row">
-      <h2 class="sec-h" id="d04"><span class="sec-num">04</span> Systems Programming</h2>
-      <a class="sec-meta" href="/domains/systems/">Explore Systems →</a>
-    </div>
-    <p class="prose">
-      Faber compiles directly to native machine code via Cranelift JIT/AOT and emits clean host packages for
-      Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. Destination-owned numerics eliminate C integer
-      undefined behavior, arenas bound lifetimes cleanly, and <code>⇥</code> / <code>⊥</code> make every failure
-      path explicit in function signatures.
-    </p>
-    <table class="kv-table">
-      <tbody>
-        <tr><th>Targets</th><td>Native AOT/JIT (macOS arm64, Linux x64) · WASM · Host emit (Rust, C, Go, TS, Swift, Py)</td></tr>
-        <tr><th>Foundations</th><td><a href="/papers/07-destination-owned-numerics/">Paper 07: Numerics</a> · <a href="/papers/08-local-static-facts/">Paper 08: Static Facts</a> · <a href="/papers/09-values-arenas-conversations/">Paper 09: Values &amp; Arenas</a></td></tr>
-        <tr><th>Dedicated tree</th><td><a href="/domains/systems/">/domains/systems/</a> — native compilation, error channels, arenas, and host emission</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 05: Command-Line Tools -->
-  <section class="sec" id="cli" aria-labelledby="d05">
-    <div class="sec-title-row">
-      <h2 class="sec-h" id="d05"><span class="sec-num">05</span> Command-Line Tools</h2>
-      <a class="sec-meta" href="/domains/cli/">Explore CLI →</a>
-    </div>
-    <p class="prose">
-      Standalone native CLI executables compile from a single package manifest via <code>faber build -t clif</code>
-      with built-in <code>norma:process</code>, <code>norma:console</code>, and <code>norma:fs</code> modules plus
-      inline <code>describe</code> / <code>test</code> blocks. <a href="https://github.com/faberlang/coreutils">faberlang/coreutils</a>
-      implements POSIX.1-2024 / GNU coreutils utilities diff-tested byte-for-byte against system binaries, and
-      <a href="https://github.com/faberlang/redigo">Redigo</a> (<code>faber-rewrite</code>) is a source-rewriting
-      CLI written in Faber.
-    </p>
-    <table class="kv-table">
-      <tbody>
-        <tr><th>Targets</th><td>Standalone native binaries (<code>faber build -t clif</code>) · Instant JIT (<code>faber run</code>)</td></tr>
-        <tr><th>Flagship projects</th><td><a href="https://github.com/faberlang/coreutils">faberlang/coreutils</a> · <a href="https://github.com/faberlang/redigo">faberlang/redigo</a></td></tr>
-        <tr><th>Dedicated tree</th><td><a href="/domains/cli/">/domains/cli/</a> — package layout, <code>argv</code>/exit handling, and diff-tested POSIX utilities</td></tr>
-      </tbody>
-    </table>
   </section>
 </main>
 
@@ -259,12 +207,12 @@
     <span>faberlang.org/domains · MIT OR Apache-2.0</span>
     <span>Faber Language</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/domains/">Domains</a>
-      <a href="/papers/">Papers</a>
-      <a href="/for-agents/">For Agents</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>

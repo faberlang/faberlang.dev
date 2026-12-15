@@ -135,20 +135,18 @@
       </div>
 
       <div>
-        <h3 class="kv-head">Toolchain and provenance</h3>
+        <h3 class="kv-head">Compiler specification</h3>
         <table class="kv-table">
           <tbody>
-            <tr><th>Evaluated build</th><td>faber 1.33.0 (<a href="/releases/">releases</a>)</td></tr>
-            <tr><th>Download</th><td>49 MiB macOS · 50 MiB Linux</td></tr>
-            <tr><th>Platforms</th><td>macOS arm64 · Linux x64</td></tr>
-            <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT</td></tr>
-            <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×)</td></tr>
-            <tr><th>In progress</th><td>16–256 GPUs · AMD</td></tr>
-            <tr><th>Host targets</th><td>Rust · C · Go · TS · Swift · Py · WASM</td></tr>
-            <tr><th>Locales</th><td>14 reader languages (<a href="/examples/">/examples/</a>)</td></tr>
-            <tr><th>License</th><td>MIT OR Apache-2.0</td></tr>
-            <tr><th>Install</th><td><a href="/start/">Get Started</a></td></tr>
-            <tr><th>Datasets</th><td><a href="https://huggingface.co/faberlang">huggingface.co/faberlang</a></td></tr>
+            <tr><th>Grammar</th><td>Single formal EBNF grammar</td></tr>
+            <tr><th>IR spine</th><td>HIR · AIR · MIR · KIR (canonical S-expr)</td></tr>
+            <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT (macOS arm64 · Linux x64)</td></tr>
+            <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×) · AMD (in progress)</td></tr>
+            <tr><th>Host emitters</th><td>Rust · C · Go · TS · Swift · Py · WASM + 13 pure-Faber</td></tr>
+            <tr><th>Locales</th><td>14 bundled reader languages (<a href="/examples/">/examples/</a>)</td></tr>
+            <tr><th>Stdlib &amp; IDE</th><td>60 Norma modules · built-in <code>faber lsp</code> &amp; MCP</td></tr>
+            <tr><th>License</th><td>MIT OR Apache-2.0 (<a href="/about/">details</a>)</td></tr>
+            <tr><th>Install</th><td><a href="/start/">Get Started</a> · <a href="/releases/">Releases</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -175,7 +173,7 @@
 
           <!-- Box 2: Four-IR Spine -->
           <rect x="260" y="12" width="380" height="152" rx="4" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1.2"/>
-          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Radix Four-IR Compiler</text>
+          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Faber Four-IR Compiler</text>
 
           <rect x="278" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
           <text x="360" y="67" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">HIR</text>
@@ -215,45 +213,45 @@
   <!-- 02: Core Syntax & Inline Tests -->
   <section class="sec" aria-labelledby="l02">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l02"><span class="sec-num">02</span> Type-first declarations, error channels &amp; exact math</h2>
-      <a class="sec-meta" href="/start/">Install &amp; run locally →</a>
+      <h2 class="sec-h" id="l02"><span class="sec-num">02</span> All five core laws in one program</h2>
+      <a class="sec-meta" href="/examples/">More runnable examples (/examples/) →</a>
     </div>
 
     <div class="code-stack">
       <div class="code-block">
         <div class="code-head">
-          <span class="code-title">Error channels (<code>⇥</code>), recovery (<code>⊥</code>) &amp; mathematical floor division</span>
-          <span class="code-caption">$ faber run divide.fab → quotient = 5 · floor = -4</span>
+          <span class="code-title">Type-first declarations, call-site <code>mut</code>, saturating store &amp; error channels (<code>⇥</code> / <code>⊥</code>)</span>
+          <span class="code-caption">$ faber run laws.fab → scaled = 300.0 · peak = 255 · fallback = 0.0</span>
         </div>
-<pre class="code-pre"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+<pre class="code-pre" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
 
-<span class="tok-cm"># Type precedes name everywhere; errors travel on an explicit second channel (⇥)</span>
-<span class="tok-kw">fn</span> divide(<span class="tok-ty">int</span> a, <span class="tok-ty">int</span> b) <span class="tok-op">→</span> <span class="tok-ty">int</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
-    <span class="tok-kw">if</span> b <span class="tok-op">≡</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"division by zero"</span>
+<span class="tok-cm"># Type-first declarations, call-site `mut`, explicit error channel (`⇥`), and saturating store.</span>
+<span class="tok-kw">fn</span> apply_gain(<span class="tok-ty">f32</span> sample, <span class="tok-ty">f32</span> gain, <span class="tok-kw">mut</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> peak) <span class="tok-op">→</span> <span class="tok-ty">f32</span> <span class="tok-op">⇥</span> <span class="tok-ty">string</span> {
+    <span class="tok-kw">if</span> gain <span class="tok-op">≺</span> <span class="tok-num">0.0</span> <span class="tok-kw">then</span> <span class="tok-kw">throw</span> <span class="tok-str">"negative gain"</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f32</span> scaled <span class="tok-op">←</span> sample <span class="tok-op">*</span> gain
+    <span class="tok-kw">let</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> level <span class="tok-op">↤</span> scaled.round() <span class="tok-op">↦</span> <span class="tok-ty">i64</span>
+    <span class="tok-kw">if</span> level <span class="tok-op">≻</span> peak <span class="tok-kw">then</span> peak <span class="tok-op">←</span> level
+    <span class="tok-kw">return</span> scaled
+}
 
-    <span class="tok-cm"># Integer / floors: -7 / 2 ≡ -4</span>
-    <span class="tok-kw">return</span> a <span class="tok-op">/</span> b
+<span class="tok-kw">describe</span> <span class="tok-str">"core language laws"</span> {
+    <span class="tok-kw">test</span> <span class="tok-str">"clamps saturating store and updates call-site mut"</span> {
+        <span class="tok-kw">mut</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> p <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">assert</span> (apply_gain(<span class="tok-num">120.0</span>, <span class="tok-num">2.5</span>, <span class="tok-kw">mut</span> p) <span class="tok-op">⊥</span> <span class="tok-num">0.0</span>) <span class="tok-op">≡</span> <span class="tok-num">300.0</span>
+        <span class="tok-kw">assert</span> p <span class="tok-op">≡</span> <span class="tok-num">255</span>
+    }
+
+    <span class="tok-kw">test</span> <span class="tok-str">"recovers from explicit error channel"</span> {
+        <span class="tok-kw">mut</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> p <span class="tok-op">←</span> <span class="tok-num">0</span>
+        <span class="tok-kw">assert</span> (apply_gain(<span class="tok-num">10.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-kw">mut</span> p) <span class="tok-op">⊥</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>) <span class="tok-op">≡</span> <span class="tok-op">-</span><span class="tok-num">1.0</span>
+    }
 }
 
 <span class="tok-kw">main</span> {
-    <span class="tok-cm"># ⊥ supplies a fallback on error; § is the positional format placeholder</span>
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> q <span class="tok-op">←</span> divide(<span class="tok-num">10</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>
-    console.print(<span class="tok-str">"quotient = § · floor = §"</span>(q, <span class="tok-op">-</span><span class="tok-num">7</span> <span class="tok-op">/</span> <span class="tok-num">2</span>))
-}</code></pre>
-      </div>
-
-      <div class="code-block secondary">
-        <div class="code-head">
-          <span class="code-title">First-class inline test declarations</span>
-          <span class="code-caption">$ faber test divide.fab (Cranelift JIT)</span>
-        </div>
-<pre class="code-pre" data-faber-lang="faber" data-faber-format="skip"><code><span class="tok-kw">describe</span> <span class="tok-str">"division semantics"</span> {
-    <span class="tok-kw">test</span> <span class="tok-str">"floors negative quotients"</span> {
-        <span class="tok-kw">assert</span> (divide(<span class="tok-op">-</span><span class="tok-num">7</span>, <span class="tok-num">2</span>) <span class="tok-op">⊥</span> <span class="tok-num">0</span>) <span class="tok-op">≡</span> <span class="tok-op">-</span><span class="tok-num">4</span>
-    }
-    <span class="tok-kw">test</span> <span class="tok-str">"recovers through explicit error channel"</span> {
-        <span class="tok-kw">assert</span> (divide(<span class="tok-num">10</span>, <span class="tok-num">0</span>) <span class="tok-op">⊥</span> <span class="tok-op">-</span><span class="tok-num">1</span>) <span class="tok-op">≡</span> <span class="tok-op">-</span><span class="tok-num">1</span>
-    }
+    <span class="tok-kw">mut</span> <span class="tok-ty">saturating</span><span class="tok-op">&lt;</span><span class="tok-ty">u8</span><span class="tok-op">&gt;</span> peak <span class="tok-op">←</span> <span class="tok-num">0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f32</span> ok <span class="tok-op">←</span> apply_gain(<span class="tok-num">120.0</span>, <span class="tok-num">2.5</span>, <span class="tok-kw">mut</span> peak) <span class="tok-op">⊥</span> <span class="tok-num">0.0</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">f32</span> fallback <span class="tok-op">←</span> apply_gain(<span class="tok-num">10.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-kw">mut</span> peak) <span class="tok-op">⊥</span> <span class="tok-num">0.0</span>
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"scaled = § · peak = § · fallback = §\n"</span>(ok, peak, fallback)
 }</code></pre>
       </div>
     </div>
@@ -280,14 +278,12 @@
             <span class="code-caption" data-cmd-target>English surface (en)</span>
             <div class="tab-strip" role="tablist" aria-label="Reader locale">
               <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="loc-en" data-cmd-note="English surface (en)">English</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="faber convert --to zh-Hans">中文</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-es" data-cmd-note="faber convert --to es">Español</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-la" data-cmd-note="faber convert --to la">Latina</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="loc-zh" data-cmd-note="faber convert --to zh-Hans">中文 (zh-Hans)</button>
             </div>
           </div>
         </div>
 
-<pre class="code-pre" data-tab-panel="loc-en" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:console"</span>
+<pre class="code-pre" data-tab-panel="loc-en" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
 
 <span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">kernel</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
@@ -302,14 +298,14 @@
     <span class="tok-kw">let</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">mut</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">empty</span>
     affine_relu(x, bias, <span class="tok-kw">mut</span> out, <span class="tok-num">2.0</span>)
-    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(out.flatten())
 }</code></pre>
 
 <pre class="code-pre" data-tab-panel="loc-zh" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hans"</span>
 
 <span class="tok-kw">+++ faber</span>
-<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"norma:console"</span>
+<span class="tok-kw">导入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span>
 
 <span class="tok-kw">@</span> <span class="tok-kw">公开</span>
 <span class="tok-kw">内核</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">无值</span> {
@@ -324,51 +320,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hans"</span>
     <span class="tok-kw">设</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
     <span class="tok-kw">可变</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">空集</span>
     affine_relu(x, bias, <span class="tok-kw">可变</span> out, <span class="tok-num">2.0</span>)
-    console.print(<span class="tok-str">"§"</span>(out.flatten()))
-}</code></pre>
-
-<pre class="code-pre" data-tab-panel="loc-es" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">"es"</span>
-
-<span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importar</span> <span class="tok-kw">desde</span> <span class="tok-str">"norma:console"</span>
-
-<span class="tok-kw">@</span> <span class="tok-kw">público</span>
-<span class="tok-kw">núcleo</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacío</span> {
-    <span class="tok-kw">iterar</span> <span class="tok-kw">desde</span> x <span class="tok-kw">en</span> [i] <span class="tok-kw">hilo</span> lane <span class="tok-kw">sea</span> v {
-        <span class="tok-kw">sea</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
-        out[i] <span class="tok-op">←</span> <span class="tok-kw">cuando</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">entonces</span> y <span class="tok-kw">sino</span> <span class="tok-num">0.0</span>
-    }
-}
-
-<span class="tok-kw">inicio</span> {
-    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
-    <span class="tok-kw">sea</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">mutable</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacía</span>
-    affine_relu(x, bias, <span class="tok-kw">mutable</span> out, <span class="tok-num">2.0</span>)
-    console.print(<span class="tok-str">"§"</span>(out.flatten()))
-}</code></pre>
-
-<pre class="code-pre" data-tab-panel="loc-la" data-faber-lang="faber" hidden><code><span class="tok-kw">+++ toml</span>
-locale <span class="tok-op">=</span> <span class="tok-str">"la"</span>
-
-<span class="tok-kw">+++ faber</span>
-<span class="tok-kw">importa</span> <span class="tok-kw">ex</span> <span class="tok-str">"norma:console"</span>
-
-<span class="tok-kw">@</span> <span class="tok-kw">publica</span>
-<span class="tok-kw">nucleum</span> affine_relu(<span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x, <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias, <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out, <span class="tok-ty">f32</span> scale) <span class="tok-op">→</span> <span class="tok-ty">vacuum</span> {
-    <span class="tok-kw">itera</span> <span class="tok-kw">ex</span> x <span class="tok-kw">apud</span> [i] <span class="tok-kw">filum</span> <span class="tok-kw">lane</span> <span class="tok-kw">sit</span> v {
-        <span class="tok-kw">sit</span> <span class="tok-ty">f32</span> y <span class="tok-op">←</span> scale <span class="tok-op">*</span> v <span class="tok-op">+</span> bias[i]
-        out[i] <span class="tok-op">←</span> <span class="tok-kw">ubi</span> y <span class="tok-op">≻</span> <span class="tok-num">0.0</span> <span class="tok-kw">ergo</span> y <span class="tok-kw">secus</span> <span class="tok-num">0.0</span>
-    }
-}
-
-<span class="tok-kw">incipit</span> {
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] x <span class="tok-op">↤</span> [<span class="tok-op">-</span><span class="tok-num">1.0</span>, <span class="tok-num">0.5</span>, <span class="tok-num">2.0</span>, <span class="tok-op">-</span><span class="tok-num">0.25</span>]
-    <span class="tok-kw">sit</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] bias <span class="tok-op">↤</span> [<span class="tok-num">0.5</span>, <span class="tok-op">-</span><span class="tok-num">0.5</span>, <span class="tok-num">1.0</span>, <span class="tok-num">0.25</span>]
-    <span class="tok-kw">varia</span> <span class="tok-ty">tf32</span>[<span class="tok-num">4</span>] out <span class="tok-op">←</span> <span class="tok-kw">vacua</span>
-    affine_relu(x, bias, <span class="tok-kw">varia</span> out, <span class="tok-num">2.0</span>)
-    console.print(<span class="tok-str">"§"</span>(out.flatten()))
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"§\n"</span>(out.flatten())
 }</code></pre>
       </div>
 
@@ -448,11 +400,6 @@ $L__BB2:
       <h2 class="sec-h" id="l04"><span class="sec-num">04</span> Core language laws</h2>
       <a class="sec-meta" href="/papers/03-lexical-semiotics/">Paper 03: Lexical Semiotics →</a>
     </div>
-    <p class="prose">
-      Faber has no ASCII aliases for its mathematical operators (<code>←</code>, <code>→</code>, <code>⇥</code>,
-      <code>≡</code>, <code>⊥</code>, <code>§</code>). It is designed on the premise that coding agents write the
-      source and engineers read the diffs; run <code>faber explain &lt;glyph&gt;</code> for the exact rule behind any sign.
-    </p>
     <div class="table-wrap">
       <table class="booktabs">
         <thead>
@@ -493,40 +440,20 @@ $L__BB2:
     </div>
   </section>
 
-  <!-- 05: 13 Sealed Reader Locales -->
+  <!-- 05: 14 Sealed Reader Locales (canonical ledger lives on /examples/) -->
   <section class="sec" aria-labelledby="l05">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="l05"><span class="sec-num">05</span> Thirteen sealed reader locales</h2>
-      <a class="sec-meta" href="/examples/">Browse localized examples (/examples/) →</a>
+      <h2 class="sec-h" id="l05"><span class="sec-num">05</span> Fourteen sealed reader locales</h2>
+      <a class="sec-meta" href="/examples/">Full 14-locale showcase (/examples/) →</a>
     </div>
-    <p class="prose">
-      Every file declares one sealed locale pack over the same canonical Latin-keyed AST. Keywords, built-in types,
-      and compiler diagnostics render natively—allowing a Chinese GPU engineer or Brazilian systems developer to
-      work in their native language with zero semantic drift. Visit <a href="/examples/">/examples/</a> for native-language
-      introductory pages and localized code examples, or read <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.
-    </p>
-    <div class="table-wrap">
-      <table class="booktabs">
-        <thead>
-          <tr>
-            <th>Code</th>
-            <th>Language</th>
-            <th>Script / Axis</th>
-            <th>Code</th>
-            <th>Language</th>
-            <th>Script / Axis</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="td-mono td-accent">en</td><td>English</td><td class="td-muted">Latin · base</td><td class="td-mono td-accent">pt-BR</td><td>Português</td><td class="td-muted">Latin · diacritics</td></tr>
-          <tr><td class="td-mono td-accent">la</td><td>Latina</td><td class="td-muted">Latin · canonical keys</td><td class="td-mono td-accent">ru</td><td>Русский</td><td class="td-muted">Cyrillic</td></tr>
-          <tr><td class="td-mono td-accent">ar</td><td>العربية</td><td class="td-muted">Arabic · RTL bidi</td><td class="td-mono td-accent">th-TH</td><td>ภาษาไทย</td><td class="td-muted">Thai · unspaced</td></tr>
-          <tr><td class="td-mono td-accent">de</td><td>Deutsch</td><td class="td-muted">Latin · compounds</td><td class="td-mono td-accent">vi</td><td>Tiếng Việt</td><td class="td-muted">Latin · stacked tones</td></tr>
-          <tr><td class="td-mono td-accent">es</td><td>Español</td><td class="td-muted">Latin · diacritics</td><td class="td-mono td-accent">zh-Hans</td><td>简体中文</td><td class="td-muted">Simplified Han</td></tr>
-          <tr><td class="td-mono td-accent">fr</td><td>Français</td><td class="td-muted">Latin · diacritics</td><td class="td-mono td-accent">zh-Hant</td><td>繁體中文</td><td class="td-muted">Traditional Han</td></tr>
-          <tr><td class="td-mono td-accent">hi</td><td>हिन्दी</td><td class="td-muted">Devanagari · grapheme</td><td class="td-mono td-faint">—</td><td class="td-faint">All 13 bundled</td><td class="td-faint">Zero external downloads</td></tr>
-        </tbody>
-      </table>
+    <div class="notice">
+      <strong>One canonical AST, 14 bundled languages</strong>
+      Every file seals its keywords, built-in types, and diagnostics to a single locale pack
+      (<code>ar</code>, <code>de</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>he</code>,
+      <code>hi</code>, <code>la</code>, <code>pt-BR</code>, <code>ru</code>, <code>th-TH</code>, <code>vi</code>,
+      <code>zh-Hans</code>, <code>zh-Hant</code>) with lossless round-trip conversion via <code>faber convert</code>.
+      Browse full compiler-verified programs in all 14 locales on <a href="/examples/"><strong>/examples/</strong></a>
+      or read <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.
     </div>
   </section>
 
@@ -597,14 +524,14 @@ $L__BB2:
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org/language · MIT OR Apache-2.0</span>
-    <span>faber 1.33.0</span>
+    <span>Faber Language</span>
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/domains/">Domains</a>
-      <a href="/papers/">Papers</a>
-      <a href="/start/">Get Started</a>
+      <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
       <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
     </div>
   </div>
 </footer>
