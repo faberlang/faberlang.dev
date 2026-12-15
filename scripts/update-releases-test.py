@@ -130,6 +130,9 @@ class UpdateReleasesTest(unittest.TestCase):
                 "Additional details follow in the sections below."
             ),
         )
+        rendered_namespaced = update_releases.render_latest(rel, "2026-12-10", source_tags={"faber/v1.35.0"})
+        self.assertIn("faberlang/faber@faber/v1.35.0", rendered_namespaced)
+        self.assertIn("https://github.com/faberlang/faber/tree/faber/v1.35.0", rendered_namespaced)
         rendered = update_releases.render_latest(rel, "2026-12-10", source_tags={"v1.35.0"})
         self.assertIn('<div class="rel-latest">', rendered)
         self.assertIn("faber v1.35.0", rendered)
@@ -252,7 +255,9 @@ class UpdateReleasesTest(unittest.TestCase):
             changes = update_releases.sync_install_surfaces(site, "1.35.0", "2026-12-10", "abcdef0123456789")
             by_name = {p.name: nxt for p, _, nxt in changes}
             self.assertIn("faber 1.35.0", by_name["index.html"])
-            self.assertIn("abcdef0123456789", by_name["index.html"])
+            self.assertIn("https://raw.githubusercontent.com/faberlang/faber/main/install.sh", by_name["index.html"])
+            self.assertNotIn("0123456789abcdef", by_name["index.html"])
+            self.assertNotIn("abcdef0123456789", by_name["index.html"])
             self.assertIn("Faber 1.35.0.", by_name["install.md"])
             self.assertIn("`faber 1.35.0`", by_name["llms.txt"])
 

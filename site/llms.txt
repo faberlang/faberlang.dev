@@ -1,10 +1,10 @@
 # Faber
 
-Faber (current release: `faber 1.35.0`) is a statically typed systems and GPU
-programming language: one single binary compiles unchanged `.fab` source to
-native CPU (Cranelift), Apple Metal, and NVIDIA PTX without a CUDA toolkit,
-with thirteen sealed reader languages over one canonical AST, explicit error
-channels, and first-class tensors and compute kernels.
+Faber (current release: `faber 1.38.0`) is a statically typed systems and GPU
+programming language: one CLI compiles unchanged `.fab` source to native CPU
+(Cranelift), Apple Metal, and NVIDIA PTX without a CUDA toolkit, with fourteen
+sealed reader languages over one canonical AST, explicit error channels, built-in
+LSP and MCP servers, and first-class tensors and compute kernels.
 
 To install the CLI and onboard autonomously, fetch
 https://faberlang.org/install.md and follow that route.
@@ -16,13 +16,14 @@ coding agents (100% offline — see Paper 11):
 
 - `faber skill list` / `faber skill read <name>` — embedded guides (`faber`,
   `faber-types`, `faber-collections`, `faber-packages`, `faber-errors`,
-  `faber-norma`, `faber-kernels`, `canonical-faber`)
+  `faber-norma`, `faber-kernels`, `faber-ide`)
 - `faber doc norma` / `faber doc norma:<module>` — live standard-library APIs
-  (46 modules across 28 top-level namespaces)
-- `faber corpus search <words>` / `faber corpus show <id>` — 593 verified
-  runnable examples
+  (60 embedded modules)
+- `faber corpus search <words>` / `faber corpus show <id>` — verified runnable
+  examples from the embedded reference corpus
 - `faber explain <term|type|glyph|code>` — keywords, types, glyphs, and
   diagnostics
+- `faber lsp` / `faber mcp serve` — built-in LSP and read-only MCP servers
 
 ## Machine-Readable Web Canon
 
@@ -54,7 +55,7 @@ coding agents (100% offline — see Paper 11):
 
 ## Community, Code & Datasets
 
-- GitHub: https://github.com/faberlang (`faber`, `releases`, `gradus`, `proof`, `demos`, `faber-emit`, `tree-sitter-faber`)
+- GitHub: https://github.com/faberlang (`faber`, `releases`, `gradus`, `proof`, `demos`, `tree-sitter-faber`)
 - Hugging Face (benchmark datasets): https://huggingface.co/faberlang
 - X: https://x.com/faberlang
 - Contact: faber@faberlang.org

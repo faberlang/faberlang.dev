@@ -169,7 +169,7 @@
 
         <rect x="714" y="116" width="180" height="48" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.2"/>
         <text x="804" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Human math audit</text>
-        <text x="804" y="152" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">13 native locales</text>
+        <text x="804" y="152" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">14 native locales</text>
       </svg>
     </div>
     <figcaption>
@@ -226,7 +226,7 @@
       </div>
 <pre class="code-pre"><code><span class="tok-cm"># 1. Query language guides, stdlib signatures, and verified examples from the CLI</span>
 $ faber skill list
-  faber · canonical-faber · faber-collections · faber-errors · faber-kernels · faber-norma · faber-packages · faber-types
+  faber · faber-collections · faber-errors · faber-ide · faber-kernels · faber-norma · faber-packages · faber-types
 
 $ faber doc norma:tensor
 $ faber corpus search <span class="tok-str">"kernel thread lane"</span>
@@ -273,7 +273,7 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
           <tr class="highlight">
             <td><strong>Opaque human diff review</strong></td>
             <td class="td-muted">Verbose boilerplate hides indexing errors, mutation, and sign mistakes.</td>
-            <td class="td-accent">Math glyphs (<code>⋅</code>, <code>⊙</code>, <code>≼</code>), call-site <code>mut</code>, and 13 native human reader locales.</td>
+            <td class="td-accent">Math glyphs (<code>⋅</code>, <code>⊙</code>, <code>≼</code>), call-site <code>mut</code>, and 14 native human reader locales.</td>
           </tr>
           <tr>
             <td><strong>Host ecosystem lock-in</strong></td>
@@ -290,7 +290,7 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
     <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Human auditability across math and native languages</h2>
     <ul class="obs-list">
       <li><strong>One sign, one job (<a href="/papers/03-lexical-semiotics/">Paper 03</a>):</strong> Runtime arrows (<code>←</code> assign, <code>→</code> return, <code>⇥</code> error channel) never collide with compile-time declarations (<code>=</code>, <code>:</code>), separating mutation from type definitions at a glance.</li>
-      <li><strong>Native-language diff review (<a href="/papers/04-sealed-locales/">Paper 04</a>):</strong> Because all thirteen reader locales map onto one canonical AST, reviewers can inspect agent-generated code in their preferred language via <code>faber convert</code>.</li>
+      <li><strong>Native-language diff review (<a href="/papers/04-sealed-locales/">Paper 04</a>):</strong> Because all fourteen reader locales map onto one canonical AST, reviewers can inspect agent-generated code in their preferred language via <code>faber convert</code>.</li>
       <li><strong>Autonomous onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.org/install.md</code></a> lets the agent install the binary, read embedded skills, and verify a program locally. Human setup steps are on <a href="/start/">Get Started</a>.</li>
     </ul>
   </section>

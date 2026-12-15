@@ -256,7 +256,7 @@ def render_latest(
         asset_rows.append(
             f'            <tr><th>Linux x64</th><td><a href="{html.escape(a["url"])}">.tar.gz ({a["mib"]:.1f} MiB)</a>{sha}</td></tr>'
         )
-    src_tag = f"v{ver}"
+    src_tag = f"faber/v{ver}" if f"faber/v{ver}" in source_tags else f"v{ver}"
     if src_tag in source_tags:
         asset_rows.append(
             f'            <tr><th>Source tag</th><td><a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">{SOURCE_REPO}@{html.escape(src_tag)}</a></td></tr>'
@@ -306,7 +306,7 @@ def _render_faber_rows(
             links.append(f'<a href="{html.escape(assets["macos"]["url"])}">macOS</a>')
         if "linux" in assets:
             links.append(f'<a href="{html.escape(assets["linux"]["url"])}">Linux</a>')
-        src_tag = f"v{ver}"
+        src_tag = f"faber/v{ver}" if f"faber/v{ver}" in source_tags else f"v{ver}"
         if src_tag in source_tags:
             links.append(f'<a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">Source</a>')
 
@@ -565,8 +565,8 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
     def upd_start(s: str) -> str:
         s = re.sub(r"Install <code>faber \d+\.\d+\.\d+</code>", f"Install <code>faber {latest_ver}</code>", s)
         s = re.sub(
-            r"https://raw\.githubusercontent\.com/faberlang/faber/[0-9a-f]+/install\.sh \\\n  \| sh -s -- --version \d+\.\d+\.\d+",
-            f"https://raw.githubusercontent.com/faberlang/faber/{main_sha}/install.sh \\\n  | sh -s -- --version {latest_ver}",
+            r"https://raw\.githubusercontent\.com/faberlang/faber/(?:[0-9a-f]+|main)/install\.sh(?:\s*\\\n\s*\| sh -s -- --version \d+\.\d+\.\d+)?",
+            "https://raw.githubusercontent.com/faberlang/faber/main/install.sh",
             s,
         )
         s = re.sub(
@@ -577,6 +577,16 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
         return s
 
     apply("start/index.html", upd_start)
+
+    # 1b. site/index.html footer version
+    apply(
+        "index.html",
+        lambda s: re.sub(
+            r"(<!-- BEGIN:FOOTER_VERSION -->)faber \d+\.\d+\.\d+(<!-- END:FOOTER_VERSION -->)",
+            rf"\g<1>faber {latest_ver}\g<2>",
+            s,
+        ),
+    )
 
     # 2. site/install.md
     apply(
@@ -617,8 +627,8 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
             s,
         )
         s = re.sub(
-            r"https://raw\.githubusercontent\.com/faberlang/faber/[0-9a-f]+/install\.sh \\\n  \| sh -s -- --version \d+\.\d+\.\d+",
-            f"https://raw.githubusercontent.com/faberlang/faber/{main_sha}/install.sh \\\n  | sh -s -- --version {latest_ver}",
+            r"https://raw\.githubusercontent\.com/faberlang/faber/(?:[0-9a-f]+|main)/install\.sh(?:\s*\\\n\s*\| sh -s -- --version \d+\.\d+\.\d+)?",
+            "https://raw.githubusercontent.com/faberlang/faber/main/install.sh",
             s,
         )
         return s

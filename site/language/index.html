@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language Overview — Faber</title>
-<meta name="description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, thirteen sealed reader locales, and host-language interop.">
+<meta name="description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, fourteen sealed reader locales, and host-language interop.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Language Overview — Faber">
-<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, thirteen sealed reader locales, and host-language interop.">
+<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, mathematical glyphs, destination-owned numerics, fourteen sealed reader locales, and host-language interop.">
 <meta property="og:url" content="https://faberlang.org/language/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -101,8 +101,8 @@
     <p class="doc-kicker">Language overview, architecture &amp; interop</p>
     <h1>Type-first syntax, four purpose-built IRs &amp; host interop.</h1>
     <p class="doc-lede">
-      Faber is a statically typed systems and GPU language defined by one 346-production EBNF grammar. Every file
-      lowers through one canonical AST, so teams can read and write identical code in thirteen languages, execute
+      Faber is a statically typed systems and GPU language defined by one formal EBNF grammar. Every file
+      lowers through one canonical AST, so teams can read and write identical code in fourteen languages, execute
       natively via Cranelift, Apple Metal, or NVIDIA PTX, or emit Rust, C, Go, TypeScript, Swift, Python, and
       WebAssembly packages.
     </p>
@@ -120,10 +120,10 @@
           with <code>--device cuda --partitions 8</code>.
         </p>
         <p class="prose">
-          The compiler targets both agent authoring and human review. A 346-rule EBNF grammar keeps parsing
+          The compiler targets both agent authoring and human review. A formal EBNF grammar keeps parsing
           regular, explicit numeric conversions avoid C integer undefined behavior, and the installed CLI bundles
-          its own guides, 46 standard-library module docs, error explanations, and 593 runnable examples for
-          offline lookup.
+          its own guides, 60 standard-library module docs, error explanations, built-in LSP/MCP servers, and
+          runnable corpus examples for offline lookup.
         </p>
         <p class="prose">
           Syntax uses mathematical symbols (<code>←</code>, <code>→</code>, <code>⇥</code>, <code>≡</code>,
@@ -139,7 +139,7 @@
         <table class="kv-table">
           <tbody>
             <tr><th>Evaluated build</th><td>faber 1.33.0 (<a href="/releases/">releases</a>)</td></tr>
-            <tr><th>Download</th><td>45 MiB macOS · 52 MiB Linux</td></tr>
+            <tr><th>Download</th><td>49 MiB macOS · 50 MiB Linux</td></tr>
             <tr><th>Platforms</th><td>macOS arm64 · Linux x64</td></tr>
             <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT</td></tr>
             <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×)</td></tr>
@@ -167,7 +167,7 @@
           <!-- Box 1: Source -->
           <rect x="6" y="34" width="206" height="108" rx="4" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>
           <text x="109" y="62" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Single .fab Source</text>
-          <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">13 reader languages</text>
+          <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">14 reader languages</text>
           <text x="109" y="106" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">en · zh-Hans · es · ar · la…</text>
           <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">346-rule EBNF grammar</text>
 
