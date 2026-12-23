@@ -13,18 +13,18 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 
 ## Current release
 
-- **Version:** 1.38.0
-- **Tag:** `faber-v1.38.0`
-- **Published:** 2026-12-15
-- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.38.0
+- **Version:** 1.41.0
+- **Tag:** `faber-v1.41.0`
+- **Published:** 2026-12-22
+- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.41.0
 - **License:** MIT OR Apache-2.0
 
 ## Archives
 
 | Platform | Archive | Checksum |
 |---|---|---|
-| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256 |
-| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
+| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-aarch64-apple-darwin.tar.gz.sha256 |
+| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
 
 The archive ships `bin/faber`; all fourteen reader packs, the embedded skills
 and reference corpus, built-in `faber lsp` / `faber mcp serve`, and the Norma
@@ -111,9 +111,9 @@ runs, but `faber update` and `faber versions` cannot manage it.
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-aarch64-apple-darwin.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-aarch64-apple-darwin.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(shasum -a 256 faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"
@@ -131,9 +131,9 @@ faber --version
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-x86_64-unknown-linux-gnu.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.41.0/faber-v1.41.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(sha256sum faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"

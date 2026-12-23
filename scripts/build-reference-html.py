@@ -940,6 +940,67 @@ def grammar_table_html(rules: list[dict], ids: set[str], *, anchor: bool, gramma
 # --------------------------------------------------------------------------
 
 
+def expand_reference_description(description: str, context: str, version: str) -> str:
+    """Lengthen stub meta descriptions (under 70 chars) with reference context, staying <= 160 chars."""
+    text = description.strip()
+    if len(text) >= 70:
+        return text
+    if text and text[-1] not in ".!?":
+        text += "."
+    suffix = f" {context} in the Faber {version} Language Reference, with syntax, explanation, and examples."
+    if len(text) + len(suffix) > 160:
+        suffix = f" {context} in the Faber {version} Language Reference."
+    if len(text) + len(suffix) > 160:
+        return text
+    return (text + suffix).strip()
+
+
+def reference_seo_head(
+    *,
+    title: str,
+    description: str,
+    canonical: str,
+    version: str,
+    breadcrumb_name: str | None,
+    breadcrumb_section: tuple[str, str] | None,
+    schema_type: str,
+) -> str:
+    """JSON-LD (TechArticle/CollectionPage + BreadcrumbList) for generated reference pages."""
+    ref_root = BASE_URL + REF_PREFIX + "/"
+    crumbs = [("Faber", BASE_URL + "/"), ("Language Reference", ref_root)]
+    if breadcrumb_section:
+        crumbs.append((breadcrumb_section[0], BASE_URL + breadcrumb_section[1]))
+    if breadcrumb_name:
+        crumbs.append((breadcrumb_name, canonical))
+    article: dict = {
+        "@type": schema_type,
+        "@id": canonical + "#article",
+        "headline": title,
+        "name": title,
+        "description": description,
+        "url": canonical,
+        "inLanguage": "en",
+        "isPartOf": {"@id": ref_root + "#reference"},
+        "publisher": {"@id": BASE_URL + "/#organization"},
+    }
+    if version:
+        article["version"] = version
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            article,
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+                    for i, (n, u) in enumerate(crumbs)
+                ],
+            },
+        ],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>\n"
+
+
 def page_shell(
     *,
     title: str,
@@ -950,8 +1011,20 @@ def page_shell(
     brand_sub: str = "Language reference",
     include_math: bool = True,
     extra_scripts: str = "",
+    breadcrumb_name: str | None = None,
+    breadcrumb_section: tuple[str, str] | None = None,
+    schema_type: str = "TechArticle",
 ) -> str:
     canonical = BASE_URL + canonical_path
+    seo_head = reference_seo_head(
+        title=title,
+        description=description,
+        canonical=canonical,
+        version=version,
+        breadcrumb_name=breadcrumb_name,
+        breadcrumb_section=breadcrumb_section,
+        schema_type=schema_type,
+    )
     math_tags = ("\n" + KATEX_HEAD) if include_math else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -975,9 +1048,13 @@ def page_shell(
 <meta property="og:image" content="{BASE_URL}/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE_URL}/assets/og-card.png">
-<link rel="stylesheet" href="/assets/silicon.css">{math_tags}
+<meta name="twitter:title" content="{h(title)}">
+<meta name="twitter:description" content="{h(description)}">
+{seo_head}<link rel="stylesheet" href="/assets/silicon.css">{math_tags}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1297,6 +1374,7 @@ def render_landing_page(
         version=version,
         include_math=False,
         extra_scripts=SEARCH_SCRIPT,
+        schema_type="CollectionPage",
     )
 
 
@@ -1364,6 +1442,8 @@ def render_chapter_page(
         body_html=body,
         version=version,
         include_math=True,
+        breadcrumb_name=chapter["title"],
+        breadcrumb_section=("Part I · Guide", f"{REF_PREFIX}/#part-1"),
     )
 
 
@@ -1481,11 +1561,17 @@ def render_entry_page(
 
     return page_shell(
         title=f"{term} — Faber Language Reference",
-        description=strip_md_inline(entry.get("summary") or f"Faber language reference entry for {term}."),
+        description=expand_reference_description(
+            strip_md_inline(entry.get("summary") or f"Faber language reference entry for {term}."),
+            f"Reference entry for {term}",
+            version,
+        ),
         canonical_path=f"{REF_PREFIX}/{slug}/",
         body_html=body,
         version=version,
         include_math=True,
+        breadcrumb_name=term,
+        breadcrumb_section=(k_title, f"{REF_PREFIX}/#{k_anchor}"),
     )
 
 
@@ -1540,6 +1626,7 @@ def render_legacy_page(*, redirects: list[dict], index: Index, version: str) -> 
         description="Retired Faber keywords and glyphs mapped to their canonical replacements.",
         canonical_path=f"{REF_PREFIX}/legacy/",
         body_html=body,
+        breadcrumb_name="Legacy Spellings",
         version=version,
         include_math=False,
     )
@@ -1592,11 +1679,12 @@ def render_grammar_page(*, productions: list[dict], locale: str, version: str) -
 
     return page_shell(
         title="Formal Grammar — Faber Language Reference",
-        description=f"Complete EBNF grammar for Faber {version} ({len(productions)} productions).",
+        description=f"Complete EBNF grammar for Faber {version}: {len(productions)} productions covering declarations, statements, expressions, types, and lexical tokens.",
         canonical_path=f"{REF_PREFIX}/grammar/",
         body_html=body,
         version=version,
         include_math=False,
+        breadcrumb_name="Formal Grammar",
     )
 
 
