@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faber Programming Language — Single-Source Systems &amp; GPU Compute</title>
-<meta name="description" content="Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX without a CUDA toolkit.">
+<meta name="description" content="Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX, no CUDA toolkit.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,13 +15,17 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Faber — Single-source systems and GPU computing">
-<meta property="og:description" content="Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX without a CUDA toolkit.">
+<meta property="og:description" content="Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX, no CUDA toolkit.">
 <meta property="og:url" content="https://faberlang.org/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="Faber — Single-source systems and GPU computing">
+<meta name="twitter:description" content="Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX, no CUDA toolkit.">
 <link rel="stylesheet" href="/assets/silicon.css">
 <script type="application/ld+json">
 {
@@ -56,7 +60,26 @@
       "operatingSystem": "macOS, Linux",
       "url": "https://faberlang.org/",
       "downloadUrl": "https://faberlang.org/start/",
-      "license": "https://spdx.org/licenses/MIT.html",
+      "license": [
+        "https://spdx.org/licenses/MIT.html",
+        "https://spdx.org/licenses/Apache-2.0.html"
+      ],
+      "softwareVersion": "1.41.0",
+      "programmingLanguage": "Faber",
+      "softwareRequirements": "macOS on Apple silicon, or Linux x64",
+      "featureList": [
+        "One .fab source compiled to native CPU code (Cranelift), Apple Metal, and NVIDIA PTX",
+        "NVIDIA PTX emission without a CUDA toolkit",
+        "Fourteen sealed reader locales over one canonical AST",
+        "Explicit typed error channels",
+        "Built-in LSP and read-only MCP servers",
+        "First-class tensors and compute kernels",
+        "Version-matched documentation embedded in the CLI binary"
+      ],
+      "sameAs": [
+        "https://github.com/faberlang/faber",
+        "https://github.com/faberlang/releases"
+      ],
       "description": "Statically typed single-source programming language compiling to native CPU, Apple Metal, and NVIDIA PTX from one binary.",
       "author": {
         "@id": "https://faberlang.org/#organization"
@@ -304,7 +327,7 @@
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org · MIT OR Apache-2.0</span>
-    <span><!-- BEGIN:FOOTER_VERSION -->faber 1.38.0<!-- END:FOOTER_VERSION --></span>
+    <span><!-- BEGIN:FOOTER_VERSION -->faber 1.41.0<!-- END:FOOTER_VERSION --></span>
     <div class="foot-links">
       <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
