@@ -281,6 +281,90 @@ class UpdateReleasesTest(unittest.TestCase):
             self.assertIn("Faber 1.35.0.", by_rel["install.md"])
             self.assertIn("`faber 1.35.0`", by_rel["llms.txt"])
 
+    def test_sync_install_surfaces_updates_start_lede_sizes_from_latest_assets(self) -> None:
+        def with_asset_sizes(rel: dict, macos_mib: float, linux_mib: float, windows_mib: float) -> dict:
+            sizes = {
+                "aarch64-apple-darwin": macos_mib,
+                "x86_64-unknown-linux-gnu": linux_mib,
+                "x86_64-pc-windows-msvc": windows_mib,
+            }
+            for asset in rel["assets"]:
+                for triple, mib in sizes.items():
+                    if asset["name"].endswith(f"{triple}.tar.gz"):
+                        asset["size"] = int(round(mib * 1024 * 1024))
+            return rel
+
+        def meta_for(rel: dict) -> dict:
+            snapshot = {"releases": [rel], "source_tags": [], "source_main_sha": "main"}
+            _, meta = update_releases.build_updated_html(TEMPLATE_HTML, snapshot)
+            return meta
+
+        stale_lede = (
+            "Faber ships as a SHA-256-verified binary (<code>78.8 MiB</code> macOS arm64 /\n"
+            "<code>81.6 MiB</code> Linux x64 / <code>77.6 MiB</code> Windows x64 compressed archive)\n"
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td)
+            (site / "start").mkdir()
+            start_path = site / "start" / "index.html"
+            start_path.write_text(stale_lede, encoding="utf-8")
+
+            meta = meta_for(with_asset_sizes(make_faber_release(46), 82.34, 83.46, 79.92))
+            self.assertEqual(
+                {key: f"{value:.1f}" for key, value in meta["latest_asset_mib"].items()},
+                {"macos": "82.3", "linux": "83.5", "windows": "79.9"},
+            )
+            changes = update_releases.sync_install_surfaces(
+                site,
+                meta["latest_version"],
+                meta["latest_date"],
+                meta["source_main_sha"],
+                meta["latest_asset_mib"],
+            )
+            start = next(nxt for p, _, nxt in changes if p == start_path)
+            self.assertIn("<code>82.3 MiB</code> macOS arm64", start)
+            self.assertIn("<code>83.5 MiB</code> Linux x64", start)
+            self.assertIn("<code>79.9 MiB</code> Windows x64", start)
+            self.assertNotIn("78.8 MiB", start)
+            self.assertNotIn("81.6 MiB", start)
+            self.assertNotIn("77.6 MiB", start)
+
+            # A newer latest release with different asset sizes rewrites the lede again.
+            start_path.write_text(start, encoding="utf-8")
+            meta = meta_for(with_asset_sizes(make_faber_release(47), 90.14, 91.26, 88.38))
+            changes = update_releases.sync_install_surfaces(
+                site,
+                meta["latest_version"],
+                meta["latest_date"],
+                meta["source_main_sha"],
+                meta["latest_asset_mib"],
+            )
+            start = next(nxt for p, _, nxt in changes if p == start_path)
+            self.assertIn("<code>90.1 MiB</code> macOS arm64", start)
+            self.assertIn("<code>91.3 MiB</code> Linux x64", start)
+            self.assertIn("<code>88.4 MiB</code> Windows x64", start)
+            self.assertNotIn("82.3 MiB", start)
+            self.assertNotIn("83.5 MiB", start)
+            self.assertNotIn("79.9 MiB", start)
+
+    def test_sync_install_surfaces_keeps_start_lede_size_when_asset_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td)
+            (site / "start").mkdir()
+            (site / "start" / "index.html").write_text(
+                "<code>78.8 MiB</code> macOS arm64 / <code>81.6 MiB</code> Linux x64 / "
+                "<code>77.6 MiB</code> Windows x64\n",
+                encoding="utf-8",
+            )
+            changes = update_releases.sync_install_surfaces(
+                site, "1.35.0", "2026-12-10", "abcdef", {"macos": 46.0}
+            )
+            start = next(nxt for p, _, nxt in changes if p.name == "index.html")
+            self.assertIn("<code>46.0 MiB</code> macOS arm64", start)
+            self.assertIn("<code>81.6 MiB</code> Linux x64", start)
+            self.assertIn("<code>77.6 MiB</code> Windows x64", start)
+
     def test_sync_skill_adds_windows_archive_row(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             site = Path(td)

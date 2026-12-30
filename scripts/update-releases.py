@@ -543,6 +543,9 @@ def build_updated_html(template_html: str, snapshot: dict[str, Any]) -> tuple[st
         "latest_version": latest_ver,
         "latest_date": latest_date,
         "source_main_sha": main_sha,
+        "latest_asset_mib": {
+            key: asset["mib"] for key, asset in find_platform_assets(latest).items() if asset["mib"]
+        },
         "faber_count": len(fabers),
         "radix_count": len(radixes),
         "nightly_count": len(nightly_list),
@@ -550,7 +553,13 @@ def build_updated_html(template_html: str, snapshot: dict[str, Any]) -> tuple[st
     return updated, meta
 
 
-def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, main_sha: str) -> list[tuple[Path, str, str]]:
+def sync_install_surfaces(
+    site_dir: Path,
+    latest_ver: str,
+    latest_date: str,
+    main_sha: str,
+    latest_asset_mib: dict[str, float] | None = None,
+) -> list[tuple[Path, str, str]]:
     """Return (path, current_text, updated_text) for all rolling install endpoints."""
     tag = f"faber-v{latest_ver}"
     dl = f"https://github.com/{RELEASES_REPO}/releases/download/{tag}"
@@ -578,6 +587,18 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
             s,
         )
         s = s.replace("macOS arm64 or Linux x64", "macOS arm64, Linux x64, or Windows x64")
+        if latest_asset_mib:
+            for key, _triple, label in PLATFORM_TRIPLES:
+                mib_value = latest_asset_mib.get(key)
+                if not mib_value:
+                    continue
+                mib = f"{mib_value:.1f}"
+                s = re.sub(
+                    rf"(<code>)\d+(?:\.\d+)?( MiB</code> {re.escape(label)})",
+                    lambda m, mib=mib: f"{m.group(1)}{mib}{m.group(2)}",
+                    s,
+                    count=1,
+                )
         return s
 
     apply("start/index.html", upd_start)
@@ -700,6 +721,7 @@ def main() -> int:
         meta["latest_version"],
         meta["latest_date"],
         meta["source_main_sha"],
+        meta.get("latest_asset_mib"),
     )
 
     all_files = [(args.target, current, updated), *install_updates]
