@@ -49,6 +49,13 @@ class SiteMetadataTest(unittest.TestCase):
                 json.loads(block)
         self.assertEqual(missing, [])
 
+    def test_homepage_bing_webmaster_verification(self) -> None:
+        text = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(
+            text,
+            r'<meta name="msvalidate\.01" content="299744C8FBB5C16F90C936A864E651D2"\s*/?>',
+        )
+
     def test_homepage_software_application(self) -> None:
         text = (SITE / "index.html").read_text(encoding="utf-8")
         data = json.loads(LD_RE.search(text).group(1))
