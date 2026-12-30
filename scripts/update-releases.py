@@ -212,10 +212,17 @@ def extract_summary_md(body: str, max_chars: int = 235, soft_cap: int | None = N
     return truncate_sentences(chosen, max_chars=max_chars, soft_cap=soft_cap)
 
 
+PLATFORM_TRIPLES: tuple[tuple[str, str, str], ...] = (
+    ("macos", "aarch64-apple-darwin", "macOS arm64"),
+    ("linux", "x86_64-unknown-linux-gnu", "Linux x64"),
+    ("windows", "x86_64-pc-windows-msvc", "Windows x64"),
+)
+
+
 def find_platform_assets(rel: dict[str, Any]) -> dict[str, dict[str, Any]]:
     assets = rel.get("assets") or []
     found: dict[str, dict[str, Any]] = {}
-    for key, triple in (("macos", "aarch64-apple-darwin"), ("linux", "x86_64-unknown-linux-gnu")):
+    for key, triple, _label in PLATFORM_TRIPLES:
         tar_asset = next((a for a in assets if a["name"].endswith(f"{triple}.tar.gz")), None)
         sha_asset = next((a for a in assets if a["name"].endswith(f"{triple}.tar.gz.sha256")), None)
         if tar_asset:
@@ -244,17 +251,13 @@ def render_latest(
     asset_rows: list[str] = [
         f'            <tr><th>Release notes</th><td><a href="{html.escape(rel_url)}">Release notes ↗</a></td></tr>'
     ]
-    if "macos" in assets:
-        a = assets["macos"]
+    for key, _triple, label in PLATFORM_TRIPLES:
+        if key not in assets:
+            continue
+        a = assets[key]
         sha = f' · <a href="{html.escape(a["sha_url"])}">SHA-256</a>' if a["sha_url"] else ""
         asset_rows.append(
-            f'            <tr><th>macOS arm64</th><td><a href="{html.escape(a["url"])}">.tar.gz ({a["mib"]:.1f} MiB)</a>{sha}</td></tr>'
-        )
-    if "linux" in assets:
-        a = assets["linux"]
-        sha = f' · <a href="{html.escape(a["sha_url"])}">SHA-256</a>' if a["sha_url"] else ""
-        asset_rows.append(
-            f'            <tr><th>Linux x64</th><td><a href="{html.escape(a["url"])}">.tar.gz ({a["mib"]:.1f} MiB)</a>{sha}</td></tr>'
+            f'            <tr><th>{html.escape(label)}</th><td><a href="{html.escape(a["url"])}">.tar.gz ({a["mib"]:.1f} MiB)</a>{sha}</td></tr>'
         )
     src_tag = f"faber/v{ver}" if f"faber/v{ver}" in source_tags else f"v{ver}"
     if src_tag in source_tags:
@@ -302,10 +305,10 @@ def _render_faber_rows(
         assets = find_platform_assets(rel)
 
         links: list[str] = [f'<a href="{html.escape(rel_url)}">Notes</a>']
-        if "macos" in assets:
-            links.append(f'<a href="{html.escape(assets["macos"]["url"])}">macOS</a>')
-        if "linux" in assets:
-            links.append(f'<a href="{html.escape(assets["linux"]["url"])}">Linux</a>')
+        short_label = {"macos": "macOS", "linux": "Linux", "windows": "Windows"}
+        for key, _triple, _label in PLATFORM_TRIPLES:
+            if key in assets:
+                links.append(f'<a href="{html.escape(assets[key]["url"])}">{short_label[key]}</a>')
         src_tag = f"faber/v{ver}" if f"faber/v{ver}" in source_tags else f"v{ver}"
         if src_tag in source_tags:
             links.append(f'<a href="https://github.com/{SOURCE_REPO}/tree/{html.escape(src_tag)}">Source</a>')
@@ -392,7 +395,7 @@ def render_rolling_and_archive(
     if edge:
         rolling_rows.append(
             f'          <tr><td class="td-mono"><a href="{html.escape(edge["html_url"])}">faber-edge</a></td>'
-            f'<td class="td-muted">Rolling build of <code>main</code> (refreshed automatically on macOS arm64 &amp; Linux x64).</td>'
+            f'<td class="td-muted">Rolling build of <code>main</code> (refreshed automatically on macOS arm64, Linux x64, and Windows x64).</td>'
             f'<td class="td-mono td-right"><a href="{html.escape(edge["html_url"])}">Edge binaries ↗</a></td></tr>'
         )
     if nightlies:
@@ -574,6 +577,7 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
             rf"\g<1>{latest_ver}\g<2>",
             s,
         )
+        s = s.replace("macOS arm64 or Linux x64", "macOS arm64, Linux x64, or Windows x64")
         return s
 
     apply("start/index.html", upd_start)
@@ -582,9 +586,13 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
     apply(
         "index.html",
         lambda s: re.sub(
-            r"(<!-- BEGIN:FOOTER_VERSION -->)faber \d+\.\d+\.\d+(<!-- END:FOOTER_VERSION -->)",
-            rf"\g<1>faber {latest_ver}\g<2>",
-            s,
+            r'("softwareVersion":\s*")\d+\.\d+\.\d+(")',
+            rf"\g<1>{latest_ver}\g<2>",
+            re.sub(
+                r"(<!-- BEGIN:FOOTER_VERSION -->)faber \d+\.\d+\.\d+(<!-- END:FOOTER_VERSION -->)",
+                rf"\g<1>faber {latest_ver}\g<2>",
+                s,
+            ),
         ),
     )
 
@@ -603,7 +611,11 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
     # 4. site/.well-known/agent-skills/index.json
     apply(
         ".well-known/agent-skills/index.json",
-        lambda s: re.sub(r'"version": "\d+\.\d+\.\d+"', f'"version": "{latest_ver}"', s, count=1),
+        lambda s: re.sub(
+            r"for macOS arm64 or Linux x64",
+            "for macOS arm64, Linux x64, or Windows x64",
+            re.sub(r'"version": "\d+\.\d+\.\d+"', f'"version": "{latest_ver}"', s, count=1),
+        ),
     )
 
     # 5. site/.well-known/agent-skills/install/SKILL.md
@@ -627,10 +639,36 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
             s,
         )
         s = re.sub(
+            r"https://github\.com/faberlang/releases/releases/download/faber-v\d+\.\d+\.\d+/faber-v\d+\.\d+\.\d+-x86_64-pc-windows-msvc\.tar\.gz(\.sha256)?",
+            lambda m: f"{dl}/{tag}-x86_64-pc-windows-msvc.tar.gz{m.group(1) or ''}",
+            s,
+        )
+        s = re.sub(
             r"https://raw\.githubusercontent\.com/faberlang/faber/(?:[0-9a-f]+|main)/install\.sh(?:\s*\\\n\s*\| sh -s -- --version \d+\.\d+\.\d+)?",
             "https://raw.githubusercontent.com/faberlang/faber/main/install.sh",
             s,
         )
+        s = re.sub(
+            r"for macOS arm64 or Linux x64",
+            "for macOS arm64, Linux x64, or Windows x64",
+            s,
+        )
+        s = re.sub(
+            r"These are the only two platforms\npublished\.",
+            "These are the only three platforms\npublished (macOS arm64, Linux x64, Windows x64).",
+            s,
+        )
+        if f"{tag}-x86_64-pc-windows-msvc.tar.gz" not in s and "| Linux x64 |" in s:
+            linux_row = re.search(
+                r"\| Linux x64 \| https://github\.com/faberlang/releases/releases/download/[^\n]+\n",
+                s,
+            )
+            if linux_row:
+                win_row = (
+                    f"| Windows x64 | {dl}/{tag}-x86_64-pc-windows-msvc.tar.gz | "
+                    f"{dl}/{tag}-x86_64-pc-windows-msvc.tar.gz.sha256 |\n"
+                )
+                s = s[: linux_row.end()] + win_row + s[linux_row.end() :]
         return s
 
     apply(".well-known/agent-skills/install/SKILL.md", upd_skill)

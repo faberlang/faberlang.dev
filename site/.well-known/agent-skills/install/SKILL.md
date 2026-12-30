@@ -1,6 +1,6 @@
 ---
 name: "install"
-description: "Install and verify the current Faber CLI release (faber and fsh) for macOS arm64 or Linux x64."
+description: "Install and verify the current Faber CLI release (faber and fsh) for macOS arm64, Linux x64, or Windows x64."
 ---
 
 # Install Faber CLI
@@ -13,29 +13,30 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 
 ## Current release
 
-- **Version:** 1.38.0
-- **Tag:** `faber-v1.38.0`
-- **Published:** 2026-12-15
-- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.38.0
+- **Version:** 1.45.0
+- **Tag:** `faber-v1.45.0`
+- **Published:** 2026-12-30
+- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.45.0
 - **License:** MIT OR Apache-2.0
 
 ## Archives
 
 | Platform | Archive | Checksum |
 |---|---|---|
-| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256 |
-| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
+| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-aarch64-apple-darwin.tar.gz.sha256 |
+| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
+| Windows x64 | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz.sha256 |
 
 The archive ships `bin/faber`; all fourteen reader packs, the embedded skills
 and reference corpus, built-in `faber lsp` / `faber mcp serve`, and the Norma
-standard library are built into the binary. These are the only two platforms
-published. On any other platform, stop and tell the human.
+standard library are built into the binary. These are the only three platforms
+published (macOS arm64, Linux x64, Windows x64). On any other platform, stop and tell the human.
 
 ## Procedure
 
 Prefer a package manager when available:
 
-### Homebrew (recommended on macOS arm64 & Linux x64)
+### Homebrew (recommended on macOS arm64 and Linux x64)
 
 Installs `faber`, `fsh`, and the matching `faber-device-runtime`:
 
@@ -65,11 +66,19 @@ uv tool install faberlang
 faberlang --version
 ```
 
+### PowerShell (Windows x64)
+
+```powershell
+irm https://raw.githubusercontent.com/faberlang/faber/main/install.ps1 | iex
+faber --version
+```
+
 ### Shell installer (backup)
 
-When no package manager is available, run the official shell installer. It
-downloads the latest release for your platform, verifies SHA-256, and installs
-`faber`, `fsh`, and the matching `faber-device-runtime` into `~/.faber/`:
+When no package manager is available on macOS or Linux, run the official shell
+installer. It downloads the latest release for your platform, verifies SHA-256,
+and installs `faber`, `fsh`, and the matching `faber-device-runtime` into
+`~/.faber/`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
@@ -100,7 +109,7 @@ layout: a versioned `faber-<version>` binary, a `faber` link, and an
 `fsh -> faber` symlink beside it. A bare `faber` binary copied onto `PATH` also
 runs, but `faber update` and `faber versions` cannot manage it.
 
-1. Detect platform (Darwin arm64 vs Linux x86_64).
+1. Detect platform (Darwin arm64, Linux x86_64, or Windows x64). On Windows prefer `install.ps1` above.
 2. Download the matching `.tar.gz` and `.sha256`.
 3. Verify the checksum by comparing the first hash field from the `.sha256` file to the local archive hash. The published checksum line may name the original build path.
 4. Extract, then install `bin/faber` as `faber-<version>` with `faber` and `fsh` symlinks.
@@ -111,9 +120,9 @@ runs, but `faber update` and `faber versions` cannot manage it.
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-aarch64-apple-darwin.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-aarch64-apple-darwin.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(shasum -a 256 faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"
@@ -131,9 +140,9 @@ faber --version
 
 ```bash
 curl -fsSL -o faber.tgz \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz
+  https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz
 curl -fsSL -o faber.tgz.sha256 \
-  https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+  https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(sha256sum faber.tgz | awk '{print $1}')
 test "$actual" = "$expected"

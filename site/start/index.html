@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Started &amp; Install — Faber</title>
-<meta name="description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
+<meta name="description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64, Linux x64, or Windows x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get Started &amp; Install — Faber">
-<meta property="og:description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64 or Linux x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
+<meta property="og:description" content="Onboarding and installation guide for Faber: install the CLI binary on macOS arm64, Linux x64, or Windows x64, run your first CPU and GPU programs, or bootstrap your coding agent.">
 <meta property="og:url" content="https://faberlang.org/start/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -101,11 +101,11 @@
     <p class="doc-kicker">Onboarding &amp; installation</p>
     <h1>Get started with Faber in 60 seconds.</h1>
     <p class="doc-lede">
-      Faber ships as a SHA-256-verified binary (<code>48.7 MiB</code> macOS arm64 / <code>49.9 MiB</code> Linux
-      x64 compressed archive, exposing <code>faber</code> and <code>fsh</code>) alongside the matching
-      <code>faber-device-runtime</code>. Cranelift JIT/AOT, compile-time AIR autodiff, KIR lowering, all 60 Norma
-      stdlib modules, 14 reader locales, built-in LSP &amp; MCP servers, embedded skills, and the reference corpus
-      are bundled inside.
+      Faber ships as a SHA-256-verified binary (<code>78.8 MiB</code> macOS arm64 /
+      <code>81.6 MiB</code> Linux x64 / <code>77.6 MiB</code> Windows x64 compressed archive, exposing
+      <code>faber</code> and <code>fsh</code>) alongside the matching <code>faber-device-runtime</code>.
+      Cranelift JIT/AOT, compile-time AIR autodiff, KIR lowering, all 60 Norma stdlib modules, 14 reader
+      locales, built-in LSP &amp; MCP servers, embedded skills, and the reference corpus are bundled inside.
     </p>
   </section>
 
@@ -119,13 +119,14 @@
     <div class="code-stack">
       <div class="code-block" data-tab-group>
         <div class="code-head">
-          <span class="code-title">Install <code>faber 1.38.0</code></span>
+          <span class="code-title">Install <code>faber 1.45.0</code></span>
           <div class="code-right">
             <span class="code-caption" data-cmd-target>Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)</span>
             <div class="tab-strip" role="tablist" aria-label="Install method">
               <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-brew" data-cmd-note="Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)">Homebrew</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-npm" data-cmd-note="npm / npx (exposes faber and fsh)">npm / npx</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-uv" data-cmd-note="uv / PyPI (exposes faberlang and fsh)">uv / PyPI</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-ps1" data-cmd-note="Windows x64 PowerShell installer · SHA-256 verified · installs into ~/.faber">PowerShell</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-sh" data-cmd-note="Backup shell installer · SHA-256 verified · installs into ~/.faber">Shell (backup)</button>
             </div>
           </div>
@@ -143,6 +144,9 @@ faber --version</code></pre>
 uvx faberlang --version
 uv tool install faberlang
 faberlang --version</code></pre>
+
+<pre class="code-pre" data-tab-panel="inst-ps1" hidden><code>irm https://raw.githubusercontent.com/faberlang/faber/main/install.ps1 | iex
+faber --version</code></pre>
 
 <pre class="code-pre" data-tab-panel="inst-sh" hidden><code>curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
 export PATH="$HOME/.faber/bin:$PATH"
@@ -275,7 +279,7 @@ $ faber run --device metal kernel.fab</code></pre>
 <footer class="site-foot">
   <div class="site-foot-in">
     <span>faberlang.org/start · MIT OR Apache-2.0</span>
-    <span>faber 1.38.0</span>
+    <span>faber 1.45.0</span>
     <div class="foot-links">
       <a href="/releases/">Releases</a>
       <a href="/about/">About</a>
