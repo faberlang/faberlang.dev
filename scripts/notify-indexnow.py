@@ -4,16 +4,39 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 MAX_URLS_PER_BATCH = 10000
+
+
+_LEGACY_REDIRECTS = None
+
+
+def _legacy_redirects():
+    global _LEGACY_REDIRECTS
+    if _LEGACY_REDIRECTS is None:
+        spec = importlib.util.spec_from_file_location(
+            "generate_legacy_redirects",
+            Path(__file__).resolve().parent / "generate-legacy-redirects.py",
+        )
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _LEGACY_REDIRECTS = mod
+    return _LEGACY_REDIRECTS
+
+
+def _is_legacy_redirect_path(path: str) -> bool:
+    return bool(_legacy_redirects().is_redirect_url_path(path))
 
 
 def parse_sitemap_urls(xml_bytes: bytes, expected_host: str) -> list[str]:
@@ -29,6 +52,8 @@ def parse_sitemap_urls(xml_bytes: bytes, expected_host: str) -> list[str]:
         if parsed.scheme != "https" or parsed.netloc != expected_host:
             continue
         if parsed.path in ("/404.html", "/playground", "/playground/"):
+            continue
+        if _is_legacy_redirect_path(parsed.path):
             continue
         if url not in seen:
             seen.add(url)

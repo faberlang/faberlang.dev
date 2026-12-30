@@ -22,6 +22,8 @@ class NotifyIndexNowTests(unittest.TestCase):
             b"  <url><loc>https://faberlang.org/</loc></url>\n"
             b"  <url><loc>https://faberlang.org/papers/00-introducing-faber/</loc></url>\n"
             b"  <url><loc>https://faberlang.org/playground/</loc></url>\n"
+            b"  <url><loc>https://faberlang.org/en-US/language/</loc></url>\n"
+            b"  <url><loc>https://faberlang.org/porta/</loc></url>\n"
             b"  <url><loc>https://faberlang.org/404.html</loc></url>\n"
             b"  <url><loc>https://other.example/</loc></url>\n"
             b"  <url><loc>https://faberlang.org/</loc></url>\n"

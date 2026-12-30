@@ -38,6 +38,8 @@ jobs:
           python3 scripts/stage-paper-media-test.py
           python3 scripts/build-sitemap-lastmod-test.py
           python3 scripts/notify-indexnow-test.py
+          python3 scripts/generate-legacy-redirects-test.py
+          python3 scripts/update-releases-test.py
           python3 scripts/highlight-faber-test.py
           python3 scripts/generate-i18n-test.py
           python3 scripts/verify-i18n-code-test.py
@@ -136,6 +138,8 @@ jobs:
           STAGE="$RUNNER_TEMP/pages-site"
           rm -rf "$STAGE"
           cp -R ./site "$STAGE"
+
+          python3 scripts/generate-legacy-redirects.py --site "$STAGE"
 
           python3 scripts/stage-paper-media.py \
             --media-dir "$PAPER_MEDIA_DIR" \
