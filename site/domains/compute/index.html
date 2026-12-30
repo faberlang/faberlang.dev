@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compute &amp; GPU Scaling — Faber</title>
-<meta name="description" content="Single-source GPU and systems computing in Faber: direct Apple Metal and NVIDIA PTX emission, proven 8x B300 NVLink pod scaling, Gradus ML and quantization, and active multi-node cluster and AMD work.">
+<meta name="description" content="Single-source GPU and systems computing in Faber: direct Apple Metal and NVIDIA PTX emission, proven 8x B300 NVLink pod scaling, compile-time autodiff and quantization, and active multi-node cluster and AMD work.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Compute &amp; GPU Scaling — Faber">
-<meta property="og:description" content="Single-source GPU and systems computing in Faber: direct Apple Metal and NVIDIA PTX emission, proven 8x B300 NVLink pod scaling, Gradus ML and quantization, and active multi-node cluster and AMD work.">
+<meta property="og:description" content="Single-source GPU and systems computing in Faber: direct Apple Metal and NVIDIA PTX emission, proven 8x B300 NVLink pod scaling, compile-time autodiff and quantization, and active multi-node cluster and AMD work.">
 <meta property="og:url" content="https://faberlang.org/domains/compute/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -315,10 +315,10 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
     </ul>
   </section>
 
-  <!-- 03: AIR/KIR Compute Pipeline & Gradus -->
+  <!-- 03: AIR/KIR Compute Pipeline -->
   <section class="sec" aria-labelledby="c03">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="c03"><span class="sec-num">03</span> AIR autodiff, KIR kernels &amp; Gradus ML</h2>
+      <h2 class="sec-h" id="c03"><span class="sec-num">03</span> AIR autodiff &amp; KIR kernels</h2>
       <a class="sec-meta" href="/language/#l01">Full 4-IR architecture (/language/) →</a>
     </div>
     <p class="prose">
@@ -351,17 +351,16 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
 
     <div class="split-50-50" style="margin-top:6px;">
       <div class="notice">
-        <strong>Gradus: pure-Faber ML &amp; 30 quantization modules</strong>
-        <a href="https://github.com/faberlang/gradus">Gradus</a> comprises 120 pure-Faber library modules (zero FFI,
-        784 device kernels), pairing AIR compile-time autograd with 30 quantization modules across 8 format families
-        (GGML, K-quant, I-quant, ternary, OCP/NVFP4 microscaling, group-affine, EXL3 trellis, and QAT).
+        <strong>Compile-time autograd and quantization</strong>
+        AIR reverse-mode autodiff pairs with KIR kernels so ML and quantization workloads compile as ordinary Faber
+        source—no extra toolchain. Format families include GGML, K-quant, I-quant, ternary, OCP/NVFP4 microscaling,
+        group-affine, EXL3 trellis, and QAT.
       </div>
       <div>
         <h3 class="kv-head">Reproduce locally or on cloud GPUs</h3>
         <table class="kv-table">
           <tbody>
             <tr><th>Demo archive</th><td><a href="https://github.com/faberlang/demos">github.com/faberlang/demos</a></td></tr>
-            <tr><th>Gradus ML</th><td><a href="https://github.com/faberlang/gradus">github.com/faberlang/gradus</a></td></tr>
             <tr><th>Proof suite</th><td><a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a></td></tr>
             <tr><th>Paper 01</th><td><a href="/papers/01-single-source-gpu-scaling/">Single-Source GPU Computing</a></td></tr>
             <tr><th>Paper 05</th><td><a href="/papers/05-four-purpose-built-irs/">Four IRs</a></td></tr>

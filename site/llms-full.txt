@@ -3415,11 +3415,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - https://faberlang.org/ — Overview (single-source native & GPU computing)
 - https://faberlang.org/domains/ — Execution domains hub (Compute, Graphics, Web & Edge, Systems, CLI)
-  - https://faberlang.org/domains/compute/ — Single-source GPU scaling, four-IR spine, Gradus ML & demos (also aliased from `/compute/`)
+  - https://faberlang.org/domains/compute/ — Single-source GPU scaling, four-IR spine & demos (also aliased from `/compute/`)
   - https://faberlang.org/domains/graphics/ — Triga graphics & geometry library (typed vectors/matrices, CPU & Metal path tracing)
   - https://faberlang.org/domains/web/ — Pagina typed HTML/SVG views & pure-Faber Cloudflare Workers + D1 over WASM
   - https://faberlang.org/domains/systems/ — Cranelift AOT/JIT, destination-owned numerics, arenas, and multi-target host emission
-  - https://faberlang.org/domains/cli/ — Standalone native CLI binaries, POSIX.1-2024 Coreutils, and Redigo source rewriter
+  - https://faberlang.org/domains/cli/ — Standalone native CLI binaries and POSIX.1-2024 Coreutils
 - https://faberlang.org/papers/ — Categorized technical papers (10 PDFs live: 00 Living, 01 & 11 Frozen, 03–05 & 07–10 Drafts) and demo repos
   - https://faberlang.org/papers/00-introducing-faber/ — Paper 00 (Living): Introducing Faber
   - https://faberlang.org/papers/01-single-source-gpu-scaling/ — Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300
@@ -3438,14 +3438,12 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - https://github.com/faberlang/faber — the open-source core: compiler front end, Cranelift/C codegens, standard library, grammar
 - https://github.com/faberlang/releases — tagged CLI release assets
-- https://github.com/faberlang/gradus — autograd and ML
 - https://github.com/faberlang/proof — real-world benchmarks, simulations, inference/training workloads, papers
 - https://github.com/faberlang/demos — reproducible GPU hardware showcases (1× and 8× NVIDIA B300)
 - https://github.com/faberlang/faber-emit — official pure-Faber external emitter plugins (`faber-emit-*`)
 - https://github.com/faberlang/tree-sitter-faber — Tree-sitter grammar and editor syntax highlighting
 - https://github.com/faberlang/triga — graphics / geometry
 - https://github.com/faberlang/tela — UI and views
-- https://github.com/faberlang/redigo — rewrite existing source programs into editable Faber
 - https://github.com/faberlang/faberlang.dev — this site
 - https://huggingface.co/faberlang — published benchmark datasets (including `faberlang/paper-01-gpu-scaling`)
 - https://x.com/faberlang — project updates and announcements
