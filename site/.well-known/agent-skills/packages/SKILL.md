@@ -84,8 +84,8 @@ A second source file is imported by path (`import from "./greet"`). See the
 modules page.
 
 `norma:*` resolves from the Norma standard library embedded in the binary
-(`faber doc norma` lists all modules). Sibling libraries such as `Gradus`,
-`Triga`, and `Tela` resolve via `--library-home <DIR>` (or `[paths] library_home`
+(`faber doc norma` lists all modules). Sibling libraries such as `Triga`
+and `Tela` resolve via `--library-home <DIR>` (or `[paths] library_home`
 in `faber.toml`), where `<DIR>` is the parent directory containing `<lib>/src`.
 
 ## Commands

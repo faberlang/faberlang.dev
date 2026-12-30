@@ -39,7 +39,7 @@ main {
 
 `norma:*` modules resolve directly from the Norma standard library embedded in
 the `faber` binary (an unknown library module reports `E1739`). Sibling
-libraries such as `Gradus`, `Triga`, and `Tela` resolve from a local library
+libraries such as `Triga` and `Tela` resolve from a local library
 home directory passed with `--library-home <DIR>` (or configured via
 `[paths] library_home = "..."` in `faber.toml`), where `<DIR>` is the parent
 directory containing `<lib>/src`. `faber doctor` prints the resolved library

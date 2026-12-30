@@ -6,7 +6,7 @@ Static website and brand asset pack for the [Faber programming language](https:/
 
 - `site/` — Zero-build static HTML pages, stylesheet (`assets/silicon.css`), lightweight interactivity (`assets/site.js`), and preserved machine-readable agent endpoints (`install.md`, `llms.txt`, `llms-full.txt`, `agents/`, `.well-known/agent-skills/`).
   - `site/index.html` — Overview (Systems Front Page)
-  - `site/compute/index.html` — Compute, GPU scaling & Gradus
+  - `site/compute/index.html` — Compute & GPU scaling
   - `site/papers/index.html` — Categorized technical papers catalog, per-paper landing pages (`site/papers/<slug>/`) & demo repos
   - `site/for-agents/index.html` — Why coding agents use Faber (human-facing engineering brief)
   - `site/language/index.html` — Language craft, 13 sealed reader locales & host interop

@@ -39,7 +39,6 @@ The 28 top-level `norma:*` namespaces (46 modules including submodules):
 Sibling Faber libraries resolve via `--library-home <DIR>` (or
 `[paths] library_home` in `faber.toml`):
 
-- **Gradus** (`gradus:*`) — self-contained ML and autograd library.
 - **Triga** (`triga:*`) — 3D geometry and scene rendering library.
 - **Tela** (`tela:*`) — UI and layout library.
 
