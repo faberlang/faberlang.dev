@@ -53,7 +53,12 @@ class SiteMetadataTest(unittest.TestCase):
         text = (SITE / "index.html").read_text(encoding="utf-8")
         data = json.loads(LD_RE.search(text).group(1))
         software = next(node for node in data["@graph"] if node.get("@type") == "SoftwareApplication")
-        self.assertRegex(software["softwareVersion"], r"^\d+\.\d+\.\d+$")
+        footer = re.search(
+            r"<!-- BEGIN:FOOTER_VERSION -->faber (\d+\.\d+\.\d+)<!-- END:FOOTER_VERSION -->",
+            text,
+        )
+        self.assertIsNotNone(footer)
+        self.assertEqual(software["softwareVersion"], footer.group(1))
         self.assertIn("Windows", software["operatingSystem"])
         licenses = software["license"]
         self.assertTrue(any("MIT" in item for item in licenses))
