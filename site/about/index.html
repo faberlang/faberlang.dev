@@ -101,14 +101,11 @@
     <p class="doc-kicker">Licensing, architecture &amp; governance</p>
     <h1>Open source, dual-licensed MIT OR Apache-2.0.</h1>
     <p class="doc-lede">
-      The public <a href="https://github.com/faberlang/faber"><code>faberlang/faber</code></a> repository is
-      dual-licensed <code>MIT OR Apache-2.0</code>. That tree includes the compiler, Cranelift JIT/AOT runtime,
-      compile-time AIR autodiff, KIR lowering, Norma standard library, grammar, 14 locale packs, LSP/MCP servers,
-      the multi-backend device runtime (<code>crates/faber-device-runtime</code> and
-      <code>crates/radix-device-*</code>), GPU and host emitters under <code>emitters-rs/</code>
-      (Metal, CUDA, AMD, and others), and the pure-Faber emitters under <code>emitters/</code>.
-      SHA-256-verified CLI archives still publish on <code>faberlang/releases</code> as the supported install path;
-      those archives are builds of that public source, not a closed remainder.
+      Faber is dual-licensed <code>MIT OR Apache-2.0</code> in the public
+      <a href="https://github.com/faberlang/faber"><code>faberlang/faber</code></a> repository: the compiler,
+      Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR lowering, standard library, grammar, 14 locale
+      packs, LSP/MCP servers, device runtime, GPU backends, and first-party emitters. Prebuilt CLI archives ship
+      from <code>faberlang/releases</code>.
     </p>
   </section>
 
@@ -137,12 +134,12 @@
           <tr>
             <td><strong>Libraries, papers &amp; demos</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang">gradus · proof · demos · redigo</a></td>
-            <td class="td-muted">Companion repositories; Hugging Face benchmark datasets published under <code>CC-BY-4.0</code>. Check each repo's license files rather than assuming the compiler dual-license covers them.</td>
+            <td class="td-muted"><code>proof</code> and <code>demos</code> are dual-licensed <code>MIT OR Apache-2.0</code>. <code>gradus</code> and <code>redigo</code> have no license files in the public repositories. Hugging Face benchmark datasets are published under <code>CC-BY-4.0</code>.</td>
           </tr>
           <tr>
             <td><strong>Device runtime &amp; first-party emitters</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a> · <a href="https://github.com/faberlang/releases">releases</a></td>
-            <td class="td-muted">Source for <code>faber-device-runtime</code>, <code>radix-device-{cpu,metal,cuda,amd}</code>, <code>emitters-rs/</code> (including <code>metal</code>, <code>cuda</code>, <code>amd</code>, <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>), and <code>emitters/</code> is in the public compiler repo under the same <code>MIT OR Apache-2.0</code> license. Prebuilt CLI and plugin archives still ship from <code>faberlang/releases</code>.</td>
+            <td class="td-muted">Source for the device runtime and first-party GPU and host emitters is in the public compiler repo under the same <code>MIT OR Apache-2.0</code> license. Prebuilt CLI and plugin archives ship from <code>faberlang/releases</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -220,7 +217,7 @@
           <tr>
             <td><strong>Faber 2.0 stabilization</strong></td>
             <td><span class="badge badge-soon">Milestone</span></td>
-            <td class="td-muted">Syntax freeze, frozen reference papers, and backwards-compatibility guarantees. First-party backends are already in the public compiler repository.</td>
+            <td class="td-muted">Syntax freeze and frozen reference papers.</td>
           </tr>
         </tbody>
       </table>
