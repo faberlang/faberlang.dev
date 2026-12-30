@@ -989,6 +989,13 @@ table.booktabs td:last-child { padding-right: 8px; }
   gap: 10px;
   margin-top: 6px;
 }
+.paper-source-note {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 a.btn-primary,
 a.btn-secondary {
   display: inline-flex;
