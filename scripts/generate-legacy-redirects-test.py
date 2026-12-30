@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import tempfile
 import unittest
@@ -178,6 +180,50 @@ class ExpandAndGenerateTests(unittest.TestCase):
 
 
 class CloudflareListTests(unittest.TestCase):
+    def test_cloudflare_prefixes_cover_every_prefix_rule(self) -> None:
+        cloudflare = dict(MOD.CLOUDFLARE_PREFIXES)
+        for prefix, dest in MOD.PREFIX_RULES:
+            self.assertIn(prefix, cloudflare, prefix)
+            self.assertEqual(cloudflare[prefix], dest, prefix)
+        # Prefixes missing from the former hand-maintained table.
+        for prefix in (
+            "/en-US/language/reader-locales",
+            "/en-US/libraries/corpus",
+            "/en-US/libraries/norma",
+            "/language/locales",
+            "/language/reader-locales",
+            "/language/tensor-compute",
+            "/libraries/corpus",
+            "/libraries/gradus",
+            "/libraries/inferentia",
+            "/libraries/norma",
+            "/libraries/tela",
+            "/libraries/triga",
+        ):
+            self.assertIn(prefix, cloudflare, prefix)
+
+    def test_print_cloudflare_covers_every_prefix_rule(self) -> None:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            MOD.print_cloudflare()
+        rows = []
+        for line in out.getvalue().splitlines():
+            if not line or line.startswith("#"):
+                continue
+            src, dest = line.split("\t", 1)
+            rows.append((src, dest))
+        printed = dict(rows)
+        for prefix, dest in MOD.PREFIX_RULES:
+            self.assertEqual(printed.get(prefix), MOD.BASE_URL + dest, prefix)
+        # Longest-prefix-first, as the header instructs operators to apply.
+        lengths = [len(src) for src, _ in rows]
+        self.assertEqual(lengths, sorted(lengths, reverse=True))
+        self.assertEqual(printed["/language/tensor-compute"], "https://faberlang.org/domains/compute/")
+        self.assertEqual(printed["/language/reader-locales"], "https://faberlang.org/examples/")
+        self.assertEqual(printed["/en-US/libraries/norma"], "https://faberlang.org/reference/current/")
+        self.assertEqual(printed["/en-US/libraries/corpus"], "https://faberlang.org/reference/current/")
+        self.assertEqual(printed["/en-US/language/reader-locales"], "https://faberlang.org/examples/")
+
     def test_cloudflare_prefixes_are_unique_and_skip_paper_10(self) -> None:
         prefixes = [src for src, _ in MOD.CLOUDFLARE_PREFIXES]
         self.assertEqual(len(prefixes), len(set(prefixes)))

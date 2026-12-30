@@ -26,7 +26,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCES = Path(__file__).resolve().parent / "legacy-redirect-sources.json"
 BASE_URL = "https://faberlang.org"
 
-# Longest-prefix wins. Keep this list in sync with --print-cloudflare.
+# Longest-prefix wins. The --print-cloudflare list is derived from this
+# table below, so the two can never drift apart.
 # Targets are current Silicon routes; Paper 10 is intentionally absent.
 PREFIX_RULES: tuple[tuple[str, str], ...] = (
     ("/en-US/language/tensor-compute", "/domains/compute/"),
@@ -92,57 +93,11 @@ PREFIX_RULES: tuple[tuple[str, str], ...] = (
     ("/en-US", "/"),
 )
 
-# Compact Cloudflare bulk-redirect prefixes for faberlang.dev (longest first).
-CLOUDFLARE_PREFIXES: tuple[tuple[str, str], ...] = (
-    ("/en-US/language/tensor-compute", "/domains/compute/"),
-    ("/en-US/language/locales", "/examples/"),
-    ("/en-US/libraries/gradus", "/domains/compute/"),
-    ("/en-US/libraries/inferentia", "/domains/compute/"),
-    ("/en-US/libraries/triga", "/domains/graphics/"),
-    ("/en-US/libraries/tela", "/domains/graphics/"),
-    ("/en-US/libraries", "/domains/"),
-    ("/en-US/open-source", "/about/"),
-    ("/en-US/language", "/language/"),
-    ("/en-US/start", "/start/"),
-    ("/en-US/releases", "/releases/"),
-    ("/en-US/reference", "/reference/current/"),
-    ("/en-US/references", "/reference/current/"),
-    ("/en-US/corpus", "/reference/current/"),
-    ("/en-US/cheatsheet", "/reference/current/"),
-    ("/en-US/compiler", "/language/"),
-    ("/en-US/toolchain", "/start/"),
-    ("/en-US/tooling", "/start/"),
-    ("/en-US/targets", "/domains/compute/"),
-    ("/en-US/examples", "/examples/"),
-    ("/en-US/ecosystem", "/domains/"),
-    ("/en-US/features", "/language/"),
-    ("/en-US/history", "/releases/"),
-    ("/en-US/syntax", "/language/"),
-    ("/en-US/tutorial", "/start/"),
-    ("/en-US/localization", "/examples/"),
-    ("/en-US", "/"),
-    ("/porta", "/examples/"),
-    ("/open-source", "/about/"),
-    ("/cheatsheet", "/reference/current/"),
-    ("/compiler", "/language/"),
-    ("/corpus", "/reference/current/"),
-    ("/libraries", "/domains/"),
-    ("/targets", "/domains/compute/"),
-    ("/toolchain", "/start/"),
-    ("/tooling", "/start/"),
-    ("/tutorial", "/start/"),
-    ("/syntax", "/language/"),
-    ("/features", "/language/"),
-    ("/history", "/releases/"),
-    ("/ecosystem", "/domains/"),
-    ("/localization", "/examples/"),
-    ("/references", "/reference/current/"),
-    ("/ar", "/examples/ar/"),
-    ("/hi", "/examples/hi/"),
-    ("/th-TH", "/examples/th-TH/"),
-    ("/vi", "/examples/vi/"),
-    ("/zh-Hans", "/examples/zh-Hans/"),
-    ("/zh-Hant", "/examples/zh-Hant/"),
+# Compact Cloudflare bulk-redirect prefixes for faberlang.dev, derived
+# from PREFIX_RULES (longest first) so every stub prefix has an
+# equivalent Cloudflare rule and the tables cannot drift.
+CLOUDFLARE_PREFIXES: tuple[tuple[str, str], ...] = tuple(
+    sorted(PREFIX_RULES, key=lambda item: (-len(item[0]), item[0]))
 )
 
 REDIRECT_SITEMAP_PREFIXES: tuple[str, ...] = (
@@ -362,7 +317,7 @@ def print_cloudflare() -> None:
     print("# Apply longest-prefix-first. Source host: faberlang.dev; dest host: faberlang.org.")
     print("# Do not add a rule for retired Paper 10 paths.")
     print("# source_path_prefix\tdestination")
-    for src, dest in sorted(CLOUDFLARE_PREFIXES, key=lambda item: (-len(item[0]), item[0])):
+    for src, dest in CLOUDFLARE_PREFIXES:
         print(f"{src}\t{BASE_URL}{dest}")
 
 
