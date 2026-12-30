@@ -5,18 +5,74 @@
   <link href="https://faberlang.org/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://faberlang.org/" rel="alternate" type="text/html"/>
   <id>https://faberlang.org/feed.xml</id>
-  <updated>2026-12-15T16:30:00Z</updated>
+  <updated>2026-12-30T14:23:44Z</updated>
   <author>
     <name>Faber Language Project</name>
     <uri>https://faberlang.org/</uri>
   </author>
 
   <entry>
+    <title>Faber 1.45.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.45.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.45.0</id>
+    <updated>2026-12-30T14:23:44Z</updated>
+    <summary>Latest compiler release (faber-v1.45.0) for macOS arm64, Linux x64, and Windows x64. WGSL KIR input contract, KIR/MIR fixes, and emit-rust speedups. Install via Homebrew, npm/npx, uv, install.ps1, or faberlang.org/start/.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.44.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.44.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.44.0</id>
+    <updated>2026-12-28T16:43:36Z</updated>
+    <summary>Compiler release (faber-v1.44.0) for macOS arm64, Linux x64, and Windows x64. Restores direct shaped WASM emission and adds composed space loops on the LIR host route.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.43.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.43.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.43.0</id>
+    <updated>2026-12-27T13:21:48Z</updated>
+    <summary>Compiler release (faber-v1.43.0) for macOS arm64, Linux x64, and Windows x64. Shares reader tables in the compiler and proves grouped coordinate bounds through KIR.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.42.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.42.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.42.0</id>
+    <updated>2026-12-23T17:12:49Z</updated>
+    <summary>Compiler release (faber-v1.42.0) for macOS arm64, Linux x64, and Windows x64. First release with all production emitters built into the faber binary, plus an end-to-end compilation and execution speedup.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.41.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.41.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.41.0</id>
+    <updated>2026-12-22T17:40:50Z</updated>
+    <summary>Compiler release (faber-v1.41.0) for macOS arm64, Linux x64, and Windows x64. Fixes remaining clif-jit corpus regressions and extracts the radix-sexp crate.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.40.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.40.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.40.0</id>
+    <updated>2026-12-20T12:05:34Z</updated>
+    <summary>Compiler release (faber-v1.40.0) for macOS arm64, Linux x64, and Windows x64.</summary>
+  </entry>
+
+  <entry>
+    <title>Faber 1.39.0</title>
+    <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.39.0"/>
+    <id>https://github.com/faberlang/releases/releases/tag/faber-v1.39.0</id>
+    <updated>2026-12-19T00:50:18Z</updated>
+    <summary>Compiler release (faber-v1.39.0) for macOS arm64, Linux x64, and Windows x64. First published Windows MSVC archive, with COFF path sanitization in the embedded Cranelift runtime.</summary>
+  </entry>
+
+  <entry>
     <title>Faber 1.38.0</title>
     <link href="https://github.com/faberlang/releases/releases/tag/faber-v1.38.0"/>
     <id>https://github.com/faberlang/releases/releases/tag/faber-v1.38.0</id>
     <updated>2026-12-15T16:30:00Z</updated>
-    <summary>Latest compiler release (faber-v1.38.0) for macOS arm64 and Linux x64 with matching faber-device-runtime and external emitter plugins. Install via Homebrew, npm/npx, uv, or faberlang.org/start/; full release notes on faberlang.org/releases/.</summary>
+    <summary>Compiler release (faber-v1.38.0) for macOS arm64 and Linux x64 with matching faber-device-runtime and external emitter plugins. Install via Homebrew, npm/npx, uv, or faberlang.org/start/; full release notes on faberlang.org/releases/.</summary>
   </entry>
 
   <entry>
