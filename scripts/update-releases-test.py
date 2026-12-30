@@ -49,6 +49,16 @@ def make_faber_release(
                 "browser_download_url": f"https://example.invalid/{tag}-linux.tar.gz.sha256",
                 "size": 96,
             },
+            {
+                "name": f"{tag}-x86_64-pc-windows-msvc.tar.gz",
+                "browser_download_url": f"https://example.invalid/{tag}-windows.tar.gz",
+                "size": 54 * 1024 * 1024,
+            },
+            {
+                "name": f"{tag}-x86_64-pc-windows-msvc.tar.gz.sha256",
+                "browser_download_url": f"https://example.invalid/{tag}-windows.tar.gz.sha256",
+                "size": 96,
+            },
         ]
     return {
         "tag_name": tag,
@@ -141,6 +151,7 @@ class UpdateReleasesTest(unittest.TestCase):
         self.assertIn("Release notes ↗", rendered)
         self.assertIn("macOS arm64", rendered)
         self.assertIn("Linux x64", rendered)
+        self.assertIn("Windows x64", rendered)
         self.assertIn("SHA-256", rendered)
         self.assertIn("faberlang/faber@v1.35.0", rendered)
         self.assertNotIn("badge-living", rendered)
@@ -168,7 +179,8 @@ class UpdateReleasesTest(unittest.TestCase):
         )
         self.assertIn(">Notes</a> · <a href=", primary)
         self.assertIn(">macOS</a> · <a href=", primary)
-        self.assertIn(">Linux</a>", primary)
+        self.assertIn(">Linux</a> · <a href=", primary)
+        self.assertIn(">Windows</a>", primary)
 
     def test_render_faber_table_omits_details_when_ten_or_fewer(self) -> None:
         releases = [make_faber_release(m, day=m) for m in range(10, 0, -1)]
@@ -260,6 +272,27 @@ class UpdateReleasesTest(unittest.TestCase):
             self.assertNotIn("abcdef0123456789", by_name["index.html"])
             self.assertIn("Faber 1.35.0.", by_name["install.md"])
             self.assertIn("`faber 1.35.0`", by_name["llms.txt"])
+
+    def test_sync_skill_adds_windows_archive_row(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td)
+            skill_dir = site / ".well-known" / "agent-skills" / "install"
+            skill_dir.mkdir(parents=True)
+            skill_dir.joinpath("SKILL.md").write_text(
+                "- **Version:** 1.34.0\n"
+                "- **Tag:** `faber-v1.34.0`\n"
+                "- **Published:** 2026-12-01\n"
+                "- **Release page:** https://github.com/faberlang/releases/releases/tag/faber-v1.34.0\n"
+                "| macOS arm64 | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-aarch64-apple-darwin.tar.gz.sha256 |\n"
+                "| Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.34.0/faber-v1.34.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |\n"
+                "These are the only two platforms\npublished.\n",
+                encoding="utf-8",
+            )
+            changes = update_releases.sync_install_surfaces(site, "1.35.0", "2026-12-10", "abcdef")
+            skill = next(nxt for p, _, nxt in changes if p.name == "SKILL.md")
+            self.assertIn("faber-v1.35.0-x86_64-pc-windows-msvc.tar.gz", skill)
+            self.assertIn("Windows x64", skill)
+            self.assertIn("only three platforms", skill)
 
 
 if __name__ == "__main__":
