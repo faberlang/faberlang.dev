@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About, Licensing &amp; Roadmap — Faber</title>
-<meta name="description" content="Plain-English licensing plan for Faber: open-source core compiler (MIT OR Apache-2.0), pluggable emitter protocol, path to open-sourcing remaining backends by Faber 2.0, roadmap, and issue routing.">
+<meta name="description" content="Faber is dual-licensed MIT OR Apache-2.0. The compiler, device runtime, GPU backends, and first-party emitters are public. Roadmap and issue routing.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About, Licensing &amp; Roadmap — Faber">
-<meta property="og:description" content="Open-source core compiler (MIT OR Apache-2.0), pluggable emitter protocol, path to Faber 2.0, governance, and issue routing.">
+<meta property="og:description" content="Faber is dual-licensed MIT OR Apache-2.0. Compiler, device runtime, GPU backends, and first-party emitters live in faberlang/faber.">
 <meta property="og:url" content="https://faberlang.org/about/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -99,13 +99,16 @@
 
   <section class="doc-head">
     <p class="doc-kicker">Licensing, architecture &amp; governance</p>
-    <h1>Open-core today, pluggable by design, headed to open source by 2.0.</h1>
+    <h1>Open source, dual-licensed MIT OR Apache-2.0.</h1>
     <p class="doc-lede">
-      Faber's core compiler, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR lowering, standard library,
-      grammar, 14 locale packs, LSP/MCP servers, and 13 pure-Faber emitters are open source under
-      <code>MIT OR Apache-2.0</code>. During experimental <code>1.x</code> development, the multi-backend device
-      runtime (<code>faber-device-runtime</code>) and first-party external emitter plugins ship as prebuilt binaries
-      through <code>faberlang/releases</code>—with the stated intent to open-source them by or before Faber 2.0.
+      The public <a href="https://github.com/faberlang/faber"><code>faberlang/faber</code></a> repository is
+      dual-licensed <code>MIT OR Apache-2.0</code>. That tree includes the compiler, Cranelift JIT/AOT runtime,
+      compile-time AIR autodiff, KIR lowering, Norma standard library, grammar, 14 locale packs, LSP/MCP servers,
+      the multi-backend device runtime (<code>crates/faber-device-runtime</code> and
+      <code>crates/radix-device-*</code>), GPU and host emitters under <code>emitters-rs/</code>
+      (Metal, CUDA, AMD, and others), and the pure-Faber emitters under <code>emitters/</code>.
+      SHA-256-verified CLI archives still publish on <code>faberlang/releases</code> as the supported install path;
+      those archives are builds of that public source, not a closed remainder.
     </p>
   </section>
 
@@ -129,17 +132,17 @@
           <tr>
             <td><strong>Core compiler, IRs &amp; native runtime</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a></td>
-            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 14 locale packs, 60 Norma stdlib modules, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR/LIR lowering, built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code>, EBNF grammar, corpus, and 13 pure-Faber emitters under <code>emitters/</code>.</td>
+            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 14 locale packs, 60 Norma stdlib modules, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR/LIR lowering, built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code>, EBNF grammar, corpus, device runtime, GPU backends, and first-party emitters.</td>
           </tr>
           <tr>
             <td><strong>Libraries, papers &amp; demos</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang">gradus · proof · demos · redigo</a></td>
-            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>); Hugging Face benchmark datasets published under <code>CC-BY-4.0</code>.</td>
+            <td class="td-muted">Companion repositories; Hugging Face benchmark datasets published under <code>CC-BY-4.0</code>. Check each repo's license files rather than assuming the compiler dual-license covers them.</td>
           </tr>
           <tr>
-            <td><strong>Device runtime &amp; external emitter plugins</strong></td>
-            <td class="td-mono"><a href="https://github.com/faberlang/releases">faberlang/releases</a></td>
-            <td class="td-muted">Prebuilt <code>faber-device-runtime</code> (CPU, Metal, CUDA, AMD) and protocol-v1 external emitter plugins (<code>metal</code>, <code>cuda</code>, <code>amd</code>, <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>) distributed via Homebrew, <code>install.sh</code>, and <code>faber library install</code> during <code>1.x</code>. Intended to be open-sourced by or before <strong>Faber 2.0</strong>.</td>
+            <td><strong>Device runtime &amp; first-party emitters</strong></td>
+            <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a> · <a href="https://github.com/faberlang/releases">releases</a></td>
+            <td class="td-muted">Source for <code>faber-device-runtime</code>, <code>radix-device-{cpu,metal,cuda,amd}</code>, <code>emitters-rs/</code> (including <code>metal</code>, <code>cuda</code>, <code>amd</code>, <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>), and <code>emitters/</code> is in the public compiler repo under the same <code>MIT OR Apache-2.0</code> license. Prebuilt CLI and plugin archives still ship from <code>faberlang/releases</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -217,7 +220,7 @@
           <tr>
             <td><strong>Faber 2.0 stabilization</strong></td>
             <td><span class="badge badge-soon">Milestone</span></td>
-            <td class="td-muted">Syntax freeze, frozen reference papers, and planned open-sourcing of remaining first-party backends.</td>
+            <td class="td-muted">Syntax freeze, frozen reference papers, and backwards-compatibility guarantees. First-party backends are already in the public compiler repository.</td>
           </tr>
         </tbody>
       </table>
