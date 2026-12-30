@@ -386,6 +386,28 @@ class UpdateReleasesTest(unittest.TestCase):
             self.assertIn("Windows x64", skill)
             self.assertIn("only three platforms", skill)
 
+    def test_skill_manual_install_has_windows_block(self) -> None:
+        skill = (
+            Path(__file__).resolve().parent.parent
+            / "site"
+            / ".well-known"
+            / "agent-skills"
+            / "install"
+            / "SKILL.md"
+        ).read_text(encoding="utf-8")
+        manual = skill.split("### Manual install", 1)[1].split("## First program check", 1)[0]
+        self.assertIn("### Windows x64", manual)
+        version = re.search(r"- \*\*Version:\*\* (\d+\.\d+\.\d+)", skill)
+        self.assertIsNotNone(version)
+        archive = f"faber-v{version.group(1)}-x86_64-pc-windows-msvc.tar.gz"
+        self.assertIn(archive, manual)
+        self.assertIn(f"{archive}.sha256", manual)
+        self.assertIn("Get-FileHash", manual)
+        self.assertIn("tar.exe -xzf", manual)
+        self.assertIn("faber --version", manual)
+        step4 = next(line for line in manual.splitlines() if line.startswith("4."))
+        self.assertIn("copies on Windows", step4)
+
 
 if __name__ == "__main__":
     unittest.main()

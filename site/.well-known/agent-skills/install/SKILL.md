@@ -27,7 +27,7 @@ description: "Install and verify the current Faber CLI release (faber and fsh) f
 | Linux x64 | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz.sha256 |
 | Windows x64 | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz | https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz.sha256 |
 
-The archive ships `bin/faber`; all fourteen reader packs, the embedded skills
+The archive ships `bin/faber` (`bin\faber.exe` on Windows); all fourteen reader packs, the embedded skills
 and reference corpus, built-in `faber lsp` / `faber mcp serve`, and the Norma
 standard library are built into the binary. These are the only three platforms
 published (macOS arm64, Linux x64, Windows x64). On any other platform, stop and tell the human.
@@ -104,15 +104,17 @@ faber doctor
 
 ### Manual install
 
-Use this when you cannot pipe the installer to a shell. It produces the same
-layout: a versioned `faber-<version>` binary, a `faber` link, and an
-`fsh -> faber` symlink beside it. A bare `faber` binary copied onto `PATH` also
-runs, but `faber update` and `faber versions` cannot manage it.
+Use this when you cannot pipe the installer to a shell. On macOS/Linux it
+produces a versioned `faber-<version>` binary with `faber` and `fsh -> faber`
+symlinks beside it; on Windows it produces a versioned `faber-<version>.exe`
+beside `faber.exe` and `fsh.exe` copies (symlinks there need Developer Mode or
+an administrator shell). A bare `faber` binary copied onto `PATH` also runs,
+but `faber update` and `faber versions` cannot manage it.
 
-1. Detect platform (Darwin arm64, Linux x86_64, or Windows x64). On Windows prefer `install.ps1` above.
+1. Detect platform (Darwin arm64, Linux x86_64, or Windows x64). On Windows prefer `install.ps1` above; use the Windows manual block below only when you cannot pipe it to a shell.
 2. Download the matching `.tar.gz` and `.sha256`.
 3. Verify the checksum by comparing the first hash field from the `.sha256` file to the local archive hash. The published checksum line may name the original build path.
-4. Extract, then install `bin/faber` as `faber-<version>` with `faber` and `fsh` symlinks.
+4. Extract, then install `bin/faber` as `faber-<version>` (`bin\faber.exe` as `faber-<version>.exe` on Windows), with a `faber` link and an `fsh` link beside it — symlinks on macOS/Linux, copies on Windows.
 5. Run `faber --version` and `faber explain E0877`.
 6. Prove it with a first program check (below).
 
@@ -153,6 +155,34 @@ mv bin/faber "$HOME/.faber/bin/faber-$version"
 ln -sf "faber-$version" "$HOME/.faber/bin/faber"
 ln -sf "faber" "$HOME/.faber/bin/fsh"
 export PATH="$HOME/.faber/bin:$PATH"
+faber --version
+```
+
+### Windows x64
+
+In PowerShell 5.1 or later (`tar.exe` ships with Windows 10 and later):
+
+```powershell
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz -OutFile faber.tgz
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-pc-windows-msvc.tar.gz.sha256 -OutFile faber.tgz.sha256
+$expected = ((Get-Content faber.tgz.sha256 -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
+$actual = (Get-FileHash faber.tgz -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw "SHA-256 mismatch for faber.tgz (expected $expected, got $actual)" }
+tar.exe -xzf faber.tgz
+if ($LASTEXITCODE -ne 0) { throw "tar.exe failed extracting faber.tgz" }
+$version = if ((& .\bin\faber.exe --version) -match '(\d+\.\d+\.\d+)') { $Matches[1] } else { throw "could not parse faber --version output" }
+$binDir = Join-Path (Join-Path $HOME ".faber") "bin"
+New-Item -ItemType Directory -Path $binDir -Force | Out-Null
+Copy-Item .\bin\faber.exe (Join-Path $binDir "faber-$version.exe") -Force
+Copy-Item (Join-Path $binDir "faber-$version.exe") (Join-Path $binDir "faber.exe") -Force
+Copy-Item (Join-Path $binDir "faber-$version.exe") (Join-Path $binDir "fsh.exe") -Force
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPath -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $binDir) {
+    $newUserPath = if ($userPath) { "$binDir;$userPath" } else { $binDir }
+    [Environment]::SetEnvironmentVariable("Path", $newUserPath, "User")
+}
+$env:Path = "$binDir;$env:Path"
 faber --version
 ```
 
