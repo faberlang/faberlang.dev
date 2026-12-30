@@ -582,19 +582,21 @@ def sync_install_surfaces(site_dir: Path, latest_ver: str, latest_date: str, mai
 
     apply("start/index.html", upd_start)
 
-    # 1b. site/index.html footer version
-    apply(
-        "index.html",
-        lambda s: re.sub(
+    # 1b. site/index.html footer version and JSON-LD softwareVersion
+    def upd_home(s: str) -> str:
+        s = re.sub(
+            r"(<!-- BEGIN:FOOTER_VERSION -->)faber \d+\.\d+\.\d+(<!-- END:FOOTER_VERSION -->)",
+            rf"\g<1>faber {latest_ver}\g<2>",
+            s,
+        )
+        s = re.sub(
             r'("softwareVersion":\s*")\d+\.\d+\.\d+(")',
             rf"\g<1>{latest_ver}\g<2>",
-            re.sub(
-                r"(<!-- BEGIN:FOOTER_VERSION -->)faber \d+\.\d+\.\d+(<!-- END:FOOTER_VERSION -->)",
-                rf"\g<1>faber {latest_ver}\g<2>",
-                s,
-            ),
-        ),
-    )
+            s,
+        )
+        return s
+
+    apply("index.html", upd_home)
 
     # 2. site/install.md
     apply(

@@ -262,16 +262,24 @@ class UpdateReleasesTest(unittest.TestCase):
                 "<span>faberlang.org/start · MIT OR Apache-2.0</span>\n    <span>faber 1.34.0</span>\n",
                 encoding="utf-8",
             )
+            (site / "index.html").write_text(
+                '<script type="application/ld+json">{"softwareVersion": "1.34.0"}</script>\n'
+                "<span><!-- BEGIN:FOOTER_VERSION -->faber 1.34.0<!-- END:FOOTER_VERSION --></span>\n",
+                encoding="utf-8",
+            )
             (site / "install.md").write_text("Current release: Faber 1.34.0.\n", encoding="utf-8")
             (site / "llms.txt").write_text("current release: `faber 1.34.0`\n", encoding="utf-8")
             changes = update_releases.sync_install_surfaces(site, "1.35.0", "2026-12-10", "abcdef0123456789")
-            by_name = {p.name: nxt for p, _, nxt in changes}
-            self.assertIn("faber 1.35.0", by_name["index.html"])
-            self.assertIn("https://raw.githubusercontent.com/faberlang/faber/main/install.sh", by_name["index.html"])
-            self.assertNotIn("0123456789abcdef", by_name["index.html"])
-            self.assertNotIn("abcdef0123456789", by_name["index.html"])
-            self.assertIn("Faber 1.35.0.", by_name["install.md"])
-            self.assertIn("`faber 1.35.0`", by_name["llms.txt"])
+            by_rel = {p.relative_to(site).as_posix(): nxt for p, _, nxt in changes}
+            self.assertIn("faber 1.35.0", by_rel["start/index.html"])
+            self.assertIn("https://raw.githubusercontent.com/faberlang/faber/main/install.sh", by_rel["start/index.html"])
+            self.assertNotIn("0123456789abcdef", by_rel["start/index.html"])
+            self.assertNotIn("abcdef0123456789", by_rel["start/index.html"])
+            self.assertIn('"softwareVersion": "1.35.0"', by_rel["index.html"])
+            self.assertIn("<!-- BEGIN:FOOTER_VERSION -->faber 1.35.0<!-- END:FOOTER_VERSION -->", by_rel["index.html"])
+            self.assertNotIn("1.34.0", by_rel["index.html"])
+            self.assertIn("Faber 1.35.0.", by_rel["install.md"])
+            self.assertIn("`faber 1.35.0`", by_rel["llms.txt"])
 
     def test_sync_skill_adds_windows_archive_row(self) -> None:
         with tempfile.TemporaryDirectory() as td:

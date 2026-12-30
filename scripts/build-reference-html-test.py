@@ -158,6 +158,10 @@ class SiteGenerationTest(unittest.TestCase):
             # Landing & redirect
             self.assertTrue((root / "reference" / "index.html").is_file())
             landing = (root / "reference" / "current" / "index.html").read_text(encoding="utf-8")
+            landing_ld = json.loads(
+                landing.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+            )
+            self.assertEqual(landing_ld["@graph"][0]["@type"], "CollectionPage")
             self.assertIn('href="/reference/current/faber-language-reference.pdf"', landing)
             self.assertIn('download="faber-language-reference.pdf"', landing)
             self.assertIn('href="/reference/current/guide/language-overview/"', landing)
@@ -176,6 +180,11 @@ class SiteGenerationTest(unittest.TestCase):
 
             # Entry page cross-links grammar & related terms
             trap_html = (root / "reference" / "current" / "trap" / "index.html").read_text(encoding="utf-8")
+            trap_ld = json.loads(
+                trap_html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+            )
+            self.assertEqual(trap_ld["@graph"][0]["@type"], "TechArticle")
+            self.assertEqual(trap_ld["@graph"][1]["@type"], "BreadcrumbList")
             self.assertIn('href="/reference/current/grammar/#capta_expr"', trap_html)
             self.assertIn('href="/reference/current/grammar/#block_stmt"', trap_html)
             self.assertIn('href="/reference/current/coalesce-glyph/"', trap_html)
@@ -229,6 +238,18 @@ class SiteGenerationTest(unittest.TestCase):
             self.assertIn('<code class="language-text">plain output</code>', guide_html)
             self.assertNotIn("plain output", fake.calls)
             self.assertIn("let int x ← 1", fake.calls)
+
+
+class ReferenceSeoTest(unittest.TestCase):
+    def test_expand_reference_description_lengthens_stubs(self) -> None:
+        out = gen.expand_reference_description("Optional coalescing glyph.", "Reference entry for ⁇", "1.35.0")
+        self.assertGreaterEqual(len(out), 70)
+        self.assertLessEqual(len(out), 160)
+        self.assertIn("Language Reference", out)
+
+    def test_expand_reference_description_keeps_long_text(self) -> None:
+        long = "A" * 80
+        self.assertEqual(gen.expand_reference_description(long, "ctx", "1.35.0"), long)
 
 
 if __name__ == "__main__":
