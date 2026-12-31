@@ -263,6 +263,7 @@ class UpdateReleasesTest(unittest.TestCase):
                 encoding="utf-8",
             )
             (site / "index.html").write_text(
+                '<meta name="msvalidate.01" content="299744C8FBB5C16F90C936A864E651D2">\n'
                 '<script type="application/ld+json">{"softwareVersion": "1.34.0"}</script>\n'
                 "<span><!-- BEGIN:FOOTER_VERSION -->faber 1.34.0<!-- END:FOOTER_VERSION --></span>\n",
                 encoding="utf-8",
@@ -277,6 +278,8 @@ class UpdateReleasesTest(unittest.TestCase):
             self.assertNotIn("abcdef0123456789", by_rel["start/index.html"])
             self.assertIn('"softwareVersion": "1.35.0"', by_rel["index.html"])
             self.assertIn("<!-- BEGIN:FOOTER_VERSION -->faber 1.35.0<!-- END:FOOTER_VERSION -->", by_rel["index.html"])
+            self.assertIn('name="msvalidate.01"', by_rel["index.html"])
+            self.assertIn("299744C8FBB5C16F90C936A864E651D2", by_rel["index.html"])
             self.assertNotIn("1.34.0", by_rel["index.html"])
             self.assertIn("Faber 1.35.0.", by_rel["install.md"])
             self.assertIn("`faber 1.35.0`", by_rel["llms.txt"])
