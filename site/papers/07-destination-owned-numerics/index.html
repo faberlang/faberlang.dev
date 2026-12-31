@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Exact host integer intermediates, 64-bit kernel envelopes, destination store policies, parameterized float[S, E, M], decimal[W, S], bits[W], and complex&lt;T&gt;.">
 <meta name="citation_title" content="Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point">
 <meta name="citation_author" content="Faber Language Project">
-<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Faber Language Project">
 <meta name="citation_technical_report_number" content="Faber Technical Paper 07">
 <meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">
@@ -42,10 +42,11 @@
       "@id": "https://faberlang.org/papers/07-destination-owned-numerics/#article",
       "headline": "Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point",
       "name": "Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point",
-      "description": "Exact host integer intermediates, explicit 64-bit kernel envelopes, destination store policies, parameterized float[S, E, M] and OCP UE8M0, decimal[W, S], bits[W], and complex<T>.",
+      "description": "Integer widening, destination policies and floating-point semantics, with target admission and execution probes on faber 1.45.0.",
       "url": "https://faberlang.org/papers/07-destination-owned-numerics/",
       "identifier": "Faber Technical Paper 07",
       "datePublished": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "author": {
@@ -91,7 +92,7 @@
       "@type": "VideoObject",
       "@id": "https://faberlang.org/papers/07-destination-owned-numerics/#video",
       "name": "Destination-Owned Numerics (Paper 07 Overview)",
-      "description": "1080p visual walkthrough of Paper 07 — exact host integer intermediates, explicit 64-bit kernel envelopes, single-application destination store policies, and parameterized floating-point families.",
+      "description": "Historical overview of Paper 07 recorded for faber 1.33.0, covering integer intermediates, store policies and floating point.",
       "thumbnailUrl": "https://faberlang.org/papers/07-destination-owned-numerics/reel-poster.png",
       "contentUrl": "https://faberlang.org/papers/07-destination-owned-numerics/reel.mp4",
       "embedUrl": "https://faberlang.org/papers/07-destination-owned-numerics/",
@@ -186,10 +187,10 @@
     <div class="paper-hero-meta">
       <span class="paper-hero-id">Faber Technical Paper 07</span>
       <span class="badge badge-draft">Draft</span>
-      <span>faber 1.33.0 · 2026-12-07</span>
+      <span>faber 1.45.0 · 2026-12-31</span>
     </div>
     <h1>Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point</h1>
-    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <p class="paper-byline">Faber Language Project · Revised 31 December 2026</p>
     <div class="paper-actions">
       <a class="btn-primary" href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">Read PDF ↗</a>
       <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/07-destination-owned-numerics">LaTeX &amp; source</a>
@@ -201,9 +202,8 @@
       <div class="paper-abstract-col">
         <h2 class="sec-h" id="abstract-h">Abstract</h2>
         <div class="paper-abstract-body">
-          <p>Systems and GPU languages bind integer overflow, bit-width truncation, and floating-point rounding to every intermediate operator: adding two 32- or 64-bit integers in C or CUDA wraps or triggers undefined behavior mid-expression, and Rust's <code>Wrapping&lt;T&gt;</code> and <code>Saturating&lt;T&gt;</code> wrappers still saturate or wrap at every individual operator even when a subsequent subtraction returns the mathematical value to range. We present the numeric semantics of <strong>Faber</strong> (<code>faber 1.33.0</code>), which relocates width limits, overflow policies, and interval constraints from intermediate operators to <em>destination cells and explicit conversions</em>.</p>
-          <p>On the host, static interval analysis widens integer expressions across power-of-two containers up to 65,535 bits (stack-allocated inline past 64 bits, overflowing to unbounded heap <code>inf</code> beyond 65,535 bits), while device kernels preserve an explicit 64-bit hardware envelope <code>[-2⁶³, 2⁶⁴ − 1]</code> and reject wider intermediates at compile time (<code>E0696</code>). We specify single-application store policies (<code>trapping</code>, <code>saturating</code>, <code>wrapping</code>) with closed, half-open, unbounded, and runtime-witness intervals; contrast host <code>f64</code> expression-tree widening (plus exact rational literal folding) against device lane-width rounding (subject to kernel math tiers and <code>--deterministic</code>); and define five disjoint scalar families—exact integers, parameterized binary floats <code>float[S, E, M]</code> including Open Compute Project (OCP) unsigned 8-bit exponent-only <code>UE8M0</code>, fixed-scale <code>decimal[W, S]</code>, non-numeric <code>bits[W]</code>, and <code>complex&lt;T&gt;</code> with overflow-resilient Smith division.</p>
-          <p>Language rules, diagnostics, and host/CPU-device execution semantics are verified on <code>faber 1.33.0</code> via live compiler/runtime probes, five checked listings, a 10-host × 22-feature emission-admission and emitted-code audit, and a 5-kernel × 15-feature IR-admission and CPU-execution census that discloses six live compiler defects alongside explicit non-claims (no wall-clock benchmarks, no bit-identical host/GPU float promise, and explicit <code>f64</code> double-rounding limits).</p>
+          <p>In Faber, introducing a temporary variable can change the value of an integer expression even when its operands and evaluation order remain fixed. A single saturating eight-bit store of <code>200 + 200 − 50</code> yields 255. Storing the sum in a saturating eight-bit temporary first gives 205. The difference identifies the point at which the destination applies its range policy.</p>
+          <p>We describe how Faber 1.45.0 computes integer intermediates, enforces interval constraints and represents binary floating-point formats. The host can widen integer intermediates beyond the operand widths. Kernels impose a finite bound on those intermediates and evaluate unfused floating-point operations at the declared precision. We use executable examples to isolate the effects of storage, rounding and evaluation context. Separate tests of source emission, kernel admission and CPU execution identify which claims can be established at each stage.</p>
         </div>
       </div>
 
@@ -213,8 +213,8 @@
           <tbody>
             <tr><th>Series</th><td>Paper 07</td></tr>
             <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
-            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
-            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Compiler</th><td>faber 1.45.0</td></tr>
+            <tr><th>Date</th><td>2026-12-31</td></tr>
             <tr><th>Author</th><td>Faber Language Project</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/07-destination-owned-numerics.pdf">Paper 07 PDF ↗</a></td></tr>
             <tr><th>Brief</th><td><a href="/papers/07-destination-owned-numerics/brief.pdf">4-page brief PDF ↗</a></td></tr>
@@ -237,7 +237,7 @@
       <div class="paper-brief-copy">
         <span class="paper-brief-kicker">4-page technical brief · PDF</span>
         <p class="paper-brief-title">View the Technical Brief overview</p>
-        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 07: exact host integer intermediates, 64-bit kernel envelopes, destination store policies, and parameterized <code>float[S, E, M]</code>, <code>decimal</code>, <code>bits</code>, and <code>complex</code> types.</p>
+        <p class="paper-brief-desc">Four-page summary of destination policies, numeric families, and the distinction between target admission and execution in faber 1.45.0.</p>
       </div>
       <a class="btn-secondary paper-brief-cta" href="/papers/07-destination-owned-numerics/brief.pdf">Open brief PDF ↗</a>
     </div>
@@ -255,7 +255,7 @@
         <li data-sec="04">Host vs. Kernel Floating-Point Semantics</li>
         <li data-sec="05">Parameterized Floating Point (<code>float[S, E, M]</code>) and OCP Scales</li>
         <li data-sec="06">Orthogonal Numeric Families: <code>decimal[W, S]</code>, <code>bits[W]</code>, and <code>complex&lt;T&gt;</code></li>
-        <li data-sec="07">Cross-Target Capability Matrix, Live Defects, and Trade-Offs</li>
+        <li data-sec="07">Target Admission, Execution, and Trade-Offs</li>
         <li data-sec="08">Related Work</li>
         <li data-sec="09">Conclusion</li>
     </ol>
@@ -284,7 +284,7 @@
         </video>
       </div>
       <figcaption class="paper-reel-cap">
-        1080p visual walkthrough of Paper 07 — exact integer intermediates, host vs. kernel envelopes, destination store policies, parameterized floats, and install paths.
+        Historical overview recorded for faber 1.33.0: integer intermediates, destination policies, floating point, and install paths.
       </figcaption>
     </figure>
   </section>
@@ -302,7 +302,7 @@
   number      = {Faber Technical Paper 07},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/07-destination-owned-numerics/}
 }">Copy</button>
         </div>
@@ -314,14 +314,14 @@
   number      = {Faber Technical Paper 07},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/07-destination-owned-numerics/}
 }</code></pre>
     </div>
   </section>
 
   <nav class="paper-pager" aria-label="Paper series navigation">
-    <a href="/papers/05-four-purpose-built-irs/">← Paper 05: Four Purpose-Built IRs</a>
+    <a href="/papers/05-four-purpose-built-irs/">← Paper 05: Compiler Representations</a>
     <a class="pager-next" href="/papers/08-local-static-facts/">Paper 08: Local Static Facts →</a>
   </nav>
 

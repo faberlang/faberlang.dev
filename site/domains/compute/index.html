@@ -367,11 +367,11 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
   <section class="sec" aria-labelledby="c03">
     <div class="sec-title-row">
       <h2 class="sec-h" id="c03"><span class="sec-num">03</span> AIR autodiff &amp; KIR kernels</h2>
-      <a class="sec-meta" href="/language/#l01">Full 4-IR architecture (/language/) →</a>
+      <a class="sec-meta" href="/language/#l01">Full compiler architecture (/language/) →</a>
     </div>
     <p class="prose">
-      Compute workloads sit on the two tensor/GPU tiers of Faber's four-IR spine (<a href="/language/#l01">HIR/AIR/MIR/KIR</a>,
-      detailed in <a href="/papers/05-four-purpose-built-irs/">Paper 05</a>):
+      The <a href="/language/#l01">compiler</a> uses AIR for automatic differentiation and KIR for kernels.
+      <a href="/papers/05-four-purpose-built-irs/">Paper 05</a> explains how the two paths interact with host compilation.
     </p>
     <div class="table-wrap">
       <table class="booktabs">
@@ -411,7 +411,7 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
             <tr><th>Demo archive</th><td><a href="https://github.com/faberlang/demos">github.com/faberlang/demos</a></td></tr>
             <tr><th>Proof suite</th><td><a href="https://github.com/faberlang/proof">github.com/faberlang/proof</a></td></tr>
             <tr><th>Paper 01</th><td><a href="/papers/01-single-source-gpu-scaling/">Single-Source GPU Computing</a></td></tr>
-            <tr><th>Paper 05</th><td><a href="/papers/05-four-purpose-built-irs/">Four IRs</a></td></tr>
+            <tr><th>Paper 05</th><td><a href="/papers/05-four-purpose-built-irs/">Compiler representations</a></td></tr>
           </tbody>
         </table>
       </div>

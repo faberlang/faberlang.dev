@@ -192,21 +192,17 @@
   <section class="sec" aria-labelledby="ab02">
     <div class="sec-title-row">
       <h2 class="sec-h" id="ab02"><span class="sec-num">02</span> Pluggable emitters (no backend lock-in)</h2>
-      <a class="sec-meta" href="/papers/05-four-purpose-built-irs/">Paper 05: Four Purpose-Built IRs →</a>
+      <a class="sec-meta" href="/papers/05-four-purpose-built-irs/">Paper 05: Compiler representations →</a>
     </div>
     <p class="prose">
-      The open-source compiler already lowers Faber source through canonical, schema-versioned S-expression boundaries
-      (<code>+++ sexp hir</code>, <code>mir</code>, and self-verifying <code>kir</code>) and supports external
-      protocol-v1 emitter plugins (<code>faber-emit-&lt;target&gt;</code>).
+      Faber 1.45.0 can export five intermediate representations as versioned S-expressions.
+      An external emitter advertises the representation and schema it accepts through the
+      protocol-v1 plugin interface. The compiler checks compatibility before sending a program.
     </p>
     <p class="prose">
-      In practice, that means no one is blocked on first-party backends: if you want to write your own NVIDIA PTX
-      emitter, a custom GPU target, or a host emitter for another language, you can plug a standalone
-      <code>faber-emit-&lt;name&gt;</code> binary straight into the open-source compiler today. Thirteen working
-      pure-Faber reference emitters (<code>wasm</code>, <code>wgsl</code>, <code>isa</code>, <code>stablehlo</code>,
-      <code>python</code>, <code>odin</code>, <code>haskell</code>, <code>fortran</code>, <code>cobol</code>,
-      <code>pascal</code>, <code>basic</code>, <code>evm</code>, <code>sexp</code>) live directly in
-      <a href="https://github.com/faberlang/faber/tree/main/emitters"><code>faberlang/faber/emitters/</code></a>.
+      The <a href="https://github.com/faberlang/faber/tree/main/emitters">emitter sources</a> include
+      examples for WebAssembly, WGSL, StableHLO and native code. Run <code>faber targets</code>
+      to see which emitters are available in your installation.
     </p>
   </section>
 

@@ -35,8 +35,8 @@ On the web, fetch https://faberlang.org/agents/index.md and follow only the
 links that page names. Those pages are the writing guide. The programs there
 are English.
 
-Meaning lives in HIR. Any of the thirteen reader locales (`en`, `la`, `ar`,
-`de`, `es`, `fr`, `hi`, `pt-BR`, `ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`) is
+Meaning lives in HIR. Any of the fourteen reader locales (`en`, `la`, `ar`,
+`de`, `es`, `fr`, `he`, `hi`, `pt-BR`, `ru`, `th-TH`, `vi`, `zh-Hans`, `zh-Hant`) is
 a sealed rendering of that core. One source file uses one pack.
 
 ## Signals
