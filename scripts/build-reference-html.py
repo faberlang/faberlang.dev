@@ -1075,6 +1075,7 @@ def page_shell(
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="{REF_PREFIX}/" aria-current="page">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>

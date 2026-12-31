@@ -87,6 +87,24 @@ class MapTargetTests(unittest.TestCase):
 
 
 class ExpandAndGenerateTests(unittest.TestCase):
+    def test_history_is_live_and_release_aliases_still_redirect(self) -> None:
+        for path in ("/history/", "/history/latin/", "/history/gpu/"):
+            self.assertFalse(MOD.is_redirect_url_path(path))
+        self.assertNotIn("/history", dict(MOD.CLOUDFLARE_PREFIXES))
+        self.assertTrue(MOD.is_redirect_url_path("/history/releases.html"))
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            index = site / "history/index.html"
+            index.parent.mkdir()
+            index.write_text("Live timeline", encoding="utf-8")
+            sources = MOD.load_source_rels(MOD.DEFAULT_SOURCES)
+            written = MOD.generate(site, [rel for rel in sources if "history/" in rel])
+            self.assertEqual(index.read_text(encoding="utf-8"), "Live timeline")
+            self.assertNotIn("history/index.html", written)
+            self.assertEqual(written["en-US/history/index.html"], "/history/")
+            self.assertEqual(written["en-US/history/releases.html"], "/releases/")
+            self.assertEqual(written["history/releases.html"], "/releases/")
+
     def test_expands_slash_and_html_forms(self) -> None:
         self.assertEqual(
             MOD.expand_write_rels("en-US/language/index.html"),

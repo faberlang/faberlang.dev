@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When eight GPUs were slower than one — Faber History</title>
+<meta name="description" content="A diffusion program ran six times slower on eight GPUs. See how the compiler reduced data movement and where CUDA and PyTorch still led.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/gpu/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When eight GPUs were slower than one — Faber History">
+<meta property="og:description" content="A diffusion program ran six times slower on eight GPUs. See how the compiler reduced data movement and where CUDA and PyTorch still led.">
+<meta property="og:url" content="https://faberlang.org/history/gpu/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="When eight GPUs were slower than one — Faber History">
+<meta name="twitter:description" content="A diffusion program ran six times slower on eight GPUs. See how the compiler reduced data movement and where CUDA and PyTorch still led.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/gpu/#webpage",
+      "url": "https://faberlang.org/history/gpu/",
+      "name": "When eight GPUs were slower than one — Faber History",
+      "description": "A diffusion program ran six times slower on eight GPUs. See how the compiler reduced data movement and where CUDA and PyTorch still led.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GPU scaling",
+          "item": "https://faberlang.org/history/gpu/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 05 &nbsp;·&nbsp; Dec 6–8, 2026</p>
+    <h1>When eight GPUs were slower than one</h1>
+    <p class="doc-lede">On December 6, adding seven NVIDIA B300s made a heat simulation take six times as long. The following day, the same 119 lines of Faber ran a step in under three milliseconds on eight cards.</p>
+  </header>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>01</span>Latin origins</a>
+    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
+    <a href="/history/language/"><span>03</span>Language design</a>
+    <a href="/history/factory/"><span>04</span>The factory</a>
+    <a href="/history/gpu/" aria-current="page"><span>05</span>GPU scaling</a>
+    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+  </nav>
+
+  <article class="history-text">
+  <h2 id="neighbors">What one cell needs</h2>
+  <p>Imagine a metal plate divided into squares. Each square exchanges heat with its neighbors above, below, to the left and to the right. At the end of a step, the simulation has a second plate of updated temperatures. The next step reads that plate and writes back into the first.</p>
+  <p>The benchmark laid out 32,760 rows of 65,536 double-precision cells in a flat buffer. The two buffers occupied 34.35 GB. A vertical neighbor was 65,536 positions away and a horizontal neighbor was one position away. Those fixed distances were the clue the compiler needed.</p>
+  <figure class="history-halo">
+    <div aria-hidden="true"><span>GPU 1</span><b>Send last row ↓</b></div>
+    <div aria-hidden="true"><b>↑ Send first row</b><span>GPU 2</span></div>
+    <figcaption>At each boundary, the upper device sends its last row down and the lower device sends its first row up. Each row is 512 KiB. Seven boundaries × two rows give 7 MiB per step on eight GPUs.</figcaption>
+  </figure>
+  <p>Faber 1.31.0 kept a copy of the state on each card and synchronized the written portions. With eight GPUs the <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil">December 6 run</a> moved 14.55 TB between cards over 120 steps. Faber 1.33.0 proved that a device could own just its strip and keep an extra row on either side, called a halo. The <a href="https://github.com/faberlang/demos/tree/main/2026/12/b300-8x-nvlink-stencil-v2">December 7 run</a> moved 880.8 MB. Each GPU needed about 4.30 GB for the state.</p>
+  <h2 id="times">The cost of a step</h2>
+  <div class="table-wrap"><table class="booktabs">
+    <caption>Steady-state milliseconds per step on B300s, smaller is better</caption>
+    <thead><tr><th>GPUs</th><th>Faber 1.31</th><th>Faber 1.33</th><th>CUDA C++</th><th>PyTorch compiled</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>21.42</td><td>21.485</td><td>21.453</td><td>21.314</td></tr>
+      <tr><td>2</td><td>32.88</td><td>10.734</td><td>10.756</td><td>10.706</td></tr>
+      <tr><td>4</td><td>66.15</td><td>5.604</td><td>5.402</td><td>5.368</td></tr>
+      <tr class="highlight"><td>8</td><td>131.27</td><td>2.951</td><td>2.723</td><td>2.702</td></tr>
+    </tbody>
+  </table></div>
+  <p>The Faber columns include launch and synchronization costs, with startup removed by comparing runs of different lengths. <a href="/papers/01-single-source-gpu-scaling/">Paper 01, revision 2</a> uses GPU events around the full step loop for the <code>nvcc -O3</code> and <code>torch.compile</code> comparisons. On eight GPUs their separately recorded wall times were 2.724 and 2.706 ms.</p>
+  <p>The faster compiler scaled by 7.28× from one GPU to eight. Timing just the GPU loop gives 2.691 ms at eight, leaving 0.260 ms of additional step time. That difference changes the ranking. Both competing implementations completed the step faster.</p>
+  <p>Correctness checks sampled 21 cells around the seven partition boundaries. All matched the expected decay of a checkerboard pattern. That pattern has a blind spot. At this partition size, swapping the top and bottom neighboring rows can preserve the same parity. The checks also leave the horizontal wrap between flattened rows outside their scope.</p>
+  <h2 id="wide-area">Across two continents</h2>
+  <p>On December 8 a smaller four-step version ran on eight workers across five regions. All 21 samples matched. With one GPU per worker, 28 MiB crossed the network. An uneven arrangement of five workers with 3, 2, 1, 1 and 1 GPU partitions kept three boundaries local. The same exchange then sent 12 MiB locally and 16 MiB over the network.</p>
+  <p>The <a href="https://github.com/faberlang/proof/tree/main/papers/02-multi-node-gpu-cluster-scaling/pre-work">multi-node records</a> document connectivity and correctness. Long network delays dominated these runs, and larger particle tests hit time limits. The single-node scaling curve cannot be extrapolated from them.</p>
+  <h2 id="other-workloads">Which program ran on a Mac?</h2>
+  <p>The double-precision stencil used the CPU on Apple Silicon. A different workload, a four-bit matrix projection, ran on Metal on an M1 and scaled up to 3.85 trillion packed weights on eight B300s. Other <a href="https://github.com/faberlang/demos">public demonstrations</a> included a 204.75 GB shallow-water simulation and a 1.70 TB particle tracer. The changing sizes and arithmetic matter when comparing the hardware.</p>
+  <h2 id="try">Try a boundary condition</h2>
+  <p><a href="heat.fab" download>Download heat.fab</a> and <a href="/start/">install Faber</a>. This five-cell, single-precision illustration uses 1.45.0. The full benchmark above has its own pinned compiler and inputs.</p>
+  <figure class="specimen">
+    <pre><code><b>let</b> _ left ← heat.shift([-1]).edge&lt;via clamp&gt;()
+  <b>let</b> _ right ← heat.shift([1]).edge&lt;via clamp&gt;()
+  next ⇇ (left + heat + heat + right) * 0.25</code></pre>
+    <figcaption>One step in one dimension. The center contributes half the result and each neighbor contributes a quarter.</figcaption>
+  </figure>
+  <p>Run <code>faber run --device cpu heat.fab</code>. On Apple Silicon try <code>--device metal</code>. On a supported NVIDIA system with the driver installed, use <code>--device cuda</code>. Faber produces PTX directly and lets the driver compile it for the card, so this path does not require the CUDA Toolkit. To inspect the generated PTX without a GPU, run <code>faber emit -t ptx-text heat.fab</code>.</p>
+  <p>The initial row is <code>[8, 0, 0, 0, 0]</code>. Clamping repeats the edge value and gives <code>[6, 2, 0, 0, 0]</code>. Change both instances of <code>clamp</code> to <code>wrap</code> to join the two ends. Two units of heat now reach the last cell, giving <code>[4, 2, 0, 0, 2]</code>.</p>
+  </article>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/#gpu">← Back to the timeline</a>
+    <a href="/history/spaces/">Next · Search spaces →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/gpu · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
