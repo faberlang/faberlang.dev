@@ -162,6 +162,7 @@ class SiteGenerationTest(unittest.TestCase):
                 landing.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
             )
             self.assertEqual(landing_ld["@graph"][0]["@type"], "CollectionPage")
+            self.assertIn('href="/history/">History</a>', landing)
             self.assertIn('href="/reference/current/faber-language-reference.pdf"', landing)
             self.assertIn('download="faber-language-reference.pdf"', landing)
             self.assertIn('href="/reference/current/guide/language-overview/"', landing)

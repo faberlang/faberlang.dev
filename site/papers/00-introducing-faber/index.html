@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper 00: Introducing Faber — Faber</title>
-<meta name="description" content="Living overview of Faber: post-keyboard design, thirteen sealed locales, value and arena lifecycle, destination-owned numerics, and four-IR architecture.">
+<meta name="description" content="Faber 1.45.0 overview: sealed locales, values, destination numerics, local static facts, and host and device compiler paths.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Paper 00: Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review">
-<meta property="og:description" content="Living overview of Faber: post-keyboard design, thirteen sealed locales, value and arena lifecycle, destination-owned numerics, and four-IR architecture.">
+<meta property="og:description" content="Faber 1.45.0 overview: sealed locales, values, destination numerics, local static facts, and host and device compiler paths.">
 <meta property="og:url" content="https://faberlang.org/papers/00-introducing-faber/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Paper 00: Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review">
-<meta name="twitter:description" content="Living overview of Faber: post-keyboard design, thirteen sealed locales, value and arena lifecycle, destination-owned numerics, and four-IR architecture.">
+<meta name="twitter:description" content="Faber 1.45.0 overview: sealed locales, values, destination numerics, local static facts, and host and device compiler paths.">
 <meta name="citation_title" content="Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review">
 <meta name="citation_author" content="Ian Zepp">
-<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_publication_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Faber Language Project">
 <meta name="citation_technical_report_number" content="Faber Technical Paper 00">
 <meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">
@@ -42,10 +42,11 @@
       "@id": "https://faberlang.org/papers/00-introducing-faber/#article",
       "headline": "Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review",
       "name": "Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review",
-      "description": "Living overview of Faber: post-keyboard design, thirteen sealed locales, value and arena lifecycle, destination-owned numerics, local static facts, and four-IR architecture.",
+      "description": "Faber 1.45.0 overview: sealed locales, values, destination numerics, local static facts, and host and device compiler paths.",
       "url": "https://faberlang.org/papers/00-introducing-faber/",
       "identifier": "Faber Technical Paper 00",
       "datePublished": "2026-12-01",
+      "dateModified": "2026-12-31",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "author": {
@@ -91,7 +92,7 @@
       "@type": "VideoObject",
       "@id": "https://faberlang.org/papers/00-introducing-faber/#video",
       "name": "Introducing Faber: A Post-Keyboard Programming Language (Paper 00 Overview)",
-      "description": "1080p visual walkthrough of Paper 00 — post-keyboard syntax, thirteen sealed locales, destination-owned numerics, four-IR compilation across CPU, Metal, and PTX, and install paths.",
+      "description": "Historical overview recorded for Paper 00 Rev. 2 and Faber 1.33.0: syntax, locales, numerics, and compiler paths.",
       "thumbnailUrl": "https://faberlang.org/papers/00-introducing-faber/reel-poster.png",
       "contentUrl": "https://faberlang.org/papers/00-introducing-faber/reel.mp4",
       "embedUrl": "https://faberlang.org/papers/00-introducing-faber/",
@@ -127,6 +128,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/" aria-current="page">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -186,10 +188,10 @@
     <div class="paper-hero-meta">
       <span class="paper-hero-id">Faber Technical Paper 00</span>
       <span class="badge badge-living">Living</span>
-      <span>Rev 2 · faber 1.33.0</span>
+      <span>Rev 3 · faber 1.45.0</span>
     </div>
     <h1>Introducing Faber: A Post-Keyboard Language for Automated Authorship and Human Review</h1>
-    <p class="paper-byline">Ian Zepp · Faber Language Project · December 2026</p>
+    <p class="paper-byline">Ian Zepp · Faber Language Project · Revised 31 December 2026</p>
     <div class="paper-actions">
       <a class="btn-primary" href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">Read PDF ↗</a>
       <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/00-introducing-faber">LaTeX &amp; source</a>
@@ -201,9 +203,8 @@
       <div class="paper-abstract-col">
         <h2 class="sec-h" id="abstract-h">Abstract</h2>
         <div class="paper-abstract-body">
-          <p>Most programming languages carry an invisible design constraint inherited from the twentieth century: every token had to be typed comfortably by a human on a 7-bit ASCII keyboard. That single constraint forced a handful of punctuation characters (<code>=</code>, <code>-</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>_</code>, <code>?</code>, <code>:</code>) and whitespace rules to bear heavily overloaded, context-dependent meanings. When large language models (LLMs) and automated agents write a growing share of source code while humans serve as readers and reviewers, that historical constraint disappears. This paper introduces <strong>Faber</strong>, an experimental native-and-kernel-first programming language built around one core principle: <em>an LLM writes the code, and a human reads it</em>.</p>
-          <p>Freed from keyboard entry limits, Faber optimizes simultaneously for mechanical consistency and no context-dependent tokenization for the automated author, and for clean, local, convention-grounded legibility for the human reader. We present how this single principle shapes Faber's surface grammar and sealed multi-locale code surfaces, its value and host memory lifecycle, its destination-owned numeric model, its local static facts and compile-time policy generics without SMT solvers, and its four-IR compilation architecture (<code>HIR</code>, <code>AIR</code>, <code>MIR</code>, <code>KIR</code>) across native host and GPU execution.</p>
-          <p>The compiler, standard library, compile-time autodiff, GPU code generators, and device runtime are public in <code>faberlang/faber</code> under a dual <code>MIT OR Apache-2.0</code> license. As <strong>Paper 00</strong>, this document serves as a living conceptual overview; exhaustive syntax lives in the language guide and EBNF specification, while deep subsystem studies and pinned empirical evaluations live in numbered companion reports.</p>
+          <p>What should a reader be able to infer from a few lines of generated code? Faber explores this question through a language designed for automated authorship and human review. Calls identify arguments that may be mutated or moved. Numeric destinations specify how to handle values outside their range. A kernel identifies the coordinates on which separate workers operate.</p>
+          <p>We introduce these choices through eight programs in Faber 1.45.0. Two express the same heat-diffusion step in English and Simplified Chinese. Their source vocabulary differs, while the stencil, boundary condition and computed output agree. A second group of examples examines what the compiler can infer from local bounds, type declarations and finite domains. We describe the compilation paths that carry these distinctions into host and device code. The examples establish behavior on concrete inputs. Whether the notation improves human review or automated authorship remains an empirical question.</p>
         </div>
       </div>
 
@@ -212,9 +213,9 @@
         <table class="kv-table">
           <tbody>
             <tr><th>Series</th><td>Paper 00</td></tr>
-            <tr><th>Status</th><td><span class="badge badge-living">Living</span></td></tr>
-            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
-            <tr><th>Date</th><td>December 2026</td></tr>
+            <tr><th>Status</th><td><span class="badge badge-living">Living</span> · Rev 3</td></tr>
+            <tr><th>Compiler</th><td>faber 1.45.0</td></tr>
+            <tr><th>Revised</th><td>31 December 2026</td></tr>
             <tr><th>Author</th><td>Ian Zepp</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf">Paper 00 PDF ↗</a></td></tr>
             <tr><th>Brief</th><td><a href="/papers/00-introducing-faber/brief.pdf">4-page brief PDF ↗</a></td></tr>
@@ -222,7 +223,7 @@
           </tbody>
         </table>
         <a class="paper-preview" href="https://faberlang.github.io/proof/papers/00-introducing-faber.pdf" aria-label="Open Paper 00 PDF">
-          <img src="/assets/papers/00-introducing-faber-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 00: Introducing Faber (PDF)">
+          <img src="/assets/papers/00-introducing-faber-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 00, Rev. 3: Introducing Faber (PDF)">
           <span class="paper-preview-cap">
             <span>Page 1 preview</span>
             <span class="paper-preview-cta">Open PDF ↗</span>
@@ -237,7 +238,7 @@
       <div class="paper-brief-copy">
         <span class="paper-brief-kicker">4-page technical brief · PDF</span>
         <p class="paper-brief-title">View the Technical Brief overview</p>
-        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 00: four-IR pipeline, verified English &amp; Chinese <code>.fab</code> listings, and the Paper 00–11 roadmap.</p>
+        <p class="paper-brief-desc">Four-page summary of Rev. 3: finite spaces, typed routes, destination numerics, local facts, and compiler paths.</p>
       </div>
       <a class="btn-secondary paper-brief-cta" href="/papers/00-introducing-faber/brief.pdf">Open brief PDF ↗</a>
     </div>
@@ -254,15 +255,15 @@
         <li data-sec="03">Types, Values, Conversations, and Control Flow</li>
         <li data-sec="04">Destination-Owned Numerics</li>
         <li data-sec="05">Maximizing Static Facts: Policy Generics, Verification, and Structured Parallelism</li>
-        <li data-sec="06">Compiler and Ecosystem Architecture</li>
+        <li data-sec="06">Compiler Architecture</li>
         <li data-sec="07">Relationship to Existing Languages</li>
-        <li data-sec="08">Current Status, Boundaries, and Companion Papers</li>
+        <li data-sec="08">Status, Boundaries, and Companion Papers</li>
     </ol>
   </section>
 
   <section class="sec" aria-labelledby="overview-video-h">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="overview-video-h">Overview Video</h2>
+      <h2 class="sec-h" id="overview-video-h">Historical Overview Video</h2>
       <a class="sec-meta" href="/papers/00-introducing-faber/reel.mp4">Open MP4 →</a>
     </div>
     <figure class="paper-reel">
@@ -283,7 +284,7 @@
         </video>
       </div>
       <figcaption class="paper-reel-cap">
-        1080p visual walkthrough of Paper 00 — motivation, sealed-locale syntax, destination-owned numerics, compiler pipeline, and install paths.
+        Historical overview recorded for Paper 00 Rev. 2 and Faber 1.33.0: motivation, locale syntax, numerics, and compiler paths.
       </figcaption>
     </figure>
   </section>
@@ -301,7 +302,7 @@
   number      = {Faber Technical Paper 00},
   year        = {2026},
   month       = {dec},
-  note        = {Rev 2, verified on faber 1.33.0},
+  note        = {Rev 3, verified on faber 1.45.0, revised 31 December 2026},
   url         = {https://faberlang.org/papers/00-introducing-faber/}
 }">Copy</button>
         </div>
@@ -313,7 +314,7 @@
   number      = {Faber Technical Paper 00},
   year        = {2026},
   month       = {dec},
-  note        = {Rev 2, verified on faber 1.33.0},
+  note        = {Rev 3, verified on faber 1.45.0, revised 31 December 2026},
   url         = {https://faberlang.org/papers/00-introducing-faber/}
 }</code></pre>
     </div>

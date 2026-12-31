@@ -1,0 +1,15 @@
+import from "faber:console"
+
+@ public
+kernel diffuse<size N>(tensor<f32, [N]> heat, mut tensor<f32, [N]> next) → void {
+    let _ left ← heat.shift([-1]).edge<via clamp>()
+    let _ right ← heat.shift([1]).edge<via clamp>()
+    next ⇇ (left + heat + heat + right) * 0.25
+}
+
+main {
+    let tensor<f32, [5]> start ↤ [8.0, 0.0, 0.0, 0.0, 0.0]
+    mut tensor<f32, [5]> result ← empty
+    diffuse(start, mut result)
+    console.out ⇇ "§\n"(result.flatten())
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the compiler was built — Faber History</title>
+<meta name="description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/factory/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How the compiler was built — Faber History">
+<meta property="og:description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<meta property="og:url" content="https://faberlang.org/history/factory/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="How the compiler was built — Faber History">
+<meta name="twitter:description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/factory/#webpage",
+      "url": "https://faberlang.org/history/factory/",
+      "name": "How the compiler was built — Faber History",
+      "description": "Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The factory",
+          "item": "https://faberlang.org/history/factory/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 04 &nbsp;·&nbsp; May – Dec 2026</p>
+    <h1>How the compiler was built</h1>
+    <p class="doc-lede">Coding agents were part of Faber from the first evening. What changed during the year was how much work could proceed between a human decision and a tested change.</p>
+  </header>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>01</span>Latin origins</a>
+    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
+    <a href="/history/language/"><span>03</span>Language design</a>
+    <a href="/history/factory/" aria-current="page"><span>04</span>The factory</a>
+    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
+    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+  </nav>
+
+  <article class="history-text">
+  <h2 id="plan">The first question was who decided</h2>
+  <p>Faber’s development involved two experiments with coding agents. One asked whether a model could learn to write Faber. The other asked how far agents could take responsibility for building its compiler. They called for different evidence.</p>
+  <p>By May, the project was using written campaigns for work such as separating the command line from the compiler. The process became known as the factory. A campaign put changes in dependency order. Each goal named the behavior that had to hold, the evidence of a problem and the decisions still open. A separate delivery document narrowed the work to files, tests and a stopping point.</p>
+  <p>The distinction mattered when two plausible solutions had different consequences for the language. In July, one planning pass favored recording operations at runtime to calculate derivatives. Zepp chose compiler-generated backward computations that could be inspected ahead of execution. That decision changed the order of the next pieces of work.</p>
+  <h2 id="review">The tests that would pass without running</h2>
+  <p>On July 21, a compiler planning exercise sent thirteen goals through four independent reviews against the source. Two goals had blocking errors. One proposed adding a lowering path that was already present. Another assumed there was no plan for WebAssembly host support. A nine-stage plan already existed.</p>
+  <p>After those corrections, four implementation briefs looked ready. A further review checked each named test, source location and dependency. One brief pointed to a test in the wrong compiler package. Another named two tests that did not exist. A command filtering tests by name could exit successfully with zero matches.</p>
+  <p>The earlier commit announcing completion had left the work queue with zero entries marked ready. The auditors reported their findings, the authors corrected the briefs and only then did the queue show four ready assignments. The interval from the first planning commit to that point was 79 minutes. These timestamps measure a sequence of repository events. They do not measure labor hours.</p>
+  <h2 id="automation">From documents to pull requests</h2>
+  <p>On November 6 the project retired the document queue in favor of centrally tracked tasks. By November 22 a labeled issue could start an agent that created a branch, made a change, ran checks and opened a pull request. A separate review agent could flag findings that blocked a merge. Work that ran out of time could resume from a saved change.</p>
+  <p>Only 34 pull requests appear in the predecessor compiler repository’s records before November 22. Over the next 24 calendar days, 9,535 opened and 8,608 merged. November 29 saw the most openings, 947. The next day saw the most merges, 856.</p>
+  <figure class="history-volume">
+    <div class="volume-key"><strong>Daily pull requests</strong><span>Opened</span><span>Merged</span></div>
+    <div class="volume-bars" aria-hidden="true">
+      <span title="2026-11-22 · 280 opened, 244 merged"><i style="height:28%"></i><i style="height:24.4%"></i></span>
+      <span title="2026-11-23 · 267 opened, 249 merged"><i style="height:26.7%"></i><i style="height:24.9%"></i></span>
+      <span title="2026-11-24 · 493 opened, 465 merged"><i style="height:49.3%"></i><i style="height:46.5%"></i></span>
+      <span title="2026-11-25 · 265 opened, 244 merged"><i style="height:26.5%"></i><i style="height:24.4%"></i></span>
+      <span title="2026-11-26 · 62 opened, 61 merged"><i style="height:6.2%"></i><i style="height:6.1%"></i></span>
+      <span title="2026-11-27 · 121 opened, 99 merged"><i style="height:12.1%"></i><i style="height:9.9%"></i></span>
+      <span title="2026-11-28 · 640 opened, 538 merged"><i style="height:64%"></i><i style="height:53.8%"></i></span>
+      <span title="2026-11-29 · 947 opened, 811 merged"><i style="height:94.7%"></i><i style="height:81.1%"></i></span>
+      <span title="2026-11-30 · 916 opened, 856 merged"><i style="height:91.6%"></i><i style="height:85.6%"></i></span>
+      <span title="2026-12-01 · 773 opened, 735 merged"><i style="height:77.3%"></i><i style="height:73.5%"></i></span>
+      <span title="2026-12-02 · 487 opened, 442 merged"><i style="height:48.7%"></i><i style="height:44.2%"></i></span>
+      <span title="2026-12-03 · 679 opened, 644 merged"><i style="height:67.9%"></i><i style="height:64.4%"></i></span>
+      <span title="2026-12-04 · 348 opened, 307 merged"><i style="height:34.8%"></i><i style="height:30.7%"></i></span>
+      <span title="2026-12-05 · 691 opened, 555 merged"><i style="height:69.1%"></i><i style="height:55.5%"></i></span>
+      <span title="2026-12-06 · 490 opened, 416 merged"><i style="height:49%"></i><i style="height:41.6%"></i></span>
+      <span title="2026-12-07 · 288 opened, 242 merged"><i style="height:28.8%"></i><i style="height:24.2%"></i></span>
+      <span title="2026-12-08 · 59 opened, 57 merged"><i style="height:5.9%"></i><i style="height:5.7%"></i></span>
+      <span title="2026-12-09 · 43 opened, 44 merged"><i style="height:4.3%"></i><i style="height:4.4%"></i></span>
+      <span title="2026-12-10 · 223 opened, 206 merged"><i style="height:22.3%"></i><i style="height:20.6%"></i></span>
+      <span title="2026-12-11 · 270 opened, 257 merged"><i style="height:27%"></i><i style="height:25.7%"></i></span>
+      <span title="2026-12-12 · 436 opened, 419 merged"><i style="height:43.6%"></i><i style="height:41.9%"></i></span>
+      <span title="2026-12-13 · 430 opened, 409 merged"><i style="height:43%"></i><i style="height:40.9%"></i></span>
+      <span title="2026-12-14 · 326 opened, 305 merged"><i style="height:32.6%"></i><i style="height:30.5%"></i></span>
+      <span title="2026-12-15 · 1 opened, 3 merged"><i style="height:0.1%"></i><i style="height:0.3%"></i></span>
+    </div>
+    <div class="volume-dates"><span>Nov 22</span><span>Nov 30</span><span>Dec 8</span><span>Dec 15</span></div>
+    <figcaption>November 22 to December 15, 2026, UTC. The last day ends with the repository transition. <a href="daily.csv" download>Download daily totals (CSV)</a>.</figcaption>
+  </figure>
+  <p>Of the requests opened during that period, 8,195 came from branches reserved for automated agents. A branch name identifies a workflow. It cannot distinguish a change that ran unattended from one that needed extensive human help.</p>
+  <p>The counts come from the project’s archived pull request records. Each opening and merge counts on its own date. A change could open on one day and merge the next. Across the full record, 9,569 opened, 8,641 merged and 928 closed without merging. The <a href="https://github.com/faberlang/faber">standalone public compiler repository</a> starts a new history in December.</p>
+  <p>One pull request could repair a test, revise a plan or implement one part of a feature. These totals cannot tell us the number of features, how often a person intervened or whether the compiler got better. For that, the project needed programs with answers it could check.</p>
+  <h2 id="trials">Could an agent learn Faber offline?</h2>
+  <p>The first learnability experiments date to January. In December, <a href="/papers/11-binary-is-the-documentation/">Paper 11</a> put agents in isolated environments with the Faber 1.33.0 binary. An agent could ask for examples, look up a diagnostic or open a built-in guide. It could not search the web. Hidden checks judged the attempted solutions.</p>
+  <p>In the first 250 trials, nine of 25 models passed all ten tasks. Across all models, 163 attempts passed. A second experiment reused 25 of those trials and added 75 more, giving 325 distinct trials in total.</p>
+  <div class="table-wrap"><table class="booktabs">
+    <caption>Two conditions in the matched study of five models and five tasks</caption>
+    <thead><tr><th>Available help</th><th>Passed</th><th>Median turns</th><th>Median time</th></tr></thead>
+    <tbody><tr><td>Full CLI help</td><td>23/25</td><td>30</td><td>124 s</td></tr>
+      <tr><td>Diagnostics only</td><td>18/25</td><td>57</td><td>247 s</td></tr></tbody>
+  </table></div>
+  <p>The matched study used selected models and the full-help trials ran earlier than the other conditions. It shows how much work these agents spent finding their way around Faber. It leaves open whether another language would be easier for them to learn or for a human to review.</p>
+  </article>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/#factory">← Back to the timeline</a>
+    <a href="/history/gpu/">Next · GPU scaling →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/factory · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language Overview — Faber</title>
-<meta name="description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta name="description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Language Overview — Faber">
-<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <meta property="og:url" content="https://faberlang.org/language/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Language Overview — Faber">
-<meta name="twitter:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta name="twitter:description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/language/#webpage",
       "url": "https://faberlang.org/language/",
       "name": "Language Overview — Faber",
-      "description": "Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.",
+      "description": "Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -85,6 +85,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -141,7 +142,7 @@
 
   <section class="doc-head">
     <p class="doc-kicker">Language overview, architecture &amp; interop</p>
-    <h1>Type-first syntax, four purpose-built IRs &amp; host interop.</h1>
+    <h1>Type-first syntax, five purpose-built IRs &amp; host interop.</h1>
     <p class="doc-lede">
       Faber is a statically typed systems and GPU language defined by one formal EBNF grammar. Every file
       lowers through one canonical AST, so teams can read and write identical code in fourteen languages, execute
@@ -181,7 +182,7 @@
         <table class="kv-table">
           <tbody>
             <tr><th>Grammar</th><td>Single formal EBNF grammar</td></tr>
-            <tr><th>IR spine</th><td>HIR · AIR · MIR · KIR (canonical S-expr)</td></tr>
+            <tr><th>Compiler IRs</th><td>HIR · AIR · MIR · LIR · KIR</td></tr>
             <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT (macOS arm64 · Linux x64 · Windows x64)</td></tr>
             <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×) · AMD (in progress)</td></tr>
             <tr><th>Host emitters</th><td>Rust · C · Go · TS · Swift · Py · WASM + 13 pure-Faber</td></tr>
@@ -194,11 +195,11 @@
       </div>
     </div>
 
-    <!-- Figure 1: Four-IR & Multi-Hardware Topology -->
+    <!-- Figure 1: Representations and targets -->
     <figure class="figure" style="margin-top:8px;">
       <p class="sec-sub">Single-source compilation topology</p>
       <div class="figure-frame">
-        <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Single .fab source lowering through HIR, AIR, MIR, and KIR to native CPU, Apple Metal, 8x NVIDIA B300, and host packages">
+        <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Compilation paths through HIR, AIR, MIR, LIR and KIR for native CPU, device and source targets">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--faint)"/>
@@ -209,29 +210,31 @@
           <text x="109" y="62" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Single .fab Source</text>
           <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">14 reader languages</text>
           <text x="109" y="106" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">en · zh-Hans · es · ar · la…</text>
-          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">346-rule EBNF grammar</text>
+          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">368 grammar productions</text>
 
           <line x1="212" y1="88" x2="254" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
 
-          <!-- Box 2: Four-IR Spine -->
+          <!-- Box 2: Compiler representations -->
           <rect x="260" y="12" width="380" height="152" rx="4" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1.2"/>
-          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Faber Four-IR Compiler</text>
+          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Faber compiler representations</text>
 
           <rect x="278" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
           <text x="360" y="67" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">HIR</text>
-          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Canonical AST · host codegen</text>
+          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Types · source structure</text>
 
           <rect x="458" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.1"/>
           <text x="540" y="67" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">AIR</text>
-          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Shaped tensors · compile AD</text>
+          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Automatic differentiation</text>
 
-          <rect x="278" y="104" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
-          <text x="360" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
-          <text x="360" y="139" text-anchor="middle" fill="var(--faint)" font-size="10.5">Checked IR · Cranelift · WASM</text>
-
-          <rect x="458" y="104" width="164" height="44" rx="3" fill="var(--tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="540" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
-          <text x="540" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Metal MSL · PTX · AMD (WIP)</text>
+          <rect x="278" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="333" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
+          <text x="333" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Control flow</text>
+          <rect x="395" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="450" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">LIR</text>
+          <text x="450" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Native CPU</text>
+          <rect x="512" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="567" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
+          <text x="567" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Device kernels</text>
 
           <line x1="640" y1="88" x2="682" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
 
@@ -246,8 +249,9 @@
         </svg>
       </div>
       <figcaption>
-        <strong>Figure 1.</strong> Compilation path from any reader language through HIR, AIR, MIR, and KIR to
-        Apple Metal, NVIDIA PTX, native Cranelift executables, WebAssembly, or host-language modules.
+        <strong>Figure 1.</strong> The compiler preserves typed source structure in HIR. Differentiation uses AIR.
+        MIR supplies control flow to LIR for native CPU code and to KIR for device kernels.
+        <a href="/papers/05-four-purpose-built-irs/">Paper 05</a> traces each path.
       </figcaption>
     </figure>
   </section>
@@ -522,7 +526,7 @@ $L__BB2:
         <tbody>
           <tr class="highlight">
             <td class="td-mono"><strong>Cranelift native</strong></td>
-            <td class="td-mono td-accent">MIR</td>
+            <td class="td-mono td-accent">MIR → LIR</td>
             <td class="td-mono">faber build / run</td>
             <td class="td-muted">Default native executable and instant in-memory JIT (<code>clif-jit</code>, <code>fsh</code>).</td>
           </tr>
@@ -536,7 +540,7 @@ $L__BB2:
             <td class="td-mono"><strong>WebAssembly</strong></td>
             <td class="td-mono td-teal">MIR</td>
             <td class="td-mono">faber build -t wasm</td>
-            <td class="td-muted">Direct WAT / <code>.wasm</code> emission for browser and edge runtimes.</td>
+            <td class="td-muted">Requires a compatible emitter. The 1.45.0 build tested in Paper 05 reported a schema mismatch.</td>
           </tr>
           <tr>
             <td class="td-mono"><strong>Rust</strong></td>
