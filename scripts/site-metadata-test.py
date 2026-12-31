@@ -64,6 +64,20 @@ class SiteMetadataTest(unittest.TestCase):
         self.assertTrue(any("MIT" in item for item in licenses))
         self.assertTrue(any("Apache-2.0" in item for item in licenses))
 
+    def test_paper00_proof_source_note_near_actions(self) -> None:
+        text = (SITE / "papers" / "00-introducing-faber" / "index.html").read_text(encoding="utf-8")
+        actions_end = text.index('class="paper-actions"')
+        note = re.search(r'<p class="paper-source-note">(.*?)</p>', text, re.S)
+        self.assertIsNotNone(note, "Paper 00 must carry a source note near its PDF/LaTeX actions")
+        self.assertGreater(note.start(), actions_end)
+        # The note must sit in the hero, before the abstract section.
+        self.assertLess(note.start(), text.index('aria-labelledby="abstract-h"'))
+        note_text = html.unescape(re.sub(r"<[^>]+>", "", note.group(1)))
+        self.assertIn("typeset PDF and LaTeX", note_text)
+        self.assertIn("faberlang/proof", note_text)
+        self.assertIn("may still describe an earlier open-core model", note_text)
+        self.assertIn("until the paper is revised", note_text)
+
     def test_security_txt_present(self) -> None:
         body = (SITE / ".well-known" / "security.txt").read_text(encoding="utf-8")
         self.assertIn("mailto:faber@faberlang.org", body)
