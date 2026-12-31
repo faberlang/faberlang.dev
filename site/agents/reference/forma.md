@@ -14,9 +14,9 @@ Captured backtick templates for bound payloads.
 
 Applying a template to arguments can mean two different things. A string
 literal, `"n=§"(3)`, *renders*: it substitutes the arguments and
-yields a `string`. A backtick template, ``where id = §`(id)`,
+yields a `string`. A backtick template, `` `where id = §`(id) ``,
 *captures*: it keeps the template and its arguments apart as a pair
-⟨ τ, (v_1, …, v_n) ⟩ of the built-in `forma` type,
+$`\langle \tau, (v_1, \dots, v_n) \rangle`$ of the built-in `forma` type,
 and never builds the joined text. The pair has two fields,
 `template`, which still contains the `§` holes, and
 `params`, the list of bound values. That separation is the point: a
@@ -27,29 +27,29 @@ just static text.
 
 ## Recommended Patterns
 
-  - Use a backtick template for text that a downstream consumer will bind,
-        such as a query, and pass the `forma` on.
-  - Read the pieces with `q.template` and `q.params`.
-  - Use an ordinary `"..."` template whenever you want the finished
-        string.
+- Use a backtick template for text that a downstream consumer will bind,
+  such as a query, and pass the `forma` on.
+- Read the pieces with `q.template` and `q.params`.
+- Use an ordinary `"..."` template whenever you want the finished
+  string.
 
 ## Common Mistakes
 
-  - **Expecting rendered text (`E0900`):**
-        `let string q ← `where id = §`(id)` is refused; the result is a
-        `forma`, not a `string`.
-  - **Miscounting arguments (`E0756`):** the hole count and the
-        argument count must agree.
-  - **Reading a field that is not there (`E0548`):**
-        `forma` has `template` and `params` only;
-        `q.args` is unknown.
-  - **Using an unknown or unfilled label (`E0776`,
-        `E0769`):** a labeled actual must match a named hole.
+- **Expecting rendered text (`E0900`):**
+  `` let string q ← `where id = §`(id) `` is refused; the result is a
+  `forma`, not a `string`.
+- **Miscounting arguments (`E0756`):** the hole count and the
+  argument count must agree.
+- **Reading a field that is not there (`E0548`):**
+  `forma` has `template` and `params` only;
+  `q.args` is unknown.
+- **Using an unknown or unfilled label (`E0776`,
+  `E0769`):** a labeled actual must match a named hole.
 
 ## Grammar
 
 ```ebnf
-literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | 'pass' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example

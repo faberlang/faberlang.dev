@@ -21,7 +21,7 @@ faber init hello
 ```
 
 `faber init` creates `faber.toml`, a starter `src/main.fab` (using
-`norma:console`), and a starter `src/main.proba` test file. Replace
+`faber:console`), and a starter `src/main.proba` test file. Replace
 `src/main.fab` with this English-spelling program:
 
 ```faber locale=en
@@ -50,7 +50,7 @@ and prints `Hello, world!`. When a check fails, read the diagnostic code first.
 Codes are stable search handles (`E####`, `W####`, `I####`):
 `faber explain <CODE>` prints the entry.
 
-One file uses one reader locale (thirteen locales are supported; untagged files
+One file uses one reader locale (fourteen locales are supported; untagged files
 default to `en`). See https://faberlang.org/agents/locales.md before writing
 any other.
 
@@ -94,7 +94,7 @@ in `faber.toml`), where `<DIR>` is the parent directory containing `<lib>/src`.
 |---|---|
 | `faber check .` | Type-check. Exits 0 on the starter package. |
 | `faber run .` | Compile and run on Cranelift JIT (`clif-jit`). Prints `Hello, world!`. |
-| `faber build . -t clif` | Build a native binary via Cranelift (also `-t rust`, `-t c`, `-t go`, `-t ts`, `-t wasm`). |
+| `faber build . -t clif` | Build a native binary via Cranelift. Use `faber targets` to inspect other available targets. |
 | `faber test .` | Run test suites on Cranelift JIT (`src/*.proba` and `+++ faber test` sections). |
 | `faber format .` | Report files that would change; `--write` applies. |
 | `faber explain E0877` | Explain a diagnostic (`--json` for machine output). |

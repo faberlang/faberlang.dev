@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language Overview — Faber</title>
-<meta name="description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta name="description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Language Overview — Faber">
-<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta property="og:description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <meta property="og:url" content="https://faberlang.org/language/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Language Overview — Faber">
-<meta name="twitter:description" content="Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
+<meta name="twitter:description" content="Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/language/#webpage",
       "url": "https://faberlang.org/language/",
       "name": "Language Overview — Faber",
-      "description": "Faber language overview: single-source CPU and GPU compilation across four IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.",
+      "description": "Faber language overview: single-source CPU and GPU compilation with five IRs, type-first syntax, math glyphs, destination-owned numerics, and 14 locales.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -85,6 +85,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -141,12 +142,11 @@
 
   <section class="doc-head">
     <p class="doc-kicker">Language overview, architecture &amp; interop</p>
-    <h1>Type-first syntax, four purpose-built IRs &amp; host interop.</h1>
+    <h1>Type-first syntax, five purpose-built IRs &amp; host interop.</h1>
     <p class="doc-lede">
       Faber is a statically typed systems and GPU language defined by one formal EBNF grammar. Every file
       lowers through one canonical AST, so teams can read and write identical code in fourteen languages, execute
-      natively via Cranelift, Apple Metal, or NVIDIA PTX, or emit Rust, C, Go, TypeScript, Swift, Python, and
-      WebAssembly packages.
+      natively via Cranelift or supported GPU runtimes, or emit host-language packages.
     </p>
   </section>
 
@@ -158,21 +158,20 @@
         <p class="prose" style="margin-top:12px;">
           Portable GPU code usually splits across separate languages, host build systems, and distributed
           communication libraries. Faber keeps numerical code separate from device layout: the same
-          <code>.fab</code> file runs locally on CPU or Apple Metal and partitions across an 8-GPU NVIDIA node
-          with <code>--device cuda --partitions 8</code>.
+          <code>.fab</code> file can run on CPU or a supported GPU. For partitioned execution,
+          <code>--partitions 8</code> requests eight virtual partitions on the selected device.
         </p>
         <p class="prose">
-          The compiler targets both agent authoring and human review. A formal EBNF grammar keeps parsing
-          regular, explicit numeric conversions avoid C integer undefined behavior, and the installed CLI bundles
-          its own guides, 60 standard-library module docs, error explanations, built-in LSP/MCP servers, and
-          runnable corpus examples for offline lookup.
+          The compiler checks tensor shapes, numeric conversions, error handling and access to mutable
+          arguments. The CLI includes a grammar, library documentation, runnable examples, a language
+          server and an MCP server for offline use.
         </p>
         <p class="prose">
           Syntax uses mathematical symbols (<code>←</code>, <code>→</code>, <code>⇥</code>, <code>≡</code>,
-          <code>⊥</code>, <code>§</code>) with no ASCII operator aliases. The assumption is direct: coding agents
+          <code>⊥</code>, <code>§</code>) alongside word and arithmetic operators. The assumption is direct: coding agents
           write the source and humans read the diffs, with <code>faber explain &lt;glyph&gt;</code> documenting every
           sign. Fourteen reader languages share one canonical AST (<a href="/examples/">explore localized examples</a>), and
-          optional backends emit Rust, C, Go, TypeScript, Swift, Python, or WebAssembly.
+          optional backends emit Rust, C, Go, TypeScript, Swift, and Python; other targets require compatible emitters.
         </p>
       </div>
 
@@ -181,12 +180,12 @@
         <table class="kv-table">
           <tbody>
             <tr><th>Grammar</th><td>Single formal EBNF grammar</td></tr>
-            <tr><th>IR spine</th><td>HIR · AIR · MIR · KIR (canonical S-expr)</td></tr>
+            <tr><th>Compiler IRs</th><td>HIR · AIR · MIR · LIR · KIR</td></tr>
             <tr><th>Host runtime</th><td>Cranelift JIT &amp; AOT (macOS arm64 · Linux x64 · Windows x64)</td></tr>
             <tr><th>GPU backends</th><td>Metal MSL · PTX (1×–8×) · AMD (in progress)</td></tr>
-            <tr><th>Host emitters</th><td>Rust · C · Go · TS · Swift · Py · WASM + 13 pure-Faber</td></tr>
+            <tr><th>Host emitters</th><td>Rust · C · Go · TS · Swift · Python · additional plugins</td></tr>
             <tr><th>Locales</th><td>14 bundled reader languages (<a href="/examples/">/examples/</a>)</td></tr>
-            <tr><th>Stdlib &amp; IDE</th><td>60 Norma modules · built-in <code>faber lsp</code> &amp; MCP</td></tr>
+            <tr><th>Stdlib &amp; IDE</th><td>Norma modules · built-in <code>faber lsp</code> &amp; MCP</td></tr>
             <tr><th>License</th><td>MIT OR Apache-2.0 (<a href="/about/">details</a>)</td></tr>
             <tr><th>Install</th><td><a href="/start/">Get Started</a> · <a href="/releases/">Releases</a></td></tr>
           </tbody>
@@ -194,11 +193,11 @@
       </div>
     </div>
 
-    <!-- Figure 1: Four-IR & Multi-Hardware Topology -->
+    <!-- Figure 1: Representations and targets -->
     <figure class="figure" style="margin-top:8px;">
       <p class="sec-sub">Single-source compilation topology</p>
       <div class="figure-frame">
-        <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Single .fab source lowering through HIR, AIR, MIR, and KIR to native CPU, Apple Metal, 8x NVIDIA B300, and host packages">
+        <svg viewBox="0 0 900 176" width="100%" role="img" aria-label="Compilation paths through HIR, AIR, MIR, LIR and KIR for native CPU, device and source targets">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--faint)"/>
@@ -209,29 +208,31 @@
           <text x="109" y="62" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650">Single .fab Source</text>
           <text x="109" y="86" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11.5">14 reader languages</text>
           <text x="109" y="106" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11">en · zh-Hans · es · ar · la…</text>
-          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">346-rule EBNF grammar</text>
+          <text x="109" y="126" text-anchor="middle" fill="var(--faint)" font-size="11">formal grammar</text>
 
           <line x1="212" y1="88" x2="254" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
 
-          <!-- Box 2: Four-IR Spine -->
+          <!-- Box 2: Compiler representations -->
           <rect x="260" y="12" width="380" height="152" rx="4" fill="var(--bg)" stroke="var(--rule-mid)" stroke-width="1.2"/>
-          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Faber Four-IR Compiler</text>
+          <text x="450" y="34" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650">Faber compiler representations</text>
 
           <rect x="278" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
           <text x="360" y="67" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">HIR</text>
-          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Canonical AST · host codegen</text>
+          <text x="360" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Types · source structure</text>
 
           <rect x="458" y="48" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--teal)" stroke-width="1.1"/>
           <text x="540" y="67" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">AIR</text>
-          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Shaped tensors · compile AD</text>
+          <text x="540" y="83" text-anchor="middle" fill="var(--faint)" font-size="10.5">Automatic differentiation</text>
 
-          <rect x="278" y="104" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
-          <text x="360" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
-          <text x="360" y="139" text-anchor="middle" fill="var(--faint)" font-size="10.5">Checked IR · Cranelift · WASM</text>
-
-          <rect x="458" y="104" width="164" height="44" rx="3" fill="var(--tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="540" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
-          <text x="540" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Metal MSL · PTX · AMD (WIP)</text>
+          <rect x="278" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="333" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">MIR</text>
+          <text x="333" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Control flow</text>
+          <rect x="395" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="450" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">LIR</text>
+          <text x="450" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Native CPU</text>
+          <rect x="512" y="104" width="110" height="44" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.1"/>
+          <text x="567" y="123" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="600">KIR</text>
+          <text x="567" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">Device kernels</text>
 
           <line x1="640" y1="88" x2="682" y2="88" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arr)"/>
 
@@ -246,8 +247,9 @@
         </svg>
       </div>
       <figcaption>
-        <strong>Figure 1.</strong> Compilation path from any reader language through HIR, AIR, MIR, and KIR to
-        Apple Metal, NVIDIA PTX, native Cranelift executables, WebAssembly, or host-language modules.
+        <strong>Figure 1.</strong> The compiler preserves typed source structure in HIR. Differentiation uses AIR.
+        MIR supplies control flow to LIR for native CPU code and to KIR for device kernels.
+        <a href="/papers/05-four-purpose-built-irs/">Paper 05</a> traces each path.
       </figcaption>
     </figure>
   </section>
@@ -307,8 +309,8 @@
     </div>
     <p class="prose">
       Below is a complete, runnable program (<code>faber run --device cpu</code> prints <code>[0.0, 0.5, 5.0, 0.0]</code>).
-      Each locale tab is exact output from <code>faber convert</code>. The lower tabs show excerpts emitted by
-      <code>faber 1.33.0</code> for PTX, Metal, and Rust.
+      The Chinese tab matches <code>faber convert</code> output apart from the final newline. The lower tabs show excerpts emitted by
+      <code>faber 1.45.0</code> for PTX, Metal, and Rust.
     </p>
 
     <div class="code-stack">
@@ -369,68 +371,90 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hans"</span>
       <!-- Bottom Block: Real Compiler Excerpts -->
       <div class="code-block secondary" data-tab-group>
         <div class="code-head">
-          <span class="code-title">Emitted target output (excerpts from <code>faber 1.33.0</code>)</span>
+          <span class="code-title">Emitted target output (excerpts from <code>faber 1.45.0</code>)</span>
           <div class="code-right">
-            <span class="code-caption" data-cmd-target>$ faber emit --target ptx-text affine_relu.fab</span>
+            <span class="code-caption" data-cmd-target>$ faber emit --target cuda affine_relu.fab</span>
             <div class="tab-strip" role="tablist" aria-label="Target backend">
-              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target ptx-text affine_relu.fab">NVIDIA PTX</button>
-              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal-text affine_relu.fab">Apple Metal (MSL)</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="tgt-ptx" data-cmd-note="$ faber emit --target cuda affine_relu.fab">NVIDIA PTX</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-metal" data-cmd-note="$ faber emit --target metal affine_relu.fab">Apple Metal (MSL)</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="tgt-rust" data-cmd-note="$ faber emit --target rust affine_relu.fab">Rust</button>
             </div>
           </div>
         </div>
 
-<pre class="code-pre" data-tab-panel="tgt-ptx" data-faber-lang="ptx"><code><span class="tok-cm">// Excerpt from `faber emit --target ptx-text affine_relu.fab` (register decls &amp; lane setup omitted)</span>
-<span class="tok-kw">.version</span> <span class="tok-num">7.8</span>
-<span class="tok-kw">.target</span> sm_80
-<span class="tok-kw">.visible .entry</span> kir_k0(
-    <span class="tok-ty">.param .u64</span> kir_k0_p0, <span class="tok-ty">.param .u64</span> kir_k0_p1,
-    <span class="tok-ty">.param .u64</span> kir_k0_p2, <span class="tok-ty">.param .align 8 .b8</span> kir_k0_p3_constants[<span class="tok-num">8</span>]
-) {
-    <span class="tok-cm">// ... lane index &amp; bounds check (kir_global_lane_x &gt;= 4) ...</span>
+<pre class="code-pre" data-tab-panel="tgt-ptx" data-faber-lang="ptx"><code>// Excerpt from `faber emit --target cuda affine_relu.fab`
+    setp.ge.u64 %p1, %rd12, %rd13;
+    @!%p1 bra $L__BB2;
+    ret;
+    bra $L__BB1;
 $L__BB2:
-    <span class="tok-kw">ld.global.f32</span>  %f5, [%rd15];
-    <span class="tok-kw">mul.f32</span>        %f6, %f1, %f2;
-    <span class="tok-kw">ld.global.f32</span>  %f7, [%rd16];
-    <span class="tok-kw">add.f32</span>        %f8, %f6, %f7;
-    <span class="tok-kw">setp.gt.f32</span>    %p2, %f3, %f9;
-    @!%p2 <span class="tok-kw">bra</span>      $L__BB4;
-    <span class="tok-kw">st.global.f32</span>  [%rd17], %f3;
-    <span class="tok-kw">ret</span>;
+    mad.wide.u32 %rd14, %r5, 4, %rd2;
+    ld.global.f32 %f5, [%rd14];
+    mov.f32 %f2, %f5;
+    cvt.u32.u64 %r6, %rd12;
+    mad.wide.u32 %rd15, %r6, 4, %rd4;
+    ld.global.f32 %f6, [%rd15];
+    mov.f32 %f7, 0f40000000;
+    fma.rn.f32 %f8, %f7, %f2, %f6;
+    mov.f32 %f3, %f8;
+    mov.f32 %f9, 0f00000000;
+    setp.gt.f32 %p2, %f3, %f9;
+    @!%p2 bra $L__BB4;
+    cvt.u32.u64 %r7, %rd12;
+    mad.wide.u32 %rd16, %r7, 4, %rd6;
+    st.global.f32 [%rd16], %f3;
+    bra $L__BB3;
+$L__BB4:
+    mov.f32 %f10, 0f00000000;
+    mov.f32 %f4, %f10;
+    cvt.u32.u64 %r8, %rd12;
+    mad.wide.u32 %rd17, %r8, 4, %rd6;
+    st.global.f32 [%rd17], %f4;
+$L__BB3:
+    ret;
+$L__BB1:
+    ret;
 }</code></pre>
 
-<pre class="code-pre" data-tab-panel="tgt-metal" data-faber-lang="metal" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target metal-text affine_relu.fab`</span>
-<span class="tok-kw">#include</span> <span class="tok-str">&lt;metal_stdlib&gt;</span>
-<span class="tok-kw">using namespace</span> metal;
-
-<span class="tok-kw">kernel void</span> kir_k0(
-    <span class="tok-ty">device const float*</span> b_b0 [[buffer(<span class="tok-num">0</span>)]],
-    <span class="tok-ty">device const float*</span> b_b1 [[buffer(<span class="tok-num">1</span>)]],
-    <span class="tok-ty">device float*</span>       b_b2 [[buffer(<span class="tok-num">2</span>)]],
-    <span class="tok-ty">constant uint2*</span>     k_stage [[buffer(<span class="tok-num">3</span>)]],
-    <span class="tok-ty">uint3</span> kir_tid [[thread_position_in_threadgroup]],
-    <span class="tok-ty">uint3</span> kir_gid [[threadgroup_position_in_grid]],
-    <span class="tok-ty">uint3</span> kir_gsz [[threads_per_threadgroup]]) {
-    <span class="tok-ty">const ulong</span> kir_global_lane_x = (<span class="tok-ty">ulong</span>)kir_gid.x * (<span class="tok-ty">ulong</span>)kir_gsz.x + (<span class="tok-ty">ulong</span>)kir_tid.x;
-    <span class="tok-ty">const float</span> kir_stage_scalar_0 = (*(<span class="tok-ty">constant float*</span>)((<span class="tok-ty">constant uchar*</span>)k_stage + <span class="tok-num">0</span>));
-    <span class="tok-kw">if</span> (kir_global_lane_x &gt;= <span class="tok-num">4ul</span>) { <span class="tok-kw">return</span>; }
-    <span class="tok-ty">const float</span> v12 = (kir_stage_scalar_0 * b_b0[kir_global_lane_x]) + b_b1[kir_global_lane_x];
-    b_b2[kir_global_lane_x] = (v12 &gt; <span class="tok-num">0.0f</span>) ? v12 : <span class="tok-num">0.0f</span>;
-}</code></pre>
-
-<pre class="code-pre" data-tab-panel="tgt-rust" data-faber-lang="rust" hidden><code><span class="tok-cm">// Excerpt from `faber emit --target rust affine_relu.fab` (module boilerplate omitted)</span>
-<span class="tok-kw">fn</span> affine_relu(
-    p_x: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
-    p_bias: &amp;faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
-    p_out: &amp;<span class="tok-kw">mut</span> faber::Tensor&lt;<span class="tok-ty">f32</span>&gt;,
-    p_scale: <span class="tok-ty">f32</span>,
-) {
-    <span class="tok-kw">let</span> t0 = (*p_x).clone();
-    <span class="tok-kw">for</span> l_i <span class="tok-kw">in</span> <span class="tok-num">0i32</span>..<span class="tok-num">4</span> {
-        <span class="tok-kw">let</span> l_v = t0.index_get(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)]);
-        <span class="tok-kw">let</span> l_y: <span class="tok-ty">f32</span> = p_scale * l_v + (*p_bias).index_get(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)]);
-        (*p_out).index_set(&amp;[(l_i <span class="tok-kw">as</span> <span class="tok-ty">i64</span>)], <span class="tok-kw">if</span> (l_y <span class="tok-kw">as</span> <span class="tok-ty">f64</span>) &gt; <span class="tok-num">0.0</span> { l_y } <span class="tok-kw">else</span> { <span class="tok-num">0.0</span> });
+<pre class="code-pre" data-tab-panel="tgt-metal" data-faber-lang="metal" hidden><code>// Excerpt from `faber emit --target metal affine_relu.fab`
+    const ulong kir_global_lane_x = (ulong)kir_gid.x * (ulong)kir_gsz.x + (ulong)kir_tid.x;
+    float v5;
+    float v12;
+    float v16;
+    const ulong v0 = ((ulong)kir_global_lane_x);
+    if ((((ulong)kir_global_lane_x) &gt;= 4ul)) {
+        return;
+    } else {
+        const float v4 = b_b0[v0];
+        v5 = v4;
+        const float v6 = (2.0f * v5);
+        const float v7 = v6;
+        const long v8 = ((long)((ulong)kir_global_lane_x));
+        const float v9 = b_b1[v8];
+        const float v10 = (v7 + v9);
+        const float v11 = v10;
+        v12 = v11;
+        const long v13 = ((long)((ulong)kir_global_lane_x));
+        const bool v14 = (v12 &gt; 0.0f);
+        const bool v15 = v14;
+        if (v15) {
+            b_b2[v13] = v12;
+        } else {
+            v16 = 0.0f;
+            b_b2[v13] = v16;
+        }
+        return;
     }
+}</code></pre>
+
+<pre class="code-pre" data-tab-panel="tgt-rust" data-faber-lang="rust" hidden><code>// Excerpt from `faber emit --target rust affine_relu.fab`
+pub fn affine_relu(p_x: &amp;faber::Tensor&lt;f32&gt; /* tensor&lt;f32, [4]&gt; */, p_bias: &amp;faber::Tensor&lt;f32&gt; /* tensor&lt;f32, [4]&gt; */, p_out: &amp;mut faber::Tensor&lt;f32&gt; /* tensor&lt;f32, [4]&gt; */, p_scale: f32) {
+    { let t0 = ((*p_x)).clone(); for l_i in 0i32..4 { let l_v = t0.index_get(&amp;[(l_i as i64)]); {
+        let l_y: f32 = p_scale * l_v + (*p_bias).index_get(&amp;[(l_i) as i64]);
+        (*p_out).index_set(&amp;[(l_i) as i64], if (l_y as f64) &gt; 0.0 {
+            l_y} else {
+            0.0});
+    } } }
 }</code></pre>
       </div>
     </div>
@@ -490,10 +514,10 @@ $L__BB2:
     </div>
     <div class="notice">
       <strong>One canonical AST, 14 bundled languages</strong>
-      Every file seals its keywords, built-in types, and diagnostics to a single locale pack
+      Every file seals its keywords and built-in types to a single locale pack
       (<code>ar</code>, <code>de</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>he</code>,
       <code>hi</code>, <code>la</code>, <code>pt-BR</code>, <code>ru</code>, <code>th-TH</code>, <code>vi</code>,
-      <code>zh-Hans</code>, <code>zh-Hant</code>) with lossless round-trip conversion via <code>faber convert</code>.
+      <code>zh-Hans</code>, <code>zh-Hant</code>) with source conversion via <code>faber convert</code>. Diagnostic language can be selected independently.
       Browse full compiler-verified programs in all 14 locales on <a href="/examples/"><strong>/examples/</strong></a>
       or read <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.
     </div>
@@ -522,7 +546,7 @@ $L__BB2:
         <tbody>
           <tr class="highlight">
             <td class="td-mono"><strong>Cranelift native</strong></td>
-            <td class="td-mono td-accent">MIR</td>
+            <td class="td-mono td-accent">MIR → LIR</td>
             <td class="td-mono">faber build / run</td>
             <td class="td-muted">Default native executable and instant in-memory JIT (<code>clif-jit</code>, <code>fsh</code>).</td>
           </tr>
@@ -536,7 +560,7 @@ $L__BB2:
             <td class="td-mono"><strong>WebAssembly</strong></td>
             <td class="td-mono td-teal">MIR</td>
             <td class="td-mono">faber build -t wasm</td>
-            <td class="td-muted">Direct WAT / <code>.wasm</code> emission for browser and edge runtimes.</td>
+            <td class="td-muted">Requires a compatible emitter. The 1.45.0 build tested in Paper 05 reported a schema mismatch.</td>
           </tr>
           <tr>
             <td class="td-mono"><strong>Rust</strong></td>
@@ -548,7 +572,7 @@ $L__BB2:
             <td class="td-mono"><strong>C (C11)</strong></td>
             <td class="td-mono td-muted">HIR</td>
             <td class="td-mono">faber build -t c</td>
-            <td class="td-muted">Readable C11 units linked with the host compiler without C undefined behavior.</td>
+            <td class="td-muted">C11 units linked with the host compiler.</td>
           </tr>
           <tr>
             <td class="td-mono"><strong>Go / TS / Swift / Python</strong></td>

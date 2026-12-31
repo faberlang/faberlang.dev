@@ -21,28 +21,28 @@ module.
 
 ## Recommended Patterns
 
-  - Leave helpers unmarked, or write `@ private` where the intent
-        deserves to be explicit.
-  - Mark only the entry points that consumers use
-        (`@ public`); everything else stays private by default.
-  - Hide class state with `@ private` on the member; members, unlike
-        top-level declarations, are public unless marked.
+- Leave helpers unmarked, or write `@ private` where the intent
+  deserves to be explicit.
+- Mark only the entry points that consumers use
+  (`@ public`); everything else stays private by default.
+- Hide class state with `@ private` on the member; members, unlike
+  top-level declarations, are public unless marked.
 
 ## Common Mistakes
 
-  - **Using a private name from another module
-        (`E0568`):** `lib.hidden()` is refused because
-        `hidden` is module-private; a selective import of it is
-        `E0578`.
-  - **Combining tiers on one declaration (`E1495`):**
-        `@ public` together with `@ private` conflicts.
-  - **Expecting `@ private` to mean more than the default:**
-        it does not add a stronger boundary than the module.
+- **Using a private name from another module
+  (`E0568`):** `lib.hidden()` is refused because
+  `hidden` is module-private; a selective import of it is
+  `E0578`.
+- **Combining tiers on one declaration (`E1495`):**
+  `@ public` together with `@ private` conflicts.
+- **Expecting `@ private` to mean more than the default:**
+  it does not add a stronger boundary than the module.
 
 ## Grammar
 
 ```ebnf
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 ```
 
 ## Example

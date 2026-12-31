@@ -108,6 +108,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -165,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">Локаль: <code>ru</code> · Русский</p>
     <h1>Faber в примерах.</h1>
-    <p class="doc-lede">Faber — статически типизированный язык для вычислений на GPU, графических шейдеров, веб- и edge-приложений, системного программирования и нативных CLI-утилит. Один бинарник компилирует один и тот же код для CPU, Apple Metal, NVIDIA PTX, WebAssembly и WGSL.</p>
+    <p class="doc-lede">Faber — статически типизированный язык для вычислений на GPU, графических шейдеров, веб- и edge-приложений, системного программирования и нативных CLI-утилит. Примеры показывают программы для хоста, вычислений и веба с соответствующими библиотеками.</p>
   </section>
 
   <div class="locale-intro">
@@ -381,7 +382,7 @@ SPDX-License-Identifier: MIT
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Математическая нотация и глифы редукций</h2>
         <span class="sec-meta">Универсальные математические глифы</span>
       </div>
-      <p class="prose">Математическая нотация встроена в компилятор для всех локалей: точное <code>π</code>, комплексные числа (<code>ⅈ</code>), корни (<code>√</code>, <code>∛</code>), истинное деление (<code>÷</code>), скобки округления (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), инфиксные границы (<code>⊔</code>, <code>⊓</code>), глифы редукций и кванторов (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), линейная алгебра (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), сравнение по всем элементам (<code>⊑</code>) и принадлежность/включение диапазонов (<code>∈</code>, <code>⊂</code>).</p>
+      <p class="prose">Математическая нотация встроена в компилятор для всех локалей: <code>π</code>, комплексные числа (<code>ⅈ</code>), корни (<code>√</code>, <code>∛</code>), истинное деление (<code>÷</code>), скобки округления (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), инфиксные границы (<code>⊔</code>, <code>⊓</code>), глифы редукций и кванторов (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), линейная алгебра (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), сравнение по всем элементам (<code>⊑</code>) и принадлежность/включение диапазонов (<code>∈</code>, <code>⊂</code>).</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -535,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
           <h3 class="i18n-domain-title">Графика и геометрия</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">Подробнее о Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">В <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) контракты стадий (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) работают с фиксированными векторами (<code>vf32[3]</code>, <code>vf32[4]</code>) и скалярным произведением (<code>⋅</code>). <code>faber emit -t wgsl-text</code> генерирует WGSL, а точка входа запускает тот же фрагментный шейдер на CPU.</p>
+        <p class="prose">В <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) контракты стадий (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) работают с фиксированными векторами (<code>vf32[3]</code>, <code>vf32[4]</code>) и скалярным произведением (<code>⋅</code>). Точка входа запускает фрагментный шейдер на CPU хоста.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -549,7 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 <span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` и `@ Position` — библиотечные контракты из `@faberlang/triga:shader`:</span>
-<span class="tok-cm"># `faber emit -t wgsl-text` транслирует обе стадии в WGSL,</span>
+<span class="tok-cm"># контракты доступны при подключении этой библиотеки,</span>
 <span class="tok-cm"># а `начало` вызывает тот же фрагментный шейдер напрямую на CPU хоста.</span>
 <span class="tok-kw">класс</span> <span class="tok-ty">ОсвещённаяВершина</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
@@ -590,11 +591,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
           <h3 class="i18n-domain-title">Веб и Edge</h3>
           <a class="i18n-domain-link" href="/domains/web/">Подробнее о Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">Компилируйте типизированные edge-обработчики напрямую в WebAssembly без JavaScript-прослоек: <code>@ json</code> связывает имена полей JSON с классами, <a href="/domains/web/">Pagina</a> строит безопасные HTML-деревья, а <code>@faberlang/cloudflare:worker</code> маршрутизирует HTTP-запросы в анонимные обработчики.</p>
+        <p class="prose">Пример показывает типизированный обработчик веб-запросов: <code>@ джейсон</code> связывает имена полей JSON с классами, <a href="/domains/web/">Pagina</a> строит безопасные HTML-деревья, а <code>@faberlang/cloudflare:worker</code> маршрутизирует HTTP-запросы в анонимные обработчики.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (с cloudflare + pagina) → WebAssembly-воркер</span>
+            <span class="code-caption">$ faber check 08-web.fab (с cloudflare + pagina) → проверка исходного кода</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
@@ -618,7 +619,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
     <span class="tok-kw">верни</span> разметка.html_document(документ) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `ответ` объявляет обработчик маршрута Cloudflare Worker, компилируемый напрямую в WebAssembly.</span>
+<span class="tok-cm"># `ответ` объявляет обработчик маршрута Cloudflare Worker.</span>
 <span class="tok-kw">ответ</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">текст</span> исходный_путь) <span class="tok-op">→</span> <span class="tok-ty">пустота</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> путь <span class="tok-op">←</span> <span class="tok-kw">когда</span> исходный_путь.длина() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">тогда</span> исходный_путь <span class="tok-kw">иначе</span> воркер.req_path()
 
@@ -647,18 +648,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
           <h3 class="i18n-domain-title">Системное программирование</h3>
           <a class="i18n-domain-link" href="/domains/systems/">Подробнее о Systems (EN) →</a>
         </div>
-        <p class="prose">Faber сочетает явное бинарное декодирование с порядком байтов (<code>via be</code>, <code>via hex</code>), насыщение при записи, битовые слова, выровненные страницы памяти по 4&nbsp;КиБ, типизированные маршруты диалогов и <code>faber:crypto</code>.</p>
+        <p class="prose">Faber сочетает явное бинарное декодирование с порядком байтов (<code>через старший</code>, <code>через шестнадцатеричный</code>), насыщение при записи, битовые слова, выровненные страницы памяти по 4&nbsp;КиБ, типизированные маршруты диалогов и подсчёт байтов кадра.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → сигнатура=64001 · флаги=0000000f · приор=255 · стр0=истина · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → сигнатура=64001 · флаги=0000000f · приор=255 · стр0=истина · байты_кадра=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">пусть</span> терминал
-<span class="tok-kw">импорт</span> <span class="tok-kw">из</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">пусть</span> крипто
 
 <span class="tok-kw">класс</span> <span class="tok-ty">ЗаголовокКадра</span> {
     <span class="tok-kw">пусть</span> <span class="tok-ty">u16</span> сигнатура
@@ -693,11 +693,9 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
 
     <span class="tok-cm"># 7-байтовый кадр big-endian: сигнатура 0xFA01, флаги 0x0000000F, приоритет 100 (+ 200 → 255).</span>
     <span class="tok-kw">пусть</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> пакет <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">пусть</span> <span class="tok-ty">канал</span><span class="tok-op">&lt;</span><span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">текст</span><span class="tok-op">&gt;</span> маршрут <span class="tok-op">←</span> <span class="tok-kw">вызов</span> <span class="tok-str">'@demo/frame:inspect'</span> (пакет)
-    <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> сводка <span class="tok-op">←</span> маршрут <span class="tok-op">↦</span> <span class="tok-ty">текст</span>
+    <span class="tok-kw">пусть</span> <span class="tok-ty">текст</span> сводка <span class="tok-op">←</span> <span class="tok-kw">вызов</span> <span class="tok-str">'@demo/frame:inspect'</span> (пакет)
 
-    <span class="tok-kw">пусть</span> <span class="tok-ty">список</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> хэш <span class="tok-op">←</span> крипто.digest<span class="tok-op">&lt;</span><span class="tok-kw">через</span> sha256<span class="tok-op">&gt;</span>(пакет) <span class="tok-op">⊥</span> []
-    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · стр0=§ · sha256=§B\n"</span>(сводка, первое_слово <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, хэш.длина())
+    терминал.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · стр0=§ · байты_кадра=§\n"</span>(сводка, первое_слово <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, пакет.длина())
 }</code></pre>
         </div>
       </div>
@@ -744,7 +742,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"ru"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> Попробуйте Faber на русском</h2>
         <a class="sec-meta" href="/start/">Установить Faber →</a>
       </div>
-      <p class="prose">Конвертируйте любой файл между 14 локалями без потерь или прочитайте полный <a href="/language/">обзор языка</a> и <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.</p>
+      <p class="prose">Конвертируйте примеры Faber между поддерживаемыми локалями или прочитайте полный <a href="/language/">обзор языка</a> и <a href="/papers/04-sealed-locales/">Paper 04: Sealed Locales</a>.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">Команды CLI</span>

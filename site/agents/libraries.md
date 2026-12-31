@@ -1,12 +1,12 @@
 # Libraries
 
-Norma is the standard library, embedded directly in the `faber` binary. Import
+Norma is the standard library; the `faber` binary includes an embedded fallback. Import
 a module by its quoted path — the last path segment is bound automatically —
 and call its exported functions:
 
 ```faber locale=en
-import from "norma:console"
-import from "norma:text"
+import from "faber:console"
+import from "faber:text"
 
 main {
     console.print(text.reverse("ab"))
@@ -23,16 +23,18 @@ Use `faber doc` to query live, version-matched signatures:
 
 ```bash
 faber doc norma          # list all Norma modules and submodules
-faber doc norma:text     # render exported declarations and doc comments for norma:text
-faber doc norma:console  # print, write_line, read_line, out / err sinks, TTY helpers
+faber doc faber:text     # render exported declarations and doc comments for faber:text
+faber doc faber:console  # print, write_line, read_line, out / err sinks, TTY helpers
 ```
 
-The 28 top-level `norma:*` namespaces (46 modules including submodules):
+Examples of standard-library modules (use `faber doc norma` for the complete version-matched list):
 
-- **I/O, system, and concurrency:** `console`, `fault`, `fs` (`fs/path`), `machine`, `process`, `time`
+- **I/O, system, and concurrency:** `channel`, `console`, `fault`, `fs` (`fs/path`), `machine`, `process`, `time`
 - **Networking and web:** `http` (`chunked`, `client`, `headers`, `request`, `response`, `server`, `sse`), `net` (`connection`, `endpoint`, `listener`), `websocket`
 - **Data formats and codecs:** `crypto`, `csv`, `db`, `encoding`, `json` (`cursor`, `lexer`, `serialize`, `solve`), `sexp`, `toml` (`cursor`, `serialize`, `solve`), `value`
-- **Collections, math, and compute:** `deque`, `emitter`, `kernel`, `math`, `order`, `random`, `sink`, `sorted_map`, `tensor`, `text`, `vector`
+- **Collections, math, and compute:** `deque`, `emitter`, `kernel`, `order`, `random`, `sink`, `sorted_map`, `tensor`, `text`, `vector`
+
+Mathematical operations are language primitives; `norma:math` is retired.
 
 ## Ecosystem libraries and workloads
 

@@ -91,6 +91,7 @@
         <a href="/domains/" aria-current="page">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -163,7 +164,8 @@
       <a href="https://github.com/faberlang/pagina">Pagina</a> (Latin: <em>page</em>) models HTML, SVG, and CSS
       as plain typed values validated at the serializer boundary, with no raw-markup escape hatch in the ordinary
       path. Paired with <a href="https://github.com/faberlang/cloudflare">faberlang/cloudflare</a>, complete
-      Cloudflare Workers + D1 applications compile from <code>.fab</code> directly to WebAssembly 1.0.
+      Cloudflare Workers + D1 applications target WebAssembly 1.0. The bundled WebAssembly emitter is
+      unavailable in Faber 1.45.0 because its HIR schema does not match the compiler.
     </p>
   </section>
 
@@ -173,21 +175,23 @@
       <a class="sec-meta" href="https://github.com/faberlang/cloudflare/blob/main/apps/hello-worker/src/main.fab">hello-worker/src/main.fab →</a>
     </div>
     <p class="prose">
-      <code>faber-cloudflare build</code> compiles your Faber package to <code>dist/app.wasm</code> and emits the
-      thin runtime shim for <code>wrangler dev</code> and <code>wrangler deploy</code>—so request handling,
+      With a compatible WebAssembly emitter, <code>faber-cloudflare build</code> compiles a Faber package to <code>dist/app.wasm</code> and emits the
+      runtime modules for <code>wrangler dev</code> and <code>wrangler deploy</code>—so request handling,
       parameterized D1 SQL, cookie/origin checks, and typed HTML/SVG rendering stay 100% in <code>.fab</code>
       (see also the <code>@ json</code> + <code>answer</code> web handler on <a href="/examples/">/examples/</a>).
+      The excerpt requires the Cloudflare and Pagina libraries; running the Worker also requires Wrangler and
+      configured Cloudflare bindings. Faber 1.45.0 reports <code>E1933</code> for its bundled WebAssembly emitter;
+      see the linked project for the complete application and setup.
     </p>
     <div class="code-block">
       <div class="code-head">
         <span class="code-title"><code>apps/hello-worker/src/main.fab</code> (excerpt)</span>
-        <span class="code-caption">Verbatim from faberlang/cloudflare · cloudflare:worker + cloudflare:d1 + pagina:pagina</span>
+        <span class="code-caption">Adapted from faberlang/cloudflare · cloudflare:worker + cloudflare:d1 + pagina:pagina</span>
       </div>
 <pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:worker"</span> <span class="tok-kw">let</span> cf
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"cloudflare:d1"</span> <span class="tok-kw">let</span> d1
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:pagina"</span> <span class="tok-kw">let</span> pagina
-<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"pagina:route"</span> <span class="tok-kw">let</span> <span class="tok-kw">route</span>
-
+<span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">fn</span> render_home(<span class="tok-ty">string</span> app_name, <span class="tok-ty">string</span> user_name, <span class="tok-ty">bool</span> same_origin) <span class="tok-op">→</span> <span class="tok-ty">string</span> {
     <span class="tok-kw">let</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">"main"</span>, [pagina.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"shell"</span>)], [
         pagina.node(<span class="tok-str">"h1"</span>, [], [pagina.text_view(app_name)]),
@@ -197,6 +201,7 @@
     <span class="tok-kw">return</span> pagina.html_document(doc) <span class="tok-kw">coalesce</span> <span class="tok-str">""</span>
 }
 
+<span class="tok-kw">@</span> <span class="tok-kw">public</span>
 <span class="tok-kw">fn</span> handle_notes_post() <span class="tok-op">→</span> <span class="tok-ty">void</span> {
     <span class="tok-kw">let</span> <span class="tok-ty">string</span> body <span class="tok-op">←</span> cf.req_body()
     <span class="tok-kw">let</span> <span class="tok-ty">string</span> title <span class="tok-op">←</span> cf.json_get(body, <span class="tok-str">"title"</span>).trim()

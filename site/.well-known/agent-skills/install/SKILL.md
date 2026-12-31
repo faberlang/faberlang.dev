@@ -77,8 +77,8 @@ faber --version
 
 When no package manager is available on macOS or Linux, run the official shell
 installer. It downloads the latest release for your platform, verifies SHA-256,
-and installs `faber`, `fsh`, and the matching `faber-device-runtime` into
-`~/.faber/`:
+and installs `faber` and `fsh` into `~/.faber/`. It also attempts to install
+the matching `faber-device-runtime` when available:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/faberlang/faber/main/install.sh | sh
@@ -92,10 +92,11 @@ version or pick a custom directory.
 
 ### Optional external emitters & device runtime
 
-To install external host and GPU emitter plugins (`metal`, `cuda`, `amd`,
-`rust`, `c`, `go`, `python`, `swift`, `ts`) or verify your toolchain:
+The compiler includes host and GPU emitters. To inspect available targets,
+sync optional emitter plugins, or verify your toolchain:
 
 ```bash
+faber targets
 faber update --with-emitters all
 # Or install a single plugin:
 faber library install @faberlang/faber-emit-metal
@@ -127,7 +128,7 @@ curl -fsSL -o faber.tgz.sha256 \
   https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-aarch64-apple-darwin.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(shasum -a 256 faber.tgz | awk '{print $1}')
-test "$actual" = "$expected"
+test -n "$expected" && test "$actual" = "$expected" || { echo "SHA-256 mismatch" >&2; exit 1; }
 tar -xzf faber.tgz
 version=$(bin/faber --version | awk '{print $2}')
 mkdir -p "$HOME/.faber/bin"
@@ -147,7 +148,7 @@ curl -fsSL -o faber.tgz.sha256 \
   https://github.com/faberlang/releases/releases/download/faber-v1.45.0/faber-v1.45.0-x86_64-unknown-linux-gnu.tar.gz.sha256
 expected=$(awk '{print $1}' faber.tgz.sha256)
 actual=$(sha256sum faber.tgz | awk '{print $1}')
-test "$actual" = "$expected"
+test -n "$expected" && test "$actual" = "$expected" || { echo "SHA-256 mismatch" >&2; exit 1; }
 tar -xzf faber.tgz
 version=$(bin/faber --version | awk '{print $2}')
 mkdir -p "$HOME/.faber/bin"
@@ -205,8 +206,8 @@ faber check "$tmp/hello.fab"
 faber run "$tmp/hello.fab"
 ```
 
-You can also evaluate an inline program directly through `fsh` (`faber shell`) on the
-Cranelift JIT (Faber is semicolon-free, so separate lines with `\n`):
+In Bash, you can also evaluate an inline program directly through `fsh` (`faber shell`)
+on the Cranelift JIT (Faber is semicolon-free, so separate lines with `\n`):
 
 ```bash
 fsh -e $'import from "norma:console"\nmain { console.print("Hello, world!") }'

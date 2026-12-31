@@ -108,6 +108,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -165,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">Ngôn ngữ: <code>vi</code> · Tiếng Việt</p>
     <h1>Faber qua các ví dụ.</h1>
-    <p class="doc-lede">Faber là ngôn ngữ kiểu tĩnh phục vụ tính toán GPU, shader đồ họa, ứng dụng web & edge, lập trình hệ thống và công cụ CLI gốc. Một tệp nhị phân duy nhất biên dịch cùng mã nguồn sang CPU, Apple Metal, NVIDIA PTX, WebAssembly và WGSL.</p>
+    <p class="doc-lede">Faber là ngôn ngữ kiểu tĩnh phục vụ tính toán GPU, shader đồ họa, ứng dụng web & edge, lập trình hệ thống và công cụ CLI gốc. Một tệp nhị phân duy nhất biên dịch cùng mã nguồn sang CPU, Apple Metal, NVIDIA PTX, và WebAssembly.</p>
   </section>
 
   <div class="locale-intro">
@@ -381,7 +382,7 @@ Tính $\operatorname{gấp\_đôi}(n) = n + n$ và chứng minh tương đương
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Ký hiệu toán học &amp; toán tử rút gọn</h2>
         <span class="sec-meta">Ký hiệu toán học thống nhất mọi ngôn ngữ</span>
       </div>
-      <p class="prose">Ký hiệu toán học được tích hợp trực tiếp trong trình biên dịch ở mọi ngôn ngữ: hằng <code>π</code> chính xác, số phức (<code>ⅈ</code>), căn bậc hai/ba (<code>√</code>, <code>∛</code>), phép chia thực (<code>÷</code>), ngoặc làm tròn (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), kẹp trung tố (<code>⊔</code>, <code>⊓</code>), ký hiệu rút gọn và lượng từ (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), đại số tuyến tính (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), so sánh hợp nhất (<code>⊑</code>) và thuộc/chứa khoảng (<code>∈</code>, <code>⊂</code>).</p>
+      <p class="prose">Ký hiệu toán học được tích hợp trực tiếp trong trình biên dịch ở mọi ngôn ngữ: <code>π</code>, số phức (<code>ⅈ</code>), căn bậc hai/ba (<code>√</code>, <code>∛</code>), phép chia thực (<code>÷</code>), ngoặc làm tròn (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), kẹp trung tố (<code>⊔</code>, <code>⊓</code>), ký hiệu rút gọn và lượng từ (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), đại số tuyến tính (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), so sánh hợp nhất (<code>⊑</code>) và thuộc/chứa khoảng (<code>∈</code>, <code>⊂</code>).</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -535,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
           <h3 class="i18n-domain-title">Đồ họa &amp; Hình học</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">Khám phá Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">Với <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), hợp đồng giai đoạn (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) hoạt động trên vector cố định (<code>vf32[3]</code>, <code>vf32[4]</code>) và tích vô hướng (<code>⋅</code>): <code>faber emit -t wgsl-text</code> sinh WGSL trong khi khối chính chạy thử cùng fragment shader trên CPU.</p>
+        <p class="prose">Với <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), hợp đồng giai đoạn (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) hoạt động trên vector cố định (<code>vf32[3]</code>, <code>vf32[4]</code>) và tích vô hướng (<code>⋅</code>): khối chính gọi hàm fragment để thử trên CPU.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -549,8 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 <span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` và `@ Position` là giao ước từ `@faberlang/triga:shader`:</span>
-<span class="tok-cm"># `faber emit -t wgsl-text` hạ cả hai giai đoạn xuống WGSL,</span>
-<span class="tok-cm"># trong khi `bắt_đầu` gọi trực tiếp giai đoạn fragment ngay trên CPU.</span>
+<span class="tok-cm">#  `bắt_đầu` gọi trực tiếp giai đoạn fragment ngay trên CPU.</span>
 <span class="tok-kw">kiểu</span> <span class="tok-ty">ĐỉnhChiếuSáng</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">khả_biến</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] tọa_độ_cắt
@@ -570,7 +570,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 <span class="tok-kw">hàm</span> mảnh_lambert(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] pháp_tuyến, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] màu_sắc) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">đặt</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ánh_sáng <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
-    <span class="tok-cm"># `⋅` là tích vô hướng vectơ tích hợp; kẹp ánh sáng khuếch tán vào [0, 1].</span>
+    <span class="tok-cm"># `⋅` là tích vô hướng vectơ tích hợp; giới hạn ánh sáng khuếch tán không âm.</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> khuếch_tán <span class="tok-op">←</span> (pháp_tuyến <span class="tok-op">⋅</span> ánh_sáng).<span class="tok-kw">lớn_nhất</span>(<span class="tok-num">0.0</span>)
     <span class="tok-kw">đặt</span> <span class="tok-ty">f32</span> độ_sáng <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> khuếch_tán
     <span class="tok-kw">trả</span> [màu_sắc[<span class="tok-num">0</span>] <span class="tok-op">*</span> độ_sáng, màu_sắc[<span class="tok-num">1</span>] <span class="tok-op">*</span> độ_sáng, màu_sắc[<span class="tok-num">2</span>] <span class="tok-op">*</span> độ_sáng, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">vectơ</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
@@ -590,11 +590,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
           <h3 class="i18n-domain-title">Web &amp; Edge</h3>
           <a class="i18n-domain-link" href="/domains/web/">Khám phá Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">Biên dịch bộ xử lý edge có kiểu trực tiếp sang WebAssembly không cần mã dán JavaScript: <code>@ json</code> ánh xạ trường JSON vào lớp, <a href="/domains/web/">Pagina</a> tạo cây HTML an toàn và <code>@faberlang/cloudflare:worker</code> định tuyến yêu cầu HTTP qua bộ xử lý ẩn danh.</p>
+        <p class="prose">Ví dụ này kiểm tra bộ xử lý edge có kiểu: <code>@ json</code> ánh xạ trường JSON vào lớp, <a href="/domains/web/">Pagina</a> tạo cây HTML an toàn và <code>@faberlang/cloudflare:worker</code> định tuyến yêu cầu HTTP qua bộ xử lý ẩn danh.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (với cloudflare + pagina) → Worker WebAssembly</span>
+            <span class="code-caption">$ faber check 08-web.fab (cần cloudflare và pagina) → kiểm tra thành công</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
@@ -618,7 +618,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
     <span class="tok-kw">trả</span> trang_html.html_document(tài_liệu) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `trả_lời` khai báo bộ xử lý tuyến Cloudflare Worker biên dịch thẳng sang WebAssembly.</span>
+<span class="tok-cm"># `trả_lời` khai báo bộ xử lý tuyến Cloudflare Worker.</span>
 <span class="tok-kw">trả_lời</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">văn_bản</span> đường_dẫn_thô) <span class="tok-op">→</span> <span class="tok-ty">trống</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> đường_dẫn <span class="tok-op">←</span> <span class="tok-kw">khi</span> đường_dẫn_thô.độ_dài() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">do_đó</span> đường_dẫn_thô <span class="tok-kw">khác</span> máy_chủ_biên.req_path()
 
@@ -647,18 +647,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
           <h3 class="i18n-domain-title">Lập trình hệ thống</h3>
           <a class="i18n-domain-link" href="/domains/systems/">Khám phá Systems (EN) →</a>
         </div>
-        <p class="prose">Faber kết hợp giải mã nhị phân rõ thứ tự byte (<code>via be</code>, <code>via hex</code>), bão hòa khi lưu, từ bit, bộ đệm căn trang 4&nbsp;KiB, hội thoại tuyến có kiểu và <code>faber:crypto</code>.</p>
+        <p class="prose">Faber kết hợp giải mã nhị phân rõ thứ tự byte (<code>via be</code>, <code>via hex</code>), bão hòa khi lưu, từ bit, bộ đệm căn trang 4&nbsp;KiB và lời gọi tuyến có kiểu.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → mã=64001 · cờ=0000000f · ưu_tiên=255 · trang0=đúng · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → mã=64001 · cờ=0000000f · ưu_tiên=255 · trang0=đúng · byte_khung=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">đặt</span> bảng_lệnh
-<span class="tok-kw">nhập</span> <span class="tok-kw">từ</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">đặt</span> mật_mã
 
 <span class="tok-kw">kiểu</span> <span class="tok-ty">ĐầuKhung</span> {
     <span class="tok-kw">đặt</span> <span class="tok-ty">u16</span> mã_khung
@@ -693,11 +692,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
 
     <span class="tok-cm"># Khung big-endian 7 byte: mã nhận diện 0xFA01, cờ 0x0000000F, ưu tiên 100 (+ 200 → 255).</span>
     <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> khung_truyền <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">đặt</span> <span class="tok-ty">kênh</span><span class="tok-op">&lt;</span><span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">văn_bản</span><span class="tok-op">&gt;</span> đường_kênh <span class="tok-op">←</span> <span class="tok-kw">gọi</span> <span class="tok-str">'@demo/frame:inspect'</span> (khung_truyền)
-    <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> tóm_tắt <span class="tok-op">←</span> đường_kênh <span class="tok-op">↦</span> <span class="tok-ty">văn_bản</span>
-
-    <span class="tok-kw">đặt</span> <span class="tok-ty">danh_sách</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> mã_băm <span class="tok-op">←</span> mật_mã.digest<span class="tok-op">&lt;</span><span class="tok-kw">thông_qua</span> sha256<span class="tok-op">&gt;</span>(khung_truyền) <span class="tok-op">⊥</span> []
-    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · trang0=§ · sha256=§B\n"</span>(tóm_tắt, từ_đầu_tiên <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, mã_băm.độ_dài())
+    <span class="tok-kw">đặt</span> <span class="tok-ty">văn_bản</span> tóm_tắt <span class="tok-op">←</span> <span class="tok-kw">gọi</span> <span class="tok-str">'@demo/frame:inspect'</span> (khung_truyền)
+    bảng_lệnh.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · trang0=§ · byte_khung=§\n"</span>(tóm_tắt, từ_đầu_tiên <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, khung_truyền.độ_dài())
 }</code></pre>
         </div>
       </div>
@@ -744,7 +740,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"vi"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> Thử Faber bằng tiếng Việt</h2>
         <a class="sec-meta" href="/start/">Cài đặt Faber →</a>
       </div>
-      <p class="prose">Chuyển đổi bất kỳ tệp nào giữa 14 ngôn ngữ không mất thông tin, hoặc đọc <a href="/language/">tổng quan ngôn ngữ đầy đủ</a> và <a href="/papers/04-sealed-locales/">Bài báo 04: Sealed Locales</a>.</p>
+      <p class="prose">Dùng lệnh chuyển đổi mã nguồn giữa các ngôn ngữ được hỗ trợ, hoặc đọc <a href="/language/">tổng quan ngôn ngữ đầy đủ</a> và <a href="/papers/04-sealed-locales/">Bài báo 04: Sealed Locales</a>.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">Lệnh CLI</span>

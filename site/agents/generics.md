@@ -8,7 +8,7 @@ parameters (`<T>`), Faber supports:
 - **Numeric-family parameters** — `<float F>`, `<signed S>`, `<unsigned U>`, `<bits B>`, and `<decimal D>`, which restrict the type argument to concrete widths of that family.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 fn identity<T>(T value) → T {
     return value
@@ -31,19 +31,19 @@ fn pass_unsigned<unsigned U>(U x) → U {
 }
 
 fn flip_bits<bits B>(B x) → B {
-    return ¬x
+    return ∼x
 }
 
 fn pass_decimal<decimal D>(D x) → D {
     return x
 }
 
-fn sort_with<via Dir ∈ [asc, desc]>(list<int> xs) → list<int> {
+fn sort_with<via Dir ∈ [asc, desc]>(list<signed> xs) → list<signed> {
     return xs.sorted<via Dir>()
 }
 
 main {
-    let int seven ← identity<int>(7)
+    let signed seven ← identity<signed>(7)
     let tensor<f32, [3]> t ↤ [1.0, 2.0, 3.0]
     let f32 total ← sum_tensor<size 3>(t)
     let f32 clamped ← clamp_float<f32>(5.0, 0.0, 3.0)
@@ -51,7 +51,7 @@ main {
     let u16 u ← pass_unsigned<u16>(12)
     let b8 flipped ← flip_bits<b8>(0x0F)
     let decimal[32, 2] price ← pass_decimal<decimal[32, 2]>(19.95)
-    let list<int> desc ← sort_with<via desc>([1, 3, 2])
+    let list<signed> desc ← sort_with<via desc>([1, 3, 2])
     console.print("§ § § § § § § §"(seven, total, clamped, s, u, flipped, price, desc))
 }
 ```

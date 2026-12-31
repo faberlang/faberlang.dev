@@ -7,29 +7,25 @@ Unsigned 16-bit modular-word arithmetic and bit-pattern edges.
 ## Syntax
 
 ```
-wrapping_ty<u16>
+wrapping<u16>
 ```
 
 ## Model
 
 `wrapping<u16>` (the Latin-era term is `modulus<u16>`) is
-the ring Z / 2^{16}Z: its values are the residues
-0, …, 65535. Arithmetic on the right of a store is exact; the policy
+the ring $`\mathbb{Z} / 2^{16}\mathbb{Z}`$: its values are the residues
+$`0, \dots, 65535`$. Arithmetic on the right of a store is exact; the policy
 applies once, when the value lands in a `wrapping` destination, and it
-reduces modulo 2^{16}:
-
-```text
-
-  wrap(v)  =  v mod 2^{16},
-    
-  `max + 1` ↦ 0, 
-  `0 - 1` ↦ 65535, 
-  `-1` ↦ 65535, 
-  `∼ 0` ↦ 65535, 
-  `1 ⇐ 16` ↦ 0.
-
+reduces modulo $`2^{16}`$:
+``` math
+\mathrm{wrap}(v) \;=\; v \bmod 2^{16},
+  \qquad
+  \texttt{max + 1} \mapsto 0,\quad
+  \texttt{0 - 1} \mapsto 65535,\quad
+  \texttt{-1} \mapsto 65535,\quad
+  \texttt{∼ 0} \mapsto 65535,\quad
+  \texttt{1 ⇐ 16} \mapsto 0.
 ```
-
 Division and remainder by zero fail rather than wrap. The postfix
 `↑` / `↓` statements and the methods
 `.added(x)` / `.shifted_left(n)` (copying) and
@@ -38,32 +34,32 @@ residue arithmetic.
 
 ## Recommended Patterns
 
-  - Use `wrapping<u16>` where wrap-around is the contract, such
-        as hashes, checksums and sequence counters, and write the whole
-        expression before storing so the reduction happens once.
-  - Leave the ring deliberately with `let u16 x ↤ w`, which
-        converts the residue into the bare, trapping type.
-  - Compare and sort residues as numbers; `max ≻ zero` orders by
-        the represented value.
+- Use `wrapping<u16>` where wrap-around is the contract, such
+  as hashes, checksums and sequence counters, and write the whole
+  expression before storing so the reduction happens once.
+- Leave the ring deliberately with `let u16 x ↤ w`, which
+  converts the residue into the bare, trapping type.
+- Compare and sort residues as numbers; `max ≻ zero` orders by
+  the represented value.
 
 ## Common Mistakes
 
-  - **Expecting a trap on overflow:** a bare `u16` traps at
-        the store (`65536` does not fit in `u16`); only the
-        `wrapping` policy reduces.
-  - **Expecting each operation to wrap:** `(a + b) / 2` is
-        computed exactly, and the range of the destination applies once at the
-        store.
-  - **Dividing by a zero residue:** division and remainder by zero
-        fail at run time.
-  - **Writing `modulus<u16>` in an English file
-        (`E0438`):** the English spelling is `wrapping<u16>`;
-        a float width is `E0666`.
+- **Expecting a trap on overflow:** a bare `u16` traps at
+  the store (`65536` does not fit in `u16`); only the
+  `wrapping` policy reduces.
+- **Expecting each operation to wrap:** `(a + b) / 2` is
+  computed exactly, and the range of the destination applies once at the
+  store.
+- **Dividing by a zero residue:** division and remainder by zero
+  fail at run time.
+- **Writing `modulus<u16>` in an English file
+  (`E0438`):** the English spelling is `wrapping<u16>`;
+  a float width is `E0666`.
 
 ## Grammar
 
 ```ebnf
-type_head ::= IDENTIFIER | 'wrapping'
+type_head ::= IDENTIFIER | 'wrapping' | 'async' | 'generator'
 type_arguments ::= '<' type_argument (',' type_argument)* '>'
 ```
 
@@ -105,10 +101,10 @@ main {
     console.out ⇇ "§\n"(methodShift)
     console.out ⇇ "§\n"(methodAcc)
     let list<wrapping<u16>> words ← [one, max]
-    console.out ⇇ "§\n"(words.get(1) coalesce 0 ∷ wrapping<u16>)
+    console.out ⇇ "§\n"(words.get(1) coalesce 0)
 }
 ```
 
-See also: [`int`](int.md), [`∼`](bitwise-not.md), [`⇐`](bitwise-shl.md), [`⇒`](bitwise-shr.md).
+See also: [`numerus`](numerus.md), [`∼`](bitwise-not.md), [`⇐`](bitwise-shl.md), [`⇒`](bitwise-shr.md).
 
 Fetch list: https://faberlang.org/agents/index.md

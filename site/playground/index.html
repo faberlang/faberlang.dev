@@ -48,6 +48,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -106,9 +107,10 @@
     <p class="doc-kicker">Coming soon · Client-side MIR → WebAssembly execution</p>
     <h1>Browser WASM Playground</h1>
     <p class="doc-lede">
-      In-browser Faber compilation and execution via the MIR-to-WebAssembly backend
-      (<code>faber build -t wasm</code>) is wired into this page and awaiting the published
-      <code>faber_wasm</code> compiler bundle—100% client-side with zero backend servers.
+      This preview is intended for client-side Faber compilation and execution once a
+      compatible <code>faber_wasm</code> compiler bundle is available. The 1.45.0
+      <code>wasm</code> target may be unavailable when its plugin schema does not match the compiler;
+      run <code>faber targets</code> to check your installation.
     </p>
   </section>
 
@@ -128,7 +130,7 @@
           <label for="pg-locale" class="td-mono td-faint">Locale</label>
           <select id="pg-locale" class="pg-select">
             <option value="en">English (en)</option>
-            <option value="zh">简体中文 (zh-Hans)</option>
+            <option value="zh-Hans">简体中文 (zh-Hans)</option>
             <option value="es">Español (es)</option>
           </select>
         </div>
@@ -170,8 +172,8 @@
         <p class="doc-kicker">Coming soon · WASM bundle in preparation</p>
         <h2>In-browser WASM execution is coming soon.</h2>
         <p>
-          The playground shell and MIR-to-WebAssembly runtime adapter are ready; live browser execution will turn
-          on once the standalone <code>faber_wasm</code> compiler bundle is published. In the meantime, you can
+          The playground shell includes a runtime adapter for a future standalone <code>faber_wasm</code>
+          compiler bundle. In the meantime, you can
           install the native CLI in seconds to run CPU, Apple Metal, and NVIDIA PTX locally.
         </p>
         <div class="pg-overlay-actions">
@@ -200,17 +202,17 @@
           <tr>
             <td class="td-mono">/assets/wasm/faber_wasm.js</td>
             <td class="td-mono">compileAndRun(source, opts)</td>
-            <td class="td-muted">Auto-probed by <code>playground-runtime.js</code> on page load; switches the status indicator to live in-browser compilation automatically.</td>
+            <td class="td-muted">The adapter probes for this future bundle on page load.</td>
           </tr>
           <tr>
             <td class="td-mono">/assets/wasm/faber_wasm_bg.wasm</td>
             <td class="td-mono">Faber MIR → WASM frontend</td>
-            <td class="td-muted">Compiles arbitrary user edits to WebAssembly bytecode and instantiates them directly inside the browser's native <code>WebAssembly</code> engine.</td>
+            <td class="td-muted">Intended to compile source to WebAssembly for execution in the browser.</td>
           </tr>
           <tr>
             <td class="td-mono">Native GPU execution</td>
             <td class="td-mono">faber run --device metal|cuda</td>
-            <td class="td-muted">Browser WASM runs host &amp; CPU-lowered kernels; for Apple Metal and NVIDIA PTX hardware execution, use the <a href="/start/">native CLI</a>.</td>
+            <td class="td-muted">For Apple Metal and NVIDIA PTX hardware execution, use the <a href="/start/">native CLI</a>.</td>
           </tr>
         </tbody>
       </table>

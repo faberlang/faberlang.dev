@@ -102,6 +102,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -159,11 +160,11 @@
   <section class="doc-head">
     <p class="doc-kicker">Locale: <code>en</code> · English (default surface)</p>
     <h1>Faber by example.</h1>
-    <p class="doc-lede">Faber is a statically typed language spanning GPU compute, graphics shaders, web and edge apps, systems programming, and native CLI tools. One binary compiles the same source to native CPU code, Apple Metal, NVIDIA PTX, WebAssembly, and WGSL.</p>
+    <p class="doc-lede">Faber is a statically typed language spanning GPU compute, graphics shaders, web and edge apps, systems programming, and native CLI tools. The compiler provides CPU, GPU, and WebAssembly targets; target support depends on the program.</p>
   </section>
 
   <div class="locale-intro">
-    <p class="prose">Every example below is also rendered in 14 bundled reader locales — not just translated prose and compiler diagnostics, but native-language keywords, types, and code compiling through one canonical AST.</p>
+    <p class="prose">Explore ten examples in fourteen reader locales. The pages use localized keywords, type names and identifiers. Some examples differ by locale to accommodate library support in Faber 1.45.0.</p>
   </div>
 
 <!-- i18n-grid:start -->
@@ -234,7 +235,7 @@
         <h2 class="sec-h" id="s01"><span class="sec-num">01</span> Type-first declarations &amp; error channels</h2>
         <span class="sec-meta"><code>en</code> · bare <code>.fab</code> file</span>
       </div>
-      <p class="prose">Types precede names everywhere, runtime assignment uses <code>←</code>, and failable functions declare an explicit second error channel with <code>⇥</code>. Callers recover with <code>⊥</code> or handle errors explicitly; integer division floors mathematically (<code>-7 / 2 ≡ -4</code>). Here <code>signed[32]</code> is identical to the <code>i32</code> shorthand — the bracketed <code>signed[W]</code> / <code>unsigned[W]</code> form generalizes to arbitrary bit widths (up to 65,535 bits), which is useful for bit-packing and exact wire layouts.</p>
+      <p class="prose">In a declaration the type precedes the name. Runtime assignment uses <code>←</code>, and failable functions declare an explicit second error channel with <code>⇥</code>. Callers recover with <code>⊥</code> or handle errors explicitly; integer division floors mathematically (<code>-7 / 2 ≡ -4</code>). Here <code>signed[32]</code> is identical to the <code>i32</code> shorthand — the bracketed <code>signed[W]</code> / <code>unsigned[W]</code> form generalizes to arbitrary bit widths (up to 65,535 bits), which is useful for bit-packing and exact wire layouts.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>01-basics.fab</code></span>
@@ -318,7 +319,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
         <h2 class="sec-h" id="s03"><span class="sec-num">03</span> The <code>.fab</code> document format</h2>
         <span class="sec-meta">Self-contained source · docs · IR · proofs</span>
       </div>
-      <p class="prose">The <code>+++</code> section system turns a single <code>.fab</code> file into a self-contained engineering artifact: license metadata, LaTeX explanation, source, co-located tests, expected output, compiler IR snapshots (<code>hir</code>, <code>mir</code>, <code>lir</code> — shown abbreviated here; real <code>faber emit</code> artifacts carry full trees with a <code>sha256:</code> digest), and formal Lean models and proofs all travel together in one file (cryptographic signature sections are planned as well). The example below is intentionally bare-bones — it exists solely to showcase the file anatomy, not idiomatic Faber code.</p>
+      <p class="prose">The <code>+++</code> section system turns a single <code>.fab</code> file into a self-contained engineering artifact: license metadata, LaTeX explanation, source, co-located tests, expected output, compiler IR snapshots (<code>hir</code>, <code>mir</code>, <code>lir</code> — shown abbreviated here; real <code>faber emit</code> artifacts carry full trees with a <code>sha256:</code> digest), and formal Lean models and proofs all travel together in one file. The example below is intentionally bare-bones — it exists solely to showcase the file anatomy, not idiomatic Faber code.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>03-sections.fab</code></span>
@@ -381,11 +382,11 @@ Computes $\operatorname{double}(n) = n + n$ and proves equivalence to $2n$.
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Mathematical notation &amp; reduction glyphs</h2>
         <span class="sec-meta">Locale-invariant blackboard glyphs</span>
       </div>
-      <p class="prose">Mathematical notation is built directly into the compiler across every reader locale: exact <code>π</code>, complex numbers (<code>ⅈ</code>), radicals (<code>√</code>, <code>∛</code>), true division (<code>÷</code>), rounding brackets (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), infix lattice clamps (<code>⊔</code>, <code>⊓</code>), reduction and quantifier glyphs (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), linear algebra operators (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), fused all-element comparisons (<code>⊑</code>), and range membership/inclusion (<code>∈</code>, <code>⊂</code>).</p>
+      <p class="prose">Mathematical notation is built directly into the compiler across every reader locale: <code>π</code>, complex numbers (<code>ⅈ</code>), radicals (<code>√</code>, <code>∛</code>), true division (<code>÷</code>), rounding brackets (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), infix lattice clamps (<code>⊔</code>, <code>⊓</code>), reduction and quantifier glyphs (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), linear algebra operators (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), fused all-element comparisons (<code>⊑</code>), and range membership/inclusion (<code>∈</code>, <code>⊂</code>).</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
-          <span class="code-caption">$ faber run 04-math.fab → euler=true · trig=true · hyp=5.0 · cube=3.0 · ∑k²=55 · 5!=120 · ∀=true · ∃=true</span>
+          <span class="code-caption">$ faber run 04-math.fab → euler=true · trig=true · hyp=5.0 · cube=3.0 · clamp=3.0 · ∑k²=55 · 5!=120 · ∀=true · ∃=true · lattice=true · range=true</span>
         </div>
 <pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
@@ -438,11 +439,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
         <h2 class="sec-h" id="s05"><span class="sec-num">05</span> Numeric policies, ranges &amp; infinity</h2>
         <span class="sec-meta"><code>saturating</code> · <code>wrapping</code> · <code>trapping</code> · <code>inf</code> · <code>∞</code></span>
       </div>
-      <p class="prose">Host integer arithmetic computes the exact intermediate value and enforces overflow policy once at the destination store — never mid-expression. Declare <code>saturating</code>, <code>wrapping</code>, or <code>trapping</code> over inclusive (<code>…</code>), half-open (<code>‥</code>), or open-ended (<code>0.0 … ∞</code>) ranges; classify IEEE <code>∞</code> and <code>NaN</code> with <code>.finite()</code>, <code>.infinite()</code>, and <code>.nan()</code>; or opt into arbitrary-precision integers with <code>inf</code>.</p>
+      <p class="prose">Host integer arithmetic computes the exact intermediate value and enforces overflow policy once at the destination store — never mid-expression. Integer stores can saturate, wrap or trap. Floating-point stores can saturate or trap. Use inclusive (<code>…</code>), half-open (<code>‥</code>) or open-ended (<code>0.0 … ∞</code>) ranges. You can classify IEEE <code>∞</code> and <code>NaN</code> with <code>.finite()</code>, <code>.infinite()</code>, and <code>.nan()</code>; or opt into arbitrary-precision integers with <code>inf</code>.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>05-numerics.fab</code></span>
-          <span class="code-caption">$ faber run 05-numerics.fab → clamped=100 · half_open=99 · wrapped=74 · prob=1.0 · nonneg=0.0 · ieee=true</span>
+          <span class="code-caption">$ faber run 05-numerics.fab → clamped=100 · half_open=99 · wrapped=74 · checked=100 · prob=1.0 · nonneg=0.0 · ieee=true · huge=1000000000000000000000042 · narrowed=0</span>
         </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
@@ -537,11 +538,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
           <h3 class="i18n-domain-title">Graphics &amp; Geometry</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">Explore Graphics (Triga) →</a>
         </div>
-        <p class="prose">With <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), shader stage contracts (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) are library-defined annotations over fixed-rank vectors (<code>vf32[3]</code>, <code>vf32[4]</code>) and native dot products (<code>⋅</code>). <code>faber emit -t wgsl-text</code> lowers both stages to WGSL, while <code>main</code> runs the exact same fragment shader on the host CPU.</p>
+        <p class="prose">With <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), shader stage contracts (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) are library-defined annotations over fixed-rank vectors (<code>vf32[3]</code>, <code>vf32[4]</code>) and native dot products (<code>⋅</code>). <code>main</code> invokes the fragment stage directly on the host CPU.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
-            <span class="code-caption">$ faber run 07-graphics.fab (with triga) → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
+            <span class="code-caption">$ faber run --library-home &lt;library-home&gt; 07-graphics.fab → facing = [1.0, 1.0, 1.0, 1.0] · away = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
@@ -551,8 +552,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment`, and `@ Position` are library-defined contracts</span>
-<span class="tok-cm"># from `@faberlang/triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,</span>
-<span class="tok-cm"># while `main` invokes the same fragment stage directly on the host CPU.</span>
+<span class="tok-cm"># from `@faberlang/triga:shader`. `main` invokes the fragment stage directly</span>
+<span class="tok-cm"># on the host CPU.</span>
 <span class="tok-kw">class</span> <span class="tok-ty">LitVertex</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">mut</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] clip
@@ -571,6 +572,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Fragment</span>
 <span class="tok-kw">fn</span> lambert_fragment(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] normal, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] color) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] light <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
+
     <span class="tok-cm"># `⋅` is the built-in vector dot product; clamp diffuse lighting to [0, 1].</span>
     <span class="tok-kw">let</span> <span class="tok-ty">f32</span> diffuse <span class="tok-op">←</span> (normal <span class="tok-op">⋅</span> light).maximum(<span class="tok-num">0.0</span>)
     <span class="tok-kw">let</span> <span class="tok-ty">f32</span> lit <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> diffuse
@@ -581,10 +583,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
     <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] white <span class="tok-op">↤</span> [<span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] facing <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
     <span class="tok-kw">let</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] away <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-op">-</span><span class="tok-num">1.0</span>]
-    console.out <span class="tok-op">⇇</span> <span class="tok-str">"facing = § · away = §\n"</span>(
-        lambert_fragment(facing, white),
-        lambert_fragment(away, white)
-    )
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"facing = § · away = §\n"</span>(lambert_fragment(facing, white), lambert_fragment(away, white))
 }</code></pre>
         </div>
       </div>
@@ -594,11 +593,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
           <h3 class="i18n-domain-title">Web &amp; Edge</h3>
           <a class="i18n-domain-link" href="/domains/web/">Explore Web &amp; Edge (Pagina · Cloudflare) →</a>
         </div>
-        <p class="prose">Compile typed edge handlers directly to WebAssembly with zero JavaScript glue: <code>@ json</code> maps wire-level field names to Faber classes, <a href="/domains/web/">Pagina</a> builds fail-closed HTML trees, and <code>@faberlang/cloudflare:worker</code> wires incoming HTTP requests through the anonymous <code>answer</code> route handler.</p>
+        <p class="prose">This typed edge handler uses <code>@ json</code> to map wire-level field names to Faber classes; <a href="/domains/web/">Pagina</a> builds fail-closed HTML trees, and <code>@faberlang/cloudflare:worker</code> wires incoming HTTP requests through the anonymous <code>answer</code> route handler.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (with cloudflare + pagina) → WebAssembly Worker</span>
+            <span class="code-caption">$ faber check --library-home &lt;library-home&gt; 08-web.fab → ok</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
@@ -606,7 +605,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:json"</span>
 <span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"@faberlang/cloudflare:worker"</span> <span class="tok-kw">let</span> cf
-<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"@faberlang/pagina:pagina"</span> <span class="tok-kw">let</span> pagina
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"@faberlang/pagina:pagina"</span>
 
 <span class="tok-cm"># `@ json` generates typed JSON encode/decode; field annotations map wire names.</span>
 <span class="tok-kw">@</span> <span class="tok-kw">json</span>
@@ -617,14 +616,12 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 
 <span class="tok-kw">fn</span> render_card(<span class="tok-ty">string</span> title) <span class="tok-op">→</span> <span class="tok-ty">string</span> {
     <span class="tok-cm"># `pagina` builds typed HTML trees and escapes text fail-closed.</span>
-    <span class="tok-kw">let</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">"article"</span>, [pagina.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [
-        pagina.node(<span class="tok-str">"h1"</span>, [], [pagina.text_view(title)])
-    ])
+    <span class="tok-kw">let</span> pagina.View body <span class="tok-op">←</span> pagina.node(<span class="tok-str">"article"</span>, [pagina.attr(<span class="tok-str">"class"</span>, <span class="tok-str">"note"</span>)], [pagina.node(<span class="tok-str">"h1"</span>, [], [pagina.text_view(title)])])
     <span class="tok-kw">let</span> pagina.Document doc <span class="tok-op">←</span> pagina.document(<span class="tok-str">"en"</span>, [], [], [body])
-    <span class="tok-kw">return</span> pagina.html_document(doc) <span class="tok-kw">coalesce</span> <span class="tok-str">""</span>
+    <span class="tok-kw">return</span> pagina.html_document(doc) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `answer` declares a Cloudflare Worker route handler compiled directly to WebAssembly.</span>
+<span class="tok-cm"># `answer` declares a Cloudflare Worker route handler.</span>
 <span class="tok-kw">answer</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">string</span> raw_path) <span class="tok-op">→</span> <span class="tok-ty">void</span> {
     <span class="tok-kw">let</span> <span class="tok-ty">string</span> path <span class="tok-op">←</span> <span class="tok-kw">when</span> raw_path.length() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">then</span> raw_path <span class="tok-kw">else</span> cf.req_path()
 
@@ -640,7 +637,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
         <span class="tok-kw">return</span>
     }
 
-    cf.respond_text(<span class="tok-num">404</span>, <span class="tok-str">«Not found: §»</span>(path))
+    cf.respond_text(<span class="tok-num">404</span>, <span class="tok-str">"Not found: §"</span>(path))
 }
 
 <span class="tok-kw">main</span> {
@@ -699,8 +696,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"en"</span>
 
     <span class="tok-cm"># 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).</span>
     <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> wire <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">let</span> <span class="tok-ty">channel</span><span class="tok-op">&lt;</span><span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">string</span><span class="tok-op">&gt;</span> ch <span class="tok-op">←</span> <span class="tok-kw">call</span> <span class="tok-str">'@demo/frame:inspect'</span> (wire)
-    <span class="tok-kw">let</span> <span class="tok-ty">string</span> summary <span class="tok-op">←</span> ch <span class="tok-op">↦</span> <span class="tok-ty">string</span>
+    <span class="tok-kw">let</span> <span class="tok-ty">string</span> summary <span class="tok-op">←</span> <span class="tok-kw">call</span> <span class="tok-str">'@demo/frame:inspect'</span> (wire)
 
     <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> sha <span class="tok-op">←</span> crypto.digest<span class="tok-op">&lt;</span><span class="tok-kw">via</span> sha256<span class="tok-op">&gt;</span>(wire) <span class="tok-op">⊥</span> []
     console.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · page0=§ · sha256=§B\n"</span>(summary, first_word <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, sha.length())

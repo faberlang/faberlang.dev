@@ -4,14 +4,14 @@
 condition. A value conditional can use `when c then a else b` or the glyph
 spelling `c ✓ a ✗ b` (`?:` is `E0383`). `when` remains available as an
 ordinary name when it does not form a conditional. `for from`
-walks a collection, `while` repeats while a condition holds, and `until`
-repeats until a condition becomes true.
+walks a collection. On a `for` head, `while` continues while a condition
+holds, and `until` stops when a condition becomes true.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
-    let int score ← 85
+    let signed score ← 85
     if score ≽ 90 {
         console.print("A")
     }
@@ -24,13 +24,13 @@ main {
     let string status ← when score ≽ 70 then "pass" else "fail"
     console.print(status)
 
-    let list<int> nums ← [1, 2, 3]
+    let list<signed> nums ← [1, 2, 3]
     for from nums let item {
         console.print("§"(item))
     }
-    mut int n ← 0
-    while n ≺ 2 {
-        n ← n + 1
+    mut signed n ← 1
+    for ∞ while n ≺ 8 {
+        n ← n * 2
     }
     console.print("§"(n))
 }
@@ -39,10 +39,10 @@ main {
 ## `match` vs. `switch`
 
 `match` dispatches over **closed sets** only (unions, enums, variants; an open
-scrutinee is `E0870`). Use `switch` for open values such as `int` or `string`:
+scrutinee is `E0870`). Use `switch` for open values such as `signed` or `string`:
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 enum Mode {
     Fast,
@@ -60,7 +60,7 @@ main {
         }
     }
 
-    let int code ← 2
+    let signed code ← 2
     switch code {
         case 1 {
             console.print("one")
@@ -80,6 +80,8 @@ main {
 - `for exclusive n let i` counts `0` up to `n - 1`; `for inclusive n let i`
   counts `0` through `n`; `for ∞ [step k] let i` is a host unbounded loop
   (banned in kernels).
+- `for range a ‥ b` is half-open; `a … b` is inclusive. Ranges are
+  ascending; use `for reverse` for descending traversal.
 - `with` walks several sources in lockstep with one binder per source joined
   the same way (lists must have equal length).
 - A comma opens the next nested loop inward; each clause after a comma starts
@@ -90,11 +92,11 @@ main {
   optional filter guard (`if <cond>` skips non-matching iterations).
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let list<string> labels ← ["one", "two", "three"]
-    let list<int> values ← [1, 2, 3]
+    let list<signed> values ← [1, 2, 3]
     for from labels with values let label with value {
         console.print("§: §"(label, value))
     }
@@ -123,6 +125,7 @@ A `thread` loop (`for from t at [i] thread lane let v { … }`) runs its
 iterations as independent lanes. `continue` skips the rest of one lane; `break`
 and a plain `return` are refused (`E0847`, `E1035`). `return thread` ends the
 current lane from any depth of the lane body, takes no value (`E1039`), and is
-refused outside a thread loop (`E1038`; lowering is currently pending: `E1037`).
+refused outside a thread loop (`E1038`). Targets without lowering support
+refuse it with `E1037`.
 
 Fetch list: https://faberlang.org/agents/index.md

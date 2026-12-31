@@ -14,16 +14,12 @@ Tensor division semantics: floored integer ⊘, / and %, exact ÷ into float, IE
 
 Integer division rounds toward negative infinity, so the quotient and the
 remainder satisfy
-
-```text
-
-  a ⊘ b = ⌊ a / b ⌋,   
-  a mod b = a - b ⌊ a / b ⌋ ,
-
+``` math
+a \oslash b = \lfloor a / b \rfloor, \qquad
+  a \bmod b = a - b \lfloor a / b \rfloor ,
 ```
-
-and the remainder takes the sign of the divisor: -7 / 2 = -4,
--7 % 2 = 1 and -7 % -2 = -1, not the truncating -3 of C-style division.
+and the remainder takes the sign of the divisor: $`-7 / 2 = -4`$,
+$`-7 \% 2 = 1`$ and $`-7 \% -2 = -1`$, not the truncating $`-3`$ of C-style division.
 On tensors `⊘` is the elementwise glyph for the same floor division as
 `/`. `÷` is true division: it never truncates, and an `i32`
 tensor divided by an integer gives `f64`. Float division is bare IEEE, so
@@ -32,24 +28,24 @@ stopping; integer division by zero does stop the run.
 
 ## Recommended Patterns
 
-  - Use `a / b` or `a ⊘ b` for floored integer quotients, and
-        `%` for the matching remainder.
-  - Use `a ÷ b` when the real quotient is wanted, and store it in a
-        `tensor<f64, ...>`.
-  - Expect IEEE results from float tensors and test for them rather than
-        for a trap.
+- Use `a / b` or `a ⊘ b` for floored integer quotients, and
+  `%` for the matching remainder.
+- Use `a ÷ b` when the real quotient is wanted, and store it in a
+  `tensor<f64, ...>`.
+- Expect IEEE results from float tensors and test for them rather than
+  for a trap.
 
 ## Common Mistakes
 
-  - **Storing `÷` in a narrower float (`E0877`):**
-        `let tensor<f32, [4]> r ← a ÷ 2` on an `i32` tensor is
-        refused because the quotient is `f64`.
-  - **Applying `⊘` to scalars (`E1157`):** the glyph is
-        for aggregates; scalars use `/`.
-  - **Mixing element types (`E1153`):** `f32` over
-        `i32` tensors needs an explicit `↦` first.
-  - **Expecting truncation:** `-7 / 2` is `-4`, and the
-        remainder follows the divisor's sign.
+- **Storing `÷` in a narrower float (`E0877`):**
+  `let tensor<f32, [4]> r ← a ÷ 2` on an `i32` tensor is
+  refused because the quotient is `f64`.
+- **Applying `⊘` to scalars (`E1157`):** the glyph is
+  for aggregates; scalars use `/`.
+- **Mixing element types (`E1153`):** `f32` over
+  `i32` tensors needs an explicit `↦` first.
+- **Expecting truncation:** `-7 / 2` is `-4`, and the
+  remainder follows the divisor’s sign.
 
 ## Grammar
 

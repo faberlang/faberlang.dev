@@ -85,6 +85,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/" aria-current="page">Get Started</a>
       </nav>
@@ -145,8 +146,8 @@
     <p class="doc-lede">
       Faber ships as a SHA-256-verified binary (<code>78.8 MiB</code> macOS arm64 /
       <code>81.6 MiB</code> Linux x64 / <code>77.6 MiB</code> Windows x64 compressed archive, exposing
-      <code>faber</code> and <code>fsh</code>) alongside the matching <code>faber-device-runtime</code>.
-      Cranelift JIT/AOT, compile-time AIR autodiff, KIR lowering, all 60 Norma stdlib modules, 14 reader
+      <code>faber</code> and <code>fsh</code>). A matching <code>faber-device-runtime</code> is distributed separately.
+      Cranelift JIT/AOT, compile-time AIR autodiff, KIR lowering, the Norma stdlib, 14 reader
       locales, built-in LSP &amp; MCP servers, embedded skills, and the reference corpus are bundled inside.
     </p>
   </section>
@@ -163,9 +164,9 @@
         <div class="code-head">
           <span class="code-title">Install <code>faber 1.45.0</code></span>
           <div class="code-right">
-            <span class="code-caption" data-cmd-target>Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)</span>
+            <span class="code-caption" data-cmd-target>Recommended on macOS arm64 &amp; Linux x64</span>
             <div class="tab-strip" role="tablist" aria-label="Install method">
-              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-brew" data-cmd-note="Recommended on macOS arm64 &amp; Linux x64 (includes device runtime)">Homebrew</button>
+              <button type="button" class="pill-btn" role="tab" aria-selected="true" data-active="true" data-tab-target="inst-brew" data-cmd-note="Recommended on macOS arm64 &amp; Linux x64">Homebrew</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-npm" data-cmd-note="npm / npx (exposes faber and fsh)">npm / npx</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-uv" data-cmd-note="uv / PyPI (exposes faberlang and fsh)">uv / PyPI</button>
               <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tab-target="inst-ps1" data-cmd-note="Windows x64 PowerShell installer · SHA-256 verified · installs into ~/.faber">PowerShell</button>
@@ -264,8 +265,8 @@ Hello, Faber!
 <span class="tok-cm"># Compile a standalone native executable via Cranelift</span>
 $ faber build hello.fab
 
-<span class="tok-cm"># Or evaluate a program inline with fsh</span>
-$ fsh -e $<span class="tok-str">'import from "faber:console"\nmain { console.out ⇇ "§\n"(-7 / 2) }'</span>
+<span class="tok-cm"># Or evaluate a program inline with fsh (Bash)</span>
+$ fsh -e $<span class="tok-str">'import from "faber:console"\nmain { console.out ⇇ "§\\n"(-7 / 2) }'</span>
 -4</code></pre>
       </div>
     </div>
@@ -274,25 +275,23 @@ $ fsh -e $<span class="tok-str">'import from "faber:console"\nmain { console.out
   <!-- 03: GPU Execution & External Emitters -->
   <section class="sec" aria-labelledby="g03">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="g03"><span class="sec-num">03</span> Add external emitters &amp; run on GPU</h2>
+      <h2 class="sec-h" id="g03"><span class="sec-num">03</span> Explore emitters &amp; run on GPU</h2>
       <a class="sec-meta" href="/domains/compute/">GPU scaling &amp; multi-GPU pods →</a>
     </div>
     <p class="prose">
-      Homebrew and the shell installer include <code>faber-device-runtime</code> alongside <code>faber</code>.
-      Install any host or GPU emitter plugin (<code>metal</code>, <code>cuda</code>, <code>amd</code>,
-      <code>rust</code>, <code>c</code>, <code>go</code>, <code>python</code>, <code>swift</code>, <code>ts</code>)
-      on demand with <code>faber library install</code> or sync all of them at once.
+      The shell installer attempts to install a matching <code>faber-device-runtime</code> alongside <code>faber</code> when available.
+      Use <code>faber targets</code> to inspect available targets. The compiler includes host and GPU emitters;
+      plugins can also be installed with <code>faber library install</code> or synced with an update.
     </p>
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title">Sync emitter plugins &amp; verify GPU execution</span>
-        <span class="code-caption">Zero nvcc, CUDA toolkit, MPI, or PyTorch required</span>
+        <span class="code-title">Inspect targets &amp; run a compatible kernel</span>
+        <span class="code-caption">GPU execution requires a supported device and runtime</span>
       </div>
-<pre class="code-pre"><code><span class="tok-cm"># Install all host &amp; GPU emitter plugins (or one: faber library install @faberlang/faber-emit-metal)</span>
-$ faber update --with-emitters all
+<pre class="code-pre"><code>$ faber targets
 $ faber doctor
 
-<span class="tok-cm"># Inspect GPU shader/PTX output or execute directly on CPU / Metal / CUDA</span>
+<span class="tok-cm"># With a compatible kernel.fab, inspect Metal output or run on Metal</span>
 $ faber emit --target metal kernel.fab
 $ faber run --device metal kernel.fab</code></pre>
     </div>

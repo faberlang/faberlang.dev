@@ -13,9 +13,9 @@ list<T> | [<element>, …] | xs.append(x) | xs.length() | xs[i] | xs.slice(from,
 ## Model
 
 `list<T>` (Latin `lista<T>`) is a finite sequence: a function
-i ↦ x_i from the positions {0, 1, …, n-1} into T. Order and
-repeated values are part of the value, `length()` is n, and
-`xs[i]` is defined only for 0 ≤ i < n; outside that domain the run
+$`i \mapsto x_i`$ from the positions $`\{0, 1, \dots, n-1\}`$ into $`T`$. Order and
+repeated values are part of the value, `length()` is $`n`$, and
+`xs[i]` is defined only for $`0 \le i < n`$; outside that domain the run
 ends. An unbounded list is an aliasing container: `mut b ← a` shares the
 storage with `a`, while `copy a` makes an independent list. The
 literal `[a, b, c]` builds a list, and `spread` splices another
@@ -23,28 +23,28 @@ list into it.
 
 ## Recommended Patterns
 
-  - Give the destination its type: `let list<int> xs ← [1, 2, 3]`,
-        or `let list<int> v ← empty` for an empty list.
-  - Choose the read by what a missing position means: `xs[i]` when
-        the index is known to be valid, `xs.get(i)` for
-        `T ∪ none`, `xs.at(i)` to report on the error channel.
-  - Declare the list `mut` before calling `append`,
-        `insert`, `remove_first` and the other mutators.
+- Give the destination its type: `let list<signed> xs ← [1, 2, 3]`,
+  or `let list<signed> v ← empty` for an empty list.
+- Choose the read by what a missing position means: `xs[i]` when
+  the index is known to be valid, `xs.get(i)` for
+  `T ∪ none`, `xs.at(i)` to report on the error channel.
+- Declare the list `mut` before calling `append`,
+  `insert`, `remove_first` and the other mutators.
 
 ## Common Mistakes
 
-  - **Leaving the element type unknown (`E1339`,
-        `E1371`):** `let _ xs ← empty` and
-        `let _ xs ← []` give the compiler nothing to infer from.
-  - **Mutating a `let` list (`E1503`):**
-        `xs.append(3)` needs `mut xs`.
-  - **Using another language's names (`E0547`,
-        `E0535`):** `xs.size()` and `xs.remove_at(0)` are
-        unknown methods, and `xs.length` without parentheses is refused
-        because `length` is a method.
-  - **Reading past the end:** `xs[5]` on a three-element list
-        ends the run; use `get` or `at` when the index is not
-        proven.
+- **Leaving the element type unknown (`E1339`,
+  `E1371`):** `let _ xs ← empty` and
+  `let _ xs ← []` give the compiler nothing to infer from.
+- **Mutating a `let` list (`E1503`):**
+  `xs.append(3)` needs `mut xs`.
+- **Using another language’s names (`E0547`,
+  `E0535`):** `xs.size()` and `xs.remove_at(0)` are
+  unknown methods, and `xs.length` without parentheses is refused
+  because `length` is a method.
+- **Reading past the end:** `xs[5]` on a three-element list
+  ends the run; use `get` or `at` when the index is not
+  proven.
 
 ## Grammar
 
@@ -60,13 +60,13 @@ type_arguments ::= '<' type_argument (',' type_argument)* '>'
 import from "norma:console"
 
 main {
-    let list<int> vacuares ← empty
+    let list<signed> vacuares ← empty
     let _ numeri ← [1, 2, 3, 4, 5]
     let _ nomina ← ["Marcus", "Julia", "Gaius"]
     let _ vexilla ← [true, false, true]
     let _ matrix ← [[1, 2], [3, 4], [5, 6]]
-    let list<int> primum ← [1, 2, 3]
-    let list<int> secundum ← [4, 5, 6]
+    let list<signed> primum ← [1, 2, 3]
+    let list<signed> secundum ← [4, 5, 6]
     let _ coniuncta ← [spread primum, spread secundum]
     let _ aucta ← [0, spread primum, 99]
     console.out ⇇ "§\n"(vacuares.length())

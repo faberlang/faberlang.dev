@@ -18,52 +18,48 @@ fixed resolution since the epoch. The precision marker picks the tick:
 milliseconds, microseconds and nanoseconds, and a bare `instant` counts
 seconds. Changing precision rescales the tick count, so narrowing drops the
 finer part and widening is exact:
-
-```text
-
-  `ns` → `ms`:  t ↦ t / 10^{6}\ (remainder dropped),
-    
-  `ms` → `ns`:  t ↦ t ⋅ 10^{6}.
-
+``` math
+\texttt{ns} \to \texttt{ms}:\; t \mapsto t / 10^{6}\ \text{(remainder dropped)},
+  \qquad
+  \texttt{ms} \to \texttt{ns}:\; t \mapsto t \cdot 10^{6}.
 ```
-
 Widening is therefore implicit, and narrowing needs `↦`. Text with a
 numeric offset normalizes to the same UTC instant, and the wire form printed by
 `↦ string` carries exactly the fractional digits of the precision
-(none, three, six or nine). Two instants compare at the coarser operand's
+(none, three, six or nine). Two instants compare at the coarser operand’s
 precision. The clock, `tempus.now()` from `norma:time`, reads at
 nanosecond precision.
 
 ## Recommended Patterns
 
-  - Read the clock once at full precision, then narrow at the point of use:
-        `nanos ↦ instant<ms>`.
-  - Parse wire text at the precision you intend to keep:
-        `carrier ↦ instant<us>`.
-  - Compare at the declared precision when sub-tick differences must not
-        matter.
+- Read the clock once at full precision, then narrow at the point of use:
+  `nanos ↦ instant<ms>`.
+- Parse wire text at the precision you intend to keep:
+  `carrier ↦ instant<us>`.
+- Compare at the declared precision when sub-tick differences must not
+  matter.
 
 ## Common Mistakes
 
-  - **Narrowing without `↦` (`E0900`):**
-        `let instant<ms> m ← n` from an `instant<ns>` is
-        refused; write `n ↦ instant<ms>`.
-  - **Inventing a precision (`E0516`):** only `ms`,
-        `us` and `ns` are markers; seconds is the bare
-        `instant`.
-  - **Using `∷` instead of `↦` (`E1435`):** a
-        dynamic value cannot be asserted into an `instant` at compile
-        time; extract it with a conversion.
-  - **Leaving a parse unhandled (`E1138`):**
-        `s ↦ instant` can fail, so outside `main` it needs a
-        `⊥` default or a `⇥` channel.
-  - **Doing arithmetic on instants (`E1208`):**
-        `m + 1` is refused; an instant is a point, not a number.
+- **Narrowing without `↦` (`E0900`):**
+  `let instant<ms> m ← n` from an `instant<ns>` is
+  refused; write `n ↦ instant<ms>`.
+- **Inventing a precision (`E0516`):** only `ms`,
+  `us` and `ns` are markers; seconds is the bare
+  `instant`.
+- **Using `∷` instead of `↦` (`E1435`):** a
+  dynamic value cannot be asserted into an `instant` at compile
+  time; extract it with a conversion.
+- **Leaving a parse unhandled (`E1138`):**
+  `s ↦ instant` can fail, so outside `main` it needs a
+  `⊥` default or a `⇥` channel.
+- **Doing arithmetic on instants (`E1208`):**
+  `m + 1` is refused; an instant is a point, not a number.
 
 ## Grammar
 
 ```ebnf
-base_type ::= hole_type | function_type | param_int_type | param_float_type | param_decimal_type | param_bits_type | bounded_text_type | width_type_sugar | ratio_type | failable_promissum_type | qualified_type type_arguments?
+base_type ::= hole_type | function_type | param_int_type | param_float_type | param_decimal_type | param_bits_type | bounded_text_type | width_type_sugar | ratio_type | punctum_type | 'size' | 'stream' '<' type_annotation alternate_exit_clause? '>' | failable_promissum_type | qualified_type type_arguments?
 type_arguments ::= '<' type_argument (',' type_argument)* '>'
 ```
 

@@ -5,9 +5,9 @@
 `⊥ default` fallback, or an enclosing `⇥ E` channel (`E1137`).
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn divide(int a, int b) → int ⇥ string {
+fn divide(signed a, signed b) → signed ⇥ string {
     if b ≡ 0 {
         throw "division by zero"
     }
@@ -23,7 +23,7 @@ main {
         result ← err
     }
     console.print(result)
-    let int fallback ← divide(7, 0) ⊥ -1
+    let signed fallback ← divide(7, 0) ⊥ -1
     console.print("§"(fallback))
 }
 ```

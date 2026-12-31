@@ -5,14 +5,14 @@ holds. Both need a `⇥` channel on the function. For unrecoverable invariant
 checks that abort rather than throw, use `assert`.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn divide(int a, int b) → int ⇥ string {
+fn divide(signed a, signed b) → signed ⇥ string {
     require b ≢ 0 throw "division by zero"
     return a / b
 }
 
-fn require_non_negative(int value) → int ⇥ string {
+fn require_non_negative(signed value) → signed ⇥ string {
     reject value ≺ 0 throw "negative value"
     return value
 }
@@ -20,8 +20,8 @@ fn require_non_negative(int value) → int ⇥ string {
 main {
     mut string result ← ""
     do {
-        let int q ← divide(7, 2)
-        let int v ← require_non_negative(3)
+        let signed q ← divide(7, 2)
+        let signed v ← require_non_negative(3)
         assert q ≡ 3
         result ← "§ §"(q, v)
     }

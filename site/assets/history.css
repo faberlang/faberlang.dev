@@ -1,0 +1,190 @@
+/* The overview uses the left margin for dates. Chapters share its reading width. */
+.history { padding-top: 54px; gap: 36px; }
+.history > * { min-width: 0; }
+.history .doc-head h1 { font-size: clamp(30px, 4.2vw, 42px); text-wrap: balance; }
+.history .doc-lede { max-width: 76ch; font-size: 17px; }
+.history-index {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 2px solid var(--accent);
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--rule-mid);
+}
+.history-index a {
+  background: var(--bg);
+  padding: 12px 6px 12px 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.history-index a span {
+  display: block;
+  margin-bottom: 5px;
+  font: 500 12px/1 var(--mono);
+  color: var(--teal);
+}
+.history-index a:hover, .history-index a:focus-visible { background: var(--surface); }
+.history-index a[aria-current] { background: var(--surface); box-shadow: inset 0 -3px var(--accent); }
+.history-note {
+  border-top: 1px solid var(--rule-mid);
+  color: var(--muted);
+  padding-top: 22px;
+  font-size: 14px;
+}
+.history-note h2 { font-size: 16px; color: var(--ink); margin: 0; }
+.history-note p { max-width: 82ch; margin: 6px 0 0; }
+.history-toc {
+  display: grid;
+  align-self: start;
+  position: sticky;
+  top: 92px;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  padding: 4px;
+}
+.history-toc a { text-decoration: none; color: var(--muted); }
+.history-toc a:hover, .history-toc a:focus-visible { text-decoration: underline; color: var(--accent); }
+.history-text p[id] { scroll-margin-top: 44px; }
+.history-reading, .history-entry {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 28px;
+  scroll-margin-top: 42px;
+}
+.history-entry + .history-entry { border-top: 1px solid var(--rule-mid); padding-top: 36px; }
+.history-date {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+.history-date span {
+  display: block;
+  font: 500 28px/1 var(--mono);
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.history-text {
+  min-width: 0;
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+article.history-text { margin: 0 auto; width: 100%; }
+.history-text h2 {
+  margin: 2em 0 .55em;
+  font-size: clamp(21px, 2.6vw, 25px);
+  letter-spacing: -.022em;
+  line-height: 1.25;
+  text-wrap: balance;
+  scroll-margin-top: 42px;
+}
+.history-text h2:first-child { margin-top: 0; }
+.history-text p { margin: 0 0 1em; }
+.history-text p:last-child { margin-bottom: 0; }
+.history-text p code { overflow-wrap: anywhere; }
+.history-more, .history-moves { font-size: 14px; font-weight: 600; }
+.history-moves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--rule-mid);
+  padding-top: 18px;
+}
+.history-text figure, .history-text .table-wrap { margin: 26px 0; }
+.history-text figcaption, .history-text caption {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: left;
+  margin-top: 10px;
+  caption-side: bottom;
+}
+.history-text table { font-variant-numeric: tabular-nums; }
+.specimen pre {
+  margin: 0;
+  font: 14px/1.65 var(--mono);
+  background: var(--code);
+  border-left: 3px solid var(--accent);
+  padding: 18px 20px;
+  overflow-x: auto;
+}
+.specimen b { color: var(--accent); }
+.specimen span { color: var(--ochre); }
+.history-terms {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  border-top: 1px solid var(--rule-mid);
+  margin: 24px 0;
+}
+.history-terms > * { margin: 0; border-bottom: 1px solid var(--border); padding: 10px 0; }
+.history-terms dt { color: var(--teal); font: 600 18px/1.5 var(--mono); }
+.history-terms dd { font-size: 15px; }
+.history-halo div {
+  display: grid;
+  text-align: center;
+  font: 500 13px/2 var(--mono);
+  background: var(--tint);
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.history-halo span { padding: 14px 0; }
+.history-halo b { background: var(--accent); color: var(--on-accent); }
+.history-halo div + div b { background: var(--teal); color: var(--bg); }
+.volume-key, .volume-dates { display: flex; align-items: baseline; gap: 12px; font-size: 13px; }
+.volume-key strong { margin-right: auto; }
+.volume-key span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  background: var(--accent);
+}
+.volume-key span:last-child::before, .volume-bars i + i { background: var(--teal); }
+.volume-bars {
+  height: 170px;
+  display: flex;
+  gap: 1.2%;
+  background: repeating-linear-gradient(to top, var(--border) 0 1px, transparent 1px 25%);
+  margin: 12px 0 4px;
+  border-bottom: 1px solid var(--rule-mid);
+}
+.volume-bars span { flex: 1; display: flex; align-items: end; gap: 1px; }
+.volume-bars i { flex: 1; background: var(--accent); min-height: 1px; }
+.volume-dates { justify-content: space-between; color: var(--muted); font: 12px/1.5 var(--mono); }
+@media (max-width: 850px) {
+  .history-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .history-reading, .history-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .history-toc {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    max-height: none;
+    padding: 0 0 18px;
+    border-bottom: 1px solid var(--rule-mid);
+    margin-bottom: 14px;
+  }
+  .history-toc strong { grid-column: 1 / -1; }
+  .history-toc a { color: var(--accent); text-decoration: underline; }
+  .history-text { max-width: none; }
+  .history-date { position: static; display: flex; align-items: center; gap: 10px; }
+  .history-date span { font-size: 15px; margin: 0; }
+}
+@media (max-width: 560px) {
+  .history { gap: 28px; padding-top: 84px; }
+  .history-index { grid-template-columns: 1fr 1fr; }
+  .history-index a { padding: 9px 5px 9px 8px; font-size: 13px; }
+  .history-index a span { font-size: 11px; }
+  .history-toc { grid-template-columns: 1fr; gap: 8px; }
+  .specimen pre { font-size: 12px; padding: 14px 10px; }
+  .history-text table.booktabs :is(th,td) { padding: 7px 5px; font-size: 12px; }
+  .volume-key { flex-wrap: wrap; gap: 4px 12px; }
+}

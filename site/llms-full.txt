@@ -18,7 +18,7 @@ This file is the generated keyword catalog, not the writing guide.
 ## Language shape
 
 - Type-first bindings: `string name`, not `name: string`.
-- English reader words: `fn`, `class`, `const`, `return`, `if`, `for`, `main` (console output uses `import from "norma:console"` + `console.print(...)`, not deprecated `print`).
+- English reader words: `fn`, `class`, `const`, `return`, `if`, `for`, `main` (console output uses `import from "faber:console"` + `console.out ⇇ ...`, not deprecated `print`).
 - Glyphs: `←` bind, `→` return type, `⇥` error channel, `≡` equality, `∪` union, `¬` logical NOT, `∼` bitwise NOT, `⊨`/`⊭` type satisfaction, `⁇` expression coalescing.
 - Nullable type: `T ∪ none`. Null value: `null`. Optional access: `x?field`, `x!field` (`?.` and `!.` are retired with `E1888`).
 - Comments: `#` (own line or end-of-line). No `//`.
@@ -26,12 +26,12 @@ This file is the generated keyword catalog, not the writing guide.
 
 ## Generated explain reference
 
-- Compiler version: 1.35.0
-- Canonical term pages: 275
-- Alias spellings: 88
+- Compiler version: 1.45.0
+- Canonical term pages: 279
+- Alias spellings: 93
 - Legacy redirects: 21
 - Categories: 36
-- Source: `faber explain --export` (embedded in the binary)
+- Source: `faber explain --export` (embedded in the binary; descriptions corrected where needed)
 
 Each canonical record has: term, kind, category, summary, syntax signature, aliases, relations, and page URL.
 
@@ -39,7 +39,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - annotation (3) — `faber explain --category annotation`
 - arithmetic (25) — `faber explain --category arithmetic`
-- async (7) — `faber explain --category async`
+- async (8) — `faber explain --category async`
 - binding (14) — `faber explain --category binding`
 - bits (6) — `faber explain --category bits`
 - branch (12) — `faber explain --category branch`
@@ -50,16 +50,16 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - console (6) — `faber explain --category console`
 - conversion (7) — `faber explain --category conversion`
 - device (3) — `faber explain --category device`
-- endpoint (1) — `faber explain --category endpoint`
+- endpoint (2) — `faber explain --category endpoint`
 - error (10) — `faber explain --category error`
 - format (3) — `faber explain --category format`
-- function (16) — `faber explain --category function`
-- generic (3) — `faber explain --category generic`
+- function (17) — `faber explain --category function`
+- generic (1) — `faber explain --category generic`
 - jump (4) — `faber explain --category jump`
 - kernel (3) — `faber explain --category kernel`
-- list (3) — `faber explain --category list`
+- list (5) — `faber explain --category list`
 - literal (9) — `faber explain --category literal`
-- logic (13) — `faber explain --category logic`
+- logic (12) — `faber explain --category logic`
 - loop (6) — `faber explain --category loop`
 - map (1) — `faber explain --category map`
 - package (5) — `faber explain --category package`
@@ -68,8 +68,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - reduction (9) — `faber explain --category reduction`
 - set (1) — `faber explain --category set`
 - tensor (7) — `faber explain --category tensor`
-- testing (20) — `faber explain --category testing`
-- type (24) — `faber explain --category type`
+- testing (18) — `faber explain --category testing`
+- type (28) — `faber explain --category type`
 - variant (2) — `faber explain --category variant`
 - vector (3) — `faber explain --category vector`
 - word-param (1) — `faber explain --category word-param`
@@ -79,11 +79,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - annotation: 8
 - concept: 15
 - conversion: 3
-- keyword: 126
+- keyword: 131
 - literal: 3
-- modifier: 4
-- operator: 99
-- type: 17
+- modifier: 5
+- operator: 98
+- type: 16
 
 ### Canonical terms
 
@@ -128,7 +128,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `+`
 - Kind: operator
 - Category: arithmetic
-- Summary: `+` adds two numbers and concatenates two strings.
+- Summary: Adds numbers or concatenates strings.
 - Syntax: `<number> + <number> | <string> + <string>`
 - Aliases: none
 - Related: `string`, `string (type)`, `§`, `↦`
@@ -140,8 +140,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `<`
 - Kind: keyword
 - Category: type
-- Summary: Declares a type alias.
-- Syntax: `type <name> = <type>`
+- Summary: Delimit type arguments and generic parameters.
+- Syntax: `list<signed> | fn f<T>(T x) → T`
 - Aliases: none
 - Related: `class`, `interface`, `object`, `∪`
 - Page: https://faberlang.org/agents/reference/angle-open.md
@@ -152,8 +152,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `=`
 - Kind: operator
 - Category: binding
-- Summary: Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
-- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Summary: Separates a definition or declared default from its value.
+- Syntax: `const signed LIMIT = 8 | type Index = unsigned`
 - Aliases: none
 - Related: `=`, `const`, `mut`, `↑`, `↓`
 - Page: https://faberlang.org/agents/reference/equals.md
@@ -164,8 +164,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `>`
 - Kind: keyword
 - Category: type
-- Summary: Declares a type alias.
-- Syntax: `type <name> = <type>`
+- Summary: Delimit type arguments and generic parameters.
+- Syntax: `list<signed> | fn f<T>(T x) → T`
 - Aliases: none
 - Related: `class`, `interface`, `object`, `∪`
 - Page: https://faberlang.org/agents/reference/angle-close.md
@@ -224,8 +224,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `alias`
 - Kind: annotation
 - Category: cli
-- Summary: CLI root with options, operands, subcommands, and module mounts.
-- Syntax: `@ cli <name>`
+- Summary: Adds a second spelling for a command.
+- Syntax: `@ alias "g"`
 - Aliases: none
 - Related: `command`, `commands`, `option`, `operand`, `args`, `description`, `global`, `version`, `alias`
 - Page: https://faberlang.org/agents/reference/alias.md
@@ -253,6 +253,30 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Aliases: none
 - Related: `or`, `not`
 - Page: https://faberlang.org/agents/reference/and.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `answer`
+
+- Canonical: `answer`
+- Kind: keyword
+- Category: endpoint
+- Summary: Declares a route handler or an external route contract.
+- Syntax: `answer '@owner/pkg:op' (T input) → R { … }`
+- Aliases: none
+- Related: `call`, `conversio`
+- Page: https://faberlang.org/agents/reference/answer.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `arena`
+
+- Canonical: `arena`
+- Kind: modifier
+- Category: function
+- Summary: Runs a function or method body in a pooled child arena and promotes only its exit values.
+- Syntax: `fn <name>(...) arena → <type>`
+- Aliases: none
+- Related: `static`, `pure`, `readonly`
+- Page: https://faberlang.org/agents/reference/arena.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `args`
@@ -296,10 +320,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `async`
 - Kind: keyword
 - Category: async
-- Summary: Callable posture for asynchronous finite functions.
+- Summary: Declares an asynchronous function with one eventual result.
 - Syntax: `fn name(…) async → T`
 - Aliases: none
-- Related: `futura`, `promise`, `await`
+- Related: `futura`, `promissum`, `await`
 - Page: https://faberlang.org/agents/reference/async.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -347,7 +371,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Summary: atomic<i32> operations are storage-sensitive compiler-owned methods.
 - Syntax: `atomic<i32> | atomic<u32>`
 - Aliases: none
-- Related: `int`
+- Related: `numerus`
 - Page: https://faberlang.org/agents/reference/atomic.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -356,10 +380,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `await`
 - Kind: keyword
 - Category: async
-- Summary: Awaits a `promise` and discards the success value.
-- Syntax: `await future`
+- Summary: Suspends at a statement boundary until the asynchronous result is available.
+- Syntax: `await pending | let T result ↢ pending | return await pending`
 - Aliases: none
-- Related: `return`, `async`, `promise`
+- Related: `return`, `async`, `promissum`
 - Page: https://faberlang.org/agents/reference/await.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -390,25 +414,13 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 #### `bench`
 
 - Canonical: `bench`
-- Kind: type
+- Kind: keyword
 - Category: testing
-- Summary: Marks a test for metered or measured execution.
+- Summary: Marks a test for measured execution.
 - Syntax: `bench`
 - Aliases: none
-- Related: `timeout`, `first`, `take_last`
+- Related: `test`, `timeout`, `first`
 - Page: https://faberlang.org/agents/reference/bench.md
-- Source: `faber explain --export` (embedded in the binary)
-
-#### `bits`
-
-- Canonical: `bits`
-- Kind: concept
-- Category: generic
-- Summary: A raw-bits generic type parameter stays opaque while accepting b8 through b64 witnesses.
-- Syntax: `fn keep<bits B>(B value) → B — the word `bits` constrains B to b8, b16, b32 or b64`
-- Aliases: none
-- Related: none
-- Page: https://faberlang.org/agents/reference/bits.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `Bits`
@@ -416,11 +428,23 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `Bits`
 - Kind: conversion
 - Category: conversion
-- Summary: The Bits conversion hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — u16↔f16, u16↔bf16, u32↔f32, u64↔f64 only.
-- Syntax: `u16|u32|u64 ↦ b16|b32|b64 ↦ f16|bf16|f32|f64 and f16|bf16|f32|f64 ↦ b16|b32|b64 ↦ u16|u32|u64`
+- Summary: The Bits conversion hint is retired: a bit pattern is a b16, b32 or b64 value, and ↦ bN reads or writes it — (i16|u16)↔(f16|bf16), (i32|u32)↔f32, (i64|u64)↔f64 only.
+- Syntax: `(i16|u16) ↦ b16 ↦ (f16|bf16), (i32|u32) ↦ b32 ↦ f32, (i64|u64) ↦ b64 ↦ f64, and each route mut reverse`
 - Aliases: `Bits hint`
 - Related: `↦`, `float`, `list<b8>`
 - Page: https://faberlang.org/agents/reference/bits-conversion.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `bits`
+
+- Canonical: `bits`
+- Kind: concept
+- Category: generic
+- Summary: Constrains a type parameter to the family of fixed-width bit strings.
+- Syntax: `fn keep<bits B>(B value) → B`
+- Aliases: none
+- Related: none
+- Page: https://faberlang.org/agents/reference/bits.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `block-string`
@@ -440,8 +464,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `bool`
 - Kind: keyword
 - Category: type
-- Summary: Primitive types `bool`, `void`, and `unknown`.
-- Syntax: `bool | void | unknown`
+- Summary: Boolean values are true or false.
+- Syntax: `bool`
 - Aliases: none
 - Related: `true`, `false`, `fn`, `∷`, `void`
 - Page: https://faberlang.org/agents/reference/bool.md
@@ -464,8 +488,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `call`
 - Kind: keyword
 - Category: endpoint
-- Summary: `call` opens a `channel` endpoint and materializes the stream with an explicit `conversion` target.
-- Syntax: `call 'runtime:echo' (payload) ↦ string`
+- Summary: Requests the reply from a non-generator route.
+- Syntax: `call '@owner/pkg:op' (value)`
 - Aliases: none
 - Related: `conversio`
 - Page: https://faberlang.org/agents/reference/call.md
@@ -512,8 +536,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `char`
 - Kind: type
 - Category: literal
-- Summary: Built-in one-scalar char type: literals, comparisons, classification predicates and conversions.
-- Syntax: `'<letter>' | c.upper() | c.digit() | c ↦ int | c ↦ string`
+- Summary: Represents one ASCII character or one Unicode scalar as fixed-length text.
+- Syntax: `ascii[1] | string[1]`
 - Aliases: `littera`
 - Related: `char`, `string`, `↦`
 - Page: https://faberlang.org/agents/reference/char.md
@@ -536,8 +560,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `cli`
 - Kind: annotation
 - Category: cli
-- Summary: CLI root with options, operands, subcommands, and module mounts.
-- Syntax: `@ cli <name>`
+- Summary: Declares the root of a command-line interface.
+- Syntax: `@ cli { name = "example" }`
 - Aliases: none
 - Related: `command`, `commands`, `option`, `operand`, `args`, `description`, `global`, `version`, `alias`
 - Page: https://faberlang.org/agents/reference/cli.md
@@ -572,8 +596,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `command`
 - Kind: annotation
 - Category: cli
-- Summary: CLI root with options, operands, subcommands, and module mounts.
-- Syntax: `@ cli <name>`
+- Summary: Declares a subcommand handler.
+- Syntax: `@ command { name = "greet" }`
 - Aliases: none
 - Related: `command`, `commands`, `option`, `operand`, `args`, `description`, `global`, `version`, `alias`
 - Page: https://faberlang.org/agents/reference/command.md
@@ -584,8 +608,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `commands`
 - Kind: annotation
 - Category: cli
-- Summary: CLI root with options, operands, subcommands, and module mounts.
-- Syntax: `@ cli <name>`
+- Summary: Groups commands under a CLI root.
+- Syntax: `@ cli { name = "example" }`
 - Aliases: none
 - Related: `command`, `commands`, `option`, `operand`, `args`, `description`, `global`, `version`, `alias`
 - Page: https://faberlang.org/agents/reference/commands.md
@@ -633,7 +657,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: concept
 - Category: binding
 - Summary: D-6: a copy parameter receives a deep duplicate at entry; the caller's value is untouched.
-- Syntax: `fn take(copy list<int> items)`
+- Syntax: `fn take(copy list<signed> items)`
 - Aliases: none
 - Related: `list`
 - Page: https://faberlang.org/agents/reference/copy.md
@@ -788,7 +812,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `errors`
 - Kind: keyword
 - Category: function
-- Summary: Marks a function parameter or binding as carrying an error value.
+- Summary: Legacy function modifier that introduces a local with unknown type.
 - Syntax: `fn <name>(...) errors <ident> → <type>`
 - Aliases: none
 - Related: `⇥`, `catch`, `throw`
@@ -800,8 +824,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `exclusive`
 - Kind: keyword
 - Category: range
-- Summary: Creates an implied zero-start exclusive range with the English `exclusive` keyword.
-- Syntax: `for exclusive <expression> let <name> { … }`
+- Summary: Iterates from zero up to an exclusive bound.
+- Syntax: `for exclusive n let i { … }`
 - Aliases: none
 - Related: `inclusive`, `‥`
 - Page: https://faberlang.org/agents/reference/exclusive.md
@@ -825,7 +849,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: keyword
 - Category: testing
 - Summary: Defines a single test case and its modifiers.
-- Syntax: `test <name> [modifiers] <block>`
+- Syntax: `test <name> [modifiers] [async] <block>`
 - Aliases: none
 - Related: `describe`, `assert`, `skip`, `todo`
 - Page: https://faberlang.org/agents/reference/expect-failure.md
@@ -883,11 +907,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - Canonical: `first`
 - Kind: type
-- Category: testing
-- Summary: Marks a test for metered or measured execution.
-- Syntax: `bench`
-- Aliases: none
-- Related: `timeout`, `first`, `take_last`
+- Category: list
+- Summary: Reads list elements and prefixes or suffixes.
+- Syntax: `<list>.first(), <list>.last(), <list>.take(n), <list>.take_last(n)`
+- Aliases: `last`
+- Related: `list`, `bench`
 - Page: https://faberlang.org/agents/reference/first.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -908,10 +932,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `float`
 - Kind: keyword
 - Category: type
-- Summary: Primitive floating-point number type.
-- Syntax: `float`
+- Summary: Binary floating-point values and their operations.
+- Syntax: `float | f16 | bf16 | f32 | f64 | float[S, E, M]`
 - Aliases: none
-- Related: `int`, `↦`
+- Related: `numerus`, `↦`
 - Page: https://faberlang.org/agents/reference/float.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -992,8 +1016,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `global`
 - Kind: keyword
 - Category: cli
-- Summary: Marks an option or operand as global.
-- Syntax: `global`
+- Summary: Makes a command-line option available to subcommands.
+- Syntax: `@ option { binding = verbose, long = "verbose", type = bool, global = true }`
 - Aliases: none
 - Related: `option`, `operand`
 - Page: https://faberlang.org/agents/reference/global.md
@@ -1083,18 +1107,6 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Page: https://faberlang.org/agents/reference/instant.md
 - Source: `faber explain --export` (embedded in the binary)
 
-#### `int`
-
-- Canonical: `int`
-- Kind: keyword
-- Category: type
-- Summary: Primitive integer number type.
-- Syntax: `int`
-- Aliases: `integer`
-- Related: `float`, `↦`
-- Page: https://faberlang.org/agents/reference/int.md
-- Source: `faber explain --export` (embedded in the binary)
-
 #### `interface`
 
 - Canonical: `interface`
@@ -1127,7 +1139,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Summary: Tests whether a value's runtime type is a given type.
 - Syntax: `<expression> ⊨ <type>`
 - Aliases: none
-- Related: `non est`, `≡`
+- Related: `⊭`, `≡`
 - Page: https://faberlang.org/agents/reference/is.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1148,8 +1160,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `let`
 - Kind: keyword
 - Category: binding
-- Summary: Declares an inferred immutable local.
-- Syntax: `let <name> [← <expression>]`
+- Summary: Binds a name once. Specify a type or use `_` for inference.
+- Syntax: `let <type|_> <name> [← <expression>]`
 - Aliases: none
 - Related: `const`, `mut`, `←`
 - Page: https://faberlang.org/agents/reference/let.md
@@ -1196,8 +1208,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `list<T, size lo ‥ hi>`
 - Kind: operator
 - Category: list
-- Summary: A length range on a list: growing past the maximum or shrinking below the minimum reports on the error channel, and a range of at least one element is never empty.
-- Syntax: `list<int, [4 ‥ 8]> — lengths 4 to 7; list<int, [1 … ∞]> — never empty`
+- Summary: A list can carry bounds on its length.
+- Syntax: `list<T, [lo ‥ hi]> | list<T, [lo … hi]>`
 - Aliases: none
 - Related: `list`, `‥`, `…`, `trapping<W, lo ‥ hi>`
 - Page: https://faberlang.org/agents/reference/list-t-size-lo-range-hi.md
@@ -1269,9 +1281,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unsigned 16-bit modular-word arithmetic and bit-pattern edges.
-- Syntax: `wrapping_ty<u16>`
+- Syntax: `wrapping<u16>`
 - Aliases: none
-- Related: `int`, `∼`, `⇐`, `⇒`
+- Related: `numerus`, `∼`, `⇐`, `⇒`
 - Page: https://faberlang.org/agents/reference/modulus-u16.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1281,9 +1293,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
-- Syntax: `wrapping_ty<u32>`
+- Syntax: `wrapping<u32>`
 - Aliases: none
-- Related: `int`, `∼`, `⇐`, `⇒`
+- Related: `numerus`, `∼`, `⇐`, `⇒`
 - Page: https://faberlang.org/agents/reference/modulus-u32.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1293,9 +1305,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unsigned 64-bit modular-word arithmetic and bit-pattern edges.
-- Syntax: `wrapping_ty<u64>`
+- Syntax: `wrapping<u64>`
 - Aliases: none
-- Related: `int`, `∼`, `⇐`, `⇒`
+- Related: `numerus`, `∼`, `⇐`, `⇒`
 - Page: https://faberlang.org/agents/reference/modulus-u64.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1305,9 +1317,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unsigned 8-bit modular-word arithmetic and bit-pattern edges.
-- Syntax: `wrapping_ty<u8>`
+- Syntax: `wrapping<u8>`
 - Aliases: none
-- Related: `int`, `∼`, `⇐`, `⇒`
+- Related: `numerus`, `∼`, `⇐`, `⇒`
 - Page: https://faberlang.org/agents/reference/modulus-u8.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1359,18 +1371,6 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Page: https://faberlang.org/agents/reference/never.md
 - Source: `faber explain --export` (embedded in the binary)
 
-#### `non est`
-
-- Canonical: `non est`
-- Kind: operator
-- Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
-- Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
-- Page: https://faberlang.org/agents/reference/non-est.md
-- Source: `faber explain --export` (embedded in the binary)
-
 #### `none`
 
 - Canonical: `none`
@@ -1400,11 +1400,23 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `null`
 - Kind: literal
 - Category: literal
-- Summary: Null literal and nullable union bindings.
-- Syntax: `none`
+- Summary: Represents the absent value of an optional type.
+- Syntax: `null`
 - Aliases: none
 - Related: `∪`, `optional`, `none`
 - Page: https://faberlang.org/agents/reference/null.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `numerus`
+
+- Canonical: `numerus`
+- Kind: keyword
+- Category: type
+- Summary: The integer type names `int` and `numerus` are retired (E1980).
+- Syntax: `signed | unsigned`
+- Aliases: `integer`, `int`
+- Related: `signed`, `unsigned`, `↦`
+- Page: https://faberlang.org/agents/reference/numerus.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `object`
@@ -1412,8 +1424,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `object`
 - Kind: keyword
 - Category: type
-- Summary: Declares a type alias.
-- Syntax: `type <name> = <type>`
+- Summary: An alternative spelling of `unknown` that triggers W0023 when explicitly annotated.
+- Syntax: `object`
 - Aliases: none
 - Related: `class`, `interface`, `object`, `∪`
 - Page: https://faberlang.org/agents/reference/object.md
@@ -1448,8 +1460,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `operand`
 - Kind: keyword
 - Category: cli
-- Summary: Declares a CLI operand annotation.
-- Syntax: `@ operand [rest] <type> <binding> [description "..."] [global] [coalesce <default>]`
+- Summary: Declares a positional command-line argument.
+- Syntax: `@ operand { type = string, binding = name }`
 - Aliases: none
 - Related: `option`, `cli`, `command`, `rest`, `global`
 - Page: https://faberlang.org/agents/reference/operand.md
@@ -1460,8 +1472,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `option`
 - Kind: keyword
 - Category: cli
-- Summary: Declares a CLI option annotation.
-- Syntax: `@ option <binding> [short "x"] [long "name"] [type <type>] [description "..."] [global] [coalesce <default>]`
+- Summary: Declares a named command-line option.
+- Syntax: `@ option { binding = verbose, long = "verbose", type = bool }`
 - Aliases: none
 - Related: `operand`, `cli`, `command`, `global`, `coalesce`
 - Page: https://faberlang.org/agents/reference/option.md
@@ -1472,8 +1484,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `optional`
 - Kind: keyword
 - Category: function
-- Summary: Marks a named `class` field as voluntary — the construction may omit the value. The parameter form is retired: write `T ∪ none x coalesce null`.
-- Syntax: `<type> <name> optional [= default]`
+- Summary: Allows a class field to be omitted during construction.
+- Syntax: `mut string email optional`
 - Aliases: `voluntary`
 - Related: `coalesce`, `none`, `∪`, `fn`, `class`
 - Page: https://faberlang.org/agents/reference/optional.md
@@ -1484,7 +1496,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `options`
 - Kind: keyword
 - Category: function
-- Summary: Binds CLI options metadata to a function declaration.
+- Summary: Legacy function modifier that introduces a local with unknown type.
 - Syntax: `fn <name>(...) options <ident> → <type>`
 - Aliases: none
 - Related: `args`, `call`
@@ -1508,8 +1520,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `own`
 - Kind: concept
 - Category: binding
-- Summary: An own parameter is the callee's own value: it is writable by method call, field store, reassignment, and element store.
-- Syntax: `fn fill(own list<int> xs) → int { xs.append(9) }`
+- Summary: Transfers ownership of a value to a binding or parameter.
+- Syntax: `let T target ← own source | consume(own source)`
 - Aliases: none
 - Related: `list`
 - Page: https://faberlang.org/agents/reference/own.md
@@ -1520,7 +1532,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `page`
 - Kind: keyword
 - Category: page-param
-- Summary: `page` marks a page-aligned buffer generic type parameter; it cannot be combined with a `@ radix type` bound.
+- Summary: `page` marks a page-aligned buffer generic type parameter; it cannot be combined with a `@ faber type` bound.
 - Syntax: `fn f<page P>(ref P x) → words[32]`
 - Aliases: none
 - Related: none
@@ -1544,11 +1556,23 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `pass`
 - Kind: keyword
 - Category: jump
-- Summary: Marks an explicit no-op statement.
+- Summary: Marks an explicit no-op statement or the unit value literal of type void.
 - Syntax: `pass`
 - Aliases: `silent noop`
 - Related: `then`, `return`
 - Page: https://faberlang.org/agents/reference/pass.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `point`
+
+- Canonical: `point`
+- Kind: keyword
+- Category: type
+- Summary: Names the type of a member of a finite space.
+- Syntax: `point<Patches>`
+- Aliases: none
+- Related: `axis`, `for`
+- Page: https://faberlang.org/agents/reference/point.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `prae`
@@ -1587,16 +1611,16 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Page: https://faberlang.org/agents/reference/private.md
 - Source: `faber explain --export` (embedded in the binary)
 
-#### `promise`
+#### `promissum`
 
-- Canonical: `promise`
+- Canonical: `promissum`
 - Kind: keyword
 - Category: async
 - Summary: Promise-like result type associated with async finite functions.
-- Syntax: `promise<T> | promise<T ⇥ E>`
-- Aliases: none
+- Syntax: `async<T> | async<T ⇥ E>`
+- Aliases: `promise`
 - Related: `async`, `futura`, `await`
-- Page: https://faberlang.org/agents/reference/promise.md
+- Page: https://faberlang.org/agents/reference/promissum.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `protected`
@@ -1664,8 +1688,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `ratio`
 - Kind: keyword
 - Category: type
-- Summary: Labeled ad-hoc record type: construction, .name access, objectPattern, and holes.
-- Syntax: `record<label: type, …> { label = value }`
+- Summary: A record stores values under named labels.
+- Syntax: `record<g: f32, w: signed> { g = 1.0, w = 2 }`
 - Aliases: `record`
 - Related: `class`, `rest`, `tuple`
 - Page: https://faberlang.org/agents/reference/ratio.md
@@ -1700,7 +1724,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `reducta-first`
 - Kind: concept
 - Category: reduction
-- Summary: First-match reduction: `reduce` via `first` from <tensor> `let` x { `return` <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
+- Summary: Returns the first element that satisfies a predicate, or null.
 - Syntax: `reduce via first from <source> [at [coords]] let <binder> { return <predicate> }`
 - Aliases: none
 - Related: `none`, `sum`
@@ -1712,8 +1736,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `ref`
 - Kind: keyword
 - Category: loop
-- Summary: Introduces borrowed iteration or borrowed parameters.
-- Syntax: `ref <expression>`
+- Summary: Binds a read-only view or introduces iteration over keys.
+- Syntax: `ref T view ← source | fn f(ref T x) | for ref xs let k { … }`
 - Aliases: none
 - Related: `from`, `mut (function)`
 - Page: https://faberlang.org/agents/reference/ref.md
@@ -1785,7 +1809,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
-- Syntax: `trapping<i32, 0 ‥ ROWS>`
+- Syntax: `saturating<u32, 0 ‥ ROWS>`
 - Aliases: none
 - Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `saturating<W, lo ‥ hi>`, `comptime`
 - Page: https://faberlang.org/agents/reference/saturating-w-0-range-rows.md
@@ -1846,7 +1870,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Category: set
 - Summary: Built-in set collection type: membership and the set algebra method surface.
 - Syntax: `set<T> | s.add(x) | s.has(x) | s.union(t) | s.intersection(t) | s.length()`
-- Aliases: none
+- Aliases: `∖`
 - Related: `list`, `map`, `∈`
 - Page: https://faberlang.org/agents/reference/set.md
 - Source: `faber explain --export` (embedded in the binary)
@@ -1867,11 +1891,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - Canonical: `signed`
 - Kind: concept
-- Category: generic
-- Summary: The markers `signed` and `unsigned` constrain generic type parameters to fixed signed and unsigned integer widths.
-- Syntax: `fn keep_signed<signed I>(I value) → I`
+- Category: type
+- Summary: The sign domain determines whether a value may be negative.
+- Syntax: `signed | unsigned | signed[W] | unsigned[W]`
 - Aliases: none
-- Related: none
+- Related: `numerus`, `float`
 - Page: https://faberlang.org/agents/reference/signed.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -1897,6 +1921,18 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Aliases: none
 - Related: `test`, `todo`
 - Page: https://faberlang.org/agents/reference/skip.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `space`
+
+- Canonical: `space`
+- Kind: keyword
+- Category: type
+- Summary: Declare a finite space and visit typed points in it.
+- Syntax: `space Patch<size Side> { axis size edge ∈ [2, 4, 8] }`
+- Aliases: `point`
+- Related: `axis`, `for`
+- Page: https://faberlang.org/agents/reference/space.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `spread`
@@ -1928,11 +1964,23 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `step`
 - Kind: keyword
 - Category: range
-- Summary: Sets the step for a range.
-- Syntax: `<range> step <expression>`
+- Summary: Sets the positive stride of a range.
+- Syntax: `<range> step <positive integer>`
 - Aliases: none
 - Related: `exclusive`, `inclusive`
 - Page: https://faberlang.org/agents/reference/step.md
+- Source: `faber explain --export` (embedded in the binary)
+
+#### `stream`
+
+- Canonical: `stream`
+- Kind: keyword
+- Category: async
+- Summary: Callable posture for asynchronous generators.
+- Syntax: `fn name(…) stream → T`
+- Aliases: none
+- Related: `generator`, `async`, `yield`
+- Page: https://faberlang.org/agents/reference/stream.md
 - Source: `faber explain --export` (embedded in the binary)
 
 #### `string`
@@ -1999,11 +2047,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - Canonical: `take_last`
 - Kind: type
-- Category: testing
-- Summary: Marks a test for metered or measured execution.
-- Syntax: `bench`
+- Category: list
+- Summary: Reads list elements and prefixes or suffixes.
+- Syntax: `<list>.first(), <list>.last(), <list>.take(n), <list>.take_last(n)`
 - Aliases: none
-- Related: `timeout`, `first`, `take_last`
+- Related: `list`, `bench`
 - Page: https://faberlang.org/agents/reference/take-last.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2012,8 +2060,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `targets`
 - Kind: concept
 - Category: package
-- Summary: Compilation backends listed by faber targets.
-- Syntax: `faber targets`
+- Summary: Lists compiler targets, their capabilities and their availability.
+- Syntax: `faber targets | faber targets --json`
 - Aliases: `target compatibility`, `backends`
 - Related: `manifest`, `cli`, `∷`, `↦`
 - Page: https://faberlang.org/agents/reference/targets.md
@@ -2049,7 +2097,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: keyword
 - Category: testing
 - Summary: Defines a single test case and its modifiers.
-- Syntax: `test <name> [modifiers] <block>`
+- Syntax: `test <name> [modifiers] [async] <block>`
 - Aliases: `it`
 - Related: `describe`, `assert`, `skip`, `todo`
 - Page: https://faberlang.org/agents/reference/test.md
@@ -2072,8 +2120,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `thread`
 - Kind: concept
 - Category: reduction
-- Summary: Distributed `reduce` via `sum` from … `thread` reduction inside an @ `kernel`.
-- Syntax: `reduce via sum from <tf32[32]> at [i] thread lane let s { return <term> }`
+- Summary: Assigns independent work to kernel lanes or groups.
+- Syntax: `for from xs at [i] thread lane let x { … }`
 - Aliases: none
 - Related: `sum`, `thread`, `tensor`
 - Page: https://faberlang.org/agents/reference/thread.md
@@ -2228,8 +2276,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `unknown`
 - Kind: keyword
 - Category: type
-- Summary: Primitive types `bool`, `void`, and `unknown`.
-- Syntax: `bool | void | unknown`
+- Summary: Explicit dynamic types lose static type information.
+- Syntax: `unknown | any | object`
 - Aliases: none
 - Related: `true`, `false`, `fn`, `∷`, `void`
 - Page: https://faberlang.org/agents/reference/unknown.md
@@ -2239,11 +2287,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 
 - Canonical: `unsigned`
 - Kind: concept
-- Category: generic
-- Summary: The markers `signed` and `unsigned` constrain generic type parameters to fixed signed and unsigned integer widths.
-- Syntax: `fn keep_signed<signed I>(I value) → I`
+- Category: type
+- Summary: The sign domain determines whether a value may be negative.
+- Syntax: `signed | unsigned | signed[W] | unsigned[W]`
 - Aliases: none
-- Related: none
+- Related: `numerus`, `float`
 - Page: https://faberlang.org/agents/reference/unsigned.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2264,8 +2312,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `until`
 - Kind: keyword
 - Category: loop
-- Summary: Stop guard (`until` / `until`) on a `for` loop head that breaks when true before optional `if` filtering and body entry.
-- Syntax: `for <clause> [let <binders>] [until <cond>] [if <cond>] { ... }`
+- Summary: Ends a loop when the guard becomes true.
+- Syntax: `for exclusive n let i until <condition> { … }`
 - Aliases: none
 - Related: `for`, `if`, `break`
 - Page: https://faberlang.org/agents/reference/until.md
@@ -2312,8 +2360,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `via`
 - Kind: conversion
 - Category: conversion
-- Summary: A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The clause binds tighter than the ⊥ default and chains.
-- Syntax: `<expr> ↦ <type> via hex|bin|oct|be|le|code [⊥ <default>]`
+- Summary: Selects a conversion policy or compile-time policy argument.
+- Syntax: `x ↦ signed via floor | f<via policy>(x)`
 - Aliases: `via clause`, `convert hint`
 - Related: `↦`, `⊥`, `Bits`, `list<b8>`
 - Page: https://faberlang.org/agents/reference/via.md
@@ -2324,7 +2372,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `void`
 - Kind: keyword
 - Category: type
-- Summary: Primitive no-value return type.
+- Summary: The result type of an operation performed for its effect.
 - Syntax: `void`
 - Aliases: `unit`
 - Related: `fn`, `return`
@@ -2336,8 +2384,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `warn`
 - Kind: keyword
 - Category: console
-- Summary: Writes a warning message.
-- Syntax: `warn <expression>`
+- Summary: Writes a message to the standard error stream.
+- Syntax: `console.err ⇇ <text>`
 - Aliases: none
 - Related: `write`, `debug`
 - Page: https://faberlang.org/agents/reference/warn.md
@@ -2360,10 +2408,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `while`
 - Kind: keyword
 - Category: loop
-- Summary: Repeats a block while a condition remains true.
-- Syntax: `while <condition> <block|then statement>`
+- Summary: Continues a loop while the guard is true.
+- Syntax: `for exclusive n let i while <condition> { … }`
 - Aliases: none
-- Related: `if`, `then`, `do`
+- Related: `for`, `until`, `if`, `break`
 - Page: https://faberlang.org/agents/reference/while.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2384,7 +2432,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `word`
 - Kind: keyword
 - Category: word-param
-- Summary: `word` marks a word-aligned generic type parameter; it cannot be combined with a `@ radix type` bound.
+- Summary: `word` marks a word-aligned generic type parameter; it cannot be combined with a `@ faber type` bound.
 - Syntax: `fn f<word W>(W x) → W`
 - Aliases: none
 - Related: none
@@ -2397,9 +2445,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unsigned 32-bit modular-word arithmetic and bit-pattern edges.
-- Syntax: `wrapping_ty<u32>`
+- Syntax: `wrapping<u32>`
 - Aliases: none
-- Related: `int`, `∼`, `⇐`, `⇒`
+- Related: `numerus`, `∼`, `⇐`, `⇒`
 - Page: https://faberlang.org/agents/reference/wrapping.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2409,7 +2457,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: A module-scope static size ends a ranged policy's range; an affine size term writes an interior, and a size witness may end it at run time.
-- Syntax: `trapping<i32, 0 ‥ ROWS>`
+- Syntax: `wrapping<u32, 0 ‥ ROWS>`
 - Aliases: none
 - Related: `trapping<W, lo ‥ hi>`, `wrapping<W, lo ‥ hi>`, `saturating<W, lo ‥ hi>`, `comptime`
 - Page: https://faberlang.org/agents/reference/wrapping-w-0-range-rows.md
@@ -2444,8 +2492,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `yield`
 - Kind: keyword
 - Category: async
-- Summary: Yields one value from a generator.
-- Syntax: `yield <expression>`
+- Summary: Produces one element of a generator or stream.
+- Syntax: `yield <expression> | yield await <future>`
 - Aliases: none
 - Related: `cursor`, `generator`, `async`
 - Page: https://faberlang.org/agents/reference/yield.md
@@ -2469,9 +2517,9 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: arithmetic
 - Summary: Unary negation, logical not, sign comparisons, and optional presence tests.
-- Syntax: `-<expr> | not <expr> | <expr> > 0 | <expr> is none`
+- Syntax: `-<expr> | ¬ <expr> | <expr> ≻ 0 | <expr> ⊨ none | <expr> ⊭ none`
 - Aliases: none
-- Related: `not`, `is`, `non est`
+- Related: `¬`, `∼`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/logical-not.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2516,7 +2564,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `π`
 - Kind: operator
 - Category: arithmetic
-- Summary: The math constant π: an exact real that rounds once into the width that stores it.
+- Summary: The built-in floating-point constant π.
 - Syntax: `π`
 - Aliases: none
 - Related: `∞`
@@ -2588,10 +2636,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `↑`
 - Kind: operator
 - Category: arithmetic
-- Summary: Postfix increment statement for a mutable `int` place.
+- Summary: Increments a mutable place by one.
 - Syntax: `<place> ↑`
 - Aliases: `postfix increment`, `increment statement`
-- Related: `↓`, `mut`, `←`, `int`
+- Related: `↓`, `mut`, `←`, `numerus`
 - Page: https://faberlang.org/agents/reference/post-inc.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2612,10 +2660,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `↓`
 - Kind: operator
 - Category: arithmetic
-- Summary: Postfix increment statement for a mutable `int` place.
-- Syntax: `<place> ↑`
+- Summary: Decrements a mutable place by one.
+- Syntax: `<place> ↓`
 - Aliases: none
-- Related: `↓`, `mut`, `←`, `int`
+- Related: `↓`, `mut`, `←`, `numerus`
 - Page: https://faberlang.org/agents/reference/post-dec.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2648,10 +2696,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `↢`
 - Kind: operator
 - Category: async
-- Summary: Awaits a `promise` while initializing an ordinary binding.
+- Summary: Binds the result of an asynchronous operation at a declaration.
 - Syntax: `let T name ↢ future`
 - Aliases: none
-- Related: `let`, `mut`, `await`, `async`, `promise`
+- Related: `let`, `mut`, `await`, `async`, `promissum`
 - Page: https://faberlang.org/agents/reference/await-assign.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2684,8 +2732,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⇇`
 - Kind: operator
 - Category: tensor
-- Summary: Copy-into: target ⇇ value writes every value of a tensor into the existing storage of another tensor; storage identity is preserved and ← only ever rebinds a name.
-- Syntax: `<tensor storage> ⇇ <tensor>`
+- Summary: Writes into existing tensor storage or sends a value to a sink.
+- Syntax: `<destination> ⇇ <value>`
 - Aliases: `transfer`, `copy-into`
 - Related: `tensor`
 - Page: https://faberlang.org/agents/reference/transfer.md
@@ -2696,7 +2744,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⇐`
 - Kind: operator
 - Category: bits
-- Summary: Bitwise and, or, xor, not, and shifts on `int` operands.
+- Summary: Bitwise and, or, xor, not, and shifts on integer operands.
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ∼ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `∼`, `⇐`, `⇒`
@@ -2708,7 +2756,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⇒`
 - Kind: operator
 - Category: bits
-- Summary: Bitwise and, or, xor, not, and shifts on `int` operands.
+- Summary: Bitwise and, or, xor, not, and shifts on integer operands.
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ∼ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `∼`, `⇐`, `⇒`
@@ -2756,8 +2804,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∇`
 - Kind: operator
 - Category: type
-- Summary: Postfix ∇ parses a gradient request with optional selected places, but semantic support is not implemented.
-- Syntax: `call() ∇ [place, ...] or call() ∇`
+- Summary: The parser recognizes a gradient request. Faber 1.45.0 rejects it with E0888.
+- Syntax: `f(x, y) ∇ [x, y]`
 - Aliases: none
 - Related: none
 - Page: https://faberlang.org/agents/reference/nabla.md
@@ -2780,8 +2828,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∉`
 - Kind: operator
 - Category: comparison
-- Summary: Checks whether a value appears in a collection.
-- Syntax: `<expression> ∈ <collection>`
+- Summary: Tests that a value is absent from a collection or range.
+- Syntax: `<value> ∉ <collection>`
 - Aliases: none
 - Related: `‥`, `…`
 - Page: https://faberlang.org/agents/reference/not-element-of.md
@@ -2855,7 +2903,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Summary: Non-finite floating-point literals with contextual width, unary negation, and fail-closed integer contexts.
 - Syntax: `∞ | -∞ | NaN`
 - Aliases: none
-- Related: `float`, `int`
+- Related: `float`, `numerus`
 - Page: https://faberlang.org/agents/reference/infinity.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2864,7 +2912,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∧`
 - Kind: operator
 - Category: bits
-- Summary: Bitwise and, or, xor, not, and shifts on `int` operands.
+- Summary: Bitwise and, or, xor, not, and shifts on integer operands.
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ∼ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `∼`, `⇐`, `⇒`
@@ -2876,10 +2924,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∨`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/bitwise-or.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -2900,8 +2948,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∪`
 - Kind: keyword
 - Category: type
-- Summary: Declares a type alias.
-- Syntax: `type <name> = <type>`
+- Summary: Combines alternatives in a union type.
+- Syntax: `A ∪ B | T ∪ none`
 - Aliases: none
 - Related: `class`, `interface`, `object`, `∪`
 - Page: https://faberlang.org/agents/reference/cup.md
@@ -2924,8 +2972,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∷`
 - Kind: operator
 - Category: conversion
-- Summary: Converts a value; `↠` converts every element of a tensor, vector or matrix while preserving its shape.
-- Syntax: `<expression> ↦ <type> [⊥ <recovery>] | <expression> ↠ <element-type> [via <policy>] [⊥ <recovery>]`
+- Summary: Ascribes a static type to an expression.
+- Syntax: `<expression> ∷ <type>`
 - Aliases: none
 - Related: `∷`, `⊥`
 - Page: https://faberlang.org/agents/reference/ascription.md
@@ -2936,7 +2984,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `∼`
 - Kind: operator
 - Category: bits
-- Summary: Bitwise and, or, xor, not, and shifts on `int` operands.
+- Summary: Bitwise and, or, xor, not, and shifts on integer operands.
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ∼ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `∼`, `⇐`, `⇒`
@@ -2997,7 +3045,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Equality and ordering comparisons returning `bool`.
-- Syntax: `<expression> ≡ <expression> | <expression> ≢ <expression> | <expression> ≼ <expression> | <expression> ≽ <expression>`
+- Syntax: `<a> ≡ <b> | <a> ≢ <b>`
 - Aliases: `eq`
 - Related: `≢`, `≼`, `≽`, `is`, `assert`
 - Page: https://faberlang.org/agents/reference/eq-eq.md
@@ -3009,7 +3057,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Equality and ordering comparisons returning `bool`.
-- Syntax: `<expression> ≡ <expression> | <expression> ≢ <expression> | <expression> ≼ <expression> | <expression> ≽ <expression>`
+- Syntax: `<a> ≡ <b> | <a> ≢ <b>`
 - Aliases: none
 - Related: `≢`, `≼`, `≽`, `is`, `assert`
 - Page: https://faberlang.org/agents/reference/bang-eq.md
@@ -3117,7 +3165,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
-- Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
+- Syntax: `a ⊏ b | a.below(b)`
 - Aliases: none
 - Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
 - Page: https://faberlang.org/agents/reference/square-below.md
@@ -3129,7 +3177,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
-- Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
+- Syntax: `a ⊐ b | a.above(b)`
 - Aliases: none
 - Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
 - Page: https://faberlang.org/agents/reference/square-above.md
@@ -3141,7 +3189,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
-- Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
+- Syntax: `a ⊑ b | a.beloweq(b)`
 - Aliases: none
 - Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
 - Page: https://faberlang.org/agents/reference/square-below-eq.md
@@ -3153,7 +3201,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Kind: operator
 - Category: comparison
 - Summary: Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods (below, beloweq, above, aboveeq) on tensor, vector, and matrix.
-- Syntax: `<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)`
+- Syntax: `a ⊒ b | a.aboveeq(b)`
 - Aliases: none
 - Related: `⊔`, `⊓`, `≺`, `tensor`, `vector`, `matrix`
 - Page: https://faberlang.org/agents/reference/square-above-eq.md
@@ -3200,8 +3248,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊘`
 - Kind: operator
 - Category: binding
-- Summary: Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
-- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Summary: Divides corresponding elements of two equally shaped values.
+- Syntax: `a ⊘ b`
 - Aliases: none
 - Related: `=`, `const`, `mut`, `↑`, `↓`
 - Page: https://faberlang.org/agents/reference/circled-divide.md
@@ -3224,8 +3272,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊚`
 - Kind: operator
 - Category: binding
-- Summary: Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
-- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Summary: Unrecognized glyph in Faber 1.45.0 (E0080).
+- Syntax: `Rejected by the lexer`
 - Aliases: none
 - Related: `=`, `const`, `mut`, `↑`, `↓`
 - Page: https://faberlang.org/agents/reference/circled-ring.md
@@ -3236,8 +3284,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊛`
 - Kind: operator
 - Category: binding
-- Summary: Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
-- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Summary: Unrecognized glyph in Faber 1.45.0 (E0080).
+- Syntax: `Rejected by the lexer`
 - Aliases: none
 - Related: `=`, `const`, `mut`, `↑`, `↓`
 - Page: https://faberlang.org/agents/reference/circled-asterisk.md
@@ -3248,8 +3296,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊜`
 - Kind: operator
 - Category: binding
-- Summary: Assigns a value; `↞` converts a shaped tensor, vector or matrix into the destination place.
-- Syntax: `<place> ← <expression> | <place> ↞ <expression> [via <policy>] [⊥ <recovery>]`
+- Summary: Unrecognized glyph in Faber 1.45.0 (E0080).
+- Syntax: `Rejected by the lexer`
 - Aliases: none
 - Related: `=`, `const`, `mut`, `↑`, `↓`
 - Page: https://faberlang.org/agents/reference/circled-equals.md
@@ -3272,10 +3320,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊨`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/satisfies.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -3284,10 +3332,10 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊭`
 - Kind: operator
 - Category: logic
-- Summary: Bitwise or and est-negation operators.
-- Syntax: `<expression> ∨ <expression> | <expression> not is <expression>`
+- Summary: Bitwise or and type-satisfaction operators.
+- Syntax: `<expression> ∨ <expression> | <expression> ⊨ <type> | <expression> ⊭ <type>`
 - Aliases: none
-- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `non est`, `is`
+- Related: `∧`, `⊻`, `∼`, `and`, `or`, `coalesce`, `⊨`, `⊭`
 - Page: https://faberlang.org/agents/reference/not-satisfies.md
 - Source: `faber explain --export` (embedded in the binary)
 
@@ -3308,7 +3356,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `⊻`
 - Kind: operator
 - Category: bits
-- Summary: Bitwise and, or, xor, not, and shifts on `int` operands.
+- Summary: Bitwise and, or, xor, not, and shifts on integer operands.
 - Syntax: `<expression> ∧ <expression> | <expression> ⊻ <expression> | ∼ <expression> | <expression> ⇐ <expression> | <expression> ⇒ <expression>`
 - Aliases: none
 - Related: `∨`, `⊻`, `∼`, `⇐`, `⇒`
@@ -3380,8 +3428,8 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - Canonical: `✓`
 - Kind: operator
 - Category: branch
-- Summary: The value conditional: when c then a else b, one level only.
-- Syntax: `when <condition> then <then-expr> else <else-expr>`
+- Summary: A conditional expression selects one of two values.
+- Syntax: `when condition then a else b | condition ✓ a ✗ b`
 - Aliases: none
 - Related: `if`, `elif`, `match`
 - Page: https://faberlang.org/agents/reference/check.md
@@ -3397,11 +3445,11 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - `===` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Legacy equality spelling; use ≡ in Faber source.
 - `>=` → `≽` (`https://faberlang.org/agents/reference/gt-eq.md`) — Legacy greater-than-or-equal spelling; use ≽ in Faber source.
 - `ab pipeline` → `list` (`https://faberlang.org/agents/reference/list.md`) — Retired collection pipeline syntax; use ordinary collection methods and closures.
-- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (`E0297`).
-- `negativum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value < 0.
+- `futura` → `async` (`https://faberlang.org/agents/reference/async.md`) — Retired async posture annotation; write `async` after the function parameters (PARSE010 future_annotation_retired).
+- `negativum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value ≺ 0.
 - `nonnihil` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).
 - `nonnulla` → `≢` (`https://faberlang.org/agents/reference/bang-eq.md`) — Retired prefix predicate; use value ≢ `null` (D23.4).
-- `positivum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value > 0.
+- `positivum` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Retired prefix predicate; use value ≻ 0.
 - `·` → `⋅` (`https://faberlang.org/agents/reference/middle-dot.md`) — Retired inner-product glyph U+00B7 MIDDLE DOT; use ⋅ (U+22C5 DOT OPERATOR) in Faber source.
 - `ᵀ` → `⊺` (`https://faberlang.org/agents/reference/transpose.md`) — Retired postfix transpose glyph; write ⊺.
 - `⇔` → `≡` (`https://faberlang.org/agents/reference/eq-eq.md`) — Not a Faber operator; use ≡ for equality or ≢ for inequality in Faber source.
@@ -3411,11 +3459,34 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
 - `⤒` → `⊔` (`https://faberlang.org/agents/reference/maximum.md`) — Retired maximum glyph; write ⊔.
 - `⤓` → `⊓` (`https://faberlang.org/agents/reference/minimum.md`) — Retired minimum glyph; write ⊓.
 
+### Previously listed reference URLs
+
+These published paths were listed by the earlier catalog; current terms are listed above.
+
+- https://faberlang.org/agents/reference/int.md
+- https://faberlang.org/agents/reference/non-est.md
+- https://faberlang.org/agents/reference/promise.md
+
 ## Documentation map
 
 - https://faberlang.org/ — Overview (single-source native & GPU computing)
+- https://faberlang.org/history/ — History of Faber (month by month, December 2025–December 2026)
+  - https://faberlang.org/history/latin/ — December 2025 — Latin verbs and the first compiler
+  - https://faberlang.org/history/rewrite/ — January 2026 — Self-hosting, six compilers and the Rust rewrite
+  - https://faberlang.org/history/correctness/ — February 2026 — Rust output, error handling and Unicode operators
+  - https://faberlang.org/history/round-trips/ — March–April 2026 — Verification, round trips and Go packages
+  - https://faberlang.org/history/tools/ — May 2026 — The first packaged CLI, test runner and MIR
+  - https://faberlang.org/history/tensors/ — June 2026 — Scripting, tensor shapes and the first Metal experiment
+  - https://faberlang.org/history/readers/ — July 2026 — Thai source, localized diagnostics and shader generation
+  - https://faberlang.org/history/language/ — August 2026 — English becomes the default reader locale
+  - https://faberlang.org/history/reset/ — September 2026 — Numerical correctness and the GPU reset
+  - https://faberlang.org/history/execution/ — October 2026 — Running a flood solver from the CLI
+  - https://faberlang.org/history/factory/ — November 2026 — Single-file tests, native builds and automated pull requests
+  - https://faberlang.org/history/december/ — December 2026 — GPU experiments, offline agent trials and finite spaces
+    - https://faberlang.org/history/gpu/ — GPU case study — Why eight GPUs ran slower than one
+    - https://faberlang.org/history/spaces/ — Search case study — How five independent choices produced billions of combinations
 - https://faberlang.org/domains/ — Execution domains hub (Compute, Graphics, Web & Edge, Systems, CLI)
-  - https://faberlang.org/domains/compute/ — Single-source GPU scaling, four-IR spine & demos (also aliased from `/compute/`)
+  - https://faberlang.org/domains/compute/ — Single-source GPU scaling, kernel compilation & demos (also aliased from `/compute/`)
   - https://faberlang.org/domains/graphics/ — Triga graphics & geometry library (typed vectors/matrices, CPU & Metal path tracing)
   - https://faberlang.org/domains/web/ — Pagina typed HTML/SVG views & pure-Faber Cloudflare Workers + D1 over WASM
   - https://faberlang.org/domains/systems/ — Cranelift AOT/JIT, destination-owned numerics, arenas, and multi-target host emission
@@ -3425,7 +3496,7 @@ Each canonical record has: term, kind, category, summary, syntax signature, alia
   - https://faberlang.org/papers/01-single-source-gpu-scaling/ — Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300
   - https://faberlang.org/papers/11-binary-is-the-documentation/ — Paper 11 (Frozen): The Binary Is the Documentation
 - https://faberlang.org/for-agents/ — Designing a systems language for coding agents (closed offline compiler loop & diff review)
-- https://faberlang.org/language/ — Type-first syntax, glyph law, 13 sealed reader locales & host interop
+- https://faberlang.org/language/ — Type-first syntax, glyph law, 14 sealed reader locales & host interop
 - https://faberlang.org/start/ — Human onboarding, installation & embedded binary docs (`faber doc`, `faber explain`, `faber skill`, `faber corpus`)
 - https://faberlang.org/releases/ — Latest compiler release, direct archives & exhaustive release history
 - https://faberlang.org/about/ — Licensing (MIT OR Apache-2.0) and roadmap

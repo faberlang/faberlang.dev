@@ -13,31 +13,31 @@ switch <expression> <block>
 ## Model
 
 `switch v` is dispatch by equality over an open set of values: it
-compares v with the listed constants in order and runs the block of the
-first equal one, v = k_i ⇒ B_i. The constants form a finite map,
+compares $`v`$ with the listed constants in order and runs the block of the
+first equal one, $`v = k_i \Rightarrow B_i`$. The constants form a finite map,
 `default` is the total completion, and without `default` an
 unlisted value runs nothing. Unlike `match`, nothing is assumed about
 the set of possible values.
 
 ## Recommended Patterns
 
-  - Replace a ladder of `if x ≡ k` tests on one discriminant with
-        \texttt{switch x { case k { ... } }}.
-  - List alternatives in one arm, `case 404, 410 { ... }`.
-  - Switch on text or numbers, and add `default` when every value
-        needs an outcome.
+- Replace a ladder of `if x ≡ k` tests on one discriminant with
+  `switch x { case k { ... } }`.
+- List alternatives in one arm, `case 404, 410 { ... }`.
+- Switch on text or numbers, and add `default` when every value
+  needs an outcome.
 
 ## Common Mistakes
 
-  - **Repeating a case value (`E1519`):** the later arm could
-        never run.
-  - **A case of another type (`E0977`):** the case values
-        must have the scrutinee's type.
-  - **Using `switch` for several fields:** it has one
-        discriminant; tests over different fields stay as `if`.
-  - **Expecting `break` to end the arm:** arms do not fall
-        through, and a `break` inside one leaves the enclosing loop
-        (`E1509` when there is none).
+- **Repeating a case value (`E1519`):** the later arm could
+  never run.
+- **A case of another type (`E0977`):** the case values
+  must have the scrutinee’s type.
+- **Using `switch` for several fields:** it has one
+  discriminant; tests over different fields stay as `if`.
+- **Expecting `break` to end the arm:** arms do not fall
+  through, and a `break` inside one leaves the enclosing loop
+  (`E1509` when there is none).
 
 ## Grammar
 
@@ -67,7 +67,7 @@ main {
         }
     }
 
-    let int codex ← 200
+    let signed codex ← 200
 
     switch codex {
         case 200 {

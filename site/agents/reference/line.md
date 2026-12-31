@@ -26,21 +26,21 @@ harness gives it no input. Reading is shown by the stdin exemplum beside it.
 
 ## Recommended Patterns
 
-  - Import the console and call `console.read_line()`.
-  - Default the optional at the call site:
-        `console.read_line() coalesce ""`.
-  - Loop until the read is `none` to consume a whole stream.
+- Import the console and call `console.read_line()`.
+- Default the optional at the call site:
+  `console.read_line() coalesce ""`.
+- Loop until the read is `none` to consume a whole stream.
 
 ## Common Mistakes
 
-  - **Storing the line as a plain string (`E0974`):** the read
-        can be `none`; the binding must be `string ∪ none` or
-        defaulted.
-  - **Treating the line as including its terminator:** it does not;
-        add `\ n` yourself when you write it back.
-  - **Confusing a read with a write:** reading is `lineam`;
-        printing to standard output is `print`, and both statements are
-        replaced by `console.out` and `console.err`.
+- **Storing the line as a plain string (`E0974`):** the read
+  can be `none`; the binding must be `string ∪ none` or
+  defaulted.
+- **Treating the line as including its terminator:** it does not;
+  add `\n` yourself when you write it back.
+- **Confusing a read with a write:** reading is `lineam`;
+  printing to standard output is `print`, and both statements are
+  replaced by `console.out` and `console.err`.
 
 ## Grammar
 

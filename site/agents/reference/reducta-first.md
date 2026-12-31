@@ -1,6 +1,6 @@
 # reducta-first
 
-First-match reduction: `reduce` via `first` from <tensor> `let` x { `return` <predicate> } yields the first live element (row-major) whose predicate holds, `none` for no match and empty sources.
+Returns the first element that satisfies a predicate, or null.
 
 **Term** `reducta-first` · **Kind** `concept` · **Category** `reduction`
 
@@ -10,56 +10,17 @@ First-match reduction: `reduce` via `first` from <tensor> `let` x { `return` <pr
 reduce via first from <source> [at [coords]] let <binder> { return <predicate> }
 ```
 
-## Model
+## Usage
 
-`reduce via first` (Latin `reducta via prima`) picks the first
-element of a tensor or matrix that satisfies a predicate. Walk the source in
-row-major order, s_0, s_1, …, and let p be the predicate; the result is
-
-```text
-
-  first(S, p) =
-  
-    s_k, & k = \min{  i : p(s_i)  },; 
-    `none`, & if no such  i  exists.
-  
-
-```
-
-Because `none` is a possible answer even over a source that is never
-empty, the result type is always T ∪ `none`. The body is the
-predicate and ends in `return`. Selection is not an early exit: the
-predicate runs on every element, the ones after the first match included, so a
-fault raised by the predicate on a later element still stops the run instead of
-turning into `none`. `at [i, j]` names the coordinates, one
-per axis.
-
-## Recommended Patterns
-
-  - Settle the absent case where the value is used, with `coalesce`:
-        `reduce via first from xs let x { return x ≻ 2.0 } coalesce 0.0`
-        gives a plain `float`.
-  - Bind `at [i, j]` for a matrix source; one name per axis.
-  - Keep the predicate pure; it is a fold term, so output and writes
-        outside the body are refused.
-
-## Common Mistakes
-
-  - **Reducing a `list` (`E1027`):** the source must be
-        a tensor, a matrix or a written range; convert the list first.
-  - **Returning the result as a plain value (`E1016`):** the
-        reduction can produce no value, so a `float` result slot needs
-        `coalesce` or a provably non-empty source.
-  - **Expecting an index or an early exit:** the result is the element
-        itself, and the predicate still runs after the first match.
+A nonempty source need not contain a match. The result type is `T ∪ none` even when the source has a statically known positive length. Handle `null` or supply a fallback with `⁇`.
 
 ## Grammar
 
 ```ebnf
-reducta_expr ::= reducta_head ('from' reducta_source | implied_range_tight) ('with' reducta_source)* apud_clause? reducta_group? (filum_clause? reducta_body)?
+reducta_expr ::= reducta_head ('from' reducta_source | implied_range_tight | reverse_range_tight) ('with' reducta_source)* apud_clause? reducta_group? (filum_clause? reducta_body)?
 reducta_head ::= 'reduce' 'via' reducta_op | '∑' | '∏' | '∀' | '∃'
 reducta_op ::= 'sum' | 'product' | 'max' | 'min' | 'argmax' | 'argmin' | 'all' | 'any' | 'count' | 'first' | IDENTIFIER
-reducta_body ::= ('let' | 'mut') IDENTIFIER conversio_expr? ('with' IDENTIFIER conversio_expr?)* ('if' expression)* (block_stmt | '∴' expression)
+reducta_body ::= ('let' | 'mut') (array_pattern | IDENTIFIER conversio_expr? ('with' IDENTIFIER conversio_expr?)*) ('if' expression)* (block_stmt | '∴' expression)
 apud_clause ::= 'at' '[' IDENTIFIER (',' IDENTIFIER)* ']'
 ```
 

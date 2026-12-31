@@ -55,7 +55,8 @@ PREFIX_RULES: tuple[tuple[str, str], ...] = (
     ("/en-US/examples", "/examples/"),
     ("/en-US/ecosystem", "/domains/"),
     ("/en-US/features", "/language/"),
-    ("/en-US/history", "/releases/"),
+    ("/en-US/history/releases", "/releases/"),
+    ("/en-US/history", "/history/"),
     ("/en-US/syntax", "/language/"),
     ("/en-US/tutorial", "/start/"),
     ("/language/tensor-compute", "/domains/compute/"),
@@ -75,7 +76,7 @@ PREFIX_RULES: tuple[tuple[str, str], ...] = (
     ("/corpus", "/reference/current/"),
     ("/ecosystem", "/domains/"),
     ("/features", "/language/"),
-    ("/history", "/releases/"),
+    ("/history/releases", "/releases/"),
     ("/syntax", "/language/"),
     ("/targets", "/domains/compute/"),
     ("/toolchain", "/start/"),
@@ -116,7 +117,8 @@ CLOUDFLARE_PREFIXES: tuple[tuple[str, str], ...] = (
     ("/en-US/examples", "/examples/"),
     ("/en-US/ecosystem", "/domains/"),
     ("/en-US/features", "/language/"),
-    ("/en-US/history", "/releases/"),
+    ("/en-US/history/releases", "/releases/"),
+    ("/en-US/history", "/history/"),
     ("/en-US/syntax", "/language/"),
     ("/en-US/tutorial", "/start/"),
     ("/en-US/localization", "/examples/"),
@@ -133,7 +135,7 @@ CLOUDFLARE_PREFIXES: tuple[tuple[str, str], ...] = (
     ("/tutorial", "/start/"),
     ("/syntax", "/language/"),
     ("/features", "/language/"),
-    ("/history", "/releases/"),
+    ("/history/releases", "/releases/"),
     ("/ecosystem", "/domains/"),
     ("/localization", "/examples/"),
     ("/references", "/reference/current/"),
@@ -155,7 +157,7 @@ REDIRECT_SITEMAP_PREFIXES: tuple[str, ...] = (
     "/corpus",
     "/ecosystem",
     "/features",
-    "/history",
+    "/history/releases",
     "/libraries",
     "/syntax",
     "/targets",
@@ -216,6 +218,8 @@ def map_target(url_path: str) -> str:
     # Unprefixed current-tree leftovers such as /releases/faber-1.14.0.html
     if path.startswith("/releases"):
         return "/releases/"
+    if path in ("/history", "/history/", "/history.html", "/history/index.html"):
+        return "/history/"
     if path.startswith("/language"):
         return "/language/"
     if path.startswith("/start"):
@@ -298,6 +302,8 @@ def is_redirect_url_path(path: str) -> bool:
 
 
 def should_skip_rel(rel: str) -> bool:
+    if rel in ("history/index.html", "history.html"):
+        return True
     if rel == "index.html":
         return True
     if rel == "404.html" or rel.endswith("/404.html"):

@@ -1,0 +1,22 @@
+import from "faber:console"
+
+space Cost {
+    axis i32 fee ∈ [0, 2, 10]
+}
+
+space Portfolio {
+    axis i32 market ∈ 0 ‥ 97
+    axis i32 yen ∈ 0 ‥ 97
+    axis i32 sterling ∈ 0 ‥ 97
+    axis i32 yield_rule ∈ 0 ‥ 97
+    axis i32 oil ∈ 0 ‥ 97
+}
+
+space Experiment = Cost × Portfolio
+
+main {
+    let _ p ← Experiment[10000000000]
+    assert Experiment.ordinal(p) ≡ 10000000000
+    console.out ⇇ "§ configurations\n"(Experiment.length())
+    console.out ⇇ "fee §, market §, yen §, sterling §, yield §, oil §\n"(p.fee, p.market, p.yen, p.sterling, p.yield_rule, p.oil)
+}

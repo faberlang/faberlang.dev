@@ -13,7 +13,7 @@ Combines boolean expressions with logical or.
 ## Model
 
 Logical `or` (la `aut`) is the join of the two-element Boolean
-lattice, a ∨ b, and `and` (la `et`) is its meet. Both are
+lattice, $`a \lor b`$, and `and` (la `et`) is its meet. Both are
 words, not glyphs, because they short-circuit: the left operand decides
 whether the right one runs at all, so they are control flow rather than value
 operators. `false and loud()` never calls `loud`. The same holds
@@ -26,29 +26,29 @@ This exemplum is a tour of the binary ladder, loosest to tightest:
 `when`, `or`, `and`, equality, comparison, `∨`,
 `⊻`, `∧`, shifts, ranges, `+ -`, `* / ÷ %`,
 `coalesce`, then the unary operators. So
-`0 ≺ 5 and 5 ≺ 10` is (0 < 5) ∧ (5 < 10), and
-`vexilla ∧ persona ≡ 0` is (vexilla & persona) = 0.
+`0 ≺ 5 and 5 ≺ 10` is $`(0 < 5) \land (5 < 10)`$, and
+`vexilla ∧ persona ≡ 0` is $`(\mathrm{vexilla} \mathbin{\&} \mathrm{persona}) = 0`$.
 
 ## Recommended Patterns
 
-  - Join conditions with `and` / `or` and let the left side
-        guard the right: `ready and check()`.
-  - Write an interval test as `0 ≺ x and x ≺ 10`, or as
-        `x ∈ 0 ‥ 10`.
-  - Keep bit work in the glyphs (`flags ∧ mask`) and Boolean work
-        in the words; the two never mix.
+- Join conditions with `and` / `or` and let the left side
+  guard the right: `ready and check()`.
+- Write an interval test as `0 ≺ x and x ≺ 10`, or as
+  `x ∈ 0 ‥ 10`.
+- Keep bit work in the glyphs (`flags ∧ mask`) and Boolean work
+  in the words; the two never mix.
 
 ## Common Mistakes
 
-  - **Writing `||` or `&&` (`E0080`):** the
-        operators are `or` and `and`.
-  - **Using `or` on non-Booleans (`E1113`):**
-        `1 or 2` is not a default operator; use `coalesce`.
-  - **Applying a bitwise glyph to Booleans (`E1174`):**
-        `true ∧ false` needs integer operands; use `and`.
-  - **Chaining comparisons (`E1208`):**
-        `0 ≺ x ≺ 10` compares a Boolean with a number; join two
-        comparisons with `and`.
+- **Writing `||` or `&&` (`E0080`):** the
+  operators are `or` and `and`.
+- **Using `or` on non-Booleans (`E1113`):**
+  `1 or 2` is not a default operator; use `coalesce`.
+- **Applying a bitwise glyph to Booleans (`E1174`):**
+  `true ∧ false` needs integer operands; use `and`.
+- **Chaining comparisons (`E1208`):**
+  `0 ≺ x ≺ 10` compares a Boolean with a number; join two
+  comparisons with `and`.
 
 ## Grammar
 
@@ -74,9 +74,9 @@ fn carum() → bool {
 }
 
 main {
-    let int summa ← 10 + 5
+    let signed summa ← 10 + 5
     console.out ⇇ "§\n"(summa)
-    let int differentia ← 10 - 5
+    let signed differentia ← 10 - 5
     console.out ⇇ "§\n"(differentia)
     let _ productum ← 10 * 5
     console.out ⇇ "§\n"(productum)
@@ -85,7 +85,7 @@ main {
     let _ reliquum ← 10 % 3
     console.out ⇇ "§\n"(reliquum)
 
-    mut int index ← 0
+    mut signed index ← 0
     index ← index + 10
     index ↑
     index ↓

@@ -108,6 +108,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -165,7 +166,7 @@
   <section class="doc-head" dir="rtl">
     <p class="doc-kicker">שפה: <code>he</code> · עברית (מימין לשמאל)</p>
     <h1>Faber באמצעות דוגמאות.</h1>
-    <p class="doc-lede">Faber היא שפת תכנות בעלת טיפוסיות סטטית המכסה חישוב GPU, שיידרים גרפיים, יישומי רשת וקצה, תכנות מערכות וכלי CLI טבעיים. קובץ בינארי אחד מהדר את אותו המקור ל-CPU, ל-Apple Metal, ל-NVIDIA PTX, ל-WebAssembly ול-WGSL.</p>
+    <p class="doc-lede">Faber היא שפת תכנות בעלת טיפוסיות סטטית המכסה חישוב GPU, שיידרים גרפיים, יישומי רשת וקצה, תכנות מערכות וכלי CLI טבעיים. הדוגמאות מציגות תוכניות למארח, לחישוב ולרשת בעזרת הספריות המתאימות.</p>
   </section>
 
   <div class="locale-intro" dir="rtl">
@@ -381,7 +382,7 @@ SPDX-License-Identifier: MIT
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> סימון מתמטי וסמלי צמצום</h2>
         <span class="sec-meta">סמלים מתמטיים אוניברסליים</span>
       </div>
-      <p class="prose">הסימון המתמטי מובנה ישירות במהדר לכל לוקאל: <code>π</code> מדויק, מספרים מרוכבים (<code>ⅈ</code>), שורשים (<code>√</code>, <code>∛</code>), חילוק ממשי (<code>÷</code>), סוגרי עיגול (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), חסימה אינפיקסית (<code>⊔</code>, <code>⊓</code>), סמלי צמצום וכמתים (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), אלגברה לינארית (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), השוואה מאוחדת (<code>⊑</code>), ושייכות והכלה של טווחים (<code>∈</code>, <code>⊂</code>).</p>
+      <p class="prose">הסימון המתמטי מובנה ישירות במהדר לכל לוקאל: <code>π</code>, מספרים מרוכבים (<code>ⅈ</code>), שורשים (<code>√</code>, <code>∛</code>), חילוק ממשי (<code>÷</code>), סוגרי עיגול (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), חסימה אינפיקסית (<code>⊔</code>, <code>⊓</code>), סמלי צמצום וכמתים (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), אלגברה לינארית (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), השוואה מאוחדת (<code>⊑</code>), ושייכות והכלה של טווחים (<code>∈</code>, <code>⊂</code>).</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -535,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
           <h3 class="i18n-domain-title">גרפיקה וגאומטריה</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">למדריך Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">עם <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), חוזי שלבים (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) פועלים על וקטורים (<code>vf32[3]</code>, <code>vf32[4]</code>) ומכפלה סקלרית (<code>⋅</code>): <code>faber emit -t wgsl-text</code> מפיק WGSL בזמן שהבלוק הראשי מריץ את אותו שיידר על ה-CPU.</p>
+        <p class="prose">עם <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>), חוזי שלבים (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) פועלים על וקטורים (<code>vf32[3]</code>, <code>vf32[4]</code>) ומכפלה סקלרית (<code>⋅</code>): הבלוק הראשי מריץ את שלב הפרגמנט על מעבד המארח.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -549,7 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 <span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># החוזים `@ Vertex`, `@ Fragment` ו-`@ Position` מוגדרים בספרייה</span>
-<span class="tok-cm"># `@faberlang/triga:shader`: הפקודה `faber emit -t wgsl-text` מורידה את שני השלבים ל-WGSL,</span>
+<span class="tok-cm"># `@faberlang/triga:shader`,</span>
 <span class="tok-cm"># ואילו `ראשי` מפעיל את אותו שלב פרגמנט ישירות על מעבד המארח.</span>
 <span class="tok-kw">מחלקה</span> <span class="tok-id">קודקוד_מואר</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
@@ -590,11 +591,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
           <h3 class="i18n-domain-title">ווב וקצה</h3>
           <a class="i18n-domain-link" href="/domains/web/">למדריך Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">הדרו מטפלי קצה מטיפוסים ישירות ל-WebAssembly ללא קוד דבק ב-JavaScript: <code>@ json</code> ממפה שדות JSON למחלקות, <a href="/domains/web/">Pagina</a> בונה עצי HTML בטוחים, ו-<code>@faberlang/cloudflare:worker</code> מנתב בקשות HTTP למטפלי נתיב אנונימיים.</p>
+        <p class="prose">הדוגמה מציגה מטפל מטיפוס לבקשות רשת: <code>@ גסון</code> ממפה שדות JSON למחלקות, <a href="/domains/web/">Pagina</a> בונה עצי HTML בטוחים, ו-<code>@faberlang/cloudflare:worker</code> מנתב בקשות HTTP למטפלי נתיב אנונימיים.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (עם cloudflare + pagina) → עובד WebAssembly</span>
+            <span class="code-caption">$ faber check 08-web.fab (עם cloudflare + pagina) → בדיקת קוד המקור</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
@@ -618,7 +619,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
     <span class="tok-kw">החזר</span> <span class="tok-id">דף</span>.html_document(<span class="tok-id">מסמך</span>) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `ענה` מגדיר מטפל נתיב ל-Cloudflare Worker המהודר ישירות ל-WebAssembly.</span>
+<span class="tok-cm"># `ענה` מגדיר מטפל נתיב ל-Cloudflare Worker.</span>
 <span class="tok-kw">ענה</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">מחרוזת</span> <span class="tok-id">נתיב_גולמי</span>) <span class="tok-op">→</span> <span class="tok-ty">ריק_טיפוס</span> {
     <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">נתיב_בקשה</span> <span class="tok-op">←</span> <span class="tok-kw">כאשר</span> <span class="tok-id">נתיב_גולמי</span>.<span class="tok-id">אורך</span>() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">אז</span> <span class="tok-id">נתיב_גולמי</span> <span class="tok-kw">אחרת</span> <span class="tok-id">עובד</span>.req_path()
 
@@ -647,18 +648,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
           <h3 class="i18n-domain-title">תכנות מערכות</h3>
           <a class="i18n-domain-link" href="/domains/systems/">למדריך Systems (EN) →</a>
         </div>
-        <p class="prose">Faber משלבת פענוח בינארי בסדר בתים מפורש (<code>via be</code>, <code>via hex</code>), רוויה באחסון, מילות סיביות, דפי זיכרון מיושרים של 4&nbsp;KiB, שיחות נתיב מטיפוסות ו-<code>faber:crypto</code>.</p>
+        <p class="prose">Faber משלבת פענוח בינארי בסדר בתים מפורש (<code>דרך be</code>, <code>דרך hex</code>), רוויה באחסון, מילות סיביות, דפי זיכרון מיושרים של 4&nbsp;KiB, שיחות נתיב מטיפוסות וספירת בתי המסגרת.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → קסם=64001 · דגלים=0000000f · עדיפות=255 · דף0=אמת · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → קסם=64001 · דגלים=0000000f · עדיפות=255 · דף0=אמת · בתי_מסגרת=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">יהי</span> <span class="tok-id">מסוף</span>
-<span class="tok-kw">ייבא</span> <span class="tok-kw">מתוך</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">יהי</span> <span class="tok-id">הצפנה</span>
 
 <span class="tok-kw">מחלקה</span> <span class="tok-ty">כותרת_מסגרת</span> {
     <span class="tok-kw">יהי</span> <span class="tok-ty">u16</span> <span class="tok-id">קסם</span>
@@ -693,11 +693,9 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
 
     <span class="tok-cm"># מסגרת בת 7 בתים בסדר גדול: קסם 0xFA01, דגלים 0x0000000F, עדיפות 100 (+ 200 → 255).</span>
     <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">חבילה</span> <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">יהי</span> <span class="tok-ty">ערוץ</span><span class="tok-op">&lt;</span><span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">מחרוזת</span><span class="tok-op">&gt;</span> <span class="tok-id">תעלה</span> <span class="tok-op">←</span> <span class="tok-kw">קרא</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-id">חבילה</span>)
-    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">סיכום</span> <span class="tok-op">←</span> <span class="tok-id">תעלה</span> <span class="tok-op">↦</span> <span class="tok-ty">מחרוזת</span>
+    <span class="tok-kw">יהי</span> <span class="tok-ty">מחרוזת</span> <span class="tok-id">סיכום</span> <span class="tok-op">←</span> <span class="tok-kw">קרא</span> <span class="tok-str">'@demo/frame:inspect'</span> (<span class="tok-id">חבילה</span>)
 
-    <span class="tok-kw">יהי</span> <span class="tok-ty">רשימה</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> <span class="tok-id">תקציר</span> <span class="tok-op">←</span> <span class="tok-id">הצפנה</span>.digest<span class="tok-op">&lt;</span><span class="tok-kw">דרך</span> sha256<span class="tok-op">&gt;</span>(<span class="tok-id">חבילה</span>) <span class="tok-op">⊥</span> []
-    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · דף0=§ · sha256=§B\n"</span>(<span class="tok-id">סיכום</span>, <span class="tok-id">מילה_ראשונה</span> <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, <span class="tok-id">תקציר</span>.<span class="tok-id">אורך</span>())
+    <span class="tok-id">מסוף</span>.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · דף0=§ · בתי_מסגרת=§\n"</span>(<span class="tok-id">סיכום</span>, <span class="tok-id">מילה_ראשונה</span> <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, <span class="tok-id">חבילה</span>.<span class="tok-id">אורך</span>())
 }</code></pre>
         </div>
       </div>
@@ -744,7 +742,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"he"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> נסו את Faber בעברית</h2>
         <a class="sec-meta" href="/start/">התקנת Faber →</a>
       </div>
-      <p class="prose">המירו כל קובץ בין 14 הלוקאלים ללא אובדן מידע, או קראו את <a href="/language/">סקירת השפה המלאה</a> ואת <a href="/papers/04-sealed-locales/">מאמר 04: Sealed Locales</a>.</p>
+      <p class="prose">המירו דוגמאות Faber בין הלוקאלים הנתמכים, או קראו את <a href="/language/">סקירת השפה המלאה</a> ואת <a href="/papers/04-sealed-locales/">מאמר 04: Sealed Locales</a>.</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">פקודות CLI</span>

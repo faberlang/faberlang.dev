@@ -1,58 +1,18 @@
 # signed
 
-The markers `signed` and `unsigned` constrain generic type parameters to fixed signed and unsigned integer widths.
+The sign domain determines whether a value may be negative.
 
-**Term** `signed` · **Kind** `concept` · **Category** `generic`
+**Term** `signed` · **Kind** `concept` · **Category** `type`
 
 ## Syntax
 
 ```
-fn keep_signed<signed I>(I value) → I
+signed | unsigned | signed[W] | unsigned[W]
 ```
 
-## Model
+## Usage
 
-`signed I` (Latin `signatus`) confines a type parameter to the
-fixed-width signed integers, and `unsigned U` (Latin
-`insignatus`) to the fixed-width unsigned ones. A signed
-value of width W ranges over [-2^{W-1},  2^{W-1}-1] and an unsigned one
-over [0,  2^{W}-1], so the parameter is an index into those families, such as
-`i8`, `i16`, `i32`, `i64` and
-`u8`, `u16`, `u32`, `u64`:
-
-```text
-
-  `keep_signed`⟨ I⟩ : I → I,
-     I ∈ {`i8`,  `i16`,  `i32`,  `i64`,  …}.
-
-```
-
-The call fixes the width from its argument (`keep_signed(small)` with an
-`i16`), and the body is valid at every admitted width. Operations that
-are exact on all of them, such as `a + 1`, are allowed. True division is
-not: its result is a float rather than an integer, so `÷` on values of
-these parameters is refused.
-
-## Recommended Patterns
-
-  - Use `signed` or `unsigned` when a function must keep
-        the exact integer width of its argument:
-        `fn keep_signed<signed I>(I value) → I`.
-  - Give an unsigned parameter an unsigned default,
-        `unsigned U = u32`.
-  - Take a plain `int` instead when the width does not matter.
-
-## Common Mistakes
-
-  - **Passing the wrong signedness (`E1252`,
-        `E1299`):** a `u8` (or a bare `int`) for a
-        `signed` parameter is `E1252`; an `i16` for an
-        `unsigned` one is `E1299`.
-  - **A default of the wrong signedness (`E1297`):**
-        `unsigned U = i32`; the signed counterpart is
-        `E1251`.
-  - **Dividing with `÷` (`E1175`):** convert both
-        operands to a float first.
+Choose `signed` when negative values are possible and `unsigned` for nonnegative counts or extents. The bare types use `i64` and `u64` on the host. Unsigned values do not wrap implicitly. Width and overflow policy belong to the destination. Faber 1.45.0 rejects the retired `int` and `numerus` spellings with E1980.
 
 ## Grammar
 
@@ -75,11 +35,17 @@ fn keep_unsigned<unsigned U = u32>(U value) → U {
 }
 
 main {
-    let i16 small ← -12
-    let u8 byte_value ← 200
-    console.out ⇇ "§\n"(keep_signed(small))
-    console.out ⇇ "§\n"(keep_unsigned(byte_value))
+    let signed balance ← -12
+    let unsigned count ← 200
+    let saturating<u8, 0 … 10> capped ← 12
+    let trapping<u8, 0 ‥ 8> slot ← 7
+    let wrapping<u8, 0 ‥ 8> cycle ← 12
+    let i16 small_signed ← balance
+    let u8 small_unsigned ← count
+    console.out ⇇ "§ § § § § § §\n"(balance, count, keep_signed(small_signed), keep_unsigned(small_unsigned), capped, slot, cycle)
 }
 ```
+
+See also: [`numerus`](numerus.md), [`float`](float.md).
 
 Fetch list: https://faberlang.org/agents/index.md

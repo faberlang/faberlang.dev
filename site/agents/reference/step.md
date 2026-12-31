@@ -1,51 +1,20 @@
 # step
 
-Sets the step for a range.
+Sets the positive stride of a range.
 
 **Term** `step` · **Kind** `keyword` · **Category** `range`
 
 ## Syntax
 
 ```
-<range> step <expression>
+<range> step <positive integer>
 ```
 
-## Model
+## Usage
 
-`step k` (Latin `per`) turns an interval into an arithmetic
-progression. For an interval from a toward b and a stride k > 0 the
-members are
+The lower endpoint comes first. A half-open range `a ‥ b` excludes `b`, while `a … b` includes it. In a loop with equal bounds, the half-open form makes no visits and the inclusive form makes one. Inverted bounds give an empty forward loop. Constructing a stored range with inverted bounds can trap.
 
-```text
-
-  a,  a + k,  a + 2k,  …
-
-```
-
-for as long as they stay inside the interval, so `0 ‥ 8 step 2` visits
-0, 2, 4, 6 and `0 … 8 step 4` also reaches 8. The stride is always a
-positive integer: the bounds choose the direction, so `10 ‥ 0 step 4`
-counts down through 10, 6, 2. The step also belongs to the type of a stored
-range, `range<int, 2>`.
-
-## Recommended Patterns
-
-  - Stride a loop with `for range 0 ‥ n step k let i`.
-  - Combine it with an implied range, `for exclusive 10 step 3`,
-        which visits 0, 3, 6, 9.
-  - Keep a stepped value as `let range<int, 2> r ← 0 ‥ 9 step 2`.
-
-## Common Mistakes
-
-  - **Writing a non-positive literal step (`E1237`):**
-        `step 0` and `step -1` are refused; to go downward put
-        the larger bound first. A run-time step that is not positive ends the
-        run with `range step must be positive`.
-  - **Writing a fractional step (`E1236`):** the step is an
-        integer.
-  - **Confusing `step` with `perge`:** English
-        `perge` is the loop word `continue`; the two words are
-        unrelated.
+The step is a positive magnitude. To traverse in descending order, write `for reverse 0 … 10 step 4 let i { … }`. The resulting values are 10, 6 and 2. A stored stepped range carries its step in its type, as in `let range<signed, 2> r ← 0 ‥ 9 step 2`.
 
 ## Grammar
 
@@ -60,10 +29,13 @@ unbounded_range ::= '∞' ('step' additive_expr)?
 ## Example
 
 ```fab
-import from "norma:console"
+import from "faber:console"
 
 main {
     for range 0 ‥ 8 step 2 let i {
+        console.out ⇇ "§\n"(i)
+    }
+    for reverse 0 … 10 step 4 let i {
         console.out ⇇ "§\n"(i)
     }
 }

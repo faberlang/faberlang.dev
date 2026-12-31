@@ -22,7 +22,7 @@ fn render_card(string title) → string {
     return pagina.html_document(doc) coalesce ""
 }
 
-# `answer` declares a Cloudflare Worker route handler compiled directly to WebAssembly.
+# `answer` declares a Cloudflare Worker route handler.
 answer '@faberlang/cloudflare:http/request' (string raw_path) → void {
     let string path ← when raw_path.length() ≻ 0 then raw_path else cf.req_path()
 

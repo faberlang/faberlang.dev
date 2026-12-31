@@ -23,12 +23,10 @@ in new code.
 
 ## Device selection and execution tiers
 
-- `--device cpu|metal|cuda|amd` selects the execution device explicitly (`auto`
-  is GPU-only and never silently falls back to CPU).
+- `--device cpu|metal|cuda|amd` selects the execution device explicitly; CPU is the default, and explicit GPU selection does not silently fall back.
 - `--safe` lowers every kernel at the default tier (checked indexing, IEEE
   floats).
-- `--deterministic` pins FMA contraction and reduction ordering across device
-  runs.
+- `--deterministic` forbids floating-point contraction and reduction reordering in lowered kernels.
 
 `f64` is legal in a kernel. The CPU device and CUDA run it natively; Metal and
 WGSL refuse it by name, and AMD refuses it pending a verified native path.
@@ -63,7 +61,7 @@ at once, and the handler receives the lowest lane's error once when the block
 exits (save as `batch.fab`):
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 @ public
 kernel scale(tensor<f32, [4]> src, mut tensor<f32, [4]> dst) → void ⇥ string {
@@ -95,14 +93,12 @@ faber run --device cpu batch.fab
 
 Running on CPU prints `negative lane` once, then `done`.
 
-`do device { … } catch err { … }` adds a device-residency check to `do batch`:
+`do device { … }` adds a device-residency check to `do batch`:
 host calls, host I/O, inner tensor allocations, conditions reading device
 values, inline lane loops, escaping control flow, and nested `do device` blocks
 are each refused by name (save as `device-region.fab`):
 
 ```faber locale=en
-import from "norma:console"
-
 @ public
 kernel bump(tensor<f32, [4]> dom, mut tensor<f32, [4]> t, i32 step) → void {
     for from dom at [i] thread lane let v {
@@ -118,9 +114,6 @@ main {
             bump(z, mut t, k ↦ i32)
             if k % 2 ≡ 0 then bump(z, mut t, 1)
         }
-    }
-    catch err {
-        console.print(err)
     }
 }
 ```

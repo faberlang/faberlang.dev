@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the examples became experiments — Faber History</title>
+<meta name="description" content="Why eight GPUs ran slower than one, what agents learned offline and how an experiment with 485 histories turned into a language feature.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/december/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When the examples became experiments — Faber History">
+<meta property="og:description" content="Why eight GPUs ran slower than one, what agents learned offline and how an experiment with 485 histories turned into a language feature.">
+<meta property="og:url" content="https://faberlang.org/history/december/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="When the examples became experiments — Faber History">
+<meta name="twitter:description" content="Why eight GPUs ran slower than one, what agents learned offline and how an experiment with 485 histories turned into a language feature.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/december/#webpage",
+      "url": "https://faberlang.org/history/december/",
+      "name": "When the examples became experiments — Faber History",
+      "description": "Why eight GPUs ran slower than one, what agents learned offline and how an experiment with 485 histories turned into a language feature.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Experiments",
+          "item": "https://faberlang.org/history/december/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 12 &nbsp;·&nbsp; December 2026</p>
+    <h1>When the examples became experiments</h1>
+    <p class="doc-lede">By December, the project could give the same program to several computers. It could also give the same unfamiliar compiler to several language models. Both experiments depended on deciding in advance what a successful run would mean.</p>
+  </header>
+
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#laptop">Could the little Mac run it?</a>
+        <a href="#heat">Giving each card less to do made it slower</a>
+        <a href="#trials">Could the compiler teach a new reader?</a>
+        <a href="#distribution">What came in the box?</a>
+        <a href="#representations">Five views of the same program</a>
+        <a href="#choices">Giving an experiment an address</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="laptop">December 6 · Could the little Mac run it?</h2>
+      <p>One of the month’s more revealing requests came after a demonstration had already run on a laptop and a server full of NVIDIA GPUs. Zepp wanted to try it on an older M1 Mac mini with 8 GB of memory. A person reading about a machine with eight accelerators might reasonably want to know which part they could reproduce at home.</p>
+      <p>One suitable program multiplied a vector by a matrix of compressed weights. Think of one row of the matrix as a list of numbers that tells you how to combine the inputs to make one output. A larger matrix repeats the same kind of work for more outputs. The experiment could change the amount of data without rewriting the calculation.</p>
+      <p>The M1 ran a case with about 4.3 billion four-bit weights. The largest eight-card case used 3.85 trillion weights occupying about 1.93 TB. Those numbers count entries in a matrix. They do not describe a complete language model generating text. <a href="/papers/01-single-source-gpu-scaling/">Paper 01</a> identifies the sizes, hardware and comparison programs for each run.</p>
+      <h2 id="heat">December 6–8 · Giving each card less to do made it slower</h2>
+      <p>A heat simulation asked a different question. Keep the same plate and the same number of cells. How much sooner does one update finish if eight GPUs share the work? If you cut the plate into strips, each card can calculate most of its next temperatures without asking another card for anything.</p>
+      <p>The first version nevertheless kept a copy of the whole plate on every card. Imagine assigning eight people a page each and asking everyone to photocopy their updated page for everyone else after every edit. Most of the recipients need only a line from the page next door.</p>
+      <p>With one card, a step took about 21 milliseconds. With eight, it took 131. After the compiler learned which neighboring rows were needed, the eight cards finished a step in about three milliseconds. The hand-written CUDA and compiled PyTorch comparisons were still a little faster. The surprise was how much time had been spent copying data that no one needed.</p>
+      <p>A smaller run then split the work across five regions. The checked values agreed. Some larger runs timed out. A computer on the other side of an ocean could cooperate, but it could not deliver a row as quickly as the card next to it. <a href="/history/gpu/">See the full comparison and try the five-cell example →</a></p>
+      <h2 id="trials">December 8 · Could the compiler teach a new reader?</h2>
+      <p>Almost a year after the first discussion about tokens, the project put a compiler in an isolated environment with a coding agent. The agent got a task and a binary. It could ask Faber for a guide, an example or an explanation of an error. It could not look up the answer on the web.</p>
+      <p>One task asked for a log parser with a rule for breaking ties. Another involved an expression evaluator in several files. Others required exact decimal calculations, multiplication of two matrices or a program written with the Latin vocabulary. A separate verifier ran checks the agent could not see.</p>
+      <p>In the first 250 trials, 25 models attempted ten tasks apiece. Nine completed all ten. Across the group, 163 attempts passed. The second study compared the same five selected models on the same five tasks with different help available. It reused 25 earlier trials and ran 75 more.</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>Two of the four conditions in the second study</caption>
+        <thead><tr><th>Available help</th><th>Passed</th><th>Median turns</th><th>Median time</th></tr></thead>
+        <tbody><tr><td>Full CLI help</td><td>23 of 25</td><td>30</td><td>124 seconds</td></tr>
+          <tr><td>Diagnostics only</td><td>18 of 25</td><td>57</td><td>247 seconds</td></tr></tbody>
+      </table></div>
+      <p>With only compiler errors for guidance, a typical attempt took roughly twice as long. The full-help runs happened earlier, and the study used a selected group of models. <a href="/papers/11-binary-is-the-documentation/">Paper 11</a> records all 325 trials. It leaves the question of how quickly a human can review the resulting programs open.</p>
+      <h2 id="distribution">December 15–23 · What came in the box?</h2>
+      <p>Faber 1.38 moved the compiler into its <a href="https://github.com/faberlang/faber">standalone public repository</a>. The code for translating programs to other languages and devices had at various times lived apart from the compiler that used it. Matching a compiler with the right generator was one more thing a new user could get wrong.</p>
+      <p>On December 22, the project brought ten Rust emitters into the tree and added a build process for generators written in Faber itself. Version 1.42 shipped the production emitters in the executable the next day. A program could be inspected on a machine that did not have the hardware needed to run it.</p>
+      <h2 id="representations">Five views of the same program</h2>
+      <p>By the end of the year, the compiler had several ways to describe a program internally. Their names show up in the output of the developer tools. Each answers a question that would be difficult to settle by looking at the final machine instructions alone.</p>
+      <dl class="history-terms">
+        <dt>HIR</dt><dd>Which definition does a name refer to, and what type does this expression have?</dd>
+        <dt>AIR</dt><dd>How can a pure computation be transformed, for example to compute a derivative?</dd>
+        <dt>MIR</dt><dd>Which blocks execute, where does control branch and how do values move?</dd>
+        <dt>LIR</dt><dd>Which low-level operations implement the native CPU program, and which checks can proven ranges eliminate?</dd>
+        <dt>KIR</dt><dd>Which operations run in a kernel, and how do parallel workers access their data?</dd>
+      </dl>
+      <p>A program can take more than one path. A function destined for native CPU instructions and a kernel destined for a GPU can share an understanding of control flow before taking different routes. The <a href="/papers/05-four-purpose-built-irs/">architecture paper</a> traces those routes.</p>
+      <h2 id="choices">December 27–30 · Giving an experiment an address</h2>
+      <p>In several research programs the same bit of arithmetic kept turning up. Given a single number, recover the choices it represents. Given the choices, find the number again. Getting either operation wrong could make a search count some possibilities twice and skip others.</p>
+      <p>On December 27, the compiler gained declarations for finite spaces, typed points and products of spaces. The next test was to rerun earlier experiments one stage at a time. Could a program replace hand-written index arithmetic with the new vocabulary and recover the same answers?</p>
+      <p>One example combined five rules. There were 97 choices for each, including the choice to do nothing. Three assumptions about cost gave over 25 billion combinations. The computer could compare them quickly because it had already calculated the individual histories. The best choices from the larger search then did worse on later dates.</p>
+      <p><a href="/history/spaces/">Decode one result and see which work the search reused →</a></p>
+      <p>That result left a useful distinction at the end of the first year. A compiler can help an author account for every choice in a search. It cannot decide whether the evidence behind the winning choice will hold up tomorrow.</p>
+    </article>
+  </div>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/" aria-current="page"><span>Dec 2026</span>Experiments</a>
+  </nav>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/factory/">← The factory</a>
+    <a href="/history/#december">Back to the timeline</a>
+    <a href="/history/gpu/">Next · GPU scaling →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/december · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -5,14 +5,14 @@ bare `return`. Single-expression functions can use `∴ expr`, and single-statem
 branches can use `then`.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn clamp_double(int x) → int {
+fn clamp_double(signed x) → signed {
     if x ≺ 0 then return 0
     return x * 2
 }
 
-fn square(int x) → int ∴ x * x
+fn square(signed x) → signed ∴ x * x
 
 fn noop() → void {
     return

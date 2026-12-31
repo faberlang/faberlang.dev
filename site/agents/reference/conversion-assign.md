@@ -12,46 +12,42 @@ Conversion-directed assignment: evaluate the right side, convert it to the stati
 
 ## Model
 
-Write T_p for the statically known type of the place p. Conversion-directed
+Write $`T_p`$ for the statically known type of the place $`p`$. Conversion-directed
 assignment is the composite
-
-```text
-
-  p  `↤`  e  ≡  p  `←`  (e  `↦`  T_p),
-
+``` math
+p \;\texttt{↤}\; e \;\equiv\; p \;\texttt{←}\; (e \;\texttt{↦}\; T_p),
 ```
-
 evaluated once: the right side is converted through the same route as
 `↦`, and the result is stored. The destination supplies the target
 type, so it is never repeated. A conversion that can fail (text to integer)
 may carry a recovery, `p ↤ e ⊥ fallback`, which attaches to the nearest
 `↤` and stores the fallback only when the conversion fails. Chains
-associate to the right, so `a ↤ (b ↤ "42")` converts into `b`'s
-type and stores it, then converts that value into `a`'s type and stores
+associate to the right, so `a ↤ (b ↤ "42")` converts into `b`’s
+type and stores it, then converts that value into `a`’s type and stores
 that too. In declarations the same arrow initializes a typed binding:
-`let int n ↤ "7"` (Latin `sit numerus n ↤ "7"`).
+`let signed n ↤ "7"`.
 
 ## Recommended Patterns
 
-  - Prefer `let int n ↤ "42"` over `let int n ← "42" ↦ int`
-        whenever the destination already fixes the type.
-  - Attach a default with `count ↤ text ⊥ 0`; the fallback is
-        stored only on failure.
-  - Keep `↦` for places that carry no type: an argument, a
-        sub-expression, or `let _`.
+- Prefer `let signed n ↤ "42"` over `let signed n ← "42" ↦ signed`
+  whenever the destination already fixes the type.
+- Attach a default with `count ↤ text ⊥ 0`; the fallback is
+  stored only on failure.
+- Keep `↦` for places that carry no type: an argument, a
+  sub-expression, or `let _`.
 
 ## Common Mistakes
 
-  - **Inferring the destination (`E0268`):**
-        `let _ x ↤ "42"` has no concrete conversion target; write the
-        type.
-  - **Putting `⊥` after a plain store (`E0394`):**
-        `n ← "x" ⊥ 0` is not a conversion; the default follows
-        `↦` or `↤`.
-  - **Leaving a failable `↤` unhandled outside
-        `main` (`E1138`):** supply `⊥ default`, a local
-        handler, or a `⇥` clause; in `main` a failed conversion
-        without a fallback faults at run time.
+- **Inferring the destination (`E0268`):**
+  `let _ x ↤ "42"` has no concrete conversion target; write the
+  type.
+- **Putting `⊥` after a plain store (`E0394`):**
+  `n ← "x" ⊥ 0` is not a conversion; the default follows
+  `↦` or `↤`.
+- **Leaving a failable `↤` unhandled outside
+  `main` (`E1138`):** supply `⊥ default`, a local
+  handler, or a `⇥` clause; in `main` a failed conversion
+  without a fallback faults at run time.
 
 ## Grammar
 
@@ -67,19 +63,19 @@ sit_decl ::= ('let' 'size' name_slot '←' expression) | ('let' type_annotation 
 import from "norma:console"
 
 main {
-    mut int count ← 0
+    mut signed count ← 0
     count ↤ "42"
     console.out ⇇ "§\n"(count)
 
-    let int typed ↤ "7"
+    let signed typed ↤ "7"
     console.out ⇇ "§\n"(typed)
 
-    mut int recovered ← 0
+    mut signed recovered ← 0
     recovered ↤ "x" ⊥ 0
     console.out ⇇ "§\n"(recovered)
 
-    mut int a ← 0
-    mut int b ← 0
+    mut signed a ← 0
+    mut signed b ← 0
     a ↤ (b ↤ "42")
     console.out ⇇ "§\n"(a)
     console.out ⇇ "§\n"(b)

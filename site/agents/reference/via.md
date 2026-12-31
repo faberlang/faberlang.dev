@@ -1,70 +1,23 @@
 # via
 
-A convert hint is a via clause on the conversion: `x ↦ u32 via hex`. The clause binds tighter than the ⊥ default and chains.
+Selects a conversion policy or compile-time policy argument.
 
 **Term** `via` · **Kind** `conversion` · **Category** `conversion` · **Also** `via clause`, `convert hint`
 
 ## Syntax
 
 ```
-<expr> ↦ <type> via hex|bin|oct|be|le|code [⊥ <default>]
+x ↦ signed via floor | f<via policy>(x)
 ```
 
-## Model
+## Usage
 
-A conversion `x ↦ T` is a partial map; a `via` hint selects which
-row of the conversion table computes it, so the hint modifies the conversion and
-not the target type:
-
-```text
-
-  `x ↦ T via h`  =  c_{h}(x),
-    
-  h ∈ {`hex`,  `bin`,  `oct`,  `be`, 
-          `le`,  `code`}.
-
-```
-
-Text hints (`hex`, `bin`, `oct`) parse at a radix,
-`be` and `le` read a byte window in that order, and `code`
-moves between a `char` and its code point. The hint words are the same in
-every locale. The clause binds tighter than the default, so
-`x ↦ i32 via hex ⊥ -1` is (c_{`hex`}(x)) `⊥` -1:
-the default catches a failed parse. Conversions chain, each hop with its own
-clause.
-
-`via` is contextual and has other jobs: it declares and supplies policy
-parameters (`<via P>`, `f<via half>(x)`) and names the operator of
-`reduce`, `scan` and `sort` heads. Where no clause can
-start it is an ordinary name, as in `let int via ← 7`.
-
-## Recommended Patterns
-
-  - Decode a window with an explicit order:
-        `raw[0 ‥ 2] ↦ u16 via le`.
-  - Parse with the radix and the fallback in one expression:
-        `"ff" ↦ i32 via hex ⊥ -1`.
-  - With a typed destination, convert in the declaration:
-        `let u16 x ↤ raw[0 ‥ 2] via le`.
-
-## Common Mistakes
-
-  - **A hint on a target that takes none (`E1361`):**
-        `n ↦ string via hex`. An unknown word is `E1362`.
-  - **Using the retired type-argument form (`E0429`):**
-        `int<u32, be>`; write `u32 via be`.
-  - **Writing the default first:** in
-        `s ↦ i32 ⊥ -1 via hex` the `via` cannot start a clause
-        and reads as a name (`E0510`).
-  - **Leaving a parse unhandled (`E1138`):**
-        `s ↦ i32 via hex` in a function needs a `⊥` default or a
-        `⇥` channel. A byte window without `via le` or
-        `via be` has no default order (`E1397`).
+The destination and source types determine the valid conversion policies. Use `via floor` for downward rounding, `via hex` for a supported hexadecimal conversion, or `via le` and `via be` to specify byte order. An explicit policy argument in a generic call also carries the `via` marker.
 
 ## Grammar
 
 ```ebnf
-via_clause ::= 'via' IDENTIFIER
+via_clause ::= NO_NEWLINE 'via' NO_NEWLINE IDENTIFIER
 conversio_tail ::= '↦' type_annotation via_clause? inline_default?
 inline_default ::= '⊥' unary_expr
 policy_param ::= 'via' IDENTIFIER generic_policy_domain? generic_policy_default?
@@ -95,17 +48,17 @@ main {
     let i32 rescued ← "zz" ↦ i32 via hex ⊥ (-1)
     console.out ⇇ "§\n"(rescued)
 
-    let char letter ← 'A'
+    let ascii[1] letter ← 'A'
     let u32 code ← letter ↦ u32 via code
     console.out ⇇ "§\n"(code)
-    let char built ← 65 ↦ char via code ⊥ '?'
+    let ascii[1] built ← 65 ↦ ascii[1] via code ⊥ '?'
     console.out ⇇ "§\n"(built)
 
     let u32 pattern ← 1065353216
     let f32 one ← (pattern ↦ b32) ↦ f32
     console.out ⇇ "§\n"(one)
 
-    let int via ← 7
+    let signed via ← 7
     console.out ⇇ "§\n"(via)
 }
 ```

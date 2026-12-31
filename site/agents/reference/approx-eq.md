@@ -10,46 +10,11 @@ Numeric value equality (≅) after promotion join — exact, not fuzzy float.
 <expression> ≅ <expression> | <expression> ≇ <expression>
 ```
 
-## Model
+## Usage
 
-`≅` is value equality after a promotion join. Both operands are widened
-losslessly into one exact carrier and compared as the mathematical numbers
-they denote, so
+Use `≅` to compare numeric values across types without rounding an integer to a floating-point value first. The integer 9007199254740993 remains distinct from the binary64 value 9007199254740992. The operator `≇` negates the comparison.
 
-```text
-
-  a  `≅`  b ⇔ ι(a) = ι(b)
-
-```
-
-where ι is the exact embedding of each operand's type into the joined
-type. A signed negative does not wrap into an unsigned value (`-1 ≇` the
-`u64` maximum), and an integer is never rounded to a float first, so
-2^{53} + 1 stays distinct from the float 2^{53}. There is no
-tolerance: `42.145 ≅ 42.0` is false. `≡` is the contrasting
-relation: it requires identical types. `≅` also compares text by
-character sequence, and on lists, tensors, vectors and matrices it compares
-whole values and returns one `bool`.
-
-## Recommended Patterns
-
-  - Compare numbers of different types with `≅`:
-        `port ≅ count` for a `u8` and an `int`.
-  - Keep `≡` for values of one type, and use `≈` when a
-        relative tolerance is the real question.
-  - Check a sign boundary or a large integer against a float with
-        `≅`; it never rounds the integer side.
-
-## Common Mistakes
-
-  - **Expecting `≅` to be approximate:** it is exact; use
-        `≈` for tolerance.
-  - **Using `≡` across types (`E0872`):**
-        `1 ≡ 1.0` is refused, and the diagnostic points to `≅`.
-  - **Treating `-1` as the unsigned maximum:** the
-        sign-boundary comparison is false, not a wrapped match.
-  - **Comparing unlike kinds (`E1211`):** value equality
-        takes numbers, or text for `≅` and `≇` only.
+These comparisons use no tolerance. For a relative tolerance, use `≈`. For comparable values within a numeric family, including integers of different widths, `≡` and `≢` may suffice. The compiler warns about a redundant `≅` when both operand types already match (W0065).
 
 ## Grammar
 
@@ -64,14 +29,16 @@ import from "norma:console"
 
 main {
     let u8 port ← 42 ∷ u8
-    let int count ← 42
+    let signed count ← 42
     let _ same_width ← port ≅ count
     console.out ⇇ "§\n"(same_width)
     let _ int_float ← 1 ≅ 1.0
     console.out ⇇ "§\n"(int_float)
-    let _ not_fuzzy ← 42.145 ∷ f64 ≅ 42.0 ∷ f64
+    let f32 fractional ← 42.145
+    let f64 whole ← 42.0
+    let _ not_fuzzy ← fractional ≅ whole
     console.out ⇇ "§\n"(not_fuzzy)
-    let _ differs ← 1 ≇ 2
+    let _ differs ← 1 ≇ 2.0
     console.out ⇇ "§\n"(differs)
 
     let i64 signed_negative ← -1

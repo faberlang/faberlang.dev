@@ -1,15 +1,15 @@
 # Failable
 
 `throw` sends a value on the `⇥` channel. The channel's type is the type of
-that value. A failable `promise<T ⇥ E>` carries the error until it is awaited
+that value. A failable `async<T ⇥ E>` carries the error until it is awaited
 and handled. Pending failable promises must be handled before overwrite or
 callable exit; branches, loops, handlers, and short-circuit paths are tracked,
 and closures have independent obligations.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn divide(int a, int b) → int ⇥ string {
+fn divide(signed a, signed b) → signed ⇥ string {
     if b ≡ 0 {
         throw "division by zero"
     }

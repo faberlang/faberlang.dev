@@ -13,32 +13,32 @@ require <expression> throw <expression>
 ## Model
 
 `require c throw e` states a precondition as a recoverable check: if
-the condition c holds the function continues, and if it fails the function
-leaves by its checked error exit with e ∈ T. It is the recoverable twin of
+the condition $`c`$ holds the function continues, and if it fails the function
+leaves by its checked error exit with $`e \in T`$. It is the recoverable twin of
 `assert`: a failed `assert` is fatal, a failed `require`
 is an error value a caller can handle. It needs the error channel
 `⇥ E`.
 
 ## Recommended Patterns
 
-  - Open a failable function with its `require` lines, then do the
-        work under those conditions.
-  - Throw a typed variant, `throw variant Invalid { causa ← ... }`,
-        over a `union` error type so callers can match it.
-  - Use `reject` when the failing case is easier to say than its
-        negation.
+- Open a failable function with its `require` lines, then do the
+  work under those conditions.
+- Throw a typed variant, `throw variant Invalid { causa ← ... }`,
+  over a `union` error type so callers can match it.
+- Use `reject` when the failing case is easier to say than its
+  negation.
 
 ## Common Mistakes
 
-  - **Using it without `⇥` (`E0889`):** like
-        `throw`, it needs an enclosing function with an error channel.
-  - **Omitting `throw` (`E0237`):**
-        `require c` alone is not a statement; the thrown value follows
-        `throw`.
-  - **A non-Boolean condition (`E1112`):**
-        `require x throw ...` over an `int` needs a comparison.
-  - **Using it where a fatal check is meant:** use `assert`
-        for conditions that no caller should handle.
+- **Using it without `⇥` (`E0889`):** like
+  `throw`, it needs an enclosing function with an error channel.
+- **Omitting `throw` (`E0237`):**
+  `require c` alone is not a statement; the thrown value follows
+  `throw`.
+- **A non-Boolean condition (`E1112`):**
+  `require x throw ...` over a `signed` needs a comparison.
+- **Using it where a fatal check is meant:** use `assert`
+  for conditions that no caller should handle.
 
 ## Grammar
 
@@ -55,7 +55,7 @@ union GuardError {
     }
 }
 
-fn guarded(int value) → int ⇥ GuardError {
+fn guarded(signed value) → signed ⇥ GuardError {
     require value ≻ 0 throw variant Invalid { causa ← "value must be positive" }
 
     return value
@@ -63,16 +63,15 @@ fn guarded(int value) → int ⇥ GuardError {
 
 test "false path is recoverable" {
     do {
-        let int dropped ← guarded(0)
+        let signed ? ← guarded(0)
         assert false panic "false path must throw"
     }
-    catch err {
-    }
+    catch err {}
 }
 
 main {
     do {
-        let int ok ← guarded(1)
+        let signed ok ← guarded(1)
         assert ok ≡ 1
     }
     catch err {

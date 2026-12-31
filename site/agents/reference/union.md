@@ -13,13 +13,9 @@ union <name> [<type-params>] <block>
 ## Model
 
 A `union` is a tagged sum (coproduct) of its variants:
-
-```text
-
-  S  =  V_1(T_1)  ⊔  ⋅s  ⊔  V_n(T_n),
-
+``` math
+S \;=\; V_1(\vec{T}_1) \,\sqcup\, \cdots \,\sqcup\, V_n(\vec{T}_n),
 ```
-
 where each variant is a name with a product of named payload fields, and a
 unit variant has the empty product. A value carries exactly one tag, and the
 tag is the only way to know which fields exist. This is the dual of a
@@ -29,28 +25,28 @@ so `match` must cover every variant.
 
 ## Recommended Patterns
 
-  - Separate variants with commas and write payload fields one per line
-        without commas; a unit variant is a bare name, like `Finis`.
-  - Build values with `variant Name { field ← value }` and take
-        them apart with an exhaustive `match` that binds the payload:
-        `case Pulsus let x, y`.
-  - Parameterize a union over a type when the payload varies:
-        \texttt{union Opt<T> { Some { T value }, Nada }}.
+- Separate variants with commas and write payload fields one per line
+  without commas; a unit variant is a bare name, like `Finis`.
+- Build values with `variant Name { field ← value }` and take
+  them apart with an exhaustive `match` that binds the payload:
+  `case Pulsus let x, y`.
+- Parameterize a union over a type when the payload varies:
+  `union Opt<T> { Some { T value }, Nada }`.
 
 ## Common Mistakes
 
-  - **Reading a payload field straight off the union
-        (`E0545`):** `s.x` is rejected because `x` is not
-        common to every variant; match first.
-  - **A match that misses a variant, or names a stranger
-        (`E1517` / `E0867`):** every variant must be covered, and
-        every arm must name a variant of the union.
-  - **Binding the wrong number of payload fields
-        (`E1321`):** `case A { }` against a payload variant
-        is an arity mismatch.
-  - **Reusing a variant name (`E0559` / `E0514`):**
-        within one union it is a duplicate, and across unions in scope the bare
-        name is ambiguous.
+- **Reading a payload field straight off the union
+  (`E0545`):** `s.x` is rejected because `x` is not
+  common to every variant; match first.
+- **A match that misses a variant, or names a stranger
+  (`E1517` / `E0867`):** every variant must be covered, and
+  every arm must name a variant of the union.
+- **Binding the wrong number of payload fields
+  (`E1321`):** `case A { }` against a payload variant
+  is an arity mismatch.
+- **Reusing a variant name (`E0559` / `E0514`):**
+  within one union it is a duplicate, and across unions in scope the bare
+  name is ambiguous.
 
 ## Grammar
 
@@ -76,8 +72,8 @@ union Exitus {
 
 union Actum {
     Pulsus {
-        int x
-        int y
+        signed x
+        signed y
     },
     Clavis {
         string clavis
@@ -87,19 +83,19 @@ union Actum {
 
 union Figura {
     Rectum {
-        int x
-        int y
-        int latitudo
-        int altitudo
+        signed x
+        signed y
+        signed latitudo
+        signed altitudo
     },
     Circulus {
-        int cx
-        int cy
-        int radius
+        signed cx
+        signed cy
+        signed radius
     },
     Punctum {
-        int x
-        int y
+        signed x
+        signed y
     }
 }
 

@@ -1,7 +1,7 @@
 # Program
 
 The smallest package that checks. `faber init hello` writes `faber.toml`,
-`src/main.fab` (using `norma:console`), and a starter `src/main.proba` test
+`src/main.fab` (using `faber:console`), and a starter `src/main.proba` test
 file.
 
 `faber.toml`:
@@ -23,7 +23,7 @@ kind = "bin"
 `src/main.fab`:
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 fn greet(string name) → string {
     let string msg ← "Hello, §!"(name)
@@ -45,7 +45,7 @@ faber run .
 building a native binary. `faber run .` compiles and runs the package on the
 Cranelift JIT (`clif-jit`) and prints `Hello, world!`.
 
-Use `norma:console` (`console.print(...)` or `console.out ⇇ "§\n"(...)`) for
+Use `faber:console` (`console.print(...)` or `console.out ⇇ "§\n"(...)`) for
 program output; the legacy `print` statement is deprecated (`W0064`).
 
 A source file may also carry its own tests and expected output after the
@@ -58,10 +58,10 @@ only the program section; `faber test .` runs `src/*.proba` files and
 locale = "en"
 
 +++ faber
-import from "norma:console"
+import from "faber:console"
 
 @ public
-fn double(int x) → int {
+fn double(signed x) → signed {
     return x * 2
 }
 

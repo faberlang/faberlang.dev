@@ -108,6 +108,7 @@
         <a href="/domains/">Domains</a>
         <a href="/papers/">Papers</a>
         <a href="/reference/current/">Reference</a>
+        <a href="/history/">History</a>
         <a href="/for-agents/">For Agents</a>
         <a href="/start/">Get Started</a>
       </nav>
@@ -165,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">Locale: <code>de</code> · Deutsch</p>
     <h1>Faber an Beispielen.</h1>
-    <p class="doc-lede">Faber ist eine statisch typisierte Sprache für GPU-Compute, Grafik-Shader, Web- und Edge-Anwendungen, Systemprogrammierung und native CLI-Werkzeuge. Eine einzige Binärdatei übersetzt denselben Quelltext für CPU, Apple Metal, NVIDIA PTX, WebAssembly und WGSL.</p>
+    <p class="doc-lede">Faber ist eine statisch typisierte Sprache für GPU-Compute, Grafik-Shader, Web- und Edge-Anwendungen, Systemprogrammierung und native CLI-Werkzeuge. Eine einzige Binärdatei übersetzt denselben Quelltext für native CPU, Apple Metal und NVIDIA PTX.</p>
   </section>
 
   <div class="locale-intro">
@@ -381,7 +382,7 @@ Berechnet $\operatorname{verdoppeln}(n) = n + n$ und beweist die Gleichheit zu $
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> Mathematische Notation &amp; Reduktionsglyphen</h2>
         <span class="sec-meta">Locale-unabhängige Tafel-Glyphen</span>
       </div>
-      <p class="prose">Mathematische Symbole sind direkt in den Compiler eingebaut und in jedem Locale identisch: exaktes <code>π</code>, komplexe Zahlen (<code>ⅈ</code>), Wurzeln (<code>√</code>, <code>∛</code>), exakte Division (<code>÷</code>), Rundungsklammern (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), Infix-Grenzen (<code>⊔</code>, <code>⊓</code>), Reduktions- und Quantorglyphen (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), lineare Algebra (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), verschmolzene All-Element-Vergleiche (<code>⊑</code>) sowie Bereichszugehörigkeit und -inklusion (<code>∈</code>, <code>⊂</code>).</p>
+      <p class="prose">Mathematische Symbole sind direkt in den Compiler eingebaut und in jedem Locale identisch: <code>π</code>, komplexe Zahlen (<code>ⅈ</code>), Wurzeln (<code>√</code>, <code>∛</code>), Gleitkommadivision (<code>÷</code>), Rundungsklammern (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), Infix-Grenzen (<code>⊔</code>, <code>⊓</code>), Reduktions- und Quantorglyphen (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), lineare Algebra (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), verschmolzene All-Element-Vergleiche (<code>⊑</code>) sowie Bereichszugehörigkeit und -inklusion (<code>∈</code>, <code>⊂</code>).</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -535,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
           <h3 class="i18n-domain-title">Grafik &amp; Geometrie</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">Grafik / Triga (EN) →</a>
         </div>
-        <p class="prose">Mit <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) definieren Bibliotheks-Annotationen (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) Shader-Stufen über Vektoren (<code>vf32[3]</code>, <code>vf32[4]</code>) und Skalarprodukte (<code>⋅</code>). <code>faber emit -t wgsl-text</code> erzeugt WGSL, während der Einstieg denselben Fragment-Shader auf der CPU testet.</p>
+        <p class="prose">Mit <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) definieren Bibliotheks-Annotationen (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) Shader-Stufen über Vektoren (<code>vf32[3]</code>, <code>vf32[4]</code>) und Skalarprodukte (<code>⋅</code>). Der Einstieg testet denselben Fragment-Shader auf der CPU.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -549,8 +550,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
 <span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` und `@ Position` sind Bibliotheksverträge aus</span>
-<span class="tok-cm"># `@faberlang/triga:shader`: `faber emit -t wgsl-text` senkt beide Stufen zu WGSL ab,</span>
-<span class="tok-cm"># während `start` denselben Fragment-Shader direkt auf der Host-CPU aufruft.</span>
+<span class="tok-cm"># `@faberlang/triga:shader`.</span>
+<span class="tok-cm"># `start` denselben Fragment-Shader direkt auf der Host-CPU aufruft.</span>
 <span class="tok-kw">klasse</span> <span class="tok-ty">BeleuchteterPunkt</span> {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">änderbar</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] schnitt
@@ -590,11 +591,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
           <h3 class="i18n-domain-title">Web &amp; Edge</h3>
           <a class="i18n-domain-link" href="/domains/web/">Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">Übersetze typisierte Edge-Handler direkt nach WebAssembly ohne JavaScript-Klebecode: <code>@ json</code> bildet Feldnamen auf Klassen ab, <a href="/domains/web/">Pagina</a> baut sichere HTML-Bäume, und <code>@faberlang/cloudflare:worker</code> leitet HTTP-Anfragen an anonyme Routen-Handler weiter.</p>
+        <p class="prose">Dieses Beispiel prüft einen typisierten Edge-Handler: <code>@ json</code> bildet Feldnamen auf Klassen ab, <a href="/domains/web/">Pagina</a> baut sichere HTML-Bäume, und <code>@faberlang/cloudflare:worker</code> leitet HTTP-Anfragen an anonyme Routen-Handler weiter.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (mit cloudflare + pagina) → WebAssembly-Worker</span>
+            <span class="code-caption">$ faber check 08-web.fab (mit cloudflare + pagina) → geprüft</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
@@ -618,7 +619,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
     <span class="tok-kw">rückgabe</span> webseite.html_document(dokument) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `antwort` deklariert einen Cloudflare-Worker-Routenhandler direkt für WebAssembly.</span>
+<span class="tok-cm"># `antwort` deklariert einen Cloudflare-Worker-Routenhandler.</span>
 <span class="tok-kw">antwort</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">text</span> roh_pfad) <span class="tok-op">→</span> <span class="tok-ty">leere</span> {
     <span class="tok-kw">sei</span> <span class="tok-ty">text</span> pfad <span class="tok-op">←</span> <span class="tok-kw">falls</span> roh_pfad.länge() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">dann</span> roh_pfad <span class="tok-kw">sonst</span> arbeiter.req_path()
 
@@ -647,18 +648,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
           <h3 class="i18n-domain-title">Systemprogrammierung</h3>
           <a class="i18n-domain-link" href="/domains/systems/">Systeme entdecken (EN) →</a>
         </div>
-        <p class="prose">Faber verbindet explizite Endian-Binärdekodierung (<code>via be</code>, <code>via hex</code>), speichergeprüfte Sättigung, Bit-Wörter (<code>wörter[N]</code>) und 4-KiB-Speicherseiten (<code>seiten[N]</code>) mit typisierten Routen-Konversationen und <code>faber:crypto</code>.</p>
+        <p class="prose">Faber verbindet explizite Endian-Binärdekodierung (<code>über be</code>, <code>über hex</code>), speichergeprüfte Sättigung, Bit-Wörter (<code>wörter[N]</code>) und 4-KiB-Speicherseiten (<code>seiten[N]</code>) mit typisierten Routen-Konversationen.</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → kennung=64001 · schalter=0000000f · vorrang=255 · seite0=wahr · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → kennung=64001 · schalter=0000000f · vorrang=255 · seite0=wahr · rahmen=7B</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">sei</span> konsole
-<span class="tok-kw">importiere</span> <span class="tok-kw">aus</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">sei</span> krypto
 
 <span class="tok-kw">klasse</span> <span class="tok-ty">RahmenKopf</span> {
     <span class="tok-kw">sei</span> <span class="tok-ty">u16</span> kennung
@@ -693,11 +693,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"de"</span>
 
     <span class="tok-cm"># 7-Byte-Big-Endian-Rahmen: Kennung 0xFA01, Schalter 0x0000000F, Vorrang 100 (+ 200 → 255).</span>
     <span class="tok-kw">sei</span> <span class="tok-ty">liste</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> daten <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">sei</span> <span class="tok-ty">kanal</span><span class="tok-op">&lt;</span><span class="tok-ty">liste</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">text</span><span class="tok-op">&gt;</span> verbindung <span class="tok-op">←</span> <span class="tok-kw">aufruf</span> <span class="tok-str">'@demo/frame:inspect'</span> (daten)
-    <span class="tok-kw">sei</span> <span class="tok-ty">text</span> auszug <span class="tok-op">←</span> verbindung <span class="tok-op">↦</span> <span class="tok-ty">text</span>
-
-    <span class="tok-kw">sei</span> <span class="tok-ty">liste</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> prüfsumme <span class="tok-op">←</span> krypto.digest<span class="tok-op">&lt;</span><span class="tok-kw">über</span> sha256<span class="tok-op">&gt;</span>(daten) <span class="tok-op">⊥</span> []
-    konsole.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · seite0=§ · sha256=§B\n"</span>(auszug, erstes_wort <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, prüfsumme.länge())
+    <span class="tok-kw">sei</span> <span class="tok-ty">text</span> auszug <span class="tok-op">←</span> <span class="tok-kw">aufruf</span> <span class="tok-str">'@demo/frame:inspect'</span> (daten)
+    konsole.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · seite0=§ · rahmen=§B\n"</span>(auszug, erstes_wort <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, daten.länge())
 }</code></pre>
         </div>
       </div>

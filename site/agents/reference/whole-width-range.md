@@ -21,35 +21,32 @@ value moves between the two spellings with no conversion and no check.
 The glyphs differ only in their upper end: `‥` is half open and
 `…` is closed, so for a `u8` the ranges `0 ‥ 256` and
 `0 … 255` are the same interval.
-
-```text
-
-  [L, U] = 
-    [lo,\ hi] & `lo … hi` ; 
-    [lo,\ hi - 1] & `lo ‥ hi`
-  
-
+``` math
+[L, U] = \begin{cases}
+    [\mathrm{lo},\ \mathrm{hi}] & \texttt{lo … hi} \\
+    [\mathrm{lo},\ \mathrm{hi} - 1] & \texttt{lo ‥ hi}
+  \end{cases}
 ```
 
 ## Recommended Patterns
 
-  - Write the short form, `saturating<u8>`, whenever the whole
-        width is meant, and add a range only to narrow it.
-  - Pick `…` when the top value is named (`0 … 255`) and
-        `‥` when the bound is a count (`0 ‥ n`).
-  - Pass a cell between the two spellings freely; no conversion is
-        written.
+- Write the short form, `saturating<u8>`, whenever the whole
+  width is meant, and add a range only to narrow it.
+- Pick `…` when the top value is named (`0 … 255`) and
+  `‥` when the bound is a count (`0 ‥ n`).
+- Pass a cell between the two spellings freely; no conversion is
+  written.
 
 ## Common Mistakes
 
-  - **Expecting two different types:** the short and the whole-width
-        spellings are one type.
-  - **Omitting the policy word (`E0730`):**
-        `u8<0 ‥ 8>` is rejected; a range needs
-        `saturating`, `trapping` or `wrapping`.
-  - **Writing one end only (`E0433`):**
-        `saturating<u8, 0 …>` is refused; spell an open end with
-        `∞` or `-∞`.
+- **Expecting two different types:** the short and the whole-width
+  spellings are one type.
+- **Omitting the policy word (`E0730`):**
+  `u8<0 ‥ 8>` is rejected; a range needs
+  `saturating`, `trapping` or `wrapping`.
+- **Writing one end only (`E0433`):**
+  `saturating<u8, 0 …>` is refused; spell an open end with
+  `∞` or `-∞`.
 
 ## Grammar
 

@@ -12,8 +12,8 @@ matrix<T, [R, C]> | mf32[R, C]
 
 ## Model
 
-`matrix<T, [R, C]>` is a fixed R × C block of numbers,
-M ∈ T^{R × C}, with both extents literal. It is a register-class
+`matrix<T, [R, C]>` is a fixed $`R \times C`$ block of numbers,
+$`M \in T^{R \times C}`$, with both extents literal. It is a register-class
 value: the whole matrix is copied on every bind and store, so the markers
 markers such as `copy` are refused. It is a different type from
 `tensor<T, [R, C]>`, a buffer-backed collection of any rank, and a
@@ -28,25 +28,25 @@ check-only.
 
 ## Recommended Patterns
 
-  - Use `matrix` for small fixed blocks and `tensor` for data
-        whose size comes from the input.
-  - Prefer the sugar `mf32[2, 2]` in signatures and `{}`
-        for the zero value.
-  - Pass matrices by value; no access marker is needed or allowed.
+- Use `matrix` for small fixed blocks and `tensor` for data
+  whose size comes from the input.
+- Prefer the sugar `mf32[2, 2]` in signatures and `{}`
+  for the zero value.
+- Pass matrices by value; no access marker is needed or allowed.
 
 ## Common Mistakes
 
-  - **A shape that is not two-dimensional:** a bare
-        `matrix<f32>` is a parse error (`E0195`), and
-        `[2]` or `[2, 2, 2]` is `E0661`.
-  - **Treating it as a tensor (`E0877`):** returning a
-        `tensor<f32, [2, 2]>` where a `matrix` is declared is
-        refused, and tensor methods such as `rank` do not exist on a
-        matrix (`E0547`).
-  - **Adding unequal shapes (`E0899`, `E0825`):**
-        `mf32[2, 2]` with `mf32[2, 3]` is refused.
-  - **Using an access marker (`E0739`):**
-        `copy a` on a matrix is refused; it already copies.
+- **A shape that is not two-dimensional:** a bare
+  `matrix<f32>` is a parse error (`E0195`), and
+  `[2]` or `[2, 2, 2]` is `E0661`.
+- **Treating it as a tensor (`E0877`):** returning a
+  `tensor<f32, [2, 2]>` where a `matrix` is declared is
+  refused, and tensor methods such as `rank` do not exist on a
+  matrix (`E0547`).
+- **Adding unequal shapes (`E0899`, `E0825`):**
+  `mf32[2, 2]` with `mf32[2, 3]` is refused.
+- **Using an access marker (`E0739`):**
+  `copy a` on a matrix is refused; it already copies.
 
 ## Grammar
 
@@ -60,10 +60,12 @@ type_arguments ::= '<' type_argument (',' type_argument)* '>'
 ## Example
 
 ```fab
+@ public
 fn keep_matrix(matrix<f32, [2, 2]> m) → matrix<f32, [2, 2]> {
     return m
 }
 
+@ public
 fn add_matrix(mf32[2, 2] left, mf32[2, 2] right) → mf32[2, 2] {
     return left.added(right)
 }
