@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A year of Faber — History of Faber</title>
-<meta name="description" content="How a Latin programming language grew into a systems compiler, from the first verb parser in December 2025 to distributed GPU experiments a year later.">
+<meta name="description" content="How a question about language models led to a Latin compiler, a Rust rewrite and the first distributed GPU programs. Follow the first year month by month.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A year of Faber — History of Faber">
-<meta property="og:description" content="How a Latin programming language grew into a systems compiler, from the first verb parser in December 2025 to distributed GPU experiments a year later.">
+<meta property="og:description" content="How a question about language models led to a Latin compiler, a Rust rewrite and the first distributed GPU programs. Follow the first year month by month.">
 <meta property="og:url" content="https://faberlang.org/history/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="A year of Faber — History of Faber">
-<meta name="twitter:description" content="How a Latin programming language grew into a systems compiler, from the first verb parser in December 2025 to distributed GPU experiments a year later.">
+<meta name="twitter:description" content="How a question about language models led to a Latin compiler, a Rust rewrite and the first distributed GPU programs. Follow the first year month by month.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/history/#webpage",
       "url": "https://faberlang.org/history/",
       "name": "A year of Faber — History of Faber",
-      "description": "How a Latin programming language grew into a systems compiler, from the first verb parser in December 2025 to distributed GPU experiments a year later.",
+      "description": "How a question about language models led to a Latin compiler, a Rust rewrite and the first distributed GPU programs. Follow the first year month by month.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -143,101 +143,163 @@
   <header class="doc-head">
     <p class="doc-kicker">History &nbsp;·&nbsp; December 2025 – December 2026</p>
     <h1>A year of Faber</h1>
-    <p class="doc-lede">The first Faber compiler could tell “sends” from “will send” by a single Latin vowel. A year later, it could tell which rows of a simulation had to move between eight GPUs. Both discoveries began with a question about how much meaning a reader could recover from the source.</p>
+    <p class="doc-lede">The conversation that started Faber was about the cost of words. Did a language model spend the same number of tokens on a sentence in French, English or Spanish? And if someone invented a programming language tomorrow, how would a model learn to write it?</p>
   </header>
 
-  <nav class="history-index" aria-label="Jump to a milestone">
-    <a href="#latin"><span>01</span>Latin origins</a>
-    <a href="#rewrite"><span>02</span>The rewrite</a>
-    <a href="#language"><span>03</span>Language design</a>
-    <a href="#factory"><span>04</span>The factory</a>
-    <a href="#gpu"><span>05</span>GPU scaling</a>
-    <a href="#spaces"><span>06</span>Search spaces</a>
+  <nav class="history-index" aria-label="Jump to a period">
+    <a href="#latin"><span>Dec 2025</span>Latin verbs</a>
+    <a href="#rewrite"><span>Jan 2026</span>Six compilers</a>
+    <a href="#correctness"><span>Feb</span>Rust output</a>
+    <a href="#round-trips"><span>Mar–Apr</span>Go and packages</a>
+    <a href="#tools"><span>May</span>The CLI</a>
+    <a href="#tensors"><span>Jun</span>Tensors</a>
+    <a href="#readers"><span>Jul</span>New readers</a>
+    <a href="#language"><span>Aug</span>English by default</a>
+    <a href="#reset"><span>Sep</span>The GPU reset</a>
+    <a href="#execution"><span>Oct</span>Real workloads</a>
+    <a href="#factory"><span>Nov</span>The factory</a>
+    <a href="#december"><span>Dec 2026</span>Experiments</a>
   </nav>
 
   <section class="history-entry" id="latin">
-    <div class="history-date"><span>01</span>Dec 2025 – Jan 2026</div>
+    <div class="history-date"><span>01</span>December 2025</div>
     <div class="history-text">
-      <h2>Latin in the compiler</h2>
-  <p>On December 20, 2025, Ian Zepp started a TypeScript project called <em>Faber Romanus</em>, the Roman craftsman. Its first job was to translate Latin into JavaScript. Its second was to help the programmer learn Latin. A diagnostic would suggest a grammatical correction at the point where the writer needed it.</p>
-  <p>Within two hours the project had a lexicon, a tokenizer, a parser and a code generator. One of the first tests asked the compiler to tell <i lang="la">mittit</i> (sends) from <i lang="la">mittet</i> (will send). In the experiment, that single vowel told the compiler whether an operation was synchronous or asynchronous.</p>
-  <p>Why ask programmers to conjugate verbs? The first evening’s design notes already assumed that a language model could do much of the writing. The interesting question for the person reviewing the result was how much they could infer from a line of code. Could the form of a word tell them whether a call would change a list or leave it alone?</p>
-  <figure class="specimen">
-    <pre lang="la"><code><b>functio</b> salve(nomen) {
-      <b>redde</b> <span>"Salve, "</span> + nomen + <span>"!"</span>
-  }</code></pre>
-    <figcaption>From the first <code>salve.fab</code>, December 20, 2025. This early dialect predates the current syntax.</figcaption>
-  </figure>
-  <p>By December 26 the README described a new division of labor. A model would write Faber, a person would read and approve it, and the compiler would take care of the target language. In January, the project began testing how readily models could learn those rules.</p>
-      <a class="history-more" href="/history/latin/">A compiler that conjugated verbs →</a>
+      <h2>The first compiler spoke Latin</h2>
+      <p>On the evening of December 20, Ian Zepp asked how well models understood Latin. The language already had centuries of writing behind it. Could some of that knowledge carry over to code? He wanted to learn Latin himself. A compiler that suggested the correct ending for a word might teach a little of both subjects at once.</p>
+      <p>The first project was called <em>Faber Romanus</em>, the Roman craftsman. It translated Latin into JavaScript. A test written that evening distinguished <i lang="la">mittit</i> (sends) from <i lang="la">mittet</i> (will send). Changing a single vowel told the prototype to expect an asynchronous operation.</p>
+      <figure class="specimen">
+        <pre lang="la"><code><b>functio</b> salve(nomen) {
+    <b>redde</b> <span>"Salve, "</span> + nomen + <span>"!"</span>
+}</code></pre>
+        <figcaption>From the first <code>salve.fab</code>, December 20, 2025. This early dialect predates the current syntax.</figcaption>
+      </figure>
+      <p>Within a week there were experiments with six output targets. The motivation had changed, too. A model could write the program, a person could review it in one language, and the compiler could translate it for the machine. The last days of December brought a harder test. Could Faber express its own compiler?</p>
+      <a class="history-more" href="/history/latin/">Read December 2025 · A compiler that conjugated verbs →</a>
     </div>
   </section>
 
   <section class="history-entry" id="rewrite">
-    <div class="history-date"><span>02</span>Jan – May 2026</div>
+    <div class="history-date"><span>02</span>January 2026</div>
     <div class="history-text">
-      <h2>The January rewrite</h2>
-  <p>The first week produced code generators for TypeScript, Python, Zig, Rust, C++ and WebAssembly. By mid-January the project had set several aside. Some could emit convincing examples but broke on real programs. TypeScript became the reference target while the project worked out what a correct implementation had to do.</p>
-  <p>There were two different kinds of multiplicity. A single compiler could generate several target languages. Meanwhile, six implementations of Faber itself had accumulated, including four small compilers and Rivus, an attempt to write Faber in Faber. They shared a collection of example programs with expected behavior.</p>
-  <p>On January 17 the source tree shrank from 297,442 lines to 49,651. The recorded test count changed from 1,072 to 1,065. The little programs still existed and could ask the next implementation the same questions. Whether that implementation could answer them was a separate matter.</p>
-  <p>The Rust rewrite took shape over the following fortnight. Work continued at a slower pace during Zepp’s Gauntlet AI fellowship. On May 20, version 0.33.0 shipped a compiled <code>faber</code> binary through a release pipeline. Earlier version tags had largely documented milestones after the fact.</p>
-      <a class="history-more" href="/history/rewrite/">Six compilers, one set of programs →</a>
+      <h2>The compiler became its own first customer</h2>
+      <p>Rivus, the attempt to write Faber in Faber, immediately found weaknesses that a greeting program never would. Its parser needed to distinguish a list operation from a user’s method with the same name. To build Rivus, the previous compiler had to locate imported files and translate them. The resulting program then had to do the same job for itself.</p>
+      <p>The first week’s ambition to support half a dozen output languages gave way to one reliable starting point, TypeScript. On January 17 a cleanup removed 247,791 lines. Over the following days four tiny compilers tried to make the starting point smaller still. They could run against the same collection of example programs.</p>
+      <p>By the end of January the project had started a full compiler in Rust. The small implementations had answered how little it took to get started. The new one had to resolve names, check types and explain failures across an entire program.</p>
+      <a class="history-more" href="/history/rewrite/">Read January 2026 · Six compilers, one set of programs →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="correctness">
+    <div class="history-date"><span>03</span>February 2026</div>
+    <div class="history-text">
+      <h2>A program that failed two different ways</h2>
+      <p>On February 15 the build changed direction. The older bootstrap process stayed available as a separate script. The Rust compiler became the center of routine work, and the project went through failing examples to separate bugs in the compiler from bad examples and features a particular target could not support.</p>
+      <p>Consider a function that calls another function that can fail. Should the first function also be able to fail? The compiler began following that question up the chain of callers, stopping where the program handled the error. A recoverable failure could reach the caller while a fatal error still stopped the program.</p>
+      <p>Reading the examples prompted another change. Faber already required Unicode. Instead of asking the reader to count punctuation marks, the language began using distinct symbols for operations such as including or excluding the end of a range.</p>
+      <a class="history-more" href="/history/correctness/">Read February 2026 · Could the new compiler be trusted? →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="round-trips">
+    <div class="history-date"><span>04</span>March – April 2026</div>
+    <div class="history-text">
+      <h2>Printing a program became a test</h2>
+      <p>Work slowed during Zepp’s Gauntlet AI fellowship. There were no March commits in the compiler history. The conversations continued. Could a model checker reason about the program somebody wrote? Could it instead check the sequence of steps the compiler took to translate it? Those were proposals, and the difference between them mattered.</p>
+      <p>In April an immediate test was available. Read a Faber program, print it back out as Faber and try reading it again. A lost field name or a misplaced assignment became a visible defect. Adding Go exposed another assumption. Checking one generated file in isolation could make a perfectly reasonable package look broken.</p>
+      <p>The verification scripts learned about packages. The command line gained a way to list targets and build code, and the compiler brought file and package output through a common path.</p>
+      <a class="history-more" href="/history/round-trips/">Read March – April 2026 · What survives a round trip? →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="tools">
+    <div class="history-date"><span>05</span>May 2026</div>
+    <div class="history-text">
+      <h2>From a checkout to a command</h2>
+      <p>Zepp wanted a programmer to be able to run tests without knowing that part of the toolchain used Rust. On May 20 the project distributed a compiled <code>faber</code> binary. The next day a single command could run tests, filter them by name and include cases normally skipped.</p>
+      <p>Inside the compiler, a branch in the source had previously left each backend to work out what happened next. A new middle representation, MIR, made those paths inspectable. An early demonstration could show where a function returned, where it failed and where a handler picked up the failure.</p>
+      <p>The new layer almost led to a second Rust code generator. The existing one worked, so Zepp deferred the next three phases and added a phase 9.5 to check what had already been built. That decision survives in the written plans that came to be called the factory.</p>
+      <a class="history-more" href="/history/tools/">Read May 2026 · A tool people could install →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="tensors">
+    <div class="history-date"><span>06</span>June 2026</div>
+    <div class="history-text">
+      <h2>One representation, several experiments</h2>
+      <p>June started with a choice between working on WebAssembly and LLVM. In the end, they shared a checklist. When the compiler learned to represent a new operation, both backends could be asked what they made of it. A small interpreter named Scena provided another answer by running the intermediate program directly.</p>
+      <p>The new tensor types gave the compiler dimensions to check as well as element types. Six numbers fit a two-by-three rectangle. Five do not. That distinction could be caught before asking a GPU to read a buffer.</p>
+      <p>At the end of the month a Swift harness took a tiny function written in Faber, compiled the resulting Metal source and checked that each of sixteen numbers came back one larger. The arithmetic was trivial. For the first time the project could follow that computation from Faber text to an answer on an Apple GPU.</p>
+      <a class="history-more" href="/history/tensors/">Read June 2026 · From scripts to sixteen numbers on a GPU →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="readers">
+    <div class="history-date"><span>07</span>July 2026</div>
+    <div class="history-text">
+      <h2>English began as a speculative feature</h2>
+      <p>The first English proposal was a table of alternative words. The next question changed its scope. If a programmer could read the same program in Thai or Chinese, what exactly had to survive the translation? A language pack needed a stable meaning for each keyword and a way to refer to the same error in different languages.</p>
+      <p>Thai became an early test. The compiler gained support for selecting a vocabulary per file. In the same month, the old Latin idea returned in a more precise form. A function could produce one answer or a stream, and either could be asynchronous.</p>
+      <p>Meanwhile the compiler split into smaller components, generated vertex and fragment shaders, and gained a path for computing derivatives. July’s release candidate brought an uncomfortable planning discovery. A reviewer could approve a sensible idea and still miss that the implementation already existed.</p>
+      <a class="history-more" href="/history/readers/">Read July 2026 · What if the reader preferred Thai? →</a>
     </div>
   </section>
 
   <section class="history-entry" id="language">
-    <div class="history-date"><span>03</span>May – Oct 2026</div>
+    <div class="history-date"><span>08</span>August 2026</div>
     <div class="history-text">
-      <h2>Readers and targets</h2>
-  <p>In May, a common intermediate representation gave the backends a shared description of control flow. June brought tensors and sized numbers. By July, the compiler could generate GPU code, and the project had a release candidate for 1.0. The hard part of adding a target was increasingly a question of which Faber operations it could preserve.</p>
-  <p>At the same time a second translation problem appeared at the other end of the compiler. English keywords began as a speculative proposal on July 3. The project separated the identity of a language construct from its spelling. A reader could now change the vocabulary without changing the program’s meaning.</p>
-  <p>English became the default on August 6. The standard library followed later that month. Latin survived as a reader locale, alongside languages written in multiple scripts. The <a href="/examples/">examples</a> now show the same programs across fourteen locales.</p>
-  <p>By October the language also made the destination of an integer calculation matter. Store 300 in a wrapping eight-bit unsigned value and you get 44. Choose saturation and you get 255. Keep the sum inside a larger expression and its value remains available for the next operation.</p>
-  <p>On October 12, Faber 1.13 made CPU and Metal kernels runnable from the CLI. Version 1.14 followed the public source release. In November, 1.19 let an author put a program, its tests and their sample data in one file, bringing the old corpus technique into everyday use.</p>
-      <a class="history-more" href="/history/language/">One program, many readers →</a>
+      <h2>The default language changed in a week</h2>
+      <p>On August 2, Zepp suggested reversing the arrangement. The optional English vocabulary, originally intended for language models, could become the default. Existing Latin programs would explicitly identify themselves. Three days later, a test took Latin through a Thai rendering and back again.</p>
+      <p>The compiler and example corpus switched on August 6. The standard library followed later. Comments, annotations and imported names complicated a migration that had first sounded like a matter of replacing keywords.</p>
+      <p>August also brought real hardware tests on Apple and NVIDIA GPUs. The compiler learned to generate operations on compressed model weights. These successes had a limit that would dominate the following month. The test harness was still doing work that a user would expect Faber to handle.</p>
+      <a class="history-more" href="/history/language/">Read August 2026 · One program, many readers →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="reset">
+    <div class="history-date"><span>09</span>September 2026</div>
+    <div class="history-text">
+      <h2>The GPU tests passed. Where was the application?</h2>
+      <p>A September audit found that part of a compressed matrix calculation was reading the scale from the first block of data over and over. The existing comparison tested a different compression format. The new test used two blocks with different scales.</p>
+      <p>Then a question about where an application was actually running led to a larger discovery. A harness could launch a kernel on a GPU, yet an ordinary Faber application still lacked a general route from its own code to that device. Two months of successful component tests had left the most important integration question open.</p>
+      <p>On September 29 the project changed the test. Two full programs, a chat service and a flood solver, would have to run through <code>faber run</code>. The same week brought a decision about numbers. Faber would specify when a result lost precision instead of letting each target decide.</p>
+      <a class="history-more" href="/history/reset/">Read September 2026 · A passing kernel and a missing program →</a>
+    </div>
+  </section>
+
+  <section class="history-entry" id="execution">
+    <div class="history-date"><span>10</span>October 2026</div>
+    <div class="history-text">
+      <h2>A flood simulation set the terms</h2>
+      <p>The flood solver read terrain and calculated water depth. Its first proposed check sounded straightforward. Compare every cell with the original simulation to within a centimeter. Running the original on different GPUs produced differences far larger than that. Which answer should Faber copy?</p>
+      <p>The project kept a small, controlled grid for accuracy checks. For the full terrain it compared how long the same work took, keeping the frequency of reading results back from the GPU the same. The language model test had its own trap. A server could generate a complete reply and then send it one token at a time. A user waiting for the first word would notice the difference.</p>
+      <p>On October 12 the ordinary command gained in-process CPU and Metal kernel execution. The first release following public source availability came four days later. By month’s end, the default run path could compile code in memory.</p>
+      <a class="history-more" href="/history/execution/">Read October 2026 · A flood solver at the command line →</a>
     </div>
   </section>
 
   <section class="history-entry" id="factory">
-    <div class="history-date"><span>04</span>May – Dec 2026</div>
+    <div class="history-date"><span>11</span>November 2026</div>
     <div class="history-text">
-      <h2>Building with agents</h2>
-  <p>The project applied the idea of explicit intent to its own development. Starting in May, a series of engineering campaigns separated the goal of a change from the instructions for making it. A planner had to identify the code that owned a behavior. A reviewer could then check that claim before an implementation agent touched the code.</p>
-  <p>A July planning exercise showed why the extra review mattered. The proposed work included building a compiler path that already existed. Even after the plan was corrected, a second audit found validation commands that named nonexistent tests. The commands could have finished successfully while testing nothing.</p>
-  <p>In November, work tracking moved from documents to queued tasks. On November 22, a workflow began turning labeled issues into branches, checks and pull requests. An independent review could block the merge. In the 24 calendar days through December 15, the compiler project recorded <strong>9,535 pull requests opened and 8,608 merged</strong>. Those counts describe the rate of integration. Assessing the resulting compiler requires running it.</p>
-  <p>There was a second way to test the premise from the first week. Could an agent encountering Faber for the first time work from just the installed tool? In the main study of <a href="/papers/11-binary-is-the-documentation/">Paper 11</a>, 25 models attempted ten tasks each. They passed 163 of the 250 trials.</p>
-      <a class="history-more" href="/history/factory/">How the compiler was built →</a>
+      <h2>A test case could travel in one file</h2>
+      <p>Many tests were little Faber programs hidden in another language’s test suite. In November, one source file could carry the program, input, expected output and tests together. A failing example could travel intact from a bug report into the corpus.</p>
+      <p>The compiler also learned to build a native executable by default with Cranelift. For NVIDIA kernels it gained a direct path to PTX, the instructions the driver accepts. These changes removed steps between writing a program and actually running it.</p>
+      <p>The factory changed too. On November 6 the project retired its document queue. On November 22 a labeled issue could start an implementation agent and a separate review. On the busiest day, November 29, 947 pull requests opened. One could change a test, another could fix a compiler bug, and a third might only update documentation. The harder question was how to tell whether a successful check had exercised the behavior it claimed to test.</p>
+      <a class="history-more" href="/history/factory/">Read November 2026 · The factory moves to pull requests →</a>
     </div>
   </section>
 
-  <section class="history-entry" id="gpu">
-    <div class="history-date"><span>05</span>Dec 6–8, 2026</div>
+  <section class="history-entry" id="december">
+    <div class="history-date"><span>12</span>December 2026</div>
     <div class="history-text">
-      <h2>The cost of moving heat</h2>
-  <p>On December 6, a 119-line Faber program spread heat across a grid of 2.15 billion cells. One NVIDIA B300 took 21.42 milliseconds per step. With eight GPUs the same step took 131.27 milliseconds. The arithmetic divided neatly. The data transfers grew with every added device.</p>
-  <p>Every cell needed only its four neighbors. The next compiler recognized that each GPU could keep a strip of the grid and exchange just the rows along its edges. Over 120 steps, traffic between the eight cards fell from 14.55 TB to 880.8 MB. The two published versions of the application are byte-for-byte identical.</p>
-  <figure class="history-comparison">
-    <div><span>One B300</span><strong>21.42 → 21.49 ms</strong></div>
-    <div><span>Eight B300s</span><strong>131.27 → 2.95 ms</strong></div>
-    <figcaption>Time per simulation step, including host dispatch. Faber 1.31.0 and 1.33.0, December 2026. Lower is faster.</figcaption>
-  </figure>
-  <p>Handwritten CUDA C++ and compiled PyTorch still led at eight GPUs. Faber spent 2.69 ms in the GPU loop, then paid enough extra host overhead to lose that small advantage. <a href="/papers/01-single-source-gpu-scaling/">Paper 01</a> reports both measurements.</p>
-  <p>On December 8, a smaller version of the simulation passed its boundary checks across eight GPU workers in five regions on two continents. The test established that the workers could cooperate over a wide-area network. Some larger runs timed out.</p>
-      <a class="history-more" href="/history/gpu/">When eight GPUs were slower than one →</a>
+      <h2>What changed when the programs got bigger?</h2>
+      <p id="gpu">Adding seven GPUs made the same heat simulation take six times as long. Every card was doing less arithmetic but spending more time copying the grid. Once the compiler recognized that only the rows along a boundary had to travel, eight GPUs could finish about seven updates in the time one GPU needed for one. <a href="/history/gpu/">Follow one row across the devices</a>.</p>
+      <p>A different experiment asked how much help an unfamiliar language could give a coding agent. With no web access, agents could ask the compiler about its own syntax and run examples. In a matched comparison, agents with full help needed about two minutes for a typical attempt. With only compiler errors to guide them, a typical attempt took just over four minutes.</p>
+      <p id="spaces">The year ended with a question about how to describe every choice in an experiment. Five inputs each had 97 possible rules. The program could name any combination by number and recover the rules behind it. When the researchers tried more rules, the winners looked better on the dates used to choose them. On later dates, the winners from the smaller search did better. <a href="/history/spaces/">See how the search worked</a>.</p>
+      <a class="history-more" href="/history/december/">Read December 2026 · When the examples became experiments →</a>
     </div>
   </section>
 
-  <section class="history-entry" id="spaces">
-    <div class="history-date"><span>06</span>Dec 2026</div>
-    <div class="history-text">
-      <h2>Searching billions of choices</h2>
-  <p>December 15 brought the standalone public compiler repository with Faber 1.38. On December 23, 1.42 bundled the production emitters into the binary. Faber <a href="/releases/">1.45 shipped on December 30</a>. Those were the tools available when an experiment asked how many candidate decisions could fit on a laptop GPU.</p>
-  <p>Five independent inputs each had 97 possible rules. Three cost assumptions took the count to 25,762,020,771 configurations. A finite space let the program give each combination an address. The experiment could come back to a particular choice by number, recover the five rules and check their behavior against a slower calculation.</p>
-  <p>In an unpublished study, a warm search on an Apple M5 Max took a median 1.545 seconds, including a comparison search. The experiment had already prepared the individual histories and their pairwise statistics. The interesting result came afterward. At every cost tested, the larger search fit the earlier data better and performed worse on later data.</p>
-  <p>The result exposed two different questions for the person reading the program. Did it visit every combination it promised to visit? And what reason was there to expect the winning rule to keep working? The first question had an exact answer. The second was still open.</p>
-      <a class="history-more" href="/history/spaces/">What fits in a search space? →</a>
-    </div>
-  </section>
+  <aside class="history-note"><h2>About this history</h2><p>This account draws on dated development conversations, planning documents, compiler changes and recorded experiments. Dates refer to the work described. Many early version tags were assigned later. The <a href="https://ianzepp.dev/case-studies/radix-retrospective.html">original retrospective</a> covers the first seven months. See the <a href="/releases/">release archive</a> for published builds and <a href="/examples/">examples</a> for current syntax.</p></aside>
 
   <div class="history-moves"><a href="#main">↑ Back to the beginning</a><a href="/start/">Try Faber →</a></div>
 </main>

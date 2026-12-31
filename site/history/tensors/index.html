@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From scripts to sixteen numbers on a GPU — Faber History</title>
+<meta name="description" content="A scripting interpreter, shared backend tests and tensors with checked dimensions made a small Metal experiment possible in June.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/tensors/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From scripts to sixteen numbers on a GPU — Faber History">
+<meta property="og:description" content="A scripting interpreter, shared backend tests and tensors with checked dimensions made a small Metal experiment possible in June.">
+<meta property="og:url" content="https://faberlang.org/history/tensors/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="From scripts to sixteen numbers on a GPU — Faber History">
+<meta name="twitter:description" content="A scripting interpreter, shared backend tests and tensors with checked dimensions made a small Metal experiment possible in June.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/tensors/#webpage",
+      "url": "https://faberlang.org/history/tensors/",
+      "name": "From scripts to sixteen numbers on a GPU — Faber History",
+      "description": "A scripting interpreter, shared backend tests and tensors with checked dimensions made a small Metal experiment possible in June.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tensors",
+          "item": "https://faberlang.org/history/tensors/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 06 &nbsp;·&nbsp; June 2026</p>
+    <h1>From scripts to sixteen numbers on a GPU</h1>
+    <p class="doc-lede">An investigation into test coverage prompted a detour into LLVM. Four weeks later, a Swift program was feeding sixteen numbers to a GPU kernel generated by Faber. Several independent pieces had to come together in between.</p>
+  </header>
+
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#two-targets">Why choose just one backend?</a>
+        <a href="#coverage">What did “parallel” mean?</a>
+        <a href="#scena">Taking a shortcut through the compiler</a>
+        <a href="#shape">Six values are not yet a matrix</a>
+        <a href="#metal">The small Metal experiment</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="two-targets">June 2 · Why choose just one backend?</h2>
+      <p>A conversation about measuring test coverage led Zepp to ask what LLVM did and how it compared with WebAssembly. May’s compiler work had been aimed at a low-level target like WebAssembly. Could the same representation also serve a native compiler infrastructure? On June 2, the project added experimental output for both.</p>
+      <p>The interesting part came when a program needed something beyond arithmetic. A file read, a clock or an HTTP request depends on code supplied by a runtime. The compiler needed to know which library declaration a call referred to, which implementation provided it and what arguments crossed the boundary. A method name by itself was insufficient.</p>
+      <p>In early June the compiler began using information from the imported library to connect those calls. Later in the month a package tool called Cista gained local installation and checking. An example using an installed mathematics library could test whether the compiler found the same definitions as it did during development.</p>
+      <h2 id="coverage">June 24–25 · What did “parallel” mean?</h2>
+      <p>In a discussion about the two backends, Zepp clarified an easily missed instruction. Working on them in parallel meant taking one language behavior at a time and asking both backends to handle it. Two people independently pursuing unrelated lists of features would leave the original comparison unanswered.</p>
+      <p>The compiler hardening campaign brought five planning documents together. A decision about representing an optional value affected the later stages that might unwrap it. A backend working on closures needed the intermediate program to say which function a call referred to and which values the closure had captured.</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>Where the June 25 example run stopped</caption>
+        <thead><tr><th>Question</th><th>Result</th></tr></thead>
+        <tbody><tr><td>Could the front end analyze the source?</td><td>210 of 210</td></tr>
+          <tr><td>Could the compiler translate it to MIR?</td><td>194 of 210</td></tr>
+          <tr><td>What about the other 16?</td><td>8 deferred, 8 outside the chosen subset</td></tr></tbody>
+      </table></div>
+      <p>The ledger made a particular kind of progress visible. Calls through function values, captured closures and operations that could yield a result began making it into MIR. A program counted in that column still had to be translated, executed and checked on a given target.</p>
+      <h2 id="scena">June 26 · Taking a shortcut through the compiler</h2>
+      <p>Most small examples spent very little time doing useful work. Starting another compiler and another executable for each one could dominate the wait. Scena, a new interpreter, walked the blocks of MIR directly. The first version gained a route through <code>faber run</code>, access to command-line arguments and a harness for running examples.</p>
+      <p>That suggested a second use. If a program could read arguments, parse data and print a result, how much everyday scripting could Faber take on? A June 29 discussion turned the question into a test of the interpreter against existing examples. A missing library operation would now show up as a concrete reason a script could not run.</p>
+      <h2 id="shape">June 27–30 · Six values are not yet a matrix</h2>
+      <p>Six numbers might be a vector, a two-by-three matrix or a three-by-two matrix. Their storage can have the same length while their valid coordinates differ. Faber gained a tensor type that could carry those dimensions, sized element types and a shorter way to write commonly used combinations.</p>
+      <p>The implementation had to preserve widths when converting elements, reject invalid indices and check the requested shape when building a tensor from a list. A type spelling was only the beginning. The interpreter and the generated program had to agree about which element a pair of indices selected.</p>
+      <h2 id="metal">The small Metal experiment</h2>
+      <p>The June 29 plan deliberately separated three possible failures. First a Swift program compiled a hand-written Metal kernel at runtime, launched it over sixteen single-precision values and checked each result. Next the compiler generated Metal source for one supported Faber function. Finally the Swift harness ran that generated kernel.</p>
+      <figure class="specimen"><pre><code>@ nucleum
+<b>functio</b> add_one(fractus&lt;f32&gt; x) → fractus&lt;f32&gt; {
+    <b>redde</b> x + 1.0
+}</code></pre>
+      <figcaption>The historical test shape. Each position reads one number and writes that number plus one.</figcaption></figure>
+      <p>The test required Faber’s intermediate program to carry the 32-bit type explicitly. The Metal emitter could not quietly narrow an arbitrary floating-point number to make the demonstration work. By June 30 all three stages had passed. The harness still chose the buffers, prepared the launch and checked the answer. That division of responsibility would become a problem in September.</p>
+    </article>
+  </div>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/" aria-current="page"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
+  </nav>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/tools/">← The CLI</a>
+    <a href="/history/#tensors">Back to the timeline</a>
+    <a href="/history/readers/">Next · New readers →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/tensors · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

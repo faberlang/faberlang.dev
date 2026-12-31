@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A compiler that conjugated verbs — Faber History</title>
-<meta name="description" content="Read the first Faber Romanus program and see how the early compiler used Latin to distinguish mutation, copying, waiting and streaming.">
+<meta name="description" content="Faber Romanus began with a question about tokens. In its first week the compiler learned Latin verb forms and started translating programs to several languages.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A compiler that conjugated verbs — Faber History">
-<meta property="og:description" content="Read the first Faber Romanus program and see how the early compiler used Latin to distinguish mutation, copying, waiting and streaming.">
+<meta property="og:description" content="Faber Romanus began with a question about tokens. In its first week the compiler learned Latin verb forms and started translating programs to several languages.">
 <meta property="og:url" content="https://faberlang.org/history/latin/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="A compiler that conjugated verbs — Faber History">
-<meta name="twitter:description" content="Read the first Faber Romanus program and see how the early compiler used Latin to distinguish mutation, copying, waiting and streaming.">
+<meta name="twitter:description" content="Faber Romanus began with a question about tokens. In its first week the compiler learned Latin verb forms and started translating programs to several languages.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/history/latin/#webpage",
       "url": "https://faberlang.org/history/latin/",
       "name": "A compiler that conjugated verbs — Faber History",
-      "description": "Read the first Faber Romanus program and see how the early compiler used Latin to distinguish mutation, copying, waiting and streaming.",
+      "description": "Faber Romanus began with a question about tokens. In its first week the compiler learned Latin verb forms and started translating programs to several languages.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -62,7 +62,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Latin origins",
+          "name": "Latin verbs",
           "item": "https://faberlang.org/history/latin/"
         }
       ]
@@ -147,62 +147,80 @@
 
 <main class="doc history" id="main">
   <header class="doc-head">
-    <p class="doc-kicker"><a href="/history/">History</a> / 01 &nbsp;·&nbsp; Dec 2025 – Jan 2026</p>
+    <p class="doc-kicker"><a href="/history/">History</a> / 01 &nbsp;·&nbsp; December 2025</p>
     <h1>A compiler that conjugated verbs</h1>
-    <p class="doc-lede">The first Faber compiler had to know a little Latin. A noun ending could suggest who was receiving a message. A verb ending could tell the compiler whether a result would arrive later.</p>
+    <p class="doc-lede">Before Faber had a name, Ian Zepp wanted to know what a language model would make of a programming language it had never seen. Latin offered a peculiar way to try the experiment.</p>
   </header>
 
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#tokens">The question before the project</a>
+        <a href="#first-night">The first evening</a>
+        <a href="#first-decisions">A file extension and a difficult vowel</a>
+        <a href="#five-forms">What happens to the original list?</a>
+        <a href="#targets">Six ways out, then a way back in</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="tokens">The question before the project</h2>
+      <p>On December 20, 2025, Zepp began with a question about the units a language model reads. Is a token a letter or a word? Would the same thought take the same number of tokens to express in French, English and Spanish? The discussion moved from natural language to identifiers, punctuation and the cost of generating a program.</p>
+      <p>There was a more troubling possibility. If models had seen far more examples of existing languages than of a new one, would they keep steering programmers back to familiar tools? A language designed tomorrow would have no history in their training data. It would have to explain itself somehow.</p>
+      <p>Latin made for an unusual experiment. It had centuries of writing behind it, and the endings of words could say something about their role in a sentence. Zepp wanted to find out how much of that structure could carry over to programs. He also wanted to learn Latin along the way.</p>
+      <h2 id="first-night">The first evening</h2>
+      <p>The first project description gave <em>Faber Romanus</em> two ambitions. A programmer could write Latin and run the result as JavaScript. A learner could make a grammatical mistake and get a useful correction from the compiler. The correction had to concern a rule the compiler actually understood.</p>
+      <figure class="specimen">
+        <pre lang="la"><code><b>functio</b> salve(nomen) {
+  <b>redde</b> <span>"Salve, "</span> + nomen + <span>"!"</span>
+}
+
+<b>fixum</b> nomen = <span>"Mundus"</span>
+<b>fixum</b> salutatio = salve(nomen)
+scribe(salutatio)</code></pre>
+        <figcaption>The original greeting, December 20, 2025. Historical syntax. The intended output was <samp>Salve, Mundus!</samp></figcaption>
+      </figure>
+      <p>One early design explored the different jobs a noun could do. A message as the subject might appear as <i lang="la">nuntius</i>. The same message as the object of a verb becomes <i lang="la">nuntium</i>. Zepp considered using the dative for a recipient, the genitive for a property and the ablative for a dependency. The lexicon could recognize several possible readings of an ambiguous form. Full enforcement of Latin case was soon set aside.</p>
+      <p>The first evening’s notes already assumed a language model could supply the inflections. In a statement of purpose two days later, the emphasis shifted to what a reader could learn from them. If the ending of a word said what role a value played, there might be less surrounding code to decipher.</p>
+
+      <h2 id="first-decisions">A file extension and a difficult vowel</h2>
+      <p>The design started with a handful of decisions. The extension <code>.fr</code> suggested French, so the project chose <code>.fab</code>. There was a brief excursion to <code>.la</code> the next day. By the time the editor acquired syntax highlighting it was back to <code>.fab</code>.</p>
+      <p>The second design decision put a limit on the teacher. If a programmer supplied the wrong form, the diagnostic could offer a correction. The compiler would teach only the grammar it could enforce. The third decision was more ambitious. An ending had to be able to change what the program meant.</p>
+      <p>That evening’s lexicon tests treated <i lang="la">mitte</i> (send!) and <i lang="la">mittit</i> (sends) as synchronous. The future <i lang="la">mittet</i> (will send) marked an asynchronous operation. There were tests for ambiguous noun endings, too. The same spelling could require more than one possible reading until the parser saw its context.</p>
+      <h2 id="five-forms">What happens to the original list?</h2>
+      <p>On December 22, a collections design applied the experiment to a problem a programmer could recognize without knowing any Latin. After adding an item, can the caller still use the old list? And is the result ready yet?</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>Four proposed readings of one operation in the December notes</caption>
+        <thead><tr><th>Result</th><th>Change the list</th><th>Return a new list</th></tr></thead>
+        <tbody><tr><td>Now</td><td><code>adde</code></td><td><code>addita</code></td></tr>
+        <tr><td>Later</td><td><code>addet</code></td><td><code>additura</code></td></tr></tbody>
+      </table></div>
+      <p id="calculator">The attraction was that the reader could learn the distinction once and spot it again in words for sorting and filtering. The risk was that a compiler might see a familiar word and infer behavior that the author never intended. <a href="/history/rewrite/#calculator">January’s calculator example</a> would expose exactly that problem.</p>
+      <h2 id="targets">Six ways out, then a way back in</h2>
+      <p>The prototype moved quickly from JavaScript to experiments targeting TypeScript, Zig, WebAssembly, Python, Rust and C++. Editor formatting and highlighting followed. A program that worked on one target might still depend on the behavior of a particular library or on assumptions about how that target represented a value.</p>
+      <p>On December 26, the README described a division of labor. A model would write Faber, a person would review the logic in Faber, and the compiler would translate it into the required output language. That meant the reviewer needed a reason to trust what happened after approval.</p>
+      <p>The project chose a demanding customer for the translator. Rivus would be a compiler written in the language it compiled. On December 31 the bootstrap target switched from Zig to TypeScript. The immediate priority was shortening the time between editing the compiler and finding out whether the next version could run.</p>
+      <p id="number">For the later use of singular and plural to distinguish a result from a stream, see <a href="/history/readers/#july-end">July’s return to verb forms</a>.</p>
+    </article>
+  </div>
+
   <nav class="history-index" aria-label="History chapters">
-    <a href="/history/latin/" aria-current="page"><span>01</span>Latin origins</a>
-    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
-    <a href="/history/language/"><span>03</span>Language design</a>
-    <a href="/history/factory/"><span>04</span>The factory</a>
-    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
-    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+    <a href="/history/latin/" aria-current="page"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
   </nav>
 
-  <article class="history-text">
-  <h2 id="first-night">The first evening</h2>
-  <p>The first project description gave <em>Faber Romanus</em> two ambitions. A programmer could write Latin and run the result as JavaScript. A learner could make a grammatical mistake and get a useful correction from the compiler. The correction had to concern a rule the compiler actually understood.</p>
-  <figure class="specimen">
-    <pre lang="la"><code><b>functio</b> salve(nomen) {
-    <b>redde</b> <span>"Salve, "</span> + nomen + <span>"!"</span>
-  }
-
-  <b>fixum</b> nomen = <span>"Mundus"</span>
-  <b>fixum</b> salutatio = salve(nomen)
-  scribe(salutatio)</code></pre>
-    <figcaption>The original greeting, December 20, 2025. Historical syntax. The program produces <samp>Salve, Mundus!</samp></figcaption>
-  </figure>
-  <p>One early design explored the different jobs a noun could do. A message as the subject might appear as <i lang="la">nuntius</i>. The same message as the object of a verb becomes <i lang="la">nuntium</i>. The designers considered using the dative for a recipient, the genitive for a property and the ablative for a dependency. The lexicon could recognize several possible readings of an ambiguous form. Full enforcement of Latin case was soon set aside.</p>
-  <p>The first week’s notes also make an unusual assumption about the writer. A language model could supply the correct inflection. The person reading the change could concentrate on what the program did. By December 26 the project described Faber as an intermediate language for human review, with the compiler taking care of translation to the target.</p>
-  <h2 id="five-forms">Five ways to filter a list</h2>
-  <p>Suppose a program filters a list and another part of the program still needs the original. The reader needs to know whether the call edits that list. In January the project explored a family of words sharing the stem <code>filtr</code>. Faber assigned programming meanings to their Latin forms.</p>
-  <div class="table-wrap"><table class="booktabs">
-    <caption>January 2026 design, with proposed forms beyond the prototype</caption>
-    <thead><tr><th>Method</th><th>What the caller should expect</th></tr></thead>
-    <tbody>
-      <tr><td><code>filtra</code></td><td>Filter the existing list now.</td></tr>
-      <tr><td><code>filtrata</code></td><td>Return a new filtered list now.</td></tr>
-      <tr><td><code>filtrabit</code></td><td>Filter the existing list asynchronously.</td></tr>
-      <tr><td><code>filtratura</code></td><td>Return a new filtered list asynchronously.</td></tr>
-      <tr><td><code>filtrans</code></td><td>Produce a stream of matching elements.</td></tr>
-    </tbody>
-  </table></div>
-  <p>The prototype in Rivus, a compiler written in early Faber, examined the longest endings first. It split a word into a stem and flags for mutation, asynchronous execution and allocation. The stem selected the operation. The flags told the code generator which version to produce.</p>
-  <h2 id="calculator">When a calculator becomes a list</h2>
-  <p>A reviewer found a counterexample. If someone wrote a calculator with a method called <code>adde</code>, a compiler that looked only at the name could turn <code>calc.adde(1)</code> into a JavaScript array operation, <code>calc.push(1)</code>. The Latin was fine. The compiler had failed to ask what kind of object it was talking to.</p>
-  <p>The January implementation brief required the type to opt in. A regression fixture put an ordinary calculator alongside a list that explicitly supported conjugation. The list’s two filtering methods had to produce different behavior. The calculator’s method had to survive translation unchanged.</p>
-  <p>The review uncovered a second distinction. Knowing that a call produces a future does not tell you when the caller should wait for it. The language had to leave that choice visible in the calling code.</p>
-  <h2 id="number">What survived the experiment</h2>
-  <p>In July, the language used another feature of Latin. Singular and plural could distinguish a single completed result from a stream. A query returning one list was finite even if the list contained a million rows. A query yielding rows one at a time was a stream.</p>
-  <p>The July 30 design made a plain function synchronous and finite. It used <code>fiet</code> for an asynchronous result, <code>fiunt</code> for a synchronous stream and <code>fient</code> for an asynchronous stream. Library authors still declared the supported variants individually. Automatically deriving a whole family from one stem remained a proposal.</p>
-  <p>These examples describe the early dialects. Compare the <a href="/examples/la/">Latin examples</a> with their <a href="/examples/">English counterparts</a> to see what remains of the experiment today.</p>
-  </article>
-
   <nav class="history-moves" aria-label="Continue reading">
-    <a href="/history/#latin">← Back to the timeline</a>
-    <a href="/history/rewrite/">Next · The rewrite →</a>
+
+    <a href="/history/#latin">Back to the timeline</a>
+    <a href="/history/rewrite/">Next · Six compilers →</a>
   </nav>
 </main>
 

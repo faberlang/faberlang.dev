@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tool people could install — Faber History</title>
+<meta name="description" content="The first packaged compiler, a test command and a way to inspect control flow. In May the factory began separating design from implementation.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/tools/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A tool people could install — Faber History">
+<meta property="og:description" content="The first packaged compiler, a test command and a way to inspect control flow. In May the factory began separating design from implementation.">
+<meta property="og:url" content="https://faberlang.org/history/tools/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="A tool people could install — Faber History">
+<meta name="twitter:description" content="The first packaged compiler, a test command and a way to inspect control flow. In May the factory began separating design from implementation.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/tools/#webpage",
+      "url": "https://faberlang.org/history/tools/",
+      "name": "A tool people could install — Faber History",
+      "description": "The first packaged compiler, a test command and a way to inspect control flow. In May the factory began separating design from implementation.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The CLI",
+          "item": "https://faberlang.org/history/tools/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 05 &nbsp;·&nbsp; May 2026</p>
+    <h1>A tool people could install</h1>
+    <p class="doc-lede">To run an early Faber example, you needed to know something about the project that built it. In May, the question became how much of that knowledge a person installing Faber should have to acquire.</p>
+  </header>
+
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#maintenance">How much could run unattended?</a>
+        <a href="#release">A compiler outside its checkout</a>
+        <a href="#tests">One test command</a>
+        <a href="#middle">What happens after a branch?</a>
+        <a href="#stop">The decision to stop at phase nine and a half</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="maintenance">May 7 · How much could run unattended?</h2>
+      <p>After several weeks away from the compiler, Zepp considered setting up automated maintenance. His first distinction was between improving an implementation and deciding what a language should mean. An agent could improve the location reported by a diagnostic. Introducing a new language feature needed a design conversation.</p>
+      <p>That boundary was easy to describe and surprisingly hard to keep. Suppose the parser accepts three old spellings of a conversion. Consolidating them inside the compiler looks like a cleanup. If the formatter can no longer print the original spelling, the cleanup changes the program a person sees. Someone has to decide which promise the formatter makes.</p>
+      <h2 id="release">May 20 · A compiler outside its checkout</h2>
+      <p>One of the first decisions on returning to full-time compiler work was to separate the earlier experiments from the code needed for the next release. The small compilers and the self-hosting attempt were preserved as historical implementations. Their build requirements no longer had to define the route into Faber.</p>
+      <p>Version 0.33.0 produced a compiled <code>faber</code> executable through an automated release pipeline, along with container artifacts. Earlier tags had marked points in development retrospectively. Now a person could get a built tool for a particular release. If a report said an example failed, there was a concrete executable on both sides of the conversation.</p>
+      <p>The next step separated the command-line tool from the compiler behind it. The command had to find the project, interpret its configuration, pick an output and report an error in terms the author recognized. The compiler had to translate the program. The distinction let the two change at different rates.</p>
+      <h2 id="tests">May 21 · One test command</h2>
+      <p>The first implementation of <code>faber test</code> used Cargo underneath. Zepp wanted the person writing a test to be able to select it without knowing anything about Rust dependencies. If another backend became usable, the same question about which tests to run should still make sense.</p>
+      <p>The day’s plan started with running a test, then added selection by name, exact matching, control over captured output and a way to include normally ignored cases. Separating test descriptions from selection meant that a test could be present, known to the runner and deliberately excluded from a particular run. A small but important distinction when reporting a pass.</p>
+      <p>Alongside the test work, the project introduced a TOML package manifest and migrated 167 corpus files to the new front matter. A change in how a program described itself had to work on the existing examples, including the awkward ones.</p>
+      <h2 id="middle">May 22 · What happens after a branch?</h2>
+      <p>A typed source tree can tell you that an expression calls a particular function and returns a number. A low-level target also needs to know where execution goes if that call fails. The new middle intermediate representation, MIR, laid out the paths as blocks of work with explicit exits.</p>
+      <figure class="specimen">
+        <pre><code>call the reader
+  ├─ success → use the value
+  └─ failure → enter the handler</code></pre>
+        <figcaption>Two possible exits from a call. A backend needs to know which value travels along each path.</figcaption>
+      </figure>
+      <p>The factory plan built the representation in stages. The project added a way to inspect it before it could express much. Then came primitive expressions, branches, alternate exits, handlers, compound values, optional values and operations supplied by the runtime. A validator checked the result. A small Rust emitter tested whether another program could consume it.</p>
+      <h2 id="stop">The decision to stop at phase nine and a half</h2>
+      <p>After the ninth phase, Zepp asked whether moving Rust generation into the new representation would merely repeat working code. The existing Rust path already knew how to translate the higher-level tree. WebAssembly and other low-level targets were the reason for the new work.</p>
+      <p>The next three phases were deferred. The plan gained a phase numbered 9.5 for reviewing and hardening the work already done. A shared traversal of the intermediate program served both the validator and the experimental emitter. May ended with something a new backend could inspect, and with the existing source generator still available.</p>
+      <p>The distinction paid off quickly. The Rust experiment would be removed in June, after other consumers had begun using the representation it helped test.</p>
+    </article>
+  </div>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/" aria-current="page"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
+  </nav>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/round-trips/">← Go and packages</a>
+    <a href="/history/#tools">Back to the timeline</a>
+    <a href="/history/tensors/">Next · Tensors →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/tools · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
