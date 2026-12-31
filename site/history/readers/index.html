@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if the reader preferred Thai? — Faber History</title>
+<meta name="description" content="Language packs separated spelling from meaning. GPU work, differentiation and a planning audit tested the same boundary between an idea and a working program.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/readers/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What if the reader preferred Thai? — Faber History">
+<meta property="og:description" content="Language packs separated spelling from meaning. GPU work, differentiation and a planning audit tested the same boundary between an idea and a working program.">
+<meta property="og:url" content="https://faberlang.org/history/readers/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="What if the reader preferred Thai? — Faber History">
+<meta name="twitter:description" content="Language packs separated spelling from meaning. GPU work, differentiation and a planning audit tested the same boundary between an idea and a working program.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/readers/#webpage",
+      "url": "https://faberlang.org/history/readers/",
+      "name": "What if the reader preferred Thai? — Faber History",
+      "description": "Language packs separated spelling from meaning. GPU work, differentiation and a planning audit tested the same boundary between an idea and a working program.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "New readers",
+          "item": "https://faberlang.org/history/readers/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 07 &nbsp;·&nbsp; July 2026</p>
+    <h1>What if the reader preferred Thai?</h1>
+    <p class="doc-lede">Faber could translate a program for a different machine. In July, Zepp asked whether the same machinery could take a program written in Thai through Chinese and back to Latin.</p>
+  </header>
+
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#translation">Beyond a keyword table</a>
+        <a href="#errors">What does an error test compare?</a>
+        <a href="#graphics">A pause on Metal, a picture in the browser</a>
+        <a href="#derivatives">Choosing how to differentiate</a>
+        <a href="#audit">How a completed plan still had no work ready</a>
+        <a href="#july-end">Two meanings of a result</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="translation">July 3–5 · Beyond a keyword table</h2>
+      <p>The earliest English proposal described aliases for Latin words. At that point a programmer could reasonably expect a keyword to be recognized by a comparison against a Latin string. Even lower in the compiler, types such as <code>textus</code> and <code>lista</code> could still be recognized by their spelling.</p>
+      <p>The Thai-to-Chinese-to-Latin thought experiment exposed the cost of that arrangement. Every place that recognized a Latin word would have to recognize every alternative. Instead, a language pack would connect a spelling to one identity. Subsequent stages could ask for the identity of the type or instruction.</p>
+      <p>On July 5 an early Thai example put several claims to the test. The compiler could parse the program, check its types, report localized errors and produce both Latin Faber and Rust from the typed representation. A separate campaign inventoried the words each language pack had to supply. A complete vocabulary and a compiler that could use it were separate deliverables.</p>
+      <h2 id="errors">July 6 · What does an error test compare?</h2>
+      <p>Suppose the parser knows which argument is missing from a call. It could assemble an English sentence immediately. By the time the user chooses another language, the useful pieces of information would be buried inside that sentence.</p>
+      <p>The diagnostic work separated a stable error identity and named values from the sentence displayed to a person. A test could check which error occurred and which argument it named. Translation tests could then verify the wording separately. This also gave the renderer a place to isolate left-to-right code inside a right-to-left message.</p>
+      <p>Later in July files gained a way to declare their own source locale. The question of which language to use for the source could be answered separately from the question of which language a reader wanted for an error.</p>
+      <h2 id="graphics">July 9–21 · A pause on Metal, a picture in the browser</h2>
+      <p>The small Metal experiment had worked. On July 9 the project paused the wider Metal campaign. One successful arithmetic kernel had left bigger questions about shared device behavior and the responsibilities of the host program. Browser graphics supplied a different way to test those boundaries.</p>
+      <p>A drawing program needs more than shader text. It has to know where each vertex’s position and color live in a buffer. The vertex shader has to provide the values the next stage expects. The fragment shader then has to supply colors for the outputs the host actually requested.</p>
+      <p>On July 13 the compiler exposed information about the vertex layout for the WebGPU adapter. By July 21 it could emit vertex and fragment stages together in WGSL, carry vertex colors between stages and check that fragment results covered the requested color targets. The host and shader could now use a common description of the drawing.</p>
+      <h2 id="derivatives">July 21 · Choosing how to differentiate</h2>
+      <p>The factory faced another architectural question. To calculate how a result changes when an input changes, one approach records operations as a program runs and walks the recording backward. Another generates a second computation in advance. The planning pass favored the existing recording mechanism. Zepp chose the generated computation so a reviewer could inspect it before execution.</p>
+      <p>The compiler’s pure representation, AIR, gave that transformation a place to work. The July implementation added checks for which computations could be differentiated, a way to resolve the companion calculation and tests for rejecting unsupported forms. These early rules covered a subset of programs.</p>
+      <h2 id="audit">How a completed plan still had no work ready</h2>
+      <p>On July 21, a compiler planning exercise sent thirteen goals through four independent reviews against the source. Two goals had blocking errors. One proposed adding a lowering path that was already present. Another assumed there was no plan for WebAssembly host support. A nine-stage plan already existed.</p>
+      <p>After those corrections, four implementation briefs looked ready. A further review checked each named test, source location and dependency. One brief pointed to a test in the wrong compiler package. Another named two tests that did not exist. A command filtering tests by name could exit successfully with zero matches.</p>
+      <p>The earlier commit announcing completion had left the work queue with zero entries marked ready. The auditors reported their findings, the authors corrected the briefs and only then did the queue show four ready assignments. The interval from the first planning commit to that point was 79 minutes. These timestamps measure a sequence of repository events. They do not measure labor hours.</p>
+      <h2 id="july-end">Two meanings of a result</h2>
+      <p>July brought a release candidate and a split of the compiler into smaller components. One older question returned before the month was out. How should a caller distinguish an answer that arrives later from a run of answers arriving one by one?</p>
+      <p>The July 30 design used tense for timing and grammatical number for flow. A plain function returned one result synchronously. <code>fiet</code> meant a future result, <code>fiunt</code> a synchronous stream and <code>fient</code> an asynchronous stream. A list of a million rows still counted as one result if the caller received the entire list at once. That distinction would need a spelling in each reader locale.</p>
+    </article>
+  </div>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/" aria-current="page"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
+  </nav>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/tensors/">← Tensors</a>
+    <a href="/history/#readers">Back to the timeline</a>
+    <a href="/history/language/">Next · English by default →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/readers · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could the new compiler be trusted? — Faber History</title>
+<meta name="description" content="February brought working Rust output for failing functions, collection pipelines and optional values, along with a new role for Unicode in the language.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://faberlang.org/history/correctness/">
+<link rel="alternate" type="application/atom+xml" title="Faber Releases &amp; Papers" href="/feed.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index">
+<link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
+<meta property="og:site_name" content="Faber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Could the new compiler be trusted? — Faber History">
+<meta property="og:description" content="February brought working Rust output for failing functions, collection pipelines and optional values, along with a new role for Unicode in the language.">
+<meta property="og:url" content="https://faberlang.org/history/correctness/">
+<meta property="og:image" content="https://faberlang.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — single-source systems and GPU computing">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
+<meta name="twitter:title" content="Could the new compiler be trusted? — Faber History">
+<meta name="twitter:description" content="February brought working Rust output for failing functions, collection pipelines and optional values, along with a new role for Unicode in the language.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://faberlang.org/history/correctness/#webpage",
+      "url": "https://faberlang.org/history/correctness/",
+      "name": "Could the new compiler be trusted? — Faber History",
+      "description": "February brought working Rust output for failing functions, collection pipelines and optional values, along with a new role for Unicode in the language.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://faberlang.org/#website"
+      },
+      "publisher": {
+        "@id": "https://faberlang.org/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Faber",
+          "item": "https://faberlang.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "History",
+          "item": "https://faberlang.org/history/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rust output",
+          "item": "https://faberlang.org/history/correctness/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/silicon.css">
+<link rel="stylesheet" href="/assets/history.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">↦</span>
+      <span>Faber</span>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="brand-sub">History</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="topnav-home" aria-label="Home" title="Home"><svg class="topnav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 7.25 8 2.5l5.75 4.75"/><path d="M3.75 6.25V13.5h3v-3.5h2.5v3.5h3V6.25"/></svg><span class="topnav-home-label">Home</span></a>
+        <a href="/language/">Language</a>
+        <a href="/examples/">Examples</a>
+        <a href="/domains/">Domains</a>
+        <a href="/papers/">Papers</a>
+        <a href="/reference/current/">Reference</a>
+        <a href="/history/" aria-current="page">History</a>
+        <a href="/for-agents/">For Agents</a>
+        <a href="/start/">Get Started</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </div>
+  <div class="subbar">
+    <nav class="subbar-in" aria-label="Social and community links">
+      <div class="subbar-group">
+        <span class="subbar-label">Follow</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="https://x.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="X (@faberlang)" title="X — @faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 1.75h2.25l-4.92 5.62L15.7 15h-4.53l-3.55-4.64L3.56 15H1.3l5.26-6.01L1.02 1.75h4.64l3.2 4.24 3.74-4.24Zm-.79 11.9h1.25L4.97 3.03H3.63l8.18 10.62Z"/></svg>
+              <span class="subbar-handle">@faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://huggingface.co/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="Hugging Face (faberlang)" title="Hugging Face — faberlang">
+              <svg class="subbar-icon subbar-icon-hf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11.2" r="7.8"/><circle cx="9.2" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r="1.05" fill="currentColor" stroke="none"/><path d="M8.8 13.1c.9 1.3 2 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><path d="M4.6 14.5c-1.3.1-2.1 1.1-1.9 2.4.3 1.7 1.9 3.1 4.1 3.1 1.1 0 2-.4 2.5-1.1"/><path d="M19.4 14.5c1.3.1 2.1 1.1 1.9 2.4-.3 1.7-1.9 3.1-4.1 3.1-1.1 0 2-.4 2.5-1.1"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/faberlang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (faberlang)" title="GitHub — faberlang">
+              <svg class="subbar-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.33 0-.16-.01-.69-.01-1.26-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26 0 .91-.01 1.64-.01 1.87 0 .18.12.39.46.33A6.75 6.75 0 0 0 8 1.25Z"/></svg>
+              <span class="subbar-handle">faberlang</span>
+              <span class="subbar-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="subbar-group subbar-contact">
+        <span class="subbar-label">Contact</span>
+        <ul class="subbar-links">
+          <li>
+            <a href="mailto:faber@faberlang.org" aria-label="Email faber@faberlang.org" title="Email — faber@faberlang.org">
+              <svg class="subbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.25"/><path d="m2.25 4 5.75 4.25L13.75 4"/></svg>
+              <span class="subbar-handle">faber@faberlang.org</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="doc history" id="main">
+  <header class="doc-head">
+    <p class="doc-kicker"><a href="/history/">History</a> / 03 &nbsp;·&nbsp; February 2026</p>
+    <h1>Could the new compiler be trusted?</h1>
+    <p class="doc-lede">A compiler can print Rust that builds without complaint and still change what a Faber program does. February’s work made that distinction visible, particularly when something went wrong.</p>
+  </header>
+
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#handover">Changing what the build built</a>
+        <a href="#failure">Following a failure up the call chain</a>
+        <a href="#pipeline">The result of a pipeline can change type</a>
+        <a href="#glyphs">Why count dots?</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="handover">Changing what the build built</h2>
+      <p>Early February still brought reports of failing collection tests in Rivus. Some tests assumed library support that the bootstrap compiler did not yet have. Others exposed genuine bugs. Reading the failure total alone could not tell someone which compiler needed attention.</p>
+      <p>On February 15, Zepp asked to keep the bootstrap script under a separate name and make the everyday build concentrate on the Rust tools, library and example programs. The project reviewed issues originally filed against Rivus to see which ones still described problems in the new implementation.</p>
+      <p>The new compiler could already represent a typed program. It now needed to print real variable names in the generated Rust, supply an entry point, handle output and include library imports only when the generated program used them. With those pieces connected, examples began reaching a stage where their behavior could be compared.</p>
+      <h2 id="failure">Following a failure up the call chain</h2>
+      <p>Take a function that tries to read an item. A second function calls it to prepare a report. A third calls the second to display the report. If reading the item fails, which functions have to acknowledge that possibility?</p>
+      <p>The February implementation distinguished two historical instructions. One, <code>iace</code>, reported an error that a caller could handle. The other, <code>mori</code>, stopped execution. Generating a panic for both would erase a choice the programmer had made.</p>
+      <figure class="specimen">
+        <pre><code>read item       → may fail
+prepare report  → passes the failure on
+display report  → handles it here</code></pre>
+        <figcaption>A caller can acquire a failure path without containing a failure statement of its own.</figcaption>
+      </figure>
+      <p>The Rust emitter began representing a recoverable outcome as a Rust <code>Result</code>. It wrapped successful returns, propagated failures through calls and stopped that propagation where an enclosing handler took responsibility. This was one of the first places where translating a function required knowing what other functions did.</p>
+      <h2 id="pipeline">The result of a pipeline can change type</h2>
+      <p>A collection example presented the same issue on a smaller scale. Filtering a list produces a collection. Taking the first few matches still produces a collection. Summing those matches produces a number. If a compiler simply preserves the type of the starting value, the next line of the program sees the wrong type.</p>
+      <p>The implementation gave collection pipelines their own representation and taught the type checker about the result of a reduction. The Rust backend could then emit filtering, taking a prefix or a final window, and summing. Other changes covered optional member access, empty lists, omitted arguments and the types of values unpacked into several names.</p>
+      <p>Small programs also showed where the compiler was losing the name of a thing. In <code>Color.rubrum</code>, an early example of an enumeration, the word after the dot named a variant of the type. Treating it as a field on a value led the compiler down the wrong path. The fix preserved the variant as a reference to its definition. Similar work let the compiler follow a field access into an object built from a literal.</p>
+      <p>There was also a limit to what a permissive compiler should do. Warnings alone could allow code generation. An unresolved error inside the intermediate program had to stop it. The project added checks to prevent later stages from dropping a failed expression and presenting the remainder as a successful translation.</p>
+      <h2 id="glyphs">Why count dots?</h2>
+      <p>One February discussion began with a practical observation. Faber already needed Unicode for its string templates. If a person was reviewing generated code, why force that person to distinguish operators by counting repeated punctuation?</p>
+      <p>Ranges became a useful test. <code>0 ‥ 3</code> visits 0, 1 and 2. <code>0 … 3</code> includes 3 as well. The first uses a two-dot character and the second an ellipsis. Each could be recognized as a single token. The distinction still depends on a font in which a reader can see it.</p>
+      <p>Work on February 15 and 16 extended the experiment to shifts, compound assignments and conversions. Rereading the examples also persuaded Zepp to keep many Latin words. Some of those February operators later changed again. The enduring decision was to judge a spelling in the context of a program someone had to review.</p>
+      <p>Most of the compiler changes that month landed over those two days. The next question would occupy a quieter stretch of the year. How could the project check that a rewrite preserved meaning even when no one had predicted a particular failure?</p>
+    </article>
+  </div>
+
+  <nav class="history-index" aria-label="History chapters">
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/" aria-current="page"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
+  </nav>
+
+  <nav class="history-moves" aria-label="Continue reading">
+    <a href="/history/rewrite/">← Six compilers</a>
+    <a href="/history/#correctness">Back to the timeline</a>
+    <a href="/history/round-trips/">Next · Go and packages →</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <span>faberlang.org/history/correctness · MIT OR Apache-2.0</span>
+    <span>Faber Language</span>
+    <div class="foot-links">
+      <a href="/releases/">Releases</a>
+      <a href="/about/">About</a>
+      <a href="/merch/">Merch</a>
+      <a href="/feed.xml">Feed</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/install.md">install.md</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

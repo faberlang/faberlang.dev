@@ -147,70 +147,104 @@
 
 <main class="doc history" id="main">
   <header class="doc-head">
-    <p class="doc-kicker"><a href="/history/">History</a> / 06 &nbsp;·&nbsp; Dec 2026</p>
+    <p class="doc-kicker"><a href="/history/">History</a> / December in depth &nbsp;·&nbsp; December 27–30, 2026</p>
     <h1>What fits in a search space?</h1>
-    <p class="doc-lede">Give five inputs 97 possible rules each. With three different cost assumptions there are 25,762,020,771 ways to run the experiment. How do you check the choice at index ten billion?</p>
+    <p class="doc-lede">How many ways can you combine five decisions? Enough to fill a table too large for a laptop. The useful trick was finding out which parts of that table never had to exist.</p>
   </header>
 
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#why">Why look at every combination?</a>
+        <a href="#address">A number for each choice</a>
+        <a href="#search">Five paths at a time</a>
+        <a href="#measurements">What the stopwatch included</a>
+        <a href="#later">The smaller search won later</a>
+        <a href="#related">Two other searches, two different costs</a>
+    </nav>
+    <article class="history-text">
+      <p><a href="/history/december/#choices">December 2026</a> · Unpublished research</p>
+      <h2 id="why">Why look at every combination?</h2>
+      <p>Suppose a program compares three ways to use recent observations. It can look back two days, three days or six. Which choice is best? A December 27 discussion raised an earlier question. Why had somebody chosen just those three lengths? If the window is part of the experiment, the program can say which lengths are possible and include all of them in the comparison.</p>
+      <p>With two sources and three lengths there are nine pairs. Trying the same length for both sources checks only three of the nine. The other six include quite reasonable possibilities, such as a fast response to a change in one source and a slow response to another.</p>
+      <div class="table-wrap"><table class="booktabs">
+      <caption>Illustration with two independent choices. Only the diagonal uses one shared length.</caption>
+      <thead><tr><th>First source</th><th>Second, 2 days</th><th>Second, 3 days</th><th>Second, 6 days</th></tr></thead>
+      <tbody>
+      <tr><td>2 days</td><td><strong>2 and 2</strong></td><td>2 and 3</td><td>2 and 6</td></tr>
+      <tr><td>3 days</td><td>3 and 2</td><td><strong>3 and 3</strong></td><td>3 and 6</td></tr>
+      <tr><td>6 days</td><td>6 and 2</td><td>6 and 3</td><td><strong>6 and 6</strong></td></tr>
+      </tbody></table></div>
+      <h2 id="address">A number for each choice</h2>
+      <p>In late December, Faber gained a way to describe a finite set of choices directly. A tensor holds values at coordinates. A space describes which coordinates exist. A program can ask for the size of a space, select one member by its position or recover that position from the member.</p>
+      <figure class="specimen">
+        <pre><code><b>space</b> Cost {
+    axis i32 fee ∈ [0, 2, 10]
+}
+
+<b>space</b> Portfolio {
+    axis i32 market ∈ 0 ‥ 97
+    axis i32 yen ∈ 0 ‥ 97
+    axis i32 sterling ∈ 0 ‥ 97
+    axis i32 yield_rule ∈ 0 ‥ 97
+    axis i32 oil ∈ 0 ‥ 97
+}
+
+<b>space</b> Experiment = Cost × Portfolio</code></pre>
+        <figcaption>Each half-open range contains 0 through 96. A product pairs every cost with every portfolio, giving 3 × 97⁵ choices.</figcaption>
+      </figure>
+      <p><a href="space.fab" download>Download space.fab</a> and run <code>faber run space.fab</code> with Faber 1.45.0. At zero-based index 10,000,000,000 the program recovers fee 2 and rule numbers 15, 92, 80, 19 and 49. It asks for the ordinal of that point and checks that the two directions agree.</p>
+      <p>The rule numbers are identifiers. A rule number of 15 means “use rule 15 for this input.” It says nothing about the value of the input. The fee is one of three synthetic costs charged on an active day.</p>
+      <p>This small example does no forecasting. It demonstrates how a result can be identified and checked without storing billions of records. Scoring every configuration required a separate algorithm.</p>
+      <h2 id="search">Five paths at a time</h2>
+      <p>The inputs were a market series, two exchange rates, a bond yield and oil prices. For each, there were four ways to make a forecast, four thresholds for acting on it, three limits on extreme outcomes and two ways of responding to a weak signal. Multiplying those counts gives 96 rules. The 97th choice was to stay inactive altogether. A rule could keep its previous decision when a signal was weak. That memory made the order of dates important. Replaying all five rules for every possible combination would have repeated most of the calculations.</p>
+      <p>The shortcut was to ask which calculations really depended on the other choices. Each individual rule could walk its own history once. That left only 5 × 97 = 485 paths. To compare combinations, the experiment needed the sum of their daily scores and the sum of the squares of those daily totals.</p>
+      <p>Imagine two rules that each score well on their own but tend to have bad days together. Adding up individual scores would miss that coincidence. A pair term keeps track of it by multiplying the two daily values on each date and summing those products.</p>
+      <p>For two paths, squaring the combined value gives <code>(a + b)² = a² + 2ab + b²</code>. For five paths there are five individual squares and ten pair terms. The program could calculate these statistics ahead of time, then look them up for each candidate. This only works while the rules evolve independently. A shared limit that changes tomorrow’s decisions would break the shortcut.</p>
+      <h2 id="measurements">What the stopwatch included</h2>
+      <p>The first comparison used just three series and 768 rule combinations at each of three costs. At that scale the project could check every result against a slow, direct calculation. The CPU and Metal implementations agreed with that check on all 13,824 recorded statistics.</p>
+      <p>On December 30 the expanded experiment ran on an Apple M5 Max with a development build of Faber 1.45. The full search covered 25,762,020,771 configurations. A second pass over a subset with memory disabled added 847,425,747 evaluations. Counting those again as unique choices would overstate the size of the search.</p>
+      <p>Across five warm runs the median time was <strong>1.545 seconds</strong>, including the control, loading the prepared tables and collecting results on the host. The measurement excluded compilation, forecast generation, building paths and tables, planning, initial allocation and the independent audit. The device code still divided the work into batches and decoded the indices explicitly.</p>
+      <p>The CPU and GPU agreed on the prepared paths and tables. A slower check reconstructed daily results for each of the 404 qualifying group winners. Only the GPU ran the complete search.</p>
+      <h2 id="later">The smaller search won later</h2>
+      <p>The experiment selected rules on 2010–2019 data and held them fixed for 2020–2025 after a nine-session gap. A rule earns a synthetic score on each date. The study rewards a high average and penalizes uneven results by dividing the average by the standard deviation. A larger number is better. A score of 0.09 does not mean a 9% return.</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>For each cost, compare the best of 768 original choices with the best of the expanded set. Each arrow goes from the smaller search to the larger one.</caption>
+        <thead><tr><th>Fee</th><th>Selection, small → large</th><th>Later, small → large</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0.09923 → 0.12245</td><td>0.08991 → 0.07902</td></tr>
+          <tr><td>2</td><td>0.08200 → 0.09751</td><td>0.07486 → 0.06786</td></tr>
+          <tr><td>10</td><td>0.01752 → 0.03898</td><td>0.03946 → 0.01454</td></tr>
+        </tbody>
+      </table></div>
+      <p>Read the first row across. When acting was free, the larger search found a rule that raised the score from about 0.10 to 0.12 on the dates used to choose it. On later dates that same comparison went the other way, from about 0.09 down to 0.08.</p>
+      <p>The expanded study won every comparison on the selection period and lost all three on the later period. It changed both the inputs and which rules could vary independently. The later period had already been examined. These are descriptive results on synthetic payoffs, with no claim about tradable returns or a single cause for the reversal.</p>
+      <h2 id="related">Two other searches, two different costs</h2>
+      <p>Another experiment asked when five conditions all held on the same day. It packed 5,043 dates into bitsets, one bit for each yes or no answer. It counted matches for 137,438,953,472 combinations of five conditions in a median 18.78 seconds. Only 0.57% had at least 200 matching dates. The machine could ask far more questions than the historical record could answer well.</p>
+      <p>A third study returned to the window-length question with six inputs and 254 possible history lengths each. A shared length gives 254 choices. Independent lengths give over 268 trillion. It reduced a squared prediction error to reusable individual and pair terms. An exhaustive sweep took about two minutes once those tables were ready. Each candidate needed a small calculation from the tables rather than a fresh replay of every date. The GPU kept group minima, avoiding a write for every candidate.</p>
+      <p>Both additional studies used handwritten Metal for the large searches with Faber in the preparation work. All three studies are unpublished project observations. The downloadable program reproduces the space and its indexing only. For public benchmark source and captured runs, see <a href="/history/gpu/">the diffusion experiment</a>.</p>
+      <p>The year ended with a new language question. If the compiler knows which points exist, how much of the work of visiting them can it take over while leaving the evidence for each result easy to inspect?</p>
+    </article>
+  </div>
+
   <nav class="history-index" aria-label="History chapters">
-    <a href="/history/latin/"><span>01</span>Latin origins</a>
-    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
-    <a href="/history/language/"><span>03</span>Language design</a>
-    <a href="/history/factory/"><span>04</span>The factory</a>
-    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
-    <a href="/history/spaces/" aria-current="page"><span>06</span>Search spaces</a>
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/" aria-current="location"><span>Dec 2026</span>Experiments</a>
   </nav>
 
-  <article class="history-text">
-  <h2 id="address">A number for each choice</h2>
-  <p>In late December, Faber gained a way to describe a finite set of choices directly. A tensor holds values at coordinates. A space describes which coordinates exist. A program can ask for the size of a space, select one member by its position or recover that position from the member.</p>
-  <figure class="specimen">
-    <pre><code><b>space</b> Cost {
-      axis i32 fee ∈ [0, 2, 10]
-  }
-
-  <b>space</b> Portfolio {
-      axis i32 market ∈ 0 ‥ 97
-      axis i32 yen ∈ 0 ‥ 97
-      axis i32 sterling ∈ 0 ‥ 97
-      axis i32 yield_rule ∈ 0 ‥ 97
-      axis i32 oil ∈ 0 ‥ 97
-  }
-
-  <b>space</b> Experiment = Cost × Portfolio</code></pre>
-    <figcaption>Each half-open range contains 0 through 96. A product pairs every cost with every portfolio, giving 3 × 97⁵ choices.</figcaption>
-  </figure>
-  <p><a href="space.fab" download>Download space.fab</a> and run <code>faber run space.fab</code> with Faber 1.45.0. At zero-based index 10,000,000,000 the program recovers fee 2 and rule numbers 15, 92, 80, 19 and 49. It asks for the ordinal of that point and checks that the two directions agree.</p>
-  <p>This small example does no forecasting. It demonstrates how a result can be identified and checked without storing billions of records. Scoring every configuration required a separate algorithm.</p>
-  <h2 id="search">Five paths at a time</h2>
-  <p>In an unpublished experiment, each input could stay inactive or select one of 96 rules. A rule could keep its previous decision when a signal was weak. That memory made the order of dates important. Replaying all five rules for every possible combination would have repeated most of the calculations.</p>
-  <p>The shortcut was to ask which calculations really depended on the other choices. Each individual rule could walk its own history once. That left only 5 × 97 = 485 paths. To compare combinations, the experiment needed the sum of their daily scores and the sum of the squares of those daily totals.</p>
-  <p>For two paths, squaring the combined value gives <code>(a + b)² = a² + 2ab + b²</code>. For five paths there are five individual squares and ten pair terms. The program could calculate these statistics ahead of time, then look them up for each candidate. This only works while the rules evolve independently. A shared limit that changes tomorrow’s decisions would break the shortcut.</p>
-  <h2 id="measurements">What the stopwatch included</h2>
-  <p>On December 30 the experiment ran on an Apple M5 Max with a development build of Faber 1.45. The full search covered 25,762,020,771 configurations. A second pass over a subset with memory disabled added 847,425,747 evaluations. Counting those again as unique choices would overstate the size of the search.</p>
-  <p>Across five warm runs the median time was <strong>1.545 seconds</strong>, including the control, loading the prepared tables and collecting results on the host. The measurement excluded compilation, forecast generation, building paths and tables, planning, initial allocation and the independent audit. The device code still divided the work into batches and decoded the indices explicitly.</p>
-  <p>The CPU and GPU agreed on the prepared paths and tables. A slower check reconstructed daily results for each of the 404 qualifying group winners. Only the GPU ran the complete search.</p>
-  <h2 id="later">The smaller search won later</h2>
-  <p>The experiment selected rules on 2010–2019 data and held them fixed for 2020–2025 after a nine-session gap. The inputs were a market series, two exchange rates, a bond yield and oil prices. The scores below divide the mean synthetic payoff by its sample standard deviation. Higher is better.</p>
-  <div class="table-wrap"><table class="booktabs">
-    <caption>Earlier 768-choice study versus the expanded study, by synthetic fee</caption>
-    <thead><tr><th>Fee</th><th>Selection, small → large</th><th>Later, small → large</th></tr></thead>
-    <tbody>
-      <tr><td>0</td><td>0.09923 → 0.12245</td><td>0.08991 → 0.07902</td></tr>
-      <tr><td>2</td><td>0.08200 → 0.09751</td><td>0.07486 → 0.06786</td></tr>
-      <tr><td>10</td><td>0.01752 → 0.03898</td><td>0.03946 → 0.01454</td></tr>
-    </tbody>
-  </table></div>
-  <p>The expanded study won every comparison on the selection period and lost all three on the later period. It changed both the inputs and which rules could vary independently. The later period had already been examined. These are descriptive results on synthetic payoffs, with no claim about tradable returns or a single cause for the reversal.</p>
-  <h2 id="related">Two other searches, two different costs</h2>
-  <p>Another experiment packed 5,043 dates into bitsets. It counted matches for 137,438,953,472 combinations of five conditions in a median 18.78 seconds. Only 0.57% had at least 200 matching dates. The machine could ask far more questions than the historical record could answer well.</p>
-  <p>A third study allowed six inputs to choose among 254 history lengths each. It reduced a squared prediction error to reusable individual and pair terms. One exhaustive sweep of 254⁶ choices took 120.736 seconds from prepared tables. The GPU kept group minima, avoiding a write for every candidate.</p>
-  <p>Both additional studies used handwritten Metal for the large searches with Faber in the preparation work. All three studies are unpublished project observations. The downloadable program reproduces the space and its indexing only. For public benchmark source and captured runs, see <a href="/history/gpu/">the diffusion experiment</a>.</p>
-  <p>The year ended with a new language question. If the compiler knows which points exist, how much of the work of visiting them can it take over while leaving the evidence for each result easy to inspect?</p>
-  </article>
-
   <nav class="history-moves" aria-label="Continue reading">
-    <a href="/history/#spaces">← Back to the timeline</a>
+    <a href="/history/gpu/">← GPU scaling</a>
+    <a href="/history/#december">Back to the timeline</a>
     <a href="/start/">Try Faber →</a>
   </nav>
 </main>

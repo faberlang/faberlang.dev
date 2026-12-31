@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How the compiler was built — Faber History</title>
-<meta name="description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<title>The factory moves to pull requests — Faber History</title>
+<meta name="description" content="One-file tests, native executables and direct NVIDIA output arrived as the compiler project moved from planning documents to automated pull requests.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 <link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How the compiler was built — Faber History">
-<meta property="og:description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<meta property="og:title" content="The factory moves to pull requests — Faber History">
+<meta property="og:description" content="One-file tests, native executables and direct NVIDIA output arrived as the compiler project moved from planning documents to automated pull requests.">
 <meta property="og:url" content="https://faberlang.org/history/factory/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -24,8 +24,8 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
-<meta name="twitter:title" content="How the compiler was built — Faber History">
-<meta name="twitter:description" content="Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.">
+<meta name="twitter:title" content="The factory moves to pull requests — Faber History">
+<meta name="twitter:description" content="One-file tests, native executables and direct NVIDIA output arrived as the compiler project moved from planning documents to automated pull requests.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,8 +34,8 @@
       "@type": "WebPage",
       "@id": "https://faberlang.org/history/factory/#webpage",
       "url": "https://faberlang.org/history/factory/",
-      "name": "How the compiler was built — Faber History",
-      "description": "Inside a year of agent-assisted engineering, from independent design reviews to a 24-day stretch with 9,535 pull requests.",
+      "name": "The factory moves to pull requests — Faber History",
+      "description": "One-file tests, native executables and direct NVIDIA output arrived as the compiler project moved from planning documents to automated pull requests.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -147,81 +147,107 @@
 
 <main class="doc history" id="main">
   <header class="doc-head">
-    <p class="doc-kicker"><a href="/history/">History</a> / 04 &nbsp;·&nbsp; May – Dec 2026</p>
-    <h1>How the compiler was built</h1>
-    <p class="doc-lede">Coding agents were part of Faber from the first evening. What changed during the year was how much work could proceed between a human decision and a tested change.</p>
+    <p class="doc-kicker"><a href="/history/">History</a> / 11 &nbsp;·&nbsp; November 2026</p>
+    <h1>The factory moves to pull requests</h1>
+    <p class="doc-lede">November began with a practical problem. A small Faber program could be buried in a Rust test, with its expected result elsewhere. What would it take to give a reviewer the entire case in one file?</p>
   </header>
 
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#corpus">What would 20,000 examples look like?</a>
+        <a href="#documents">Retiring the planning queue</a>
+        <a href="#native">Two commands, two kinds of output</a>
+        <a href="#automation">A pull request from an issue</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="corpus">November 3–4 · What would 20,000 examples look like?</h2>
+      <p>Zepp asked how the project would organize 20,000 test cases. That was a design question about growth. Even at the existing scale, starting a new process for each case could dominate a run. And if every example needed a second file for input, a third for output and a Rust wrapper to tie them together, the person reviewing one failing case had a small research project.</p>
+      <p>The next day, the compiler gained sections. One file could hold configuration, a Faber program and the text expected on each stream. The corpus runner learned to supply the input and compare the actual output. The formatter had to preserve the sections. Existing input and expected-output files were folded back into the programs they described.</p>
+      <figure class="specimen">
+        <pre><code><b>+++ text stdin</b>
+10
+forty
+32
+
+<b>+++ text stdout</b>
+total 42
+
+<b>+++ text stderr</b>
+skipped: «forty»</code></pre>
+        <figcaption>Three sections from a <a href="https://github.com/faberlang/faber/blob/main/corpus/reference/case/line/all-three-sections.fab">public example</a>. A reader can tell what happens to the malformed line without reading the test driver.</figcaption>
+      </figure>
+      <p>What if the expected error stream was empty? An absent section could mean the author had no opinion about errors. A present but empty section had to mean that even one stray warning should fail the test. Twenty-two wrapper tests that checked for silence became examples of that distinction.</p>
+      <p>Faber 1.19 shipped the sectioned file on November 8. The same format could now carry an example from a discussion into a regression test, with the behavior the reporter had expected still attached.</p>
+      <h2 id="documents">November 6 · Retiring the planning queue</h2>
+      <p id="plan">By autumn the factory had accumulated a considerable paper trail. A campaign established which problems depended on each other. A goal named the behavior that had to hold. An independent reader checked the premise against the code. A delivery brief then assigned a smaller change, the files it would touch and a way to verify it.</p>
+      <p id="review">The <a href="/history/readers/#audit">July audit</a> had demonstrated why a reviewer needed to check even the names of the tests. But a document listing unfinished work had another problem. A branch could land, a file could move or a decision could change while the document still said a task was ready.</p>
+      <p>On November 6 the project archived the remaining planning documents and moved active work into a central queue. The historical record stayed useful for understanding a decision. It was no longer the place to find the next assignment.</p>
+      <h2 id="native">November 20 · Two commands, two kinds of output</h2>
+      <p>For a long time, getting a native executable could mean producing Rust and asking another compiler to finish the job. In a November discussion Zepp set two concrete expectations. <code>faber build</code> should produce an executable without a Rust build step. <code>faber run</code> should start the program from memory.</p>
+      <p>Cranelift became the default for building a native program. The ordinary run and test paths could use its just-in-time compiler without linking the old interpreter. Interpreting the intermediate program had made scripting practical in June. It no longer needed to be part of every installed execution path.</p>
+      <p>The NVIDIA path changed on the same day. A new code generator translated the kernel representation directly to PTX, which the NVIDIA driver could compile for a card. Removing LLVM from that path meant taking responsibility for details such as how to implement mathematical functions and report a fault inside a kernel.</p>
+      <h2 id="automation">November 22 · A pull request from an issue</h2>
+      <p>A labeled issue could now start an agent on a branch, run the checks appropriate to the change and open a pull request. A second agent reviewed the result. Findings that had to block a merge were recorded separately from observations that could be followed up later.</p>
+      <p>The first runs exposed a mundane waste of effort. If a worker exhausted its time just before committing, the next worker could start over from an empty branch. The revised process saved incomplete work separately and handed it back on the next attempt. Unfinished edits stayed out of the branch under review.</p>
+      <p>Only 34 pull requests appear in the predecessor compiler repository’s records before November 22. Over the next 24 calendar days, 9,535 opened and 8,608 merged. November 29 saw the most openings, 947. The next day saw the most merges, 856.</p>
+      <figure class="history-volume">
+        <div class="volume-key"><strong>Daily pull requests</strong><span>Opened</span><span>Merged</span></div>
+        <div class="volume-bars" aria-hidden="true">
+          <span title="2026-11-22 · 280 opened, 244 merged"><i style="height:28%"></i><i style="height:24.4%"></i></span>
+          <span title="2026-11-23 · 267 opened, 249 merged"><i style="height:26.7%"></i><i style="height:24.9%"></i></span>
+          <span title="2026-11-24 · 493 opened, 465 merged"><i style="height:49.3%"></i><i style="height:46.5%"></i></span>
+          <span title="2026-11-25 · 265 opened, 244 merged"><i style="height:26.5%"></i><i style="height:24.4%"></i></span>
+          <span title="2026-11-26 · 62 opened, 61 merged"><i style="height:6.2%"></i><i style="height:6.1%"></i></span>
+          <span title="2026-11-27 · 121 opened, 99 merged"><i style="height:12.1%"></i><i style="height:9.9%"></i></span>
+          <span title="2026-11-28 · 640 opened, 538 merged"><i style="height:64%"></i><i style="height:53.8%"></i></span>
+          <span title="2026-11-29 · 947 opened, 811 merged"><i style="height:94.7%"></i><i style="height:81.1%"></i></span>
+          <span title="2026-11-30 · 916 opened, 856 merged"><i style="height:91.6%"></i><i style="height:85.6%"></i></span>
+          <span title="2026-12-01 · 773 opened, 735 merged"><i style="height:77.3%"></i><i style="height:73.5%"></i></span>
+          <span title="2026-12-02 · 487 opened, 442 merged"><i style="height:48.7%"></i><i style="height:44.2%"></i></span>
+          <span title="2026-12-03 · 679 opened, 644 merged"><i style="height:67.9%"></i><i style="height:64.4%"></i></span>
+          <span title="2026-12-04 · 348 opened, 307 merged"><i style="height:34.8%"></i><i style="height:30.7%"></i></span>
+          <span title="2026-12-05 · 691 opened, 555 merged"><i style="height:69.1%"></i><i style="height:55.5%"></i></span>
+          <span title="2026-12-06 · 490 opened, 416 merged"><i style="height:49%"></i><i style="height:41.6%"></i></span>
+          <span title="2026-12-07 · 288 opened, 242 merged"><i style="height:28.8%"></i><i style="height:24.2%"></i></span>
+          <span title="2026-12-08 · 59 opened, 57 merged"><i style="height:5.9%"></i><i style="height:5.7%"></i></span>
+          <span title="2026-12-09 · 43 opened, 44 merged"><i style="height:4.3%"></i><i style="height:4.4%"></i></span>
+          <span title="2026-12-10 · 223 opened, 206 merged"><i style="height:22.3%"></i><i style="height:20.6%"></i></span>
+          <span title="2026-12-11 · 270 opened, 257 merged"><i style="height:27%"></i><i style="height:25.7%"></i></span>
+          <span title="2026-12-12 · 436 opened, 419 merged"><i style="height:43.6%"></i><i style="height:41.9%"></i></span>
+          <span title="2026-12-13 · 430 opened, 409 merged"><i style="height:43%"></i><i style="height:40.9%"></i></span>
+          <span title="2026-12-14 · 326 opened, 305 merged"><i style="height:32.6%"></i><i style="height:30.5%"></i></span>
+          <span title="2026-12-15 · 1 opened, 3 merged"><i style="height:0.1%"></i><i style="height:0.3%"></i></span>
+        </div>
+        <div class="volume-dates"><span>Nov 22</span><span>Nov 30</span><span>Dec 8</span><span>Dec 15</span></div>
+        <figcaption>November 22 to December 15, 2026, UTC. The last day ends with the repository transition. <a href="daily.csv" download>Download daily totals (CSV)</a>.</figcaption>
+      </figure>
+      <p>Of the requests opened during that period, 8,195 came from branches reserved for automated agents. A branch name identifies a workflow. It cannot distinguish a change that ran unattended from one that needed extensive human help.</p>
+      <p>The counts come from the project’s archived pull request records. Each opening and merge counts on its own date. A change could open on one day and merge the next. Across the full record, 9,569 opened, 8,641 merged and 928 closed without merging. The <a href="https://github.com/faberlang/faber">standalone public compiler repository</a> starts a new history in December.</p>
+      <p>One pull request could repair a test, revise a plan or implement one part of a feature. These totals cannot tell us the number of features, how often a person intervened or whether the compiler got better. This is why the month’s first change mattered. A reviewer could open a program and see exactly which answer the author had promised.</p>
+      <p id="trials">In December the project turned the question around. <a href="/history/december/#trials">What could an agent learn from the compiler alone?</a></p>
+    </article>
+  </div>
+
   <nav class="history-index" aria-label="History chapters">
-    <a href="/history/latin/"><span>01</span>Latin origins</a>
-    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
-    <a href="/history/language/"><span>03</span>Language design</a>
-    <a href="/history/factory/" aria-current="page"><span>04</span>The factory</a>
-    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
-    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/" aria-current="page"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
   </nav>
 
-  <article class="history-text">
-  <h2 id="plan">The first question was who decided</h2>
-  <p>Faber’s development involved two experiments with coding agents. One asked whether a model could learn to write Faber. The other asked how far agents could take responsibility for building its compiler. They called for different evidence.</p>
-  <p>By May, the project was using written campaigns for work such as separating the command line from the compiler. The process became known as the factory. A campaign put changes in dependency order. Each goal named the behavior that had to hold, the evidence of a problem and the decisions still open. A separate delivery document narrowed the work to files, tests and a stopping point.</p>
-  <p>The distinction mattered when two plausible solutions had different consequences for the language. In July, one planning pass favored recording operations at runtime to calculate derivatives. Zepp chose compiler-generated backward computations that could be inspected ahead of execution. That decision changed the order of the next pieces of work.</p>
-  <h2 id="review">The tests that would pass without running</h2>
-  <p>On July 21, a compiler planning exercise sent thirteen goals through four independent reviews against the source. Two goals had blocking errors. One proposed adding a lowering path that was already present. Another assumed there was no plan for WebAssembly host support. A nine-stage plan already existed.</p>
-  <p>After those corrections, four implementation briefs looked ready. A further review checked each named test, source location and dependency. One brief pointed to a test in the wrong compiler package. Another named two tests that did not exist. A command filtering tests by name could exit successfully with zero matches.</p>
-  <p>The earlier commit announcing completion had left the work queue with zero entries marked ready. The auditors reported their findings, the authors corrected the briefs and only then did the queue show four ready assignments. The interval from the first planning commit to that point was 79 minutes. These timestamps measure a sequence of repository events. They do not measure labor hours.</p>
-  <h2 id="automation">From documents to pull requests</h2>
-  <p>On November 6 the project retired the document queue in favor of centrally tracked tasks. By November 22 a labeled issue could start an agent that created a branch, made a change, ran checks and opened a pull request. A separate review agent could flag findings that blocked a merge. Work that ran out of time could resume from a saved change.</p>
-  <p>Only 34 pull requests appear in the predecessor compiler repository’s records before November 22. Over the next 24 calendar days, 9,535 opened and 8,608 merged. November 29 saw the most openings, 947. The next day saw the most merges, 856.</p>
-  <figure class="history-volume">
-    <div class="volume-key"><strong>Daily pull requests</strong><span>Opened</span><span>Merged</span></div>
-    <div class="volume-bars" aria-hidden="true">
-      <span title="2026-11-22 · 280 opened, 244 merged"><i style="height:28%"></i><i style="height:24.4%"></i></span>
-      <span title="2026-11-23 · 267 opened, 249 merged"><i style="height:26.7%"></i><i style="height:24.9%"></i></span>
-      <span title="2026-11-24 · 493 opened, 465 merged"><i style="height:49.3%"></i><i style="height:46.5%"></i></span>
-      <span title="2026-11-25 · 265 opened, 244 merged"><i style="height:26.5%"></i><i style="height:24.4%"></i></span>
-      <span title="2026-11-26 · 62 opened, 61 merged"><i style="height:6.2%"></i><i style="height:6.1%"></i></span>
-      <span title="2026-11-27 · 121 opened, 99 merged"><i style="height:12.1%"></i><i style="height:9.9%"></i></span>
-      <span title="2026-11-28 · 640 opened, 538 merged"><i style="height:64%"></i><i style="height:53.8%"></i></span>
-      <span title="2026-11-29 · 947 opened, 811 merged"><i style="height:94.7%"></i><i style="height:81.1%"></i></span>
-      <span title="2026-11-30 · 916 opened, 856 merged"><i style="height:91.6%"></i><i style="height:85.6%"></i></span>
-      <span title="2026-12-01 · 773 opened, 735 merged"><i style="height:77.3%"></i><i style="height:73.5%"></i></span>
-      <span title="2026-12-02 · 487 opened, 442 merged"><i style="height:48.7%"></i><i style="height:44.2%"></i></span>
-      <span title="2026-12-03 · 679 opened, 644 merged"><i style="height:67.9%"></i><i style="height:64.4%"></i></span>
-      <span title="2026-12-04 · 348 opened, 307 merged"><i style="height:34.8%"></i><i style="height:30.7%"></i></span>
-      <span title="2026-12-05 · 691 opened, 555 merged"><i style="height:69.1%"></i><i style="height:55.5%"></i></span>
-      <span title="2026-12-06 · 490 opened, 416 merged"><i style="height:49%"></i><i style="height:41.6%"></i></span>
-      <span title="2026-12-07 · 288 opened, 242 merged"><i style="height:28.8%"></i><i style="height:24.2%"></i></span>
-      <span title="2026-12-08 · 59 opened, 57 merged"><i style="height:5.9%"></i><i style="height:5.7%"></i></span>
-      <span title="2026-12-09 · 43 opened, 44 merged"><i style="height:4.3%"></i><i style="height:4.4%"></i></span>
-      <span title="2026-12-10 · 223 opened, 206 merged"><i style="height:22.3%"></i><i style="height:20.6%"></i></span>
-      <span title="2026-12-11 · 270 opened, 257 merged"><i style="height:27%"></i><i style="height:25.7%"></i></span>
-      <span title="2026-12-12 · 436 opened, 419 merged"><i style="height:43.6%"></i><i style="height:41.9%"></i></span>
-      <span title="2026-12-13 · 430 opened, 409 merged"><i style="height:43%"></i><i style="height:40.9%"></i></span>
-      <span title="2026-12-14 · 326 opened, 305 merged"><i style="height:32.6%"></i><i style="height:30.5%"></i></span>
-      <span title="2026-12-15 · 1 opened, 3 merged"><i style="height:0.1%"></i><i style="height:0.3%"></i></span>
-    </div>
-    <div class="volume-dates"><span>Nov 22</span><span>Nov 30</span><span>Dec 8</span><span>Dec 15</span></div>
-    <figcaption>November 22 to December 15, 2026, UTC. The last day ends with the repository transition. <a href="daily.csv" download>Download daily totals (CSV)</a>.</figcaption>
-  </figure>
-  <p>Of the requests opened during that period, 8,195 came from branches reserved for automated agents. A branch name identifies a workflow. It cannot distinguish a change that ran unattended from one that needed extensive human help.</p>
-  <p>The counts come from the project’s archived pull request records. Each opening and merge counts on its own date. A change could open on one day and merge the next. Across the full record, 9,569 opened, 8,641 merged and 928 closed without merging. The <a href="https://github.com/faberlang/faber">standalone public compiler repository</a> starts a new history in December.</p>
-  <p>One pull request could repair a test, revise a plan or implement one part of a feature. These totals cannot tell us the number of features, how often a person intervened or whether the compiler got better. For that, the project needed programs with answers it could check.</p>
-  <h2 id="trials">Could an agent learn Faber offline?</h2>
-  <p>The first learnability experiments date to January. In December, <a href="/papers/11-binary-is-the-documentation/">Paper 11</a> put agents in isolated environments with the Faber 1.33.0 binary. An agent could ask for examples, look up a diagnostic or open a built-in guide. It could not search the web. Hidden checks judged the attempted solutions.</p>
-  <p>In the first 250 trials, nine of 25 models passed all ten tasks. Across all models, 163 attempts passed. A second experiment reused 25 of those trials and added 75 more, giving 325 distinct trials in total.</p>
-  <div class="table-wrap"><table class="booktabs">
-    <caption>Two conditions in the matched study of five models and five tasks</caption>
-    <thead><tr><th>Available help</th><th>Passed</th><th>Median turns</th><th>Median time</th></tr></thead>
-    <tbody><tr><td>Full CLI help</td><td>23/25</td><td>30</td><td>124 s</td></tr>
-      <tr><td>Diagnostics only</td><td>18/25</td><td>57</td><td>247 s</td></tr></tbody>
-  </table></div>
-  <p>The matched study used selected models and the full-help trials ran earlier than the other conditions. It shows how much work these agents spent finding their way around Faber. It leaves open whether another language would be easier for them to learn or for a human to review.</p>
-  </article>
-
   <nav class="history-moves" aria-label="Continue reading">
-    <a href="/history/#factory">← Back to the timeline</a>
-    <a href="/history/gpu/">Next · GPU scaling →</a>
+    <a href="/history/execution/">← Real workloads</a>
+    <a href="/history/#factory">Back to the timeline</a>
+    <a href="/history/december/">Next · Experiments →</a>
   </nav>
 </main>
 

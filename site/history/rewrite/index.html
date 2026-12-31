@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six compilers, one set of programs — Faber History</title>
-<meta name="description" content="How a shared corpus helped Faber survive a self-hosting experiment, an 83% reduction in the source tree and a compiler rewrite in Rust.">
+<meta name="description" content="A compiler in its own language, a bug that turned calculators into lists, four tiny alternatives and the decision to start over in Rust.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Six compilers, one set of programs — Faber History">
-<meta property="og:description" content="How a shared corpus helped Faber survive a self-hosting experiment, an 83% reduction in the source tree and a compiler rewrite in Rust.">
+<meta property="og:description" content="A compiler in its own language, a bug that turned calculators into lists, four tiny alternatives and the decision to start over in Rust.">
 <meta property="og:url" content="https://faberlang.org/history/rewrite/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Six compilers, one set of programs — Faber History">
-<meta name="twitter:description" content="How a shared corpus helped Faber survive a self-hosting experiment, an 83% reduction in the source tree and a compiler rewrite in Rust.">
+<meta name="twitter:description" content="A compiler in its own language, a bug that turned calculators into lists, four tiny alternatives and the decision to start over in Rust.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/history/rewrite/#webpage",
       "url": "https://faberlang.org/history/rewrite/",
       "name": "Six compilers, one set of programs — Faber History",
-      "description": "How a shared corpus helped Faber survive a self-hosting experiment, an 83% reduction in the source tree and a compiler rewrite in Rust.",
+      "description": "A compiler in its own language, a bug that turned calculators into lists, four tiny alternatives and the decision to start over in Rust.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -62,7 +62,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "The rewrite",
+          "name": "Six compilers",
           "item": "https://faberlang.org/history/rewrite/"
         }
       ]
@@ -147,49 +147,92 @@
 
 <main class="doc history" id="main">
   <header class="doc-head">
-    <p class="doc-kicker"><a href="/history/">History</a> / 02 &nbsp;·&nbsp; Jan – May 2026</p>
+    <p class="doc-kicker"><a href="/history/">History</a> / 02 &nbsp;·&nbsp; January 2026</p>
     <h1>Six compilers, one set of programs</h1>
-    <p class="doc-lede">On January 17, 2026, almost a quarter of a million lines disappeared from Faber’s source tree. To understand how the project continued, follow a single test program through the rewrite.</p>
+    <p class="doc-lede">In January the most demanding Faber application was a compiler for Faber. It needed collections, imports, error handling and the ability to write programs bigger than any of the examples it had to pass.</p>
   </header>
 
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#bootstrap">How do you build the first copy?</a>
+        <a href="#five-forms">Five ways to filter a list</a>
+        <a href="#calculator">When a calculator becomes a list</a>
+        <a href="#cut">What the January 17 deletion removed</a>
+        <a href="#corpus">The part that could move</a>
+        <a href="#six">How small could the first compiler be?</a>
+        <a href="#binary">A different job for Rust</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="bootstrap">How do you build the first copy?</h2>
+      <p>The January 3 build discussion already called the TypeScript compiler the legacy compiler. It was about ten days old. Its new job was to compile Rivus, the compiler written in Faber. Rivus could then take a second program as input. Eventually that second program could be Rivus itself.</p>
+      <p>There were several ways for that experiment to look successful too early. Producing a file did not establish that the file was a working compiler. A compiler that could translate a greeting might still fail to translate its own parser. A fast build could mean a missing stage. The build scripts began identifying the compiler that produced each output so successive generations could be inspected separately.</p>
+      <p>Rivus supplied another kind of evidence. When Zepp asked in early January where a proposed language feature would actually be used, the most substantial Faber application available for inspection was Rivus. Its use of lists and method calls gave the experiment with verb endings a real customer.</p>
+      <h2 id="five-forms">Five ways to filter a list</h2>
+      <p>Suppose a program filters a list and another part of the program still needs the original. The reader needs to know whether the call edits that list. In January the project explored a family of words sharing the stem <code>filtr</code>. Faber assigned programming meanings to their Latin forms.</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>January 2026 design, with proposed forms beyond the prototype</caption>
+        <thead><tr><th>Method</th><th>What the caller should expect</th></tr></thead>
+        <tbody>
+          <tr><td><code>filtra</code></td><td>Filter the existing list now.</td></tr>
+          <tr><td><code>filtrata</code></td><td>Return a new filtered list now.</td></tr>
+          <tr><td><code>filtrabit</code></td><td>Filter the existing list asynchronously.</td></tr>
+          <tr><td><code>filtratura</code></td><td>Return a new filtered list asynchronously.</td></tr>
+          <tr><td><code>filtrans</code></td><td>Produce a stream of matching elements.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The prototype in Rivus, a compiler written in early Faber, examined the longest endings first. It split a word into a stem and flags for mutation, asynchronous execution and allocation. The stem selected the operation. The flags told the code generator which version to produce.</p>
+      <h2 id="calculator">When a calculator becomes a list</h2>
+      <p>On January 4, several language models reviewed the proposal. One review found a counterexample. If someone wrote a calculator with a method called <code>adde</code>, a compiler that looked only at the name could turn <code>calc.adde(1)</code> into a JavaScript array operation, <code>calc.push(1)</code>. The Latin was fine. The compiler had failed to ask what kind of object it was talking to.</p>
+      <p>The January implementation brief required the type to opt in. A regression fixture put an ordinary calculator alongside a list that explicitly supported conjugation. The list’s two filtering methods had to produce different behavior. The calculator’s method had to survive translation unchanged.</p>
+      <p>The review uncovered a second distinction. Knowing that a call produces a future does not tell you when the caller should wait for it. The language had to leave that choice visible in the calling code.</p>
+
+      <p>By January 6 the project recorded a working first step for the two list filters in Rivus. The wider family remained a design experiment. At about the same time, the first model trials began investigating which parts of Faber a new reader could work out with limited guidance.</p>
+      <h2 id="cut">What the January 17 deletion removed</h2>
+      <p id="backends">On January 12 and 13, several unreliable output backends were shelved. TypeScript became the reference target. On January 17, much of the TypeScript-era tree disappeared. The next day, the first tiny Nanus implementation arrived. That sequence explains why the deletion and the growth of Rust appear on different dates in the source inventory.</p>
+      <h2 id="corpus">The part that could move</h2>
+      <p>Consider the old pair <code>filtra</code> and <code>filtrata</code>. A test tied to a particular compiler might inspect the node representing the method call. A program can ask a more portable question. Start with a list, save the result of filtering it and print both lists. A wrong choice about mutation becomes visible in the output.</p>
+      <p>The shared corpus let a build driver choose an implementation, compile an example, run the generated program with the target toolchain and compare the result with the expected behavior. A new compiler could use that evidence long before it shared any internal structure with the previous one.</p>
+      <div class="table-wrap"><table class="booktabs">
+        <caption>Source snapshots from the <a href="https://ianzepp.dev/case-studies/radix-retrospective.html">compiler retrospective</a>, 2026</caption>
+        <thead><tr><th>Date</th><th>Tag</th><th>Lines total</th><th>Rust</th><th>Tests</th></tr></thead>
+        <tbody>
+          <tr><td>Jan 16</td><td>0.24</td><td>297,442</td><td>183</td><td>1,072</td></tr>
+          <tr><td>Jan 17</td><td>0.25</td><td>49,651</td><td>183</td><td>1,065</td></tr>
+          <tr><td>Jan 21</td><td>0.27</td><td>70,436</td><td>5,627</td><td>1,064</td></tr>
+          <tr><td>Jan 29</td><td>0.30</td><td>61,899</td><td>21,750</td><td>464</td></tr>
+          <tr><td>Jul 30</td><td>0.78</td><td>392,445</td><td>307,904</td><td>5,370</td></tr>
+        </tbody>
+      </table></div>
+      <p>The deletion came first. Between January 16 and 17 the tree lost 247,791 lines while the Rust count held at 183. The test count fell by seven on that day and fell substantially again later in the month. These are inventories. They cannot tell us how many programs passed on each target or how much behavior the tests covered.</p>
+
+      <h2 id="six">How small could the first compiler be?</h2>
+      <p>The four Nanus implementations used TypeScript, Rust, Python and Go. Together with the original compiler and Rivus, they gave the project six ways of approaching the language over the course of the month. A driver could send source through standard input, collect the result and compare it with expected output. The compilers differed in how much of the language they understood.</p>
+      <p>On January 22 the default bootstrap moved to the TypeScript implementation of Nanus. The build gained a stage for running examples through the resulting Rivus compiler. By January 25 it also had a self-hosting stage. The next day’s discussion returned to a specific import. Even if the small compiler could find a standard library module, would the compiler it produced be able to find that module too?</p>
+      <h2 id="binary">A different job for Rust</h2>
+      <p>The distinction between a translator small enough to start the process and a compiler strong enough to check a whole program became increasingly important. At the end of January the full Rust implementation took shape with a typed representation, inference and borrow analysis. February’s examples would test how much of that information survived code generation.</p>
+    </article>
+  </div>
+
   <nav class="history-index" aria-label="History chapters">
-    <a href="/history/latin/"><span>01</span>Latin origins</a>
-    <a href="/history/rewrite/" aria-current="page"><span>02</span>The rewrite</a>
-    <a href="/history/language/"><span>03</span>Language design</a>
-    <a href="/history/factory/"><span>04</span>The factory</a>
-    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
-    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/" aria-current="page"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
   </nav>
 
-  <article class="history-text">
-  <h2 id="backends">Six targets, then six implementations</h2>
-  <p>The December prototype was written in TypeScript. Its first week included work on output for TypeScript, Python, Zig, Rust, C++ and WebAssembly. Each new target made it easier to demonstrate a familiar program in another environment. It also multiplied the places where a new feature could break.</p>
-  <p>Rivus tried a different experiment. Could a small body of Faber source analyze Faber programs and generate code for them? On December 31 the bootstrap effort shifted from Zig to TypeScript to shorten the time between a change and its first working example. A core of 25 Faber files included semantic analysis and code generation.</p>
-  <p>In mid-January several of the early backends were unreliable enough to shelve. The project concentrated on TypeScript and tried to find out how little machinery another implementation would need. Four small compilers called Nanus explored that question in Rust, Go, Python and TypeScript. Together with Rivus and the large TypeScript compiler, they made six different readers of Faber source.</p>
-  <h2 id="corpus">The part that could move</h2>
-  <p>Consider the old pair <code>filtra</code> and <code>filtrata</code>. A test tied to a particular compiler might inspect the node representing the method call. A program can ask a more portable question. Start with a list, save the result of filtering it and print both lists. A wrong choice about mutation becomes visible in the output.</p>
-  <p>The shared corpus let a build driver choose an implementation, compile an example, run the generated program with the target toolchain and compare the result with the expected behavior. A new compiler could use that evidence long before it shared any internal structure with the previous one.</p>
-  <div class="table-wrap"><table class="booktabs">
-    <caption>Source snapshots from the <a href="https://ianzepp.dev/case-studies/radix-retrospective.html">compiler retrospective</a>, 2026</caption>
-    <thead><tr><th>Date</th><th>Tag</th><th>Lines total</th><th>Rust</th><th>Tests</th></tr></thead>
-    <tbody>
-      <tr><td>Jan 16</td><td>0.24</td><td>297,442</td><td>183</td><td>1,072</td></tr>
-      <tr><td>Jan 17</td><td>0.25</td><td>49,651</td><td>183</td><td>1,065</td></tr>
-      <tr><td>Jan 21</td><td>0.27</td><td>70,436</td><td>5,627</td><td>1,064</td></tr>
-      <tr><td>Jan 29</td><td>0.30</td><td>61,899</td><td>21,750</td><td>464</td></tr>
-      <tr><td>Jul 30</td><td>0.78</td><td>392,445</td><td>307,904</td><td>5,370</td></tr>
-    </tbody>
-  </table></div>
-  <p>The deletion came first. Between January 16 and 17 the tree lost 247,791 lines while the Rust count held at 183. The test count fell by seven on that day and fell substantially again later in the month. These are inventories. They cannot tell us how many programs passed on each target or how much behavior the tests covered.</p>
-  <h2 id="binary">A compiler someone else could install</h2>
-  <p>By January 29 the Rust compiler could lower source into a typed intermediate form, infer types in both directions and analyze borrowing. The pace of releases slowed while Zepp attended the Gauntlet AI fellowship. The next milestones came on February 15, April 3 and May 20.</p>
-  <p>The May release, 0.33.0, changed what another person could try. It delivered a compiled <code>faber</code> executable, an automated release pipeline and container artifacts. Over the next few days the compiler acquired a shared representation for control flow. That decision would let the project return to multiple targets with a common account of what the program meant.</p>
-  <p>The corpus idea is still visible in the <a href="https://github.com/faberlang/faber/tree/main/corpus">public collection of programs</a>. The installed compiler can also search its own examples with <code>faber corpus search</code>.</p>
-  </article>
-
   <nav class="history-moves" aria-label="Continue reading">
-    <a href="/history/#rewrite">← Back to the timeline</a>
-    <a href="/history/language/">Next · Language design →</a>
+    <a href="/history/latin/">← Latin verbs</a>
+    <a href="/history/#rewrite">Back to the timeline</a>
+    <a href="/history/correctness/">Next · Rust output →</a>
   </nav>
 </main>
 

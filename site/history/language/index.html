@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One program, many readers — Faber History</title>
-<meta name="description" content="From Latin to English and other reader locales, from arithmetic to storage rules, and from source translation to native execution.">
+<meta name="description" content="The English vocabulary became the default. Older Latin files, libraries, annotations and comments put the promise of reversible conversion to the test.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="One program, many readers — Faber History">
-<meta property="og:description" content="From Latin to English and other reader locales, from arithmetic to storage rules, and from source translation to native execution.">
+<meta property="og:description" content="The English vocabulary became the default. Older Latin files, libraries, annotations and comments put the promise of reversible conversion to the test.">
 <meta property="og:url" content="https://faberlang.org/history/language/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="One program, many readers — Faber History">
-<meta name="twitter:description" content="From Latin to English and other reader locales, from arithmetic to storage rules, and from source translation to native execution.">
+<meta name="twitter:description" content="The English vocabulary became the default. Older Latin files, libraries, annotations and comments put the promise of reversible conversion to the test.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/history/language/#webpage",
       "url": "https://faberlang.org/history/language/",
       "name": "One program, many readers — Faber History",
-      "description": "From Latin to English and other reader locales, from arithmetic to storage rules, and from source translation to native execution.",
+      "description": "The English vocabulary became the default. Older Latin files, libraries, annotations and comments put the promise of reversible conversion to the test.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -62,7 +62,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Language design",
+          "name": "English by default",
           "item": "https://faberlang.org/history/language/"
         }
       ]
@@ -147,54 +147,73 @@
 
 <main class="doc history" id="main">
   <header class="doc-head">
-    <p class="doc-kicker"><a href="/history/">History</a> / 03 &nbsp;·&nbsp; May – Oct 2026</p>
+    <p class="doc-kicker"><a href="/history/">History</a> / 08 &nbsp;·&nbsp; August 2026</p>
     <h1>One program, many readers</h1>
-    <p class="doc-lede">In July 2026, English was an experimental proposal. A month later it was the default. Changing the words forced the compiler to be precise about what each one meant.</p>
+    <p class="doc-lede">After seven months of writing Faber in Latin, the project turned an optional vocabulary for language models into the default for everyone. What would happen to all the programs that had never declared a language?</p>
   </header>
 
+  <div class="history-reading">
+    <nav class="history-toc" aria-label="In this chapter">
+      <strong>In this chapter</strong>
+        <a href="#inversion">Which reader gets the default?</a>
+        <a href="#roundtrip">A trip through Thai</a>
+        <a href="#libraries">A library has readers too</a>
+        <a href="#reading">Words, symbols and the person reviewing a change</a>
+        <a href="#devices">A second kind of translation</a>
+    </nav>
+    <article class="history-text">
+      <h2 id="inversion">August 2 · Which reader gets the default?</h2>
+      <p id="two-translations">Until August, the absence of a locale declaration meant Latin. An optional pack called <code>llm</code> provided English spellings for models. On August 2 Zepp proposed turning that arrangement around. What if a person arriving with a new file got English, and Latin became a language that a program could request explicitly?</p>
+      <p id="translation">One danger was in the word “default.” A file saved on Friday could mean something different on Monday without a single edit. The August 4 campaign broke the change into steps. Identify the existing Latin programs, give them an explicit home, switch the default and translate selected collections where it made sense. Old spelling and old meaning had to be considered separately.</p>
+      <p>The plan renamed the English pack to <code>en</code>. Underneath, the language kept Latin identities for its constructs. Changing how someone read a program did not require changing what the compiler thought a function was.</p>
+      <h2 id="roundtrip">August 5 · A trip through Thai</h2>
+      <p>For a meaningful round trip, the compiler could not simply remember the original Latin text and hand it back. The test exported a typed representation of a Latin program and used it to render Thai source. The compiler then had to start again from the Thai text under the Thai vocabulary.</p>
+      <figure class="specimen">
+        <pre><code>Latin source  → typed program → Thai source
+Thai source   → typed program → Latin source</code></pre>
+        <figcaption>August 5 test. The compiler built a fresh typed program on the second line. The two canonical Latin renderings matched byte for byte.</figcaption>
+      </figure>
+      <p>That single fixture established more than a comparison between two translation tables. It showed that the emitted Thai could pass through the front end as a program. It did not establish that every comment, library method or combination of languages would survive the journey.</p>
+      <h2 id="libraries">August 6–16 · A library has readers too</h2>
+      <p>The compiler and the example corpus switched to English on August 6. The standard library still contained Latin. Forcing a programmer to know the source language of every dependency would have defeated the idea of a reader locale.</p>
+      <p>A library needed an identity for a public operation and spellings its callers could use. Consider the operation that returns the length of a list. A Latin caller could use <code>longitudo</code> and an English one <code>length</code>. Both had to reach the same operation. A misspelled English call could no longer succeed just because the compiler recognized an unadvertised Latin spelling.</p>
+      <p>On August 11 and 12 the compiler removed fallback paths that still recognized Latin outside the selected vocabulary. A cross-language test checked a Latin caller importing an English library. The standard library conversion on August 15 covered 34 source files and 24 examples, with call sites and test fixtures following.</p>
+      <p>The project also had to keep track of information the machine could ignore. A comment after the final statement in a block belonged somewhere when that block was printed again. Work on the parser preserved those endings and comments between branches. A useful translation had to leave the explanation beside the code it explained.</p>
+      <h2 id="reading">Words, symbols and the person reviewing a change</h2>
+      <p>The language still made some distinctions with symbols. One August addition let an author ask the destination to determine a conversion. Here are four operations that appear in the later language.</p>
+      <dl class="history-terms">
+        <dt>←</dt><dd>Assign a value to a binding.</dd>
+        <dt>↤</dt><dd>Convert the value to the destination type and assign it.</dd>
+        <dt>⇇</dt><dd>For a tensor, write into the existing storage.</dd>
+        <dt>⇥</dt><dd>Declare a second channel for failure.</dd>
+      </dl>
+      <p>The choice is a tradeoff. A reader can spot a change of operation in a short diff, provided they recognize the symbols. A person entering the program by hand needs a way to type them. Try <code>faber explain '↤'</code> with an installed compiler. The <a href="/examples/la/">Latin</a>, <a href="/examples/th-TH/">Thai</a> and <a href="/examples/">English</a> showcases also translate names and prose by hand. Automatic vocabulary conversion alone cannot know what an author meant by a variable name.</p>
+      <h2 id="devices">A second kind of translation</h2>
+      <p>On August 2 the project also reopened the Metal work paused in July. Host tests ran generated computations on an Apple M5 Max and an NVIDIA RTX 5070. Later in the month the backends learned to multiply matrices containing compressed weights. They could unpack a small block where the calculation took place, avoiding an expanded copy of the entire matrix.</p>
+      <p>A real GPU had produced a checked result. But a dedicated host still prepared the work. In September, an investigation into a program that appeared to be running on the CPU would expose just how much that host had been doing.</p>
+      <p id="numbers">Continue with <a href="/history/reset/#numbers">September’s arithmetic decisions</a> or follow the <a id="representations" href="/history/december/#representations">five representations of a program</a>.</p>
+    </article>
+  </div>
+
   <nav class="history-index" aria-label="History chapters">
-    <a href="/history/latin/"><span>01</span>Latin origins</a>
-    <a href="/history/rewrite/"><span>02</span>The rewrite</a>
-    <a href="/history/language/" aria-current="page"><span>03</span>Language design</a>
-    <a href="/history/factory/"><span>04</span>The factory</a>
-    <a href="/history/gpu/"><span>05</span>GPU scaling</a>
-    <a href="/history/spaces/"><span>06</span>Search spaces</a>
+    <a href="/history/latin/"><span>Dec 2025</span>Latin verbs</a>
+    <a href="/history/rewrite/"><span>Jan 2026</span>Six compilers</a>
+    <a href="/history/correctness/"><span>Feb</span>Rust output</a>
+    <a href="/history/round-trips/"><span>Mar–Apr</span>Go and packages</a>
+    <a href="/history/tools/"><span>May</span>The CLI</a>
+    <a href="/history/tensors/"><span>Jun</span>Tensors</a>
+    <a href="/history/readers/"><span>Jul</span>New readers</a>
+    <a href="/history/language/" aria-current="page"><span>Aug</span>English by default</a>
+    <a href="/history/reset/"><span>Sep</span>The GPU reset</a>
+    <a href="/history/execution/"><span>Oct</span>Real workloads</a>
+    <a href="/history/factory/"><span>Nov</span>The factory</a>
+    <a href="/history/december/"><span>Dec 2026</span>Experiments</a>
   </nav>
 
-  <article class="history-text">
-  <h2 id="two-translations">Two directions of translation</h2>
-  <p>The first compiler had to translate <i lang="la">redde</i> into the target language’s way of returning a value. Supporting a second human language raised the opposite question. How could two people write different words and still give the compiler the same instruction?</p>
-  <p>July’s first English proposal was a table of aliases for Latin keywords. Within days, the work had widened to reader locales, with a Thai package as an early test. A locale supplies spellings for language constructs. The parser resolves those spellings to shared identities, so the later stages work with the same program. Diagnostic codes likewise give an error a stable identity across translations.</p>
-  <p>There is a deliberate limit. A source file selects one vocabulary. An English file cannot silently fall back to a Latin keyword when a spelling is missing. A conversion can translate the compiler’s vocabulary, but the meaning of a programmer’s own variable names and comments belongs to the programmer. The <a href="/examples/">localized showcase</a> also translates those human choices by hand.</p>
-  <p>English became the default on August 6, when the example corpus switched over. The standard library still had its Latin sources. The next conversion, on August 15, covered 34 library files and 24 examples. The change took more than flipping a setting.</p>
-  <h2 id="reading">What a reviewer can see</h2>
-  <p>The December thesis favored writing words where punctuation obscured meaning. By May, Faber had also committed to distinct mathematical symbols for operations that looked too similar in conventional source. A review might turn on the difference between changing a binding and writing into the storage that another part of the program already holds.</p>
-  <dl class="history-terms">
-    <dt>←</dt><dd>Assign a value to a binding.</dd>
-    <dt>↤</dt><dd>Convert the value to the destination type and assign it.</dd>
-    <dt>⇇</dt><dd>For a tensor, write into the existing storage.</dd>
-    <dt>⇥</dt><dd>Declare a second channel for failure.</dd>
-  </dl>
-  <p>These distinctions cost something. A reader has to learn the symbols, an editor has to render them and a person typing by hand has to enter them. The CLI accepts a symbol as a lookup key. Try <code>faber explain '⇇'</code>.</p>
-  <h2 id="numbers">When should 300 become 44?</h2>
-  <p>Take two unsigned eight-bit integers, both 150. A wrapping eight-bit destination stores their sum as 44. A saturating one stores 255. A wider unsigned destination can store 300. A trapping eight-bit destination rejects the out-of-range result.</p>
-  <p>Now calculate the average. Wrapping the sum first would give 22. Faber keeps the integer intermediate wide enough for the expression, so the division yields 150 before any storage policy applies. The type of the destination explains where the loss of information can occur. On devices, a compiler may have to reject an operation outside the supported arithmetic range. <a href="/papers/07-destination-owned-numerics/">Paper 07</a> examines those limits.</p>
-  <h2 id="representations">What the compiler had to preserve</h2>
-  <p>By Faber 1.45, the compiler could describe a program in five intermediate representations. Each answers a different question. The native CPU and kernel paths diverge after MIR.</p>
-  <dl class="history-terms">
-    <dt>HIR</dt><dd>Which definition does a name refer to, and what type does this expression have?</dd>
-    <dt>AIR</dt><dd>How can a pure computation be transformed, for example to compute a derivative?</dd>
-    <dt>MIR</dt><dd>Which blocks execute, where does control branch and how do values move?</dd>
-    <dt>LIR</dt><dd>Which low-level operations implement the native CPU program, and which checks can proven ranges eliminate?</dd>
-    <dt>KIR</dt><dd>Which operations run in a kernel, and how do parallel workers access their data?</dd>
-  </dl>
-  <p>In July, generating GPU code was a milestone. In October, <code>faber run</code> gained in-process CPU and Metal kernel execution. Version 1.17 added CPU worker threads and 1.18 made Cranelift the default for in-memory compilation. The distinction between producing code and running it would soon matter on a grid spanning several GPUs.</p>
-  <p>See the <a href="/language/">language overview</a>, <a href="/papers/05-four-purpose-built-irs/">compiler architecture paper</a> and <a href="/releases/">dated release notes</a>.</p>
-  </article>
-
   <nav class="history-moves" aria-label="Continue reading">
-    <a href="/history/#language">← Back to the timeline</a>
-    <a href="/history/factory/">Next · The factory →</a>
+    <a href="/history/readers/">← New readers</a>
+    <a href="/history/#language">Back to the timeline</a>
+    <a href="/history/reset/">Next · The GPU reset →</a>
   </nav>
 </main>
 

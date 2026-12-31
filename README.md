@@ -9,7 +9,7 @@ Static website and brand asset pack for the [Faber programming language](https:/
   - `site/compute/index.html` — Compute & GPU scaling
   - `site/papers/index.html` — Categorized technical papers catalog, per-paper landing pages (`site/papers/<slug>/`) & demo repos
   - `site/for-agents/index.html` — Why coding agents use Faber (human-facing engineering brief)
-  - `site/history/index.html` — First-year timeline with six chapters under `site/history/`
+  - `site/history/index.html` — First-year timeline with twelve periods and two December case studies under `site/history/`
   - `site/language/index.html` — Language craft, 13 sealed reader locales & host interop
   - `site/playground/index.html` — Browser WASM playground (ready for `faber_wasm.wasm`)
   - `site/start/index.html` — Install, 60-second run & binary documentation commands
