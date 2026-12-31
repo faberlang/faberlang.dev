@@ -3507,11 +3507,11 @@ These published paths were listed by the earlier catalog; current terms are list
 
 ## Repositories & Community
 
-- https://github.com/faberlang/faber — the dual-licensed public tree (MIT OR Apache-2.0): compiler, Cranelift JIT/AOT runtime, standard library, grammar, device runtime, GPU backends, and first-party emitters
+- https://github.com/faberlang/faber — the dual-licensed (`MIT OR Apache-2.0`) source for the compiler, Cranelift JIT/AOT runtime, standard library, grammar, device runtime, GPU backends, and first-party emitters
 - https://github.com/faberlang/releases — tagged CLI release assets
 - https://github.com/faberlang/proof — real-world benchmarks, simulations, inference/training workloads, papers
 - https://github.com/faberlang/demos — reproducible GPU hardware showcases (1× and 8× NVIDIA B300)
-- https://github.com/faberlang/faber-emit — archived standalone emitter repository; first-party emitters live in the Faber tree
+- https://github.com/faberlang/faber/tree/main/emitters — first-party emitters under `faberlang/faber/emitters/` (supersedes the archived `faberlang/faber-emit` repository)
 - https://github.com/faberlang/tree-sitter-faber — Tree-sitter grammar and editor syntax highlighting
 - https://github.com/faberlang/triga — graphics / geometry
 - https://github.com/faberlang/tela — UI and views
