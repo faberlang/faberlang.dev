@@ -7,7 +7,7 @@ description: "Search embedded corpus examples with faber corpus search and look 
 
 ## Use this skill when
 
-- you need verified, runnable examples for a construct or diagnostic
+- you need corpus examples for a construct or diagnostic
 - you need the catalog entry or reference page for a keyword, glyph, or type
 - you want to inspect live standard-library signatures
 
@@ -15,7 +15,8 @@ description: "Search embedded corpus examples with faber corpus search and look 
 
 Start with the embedded CLI skills (`faber skill list`, `faber skill read faber`)
 or the web writing guide at https://faberlang.org/agents/index.md. Use the
-corpus and keyword catalog after that, as verified lookup references.
+corpus and keyword catalog after that as lookup references. Check examples
+with the installed compiler; diagnostic entries can be expected failures.
 
 ## CLI lookup (preferred)
 
@@ -24,7 +25,7 @@ The installed `faber` binary embeds the corpus, skills, and Norma docs:
 ```bash
 faber corpus search <words>          # search examples and diagnostics (--diagnostic E0877, --locale en)
 faber corpus list --category <cat>   # list embedded corpus examples (--json, --term, --reject)
-faber corpus show <id>               # render a verified example in your reader locale
+faber corpus show <id>               # render an entry in your reader locale
 faber explain <term|type|glyph|code> # reference entry for one term or diagnostic
 faber doc norma                      # list Norma stdlib modules (`faber doc norma:<module>`)
 ```
@@ -43,7 +44,7 @@ faber doc norma                      # list Norma stdlib modules (`faber doc nor
 1. Read https://faberlang.org/llms-full.txt.
 2. Use the English reader spelling the catalog entry names.
 3. Open the page URL in that entry.
-4. Each term page carries its verified source program. Real-world benchmarks,
+4. Check the term page's example against your installed compiler. Real-world benchmarks,
    simulations, and end-to-end workloads live in the public `Proof` and `Demos`
    repositories.
 

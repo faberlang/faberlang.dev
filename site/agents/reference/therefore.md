@@ -21,24 +21,24 @@ code below it.
 
 ## Recommended Patterns
 
-  - Clamp or reject early with
-        `if x ≺ 0 then return 0`, then fall through to the main path.
-  - Return a found item from a loop with
-        `if item ≡ target then return item`.
-  - Use `∴ expr` where the whole body is one returned value, for
-        example an anonymous function `(int x) → int ∴ x * 2`.
+- Clamp or reject early with
+  `if x ≺ 0 then return 0`, then fall through to the main path.
+- Return a found item from a loop with
+  `if item ≡ target then return item`.
+- Use `∴ expr` where the whole body is one returned value, for
+  example an anonymous function `fn (signed x) → signed ∴ x * 2`.
 
 ## Common Mistakes
 
-  - **Expecting `then` to take two statements:** only the
-        first statement belongs to the head. In
-        `if c then a ↑ b ↑` the second step runs unconditionally, with no
-        diagnostic; use a block.
-  - **Writing the ASCII arrow (`E0327`):**
-        `fn f(int a) -> int { ... }` has no body; the return type
-        uses `→`.
-  - **Reaching for `c ? a : b` (`E0383`):** the value
-        form is `when c then a else b`, not a statement body.
+- **Expecting `then` to take two statements:** only the
+  first statement belongs to the head. In
+  `if c then a ↑ b ↑` the second step runs unconditionally, with no
+  diagnostic; use a block.
+- **Writing the ASCII arrow (`E0327`):**
+  `fn f(signed a) -> signed { ... }` has no body; the return type
+  uses `→`.
+- **Reaching for `c ? a : b` (`E0383`):** the value
+  form is `when c then a else b`, not a statement body.
 
 ## Grammar
 
@@ -52,7 +52,7 @@ statement_body ::= block_stmt | ergo_joint statement | '∴' expression
 ```fab
 import from "norma:console"
 
-fn clamp(int x) → int {
+fn clamp(signed x) → signed {
     if x ≺ 0 then return 0
 
     if x ≻ 100 then return 100
@@ -60,7 +60,7 @@ fn clamp(int x) → int {
     return x
 }
 
-fn inveni(list<int> res, int quaesitum) → int ∪ none {
+fn inveni(list<signed> res, signed quaesitum) → signed ∪ none {
     for from res let item {
         if item ≡ quaesitum then return item
     }

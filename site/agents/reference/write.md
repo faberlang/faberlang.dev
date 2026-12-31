@@ -18,34 +18,30 @@ Writing to standard output appends text to an append-only stream.
 compatibility syntax and reports `W0064`. The replacement formats the
 value in the file and appends it to the output sink with the into operator, and
 the template decides the line ending:
-
-```text
-
-  `console.out ⇇ "§\ n"(x)`
-   appends  show(x) ++ `"\ n"`.
-
+``` math
+\texttt{console.out ⇇ "§\textbackslash n"(x)}
+  \quad\text{appends}\quad \mathrm{show}(x) \mathbin{+\!\!+} \texttt{"\textbackslash n"}.
 ```
-
 The exemplum writes one line per statement: a literal, a variable, labelled
 values, an arithmetic expression and two values in one template.
 
 ## Recommended Patterns
 
-  - End a line by putting `\ n` in the template, and
-        omit it to build a line in several writes.
-  - Put several values in one template,
-        `"coordinata: § §"(x, y)`, instead of several statements.
-  - Pass an expression as an argument, `"summa: §"(x + y)`; the
-        hole renders any value.
+- End a line by putting `\n` in the template, and
+  omit it to build a line in several writes.
+- Put several values in one template,
+  `"coordinata: § §"(x, y)`, instead of several statements.
+- Pass an expression as an argument, `"summa: §"(x + y)`; the
+  hole renders any value.
 
 ## Common Mistakes
 
-  - **Appending a bare value (`E1058`):**
-        `console.out ⇇ x` is refused for a non-string; format it first.
-  - **Counting holes wrong (`E0756`):**
-        `"§ §"(x)` has two holes and one argument.
-  - **Expecting a newline for free:** the sink writes exactly the
-        string it receives.
+- **Appending a bare value (`E1058`):**
+  `console.out ⇇ x` is refused for a non-string; format it first.
+- **Counting holes wrong (`E0756`):**
+  `"§ §"(x)` has two holes and one argument.
+- **Expecting a newline for free:** the sink writes exactly the
+  string it receives.
 
 ## Grammar
 
@@ -64,12 +60,12 @@ main {
     let string nomen ← "Marcus"
     console.out ⇇ "§\n"(nomen)
 
-    let int aetas ← 30
+    let signed aetas ← 30
     console.out ⇇ "§\n"("nomen: §"(nomen))
     console.out ⇇ "§\n"("aetas: §"(aetas))
 
-    let int x ← 10
-    let int y ← 20
+    let signed x ← 10
+    let signed y ← 20
     console.out ⇇ "§\n"("summa: §"(x + y))
 
     console.out ⇇ "§\n"("coordinata: § §"(x, y))

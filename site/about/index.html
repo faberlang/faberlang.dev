@@ -172,7 +172,7 @@
           <tr>
             <td><strong>Core compiler, IRs &amp; native runtime</strong></td>
             <td class="td-mono"><a href="https://github.com/faberlang/faber">faberlang/faber</a></td>
-            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 14 locale packs, 60 Norma stdlib modules, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR/LIR lowering, built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code>, EBNF grammar, corpus, device runtime, GPU backends, and first-party emitters.</td>
+            <td class="td-muted">Open source (<code>MIT OR Apache-2.0</code>): frontend, typechecker, static-fact analyzer, all 14 locale packs, Norma stdlib modules, Cranelift JIT/AOT runtime, compile-time AIR autodiff, KIR/LIR lowering, built-in <code>faber lsp</code> &amp; <code>faber mcp serve</code>, EBNF grammar, corpus, device runtime, GPU backends, and first-party emitters.</td>
           </tr>
           <tr>
             <td><strong>Libraries, papers &amp; demos</strong></td>
@@ -231,7 +231,7 @@
           <tr>
             <td><strong>Language, 14 locales &amp; Norma stdlib</strong></td>
             <td><span class="badge badge-living">Active 1.x</span></td>
-            <td class="td-muted">Formal EBNF grammar, 14 bundled reader locales, 60 <code>norma:*</code> modules, and embedded reference corpus (Paper 01/11 benchmarks pinned to <code>faber 1.33.0</code>).</td>
+            <td class="td-muted">Formal EBNF grammar, 14 bundled reader locales, <code>norma:*</code> modules, and embedded reference corpus (Paper 01/11 benchmarks pinned to <code>faber 1.33.0</code>).</td>
           </tr>
           <tr>
             <td><strong>Single-node CPU, Metal &amp; 8× CUDA PTX</strong></td>
@@ -240,8 +240,8 @@
           </tr>
           <tr>
             <td><strong>Scoped arena reclamation (daemons)</strong></td>
-            <td><span class="badge badge-soon">Planned</span></td>
-            <td class="td-muted">Cranelift currently uses a process root arena plus selective host tensor recycling (<a href="/papers/09-values-arenas-conversations/">Paper 09</a>); child arena scopes for long-lived daemons are not yet shipped.</td>
+            <td><span class="badge badge-living">Active 1.x</span></td>
+            <td class="td-muted">The <code>arena</code> function modifier runs a call in a pooled child arena, reclaims scratch storage on exit, and promotes its exit value to the caller's arena (<a href="/papers/09-values-arenas-conversations/">Paper 09</a>).</td>
           </tr>
           <tr>
             <td><strong>Editor tooling, LSP &amp; MCP</strong></td>

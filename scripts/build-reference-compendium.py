@@ -219,7 +219,7 @@ _EM_STAR_RE = re.compile(r"\*(?=[^\s*])(.+?)(?<=[^\s*])\*", re.S)
 _EM_UNDER_RE = re.compile(r"(?<![A-Za-z0-9])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![A-Za-z0-9])", re.S)
 
 
-def inline_to_tex(md: str, prev: str = " ") -> str:
+def inline_to_tex(md: str, prev: str = " ", *, table_cell: bool = False) -> str:
     """Convert one run of inline Markdown (code, math, emphasis, links)."""
     out: list[str] = []
     plain: list[str] = []
@@ -251,7 +251,11 @@ def inline_to_tex(md: str, prev: str = " ") -> str:
                 if len(body) > 2 and body[0] == " " and body[-1] == " " and body.strip():
                     body = body[1:-1]
                 flush()
-                out.append(r"\texttt{" + escape_code(body) + "}")
+                code = escape_code(body)
+                if table_cell:
+                    # Break qualified method calls at member boundaries, never inside a number.
+                    code = re.sub(r"\.(?=[A-Za-z_])", r".\\allowbreak{}", code)
+                out.append(r"\texttt{" + code + "}")
                 prev = "x"
         elif ch == "$":
             match = _DISPLAY_MATH_RE.match(md, i) if md.startswith("$$", i) else None
@@ -410,7 +414,7 @@ def table_to_tex(rows: list[list[str]]) -> str:
     lines.append(" & ".join(header) + r" \\")
     lines.append("\\midrule\n\\endhead")
     for row in rows[1:]:
-        lines.append(" & ".join(inline_to_tex(cell) for cell in row) + r" \\")
+        lines.append(" & ".join(inline_to_tex(cell, table_cell=True) for cell in row) + r" \\")
     lines.append("\\bottomrule\n\\end{longtable}\n")
     return "\n".join(lines)
 
@@ -704,7 +708,9 @@ def entry_to_tex(entry: dict, index: Index) -> str:
     rules = entry.get("grammar_rules", [])
     if rules:
         out.append("\\entryfield{Grammar}\n" + grammar_block(rules, index.grammar_ids))
-    if entry.get("explain_latex"):
+    if entry.get("usage_md"):
+        out.append("\\entryfield{Explanation}\n" + markdown_to_tex(entry["usage_md"]).strip() + "\n")
+    elif entry.get("explain_latex"):
         out.append("\\entryfield{Explanation}\n" + demote_explain(entry["explain_latex"]).strip() + "\n")
     if entry.get("body"):
         out.append("\\entryfield{Example}\n" + example_to_tex(entry["body"]))
@@ -935,12 +941,12 @@ FRONTMATTER = r"""
 
 \chapter*{Colophon}
 \thispagestyle{plain}
-This book is generated, not edited. Part~I stitches the chapters embedded in the
-\texttt{faber} binary (\texttt{faber skill read}). Parts~II and~III come from
-\texttt{faber explain --export}: the constructs, their corpus-authored
-explanations and examples, and every production of the reader grammar for the
-\texttt{@@LOCALE@@} locale. Faber @@VERSION@@ produced all of it on @@DATE@@;
-rebuild the book with a newer binary to refresh every part.
+This edition uses the chapters distributed with Faber @@VERSION@@
+(\texttt{faber skill read}) and its exported construct registry and grammar
+(\texttt{faber explain --export}, locale \texttt{@@LOCALE@@}). The website
+supplies release-specific corrections to descriptions, signatures and examples.
+Examples of compiler diagnostics identify the expected warning or rejection.
+The book was typeset on @@DATE@@.
 
 The text is set in Libertinus Serif; code and Faber glyphs are set in JuliaMono.
 The PDF is compiled with XeTeX through Tectonic.
@@ -1060,9 +1066,13 @@ def main(argv: list[str] | None = None) -> int:
     global MONO_COVERAGE
     MONO_COVERAGE = read_font_coverage(Path(font_dir) / "JuliaMono-Regular.ttf")
 
+    from reference_edits import apply_reference_edits, edit_chapter
+
     version = parse_version(run_faber(args.faber, "--version"))
     export = json.loads(run_faber(args.faber, "explain", "--export"))
-    chapters = [read_chapter(args.faber, skill, filename) for skill, filename in CHAPTER_SPECS]
+    apply_reference_edits(export)
+    chapters = [edit_chapter(version, skill, filename, read_chapter(args.faber, skill, filename))
+                for skill, filename in CHAPTER_SPECS]
     tex = build_document(version, export.get("locale", "en"), generation_date(), font_dir, chapters, export)
 
     out = Path(args.out)

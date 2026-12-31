@@ -24,12 +24,12 @@ faber skill read faber-packages
 faber skill read faber-errors
 faber skill read faber-norma
 faber skill read faber-kernels
-faber skill read canonical-faber
 ```
 
 Use `faber doc norma` (`faber doc norma:<module>`) for live standard-library
 APIs, `faber explain <term|type|glyph|code>` for syntax and diagnostics, and
-`faber corpus search <words>` for verified runnable examples.
+`faber corpus search <words>` for examples (including expected failures when
+requested). Check an example with the installed compiler before relying on it.
 
 On the web, fetch https://faberlang.org/agents/index.md and follow only the
 links that page names. Those pages are the writing guide. The programs there
@@ -43,19 +43,19 @@ a sealed rendering of that core. One source file uses one pack.
 
 | Signal | Rule |
 |---|---|
-| Type-first | `string name`, `int n` |
-| Functions | `fn name(int a) → int` |
+| Type-first | `string name`, `signed n` |
+| Functions | `fn name(signed a) → signed` |
 | Bind / convert-assign / write-into | `←`, `↤`, `⇇` |
 | Equality | `≡` (and `≢`) |
 | Return / error channel | `→` / `⇥` (inline fallback `⊥`) |
-| Nullable | `int ∪ none`, missing value `null`, coalescing `coalesce` |
+| Nullable | `signed ∪ none`, missing value `null`, coalescing `coalesce` |
 | Comments | `#` (own line or end-of-line) |
 | Console I/O | `import from "norma:console"` + `console.print(...)` or `console.out ⇇ "§\n"(...)` |
 
 ## Do not write
 
 - `name: T`
-- `int?`
+- `signed?`
 - `//`
 - Deprecated `print x` (`W0064`) or retired bare imports `import from "norma:text" text` (`W0059`)
 

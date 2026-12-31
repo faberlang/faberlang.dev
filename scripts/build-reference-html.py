@@ -1298,7 +1298,7 @@ def render_landing_page(
     <h1>The Faber Language Reference.</h1>
     <p class="doc-lede">
       The complete language guide, construct-by-construct specification, and formal EBNF grammar —
-      generated directly from the <code>faber {h(version)}</code> binary with compiler-verified examples.
+      based on <code>faber {h(version)}</code> with site corrections and examples of both valid and rejected programs.
       Read the typeset book as a PDF or browse every chapter, construct, and grammar production inline below.
     </p>
     <div class="ref-pdf-card">
@@ -1487,12 +1487,14 @@ def render_entry_page(
             + "\n</section>"
         )
 
-    if entry.get("explain_latex"):
+    if entry.get("usage_md") or entry.get("explain_latex"):
+        explanation = (markdown_to_html(entry["usage_md"]) if entry.get("usage_md")
+                       else latex_explain_to_html(entry["explain_latex"]))
         sections.append(
             '<section class="sec ref-entry-sec">\n'
             '  <h2 class="sec-h">Explanation</h2>\n'
             '  <div class="ref-article">\n'
-            + latex_explain_to_html(entry["explain_latex"])
+            + explanation
             + "\n  </div>\n</section>"
         )
 
@@ -1917,10 +1919,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sitemap", default=None, help="optional sitemap.xml path to append generated URLs into")
     args = parser.parse_args(argv)
 
+    from reference_edits import apply_reference_edits, edit_chapter
+
     version = parse_version(run_faber(args.faber, "--version"))
     export = json.loads(run_faber(args.faber, "explain", "--export"))
+    apply_reference_edits(export)
     chapters_raw = [
-        (slug, fallback_title, read_chapter(args.faber, skill, filename))
+        (slug, fallback_title, edit_chapter(version, skill, filename, read_chapter(args.faber, skill, filename)))
         for skill, filename, slug, fallback_title in CHAPTER_SPECS
     ]
 

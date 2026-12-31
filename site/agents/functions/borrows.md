@@ -6,13 +6,13 @@ independent deep duplicate. Calls repeat `mut`, `own`, and `copy` (omitting a
 required marker is `E1550`). Do not write the marker after the type.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn measure(ref string label) → int {
+fn measure(ref string label) → signed {
     return label.length()
 }
 
-fn double_in_place(mut int value) → void {
+fn double_in_place(mut signed value) → void {
     value ← value * 2
 }
 
@@ -20,19 +20,19 @@ fn consume(own string buffer) → string {
     return buffer
 }
 
-fn append_clone(copy list<int> items, int extra) → list<int> {
-    mut list<int> out ← items
+fn append_clone(copy list<signed> items, signed extra) → list<signed> {
+    mut list<signed> out ← items
     out.append(extra)
     return out
 }
 
 main {
     console.print("§"(measure("hi")))
-    mut int n ← 3
+    mut signed n ← 3
     double_in_place(mut n)
     console.print("§"(n))
     console.print(consume(own "buf"))
-    let list<int> base ← [1, 2]
+    let list<signed> base ← [1, 2]
     console.print("§"(append_clone(copy base, 3)))
 }
 ```
@@ -61,16 +61,16 @@ down), and storing a `let` or `ref` aliasing container or `class` into a `mut`
 cell without `copy` or `own` is `E1662`:
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn replace_copy(list<int> xs) → list<int> {
-    mut list<int> ys ← copy xs
+fn replace_copy(list<signed> xs) → list<signed> {
+    mut list<signed> ys ← copy xs
     ys ← [9]
     return ys
 }
 
 main {
-    let list<int> a ← [1, 2]
+    let list<signed> a ← [1, 2]
     console.print("§"(replace_copy(a)))
 }
 ```
@@ -80,7 +80,7 @@ main {
 Share such a value without `copy`, or transfer it with `own`:
 
 ```faber locale=en outcome=rejects
-import from "norma:console"
+import from "faber:console"
 
 class Envelope {
     mut channel payload

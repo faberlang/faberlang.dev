@@ -13,30 +13,30 @@ all
 ## Model
 
 `all` is a universal quantifier. On a `match` it demands
-∀ v ∈ V: the arms must list every variant V_i of the union
-U = V_1 ⊔ … ⊔ V_n and may not fall back on a catch-all, so the
+$`\forall v \in V`$: the arms must list every variant $`V_i`$ of the union
+$`U = V_1 \sqcup \dots \sqcup V_n`$ and may not fall back on a catch-all, so the
 analysis is closed-world by construction. On a test hook, as in `setup all { ... }`, the same word widens
-the hook's reach: it also applies to every nested suite.
+the hook’s reach: it also applies to every nested suite.
 This exemplum uses the `match` form, with one arm for each variant of
 `Condicio`.
 
 ## Recommended Patterns
 
-  - Write `match all` over a union whose variants should stay in
-        step with the code, so adding a variant breaks every such match until
-        it is handled.
-  - Put shared preparation in the outer suite as `setup all` when
-        nested suites need it too; a plain `setup` serves only the
-        suite's own cases.
+- Write `match all` over a union whose variants should stay in
+  step with the code, so adding a variant breaks every such match until
+  it is handled.
+- Put shared preparation in the outer suite as `setup all` when
+  nested suites need it too; a plain `setup` serves only the
+  suite’s own cases.
 
 ## Common Mistakes
 
-  - **Adding a `default` arm (`E1524`):**
-        `all` forbids catch-all arms; list every variant instead.
-  - **Leaving a variant out (`E1517`):** the match is
-        non-exhaustive and the error names the missing variant.
-  - **Expecting `setup all` to run once:** it runs before
-        every case that it covers, not once per suite.
+- **Adding a `default` arm (`E1524`):**
+  `all` forbids catch-all arms; list every variant instead.
+- **Leaving a variant out (`E1517`):** the match is
+  non-exhaustive and the error names the missing variant.
+- **Expecting `setup all` to run once:** it runs before
+  every case that it covers, not once per suite.
 
 ## Grammar
 

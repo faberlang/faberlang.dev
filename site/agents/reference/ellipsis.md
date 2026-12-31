@@ -10,44 +10,11 @@ Half-open and inclusive range endpoints in `for` `range` and ∈.
 <expression> ‥ <expression> | <expression> … <expression>
 ```
 
-## Model
+## Usage
 
-The two glyphs write an interval of integers between two bounds:
+The lower endpoint comes first. A half-open range `a ‥ b` excludes `b`, while `a … b` includes it. In a loop with equal bounds, the half-open form makes no visits and the inclusive form makes one. Inverted bounds give an empty forward loop. Constructing a stored range with inverted bounds can trap.
 
-```text
-
-  `a ‥ b` = {  a, a+1, …, b-1  },   
-  `a … b` = {  a, a+1, …, b  }.
-
-```
-
-So `‥` is half open, b - a members, and `…` is closed,
-b - a + 1 members. Half-open ranges are the better default for lengths and
-positions because neighbours meet without overlap: `0 ‥ 5` then
-`5 ‥ 10`. In a loop head either glyph may run downward, so
-`for range 5 ‥ 2` visits 5, 4, 3. A *stored* `range<int>`
-must ascend: building one with its start above its end ends the run with
-`interval bounds must be monotonic`.
-
-## Recommended Patterns
-
-  - Use `‥` for counts and offsets, so a length is
-        `b - a`, and `…` when the last value is part of the
-        answer.
-  - Keep a range as a value, `let range<int> r ← 0 ‥ 5`, and ask it
-        `r.length()` or test `x ∈ r`.
-  - For a zero-start ascending loop prefer `for exclusive n` or
-        `for inclusive n`.
-
-## Common Mistakes
-
-  - **Mixing up the two glyphs:** `0 ‥ 5` has five members and
-        `0 … 5` has six; the off-by-one is the usual range bug.
-  - **Using ASCII dots (`E0141`):** `0 .. 5`,
-        `0 ... 5` and `0 ..< 5` lex as member access and fail;
-        there is no ASCII spelling.
-  - **Chaining or leaving a side open (`E0397`):**
-        `0 ‥ 5 ‥ 8` and `0 ‥` are not ranges.
+The step is a positive magnitude. To traverse in descending order, write `for reverse 0 … 10 step 4 let i { … }`. The resulting values are 10, 6 and 2. A stored stepped range carries its step in its type, as in `let range<signed, 2> r ← 0 ‥ 9 step 2`.
 
 ## Grammar
 
@@ -64,14 +31,14 @@ range_glyph ::= '‥' | '…'
 import from "norma:console"
 
 main {
-    mut int exclusivus ← 0
+    mut signed exclusivus ← 0
 
     for range 0 ‥ 5 {
         exclusivus ↑
     }
 
     console.out ⇇ "§\n"(exclusivus)
-    mut int inclusivus ← 0
+    mut signed inclusivus ← 0
 
     for range 0 … 5 {
         inclusivus ↑
@@ -81,6 +48,6 @@ main {
 }
 ```
 
-See also: [`‥`](range-operator.md), [`…`](ellipsis.md), [`exclusive`](exclusive.md), [`inclusive`](inclusive.md), [`∈`](element-of.md).
+See also: [`‥`](range-operator.md), [`exclusive`](exclusive.md), [`inclusive`](inclusive.md), [`∈`](element-of.md).
 
 Fetch list: https://faberlang.org/agents/index.md

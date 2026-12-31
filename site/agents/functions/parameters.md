@@ -3,9 +3,9 @@
 Each parameter is a type, then a name. The return type follows `→`.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn divide(int a, int b) → int ∪ none {
+fn divide(signed a, signed b) → signed ∪ none {
     if b ≡ 0 then return null
     return a / b
 }
@@ -20,19 +20,20 @@ main {
 }
 ```
 
-Parameter defaults use `coalesce` (or `⁇`, e.g. `int step coalesce 1`, or
-`string ∪ none tag coalesce null` for an omittable nullable parameter;
-`optional` is retired with `E1889`); `=` or `←` in a parameter list is `E0152`.
+Parameter defaults use `coalesce`, e.g. `signed step coalesce 1` or
+`string ∪ none tag coalesce null` for an omittable nullable parameter. The
+`⁇` expression operator is not accepted in this parameter position;
+`optional` is retired with `E1889`; `=` or `←` in a parameter list is `E0152`.
 Use `?` as the name hole for an intentionally unused parameter
-(`fn ignore(int ?) → void`).
+(`fn ignore(signed ?) → void`).
 
 Do not write:
 
-- `a: int`
-- `int?`
-- `int x = 3`
+- `a: signed`
+- `signed?`
+- `signed x = 3`
 
-A missing value is the type `int ∪ none`. The value itself is `null`.
+A missing value is the type `signed ∪ none`. The value itself is `null`.
 
 Parent: https://faberlang.org/agents/functions.md
 Next: https://faberlang.org/agents/functions/returns.md

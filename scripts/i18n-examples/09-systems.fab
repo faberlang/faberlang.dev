@@ -36,8 +36,7 @@ main {
 
     # 7-byte big-endian frame: magic 0xFA01, flags 0x0000000F, priority 100 (+ 200 → 255).
     let list<b8> wire ← [0xFA, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x64]
-    let channel<list<b8>, string> ch ← call '@demo/frame:inspect' (wire)
-    let string summary ← ch ↦ string
+    let string summary ← call '@demo/frame:inspect' (wire)
 
     let list<b8> sha ← crypto.digest<via sha256>(wire) ⊥ []
     console.out ⇇ "§ · page0=§ · sha256=§B\n"(summary, first_word ≡ 0x00000000, sha.length())

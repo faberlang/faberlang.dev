@@ -13,7 +13,7 @@ class <name> [<type-params>] <block>
 ## Model
 
 A `class` is a product type with named fields,
-C = ∏_i (f_i : T_i), together with the methods that act on it. A value is
+$`C = \prod_i (f_i : T_i)`$, together with the methods that act on it. A value is
 built once by a construction literal that supplies each field, and a field with
 a default (`=` followed by a compile-time value) may be left out. Every
 field states how it can change: `let` is set at construction,
@@ -22,27 +22,27 @@ the type.
 
 ## Recommended Patterns
 
-  - Write a modifier on every field, `mut int x`, and give defaults
-        with `=`: `mut int aetas = 0`.
-  - Construct by naming the class and its fields:
-        `Persona { nomen ← "Marcus" }`, then override defaults only
-        where needed.
-  - Prefer `let` fields for values that are fixed at construction,
-        and `mut` only for state that changes.
+- Write a modifier on every field, `mut signed x`, and give defaults
+  with `=`: `mut signed aetas = 0`.
+- Construct by naming the class and its fields:
+  `Persona { nomen ← "Marcus" }`, then override defaults only
+  where needed.
+- Prefer `let` fields for values that are fixed at construction,
+  and `mut` only for state that changes.
 
 ## Common Mistakes
 
-  - **A field without a modifier, or a removed one
-        (`E0295` / `E0320`):** a bare `int x` and
-        `static int y` are both refused.
-  - **A construction that does not match the fields
-        (`E0536` / `E0546`):** leaving out a required field, or
-        naming one the class does not have.
-  - **Using `←` for a default (`E1868`):** a field
-        default uses `=`.
-  - **Constructing like another language (`E0397` /
-        `E0505`):** `P { x: 1 }` is a parse error and
-        `P()` is not a call; write `P { x ← 1 }`.
+- **A field without a modifier, or a removed one
+  (`E0295` / `E0320`):** a bare `signed x` and
+  `static signed y` are both refused.
+- **A construction that does not match the fields
+  (`E0536` / `E0546`):** leaving out a required field, or
+  naming one the class does not have.
+- **Using `←` for a default (`E1868`):** a field
+  default uses `=`.
+- **Constructing like another language (`E0397` /
+  `E0505`):** `P { x: 1 }` is a parse error and
+  `P()` is not a call; write `P { x ← 1 }`.
 
 ## Grammar
 
@@ -61,13 +61,13 @@ field_init ::= (field_key ('←' | '=') expression) | (field_key '↤' expressio
 import from "norma:console"
 
 class Punctum {
-    mut int x
-    mut int y
+    mut signed x
+    mut signed y
 }
 
 class Persona {
     mut string nomen
-    mut int aetas = 0
+    mut signed aetas = 0
     mut bool activus = true
 }
 

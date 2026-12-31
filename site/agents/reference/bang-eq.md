@@ -7,42 +7,12 @@ Equality and ordering comparisons returning `bool`.
 ## Syntax
 
 ```
-<expression> ≡ <expression> | <expression> ≢ <expression> | <expression> ≼ <expression> | <expression> ≽ <expression>
+<a> ≡ <b> | <a> ≢ <b>
 ```
 
-## Model
+## Usage
 
-`≡` is equality, an equivalence relation on one type: reflexive,
-symmetric and transitive. It requires identical types, so `1 ≡ 1.0`
-is refused; numbers of different types are compared with `≅`. Integer
-values compare exactly across widths and signedness (an `i64` -1 is
-not equal to the `u64` maximum). `≢` is its negation.
-
-`≺ ≻ ≼ ≽` are the strict and inclusive orders on an ordered type. They
-sit one tier above equality, so `a ≺ b ≡ c` reads as
-(a < b) = c. Orders are not chained: an interval is two comparisons joined
-by `and`. With IEEE floats every order comparison against `NaN`
-is false and `NaN ≢ NaN` is true.
-
-## Recommended Patterns
-
-  - Write an interval as `0 ≺ x and x ≺ 10`, or as
-        `x ∈ 0 ‥ 10`.
-  - Compare values of the same type with `≡`; cross the type
-        boundary on purpose with `≅`, or convert with `↦`.
-  - Test for the null value with `x ≡ null` and for a type with
-        `x ⊨ T`.
-
-## Common Mistakes
-
-  - **Writing `==`, `!=`, `<`, `>`,
-        `<=` or `>=` (`E0381`):** comparison is spelled
-        `≡ ≢ ≺ ≻ ≼ ≽`.
-  - **Chaining orders (`E1208`):**
-        `0 ≺ x ≺ 10` compares a Boolean with a number.
-  - **Comparing different types (`E0872`):** `1 ≡ 1.0`
-        needs `≅` or a conversion, and `T ∪ none` against
-        `T` needs a null test first.
+Use `≡` and `≢` for equality and inequality of comparable values. Integers of different widths can compare equal. A floating-point NaN compares unequal to itself. Use `x.nan()` to classify it. For tolerance-based comparisons use `≈` or an explicit tolerance with `approx`.
 
 ## Grammar
 
@@ -81,6 +51,6 @@ main {
 }
 ```
 
-See also: [`≢`](bang-eq.md), [`≼`](lt-eq.md), [`≽`](gt-eq.md), [`is`](is.md), [`assert`](assert.md).
+See also: [`≼`](lt-eq.md), [`≽`](gt-eq.md), [`is`](is.md), [`assert`](assert.md).
 
 Fetch list: https://faberlang.org/agents/index.md

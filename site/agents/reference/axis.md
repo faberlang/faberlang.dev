@@ -12,58 +12,54 @@ tensor.sum(axis dimension)
 
 ## Model
 
-A tensor of shape [R, C] is a rectangular array x_{rc}. Reducing along an
+A tensor of shape $`[R, C]`$ is a rectangular array $`x_{rc}`$. Reducing along an
 axis deletes that axis from the shape and folds the entries that agree on the
-other coordinate with one operation ⊕ (`sum`, `max` or
+other coordinate with one operation $`\bigoplus`$ (`sum`, `max` or
 `min`):
-
-```text
-
-  y_r = ⊕_{c} x_{rc} ∈ [R]   (`axis 1`),
-    
-  z_c = ⊕_{r} x_{rc} ∈ [C]   (`axis 0`).
-
+``` math
+y_r = \bigoplus_{c} x_{rc} \in [R] \quad (\texttt{axis 1}),
+  \qquad
+  z_c = \bigoplus_{r} x_{rc} \in [C] \quad (\texttt{axis 0}).
 ```
-
-For the 2 × 3 grid with rows (1, 2, 3) and (4, 5, 6) the row sums
-are (6, 15) and the column sums are (5, 7, 9). The axis fixes the result's
+For the $`2 \times 3`$ grid with rows $`(1, 2, 3)`$ and $`(4, 5, 6)`$ the row sums
+are $`(6, 15)`$ and the column sums are $`(5, 7, 9)`$. The axis fixes the result’s
 shape, so it must be a literal or constant known while compiling.
 
 `<size R, size C>` turns the two extents into parameters of the kernel.
 Each call binds them from the shape of its argument, and a name used twice is
-an equality constraint. One body therefore serves a 2 × 3 and a
-3 × 2 grid, and each instantiation sees fixed extents. `axis` is
+an equality constraint. One body therefore serves a $`2 \times 3`$ and a
+$`3 \times 2`$ grid, and each instantiation sees fixed extents. `axis` is
 also a marker word, like `mut`: a parameter declared `axis` is
 passed as `axis 1`.
 
 ## Recommended Patterns
 
-  - Make the reduction the whole `return` of a kernel and write the
-        result shape from the input extents: `→ tensor<f32, [R]>`
-        for `axis 1`, `→ tensor<f32, [C]>` for `axis 0`.
-  - Mark the kernels the host launches `@ public`; an unmarked
-        kernel is a private helper for other kernels, and calling it from host
-        code is refused (`E0683`).
-  - Run it with `faber run --device cpu`. At the time of writing
-        Metal declines a kernel whose body is an axis reduction with
-        `E_DEVICE_UNSUPPORTED` (reported under `E0478`) rather
-        than running it somewhere else.
+- Make the reduction the whole `return` of a kernel and write the
+  result shape from the input extents: `→ tensor<f32, [R]>`
+  for `axis 1`, `→ tensor<f32, [C]>` for `axis 0`.
+- Mark the kernels the host launches `@ public`; an unmarked
+  kernel is a private helper for other kernels, and calling it from host
+  code is refused (`E0683`).
+- Run it with `faber run --device cpu`. At the time of writing
+  Metal declines a kernel whose body is an axis reduction with
+  `E_DEVICE_UNSUPPORTED` (reported under `E0478`) rather
+  than running it somewhere else.
 
 ## Common Mistakes
 
-  - **A run-time axis (`E0839`):** `xs.sum(axis k)`
-        with a variable `k` is refused, because the result shape depends
-        on it. Write `axis 1` or a constant.
-  - **An axis the tensor does not have (`E0840`,
-        `E0841`):** `axis 2` on a rank-2 tensor is out of range,
-        and a rank-1 tensor takes no axis reduction; write
-        `xs.sum()` for the whole sum.
-  - **Two extents under one size name (`E0825`,
-        `E0899`):** a kernel whose signature repeats `N` refuses
-        a call with a length-3 and a length-4 tensor.
-  - **Mixing up the marker (`E1547`, `E1548`):** an
-        argument for an `axis` parameter must be written
-        `axis 1`, and the marker on an ordinary parameter is refused.
+- **A run-time axis (`E0839`):** `xs.sum(axis k)`
+  with a variable `k` is refused, because the result shape depends
+  on it. Write `axis 1` or a constant.
+- **An axis the tensor does not have (`E0840`,
+  `E0841`):** `axis 2` on a rank-2 tensor is out of range,
+  and a rank-1 tensor takes no axis reduction; write
+  `xs.sum()` for the whole sum.
+- **Two extents under one size name (`E0825`,
+  `E0899`):** a kernel whose signature repeats `N` refuses
+  a call with a length-3 and a length-4 tensor.
+- **Mixing up the marker (`E1547`, `E1548`):** an
+  argument for an `axis` parameter must be written
+  `axis 1`, and the marker on an ordinary parameter is refused.
 
 ## Grammar
 

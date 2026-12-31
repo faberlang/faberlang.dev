@@ -77,6 +77,36 @@ def sample_export() -> dict:
     }
 
 
+class ReleaseReferenceTest(unittest.TestCase):
+    def test_current_examples_and_syntax(self):
+        from reference_edits import apply_reference_edits
+
+        entries = [{"term": slug, "slug": slug} for slug in ("call", "let", "protected")]
+        apply_reference_edits({"version": "1.45.0", "locale": "en", "entries": entries})
+        call, binding, protected = entries
+        self.assertIn("receives the reply directly", call["usage_md"])
+        self.assertIn("let string reply ← call", call["body"])
+        self.assertIn("<type|_>", binding["syntax"])
+        self.assertIn("Expected rejection E1483", protected["body"])
+
+    def test_edits_are_release_and_locale_specific(self):
+        from reference_edits import apply_reference_edits
+
+        for version, locale in (("1.46.0", "en"), ("1.45.0", "la")):
+            entry = {"slug": "call", "term": "call"}
+            apply_reference_edits({"version": version, "locale": locale, "entries": [entry]})
+            self.assertEqual(entry, {"slug": "call", "term": "call"})
+
+    def test_malformed_input_stops_publication(self):
+        from reference_edits import apply_reference_edits
+
+        with tempfile.TemporaryDirectory() as folder:
+            entry = {"slug": "call", "term": "call"}
+            Path(folder, "call.md").write_text("# call\n\nNo example.\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                apply_reference_edits({"version": "1.45.0", "locale": "en", "entries": [entry]}, Path(folder))
+
+
 class MarkdownConversionTest(unittest.TestCase):
     def test_inline_markdown_handles_code_math_emphasis_and_links(self):
         out = gen.inline_md_to_html("Use `a < b`, **bold**, *em*, $x < y$, and [docs](/start/).")

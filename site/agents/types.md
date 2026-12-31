@@ -3,7 +3,7 @@
 The type comes before the name.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let string name ← "Alice"
@@ -21,6 +21,6 @@ Detail pages:
 - https://faberlang.org/agents/types/null.md — `T ∪ none`, `null`, `coalesce` (`⁇`), `?`, and `!`.
 - https://faberlang.org/agents/types/collections.md — `list<T>`, bracket capacities `[N]`/`[lo … hi]`, `E1666` acquisition markers, search/selection methods, `⇇`, records, sets, and ranges.
 - https://faberlang.org/agents/types/conversions.md — `↦` conversions, `↤` convert-assign, `via` rounding, and `⊥` fallbacks.
-- https://faberlang.org/agents/types/text.md — `s.slice(a, b)`, `«…»` guillemets, `char` classification, `find`, and `join`.
+- https://faberlang.org/agents/types/text.md — `s.slice(a, b)`, `«…»` guillemets, single-scalar text classification, `find`, and `join`.
 
 Fetch list: https://faberlang.org/agents/index.md

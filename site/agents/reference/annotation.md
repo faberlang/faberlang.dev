@@ -13,8 +13,8 @@ Introduces an annotation for the following declaration or statement.
 ## Model
 
 An annotation is metadata about a declaration, not a statement that runs. A
-stack of annotations a_1 … a_n written directly above a declaration d
-pairs them, d ↦ (d, {a_1, …, a_n}), and the compiler and the
+stack of annotations $`a_1 \dots a_n`$ written directly above a declaration $`d`$
+pairs them, $`d \mapsto (d, \{a_1, \dots, a_n\})`$, and the compiler and the
 tools read that pair: visibility, command-line shape, deprecation,
 availability. `@ name` starts one and binds to the *next*
 declaration only. The line form, `@ name value`, runs to the end of the
@@ -29,35 +29,35 @@ show annotated code.
 
 ## Recommended Patterns
 
-  - Put each annotation on its own line directly above the declaration it
-        describes, as in `@ public` followed by
-        `fn ping() → string`.
-  - Use the line form for one positional value
-        (`@ version "0.1.0"`) and the braced form for named fields
-        (`@ command { name = "greet" }`).
-  - Declare your own marker with `@ annotation { target = fn }`
-        on a class, then apply it as `@ marker { name = "x" }`.
+- Put each annotation on its own line directly above the declaration it
+  describes, as in `@ public` followed by
+  `fn ping() → string`.
+- Use the line form for one positional value
+  (`@ version "0.1.0"`) and the braced form for named fields
+  (`@ command { name = "greet" }`).
+- Declare your own marker with `@ annotation { target = fn }`
+  on a class, then apply it as `@ marker { name = "x" }`.
 
 ## Common Mistakes
 
-  - **Writing the declaration on the annotation's line
-        (`E0353`):** `@ public fn f() → int { ... }` is refused
-        because the line form ends at the newline.
-  - **Inventing an annotation name (`E1451`):** a name that is
-        neither a compiler family nor a declared `@ annotation`
-        contract is an unknown annotation contract.
-  - **Stacking tiers that disagree (`E1495`):**
-        `@ public` and `@ internal` on one declaration conflict.
-  - **Annotating the wrong declaration (`E0787`):** the stack
-        binds to whatever follows it, so a `@ cli` written above a
-        `@ command` function annotates that function, not the entry
-        point.
+- **Writing the declaration on the annotation’s line
+  (`E0353`):** `@ public fn f() → signed { ... }` is refused
+  because the line form ends at the newline.
+- **Inventing an annotation name (`E1451`):** a name that is
+  neither a compiler family nor a declared `@ annotation`
+  contract is an unknown annotation contract.
+- **Stacking tiers that disagree (`E1495`):**
+  `@ public` and `@ internal` on one declaration conflict.
+- **Annotating the wrong declaration (`E0787`):** the stack
+  binds to whatever follows it, so a `@ cli` written above a
+  `@ command` function annotates that function, not the entry
+  point.
 
 ## Grammar
 
 ```ebnf
 annotation ::= nucleum_annotation | faber_annotation | radix_annotation | braced_annotation | annotation_sugar
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
 ```
 

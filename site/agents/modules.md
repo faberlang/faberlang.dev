@@ -32,7 +32,7 @@ fn greet(string name) → string {
 
 ```faber locale=en mode=package
 import from "./greet"
-import from "norma:console"
+import from "faber:console"
 
 main {
     console.print("§"(greet.greet("world")))
@@ -44,7 +44,7 @@ main {
 ## Import forms
 
 The canonical namespace import binds the module's last path segment
-automatically (`import from "./greet"` binds `greet`; `import from "norma:text"`
+automatically (`import from "./greet"` binds `greet`; `import from "faber:text"`
 binds `text`). Explicit forms rename or select members:
 
 - `import from "./greet" let g` — bind the namespace as `g`.
@@ -58,8 +58,8 @@ retired (`W0059`).
 
 A target word in place of `from` imports a module of that target language, with
 an explicit binding (`E0444` if omitted): `import python "math" let math`. The
-program then builds only for that target (`faber build -t python`); `faber check`,
-`faber run` and every other target refuse it with `E1438`. A value from such a
+program must use that target, for example `faber build -t python` or
+`faber run -t python`; the default target and other targets refuse it with `E1438`. A value from such a
 module enters a scalar cell (`f64`, `string`) directly; storing it in a list,
 map, or other structural cell requires an explicit conversion (`↦` or `↤`;
 `E0897` otherwise).

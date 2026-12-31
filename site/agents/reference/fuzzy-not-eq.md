@@ -13,17 +13,13 @@
 ## Model
 
 `≈` is tolerance equality, a relation that is reflexive and symmetric but
-not transitive. For floats the tolerance is relative, 10^{-9}, with no
+not transitive. For floats the tolerance is relative, $`10^{-9}`$, with no
 absolute floor, so `0.0 ≈ 1e-13` is false. Between integers the rule is
 decided in exact arithmetic:
-
-```text
-
-  a  `≈`  b  ⇔  10^{9} | a - b |  ≤ 
-  \max(| a |, | b |).
-
+``` math
+a \;\texttt{≈}\; b \;\iff\; 10^{9}\,\lvert a - b \rvert \;\le\;
+  \max(\lvert a \rvert, \lvert b \rvert).
 ```
-
 The difference, the larger magnitude and the scaled product are never
 truncated, so no pair near a width limit changes its answer, and the
 magnitude of the smallest signed value is compared exactly. Numbers of
@@ -32,25 +28,25 @@ negation.
 
 ## Recommended Patterns
 
-  - Use `≈` for measured or accumulated quantities where a
-        relative error is the right question, and `≡` for identity.
-  - Read the edge of the tolerance as a ratio: a difference of one is
-        inside at 10^{9} and outside one below it.
-  - On tensors, vectors and matrices `≈` compares the whole value
-        and returns one `bool`; use `.eq` for an elementwise
-        mask.
+- Use `≈` for measured or accumulated quantities where a
+  relative error is the right question, and `≡` for identity.
+- Read the edge of the tolerance as a ratio: a difference of one is
+  inside at $`10^{9}`$ and outside one below it.
+- On tensors, vectors and matrices `≈` compares the whole value
+  and returns one `bool`; use `.eq` for an elementwise
+  mask.
 
 ## Common Mistakes
 
-  - **Expecting float rounding on large integers:** above 2^{53}
-        the rule is integer arithmetic and is not routed through a float.
-  - **Using it near zero:** with no absolute tolerance, only
-        `0 ≈ 0` holds there.
-  - **Applying it to text (`E1211`):** `"a" ≈ "b"` is
-        refused; `≈` is numeric, and only `≅` also compares
-        text.
-  - **Applying it to lists (`E1263`):** fuzzy equality is not
-        admitted on a list; use a tensor or compare element by element.
+- **Expecting float rounding on large integers:** above $`2^{53}`$
+  the rule is integer arithmetic and is not routed through a float.
+- **Using it near zero:** with no absolute tolerance, only
+  `0 ≈ 0` holds there.
+- **Applying it to text (`E1211`):** `"a" ≈ "b"` is
+  refused; `≈` is numeric, and only `≅` also compares
+  text.
+- **Applying it to lists (`E1263`):** fuzzy equality is not
+  admitted on a list; use a tensor or compare element by element.
 
 ## Grammar
 

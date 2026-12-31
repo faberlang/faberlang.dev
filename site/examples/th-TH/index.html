@@ -166,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">โลแคล: <code>th-TH</code> · ภาษาไทย</p>
     <h1>เรียนรู้ Faber ผ่านตัวอย่าง</h1>
-    <p class="doc-lede">Faber เป็นภาษาที่มีชนิดข้อมูลแบบคงที่ครอบคลุมการประมวลผล GPU เชดเดอร์กราฟิก แอปเว็บและเอดจ์ การเขียนโปรแกรมระบบ และเครื่องมือ CLI เนทีฟ ไบนารีเดียวคอมไพล์ซอร์สเดิมไปยัง CPU, Apple Metal, NVIDIA PTX, WebAssembly และ WGSL</p>
+    <p class="doc-lede">Faber เป็นภาษาที่มีชนิดข้อมูลแบบคงที่ครอบคลุมการประมวลผล GPU เชดเดอร์กราฟิก แอปเว็บและเอดจ์ การเขียนโปรแกรมระบบ และเครื่องมือ CLI เนทีฟ ไบนารีเดียวคอมไพล์ซอร์สเดิมไปยัง CPU, Apple Metal, NVIDIA PTX, และ WebAssembly</p>
   </section>
 
   <div class="locale-intro">
@@ -382,7 +382,7 @@ SPDX-License-Identifier: MIT
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> สัญลักษณ์คณิตศาสตร์และตัวลดรูป</h2>
         <span class="sec-meta">สัญลักษณ์คณิตศาสตร์สากลทุกโลแคล</span>
       </div>
-      <p class="prose">สัญลักษณ์คณิตศาสตร์ฝังอยู่ในคอมไพเลอร์เหมือนกันทุกโลแคล: ค่า <code>π</code> แม่นยำ จำนวนเชิงซ้อน (<code>ⅈ</code>) ราก (<code>√</code>, <code>∛</code>) การหารจริง (<code>÷</code>) วงเล็บปัดเศษ (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>) การหนีบค่าแบบอินฟิกซ์ (<code>⊔</code>, <code>⊓</code>) ตัวลดรูปและตัวบ่งปริมาณ (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>) พีชคณิตเชิงเส้น (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>) การเปรียบเทียบทุกสมาชิก (<code>⊑</code>) และการเป็นสมาชิก/สับเซตของช่วง (<code>∈</code>, <code>⊂</code>)</p>
+      <p class="prose">สัญลักษณ์คณิตศาสตร์ฝังอยู่ในคอมไพเลอร์เหมือนกันทุกโลแคล: <code>π</code> จำนวนเชิงซ้อน (<code>ⅈ</code>) ราก (<code>√</code>, <code>∛</code>) การหารจริง (<code>÷</code>) วงเล็บปัดเศษ (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>) การหนีบค่าแบบอินฟิกซ์ (<code>⊔</code>, <code>⊓</code>) ตัวลดรูปและตัวบ่งปริมาณ (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>) พีชคณิตเชิงเส้น (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>) การเปรียบเทียบทุกสมาชิก (<code>⊑</code>) และการเป็นสมาชิก/สับเซตของช่วง (<code>∈</code>, <code>⊂</code>)</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -536,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
           <h3 class="i18n-domain-title">กราฟิกและเรขาคณิต</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">ดู Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">ด้วย <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) สัญญาขั้นเชดเดอร์ (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) ทำงานบนเวกเตอร์คงที่ (<code>vf32[3]</code>, <code>vf32[4]</code>) และดอตโพรดักต์ (<code>⋅</code>) โดย <code>faber emit -t wgsl-text</code> สร้าง WGSL และรันทดสอบบน CPU ได้ในไฟล์เดียว</p>
+        <p class="prose">ด้วย <a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) สัญญาขั้นเชดเดอร์ (<code>@ Position</code>, <code>@ Vertex</code>, <code>@ Fragment</code>) ทำงานบนเวกเตอร์คงที่ (<code>vf32[3]</code>, <code>vf32[4]</code>) และดอตโพรดักต์ (<code>⋅</code>) โดยบล็อกเริ่มต้นเรียกฟังก์ชันแฟรกเมนต์เพื่อทดสอบบน CPU</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -550,8 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` และ `@ Position` เป็นสัญญาจากไลบรารี `@faberlang/triga:shader`:</span>
-<span class="tok-cm"># `faber emit -t wgsl-text` แปลงทั้งสองขั้นเป็น WGSL</span>
-<span class="tok-cm"># ขณะที่บล็อก `เริ่ม` เรียกขั้นแฟรกเมนต์เดียวกันบน CPU โดยตรง</span>
+<span class="tok-cm"># บล็อก `เริ่ม` เรียกขั้นแฟรกเมนต์เดียวกันบน CPU โดยตรง</span>
 <span class="tok-kw">ชนิด</span> จุดยอดรับแสง {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">แก้ไขได้</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] พิกัดตัด
@@ -561,8 +560,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 
 <span class="tok-kw">@</span> <span class="tok-kw">สาธารณะ</span>
 <span class="tok-kw">@</span> <span class="tok-kw">Vertex</span>
-<span class="tok-kw">ฟังก์ชัน</span> ขั้นจุดยอด(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ตำแหน่ง, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] เวกเตอร์ฉาก, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] สี) <span class="tok-op">→</span> จุดยอดรับแสง {
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] พิกัดตัด <span class="tok-op">↤</span> [ตำแหน่ง[<span class="tok-num">0</span>], ตำแหน่ง[<span class="tok-num">1</span>], ตำแหน่ง[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
+<span class="tok-kw">ฟังก์ชัน</span> ขั้นจุดยอด(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ตําแหน่ง, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] เวกเตอร์ฉาก, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] สี) <span class="tok-op">→</span> จุดยอดรับแสง {
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] พิกัดตัด <span class="tok-op">↤</span> [ตําแหน่ง[<span class="tok-num">0</span>], ตําแหน่ง[<span class="tok-num">1</span>], ตําแหน่ง[<span class="tok-num">2</span>], <span class="tok-num">1.0</span>]
     <span class="tok-kw">คืน</span> จุดยอดรับแสง { พิกัดตัด <span class="tok-op">←</span> พิกัดตัด, เวกเตอร์ฉาก <span class="tok-op">←</span> เวกเตอร์ฉาก, สี <span class="tok-op">←</span> สี }
 }
 
@@ -571,7 +570,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 <span class="tok-kw">ฟังก์ชัน</span> แฟรกเมนต์แลมเบิร์ต(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] เวกเตอร์ฉาก, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] สี) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] ทิศแสง <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
-    <span class="tok-cm"># `⋅` คือดอตโพรดักต์ของเวกเตอร์ในตัว; หนีบแสงกระจายให้อยู่ในช่วง [0, 1]</span>
+    <span class="tok-cm"># `⋅` คือดอตโพรดักต์ของเวกเตอร์ในตัว; จำกัดแสงกระจายให้ไม่ติดลบ</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">f32</span> แสงกระจาย <span class="tok-op">←</span> (เวกเตอร์ฉาก <span class="tok-op">⋅</span> ทิศแสง).<span class="tok-kw">สูงสุด</span>(<span class="tok-num">0.0</span>)
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">f32</span> ความสว่าง <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> แสงกระจาย
     <span class="tok-kw">คืน</span> [สี[<span class="tok-num">0</span>] <span class="tok-op">*</span> ความสว่าง, สี[<span class="tok-num">1</span>] <span class="tok-op">*</span> ความสว่าง, สี[<span class="tok-num">2</span>] <span class="tok-op">*</span> ความสว่าง, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">เวกเตอร์</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
@@ -591,11 +590,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
           <h3 class="i18n-domain-title">เว็บและเอดจ์</h3>
           <a class="i18n-domain-link" href="/domains/web/">ดู Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">คอมไพล์ตัวจัดการเอดจ์แบบมีชนิดไปยัง WebAssembly โดยไม่ต้องใช้โค้ดเชื่อม JavaScript: <code>@ json</code> จับคู่ชื่อฟิลด์กับคลาส <a href="/domains/web/">Pagina</a> สร้างต้นไม้ HTML อย่างปลอดภัย และ <code>@faberlang/cloudflare:worker</code> รับคำขอ HTTP ด้วยตัวจัดการเส้นทางนิรนาม</p>
+        <p class="prose">ตัวอย่างนี้ตรวจสอบตัวจัดการเอดจ์แบบมีชนิด: <code>@ json</code> จับคู่ชื่อฟิลด์กับคลาส <a href="/domains/web/">Pagina</a> สร้างต้นไม้ HTML อย่างปลอดภัย และ <code>@faberlang/cloudflare:worker</code> รับคำขอ HTTP ด้วยตัวจัดการเส้นทางนิรนาม</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (ร่วมกับ cloudflare + pagina) → เวิร์กเกอร์ WebAssembly</span>
+            <span class="code-caption">$ faber check 08-web.fab (ต้องมี cloudflare และ pagina) → ตรวจสอบผ่าน</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
@@ -619,7 +618,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
     <span class="tok-kw">คืน</span> เพจินา.html_document(เอกสาร) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `ตอบ` ประกาศตัวจัดการเส้นทาง Cloudflare Worker ที่คอมไพล์เป็น WebAssembly โดยตรง</span>
+<span class="tok-cm"># `ตอบ` ประกาศตัวจัดการเส้นทาง Cloudflare Worker</span>
 <span class="tok-kw">ตอบ</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">ข้อความ</span> เส้นทางดิบ) <span class="tok-op">→</span> <span class="tok-ty">เปล่า</span> {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> เส้นทาง <span class="tok-op">←</span> <span class="tok-kw">เมื่อ</span> เส้นทางดิบ.ความยาว() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">ดังนั้น</span> เส้นทางดิบ <span class="tok-kw">มิฉะนั้น</span> เวิร์กเกอร์.req_path()
 
@@ -648,18 +647,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
           <h3 class="i18n-domain-title">การเขียนโปรแกรมระบบ</h3>
           <a class="i18n-domain-link" href="/domains/systems/">ดู Systems (EN) →</a>
         </div>
-        <p class="prose">Faber ผสานการถอดรหัสไบนารีแบบระบุเอนเดียน (<code>via be</code>, <code>via hex</code>) นโยบายอิ่มตัวตอนจัดเก็บ บิตเวิร์ด บัฟเฟอร์จัดแนวหน้าขนาด 4&nbsp;KiB การสนทนาเส้นทางแบบมีชนิด และ <code>faber:crypto</code></p>
+        <p class="prose">Faber ผสานการถอดรหัสไบนารีแบบระบุเอนเดียน (<code>via be</code>, <code>via hex</code>) นโยบายอิ่มตัวตอนจัดเก็บ บิตเวิร์ด บัฟเฟอร์จัดแนวหน้าขนาด 4&nbsp;KiB และการเรียกเส้นทางแบบมีชนิด</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → เมจิก=64001 · แฟล็ก=0000000f · สำคัญ=255 · หน้า0=จริง · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → เมจิก=64001 · แฟล็ก=0000000f · สำคัญ=255 · หน้า0=จริง · ไบต์เฟรม=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">กำหนด</span> คอนโซล
-<span class="tok-kw">นำเข้า</span> <span class="tok-kw">ออก</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">กำหนด</span> คริปโต
 
 <span class="tok-kw">ชนิด</span> <span class="tok-ty">ส่วนหัวเฟรม</span> {
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">u16</span> รหัสเมจิก
@@ -694,11 +692,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
 
     <span class="tok-cm"># เฟรมบิ๊กเอนเดียน 7 ไบต์: เมจิก 0xFA01, แฟล็ก 0x0000000F, ความสำคัญ 100 (+ 200 → 255)</span>
     <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> ข้อมูลสาย <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ช่องทาง</span><span class="tok-op">&lt;</span><span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">ข้อความ</span><span class="tok-op">&gt;</span> สายสนทนา <span class="tok-op">←</span> <span class="tok-kw">ถึง</span> <span class="tok-str">'@demo/frame:inspect'</span> (ข้อมูลสาย)
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> สรุปผล <span class="tok-op">←</span> สายสนทนา <span class="tok-op">↦</span> <span class="tok-ty">ข้อความ</span>
-
-    <span class="tok-kw">กำหนด</span> <span class="tok-ty">รายการ</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> แฮช <span class="tok-op">←</span> คริปโต.digest<span class="tok-op">&lt;</span><span class="tok-kw">ผ่านทาง</span> sha256<span class="tok-op">&gt;</span>(ข้อมูลสาย) <span class="tok-op">⊥</span> []
-    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · หน้า0=§ · sha256=§B\n"</span>(สรุปผล, คําแรก <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, แฮช.ความยาว())
+    <span class="tok-kw">กำหนด</span> <span class="tok-ty">ข้อความ</span> สรุปผล <span class="tok-op">←</span> <span class="tok-kw">ถึง</span> <span class="tok-str">'@demo/frame:inspect'</span> (ข้อมูลสาย)
+    คอนโซล.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · หน้า0=§ · ไบต์เฟรม=§\n"</span>(สรุปผล, คําแรก <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, ข้อมูลสาย.ความยาว())
 }</code></pre>
         </div>
       </div>
@@ -745,7 +740,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"th-TH"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> ลองใช้ Faber ภาษาไทย</h2>
         <a class="sec-meta" href="/start/">ติดตั้ง Faber →</a>
       </div>
-      <p class="prose">แปลงไฟล์ใดก็ได้ระหว่าง 14 โลแคลโดยไม่สูญเสียข้อมูล หรืออ่าน<a href="/language/">ภาพรวมภาษาฉบับเต็ม</a>และ<a href="/papers/04-sealed-locales/">เอกสาร 04: Sealed Locales</a></p>
+      <p class="prose">ใช้คำสั่งแปลงซอร์สระหว่างโลแคลที่รองรับ หรืออ่าน<a href="/language/">ภาพรวมภาษาฉบับเต็ม</a>และ<a href="/papers/04-sealed-locales/">เอกสาร 04: Sealed Locales</a></p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">คำสั่ง CLI</span>

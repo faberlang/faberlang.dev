@@ -13,32 +13,32 @@ throw <expression>
 ## Model
 
 A failable function has two disjoint exit channels, a normal return
-(→ R) and a checked error exit (`⇥ T`). `throw e` takes the
-second one: it abandons the current computation and delivers e ∈ T to the
+($`\to R`$) and a checked error exit (`⇥ T`). `throw e` takes the
+second one: it abandons the current computation and delivers $`e \in T`$ to the
 nearest handler, either an enclosing `do` / `catch` or the
-caller through the function's `⇥ T`. It is a recoverable exit and
+caller through the function’s `⇥ T`. It is a recoverable exit and
 distinct from `panic`, which is fatal.
 
 ## Recommended Patterns
 
-  - Declare the channel in the signature, `fn f(...) → R ⇥ E`,
-        and use a `union` of variants for `E` when callers must
-        tell failures apart.
-  - Throw a typed variant (`throw variant Invalid { ... }`)
-        rather than a bare string on public operations.
-  - Use `require` / `reject` for parameter checks; keep
-        `throw` for failures found mid-way.
+- Declare the channel in the signature, `fn f(...) → R ⇥ E`,
+  and use a `union` of variants for `E` when callers must
+  tell failures apart.
+- Throw a typed variant (`throw variant Invalid { ... }`)
+  rather than a bare string on public operations.
+- Use `require` / `reject` for parameter checks; keep
+  `throw` for failures found mid-way.
 
 ## Common Mistakes
 
-  - **Throwing without a channel (`E0889`):** `throw`
-        needs an enclosing `do` / `catch` or a function with a
-        `⇥` type.
-  - **Throwing the wrong type (`E0890`):** the thrown value
-        must match the declared `⇥ T`.
-  - **Calling a failable function unhandled (`E1137`):**
-        the caller must catch, use `⊥ default`, or declare its own
-        `⇥ E`.
+- **Throwing without a channel (`E0889`):** `throw`
+  needs an enclosing `do` / `catch` or a function with a
+  `⇥` type.
+- **Throwing the wrong type (`E0890`):** the thrown value
+  must match the declared `⇥ T`.
+- **Calling a failable function unhandled (`E1137`):**
+  the caller must catch, use `⊥ default`, or declare its own
+  `⇥ E`.
 
 ## Grammar
 
@@ -60,7 +60,7 @@ main {
         console.out ⇇ "§ §\n"("Caught:", err)
     }
 
-    let int code ← 404
+    let signed code ← 404
 
     do {
         throw "Error code: §"(code)
@@ -69,7 +69,7 @@ main {
         console.out ⇇ "§ §\n"("Caught:", err)
     }
 
-    let int value ← -5
+    let signed value ← -5
 
     do {
         if value ≺ 0 {

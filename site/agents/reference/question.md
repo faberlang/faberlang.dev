@@ -12,20 +12,16 @@ Null-safe member, index, and call access.
 
 ## Model
 
-An optional type T ∪ `none` is a coproduct with a one-element
-set: either a T or the absence. `?`, `?[` and `?(` apply
-an access to the T side and carry the absence through:
-
-```text
-
-  x `?f`  = 
-  
-    x.f, & x  present,; 
-    `none`, & otherwise,
-  
-
+An optional type $`T \cup \texttt{none}`$ is a coproduct with a one-element
+set: either a $`T`$ or the absence. `?`, `?[` and `?(` apply
+an access to the $`T`$ side and carry the absence through:
+``` math
+x\,\texttt{?f} \;=\;
+  \begin{cases}
+    x.f, & x \text{ present},\\
+    \texttt{none}, & \text{otherwise,}
+  \end{cases}
 ```
-
 so the result is itself optional. That is why a chain needs the glyph at every
 optional step: after `aelia?locus` the value is still optional, and the
 next access is `?urbs`, not `.urbs`. An optional *type* is
@@ -33,30 +29,30 @@ written `T ∪ none`, never `T?`.
 
 ## Recommended Patterns
 
-  - Settle the absence once, at the end of the chain, with
-        `coalesce`: `p?urbs coalesce "?"`.
-  - When several accesses follow, narrow instead with
-        `if p ≢ null { p.nomen }`, which makes plain access legal
-        inside the branch.
-  - Read an optional list slot with `xs?[i]`, which gives
-        `none` for a missing receiver or an index past the end.
+- Settle the absence once, at the end of the chain, with
+  `coalesce`: `p?urbs coalesce "?"`.
+- When several accesses follow, narrow instead with
+  `if p ≢ null { p.nomen }`, which makes plain access legal
+  inside the branch.
+- Read an optional list slot with `xs?[i]`, which gives
+  `none` for a missing receiver or an index past the end.
 
 ## Common Mistakes
 
-  - **Using plain `.` on an optional (`E0539`):**
-        `aelia?locus.urbs` is refused because `locus` is
-        optional; write `?` again.
-  - **Storing an optional result in a plain slot
-        (`E0974`):** `let string u ← p.urbs` may be none and needs
-        `coalesce`, a narrowing test, or a `T ∪ none` slot.
-  - **Calling an optional function directly (`E1314`):**
-        `g(5)` where `g` is `Op ∪ none`; use
-        `g?(5)` or narrow first.
+- **Using plain `.` on an optional (`E0539`):**
+  `aelia?locus.urbs` is refused because `locus` is
+  optional; write `?` again.
+- **Storing an optional result in a plain slot
+  (`E0974`):** `let string u ← p.urbs` may be none and needs
+  `coalesce`, a narrowing test, or a `T ∪ none` slot.
+- **Calling an optional function directly (`E1314`):**
+  `g(5)` where `g` is `Op ∪ none`; use
+  `g?(5)` or narrow first.
 
 ## Grammar
 
 ```ebnf
-optional_suffix ::= '?' IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
+optional_suffix ::= '?' NO_NEWLINE IDENTIFIER | '?[' expression ']' | '?(' argument_list ')'
 ```
 
 ## Example
@@ -87,6 +83,6 @@ main {
 }
 ```
 
-See also: [`?`](question.md), [`?[`](question-bracket.md), [`?(`](question-paren.md), [`coalesce`](coalesce.md), [`optional`](optional.md).
+See also: [`?[`](question-bracket.md), [`?(`](question-paren.md), [`coalesce`](coalesce.md), [`optional`](optional.md).
 
 Fetch list: https://faberlang.org/agents/index.md

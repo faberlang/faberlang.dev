@@ -13,32 +13,32 @@ reject <expression> throw <expression>
 ## Model
 
 `reject c throw e` is the negative form of a precondition: if the
-condition c holds, the function leaves by its checked error exit with
-e ∈ T, and otherwise it continues. It is the contrapositive of
+condition $`c`$ holds, the function leaves by its checked error exit with
+$`e \in T`$, and otherwise it continues. It is the contrapositive of
 `require`: `reject c throw e` is
 `require ¬c throw e`, which lowers to `if c { throw e }`. Both
 need the error channel `⇥ E` of the function.
 
 ## Recommended Patterns
 
-  - Name the failing condition directly,
-        `reject value ≺ 0 throw ...`, instead of negating a
-        `require`.
-  - Throw a typed variant of the function's error union,
-        `throw variant Invalid { causa ← "..." }`, so callers can
-        match on it.
-  - Use it at the top of a function, as a precondition ladder.
+- Name the failing condition directly,
+  `reject value ≺ 0 throw ...`, instead of negating a
+  `require`.
+- Throw a typed variant of the function’s error union,
+  `throw variant Invalid { causa ← "..." }`, so callers can
+  match on it.
+- Use it at the top of a function, as a precondition ladder.
 
 ## Common Mistakes
 
-  - **Using it without `⇥` (`E0889`):** like
-        `throw`, it needs an enclosing function with an error channel.
-  - **Reading it as `require`:** `reject` fails when
-        the condition holds.
-  - **Leaving out the `throw` part (`E0235`):**
-        `reject c` must be followed by `throw` and a value.
-  - **A payload of the wrong type (`E0890`):** the thrown
-        value must match the declared `⇥ E`.
+- **Using it without `⇥` (`E0889`):** like
+  `throw`, it needs an enclosing function with an error channel.
+- **Reading it as `require`:** `reject` fails when
+  the condition holds.
+- **Leaving out the `throw` part (`E0235`):**
+  `reject c` must be followed by `throw` and a value.
+- **A payload of the wrong type (`E0890`):** the thrown
+  value must match the declared `⇥ E`.
 
 ## Grammar
 
@@ -55,7 +55,7 @@ union GuardError {
     }
 }
 
-fn guarded(int value) → int ⇥ GuardError {
+fn guarded(signed value) → signed ⇥ GuardError {
     reject value ≺ 0 throw variant Invalid { causa ← "value must not be negative" }
 
     return value
@@ -63,16 +63,15 @@ fn guarded(int value) → int ⇥ GuardError {
 
 test "true path is recoverable" {
     do {
-        let int dropped ← guarded(-1)
+        let signed ? ← guarded(-1)
         assert false panic "true path must throw"
     }
-    catch err {
-    }
+    catch err {}
 }
 
 main {
     do {
-        let int ok ← guarded(1)
+        let signed ok ← guarded(1)
         assert ok ≡ 1
     }
     catch err {

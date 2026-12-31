@@ -12,15 +12,11 @@ tensor<T, Figura> | tensor<T, []>
 
 ## Model
 
-`tensor<T, S>` is a dense array of elements of type T whose shape S
-lists one extent per axis, [d_1, …, d_r] with rank r. It holds
-
-```text
-
-  ∏_{k=1}^{r} d_k
-
+`tensor<T, S>` is a dense array of elements of type $`T`$ whose shape $`S`$
+lists one extent per axis, $`[d_1, \dots, d_r]`$ with rank $`r`$. It holds
+``` math
+\prod_{k=1}^{r} d_k
 ```
-
 elements, and `length()` reports that count; the empty product makes the
 rank-zero shape `[]` hold exactly one element, which is why the example
 prints `1`. A tensor is an aliasing container: binding it to a
@@ -29,21 +25,21 @@ tensor. `tf32[2, 3]` is the sugar for `tensor<f32, [2, 3]>`.
 
 ## Recommended Patterns
 
-  - Always write the shape: `tensor<f32, [2, 3]>`, or the sugar
-        `tf32[2, 3]`.
-  - Pass tensors through functions with their full type so shape and rank
-        are checked at the call.
-  - Take `copy t` when an independent tensor is meant, since an
-        unmarked `mut` bind shares the storage.
+- Always write the shape: `tensor<f32, [2, 3]>`, or the sugar
+  `tf32[2, 3]`.
+- Pass tensors through functions with their full type so shape and rank
+  are checked at the call.
+- Take `copy t` when an independent tensor is meant, since an
+  unmarked `mut` bind shares the storage.
 
 ## Common Mistakes
 
-  - **Leaving out the shape (`E0249`):** `tensor<f32>`
-        is refused; a tensor type needs its shape.
-  - **Binding a `let` tensor to a `mut` name
-        (`E1662`):** read-only is deep; write `mut u ← copy t`.
-  - **Mistaking it for a register vector:** a `tensor` aliases
-        on bind, while a `vector` copies.
+- **Leaving out the shape (`E0249`):** `tensor<f32>`
+  is refused; a tensor type needs its shape.
+- **Binding a `let` tensor to a `mut` name
+  (`E1662`):** read-only is deep; write `mut u ← copy t`.
+- **Mistaking it for a register vector:** a `tensor` aliases
+  on bind, while a `vector` copies.
 
 ## Grammar
 
@@ -69,6 +65,6 @@ main {
 }
 ```
 
-See also: [`tensor`](tensor.md), [`list`](list.md).
+See also: [`list`](list.md).
 
 Fetch list: https://faberlang.org/agents/index.md

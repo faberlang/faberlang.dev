@@ -20,29 +20,29 @@ be one, the other, or both, as `double` is.
 
 ## Recommended Patterns
 
-  - Mark small numeric helpers `static` and compose them:
-        `double(n) + 1` stays allocation-free.
-  - Use scalars and bounded buffers such as `list<int, [4]>` inside
-        such a function; they have a fixed size.
-  - Write the qualifier on function types as well, so a callback type
-        promises it, as `StaticCallback` does.
+- Mark small numeric helpers `static` and compose them:
+  `double(n) + 1` stays allocation-free.
+- Use scalars and bounded buffers such as `list<signed, [4]>` inside
+  such a function; they have a fixed size.
+- Write the qualifier on function types as well, so a callback type
+  promises it, as `StaticCallback` does.
 
 ## Common Mistakes
 
-  - **Allocating inside the body (`E1809`):** an unbounded
-        `list` or a class value is rejected.
-  - **Calling something that is not `static`
-        (`E1810`):** the callee must carry the contract too.
-  - **Combining it with capture or asynchrony
-        (`E1811` / `E1812`):** a closure cannot be both
-        `static` and `capture`, and the function cannot be
-        asynchronous.
+- **Allocating inside the body (`E1809`):** an unbounded
+  `list` or a class value is rejected.
+- **Calling something that is not `static`
+  (`E1810`):** the callee must carry the contract too.
+- **Combining it with capture or asynchrony
+  (`E1811` / `E1812`):** a closure cannot be both
+  `static` and `capture`, and the function cannot be
+  asynchronous.
 
 ## Grammar
 
 ```ebnf
 callable_purity ::= ('capture' | 'static' | 'readonly' | 'pure')+
-func_modifier ::= 'args' IDENTIFIER | 'errors' IDENTIFIER | 'exit' (IDENTIFIER | NATURAL) | 'static' | 'readonly' | 'throws' | 'options' IDENTIFIER | 'pure'
+func_modifier ::= 'arena' | 'args' IDENTIFIER | 'errors' IDENTIFIER | 'exit' (IDENTIFIER | NATURAL) | 'static' | 'readonly' | 'throws' | 'options' IDENTIFIER | 'pure'
 function_type ::= '(' type_list? ')' callable_purity? '→' type_annotation alternate_exit_clause?
 ```
 
@@ -51,22 +51,22 @@ function_type ::= '(' type_list? ')' callable_purity? '→' type_annotation alte
 ```fab
 import from "norma:console"
 
-fn double(int x) pure static → int {
+fn double(signed x) pure static → signed {
     return x * 2
 }
 
-type StaticCallback = (int) pure static → int
+type StaticCallback = (signed) pure static → signed
 
 main {
-    let (int) static → int inc ← fn (int n) static → int ∴ n + 1
-    let (int) → int plain ← inc
-    let StaticCallback ∪ none opt ← fn (int n) pure static → int ∴ double(n) + 1
+    let (signed) static → signed inc ← fn (signed n) static → signed ∴ n + 1
+    let (signed) → signed plain ← inc
+    let StaticCallback ∪ none opt ← fn (signed n) pure static → signed ∴ double(n) + 1
 
     if opt ⊭ none {
         console.out ⇇ "§\n"(opt(4))
     }
 
-    let string ∪ (int) static → int mixed ← fn (int n) static → int ∴ n + 3
+    let string ∪ (signed) static → signed mixed ← fn (signed n) static → signed ∴ n + 3
 
     if mixed ⊨ string {
         console.out ⇇ "§\n"(mixed)

@@ -7,21 +7,17 @@ Fused whole-aggregate square comparison glyphs (⊏, ⊑, ⊐, ⊒) and methods 
 ## Syntax
 
 ```
-<shaped> ⊏ <shaped|scalar> | <scalar> ⊏ <shaped> | <shaped>.below(<shaped|scalar>)
+a ⊒ b | a.aboveeq(b)
 ```
 
 ## Model
 
-The square glyphs are the product order on R^{n} collapsed to one
+The square glyphs are the product order on $`\mathbb{R}^{n}`$ collapsed to one
 answer. For equal-shape numeric aggregates,
-
-```text
-
-  a  `⊏`  b ⇔ ∀ i.  a_i < b_i,   
-  a  `⊑`  b ⇔ ∀ i.  a_i ≤ b_i,
-
+``` math
+a \;\texttt{⊏}\; b \iff \forall i.\; a_i < b_i, \qquad
+  a \;\texttt{⊑}\; b \iff \forall i.\; a_i \le b_i,
 ```
-
 and `⊐`, `⊒` are the mirror images. `⊏` and `⊐`
 are all-strict, not Pareto: a single equal coordinate makes them false. The
 result is one scalar `bool`, computed as a fused reduction without
@@ -34,24 +30,24 @@ methods `below`, `beloweq`, `above` and
 
 ## Recommended Patterns
 
-  - State a per-coordinate bound as one test:
-        `lo ⊑ x and x ⊑ hi`.
-  - Compare against a scalar directly: `hi ⊐ 1.5`.
-  - Use `≺` when the answer per element is needed, and the square
-        glyph when only the verdict is.
+- State a per-coordinate bound as one test:
+  `lo ⊑ x and x ⊑ hi`.
+- Compare against a scalar directly: `hi ⊐ 1.5`.
+- Use `≺` when the answer per element is needed, and the square
+  glyph when only the verdict is.
 
 ## Common Mistakes
 
-  - **Using non-shaped operands (`E1726`):** two scalars, two
-        lists, sets and strings are refused.
-  - **Mixing families (`E1727`):** a `tensor` against a
-        `vector` is rejected.
-  - **Comparing non-numeric elements (`E1728`):** the
-        elements must be fixed numeric types.
-  - **Unequal shapes or element types (`E1729`,
-        `E1730`):** both must match exactly; there is no broadcasting.
-  - **Expecting Pareto order:** `[1, 3] ⊏ [2, 2]` is false even
-        though the first coordinate is smaller.
+- **Using non-shaped operands (`E1726`):** two scalars, two
+  lists, sets and strings are refused.
+- **Mixing families (`E1727`):** a `tensor` against a
+  `vector` is rejected.
+- **Comparing non-numeric elements (`E1728`):** the
+  elements must be fixed numeric types.
+- **Unequal shapes or element types (`E1729`,
+  `E1730`):** both must match exactly; there is no broadcasting.
+- **Expecting Pareto order:** `[1, 3] ⊏ [2, 2]` is false even
+  though the first coordinate is smaller.
 
 ## Grammar
 

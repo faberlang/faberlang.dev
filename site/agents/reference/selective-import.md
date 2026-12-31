@@ -30,31 +30,30 @@ as a parameter, just as `emit` here takes a function `sink`.
 
 ## Recommended Patterns
 
-  - Import a few members by name,
-        `import from "./lib" let { greet as hello, SIDES }`, where an
-        exported name has to give way to another name.
-  - Pass a bound function around as a value, or call it like any other
-        function.
-  - Write `public` before `let` only when the bindings are
-        meant to be re-exported.
+- Import a few members by name,
+  `import from "./lib" let { greet as hello, SIDES }`, where an
+  exported name has to give way to another name.
+- Pass a bound function around as a value, or call it like any other
+  function.
+- Write `public` before `let` only when the bindings are
+  meant to be re-exported.
 
 ## Common Mistakes
 
-  - **A member that is not exported (`E0578`):**
-        `let { missing }` names something the module does not export;
-        the same holds for a private member.
-  - **An empty list or a trailing comma (`E1686`,
-        `E1688`):** the pattern must be non-empty and have no trailing
-        comma.
-  - **Reusing an alias (`E0563`):**
-        `let { a as x, b as x }` binds two members to the same name.
-  - **Mixing in the Latin spelling (`W0001`,
-        `E0411`):** one file uses one locale; the Latin words of this
-        form in an English file are refused, so write `import from` and
-        `let`.
-  - **Taking a type for a value:** an imported type is bound as a
-        type; where `⊨` is used, the type is the right operand, not a
-        value.
+- **A member that is not exported (`E0578`):**
+  `let { missing }` names something the module does not export;
+  the same holds for a private member.
+- **An empty list or a trailing comma (`E1686`,
+  `E1688`):** the pattern must be non-empty and have no trailing
+  comma.
+- **Reusing an alias (`E0563`):**
+  `let { a as x, b as x }` binds two members to the same name.
+- **Mixing in the Latin spelling (`E0411`):** one file
+  uses one locale; the Latin words of this form in an English file are
+  refused, so write `import from` and `let`.
+- **Taking a type for a value:** an imported type is bound as a
+  type; where `⊨` is used, the type is the right operand, not a
+  value.
 
 ## Grammar
 

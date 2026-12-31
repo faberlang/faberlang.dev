@@ -13,10 +13,10 @@ Converts a value; `↠` converts every element of a tensor, vector or matrix whi
 ## Model
 
 `e ↦ T` is an explicit conversion, a function from the value space of
-e to T. Some conversions are total (an integer to its text), others are
+$`e`$ to $`T`$. Some conversions are total (an integer to its text), others are
 partial (text to an integer) and can fail. The recovery
 `⊥ d` turns a partial conversion into a total one,
-s ↦ `parse`(s) if it succeeds and d otherwise.
+$`s \mapsto \texttt{parse}(s)`$ if it succeeds and $`d`$ otherwise.
 `⇥` only names an error type and never carries a default.
 
 Two nearby operators are deliberately different. `x ∷ T` is a static
@@ -27,29 +27,29 @@ element of a tensor, vector or matrix and keeps the shape, with the same
 
 ## Recommended Patterns
 
-  - Parse with a fallback inline: `"invalid" ↦ int ⊥ 0`.
-  - Name the rounding when a float becomes an integer:
-        `x ↦ int via floor` (also `ceil`, `half_even`,
-        `trunc`).
-  - When the destination already has a type, use `let int n ↤ s`
-        instead of `let int n ← s ↦ int`, and convert shaped values with
-        `t ↠ i32 via trunc`.
+- Parse with a fallback inline: `"invalid" ↦ signed ⊥ 0`.
+- Name the rounding when a float becomes an integer:
+  `x ↦ signed via floor` (also `ceil`, `half_even`,
+  `trunc`).
+- When the destination already has a type, use `let signed n ↤ s`
+  instead of `let signed n ← s ↦ signed`, and convert shaped values with
+  `t ↠ i32 via trunc`.
 
 ## Common Mistakes
 
-  - **Converting a float to an integer without a rounding
-        (`E1367`):** `x ↦ int` must say `via floor`,
-        `ceil`, `half_even` or `trunc`.
-  - **Using `∷` as a conversion (`E1392`):**
-        `x ∷ int` on a float narrows, so it is refused; use
-        `↦`.
-  - **Leaving a failable conversion unhandled (`E1138`):**
-        outside `main`, give it `⊥ default`, a handler, or a
-        `⇥` clause.
-  - **Expecting an implicit int-to-float store (`E0905`):**
-        `let f64 f ← n` needs `n ↦ f64` or `↤`.
-  - **Converting a whole tensor to a scalar (`E1428`):**
-        there is no default element pick; use `↠` to keep the shape.
+- **Converting a float to an integer without a rounding
+  (`E1367`):** `x ↦ signed` must say `via floor`,
+  `ceil`, `half_even` or `trunc`.
+- **Using `∷` as a conversion (`E1392`):**
+  `x ∷ signed` on a float narrows, so it is refused; use
+  `↦`.
+- **Leaving a failable conversion unhandled (`E1138`):**
+  outside `main`, give it `⊥ default`, a handler, or a
+  `⇥` clause.
+- **Expecting an implicit integer-to-float store (`E0905`):**
+  `let f64 f ← n` needs `n ↦ f64` or `↤`.
+- **Converting a whole tensor to a scalar (`E1428`):**
+  there is no default element pick; use `↠` to keep the shape.
 
 ## Grammar
 
@@ -65,8 +65,8 @@ cast_expr ::= gradient_expr ('∷' type_annotation | conversio_expr | '↠' type
 import from "norma:console"
 
 main {
-    let _ n1 ← "42" ↦ int
-    let _ n2 ← "invalid" ↦ int ⊥ 0
+    let _ n1 ← "42" ↦ signed
+    let _ n2 ← "invalid" ↦ signed ⊥ 0
     let _ n3 ← "255" ↦ i32
     let _ f1 ← "3.14159" ↦ float
     let _ f2 ← "invalid" ↦ float ⊥ 0.0
@@ -74,7 +74,7 @@ main {
     let _ s2 ← 3.14 ↦ string
     let _ s3 ← true ↦ string
 
-    let _ roundtrip ← ("42" ↦ int) ↦ string
+    let _ roundtrip ← ("42" ↦ signed) ↦ string
     console.out ⇇ "§\n"(n1)
     console.out ⇇ "§\n"(n2)
     console.out ⇇ "§\n"(n3)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Command-Line Tools — Domains — Faber</title>
-<meta name="description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded norma:* modules, and inline tests.">
+<meta name="description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded faber:* modules, and inline tests.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Command-Line Tools — Domains — Faber">
-<meta property="og:description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded norma:* modules, and inline tests.">
+<meta property="og:description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded faber:* modules, and inline tests.">
 <meta property="og:url" content="https://faberlang.org/domains/cli/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Command-Line Tools — Domains — Faber">
-<meta name="twitter:description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded norma:* modules, and inline tests.">
+<meta name="twitter:description" content="Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded faber:* modules, and inline tests.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
       "@id": "https://faberlang.org/domains/cli/#webpage",
       "url": "https://faberlang.org/domains/cli/",
       "name": "Command-Line Tools — Domains — Faber",
-      "description": "Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded norma:* modules, and inline tests.",
+      "description": "Build standalone native POSIX CLI executables in Faber using Cranelift AOT, embedded faber:* modules, and inline tests.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://faberlang.org/#website"
@@ -161,9 +161,9 @@
     <p class="doc-kicker">Domain 05 · Command-line tools</p>
     <h1>Standalone native CLI binaries, built-in tests, and POSIX parity.</h1>
     <p class="doc-lede">
-      Faber builds standalone native CLI executables from a single <code>faber.toml</code> manifest via
-      <code>faber build -t clif</code>, backed by the embedded <code>norma:*</code> standard library
-      (<code>norma:process</code>, <code>norma:console</code>, <code>norma:fs</code>) and inline
+      Faber builds native CLI executables via <code>faber build -t clif</code>, backed by the embedded
+      <code>faber:*</code> standard library (<code>faber:process</code>, <code>faber:console</code>,
+      <code>faber:fs</code>) and inline
       <code>describe</code> / <code>test</code> blocks—no external test runner or packaging stack required.
     </p>
   </section>
@@ -207,32 +207,30 @@
       <a class="sec-meta" href="https://github.com/faberlang/coreutils">github.com/faberlang/coreutils →</a>
     </div>
     <p class="prose">
-      In <a href="https://github.com/faberlang/coreutils">faberlang/coreutils</a>, each POSIX.1-2024 / GNU 9.x
-      utility pairs a pure-Faber library (<code>src/lib.fab</code> with inline <code>test</code> blocks) with a
-      thin native entrypoint compiled via <code>faber build -t clif</code> and diff-tested byte-for-byte against
-      GNU coreutils.
+      <a href="https://github.com/faberlang/coreutils">faberlang/coreutils</a> explores POSIX and GNU utilities
+      with Faber libraries, native entrypoints, and GNU comparison tests. Its current sources use the retired
+      <code>int</code> type spelling and require migration before building with Faber 1.45.0.
     </p>
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title"><code>gnu/head/src/main.fab</code> &amp; build workflow</span>
-        <span class="code-caption">Verbatim from faberlang/coreutils · Cranelift JIT &amp; AOT</span>
+        <span class="code-title"><code>args.fab</code></span>
+        <span class="code-caption">$ faber run args.fab -- alpha beta → arguments: 2</span>
       </div>
-<pre class="code-pre" data-faber-format="skip"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"norma:process"</span>
-<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"./lib"</span> <span class="tok-kw">let</span> { run }
+<pre class="code-pre" data-faber-lang="faber"><code><span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:console"</span>
+<span class="tok-kw">import</span> <span class="tok-kw">from</span> <span class="tok-str">"faber:process"</span>
 
-<span class="tok-kw">main</span> <span class="tok-kw">args</span> args {
-    <span class="tok-kw">let</span> <span class="tok-ty">int</span> code <span class="tok-op">←</span> run(args)
-    process.exit_process(code)
+<span class="tok-kw">main</span> {
+    <span class="tok-kw">let</span> <span class="tok-ty">list</span><span class="tok-op">&lt;</span><span class="tok-ty">string</span><span class="tok-op">&gt;</span> args <span class="tok-op">←</span> process.argv()
+    console.out <span class="tok-op">⇇</span> <span class="tok-str">"arguments: §\n"</span>(args.length())
 }</code></pre>
     </div>
     <div class="code-block secondary" style="margin-top:12px;">
       <div class="code-head">
-        <span class="code-title">Check, test, and compile a standalone binary</span>
-        <span class="code-caption">Zero external build tools</span>
+        <span class="code-title">Check and compile the example</span>
+        <span class="code-caption">Cranelift AOT</span>
       </div>
-<pre class="code-pre"><code>$ faber check gnu/basename
-$ faber test gnu/basename
-$ faber build gnu/basename -t clif</code></pre>
+<pre class="code-pre"><code>$ faber check args.fab
+$ faber build args.fab -t clif</code></pre>
     </div>
     <div class="table-wrap" style="margin-top:14px;">
       <table class="booktabs">
@@ -246,8 +244,8 @@ $ faber build gnu/basename -t clif</code></pre>
         <tbody>
           <tr>
             <td class="td-mono"><a href="https://github.com/faberlang/coreutils"><strong>faberlang/coreutils</strong></a></td>
-            <td class="td-muted">Standalone POSIX.1-2024 + GNU 9.x utilities (<code>basename</code>, <code>cat</code>, <code>dirname</code>, <code>echo</code>, <code>head</code>, <code>pwd</code>, <code>seq</code>, <code>tail</code>, <code>tee</code>, <code>wc</code>, <code>yes</code>, …) using only embedded stdlib modules.</td>
-            <td class="td-mono td-ok">diff-test vs GNU</td>
+            <td class="td-muted">POSIX and GNU utilities including <code>basename</code>, <code>cat</code>, <code>head</code>, and <code>wc</code>.</td>
+            <td class="td-muted">GNU comparison tests; migration required for 1.45.0</td>
           </tr>
         </tbody>
       </table>
