@@ -143,10 +143,9 @@
     <p class="doc-kicker">Numbered research series (proof/papers/)</p>
     <h1>Technical papers &amp; companion demo repositories.</h1>
     <p class="doc-lede">
-      Every published report is compiled from LaTeX with automated compiler verification of all embedded
-      <code>.fab</code> listings, PDF round-trip text checks, and cross-validation against raw benchmark receipts.
-      Each entry opens a dedicated overview page with the full abstract, section outline, BibTeX citation, PDF
-      download, and companion GitHub repository.
+      Read the language and compiler studies revised for Faber 1.45.0, alongside the original GPU and
+      language-discovery experiments. Each paper includes a PDF, a four-page technical brief, a citation
+      and links to its sources.
     </p>
   </section>
 
@@ -177,14 +176,14 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td class="td-mono td-accent">00</td><td><a href="/papers/00-introducing-faber/"><strong>Introducing Faber</strong></a></td><td><span class="badge badge-living">Living</span></td><td class="td-mono td-right td-muted">Rev 2 · 1.33.0</td></tr>
+          <tr><td class="td-mono td-accent">00</td><td><a href="/papers/00-introducing-faber/"><strong>Introducing Faber</strong></a></td><td><span class="badge badge-living">Living</span></td><td class="td-mono td-right td-muted">Rev 3 · 1.45.0</td></tr>
           <tr class="highlight"><td class="td-mono td-accent">01</td><td><a href="/papers/01-single-source-gpu-scaling/"><strong>Single-Source GPU Computing from Laptop to 8× B300</strong></a></td><td><span class="badge badge-frozen">Frozen</span></td><td class="td-mono td-right td-muted">Rev 2 · 1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">03</td><td><a href="/papers/03-lexical-semiotics/"><strong>One Sign, One Job: Lexical Semiotics &amp; Positional Keywords</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">04</td><td><a href="/papers/04-sealed-locales/"><strong>One Canonical AST, Thirteen Sealed Locales</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">05</td><td><a href="/papers/05-four-purpose-built-irs/"><strong>Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">07</td><td><a href="/papers/07-destination-owned-numerics/"><strong>Destination-Owned Numerics</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">08</td><td><a href="/papers/08-local-static-facts/"><strong>Local Static Facts Without an SMT Solver</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
-          <tr><td class="td-mono td-accent">09</td><td><a href="/papers/09-values-arenas-conversations/"><strong>Values, Arenas, and Conversations</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
+          <tr><td class="td-mono td-accent">03</td><td><a href="/papers/03-lexical-semiotics/"><strong>One Sign, One Job: Lexical Semiotics &amp; Positional Keywords</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
+          <tr><td class="td-mono td-accent">04</td><td><a href="/papers/04-sealed-locales/"><strong>One Canonical AST, Fourteen Sealed Locales</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
+          <tr><td class="td-mono td-accent">05</td><td><a href="/papers/05-four-purpose-built-irs/"><strong>Purpose-Built Intermediate Representations in Faber</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
+          <tr><td class="td-mono td-accent">07</td><td><a href="/papers/07-destination-owned-numerics/"><strong>Destination-Owned Numerics</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
+          <tr><td class="td-mono td-accent">08</td><td><a href="/papers/08-local-static-facts/"><strong>Local Static Facts Without an SMT Solver</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
+          <tr><td class="td-mono td-accent">09</td><td><a href="/papers/09-values-arenas-conversations/"><strong>Values, Arenas, and Conversations</strong></a></td><td><span class="badge badge-draft">Draft</span></td><td class="td-mono td-right td-muted">1.45.0</td></tr>
           <tr class="highlight"><td class="td-mono td-accent">11</td><td><a href="/papers/11-binary-is-the-documentation/"><strong>The Binary Is the Documentation: Self-Guided LLM Language Discovery</strong></a></td><td><span class="badge badge-frozen">Frozen</span></td><td class="td-mono td-right td-muted">1.33.0</td></tr>
         </tbody>
       </table>
@@ -203,16 +202,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 00</span>
           <span class="paper-status"><span class="badge badge-living">Living</span></span>
-          <span class="paper-meta-ver">Rev 2<br>faber 1.33.0</span>
+          <span class="paper-meta-ver">Rev 3<br>faber 1.45.0</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
             <a href="/papers/00-introducing-faber/">Introducing Faber</a>
           </h3>
           <p class="paper-abstract">
-            Permanent living overview of Faber: surface regularity, thirteen sealed reader locales, three-tier
-            value and arena lifecycle, destination-owned numerics, local static facts, and the four-IR compiler
-            architecture.
+            Eight programs introduce Faber’s notation, value semantics and execution model. Two versions of a heat-diffusion kernel show what changes when a program moves between English and Simplified Chinese.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/00-introducing-faber/">Abstract &amp; PDF</a>
@@ -226,16 +223,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 05</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
-            <a href="/papers/05-four-purpose-built-irs/">Four Purpose-Built IRs: Composing HIR, AIR, MIR, and KIR with Canonical S-Expression Boundaries</a>
+            <a href="/papers/05-four-purpose-built-irs/">Purpose-Built Intermediate Representations in Faber</a>
           </h3>
           <p class="paper-abstract">
-            Layer responsibilities across typed HIR, pure-functional AIR (above MIR for reverse-mode AD and StableHLO
-            export), hybrid basic-block MIR, and GPU/CPU KIR (below MIR), with schema-versioned <code>faber emit</code>
-            S-expression boundaries, protocol-v1 <code>faber-emit-*</code> plugins, fail-closed refusals, and 62 live probes.
+            Follow a program through five intermediate representations. The paper shows where native and device compilation diverge and how to distinguish successful emission from a working executable.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/05-four-purpose-built-irs/">Abstract &amp; PDF</a>
@@ -317,16 +312,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 03</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
             <a href="/papers/03-lexical-semiotics/">One Sign, One Job: Lexical Semiotics, Mathematical Glyphs, and Positional Keywords in Faber</a>
           </h3>
           <p class="paper-abstract">
-            Front-end design report detailing Faber's separation of runtime arrows (<code>← ↤ ↢ ⇇ → ⇥</code>)
-            from compile-time declarations (<code>= :</code>), call-site mutability visibility, semicolon-free
-            parsing, multi-section files, and live-verified parser probes.
+            When can a keyword be used as a name? The paper tests 234 English spellings in nine grammatical positions and explains why a name accepted in a declaration may fail in an expression.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/03-lexical-semiotics/">Abstract &amp; PDF</a>
@@ -340,17 +333,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 04</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
-            <a href="/papers/04-sealed-locales/">One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift</a>
+            <a href="/papers/04-sealed-locales/">One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift</a>
           </h3>
           <p class="paper-abstract">
-            Canonical Latin-keyed semantic identity registry projected through thirteen sealed, non-inheriting locale
-            packs across seven writing scripts, with an exhaustive 13-pack census, lossless HIR-backed
-            <code>faber convert</code> round-trips, decoupled code vs. diagnostic locales, and a 281-word Latin
-            collision sweep.
+            A word-processing program produced identical CPU output in all fourteen reader locales. A second experiment tests how 287 candidate names behave when converted to Latin.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/04-sealed-locales/">Abstract &amp; PDF</a>
@@ -364,17 +354,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 07</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
             <a href="/papers/07-destination-owned-numerics/">Destination-Owned Numerics: Exact Intermediates, Store Policies, and Parameterized Floating Point</a>
           </h3>
           <p class="paper-abstract">
-            Exact host integer intermediates versus the explicit 64-bit kernel envelope, single-application store
-            policies (<code>trapping</code>, <code>saturating</code>, <code>wrapping</code>) with interval refinements,
-            <code>float[S, E, M]</code>, OCP <code>UE8M0</code>, <code>decimal[W, S]</code>, <code>bits[W]</code>,
-            and <code>complex&lt;T&gt;</code> audited across 10-host × 22-feature and 5-kernel × 15-feature matrices.
+            Splitting an expression across two stores can change its value. The examples isolate the effects of saturation, intermediate width and floating-point rounding on the host and in kernels.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/07-destination-owned-numerics/">Abstract &amp; PDF</a>
@@ -388,17 +375,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 08</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
             <a href="/papers/08-local-static-facts/">Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</a>
           </h3>
           <p class="paper-abstract">
-            Deterministic intraprocedural null/union narrowing and integer intervals with versioned container lengths,
-            three-way indexing &amp; <code>slice</code> contracts (including GPU Metal bounds-check elision),
-            <code>&lt;via P&gt;</code> policy generics with branch-free monomorphization, and unified clause-based
-            <code>for</code>/<code>∑</code>/<code>scan</code>/<code>sort</code> loops.
+            A guard can establish that the next element of a list exists. The paper examines when that proof survives a mutation and when the compiler can omit a bounds check in emitted Metal code.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/08-local-static-facts/">Abstract &amp; PDF</a>
@@ -412,17 +396,14 @@
         <div class="paper-meta">
           <span class="paper-num">Paper 09</span>
           <span class="paper-status"><span class="badge badge-draft">Draft</span></span>
-          <span class="paper-meta-ver">faber 1.33.0<br>2026-12-07</span>
+          <span class="paper-meta-ver">faber 1.45.0<br>2026-12-31</span>
         </div>
         <div class="paper-body">
           <h3 class="paper-title">
             <a href="/papers/09-values-arenas-conversations/">Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State</a>
           </h3>
           <p class="paper-abstract">
-            Three-tier value acquisition with body-local <code>ref</code> borrows and deep read-only <code>let</code>,
-            explicit Cranelift root arenas with mark-and-sweep host tensor recycling, four postfix callable qualifiers
-            (<code>pure</code>/<code>static</code>/<code>readonly</code>/<code>capture</code>), statement-boundary
-            <code>async</code>, and typed <code>call</code>/<code>@ answer</code> route conversations.
+            Examples trace a buffer through copying, borrowing and transfer, show how scoped arenas reclaim temporary storage, and distinguish direct route replies from streams of values.
           </p>
           <div class="paper-links">
             <a class="link-primary" href="/papers/09-values-arenas-conversations/">Abstract &amp; PDF</a>
@@ -568,8 +549,9 @@
         <span class="badge badge-frozen">Frozen</span> reports are receipt-pinned, independently audited snapshots.
         <span class="badge badge-draft">Draft</span> reports are live-verified against the tagged <code>1.x</code>
         compiler release and remain open to revision as features evolve prior to Faber 2.0 or archival freezing.
-        Every build runs <code>faber check --deny-warnings</code> on embedded listings and round-trips PDF text via
-        <code>pdftotext</code>.
+        A verified build checks the examples with <code>faber check --deny-warnings</code>, runs them,
+        and compares the listings extracted from the PDF with their source. The publication workflow
+        can also typeset the papers without rerunning the compiler.
       </div>
     </div>
   </section>

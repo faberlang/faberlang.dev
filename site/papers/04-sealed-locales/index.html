@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper 04: Thirteen Sealed Locales — Faber</title>
-<meta name="description" content="Multilingual front-end architecture projecting one canonical keyed AST through thirteen sealed locale packs across seven writing scripts and conversion audits.">
+<title>Paper 04: Fourteen Sealed Locales — Faber</title>
+<meta name="description" content="Multilingual front-end architecture projecting one canonical keyed AST through fourteen sealed locale packs across seven writing scripts and conversion audits.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 <link rel="alternate" type="text/markdown" href="/install.md" title="Agent install guide">
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Paper 04: One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift">
-<meta property="og:description" content="Multilingual front-end architecture projecting one canonical keyed AST through thirteen sealed locale packs across seven writing scripts and conversion audits.">
+<meta property="og:title" content="Paper 04: One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift">
+<meta property="og:description" content="Multilingual front-end architecture projecting one canonical keyed AST through fourteen sealed locale packs across seven writing scripts and conversion audits.">
 <meta property="og:url" content="https://faberlang.org/papers/04-sealed-locales/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -24,11 +24,11 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
-<meta name="twitter:title" content="Paper 04: One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift">
-<meta name="twitter:description" content="Multilingual front-end architecture projecting one canonical keyed AST through thirteen sealed locale packs across seven writing scripts and conversion audits.">
-<meta name="citation_title" content="One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift">
+<meta name="twitter:title" content="Paper 04: One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift">
+<meta name="twitter:description" content="Multilingual front-end architecture projecting one canonical keyed AST through fourteen sealed locale packs across seven writing scripts and conversion audits.">
+<meta name="citation_title" content="One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift">
 <meta name="citation_author" content="Faber Language Project">
-<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Faber Language Project">
 <meta name="citation_technical_report_number" content="Faber Technical Paper 04">
 <meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">
@@ -40,12 +40,13 @@
     {
       "@type": "ScholarlyArticle",
       "@id": "https://faberlang.org/papers/04-sealed-locales/#article",
-      "headline": "One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift",
-      "name": "One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift",
-      "description": "Multilingual front-end architecture projecting one canonical Latin-keyed AST through thirteen sealed locale packs across seven writing scripts, with a 13-pack census and HIR conversion audit.",
+      "headline": "One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift",
+      "name": "One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift",
+      "description": "Fourteen sealed locale packs share a canonical AST. A release census and conversion audit describe the evidence and its limits.",
       "url": "https://faberlang.org/papers/04-sealed-locales/",
       "identifier": "Faber Technical Paper 04",
       "datePublished": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "author": {
@@ -90,8 +91,8 @@
     {
       "@type": "VideoObject",
       "@id": "https://faberlang.org/papers/04-sealed-locales/#video",
-      "name": "One Canonical AST, Thirteen Sealed Locales (Paper 04 Overview)",
-      "description": "1080p visual walkthrough of Paper 04 — thirteen sealed locale packs across seven writing scripts, canonical Latin-keyed AST lowering, sealing headers, and HIR-backed source conversion.",
+      "name": "One Canonical AST, Thirteen Sealed Locales (Paper 04 Historical Overview)",
+      "description": "Historical Paper 04 overview recorded for Faber 1.33.0, covering thirteen locale packs and source conversion.",
       "thumbnailUrl": "https://faberlang.org/papers/04-sealed-locales/reel-poster.png",
       "contentUrl": "https://faberlang.org/papers/04-sealed-locales/reel.mp4",
       "embedUrl": "https://faberlang.org/papers/04-sealed-locales/",
@@ -186,10 +187,10 @@
     <div class="paper-hero-meta">
       <span class="paper-hero-id">Faber Technical Paper 04</span>
       <span class="badge badge-draft">Draft</span>
-      <span>faber 1.33.0 · 2026-12-07</span>
+      <span>faber 1.45.0 · 2026-12-31</span>
     </div>
-    <h1>One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift</h1>
-    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <h1>One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift</h1>
+    <p class="paper-byline">Faber Language Project · Revised 31 December 2026</p>
     <div class="paper-actions">
       <a class="btn-primary" href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">Read PDF ↗</a>
       <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/04-sealed-locales">LaTeX &amp; source</a>
@@ -201,9 +202,8 @@
       <div class="paper-abstract-col">
         <h2 class="sec-h" id="abstract-h">Abstract</h2>
         <div class="paper-abstract-body">
-          <p>Attempts to localize textual programming languages via parser forks, preprocessor macros, or permissive bilingual aliasing historically founder on grammar drift, silent keyword shadowing, and incompatible ecosystems. We present the multilingual front-end architecture of <strong>Faber</strong> (<code>faber 1.33.0</code>), which anchors a single formal grammar, canonical abstract syntax tree (AST), and typed high-level intermediate representation (HIR) to a stable Latin-keyed semantic identity registry projected through <strong>thirteen sealed, non-inheriting locale packs</strong> spanning seven writing scripts (<code>ar</code>, <code>de</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>hi</code>, <code>la</code>, <code>pt-BR</code>, <code>ru</code>, <code>th-TH</code>, <code>vi</code>, <code>zh-Hans</code>, <code>zh-Hant</code>). Every source file seals its core language syntax (keywords, built-in types, annotations, directives, and <code>via</code> policy words) strictly to one pack with zero fallback to Latin or English, while multi-file packages freely combine modules authored in different locales and decouple diagnostic prose (<code>--diagnostics-locale</code>) from source code vocabulary.</p>
-          <p>We report an exhaustive quantitative census across all thirteen shipped packs (229–231 keywords, 59 types, 16–204 intrinsics, 1,982 diagnostic entries per pack with zero absent rows, and 10–364 member projections for <code>norma</code>, Faber's standard library), verify live refusal diagnostics across sealing boundaries, and evaluate HIR-backed source conversion (<code>faber convert</code>) over a complete 13-locale round-trip. All thirteen converted programs execute with byte-identical output and round-trip idempotently back to canonical <code>en</code>; an exhaustive 281-word Latin target-collision sweep exposes a slot-dependent boundary where built-in types survive all slots, declaration/read keywords pass while 51 statement-head keywords fail closed (<code>E0049</code>) on assignment targets, and 9 expression-head keywords fail closed (<code>E0049</code>) on reads.</p>
-          <p>Equally important, our audit surfaces concrete <code>1.33.0</code> defects and boundaries: incomplete <code>norma:sink</code> type rows in five translated packs (<code>de</code>, <code>es</code>, <code>fr</code>, <code>pt-BR</code>, <code>ru</code>) emit <code>W0027</code> and break <code>console.out ⇇</code> with <code>E1180</code>; <code>faber convert</code> does not translate <code>+++ faber test</code> sections, canonicalizes standard-library member calls one-way, rejects deprecated <code>print</code> (<code>E0049</code>), and fails on typed discard bindings (<code>E0044</code>); and user identifiers, comments, bidirectional rendering, and human/LLM productivity measurements remain explicitly outside scope.</p>
+          <p>Localizing a programming language requires a compiler to distinguish the words it owns from the names chosen by the programmer. A translation that preserves a variable name may place that name in a context where the destination grammar gives it another meaning. Faber 1.45.0 uses a single grammar and a common abstract syntax tree (AST) with fourteen vocabularies, each selected at the level of a source file.</p>
+          <p>We converted a word-processing program to all fourteen locales. Each version produced identical output on the CPU, and each converted back to the same canonical English source. Selected fields of the typed high-level intermediate representation (HIR) also agreed after normalization. A separate experiment tested 287 candidate names during conversion to Latin. The compiler rejected six names in a read expression and eleven in an assignment. Together, these results show how the grammatical position of an identifier can limit the conversion of an otherwise valid program.</p>
         </div>
       </div>
 
@@ -213,8 +213,8 @@
           <tbody>
             <tr><th>Series</th><td>Paper 04</td></tr>
             <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
-            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
-            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Compiler</th><td>faber 1.45.0</td></tr>
+            <tr><th>Date</th><td>2026-12-31</td></tr>
             <tr><th>Author</th><td>Faber Language Project</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf">Paper 04 PDF ↗</a></td></tr>
             <tr><th>Brief</th><td><a href="/papers/04-sealed-locales/brief.pdf">4-page brief PDF ↗</a></td></tr>
@@ -222,7 +222,7 @@
           </tbody>
         </table>
         <a class="paper-preview" href="https://faberlang.github.io/proof/papers/04-sealed-locales.pdf" aria-label="Open Paper 04 PDF">
-          <img src="/assets/papers/04-sealed-locales-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 04: Thirteen Sealed Locales (PDF)">
+          <img src="/assets/papers/04-sealed-locales-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 04 PDF">
           <span class="paper-preview-cap">
             <span>Page 1 preview</span>
             <span class="paper-preview-cta">Open PDF ↗</span>
@@ -237,7 +237,7 @@
       <div class="paper-brief-copy">
         <span class="paper-brief-kicker">4-page technical brief · PDF</span>
         <p class="paper-brief-title">View the Technical Brief overview</p>
-        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 04: one canonical AST projected through thirteen sealed locale packs across seven scripts, sealing headers, and HIR-backed conversion.</p>
+        <p class="paper-brief-desc">Four-page summary of the locale inventory, word-audit conversion, collision sweep, and limits of the evidence.</p>
       </div>
       <a class="btn-secondary paper-brief-cta" href="/papers/04-sealed-locales/brief.pdf">Open brief PDF ↗</a>
     </div>
@@ -251,18 +251,18 @@
     <ol class="paper-toc">
         <li data-sec="01">Introduction</li>
         <li data-sec="02">Canonical Identity Registry and Vocabulary Partition</li>
-        <li data-sec="03">Thirteen Sealed Locales: Census and Refusal Semantics</li>
-        <li data-sec="04">Locale Resolution, Polyglot Packages, and Decoupled Diagnostics</li>
-        <li data-sec="05">HIR-Backed Source Conversion (<code>faber convert</code>)</li>
-        <li data-sec="06">Single-Source Localized EBNF and Tooling Projection</li>
+        <li data-sec="03">Locale Inventory and Sealing</li>
+        <li data-sec="04">Locale Resolution and Polyglot Packages</li>
+        <li data-sec="05">HIR-Backed Source Conversion</li>
+        <li data-sec="06">Localized Grammar and Tooling</li>
         <li data-sec="07">Related Work</li>
-        <li data-sec="08">Limitations, Trade-Offs, and Conclusion</li>
+        <li data-sec="08">Limitations and Conclusion</li>
     </ol>
   </section>
 
   <section class="sec" aria-labelledby="overview-video-h">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="overview-video-h">Overview Video</h2>
+      <h2 class="sec-h" id="overview-video-h">Historical Overview Video (Faber 1.33.0)</h2>
       <a class="sec-meta" href="/papers/04-sealed-locales/reel.mp4">Open MP4 →</a>
     </div>
     <figure class="paper-reel">
@@ -283,7 +283,7 @@
         </video>
       </div>
       <figcaption class="paper-reel-cap">
-        1080p visual walkthrough of Paper 04 — thirteen sealed locales across seven scripts, canonical identity registry, sealing headers, HIR-backed conversion, and install paths.
+        Historical overview recorded for Faber 1.33.0: thirteen locales, canonical identity, and source conversion.
       </figcaption>
     </figure>
   </section>
@@ -295,25 +295,25 @@
         <span class="code-title">BibTeX</span>
         <div class="code-right">
           <button type="button" class="copy-btn" data-copy="@techreport{faber2026paper04,
-  title       = {One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift},
+  title       = {One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift},
   author      = {{Faber Language Project}},
   institution = {Faber Language Project},
   number      = {Faber Technical Paper 04},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/04-sealed-locales/}
 }">Copy</button>
         </div>
       </div>
 <pre class="code-pre"><code>@techreport{faber2026paper04,
-  title       = {One Canonical AST, Thirteen Sealed Locales: Multilingual Programming Without Semantic Drift},
+  title       = {One Canonical AST, Fourteen Sealed Locales: Multilingual Programming Without Semantic Drift},
   author      = {{Faber Language Project}},
   institution = {Faber Language Project},
   number      = {Faber Technical Paper 04},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/04-sealed-locales/}
 }</code></pre>
     </div>
@@ -321,7 +321,7 @@
 
   <nav class="paper-pager" aria-label="Paper series navigation">
     <a href="/papers/03-lexical-semiotics/">← Paper 03: One Sign, One Job</a>
-    <a class="pager-next" href="/papers/05-four-purpose-built-irs/">Paper 05: Four Purpose-Built IRs →</a>
+    <a class="pager-next" href="/papers/05-four-purpose-built-irs/">Paper 05: Purpose-Built Intermediate Representations in Faber →</a>
   </nav>
 
 </main>
