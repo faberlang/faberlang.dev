@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper 09: Values, Arenas, and Conversations — Faber</title>
-<meta name="description" content="Three-tier value acquisition without lifetimes, explicit Cranelift root arenas, postfix callable qualifiers, statement-boundary async, and typed conversations.">
+<meta name="description" content="Faber 1.45.0 value acquisition, native arenas, callable effects, statement-boundary async, and typed routes, with verified examples and target limits.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Paper 09: Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State">
-<meta property="og:description" content="Three-tier value acquisition without lifetimes, explicit Cranelift root arenas, postfix callable qualifiers, statement-boundary async, and typed conversations.">
+<meta property="og:description" content="Faber 1.45.0 value acquisition, native arenas, callable effects, statement-boundary async, and typed routes, with verified examples and target limits.">
 <meta property="og:url" content="https://faberlang.org/papers/09-values-arenas-conversations/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Paper 09: Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State">
-<meta name="twitter:description" content="Three-tier value acquisition without lifetimes, explicit Cranelift root arenas, postfix callable qualifiers, statement-boundary async, and typed conversations.">
+<meta name="twitter:description" content="Faber 1.45.0 value acquisition, native arenas, callable effects, statement-boundary async, and typed routes, with verified examples and target limits.">
 <meta name="citation_title" content="Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State">
 <meta name="citation_author" content="Faber Language Project">
-<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Faber Language Project">
 <meta name="citation_technical_report_number" content="Faber Technical Paper 09">
 <meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">
@@ -42,10 +42,11 @@
       "@id": "https://faberlang.org/papers/09-values-arenas-conversations/#article",
       "headline": "Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State",
       "name": "Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State",
-      "description": "Three-tier value acquisition without lifetimes, explicit Cranelift root arenas and selective tensor reclamation, postfix callable qualifiers, statement-boundary async, and typed route conversations.",
+      "description": "Faber 1.45.0 value acquisition, native arenas, callable effects, statement-boundary async, and typed routes, with verified examples and target limits.",
       "url": "https://faberlang.org/papers/09-values-arenas-conversations/",
       "identifier": "Faber Technical Paper 09",
       "datePublished": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "author": {
@@ -90,8 +91,8 @@
     {
       "@type": "VideoObject",
       "@id": "https://faberlang.org/papers/09-values-arenas-conversations/#video",
-      "name": "Values, Arenas, and Conversations (Paper 09 Overview)",
-      "description": "1080p visual walkthrough of Paper 09 — three-tier values without lifetimes, explicit root arenas and selective tensor reclamation, postfix callable qualifiers, statement-boundary async, and typed route conversations.",
+      "name": "Values, Arenas, and Conversations (Historical Paper 09 Overview)",
+      "description": "Historical overview recorded for Paper 09 on faber 1.33.0.",
       "thumbnailUrl": "https://faberlang.org/papers/09-values-arenas-conversations/reel-poster.png",
       "contentUrl": "https://faberlang.org/papers/09-values-arenas-conversations/reel.mp4",
       "embedUrl": "https://faberlang.org/papers/09-values-arenas-conversations/",
@@ -187,10 +188,10 @@
     <div class="paper-hero-meta">
       <span class="paper-hero-id">Faber Technical Paper 09</span>
       <span class="badge badge-draft">Draft</span>
-      <span>faber 1.33.0 · 2026-12-07</span>
+      <span>faber 1.45.0 · revised 2026-12-31</span>
     </div>
     <h1>Values, Arenas, and Conversations: Memory Without Lifetimes and Effects Without Shared State</h1>
-    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <p class="paper-byline">Faber Language Project · Revised 31 December 2026</p>
     <div class="paper-actions">
       <a class="btn-primary" href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">Read PDF ↗</a>
       <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/09-values-arenas-conversations">LaTeX &amp; source</a>
@@ -202,9 +203,8 @@
       <div class="paper-abstract-col">
         <h2 class="sec-h" id="abstract-h">Abstract</h2>
         <div class="paper-abstract-body">
-          <p>Systems languages typically ask programmers to choose among pervasive lifetime-parameter annotations (as in Rust), general tracing garbage collection (as in Go or Java), or unchecked manual allocators paired with shared-memory synchronization (as in C and Zig). We present and audit the memory-lifecycle and effect-isolation model of <strong>Faber</strong> (<code>faber 1.33.0</code>), which coordinates five locally inspectable mechanisms without lifetime polymorphism or shared-mutable-state concurrency.</p>
-          <p>These five mechanisms are: (1) a three-tier value-acquisition taxonomy partitioning always-copy scalars and register aggregates, non-aliasing bounded buffers with body-local freeze-until-last-use borrows (<code>ref</code>) and parameter-backed view returns (<code>→ ref T</code>), and aliasing heap containers guarded by deep read-only <code>let</code>; (2) an explicit stack-owned Cranelift native root arena paired with transient arbitrary-precision <code>inf</code> operand pooling and precise root-stack mark-and-sweep recycling over the host tensor handle table alone; (3) four orthogonal postfix callable and block qualifiers (<code>pure</code>, <code>static</code>, <code>readonly</code>, <code>capture</code>) with intra-module greatest-fixed-point inference for <code>pure</code> and <code>static</code>; (4) statement-boundary <code>async</code> and generators (<code>await</code>, <code>← await</code>, <code>↢</code>, <code>return await</code>, <code>yield await</code>) enforcing hard compile-time checks against discarded failable promises; and (5) typed <code>call</code>/<code>@ answer</code> route conversations (<code>channel&lt;O, R&gt;</code>) separating host and service effects from shared state.</p>
-          <p>Every runnable <code>.fab</code> listing, diagnostic refusal code, and cross-target capability matrix cell in this report is verified live against <code>faber 1.33.0</code>. We state our boundaries plainly: scoped child arena regions for mid-run reclamation of unbounded lists, strings, maps, and classes are not yet shipped (excluding long-lived daemon workloads today); Tier 3 heap containers allow sequential mutable aliasing; <code>static</code> forbids unbounded host collections, strings, <code>inf</code>, promises, iterators, and routes while still admitting <code>class</code>, <code>tensor</code>, <code>sparse</code>, and <code>pages[N]</code>; Cranelift <code>async</code> currently executes eagerly and refuses stored failable promise carriers; user <code>@ answer</code> single-turn routes currently dispatch synchronously on the caller's thread (and generator routes on a lockstep rendezvous thread) rather than via a concurrent actor scheduler; and this report evaluates static contracts and runtime architecture rather than wall-clock performance benchmarks.</p>
+          <p>A read-only view can prevent a write through one name while leaving another name free to modify the same storage. Faber 1.45.0 distinguishes this form of aliasing from a view of a bounded buffer, which can temporarily prevent writes to the source. We use the distinction to examine what a caller can infer about mutation, allocation and communication from a function signature and its call sites.</p>
+          <p>We trace a bounded buffer through copying, borrowing and transfer, then examine how a function can reclaim temporary storage while returning a value to its caller. Further examples distinguish a direct route reply from a channel that yields multiple values. We test these contracts using executable programs and diagnostic cases. A separate comparison of fourteen programs across ten compilation targets identifies where the tested implementation can execute a program, emit code or report a limitation.</p>
         </div>
       </div>
 
@@ -214,8 +214,8 @@
           <tbody>
             <tr><th>Series</th><td>Paper 09</td></tr>
             <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
-            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
-            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Compiler</th><td>faber 1.45.0</td></tr>
+            <tr><th>Revised</th><td>2026-12-31</td></tr>
             <tr><th>Author</th><td>Faber Language Project</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf">Paper 09 PDF ↗</a></td></tr>
             <tr><th>Brief</th><td><a href="/papers/09-values-arenas-conversations/brief.pdf">4-page brief PDF ↗</a></td></tr>
@@ -223,7 +223,7 @@
           </tbody>
         </table>
         <a class="paper-preview" href="https://faberlang.github.io/proof/papers/09-values-arenas-conversations.pdf" aria-label="Open Paper 09 PDF">
-          <img src="/assets/papers/09-values-arenas-conversations-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 09: Values, Arenas, and Conversations (PDF)">
+          <img src="/assets/papers/09-values-arenas-conversations-p1.webp" width="760" height="984" alt="Page 1 preview of Paper 09: Values, Arenas, and Conversations">
           <span class="paper-preview-cap">
             <span>Page 1 preview</span>
             <span class="paper-preview-cta">Open PDF ↗</span>
@@ -238,7 +238,7 @@
       <div class="paper-brief-copy">
         <span class="paper-brief-kicker">4-page technical brief · PDF</span>
         <p class="paper-brief-title">View the Technical Brief overview</p>
-        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 09: three-tier value lifecycle, explicit root arenas with selective reclamation, postfix callable qualifiers, statement-boundary <code>async</code>, and typed conversations.</p>
+        <p class="paper-brief-desc">A four-page account of value acquisition, child and root arenas, callable effects, async, routes, and the pinned target census.</p>
       </div>
       <a class="btn-secondary paper-brief-cta" href="/papers/09-values-arenas-conversations/brief.pdf">Open brief PDF ↗</a>
     </div>
@@ -255,7 +255,7 @@
         <li data-sec="03">Explicit Root Arenas and Selective Reclamation</li>
         <li data-sec="04">Postfix Callable and Block Effect Discipline</li>
         <li data-sec="05">Statement-Boundary <code>async</code> and Generators</li>
-        <li data-sec="06">Typed Route Conversations (<code>call</code> / <code>@ answer</code>)</li>
+        <li data-sec="06">Typed Route Conversations</li>
         <li data-sec="07">Cross-Target Lowering Boundaries and Related Work</li>
         <li data-sec="08">Threats to Validity, Limitations, and Conclusion</li>
     </ol>
@@ -263,7 +263,7 @@
 
   <section class="sec" aria-labelledby="overview-video-h">
     <div class="sec-title-row">
-      <h2 class="sec-h" id="overview-video-h">Overview Video</h2>
+      <h2 class="sec-h" id="overview-video-h">Historical Overview Video</h2>
       <a class="sec-meta" href="/papers/09-values-arenas-conversations/reel.mp4">Open MP4 →</a>
     </div>
     <figure class="paper-reel">
@@ -284,7 +284,7 @@
         </video>
       </div>
       <figcaption class="paper-reel-cap">
-        1080p visual walkthrough of Paper 09 — three-tier values, explicit root arenas, statement-boundary async and generators, typed route conversations, and install paths.
+        Historical overview recorded for Paper 09 on faber 1.33.0. The current paper is revised for 1.45.0.
       </figcaption>
     </figure>
   </section>
@@ -302,7 +302,7 @@
   number      = {Faber Technical Paper 09},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/09-values-arenas-conversations/}
 }">Copy</button>
         </div>
@@ -314,7 +314,7 @@
   number      = {Faber Technical Paper 09},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/09-values-arenas-conversations/}
 }</code></pre>
     </div>

@@ -50,7 +50,7 @@ and prints `Hello, world!`. When a check fails, read the diagnostic code first.
 Codes are stable search handles (`E####`, `W####`, `I####`):
 `faber explain <CODE>` prints the entry.
 
-One file uses one reader locale (thirteen locales are supported; untagged files
+One file uses one reader locale (fourteen locales are supported; untagged files
 default to `en`). See https://faberlang.org/agents/locales.md before writing
 any other.
 

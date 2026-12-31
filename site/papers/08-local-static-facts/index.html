@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper 08: Local Static Facts — Faber</title>
-<meta name="description" content="Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, and first-class &lt;via P&gt; policy generics.">
+<meta name="description" content="Local narrowing, indexing contracts, policy generics, and iteration in Faber 1.45.0, with selected evidence and limitations.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Faber">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Paper 08: Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics">
-<meta property="og:description" content="Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, and first-class &lt;via P&gt; policy generics.">
+<meta property="og:description" content="Local narrowing, indexing contracts, policy generics, and iteration in Faber 1.45.0, with selected evidence and limitations.">
 <meta property="og:url" content="https://faberlang.org/papers/08-local-static-facts/">
 <meta property="og:image" content="https://faberlang.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://faberlang.org/assets/og-card.png">
 <meta name="twitter:title" content="Paper 08: Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics">
-<meta name="twitter:description" content="Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, and first-class &lt;via P&gt; policy generics.">
+<meta name="twitter:description" content="Local narrowing, indexing contracts, policy generics, and iteration in Faber 1.45.0, with selected evidence and limitations.">
 <meta name="citation_title" content="Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics">
 <meta name="citation_author" content="Faber Language Project">
-<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Faber Language Project">
 <meta name="citation_technical_report_number" content="Faber Technical Paper 08">
 <meta name="citation_pdf_url" content="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">
@@ -42,10 +42,11 @@
       "@id": "https://faberlang.org/papers/08-local-static-facts/#article",
       "headline": "Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics",
       "name": "Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics",
-      "description": "Solver-free intraprocedural narrowing and intervals, three-way indexing with GPU bounds-check elision, first-class <via P> policy generics, and unified clause-based iteration.",
+      "description": "Local narrowing, indexing contracts, policy generics, and iteration in Faber 1.45.0, with selected evidence and limitations.",
       "url": "https://faberlang.org/papers/08-local-static-facts/",
       "identifier": "Faber Technical Paper 08",
       "datePublished": "2026-12-07",
+      "dateModified": "2026-12-31",
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "author": {
@@ -91,7 +92,7 @@
       "@type": "VideoObject",
       "@id": "https://faberlang.org/papers/08-local-static-facts/#video",
       "name": "Local Static Facts Without an SMT Solver (Paper 08 Overview)",
-      "description": "1080p visual walkthrough of Paper 08 — solver-free intraprocedural flow narrowing, versioned lengths and proven GPU indexing, first-class policy generics, and unified clause-based iteration.",
+      "description": "Historical overview recorded for faber 1.33.0, covering local static facts and selected backend observations.",
       "thumbnailUrl": "https://faberlang.org/papers/08-local-static-facts/reel-poster.png",
       "contentUrl": "https://faberlang.org/papers/08-local-static-facts/reel.mp4",
       "embedUrl": "https://faberlang.org/papers/08-local-static-facts/",
@@ -187,10 +188,10 @@
     <div class="paper-hero-meta">
       <span class="paper-hero-id">Faber Technical Paper 08</span>
       <span class="badge badge-draft">Draft</span>
-      <span>faber 1.33.0 · 2026-12-07</span>
+      <span>faber 1.45.0 · 2026-12-31</span>
     </div>
     <h1>Local Static Facts Without an SMT Solver: Unified Narrowing, Proven Indexing, and Policy Generics</h1>
-    <p class="paper-byline">Faber Language Project · 2026-12-07</p>
+    <p class="paper-byline">Faber Language Project · Revised 31 December 2026</p>
     <div class="paper-actions">
       <a class="btn-primary" href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Read PDF ↗</a>
       <a class="btn-secondary" href="https://github.com/faberlang/proof/tree/main/papers/08-local-static-facts">LaTeX &amp; source</a>
@@ -202,9 +203,8 @@
       <div class="paper-abstract-col">
         <h2 class="sec-h" id="abstract-h">Abstract</h2>
         <div class="paper-abstract-body">
-          <p>Static safety for indexing, nullability, and compile-time specialization usually forces a binary choice: either rely on silent backend optimizers that offer no language-level contract when a check fails to disappear, or adopt a Satisfiability Modulo Theories (SMT)-backed refinement or dependent verifier that carries annotation burden and documented proof instability. We present the solver-free local static-fact layer of <strong>Faber</strong> (<code>faber 1.33.0</code>), which coordinates four language mechanisms around a deterministic, strictly intraprocedural dataflow pass.</p>
-          <p>Specifically, we detail: (1) unified flow-sensitive null/union narrowing and single-endpoint integer intervals with versioned container lengths and symbolic size-product equalities; (2) three-way explicit indexing (<code>xs[i]</code>, <code>xs.get(i)</code>, <code>xs.at(i)</code>) and <code>slice</code> contracts that discharge compile-time error handlers on the host and physically elide bounds checks and fault buffers in GPU device kernels; (3) first-class compile-time policy generics (<code>&lt;via P&gt;</code>) with definition-time closed-domain exhaustion and branch-free monomorphization inside a three-stratum generic parameter system (<code>Type</code>, <code>size</code>, <code>via</code>); and (4) a unified clause-based iteration grammar (<code>for</code>, <code>reduce</code>/<code>∑</code>, <code>scan</code>, <code>sort</code>) whose loop heads directly seed static bounds and narrowing facts.</p>
-          <p>Every cited diagnostic code, GPU Metal lowering receipt, TypeScript policy-specialization receipt, and runnable <code>.fab</code> listing in this report is verified live against <code>faber 1.33.0</code>. We state our boundaries plainly: the analysis is strictly intraprocedural, stores at most one lower and one upper endpoint per binding, conservatively invalidates list lengths across any non-read-only call (including <code>pure</code> user functions), does not eliminate host native Cranelift runtime bounds checks, and reports no wall-clock timing or corpus proof-coverage benchmarks in this report.</p>
+          <p>A list access raises two distinct questions for a compiler. Can the source program omit an error handler, and can the generated program omit a bounds check? Faber 1.45.0 answers the first by tracking local facts about values, control flow and container lengths. The second depends on how a backend uses those facts.</p>
+          <p>We compare pairs of programs that differ by one guard or mutation. The compiler can establish the safety of an offset index when the guard bounds that offset. A change to the list can invalidate the proof even if the index itself remains unchanged. We examine related uses of local information in type narrowing, generic specialization and iteration. Examples of emitted Metal code show how to test for the presence of a runtime guard independently of source acceptance. The analysis works within a function and uses no general satisfiability modulo theories (SMT) solver.</p>
         </div>
       </div>
 
@@ -214,8 +214,8 @@
           <tbody>
             <tr><th>Series</th><td>Paper 08</td></tr>
             <tr><th>Status</th><td><span class="badge badge-draft">Draft</span></td></tr>
-            <tr><th>Compiler</th><td>faber 1.33.0</td></tr>
-            <tr><th>Date</th><td>2026-12-07</td></tr>
+            <tr><th>Compiler</th><td>faber 1.45.0</td></tr>
+            <tr><th>Date</th><td>2026-12-31</td></tr>
             <tr><th>Author</th><td>Faber Language Project</td></tr>
             <tr><th>PDF</th><td><a href="https://faberlang.github.io/proof/papers/08-local-static-facts.pdf">Paper 08 PDF ↗</a></td></tr>
             <tr><th>Brief</th><td><a href="/papers/08-local-static-facts/brief.pdf">4-page brief PDF ↗</a></td></tr>
@@ -238,7 +238,7 @@
       <div class="paper-brief-copy">
         <span class="paper-brief-kicker">4-page technical brief · PDF</span>
         <p class="paper-brief-title">View the Technical Brief overview</p>
-        <p class="paper-brief-desc">Condensed 4-page Silicon summary of Paper 08: solver-free flow narrowing and interval facts, three-way proven indexing with GPU bounds-check elision, <code>&lt;via P&gt;</code> policy generics, and unified iteration.</p>
+        <p class="paper-brief-desc">Four pages on index guards, changes to list lengths, policy parameters and the bounds checks visible in Metal code.</p>
       </div>
       <a class="btn-secondary paper-brief-cta" href="/papers/08-local-static-facts/brief.pdf">Open brief PDF ↗</a>
     </div>
@@ -284,7 +284,7 @@
         </video>
       </div>
       <figcaption class="paper-reel-cap">
-        1080p visual walkthrough of Paper 08 — solver-free narrowing, host vs. GPU proven-index lowering, first-class policy generics, clause-based iteration, and install paths.
+        Historical overview recorded for Faber 1.33.0. The revised paper tests additional bounds proofs and reports current target behavior.
       </figcaption>
     </figure>
   </section>
@@ -302,7 +302,7 @@
   number      = {Faber Technical Paper 08},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/08-local-static-facts/}
 }">Copy</button>
         </div>
@@ -314,7 +314,7 @@
   number      = {Faber Technical Paper 08},
   year        = {2026},
   month       = {dec},
-  note        = {Working draft, verified on faber 1.33.0},
+  note        = {Working draft, revised 2026-12-31, verified on faber 1.45.0},
   url         = {https://faberlang.org/papers/08-local-static-facts/}
 }</code></pre>
     </div>
