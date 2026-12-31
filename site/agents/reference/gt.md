@@ -57,7 +57,7 @@ test "whole-string order is code-point order" {
     assert "abc" ≺ "abd"
     assert "ab" ≺ "abc"
     assert "b" ≻ "abc"
-    assert "～" ≺ "😀"
+    assert "\u{FF5E}" ≺ "\u{1F600}"
 }
 
 main {
@@ -69,8 +69,8 @@ main {
     console.out ⇇ "§\n"("Zeta" ≻ "alpha")
     console.out ⇇ "§\n"(a ≼ "abc")
     console.out ⇇ "§\n"(a ≽ "abc")
-    console.out ⇇ "§\n"("～" ≺ "😀")
-    console.out ⇇ "§\n"("😀" ≺ "～")
+    console.out ⇇ "§\n"("\u{FF5E}" ≺ "\u{1F600}")
+    console.out ⇇ "§\n"("\u{1F600}" ≺ "\u{FF5E}")
     console.out ⇇ "§\n"("é" ≻ "z")
 }
 ```
