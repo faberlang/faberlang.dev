@@ -187,6 +187,12 @@ class BlockTest(unittest.TestCase):
         self.assertIn("Propagate & \\texttt{a | b}", out)
         self.assertIn("Fallback & $R$", out)
 
+    def test_qualified_calls_wrap_only_in_table_cells(self):
+        source = "`console.out.sink(3.5)`"
+        self.assertIn(r"console.\allowbreak{}out.\allowbreak{}sink(3.5)",
+                      book.table_to_tex([["Method"], [source]]))
+        self.assertIn("console.out.sink(3.5)", book.inline_to_tex(source))
+
     def test_table_cell_split_respects_code_and_math(self):
         self.assertEqual(book.split_table_row("| a | `x|y` | $|z|$ |"), ["a", "`x|y`", "$|z|$"])
         self.assertEqual(book.split_table_row(r"| a \| b | c |"), ["a | b", "c"])

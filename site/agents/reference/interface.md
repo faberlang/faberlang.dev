@@ -13,32 +13,32 @@ interface <name> [<type-params>] <block>
 ## Model
 
 An `interface` is a contract: a set of method signatures
-{  m_i : \sigma_i  } with no bodies and no data. A class satisfies it
+$`\{\, m_i : \sigma_i \,\}`$ with no bodies and no data. A class satisfies it
 nominally, by declaring `implements I` and supplying every method at
 exactly that signature; the class is then usable wherever `I` is
 expected, and a caller sees only the declared signatures.
 
 ## Recommended Patterns
 
-  - Declare signature-only methods:
-        `interface Figurabile { fn depinge() → void }`.
-  - Take the interface as a parameter type, `fn show(Figurabile x)`,
-        so any implementer is accepted.
-  - Keep a contract small; a class can implement several, as in
-        `implements A, B`.
+- Declare signature-only methods:
+  `interface Figurabile { fn depinge() → void }`.
+- Take the interface as a parameter type, `fn show(Figurabile x)`,
+  so any implementer is accepted.
+- Keep a contract small; a class can implement several, as in
+  `implements A, B`.
 
 ## Common Mistakes
 
-  - **An implementer that lacks a method, or differs in signature
-        (`E0895` / `E0893`).**
-  - **Expecting structural satisfaction (`E0877`):** a class
-        that has the right methods but no `implements` clause is not
-        accepted as the interface.
-  - **Putting data or a body in the interface
-        (`E0143`):** a field or a method body is a parse error; only
-        signatures belong here.
-  - **Calling past the contract (`E0547`):** through an
-        interface value only the declared methods exist.
+- **An implementer that lacks a method, or differs in signature
+  (`E0895` / `E0893`).**
+- **Expecting structural satisfaction (`E0877`):** a class
+  that has the right methods but no `implements` clause is not
+  accepted as the interface.
+- **Putting data or a body in the interface
+  (`E0143`):** a field or a method body is a parse error; only
+  signatures belong here.
+- **Calling past the contract (`E0547`):** through an
+  interface value only the declared methods exist.
 
 ## Grammar
 
@@ -57,7 +57,7 @@ interface Figurabile {
 }
 
 class Circulus implements Figurabile {
-    mut int radius = 10
+    mut signed radius = 10
 
     fn depinge() → void {
         console.out ⇇ "§\n"("circulus radius: §"(self.radius))
@@ -65,7 +65,7 @@ class Circulus implements Figurabile {
 }
 
 class Quadratum implements Figurabile {
-    mut int latus = 5
+    mut signed latus = 5
 
     fn depinge() → void {
         console.out ⇇ "§\n"("quadratum latus: §"(self.latus))

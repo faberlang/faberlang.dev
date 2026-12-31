@@ -6,8 +6,8 @@ import from "faber:console"
 import from "@faberlang/triga:shader"
 
 # `@ Vertex`, `@ Fragment`, and `@ Position` are library-defined contracts
-# from `@faberlang/triga:shader`: `faber emit -t wgsl-text` lowers both stages to WGSL,
-# while `main` invokes the same fragment stage directly on the host CPU.
+# from `@faberlang/triga:shader`. `main` invokes the fragment stage directly
+# on the host CPU.
 class LitVertex {
     @ Position
     mut vf32[4] clip

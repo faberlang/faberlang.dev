@@ -144,10 +144,9 @@
     <p class="doc-kicker">Execution domains · One language</p>
     <h1>One language across compute, graphics, web, systems, and CLI.</h1>
     <p class="doc-lede">
-      GPU scaling is only one face of Faber. The same compiler lowers a single
-      statically typed <code>.fab</code> source to Apple Metal and NVIDIA PTX compute pods, typed 3D geometry and
-      path tracing, fail-closed web views and Cloudflare Workers, zero-UB native systems libraries, and
-      standalone POSIX command-line binaries.
+      GPU scaling is only one face of Faber. The compiler supports statically typed <code>.fab</code> programs
+      across Apple Metal and NVIDIA PTX compute, typed 3D geometry and path tracing, web views and
+      Cloudflare Workers, native systems libraries, and command-line binaries.
     </p>
   </section>
 
@@ -183,7 +182,7 @@
     <a class="domain-ledger-row" href="/domains/cli/">
       <span class="domain-ledger-num">05</span>
       <span class="domain-ledger-name">Command-Line Tools</span>
-      <span class="domain-ledger-stack">Standalone native binaries, POSIX.1-2024 Coreutils, <code>norma:process</code></span>
+      <span class="domain-ledger-stack">Standalone native binaries, Coreutils, <code>faber:process</code></span>
       <span class="domain-ledger-path">/domains/cli/ →</span>
     </a>
   </nav>
@@ -219,11 +218,11 @@
             <td class="td-nowrap"><a href="/domains/graphics/"><strong>Graphics &amp; Geometry</strong></a></td>
             <td class="td-mono td-muted">CPU · Metal MSL</td>
             <td class="td-muted"><a href="https://github.com/faberlang/triga">Triga</a> (BVH, materials, Cornell path tracer)</td>
-            <td class="td-muted"><code>vector&lt;f32, size N&gt;</code>, <code>matrix&lt;f32, [R, C]&gt;</code>, <code>⋅</code> / <code>×</code></td>
+            <td class="td-muted"><code>vector&lt;f32, [N]&gt;</code>, <code>matrix&lt;f32, [R, C]&gt;</code>, <code>⋅</code> / <code>×</code></td>
           </tr>
           <tr>
             <td class="td-nowrap"><a href="/domains/web/"><strong>Web &amp; Edge</strong></a></td>
-            <td class="td-mono td-muted">WebAssembly 1.0 · TS</td>
+            <td class="td-mono td-muted">WebAssembly 1.0 (unavailable in 1.45.0) · TS</td>
             <td class="td-muted"><a href="https://github.com/faberlang/pagina">Pagina</a> · <a href="https://github.com/faberlang/cloudflare">Cloudflare Workers + D1</a></td>
             <td class="td-muted">Typed HTML/SVG/CSS values, fail-closed serializer, zero hand-written JS</td>
           </tr>

@@ -21,24 +21,24 @@ bodies is a single statement and could be written with `then`.
 
 ## Recommended Patterns
 
-  - Keep a one-statement consequent on the head line with
-        `if x ≻ 5 then console.out ⇇ "big\ n"`, and open a
-        block as soon as a second statement appears.
-  - Read a two-way choice as head, consequent, `else` consequent;
-        the Boolean may be a bare variable, as in `if valet { ... }`.
-  - For a value rather than an effect, use
-        `when c then a else b` instead.
+- Keep a one-statement consequent on the head line with
+  `if x ≻ 5 then console.out ⇇ "big\n"`, and open a
+  block as soon as a second statement appears.
+- Read a two-way choice as head, consequent, `else` consequent;
+  the Boolean may be a bare variable, as in `if valet { ... }`.
+- For a value rather than an effect, use
+  `when c then a else b` instead.
 
 ## Common Mistakes
 
-  - **Putting several statements after `then`:** the head
-        owns only the first, so the others always run; no diagnostic fires.
-  - **Omitting both the block and `then`
-        (`E0366`):** a condition needs `{ ... }` or a
-        `then` body.
-  - **Using a non-Boolean condition:** a list of Booleans (the result
-        of a lifted comparison) is not a truth value (`E1092`); reduce
-        it first.
+- **Putting several statements after `then`:** the head
+  owns only the first, so the others always run; no diagnostic fires.
+- **Omitting both the block and `then`
+  (`E0366`):** a condition needs `{ ... }` or a
+  `then` body.
+- **Using a non-Boolean condition:** a list of Booleans (the result
+  of a lifted comparison) is not a truth value (`E1092`); reduce
+  it first.
 
 ## Grammar
 
@@ -85,6 +85,6 @@ main {
 }
 ```
 
-See also: [`if`](if.md), [`for`](for.md), [`lambda`](lambda.md), [`return`](return.md), [`pass`](pass.md), [`then`](then.md).
+See also: [`if`](if.md), [`for`](for.md), [`lambda`](lambda.md), [`return`](return.md), [`pass`](pass.md).
 
 Fetch list: https://faberlang.org/agents/index.md

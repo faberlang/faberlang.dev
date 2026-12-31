@@ -1,6 +1,6 @@
 # π
 
-The math constant π: an exact real that rounds once into the width that stores it.
+The built-in floating-point constant π.
 
 **Term** `π` · **Kind** `operator` · **Category** `arithmetic`
 
@@ -10,46 +10,14 @@ The math constant π: an exact real that rounds once into the width that stores 
 π
 ```
 
-## Model
+## Usage
 
-`π` is a literal atom: the exact real number, not an `f64`
-approximation of it. Expressions built from literals and `π` stay exact
-until they are stored, and the store rounds once into the width of the
-destination, round_W(π). An `f32` receives the nearest
-`f32` to π rather than π rounded to `f64` and then
-narrowed, a `d64` receives eight decimal places rounded half to even,
-and with no expected type the atom is an `f64`. An expression such as
-`π / 2.0` stored into an `f32` also rounds exactly once.
-`ℯ` is not an atom: it is an ordinary identifier that normalizes to
-`e`.
-
-## Recommended Patterns
-
-  - Store `π` straight into the width that needs it:
-        `let f32 narrow_pi ← π`.
-  - Write products with explicit operators:
-        `2.0 * π * r`.
-  - Take natural exponentials with `exp 1.0`, `exp x` or
-        `x.exp()`.
-
-## Common Mistakes
-
-  - **Writing implicit multiplication:** `2π r` is not a
-        product; the pieces are read as separate items (`E0174` inside
-        an argument list).
-  - **Storing it in an integer (`E0877`):**
-        `let int a ← π` is a type mismatch; round explicitly, for
-        example with `⌊π⌉`.
-  - **Reaching for `math.PI()` (`E1873`):**
-        `norma:math` is retired; the atom is legal anywhere a literal
-        is.
-  - **Treating `ℯ` as Euler's number:** it is just the name
-        `e`, so `let f64 ℯ ← 5.0` binds `e`.
+The compiler supplies a finite decimal approximation to π. Assigning it to a floating-point destination rounds it to that representation. Use the destination precision when reasoning about comparisons or accumulated error.
 
 ## Grammar
 
 ```ebnf
-literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | 'pass' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example

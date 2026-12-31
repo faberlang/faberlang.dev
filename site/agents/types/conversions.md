@@ -11,13 +11,13 @@ it names a rounding policy: `via floor`, `via ceil`, `via trunc`, or
 `via half_even` (ties to even, so `2.5` becomes `2`).
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let f64 ratio ← 2.5
-    let int down ↤ ratio via floor
-    let int up ↤ ratio via ceil
-    let int even ↤ ratio via half_even
+    let signed down ↤ ratio via floor
+    let signed up ↤ ratio via ceil
+    let signed even ↤ ratio via half_even
     let f64 back ↤ down
     let _ inline_cast ← down ↦ f64
     console.print("§ § § § §"(down, up, even, back, inline_cast))
@@ -27,11 +27,11 @@ main {
 Converting a float or decimal to an integer without `via` is `E1367`:
 
 ```faber locale=en outcome=rejects
-import from "norma:console"
+import from "faber:console"
 
 main {
     let f64 ratio ← 2.5
-    let int n ↤ ratio
+    let signed n ↤ ratio
     console.print("§"(n))
 }
 ```
@@ -41,7 +41,7 @@ and `"false"` in English); any other text fails on `⇥`, so supply a `⊥`
 fallback:
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let bool a ↤ "true" ⊥ false

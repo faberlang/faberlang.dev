@@ -166,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">區域設定：<code>zh-Hant</code> · 繁體中文</p>
     <h1>透過範例認識 Faber。</h1>
-    <p class="doc-lede">Faber 是一門靜態型別語言，涵蓋 GPU 運算、圖形著色器、Web 與邊緣應用、系統程式設計以及原生命令列工具。單一執行檔即可將同一份原始碼編譯至原生 CPU、Apple Metal、NVIDIA PTX、WebAssembly 與 WGSL。</p>
+    <p class="doc-lede">Faber 是一門靜態型別語言，涵蓋 GPU 運算、圖形著色器、Web 與邊緣應用、系統程式設計以及原生命令列工具。單一執行檔即可將同一份原始碼編譯至原生 CPU、Apple Metal、NVIDIA PTX與 WebAssembly。</p>
   </section>
 
   <div class="locale-intro">
@@ -382,7 +382,7 @@ SPDX-License-Identifier: MIT
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> 數學記法與歸約符號</h2>
         <span class="sec-meta">跨語言一致的黑板數學符號</span>
       </div>
-      <p class="prose">數學記法直接內建於編譯器並在各語言間保持一致：精確 <code>π</code>、複數（<code>ⅈ</code>）、根號（<code>√</code>、<code>∛</code>）、實數除法（<code>÷</code>）、取整括號（<code>⌊x⌋</code>、<code>⌈x⌉</code>、<code>⌊x⌉</code>）、中綴夾限（<code>⊔</code>、<code>⊓</code>）、歸約與量詞符號（<code>∑</code>、<code>∏</code>、<code>∀</code>、<code>∃</code>）、線性代數（<code>⋅</code>、<code>⊺</code>、<code>⊙</code>）、全元素融合比較（<code>⊑</code>）以及區間成員與包含關係（<code>∈</code>、<code>⊂</code>）。</p>
+      <p class="prose">數學記法直接內建於編譯器並在各語言間保持一致：<code>π</code>、複數（<code>ⅈ</code>）、根號（<code>√</code>、<code>∛</code>）、實數除法（<code>÷</code>）、取整括號（<code>⌊x⌋</code>、<code>⌈x⌉</code>、<code>⌊x⌉</code>）、中綴夾限（<code>⊔</code>、<code>⊓</code>）、歸約與量詞符號（<code>∑</code>、<code>∏</code>、<code>∀</code>、<code>∃</code>）、線性代數（<code>⋅</code>、<code>⊺</code>、<code>⊙</code>）、全元素融合比較（<code>⊑</code>）以及區間成員與包含關係（<code>∈</code>、<code>⊂</code>）。</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -536,11 +536,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
           <h3 class="i18n-domain-title">圖形與幾何</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">探索 Graphics / Triga (EN) →</a>
         </div>
-        <p class="prose">透過 <a href="/domains/graphics/">Triga</a>（<code>@faberlang/triga:shader</code>），著色階段契約（<code>@ Position</code>、<code>@ Vertex</code>、<code>@ Fragment</code>）直接作用於定長向量（<code>vf32[3]</code>、<code>vf32[4]</code>）與內積（<code>⋅</code>）：<code>faber emit -t wgsl-text</code> 輸出 WGSL，主入口亦可直接在主機 CPU 測試同一片元著色器。</p>
+        <p class="prose">透過 <a href="/domains/graphics/">Triga</a>（<code>@faberlang/triga:shader</code>），著色階段契約（<code>@ Position</code>、<code>@ Vertex</code>、<code>@ Fragment</code>）直接作用於定長向量（<code>vf32[3]</code>、<code>vf32[4]</code>）與內積（<code>⋅</code>）：主入口可直接在主機 CPU 測試片元函式。</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
-            <span class="code-caption">$ faber run 07-graphics.fab (with triga) → 迎光 = [1.0, 1.0, 1.0, 1.0] · 背光 = [0.2, 0.2, 0.2, 1.0]</span>
+            <span class="code-caption">$ faber run 07-graphics.fab （需要 triga） → 迎光 = [1.0, 1.0, 1.0, 1.0] · 背光 = [0.2, 0.2, 0.2, 1.0]</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
@@ -550,8 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 <span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`、`@ Fragment` 與 `@ Position` 是 `@faberlang/triga:shader` 定義的函式庫契約：</span>
-<span class="tok-cm"># `faber emit -t wgsl-text` 將兩個階段降階為 WGSL，</span>
-<span class="tok-cm"># 同時 `入口` 可在主機 CPU 上直接呼叫同一片元階段。</span>
+<span class="tok-cm">#  `入口` 可在主機 CPU 上直接呼叫同一片元階段。</span>
 <span class="tok-kw">類型</span> 光照頂點 {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
     <span class="tok-kw">可變</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] 裁剪座標
@@ -571,7 +570,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 <span class="tok-kw">函式</span> 蘭伯特片元(<span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 法線, <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 顏色) <span class="tok-op">→</span> <span class="tok-ty">vf32</span>[<span class="tok-num">4</span>] {
     <span class="tok-kw">設為</span> <span class="tok-ty">vf32</span>[<span class="tok-num">3</span>] 光源 <span class="tok-op">↤</span> [<span class="tok-num">0.0</span>, <span class="tok-num">0.0</span>, <span class="tok-num">1.0</span>]
 
-    <span class="tok-cm"># `⋅` 為內建向量內積；將漫反射光照夾限至 [0, 1]。</span>
+    <span class="tok-cm"># `⋅` 為內建向量內積；將漫反射光照限制為非負值。</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 漫反射 <span class="tok-op">←</span> (法線 <span class="tok-op">⋅</span> 光源).最大值(<span class="tok-num">0.0</span>)
     <span class="tok-kw">設為</span> <span class="tok-ty">f32</span> 亮度 <span class="tok-op">←</span> <span class="tok-num">0.2</span> <span class="tok-op">+</span> <span class="tok-num">0.8</span> <span class="tok-op">*</span> 漫反射
     <span class="tok-kw">傳回</span> [顏色[<span class="tok-num">0</span>] <span class="tok-op">*</span> 亮度, 顏色[<span class="tok-num">1</span>] <span class="tok-op">*</span> 亮度, 顏色[<span class="tok-num">2</span>] <span class="tok-op">*</span> 亮度, <span class="tok-num">1.0</span>] <span class="tok-op">↦</span> <span class="tok-ty">向量</span><span class="tok-op">&lt;</span><span class="tok-ty">f32</span>, [<span class="tok-num">4</span>]<span class="tok-op">&gt;</span>
@@ -591,11 +590,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
           <h3 class="i18n-domain-title">Web 與邊緣運算</h3>
           <a class="i18n-domain-link" href="/domains/web/">探索 Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">零 JavaScript 膠水直接將強型別邊緣處理器編譯為 WebAssembly：<code>@ json</code> 將線協定欄位映射至類別，<a href="/domains/web/">Pagina</a> 建構防注入 HTML 樹，<code>@faberlang/cloudflare:worker</code> 透過匿名路由處理器回應 HTTP 請求。</p>
+        <p class="prose">此範例檢查強型別邊緣處理器：<code>@ json</code> 將線協定欄位映射至類別，<a href="/domains/web/">Pagina</a> 建構防注入 HTML 樹，<code>@faberlang/cloudflare:worker</code> 透過匿名路由處理器回應 HTTP 請求。</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (with cloudflare + pagina) → WebAssembly 邊緣 Worker</span>
+            <span class="code-caption">$ faber check 08-web.fab （需要 cloudflare 和 pagina）→ 檢查通過</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
@@ -619,7 +618,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
     <span class="tok-kw">傳回</span> 頁面.html_document(文件) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `應答` 宣告直接編譯為 WebAssembly 的 Cloudflare Worker 路由處理器。</span>
+<span class="tok-cm"># `應答` 宣告 Cloudflare Worker 路由處理器。</span>
 <span class="tok-kw">應答</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">文字</span> 原始路徑) <span class="tok-op">→</span> <span class="tok-ty">空值</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 路徑 <span class="tok-op">←</span> <span class="tok-kw">每當</span> 原始路徑.長度() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">則</span> 原始路徑 <span class="tok-kw">否則</span> 邊緣.req_path()
 
@@ -648,18 +647,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
           <h3 class="i18n-domain-title">系統程式設計</h3>
           <a class="i18n-domain-link" href="/domains/systems/">探索 Systems (EN) →</a>
         </div>
-        <p class="prose">Faber 結合顯式位元組序二進位解碼（<code>via be</code>、<code>via hex</code>）、寫入期飽和策略、原始位元字、4&nbsp;KiB 頁對齊緩衝區、強型別路由會話以及 <code>faber:crypto</code> 標準函式庫。</p>
+        <p class="prose">Faber 結合顯式位元組序二進位解碼（<code>via be</code>、<code>via hex</code>）、寫入期飽和策略、原始位元字、4&nbsp;KiB 頁對齊緩衝區與強型別路由呼叫。</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → 魔數=64001 · 旗標=0000000f · 優先級=255 · 首字為零=真 · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → 魔數=64001 · 旗標=0000000f · 優先級=255 · 首字為零=真 · 訊框位元組=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">設為</span> 終端
-<span class="tok-kw">匯入</span> <span class="tok-kw">取自</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">設為</span> 加密
 
 <span class="tok-kw">類型</span> <span class="tok-ty">訊框標頭</span> {
     <span class="tok-kw">設為</span> <span class="tok-ty">u16</span> 魔數
@@ -694,11 +692,8 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
 
     <span class="tok-cm"># 7 位元組大端訊框：魔數 0xFA01，旗標 0x0000000F，優先級 100（+ 200 → 255）。</span>
     <span class="tok-kw">設為</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 線位元組 <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">設為</span> <span class="tok-ty">通道</span><span class="tok-op">&lt;</span><span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">文字</span><span class="tok-op">&gt;</span> 會話 <span class="tok-op">←</span> <span class="tok-kw">端點</span> <span class="tok-str">'@demo/frame:inspect'</span> (線位元組)
-    <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 摘要 <span class="tok-op">←</span> 會話 <span class="tok-op">↦</span> <span class="tok-ty">文字</span>
-
-    <span class="tok-kw">設為</span> <span class="tok-ty">列表</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> 雜湊 <span class="tok-op">←</span> 加密.digest<span class="tok-op">&lt;</span><span class="tok-kw">經由</span> sha256<span class="tok-op">&gt;</span>(線位元組) <span class="tok-op">⊥</span> []
-    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · 首字為零=§ · sha256=§B\n"</span>(摘要, 首字 <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, 雜湊.長度())
+    <span class="tok-kw">設為</span> <span class="tok-ty">文字</span> 摘要 <span class="tok-op">←</span> <span class="tok-kw">端點</span> <span class="tok-str">'@demo/frame:inspect'</span> (線位元組)
+    終端.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · 首字為零=§ · 訊框位元組=§\n"</span>(摘要, 首字 <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, 線位元組.長度())
 }</code></pre>
         </div>
       </div>
@@ -745,7 +740,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"zh-Hant"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> 以繁體中文體驗 Faber</h2>
         <a class="sec-meta" href="/start/">安裝 Faber →</a>
       </div>
-      <p class="prose">隨時在 14 種閱讀語言間無損轉換任意檔案，或閱讀完整的<a href="/language/">語言概覽</a>與<a href="/papers/04-sealed-locales/">論文 04：封閉區域設定</a>。</p>
+      <p class="prose">使用轉換命令在支援的閱讀語言間轉換原始碼，或閱讀完整的<a href="/language/">語言概覽</a>與<a href="/papers/04-sealed-locales/">論文 04：封閉區域設定</a>。</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">CLI 命令</span>

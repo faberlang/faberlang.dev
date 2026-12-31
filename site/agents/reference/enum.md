@@ -13,34 +13,34 @@ enum <name> <block>
 ## Model
 
 An `enum` is a finite set of named constants,
-E = {  m_1, …, m_n  }, each with a discriminant in
-Z: the declaration order by default, or the number written after
+$`E = \{\, m_1, \dots, m_n \,\}`$, each with a discriminant in
+$`\mathbb{Z}`$: the declaration order by default, or the number written after
 `=`. The members carry no data, which separates an enum from a
 `union`, whose variants carry payloads. Members compare by
-discriminant, and `c ↦ int` yields it. The reverse, `n ↦ E`,
-needs the conversion as well; an enum is never an `int` implicitly.
+discriminant, and `c ↦ signed` yields it. The reverse, `n ↦ E`,
+needs the conversion as well; an enum is never a `signed` implicitly.
 
 ## Recommended Patterns
 
-  - Name members for what they mean and read them through the enum:
-        `Color.rubrum`.
-  - Select on an enum with `switch` or `match` and cover
-        every member; add `default` only when an open fallback is real.
-  - Write explicit discriminants, `pendens = 0`, when the numbers
-        are part of a format.
+- Name members for what they mean and read them through the enum:
+  `Color.rubrum`.
+- Select on an enum with `switch` or `match` and cover
+  every member; add `default` only when an open fallback is real.
+- Write explicit discriminants, `pendens = 0`, when the numbers
+  are part of a format.
 
 ## Common Mistakes
 
-  - **Naming a member that does not exist (`E0512`):**
-        `Color.blue` is an unknown member.
-  - **Leaving a member uncovered (`E1517`):** a
-        `switch` or `match` over an enum without
-        `default` must list every member.
-  - **Mixing an enum with an integer (`E0877`):**
-        `let int n ← c` needs `c ↦ int`.
-  - **Expecting a payload on a member:** members hold no fields; use
-        a `union` when they must. A repeated member name is
-        `E0559`.
+- **Naming a member that does not exist (`E0512`):**
+  `Color.blue` is an unknown member.
+- **Leaving a member uncovered (`E1517`):** a
+  `switch` or `match` over an enum without
+  `default` must list every member.
+- **Mixing an enum with an integer (`E0877`):**
+  `let signed n ← c` needs `c ↦ signed`.
+- **Expecting a payload on a member:** members hold no fields; use
+  a `union` when they must. A repeated member name is
+  `E0559`.
 
 ## Grammar
 

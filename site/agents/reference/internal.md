@@ -13,44 +13,44 @@ class <Name> { @ internal <modifier> <type> <field> … }
 ## Model
 
 Visibility is an access scope, and the scopes nest:
-module ⊆ package ⊆ everyone. A
+$`\mathrm{module} \subseteq \mathrm{package} \subseteq \mathrm{everyone}`$. A
 class member is public unless it is marked `@ private` (the defining
 module) or `@ internal` (the defining package). An access is legal when
-the site making it lies inside the member's scope. A construction literal
+the site making it lies inside the member’s scope. A construction literal
 `Class { ... }` and an update `Class { ... } from source`
 touch every field, so they are legal only where every instance field is
 visible.
 
 ## Recommended Patterns
 
-  - Keep state `@ private` and expose behaviour through public
-        methods, with a same-file constructor function such as
-        `create` for outside callers.
-  - Use `@ internal` for members that the whole package shares but
-        that must not leave it.
-  - Test the hidden state from a co-located `+++ faber test`
-        section, which sees the same private members as the module.
+- Keep state `@ private` and expose behaviour through public
+  methods, with a same-file constructor function such as
+  `create` for outside callers.
+- Use `@ internal` for members that the whole package shares but
+  that must not leave it.
+- Test the hidden state from a co-located `+++ faber test`
+  section, which sees the same private members as the module.
 
 ## Common Mistakes
 
-  - **Reaching a private member from another module
-        (`E1649` / `E1650` / `E1647`):** reading,
-        writing and calling are each refused; from another package an
-        `@ internal` member is refused the same way
-        (`E1643`--`E1646`).
-  - **Constructing a class with a hidden field
-        (`E1648`):** the literal is rejected outside the defining
-        module; export a constructor function instead.
-  - **Writing `@ public` on a member (`W0047`):**
-        members are already public, so the marker is a redundant-annotation
-        warning.
-  - **Mixing tiers on one declaration (`E1495`):**
-        `@ public` together with `@ private` conflicts.
+- **Reaching a private member from another module
+  (`E1649` / `E1650` / `E1647`):** reading,
+  writing and calling are each refused; from another package an
+  `@ internal` member is refused the same way
+  (`E1643`–`E1646`).
+- **Constructing a class with a hidden field
+  (`E1648`):** the literal is rejected outside the defining
+  module; export a constructor function instead.
+- **Writing `@ public` on a member (`W0047`):**
+  members are already public, so the marker is a redundant-annotation
+  warning.
+- **Mixing tiers on one declaration (`E1495`):**
+  `@ public` together with `@ private` conflicts.
 
 ## Grammar
 
 ```ebnf
-annotation_sugar ::= '@' annotation_name NON_NEWLINE_TOKEN* NEWLINE
+annotation_sugar ::= '@' annotation_name (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?)
 genus_member ::= annotation* (genus_field_decl | functio_method_decl) | kernel_decl | nondum_method_decl
 ```
 
@@ -62,27 +62,27 @@ import from "norma:console"
 @ public
 class Table {
     @ private
-    mut int total
+    mut signed total
     @ private
-    mut int count
+    mut signed count
     @ internal
     mut string name
 
-    fn add(int value) → void {
+    fn add(signed value) → void {
         self.total ← self.total + value
         self.count ← self.count + 1
     }
 
-    fn sum() → int {
+    fn sum() → signed {
         return self.total
     }
 
-    fn size() → int {
+    fn size() → signed {
         return self.tally()
     }
 
     @ private
-    fn tally() → int {
+    fn tally() → signed {
         return self.count
     }
 }
@@ -107,6 +107,6 @@ main {
 }
 ```
 
-See also: [`class`](class.md), [`private`](private.md), [`internal`](internal.md).
+See also: [`class`](class.md), [`private`](private.md).
 
 Fetch list: https://faberlang.org/agents/index.md

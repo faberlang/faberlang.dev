@@ -16,32 +16,32 @@ guard <block>
 clause is an ordinary `if c_i { B_i }`, tried in order, with no
 `else`. When every body leaves the block (`return`,
 `continue`, `break`), control only reaches the code after the
-guard when ¬ c_1 ∧ ¬ c_2 ∧ … ∧ ¬ c_n holds, so
+guard when $`\neg c_1 \wedge \neg c_2 \wedge \dots \wedge \neg c_n`$ holds, so
 the rest of the function can be read under that conjunction as its
 precondition.
 
 ## Recommended Patterns
 
-  - Put the rejecting cases first in `guard { ... }` and the
-        main logic after it, unindented, so the happy path is one straight
-        line.
-  - Let each clause exit: `return` a fallback value, or
-        `continue` / `break` when the guard sits inside a loop.
-  - Use a plain `if c then return x` for a single check; reach for
-        `guard` when several checks belong together.
+- Put the rejecting cases first in `guard { ... }` and the
+  main logic after it, unindented, so the happy path is one straight
+  line.
+- Let each clause exit: `return` a fallback value, or
+  `continue` / `break` when the guard sits inside a loop.
+- Use a plain `if c then return x` for a single check; reach for
+  `guard` when several checks belong together.
 
 ## Common Mistakes
 
-  - **Anything but `if` clauses in the block
-        (`E0143`):** the body of `guard` is a list of `if`
-        clauses, so a bare statement, or an `else` after a clause, is a
-        parse error.
-  - **Assuming the clause body exits:** the compiler does not
-        require it, so a clause that only assigns lets control fall to the
-        code below.
-  - **Returning the wrong type from a clause (`E1040`):**
-        each `return` is checked against the function signature like
-        any other.
+- **Anything but `if` clauses in the block
+  (`E0143`):** the body of `guard` is a list of `if`
+  clauses, so a bare statement, or an `else` after a clause, is a
+  parse error.
+- **Assuming the clause body exits:** the compiler does not
+  require it, so a clause that only assigns lets control fall to the
+  code below.
+- **Returning the wrong type from a clause (`E1040`):**
+  each `return` is checked against the function signature like
+  any other.
 
 ## Grammar
 
@@ -55,7 +55,7 @@ si_guard_clause ::= 'if' expression statement_body
 ```fab
 import from "norma:console"
 
-fn divide(int a, int b) → int {
+fn divide(signed a, signed b) → signed {
     guard {
         if b ≡ 0 {
             return 0
@@ -65,7 +65,7 @@ fn divide(int a, int b) → int {
     return a / b
 }
 
-fn tracta(int x) → int {
+fn tracta(signed x) → signed {
     guard {
         if x ≺ 0 {
             return -1
@@ -78,7 +78,7 @@ fn tracta(int x) → int {
     return x * 2
 }
 
-fn stringe(int value, int minimum, int maximum) → int {
+fn stringe(signed value, signed minimum, signed maximum) → signed {
     guard {
         if minimum ≻ value {
             return minimum

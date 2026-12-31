@@ -161,8 +161,8 @@
     <p class="doc-kicker">Single-source GPU &amp; pod compute</p>
     <h1>Single-source GPU computing from laptop to 8× B300.</h1>
     <p class="doc-lede">
-      Write typed tensors and explicit <code>kernel</code> loops once in <code>.fab</code>, then run the same
-      source from an Apple M1 Mac Mini through desktop RTX cards up to an 8× NVIDIA B300 NVLink pod without
+      Write typed tensors and explicit <code>kernel</code> loops in <code>.fab</code>, and select a device at run time.
+      Paper 01 reports runs from an Apple M1 Mac Mini to an 8× NVIDIA B300 pod without
       <code>nvcc</code>, the CUDA SDK, MPI, or NCCL.
     </p>
   </section>
@@ -270,9 +270,9 @@
       <a class="sec-meta" href="/papers/01-single-source-gpu-scaling/">Read Paper 01 →</a>
     </div>
     <p class="prose">
-      Faber separates numerical kernels from device topology. The exact same <code>.fab</code> source runs on a
-      laptop CPU, Apple Silicon Metal, a single NVIDIA card, or an 8-GPU NVLink pod—and can be audited offline for
-      8-way partitioning on a laptop at zero cloud cost.
+      Faber separates numerical kernels from device selection. The commands below illustrate CPU, Metal, CUDA,
+      and partitioned CUDA dispatch for a compatible program. Device availability and kernel support depend on
+      the installation and hardware; <code>check --device</code> reports advisory device and partition information.
     </p>
 
     <div class="code-block">
@@ -387,12 +387,12 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
           <tr>
             <td class="td-mono"><strong>AIR</strong></td>
             <td class="td-muted">Pure-functional tensor SSA graph (<code>⋅</code>, <code>⊙</code>, <code>⊤</code>) and compile-time reverse-mode autograd.</td>
-            <td class="td-mono td-muted">MIR lowering, StableHLO MLIR</td>
+            <td class="td-mono td-muted">MIR lowering; StableHLO via an emitter when available</td>
           </tr>
           <tr class="highlight">
             <td class="td-mono td-accent"><strong>KIR</strong></td>
             <td class="td-muted">Explicit GPU kernel IR: <code>thread lane</code>/<code>group</code>, shared memory, warp reductions, and multi-GPU halo exchange.</td>
-            <td class="td-mono td-accent">Apple Metal MSL, NVIDIA PTX, AMD (active)</td>
+            <td class="td-mono td-accent">Apple Metal MSL, NVIDIA PTX, AMD GPU IR</td>
           </tr>
         </tbody>
       </table>
@@ -401,9 +401,9 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
     <div class="split-50-50" style="margin-top:6px;">
       <div class="notice">
         <strong>Compile-time autograd and quantization</strong>
-        AIR reverse-mode autodiff pairs with KIR kernels so ML and quantization workloads compile as ordinary Faber
-        source—no extra toolchain. Format families include GGML, K-quant, I-quant, ternary, OCP/NVFP4 microscaling,
-        group-affine, EXL3 trellis, and QAT.
+        AIR reverse-mode autodiff and KIR kernels support numerical programs. The linked demos and papers describe
+        particular ML and quantization workloads; supported operations and execution paths depend on the program
+        and compiler version.
       </div>
       <div>
         <h3 class="kv-head">Reproduce locally or on cloud GPUs</h3>
@@ -438,17 +438,17 @@ $ faber check --device cuda --partitions 8 sim/main.fab</code></pre>
           <tr>
             <td class="td-mono">Apple Silicon (Metal MSL)</td>
             <td class="td-mono td-ok">Proven</td>
-            <td class="td-muted">Direct KIR → MSL emission and in-process execution verified on M1 and M5 unified memory.</td>
+            <td class="td-muted">Metal emission and in-process execution; Paper 01 reports M1 and M5 runs with Faber 1.33.0.</td>
           </tr>
           <tr>
             <td class="td-mono">NVIDIA CUDA (PTX · 1×–8× Pod)</td>
             <td class="td-mono td-ok">Proven</td>
-            <td class="td-muted">Direct KIR → PTX (<code>sm_80+</code>) driver JIT; verified on RTX 5070, A100, and 8× B300 NVLink pods via <code>--partitions N</code>.</td>
+            <td class="td-muted">Direct PTX and driver JIT; Paper 01 reports RTX 5070, A100, and 8× B300 runs with Faber 1.33.0.</td>
           </tr>
           <tr>
             <td class="td-mono">AMD GPU Emission</td>
-            <td class="td-mono td-faint">In progress</td>
-            <td class="td-muted">Direct AMD backend emission under active implementation so identical <code>.fab</code> code spans Apple, NVIDIA, and AMD.</td>
+            <td class="td-mono td-faint">Available with limitations</td>
+            <td class="td-muted">Faber 1.45.0 lists an AMD gfx942 LLVM IR printer and a <code>--device amd</code> runtime option. Hardware and kernel support depend on the installation.</td>
           </tr>
           <tr>
             <td class="td-mono">Multi-Node Clusters (16–256 GPUs)</td>

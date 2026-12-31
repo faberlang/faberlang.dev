@@ -17,10 +17,9 @@ coding agents (100% offline — see Paper 11):
 - `faber skill list` / `faber skill read <name>` — embedded guides (`faber`,
   `faber-types`, `faber-collections`, `faber-packages`, `faber-errors`,
   `faber-norma`, `faber-kernels`, `faber-ide`)
-- `faber doc norma` / `faber doc norma:<module>` — live standard-library APIs
-  (60 embedded modules)
-- `faber corpus search <words>` / `faber corpus show <id>` — verified runnable
-  examples from the embedded reference corpus
+- `faber doc norma` / `faber doc norma:<module>` — embedded standard-library APIs
+- `faber corpus search <words>` / `faber corpus show <id>` — examples from the
+  embedded corpus; diagnostic searches can return expected failures
 - `faber explain <term|type|glyph|code>` — keywords, types, glyphs, and
   diagnostics
 - `faber lsp` / `faber mcp serve` — built-in LSP and read-only MCP servers
@@ -44,7 +43,7 @@ coding agents (100% offline — see Paper 11):
   - Web & edge apps (Pagina, Cloudflare Workers): https://faberlang.org/domains/web/
   - Systems programming: https://faberlang.org/domains/systems/
   - Command-line tools (Coreutils): https://faberlang.org/domains/cli/
-- Technical papers catalog (10 PDFs live: 00 Living, 01 & 11 Frozen, 03–05 & 07–10 Drafts): https://faberlang.org/papers/
+- Technical papers catalog: https://faberlang.org/papers/
   - Paper 00 (Living): Introducing Faber — https://faberlang.org/papers/00-introducing-faber/
   - Paper 01 (Frozen): Single-Source GPU Computing from Laptop to 8× B300 — https://faberlang.org/papers/01-single-source-gpu-scaling/
   - Paper 11 (Frozen): The Binary Is the Documentation — https://faberlang.org/papers/11-binary-is-the-documentation/

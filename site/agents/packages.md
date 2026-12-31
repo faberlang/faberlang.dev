@@ -1,7 +1,7 @@
 # Packages
 
 A package is `faber.toml` plus the source under `src/`. `faber init hello`
-writes `faber.toml`, a starter `src/main.fab` using `norma:console`, and a
+writes `faber.toml`, a starter `src/main.fab` using `faber:console`, and a
 starter `src/main.proba` test file.
 
 ```toml
@@ -19,7 +19,7 @@ kind = "bin"
 ```
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 fn greet(string name) → string {
     let string msg ← "Hello, §!"(name)
@@ -37,7 +37,7 @@ main {
 
 ## Libraries and `--library-home`
 
-`norma:*` modules resolve directly from the Norma standard library embedded in
+`faber:*` standard-library modules resolve from Norma, with an embedded fallback in
 the `faber` binary (an unknown library module reports `E1739`). Sibling
 libraries such as `Triga` and `Tela` resolve from a local library
 home directory passed with `--library-home <DIR>` (or configured via
@@ -48,8 +48,8 @@ home and per-library availability.
 ## Common package commands
 
 - `faber check .` — front-end check (no native binary link); add `--device cpu|metal|cuda|amd` to check device lowering.
-- `faber run .` — compile and run on Cranelift JIT (`clif-jit`), or add `--target go|ts|c|rust` to build and run via a backend.
-- `faber build . -t clif` — compile a native binary with Cranelift (also `-t rust`, `-t c`, `-t go`, `-t ts`, `-t wasm`).
+- `faber run .` — compile and run on Cranelift JIT (`clif-jit`), or add `--target go|swift|python|isa` to build and run via a backend.
+- `faber build . -t clif` — compile a native binary with Cranelift (other targets depend on the installed emitter and toolchain; inspect `faber targets`).
 - `faber test .` — run test suites (`src/*.proba` and `+++ faber test` sections) on Cranelift JIT (`--json` for machine output).
 - `faber format .` — report files that would change; `--write` applies.
 - `faber migrate .` — check or apply (`--write`) edition and deprecation rewrites (`faber migrate --list`).

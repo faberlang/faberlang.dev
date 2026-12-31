@@ -1,55 +1,23 @@
 # char
 
-Built-in one-scalar char type: literals, comparisons, classification predicates and conversions.
+Represents one ASCII character or one Unicode scalar as fixed-length text.
 
 **Term** `char` · **Kind** `type` · **Category** `literal` · **Also** `littera`
 
 ## Syntax
 
 ```
-'<letter>' | c.upper() | c.digit() | c ↦ int | c ↦ string
+ascii[1] | string[1]
 ```
 
-## Model
+## Usage
 
-A `char` is one Unicode scalar value, an element of
-[0, 10FFFF] without the surrogates, never a string of length one. It
-is ordered by scalar value, so `c ≡ 'e'` and `a ≺ 'b'` compare
-code points. A single-quoted literal of one ASCII letter adopts the type
-`char` wherever a `char` is expected: a call argument, a return
-value, a `let` field and a `mut` field. Seven predicates classify
-a `char` and return `bool`: `upper()`, `lower()`,
-`digit()`, `letter()`, `space()`, `control()` and
-`ascii()`. Conversions are explicit: `c ↦ int` reads a digit,
-`c ↦ string` gives the one-letter string, `n ↦ char` accepts a
-single digit, and `via code` moves between a `char` and its
-code point.
-
-## Recommended Patterns
-
-  - Write letters as `'x'` where a `char` is wanted and
-        compare with `≡`.
-  - Classify with the predicates, `c.digit()`, `c.letter()`,
-        instead of comparing ranges.
-  - Build a non-ASCII character from its code point:
-        `233 ↦ char via code`.
-
-## Common Mistakes
-
-  - **Using a string where a `char` is wanted
-        (`E0900`):** `let char a ← "x"` and `'ab'` are
-        strings, not characters.
-  - **Writing a non-ASCII quoted literal (`E1098`):**
-        `'é'` is refused as an ASCII literal; use
-        `233 ↦ char via code`.
-  - **Guessing method names (`E0547`):** the predicate is
-        `c.upper()`; `c.uppercase()` and `c.is_upper()`
-        do not exist, and text uses `s.uppercase()`.
+Use `ascii[1]` for a single ASCII character and `string[1]` for one Unicode scalar. Single quotes form an ASCII literal, such as `'x'`. Double quotes form a string. A scalar read from either kind of text preserves that distinction. Classification methods such as `digit()` return a Boolean.
 
 ## Grammar
 
 ```ebnf
-literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | '∞' | 'NaN' | 'π'
+literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | 'true' | 'false' | 'null' | 'pass' | '∞' | 'NaN' | 'π'
 ```
 
 ## Example
@@ -58,19 +26,19 @@ literal ::= NUMBER | STRING | ASCII_STRING | BACKTICK_STRING | OCTETI_STRING | '
 import from "norma:console"
 
 class Cell {
-    let char glyph
-    mut char alt
+    let ascii[1] glyph
+    mut ascii[1] alt
 }
 
-fn echo(char c) → char {
+fn echo(ascii[1] c) → ascii[1] {
     return c
 }
 
-fn dash() → char {
+fn dash() → ascii[1] {
     return '-'
 }
 
-fn is_vowel(char c) → bool {
+fn is_vowel(ascii[1] c) → bool {
     return c ≡ 'a' or c ≡ 'e' or c ≡ 'i' or c ≡ 'o' or c ≡ 'u'
 }
 
@@ -87,6 +55,6 @@ main {
 }
 ```
 
-See also: [`char`](char.md), [`string`](string.md), [`↦`](conversion.md).
+See also: [`string`](string.md), [`↦`](conversion.md).
 
 Fetch list: https://faberlang.org/agents/index.md

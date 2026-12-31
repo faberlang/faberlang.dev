@@ -13,8 +13,8 @@ Marks an interface method as planned but unavailable for a target.
 ## Model
 
 An interface fixes the methods a type must offer. Availability is a second,
-per-target relation avail(m, t) ∈ {⊤, ⊥}, and
-`@ unstable` records ⊥ for a method or function that is declared
+per-target relation $`\mathrm{avail}(m, t) \in \{\top, \bot\}`$, and
+`@ unstable` records $`\bot`$ for a method or function that is declared
 but not implemented yet. With a `target` field the gate holds only when
 compiling for that target; without one it holds everywhere. The compiler keeps
 the declaration, so the interface and its callers can be written now, and
@@ -26,28 +26,28 @@ program still runs.
 
 ## Recommended Patterns
 
-  - Declare the planned method in the interface with
-        `@ unstable { target = rs, ratio = "..." }` so the other
-        targets keep working, and delete the annotation when the method lands.
-  - Always give the reason: it is quoted back in the diagnostic.
-  - A top-level function under `@ unstable` may omit its body:
-        `fn planned(int n) → int`.
+- Declare the planned method in the interface with
+  `@ unstable { target = rs, ratio = "..." }` so the other
+  targets keep working, and delete the annotation when the method lands.
+- Always give the reason: it is quoted back in the diagnostic.
+- A top-level function under `@ unstable` may omit its body:
+  `fn planned(signed n) → signed`.
 
 ## Common Mistakes
 
-  - **Calling a gated declaration (`E1439`,
-        `E1440`):** the call is refused for the gated targets.
-  - **Leaving a body out without the annotation
-        (`E0327`):** only a declaration marked `@ unstable` may
-        be signature-only.
-  - **Naming the wrong target:** the gate matches only the named
-        target, so `target = go` does not stop a call when building for
-        `rust`.
+- **Calling a gated declaration (`E1439`,
+  `E1440`):** the call is refused for the gated targets.
+- **Leaving a body out without the annotation
+  (`E0327`):** only a declaration marked `@ unstable` may
+  be signature-only.
+- **Naming the wrong target:** the gate matches only the named
+  target, so `target = go` does not stop a call when building for
+  `rust`.
 
 ## Grammar
 
 ```ebnf
-nondum_annotation ::= '@' 'unstable' NON_NEWLINE_TOKEN* NEWLINE | '@' 'unstable' '{' annotation_field_list? '}'
+nondum_annotation ::= '@' 'unstable' (NEWLINE | NON_NEWLINE_TOKEN+ NEWLINE?) | '@' 'unstable' '{' annotation_field_list? '}'
 braced_annotation ::= '@' annotation_name '{' annotation_field_list? '}'
 ```
 
@@ -58,7 +58,7 @@ import from "norma:console"
 
 interface tempus {
     @ unstable { target = rs, ratio = "timer handles are not implemented yet" }
-    fn siste(int handle) → void
+    fn siste(signed handle) → void
 }
 
 main {

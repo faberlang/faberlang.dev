@@ -5,13 +5,13 @@ Numeric widths are bare markers or parameterized width forms in type position;
 
 ## Integers and raw bits (up to 65535 bits)
 
-- **Signed integers:** `signed[W]` (`W ∈ 2..=65535`), with power-of-two shorthands `i8`, `i16`, `i32`, `i64`, `i128`, `i256`, `i512` (bare `int` / `signed` defaults to `i64` on host).
-- **Unsigned integers:** `unsigned[W]` (`W ∈ 1..=65535`), with shorthands `u8`, `u16`, `u32`, `u64`, `u128`, `u256`, `u512` (bare `unsigned` defaults to `u64` on host).
+- **Signed integers:** `signed[W]` (`W ∈ 2 … 65535`), with power-of-two shorthands `i8`, `i16`, `i32`, `i64`, `i128`, `i256`, `i512` (bare `signed` defaults to `i64` on host).
+- **Unsigned integers:** `unsigned[W]` (`W ∈ 1 … 65535`), with shorthands `u8`, `u16`, `u32`, `u64`, `u128`, `u256`, `u512` (bare `unsigned` defaults to `u64` on host).
 - **Unbounded integers:** `inf` (opt-in arbitrary precision; never the default).
-- **Raw bits:** `bits[W]` (`W ∈ 1..=65535`), with shorthands `b8`, `b16`, `b32`, `b64`, `b128`, `b256`, `b512`. Bits are not numbers: `⇐`, `⇒`, `∧`, `∨`, `⊻`, and `¬` act at width `W`, arithmetic is refused (`E1107`), and scalar bitcasts (`↦` / `↤`) require exact width parity (`E1347` on mismatch).
+- **Raw bits:** `bits[W]` (`W ∈ 1 … 65535`), with shorthands `b8`, `b16`, `b32`, `b64`, `b128`, `b256`, `b512`. Bits are not numbers: `⇐`, `⇒`, `∧`, `∨`, `⊻`, and `∼` act at width `W`, arithmetic is refused (`E1107`), and a bitcast between a float and its raw representation requires the same width (`E1347` on mismatch). Integer conversions can also widen, for example from `b8` to `u16`.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let i32 narrow ← 7 ∷ i32
@@ -19,7 +19,7 @@ main {
     let signed[24] s24 ← -42
     let unsigned[12] u12 ← 4095
     let b8 mask ← 0x0F
-    let b8 high ← ¬mask
+    let b8 high ← ∼mask
     let u8 count ↤ mask
     let bits[12] raw12 ← 0x0FF
     console.print("§ § § § § § §"(narrow, wide, s24, u12, high, count, raw12))
@@ -33,7 +33,7 @@ main {
 - **Complex numbers:** `complex<T>` (`cf32`, `cf64`) pairs two signed IEEE binary float components (`a + b ⅈ` or `cf32 { re ← a, im ← b }`) with `.re`, `.im`, `.conj()`, `.abs()`, `.norm()`, `.exp()`, `.ln()`, `.sqrt()`, `.sin()`, and `.cos()`.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let f32 single ← 1.5 ∷ f32
@@ -53,7 +53,7 @@ Wrap a width with `trapping`, `saturating`, or `wrapping` (integers only;
 or clamps at the store:
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     mut saturating<u8, 0 ‥ 8> level ← 5

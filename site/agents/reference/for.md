@@ -13,32 +13,32 @@ for <mode> <expression> <binding> <block>
 ## Model
 
 A `generator` function denotes a lazy sequence
-⟨ y_0, y_1, … ⟩ rather than one value: each `yield`
+$`\langle y_0, y_1, \dots \rangle`$ rather than one value: each `yield`
 contributes the next term. `for from g() let n { ... }` consumes that
 sequence in order, one term per iteration, and ends when the sequence does. The
-posture `async generator` yields the same kind of sequence
+posture `stream` yields the same kind of sequence
 asynchronously and is consumed from an async body such as
 `main async`.
 
 ## Recommended Patterns
 
-  - Declare the producer as
-        `fn name(params) generator → T` and write one
-        `yield` per term.
-  - Consume it directly with `for from name(args) let v`; collect
-        explicitly when a list is needed, either by appending in the loop or
-        with `gen() ↦ list<T>`.
-  - Use `async generator` only when the producer awaits.
+- Declare the producer as
+  `fn name(params) generator → T` and write one
+  `yield` per term.
+- Consume it directly with `for from name(args) let v`; collect
+  explicitly when a list is needed, either by appending in the loop or
+  with `gen() ↦ list<T>`.
+- Use `stream` only when the producer awaits.
 
 ## Common Mistakes
 
-  - **Assigning a stream to a list (`E0877`):**
-        `let list<int> xs ← gen()` is a type mismatch, because a
-        generator call is an iterator, not a list.
-  - **`yield` outside a generator (`E0850`):** a plain
-        function returns its value with `return`.
-  - **Yielding the wrong type (`E0877`):** every
-        `yield` must produce the declared element type.
+- **Assigning a stream to a list (`E0877`):**
+  `let list<signed> xs ← gen()` is a type mismatch, because a
+  generator call is an iterator, not a list.
+- **`yield` outside a generator (`E0850`):** a plain
+  function returns its value with `return`.
+- **Yielding the wrong type (`E0877`):** every
+  `yield` must produce the declared element type.
 
 ## Grammar
 
@@ -52,13 +52,13 @@ cede_stmt ::= 'yield' ('await' expression | expression)
 ```fab
 import from "norma:console"
 
-fn grena(int n) generator → int {
+fn grena(signed n) generator → signed {
     for exclusive n let i {
         yield i
     }
 }
 
-fn grena_futurum(int n) async generator → int {
+fn grena_futurum(signed n) stream → signed {
     for exclusive n let i {
         yield i
     }
@@ -71,7 +71,7 @@ main async {
         console.out ⇇ "§\n"("  numerus: §"(n))
     }
 
-    mut list<int> effecta ← []
+    mut list<signed> effecta ← []
 
     for from grena(5) let n {
         effecta.append(n * 2)

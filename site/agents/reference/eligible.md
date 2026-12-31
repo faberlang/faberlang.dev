@@ -29,29 +29,29 @@ name.
 
 ## Recommended Patterns
 
-  - Wrap only the calls that may move to a device:
-        `do eligible { scale(src, mut dst) }`.
-  - Add `catch err { ... }` exactly as for `do`; fault
-        timing is the regular `do` timing.
-  - Nest blocks to combine scopes, or add a discipline word such as
-        `pure`; `do eligible pure` is accepted.
+- Wrap only the calls that may move to a device:
+  `do eligible { scale(src, mut dst) }`.
+- Add `catch err { ... }` exactly as for `do`; fault
+  timing is the regular `do` timing.
+- Nest blocks to combine scopes, or add a discipline word such as
+  `pure`; `do eligible pure` is accepted.
 
 ## Common Mistakes
 
-  - **Stacking runtime modifiers (`E0363`):**
-        `do eligible all { ... }` and `do eligible eligible`
-        are refused; one runtime word per `do`, so compose with nested
-        blocks.
-  - **Expecting placement to be forced:** the block grants
-        permission only; it does not make a function run on a GPU.
-  - **Expecting different error timing:** a `catch` on
-        `do eligible` behaves as on any `do`.
+- **Stacking runtime modifiers (`E0363`):**
+  `do eligible all { ... }` and `do eligible eligible`
+  are refused; one runtime word per `do`, so compose with nested
+  blocks.
+- **Expecting placement to be forced:** the block grants
+  permission only; it does not make a function run on a GPU.
+- **Expecting different error timing:** a `catch` on
+  `do eligible` behaves as on any `do`.
 
 ## Grammar
 
 ```ebnf
 fac_modifier ::= 'all' | 'batch' | 'device' | 'eligible' | 'pure' | 'readonly' | 'static'
-fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause? ('while' expression)?
+fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause?
 ```
 
 ## Example
@@ -60,7 +60,7 @@ fac_stmt ::= 'do' fac_modifier* block_stmt cape_clause? ('while' expression)?
 import from "norma:console"
 
 main {
-    let int eligible ← 7
+    let signed eligible ← 7
 
     do eligible {
         console.out ⇇ "§\n"(eligible)
@@ -68,19 +68,18 @@ main {
 
     do eligible {
         throw "stop"
-        console.out ⇇ "§\n"("unreachable")
     }
     catch err {
         console.out ⇇ "§\n"("caught")
     }
 
-    let (int) → int f ← fn (int x) → int {
+    let (signed) → signed f ← fn (signed x) → signed {
         do eligible {
             return x + 1
         }
     }
     console.out ⇇ "§\n"(f(4))
-    mut int i ← 0
+    mut signed i ← 0
 
     mut bool first ← true
 
@@ -90,9 +89,7 @@ main {
         do eligible {
             i ↑
 
-            if i ≺ 3 {
-                continue
-            }
+            if i ≺ 3 then continue
 
             console.out ⇇ "§\n"(i)
         }

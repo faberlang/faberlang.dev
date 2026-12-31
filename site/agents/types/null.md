@@ -9,7 +9,7 @@ A value that may be missing has the type `T ∪ none`. The missing value is
 - **`if x ≢ null`** narrows `x` to `T` inside the branch.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 class User {
     let string name

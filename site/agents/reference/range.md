@@ -10,42 +10,11 @@ Built-in range type: exclusive `‥`, inclusive `…`, stepped ranges, printing 
 range<T> | <a> ‥ <b> | <a> … <b> | <a> … <b> step <n>
 ```
 
-## Model
+## Usage
 
-A range is an interval of an ordered set with its bounds and its glyph kept in
-the value. The exclusive glyph `‥` is the half-open interval
-[a, b), the inclusive glyph `…` is the closed interval [a, b], and
-`3 ‥ 3` is empty. A range prints as it was written, `2‥5` or
-`2…5`, so two ranges with equal bounds but different glyphs print
-differently; a stepped range prints its step after `per`, as in
-`0…9 per 3`, and its type carries the step, `range<int, 3>`. A
-range is a value, not a list, and printing it does not enumerate it. Use it
-three ways: iterate with `for range r let i`, test membership with
-`n ∈ r`, and slice a list with `xs[r]`. `r.length()` is the
-number of members. A stored `range<int>` must ascend: a descending value
-such as `5 ‥ 2` stops the program with the monotonic-bounds error,
-while `for range 5 ‥ 2` walks downward.
+The lower endpoint comes first. A half-open range `a ‥ b` excludes `b`, while `a … b` includes it. In a loop with equal bounds, the half-open form makes no visits and the inclusive form makes one. Inverted bounds give an empty forward loop. Constructing a stored range with inverted bounds can trap.
 
-## Recommended Patterns
-
-  - Name the interval once and reuse it for loop, membership and slicing.
-  - Choose `‥` for an exclusive end and `…` for an inclusive
-        one.
-  - Declare a stepped range with its step in the type,
-        `let range<int, 3> r ← 0 … 9 step 3`.
-
-## Common Mistakes
-
-  - **Writing ASCII dots (`E0141`):** `0..5` and
-        `0...5` lex as member access; the glyphs are `‥` and
-        `…`.
-  - **Storing a stepped range in a plain range type
-        (`E0877`):** `let range<int> r ← 0 … 9 step 3`; the type
-        needs its step.
-  - **Indexing a range (`E1169`):** `r[0]` is refused; a
-        range is iterated or tested with `∈`, not indexed.
-  - **Expecting `print r` to list the members:** it prints the
-        interval as written; iterate for the members.
+The step is a positive magnitude. To traverse in descending order, write `for reverse 0 … 10 step 4 let i { … }`. The resulting values are 10, 6 and 2. A stored stepped range carries its step in its type, as in `let range<signed, 2> r ← 0 ‥ 9 step 2`.
 
 ## Grammar
 
@@ -62,13 +31,13 @@ range_argument ::= range_bound range_glyph range_bound
 import from "norma:console"
 
 main {
-    let range<int> exclusive ← 2 ‥ 5
-    let range<int> inclusive ← 2 … 5
+    let range<signed> exclusive ← 2 ‥ 5
+    let range<signed> inclusive ← 2 … 5
     console.out ⇇ "§\n"(exclusive)
     console.out ⇇ "§\n"(inclusive)
-    let range<int> empty_run ← 3 ‥ 3
+    let range<signed> empty_run ← 3 ‥ 3
     console.out ⇇ "§\n"(empty_run)
-    let range<int, 3> stepped ← 0 … 9 step 3
+    let range<signed, 3> stepped ← 0 … 9 step 3
     console.out ⇇ "§\n"(stepped)
 }
 ```

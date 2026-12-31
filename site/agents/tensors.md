@@ -6,7 +6,7 @@ reduction glyphs **`∑`**, **`∏`**, **`∀`**, and **`∃`**. Use **`↤`** t
 convert a list literal into a typed tensor without repeating the tensor type.
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 fn total(tf32[4] a) → f32 {
     return reduce via product from a
@@ -20,7 +20,7 @@ fn all_positive(tf32[4] a) → bool {
     return ∀ from a at [i] let x ∴ x ≻ 0.0
 }
 
-fn count_big(tf32[4] a) → int {
+fn count_big(tf32[4] a) → signed {
     return reduce via count from a at [i] let s { return s ≻ 2.0 }
 }
 
@@ -41,13 +41,13 @@ threads an immutable accumulator through every iteration; each path ends with
 state):
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 fn pick(tf32[3] xs) → f32 ∪ none {
     return reduce via first from xs let x { return x ≻ 2.0 }
 }
 
-fn sum_until_six() → int {
+fn sum_until_six() → signed {
     return reduce exclusive 10 carry 0 as acc let i {
         if acc ≽ 6 {
             stop
@@ -73,7 +73,7 @@ storage (`←` only rebinds a host name and is `E1561` on a `mut` kernel tensor
 parameter):
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
 main {
     let tf32[3] a ↤ [1.0, 2.0, 3.0]
@@ -84,19 +84,18 @@ main {
 }
 ```
 
-## Grouped reductions (`per`), `scan via`, and `.edge<…>()`
+## Grouped reductions (`per`), `scan via`, and `.edge<via …>()`
 
 `per key` groups reduction terms into buckets and returns a result tensor.
 `scan via` keeps the running prefix value at every position inside a `kernel`
-with `thread lane`. Ordered loops require a combine; ordered collectives are
-refused until their execution schedule is available. Shifted stencil views
+with `thread lane`. In the example, `order desc` visits each group in descending index order and `total exclusive` omits the current element from its prefix. Shifted stencil views
 declare their boundary rule with
-`.edge<clamp>()`, `.edge<reflect>()`, or `.edge<wrap>()` (save as `scan.fab`):
+`.edge<via clamp>()`, `.edge<via reflect>()`, or `.edge<via wrap>()` (save as `scan.fab`):
 
 ```faber locale=en
-import from "norma:console"
+import from "faber:console"
 
-fn per_bucket(tf32[6] weights, tensor<int, [6]> rows) → tf32[3] {
+fn per_bucket(tf32[6] weights, tensor<signed, [6]> rows) → tf32[3] {
     return reduce via sum from weights at [i] per rows[i] let s { return s }
 }
 
@@ -107,10 +106,10 @@ kernel running(tf32[8] xs) → tf32[8] {
 
 main {
     let tf32[6] weights ↤ [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
-    let tensor<int, [6]> rows ↤ [0, 0, 1, 1, 0, 1]
+    let tensor<signed, [6]> rows ↤ [0, 0, 1, 1, 0, 1]
     let tf32[8] xs ↤ [1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0]
     let tf32[3] base ↤ [1.0, 2.0, 3.0]
-    let tf32[3] clamped ← base.shift([1]).edge<clamp>()
+    let tf32[3] clamped ← base.shift([1]).edge<via clamp>()
     console.print("§ § §"(per_bucket(weights, rows), running(xs), clamped.flatten()))
 }
 ```

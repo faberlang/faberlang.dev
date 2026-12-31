@@ -13,32 +13,32 @@ mut <type|_> <pattern> [← <expression>]
 ## Model
 
 A `mut` binding is a mutable cell. Assignment is a state update
-σ' = σ[ x ↦ v ], written `x ← v` and, for the
+$`\sigma' = \sigma[\,x \mapsto v\,]`$, written `x ← v` and, for the
 increment and decrement statements, `x ↑` and `x ↓`. The cell
 keeps the type it was declared with, so every later store must fit it. A
-scalar binds by copy: `mut int y ← x` gives `y` its own cell, and
+scalar binds by copy: `mut signed y ← x` gives `y` its own cell, and
 writing `y` never changes `x`.
 
 ## Recommended Patterns
 
-  - Declare with `mut` only when the value is reassigned, and let
-        the checker infer the type: `mut _ computus ← 0`.
-  - Update with `computus ← computus + 10`, or the statement forms
-        `computus ↑` and `computus ↓`.
-  - Choose `let` for everything that is written once; the mutable
-        binding is the exception.
+- Declare with `mut` only when the value is reassigned, and let
+  the checker infer the type: `mut _ computus ← 0`.
+- Update with `computus ← computus + 10`, or the statement forms
+  `computus ↑` and `computus ↓`.
+- Choose `let` for everything that is written once; the mutable
+  binding is the exception.
 
 ## Common Mistakes
 
-  - **Declaring `mut` but never reassigning
-        (`W0026`):** the checker suggests `let`.
-  - **Omitting the type slot, or writing `var`
-        (`E0288` / `E0324`):** `mut x ← 5` needs
-        `mut _ x ← 5`, and `var` is not a binding word.
-  - **Storing a value of another type (`E0829`):**
-        `x ← "hello"` into an `int` cell is a mismatch.
-  - **Assigning with `=` (`E0397`):** the only
-        run-time store is `←`.
+- **Declaring `mut` but never reassigning
+  (`W0026`):** the checker suggests `let`.
+- **Omitting the type slot, or writing `var`
+  (`E0288` / `E0324`):** `mut x ← 5` needs
+  `mut _ x ← 5`, and `var` is not a binding word.
+- **Storing a value of another type (`E0829`):**
+  `x ← "hello"` into a `signed` cell is a mismatch.
+- **Assigning with `=` (`E0397`):** the only
+  run-time store is `←`.
 
 ## Grammar
 

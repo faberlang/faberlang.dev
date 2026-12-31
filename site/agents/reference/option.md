@@ -1,13 +1,13 @@
 # option
 
-Declares a CLI option annotation.
+Declares a named command-line option.
 
 **Term** `option` · **Kind** `keyword` · **Category** `cli`
 
 ## Syntax
 
 ```
-@ option <binding> [short "x"] [long "name"] [type <type>] [description "..."] [global] [coalesce <default>]
+@ option { binding = verbose, long = "verbose", type = bool }
 ```
 
 ## Model
@@ -26,28 +26,27 @@ the case only checks the program.
 
 ## Recommended Patterns
 
-  - Give a switch both forms: `short = "v", long = "verbose",
-        type = bool`.
-  - Default a value option instead of handling absence:
-        `type = int, coalesce = 2`.
-  - Read an option that has no default as an optional:
-        `args.name coalesce "worker"`.
+- Give a switch both forms: `short = "v", long = "verbose", type = bool`.
+- Default a value option instead of handling absence:
+  `type = signed, coalesce = 2`.
+- Read an option that has no default as an optional:
+  `args.name coalesce "worker"`.
 
 ## Common Mistakes
 
-  - **Declaring an option with no flag (`E0809`):** it needs a
-        `short` or a `long` form to be usable.
-  - **Repeating a flag or a binding (`E0794`,
-        `E0796`, `E0790`):** long flags, short flags and bindings
-        are each unique within a command.
-  - **Using a union as the option type (`E0819`):**
-        `type = int ∪ none` is refused; write `type = int`, and
-        the field is optional on its own.
-  - **Writing the Latin words in an English file
-        (`E0355`, `E1834`):** `@ optio` and
-        `brevis`, `longum`, `typus` belong to the Latin
-        reader; English spells them `@ option`, `short`,
-        `long`, `type`.
+- **Declaring an option with no flag (`E0809`):** it needs a
+  `short` or a `long` form to be usable.
+- **Repeating a flag or a binding (`E0794`,
+  `E0796`, `E0790`):** long flags, short flags and bindings
+  are each unique within a command.
+- **Using a union as the option type (`E0819`):**
+  `type = signed ∪ none` is refused; write `type = signed`, and
+  the field is optional on its own.
+- **Writing the Latin words in an English file
+  (`E0355`, `E1834`):** `@ optio` and
+  `brevis`, `longum`, `typus` belong to the Latin
+  reader; English spells them `@ option`, `short`,
+  `long`, `type`.
 
 ## Grammar
 
@@ -61,8 +60,9 @@ annotation_field ::= ANNOTATION_FIELD_NAME '=' (expression | concrete_type)
 ```fab
 @ cli { name = "optio-smoke" }
 @ option { binding = verbose, short = "v", long = "verbose", type = bool, description = "Verbose mode" }
-@ option { binding = count, long = "count", type = int, description = "Repeat count" }
+@ option { binding = count, long = "count", type = signed, description = "Repeat count" }
 main args args {
+    let _ ? ← args
 }
 ```
 

@@ -166,7 +166,7 @@
   <section class="doc-head">
     <p class="doc-kicker">लोकेल: <code>hi</code> · हिन्दी (देवनागरी)</p>
     <h1>उदाहरणों से Faber।</h1>
-    <p class="doc-lede">Faber एक स्टैटिक-टाइप्ड भाषा है जो GPU कंप्यूट, ग्राफ़िक्स शेडर, वेब व एज ऐप्स, सिस्टम प्रोग्रामिंग और नेटिव CLI टूल्स को जोड़ती है। एक ही बाइनरी वही सोर्स कोड CPU, Apple Metal, NVIDIA PTX, WebAssembly और WGSL के लिए कंपाइल करती है।</p>
+    <p class="doc-lede">Faber एक स्टैटिक-टाइप्ड भाषा है जो GPU कंप्यूट, ग्राफ़िक्स शेडर, वेब व एज ऐप्स, सिस्टम प्रोग्रामिंग और नेटिव CLI टूल्स को जोड़ती है। ये उदाहरण उपयुक्त लाइब्रेरी के साथ होस्ट, कंप्यूट और वेब प्रोग्राम दिखाते हैं।</p>
   </section>
 
   <div class="locale-intro">
@@ -382,7 +382,7 @@ $\operatorname{दुगुना}(n) = n + n$ की गणना करता 
         <h2 class="sec-h" id="s04"><span class="sec-num">04</span> गणितीय संकेतन और रिडक्शन चिह्न</h2>
         <span class="sec-meta">सभी लोकेल में एकसमान गणितीय चिह्न</span>
       </div>
-      <p class="prose">गणितीय संकेतन हर लोकेल में सीधे कंपाइलर का हिस्सा है: सटीक <code>π</code>, सम्मिश्र संख्याएँ (<code>ⅈ</code>), मूल (<code>√</code>, <code>∛</code>), वास्तविक भाग (<code>÷</code>), राउंडिंग कोष्ठक (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), इनफ़िक्स क्लैंप (<code>⊔</code>, <code>⊓</code>), रिडक्शन व क्वांटिफ़ायर चिह्न (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), रैखिक बीजगणित (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), समेकित तुलना (<code>⊑</code>) और रेंज सदस्यता/समावेश (<code>∈</code>, <code>⊂</code>)।</p>
+      <p class="prose">गणितीय संकेतन हर लोकेल में सीधे कंपाइलर का हिस्सा है: <code>π</code>, सम्मिश्र संख्याएँ (<code>ⅈ</code>), मूल (<code>√</code>, <code>∛</code>), वास्तविक भाग (<code>÷</code>), राउंडिंग कोष्ठक (<code>⌊x⌋</code>, <code>⌈x⌉</code>, <code>⌊x⌉</code>), इनफ़िक्स क्लैंप (<code>⊔</code>, <code>⊓</code>), रिडक्शन व क्वांटिफ़ायर चिह्न (<code>∑</code>, <code>∏</code>, <code>∀</code>, <code>∃</code>), रैखिक बीजगणित (<code>⋅</code>, <code>⊺</code>, <code>⊙</code>), समेकित तुलना (<code>⊑</code>) और रेंज सदस्यता/समावेश (<code>∈</code>, <code>⊂</code>)।</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title"><code>04-math.fab</code></span>
@@ -536,7 +536,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
           <h3 class="i18n-domain-title">ग्राफ़िक्स और ज्यामिति</h3>
           <a class="i18n-domain-link" href="/domains/graphics/">Graphics / Triga देखें (EN) →</a>
         </div>
-        <p class="prose"><a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) के साथ <code>@ Position</code>, <code>@ Vertex</code> और <code>@ Fragment</code> स्थिर वेक्टर (<code>vf32[3]</code>, <code>vf32[4]</code>) व डॉट उत्पाद (<code>⋅</code>) पर काम करते हैं — <code>faber emit -t wgsl-text</code> WGSL बनाता है जबकि मुख्य ब्लॉक वही फ़्रैगमेंट शेडर CPU पर चलाता है।</p>
+        <p class="prose"><a href="/domains/graphics/">Triga</a> (<code>@faberlang/triga:shader</code>) के साथ <code>@ Position</code>, <code>@ Vertex</code> और <code>@ Fragment</code> स्थिर वेक्टर (<code>vf32[3]</code>, <code>vf32[4]</code>) व डॉट उत्पाद (<code>⋅</code>) पर काम करते हैं — मुख्य ब्लॉक फ़्रैगमेंट शेडर को होस्ट CPU पर चलाता है।</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>07-graphics.fab</code></span>
@@ -550,7 +550,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 <span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"@faberlang/triga:shader"</span>
 
 <span class="tok-cm"># `@ Vertex`, `@ Fragment` और `@ Position`, `@faberlang/triga:shader` के लाइब्रेरी अनुबंध हैं:</span>
-<span class="tok-cm"># `faber emit -t wgsl-text` दोनों चरणों को WGSL में बदलता है,</span>
+<span class="tok-cm"># ये अनुबंध `@faberlang/triga:shader` में परिभाषित हैं,</span>
 <span class="tok-cm"># जबकि `आरंभ` वही फ़्रैगमेंट चरण सीधे होस्ट CPU पर चलाता है।</span>
 <span class="tok-kw">वर्ग</span> प्रकाशित_शीर्ष {
     <span class="tok-kw">@</span> <span class="tok-kw">Position</span>
@@ -591,11 +591,11 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
           <h3 class="i18n-domain-title">वेब और एज</h3>
           <a class="i18n-domain-link" href="/domains/web/">Web &amp; Edge (Pagina · Cloudflare, EN) →</a>
         </div>
-        <p class="prose">बिना JavaScript ग्लू के टाइप्ड एज हैंडलर सीधे WebAssembly में कंपाइल करें: <code>@ json</code> फ़ील्ड नामों को क्लास से जोड़ता है, <a href="/domains/web/">Pagina</a> सुरक्षित HTML ट्री बनाता है और <code>@faberlang/cloudflare:worker</code> HTTP अनुरोधों को गुमनाम रूट हैंडलर पर भेजता है।</p>
+        <p class="prose">यह उदाहरण टाइप्ड वेब अनुरोध हैंडलर दिखाता है: <code>@ json</code> फ़ील्ड नामों को क्लास से जोड़ता है, <a href="/domains/web/">Pagina</a> सुरक्षित HTML ट्री बनाता है और <code>@faberlang/cloudflare:worker</code> HTTP अनुरोधों को गुमनाम रूट हैंडलर पर भेजता है।</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>08-web.fab</code></span>
-            <span class="code-caption">$ faber check 08-web.fab (cloudflare + pagina सहित) → WebAssembly वर्कर</span>
+            <span class="code-caption">$ faber check 08-web.fab (cloudflare + pagina सहित) → स्रोत की जाँच</span>
           </div>
 <pre class="code-pre" data-faber-verify="external"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
@@ -619,7 +619,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
     <span class="tok-kw">लौटाओ</span> पृष्ठिका.html_document(दस्तावेज़) <span class="tok-op">⁇</span> <span class="tok-str">""</span>
 }
 
-<span class="tok-cm"># `उत्तर` सीधे WebAssembly में कंपाइल होने वाला Cloudflare Worker रूट हैंडलर घोषित करता है।</span>
+<span class="tok-cm"># `उत्तर` Cloudflare Worker रूट हैंडलर घोषित करता है।</span>
 <span class="tok-kw">उत्तर</span> <span class="tok-str">'@faberlang/cloudflare:http/request'</span> (<span class="tok-ty">पाठ</span> कच्चा_पथ) <span class="tok-op">→</span> <span class="tok-ty">रिक्त</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> मार्ग <span class="tok-op">←</span> <span class="tok-kw">जब</span> कच्चा_पथ.लंबाई() <span class="tok-op">≻</span> <span class="tok-num">0</span> <span class="tok-kw">अतः</span> कच्चा_पथ <span class="tok-kw">अन्यथा</span> क्लाउडफ्लेयर.req_path()
 
@@ -648,18 +648,17 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
           <h3 class="i18n-domain-title">सिस्टम प्रोग्रामिंग</h3>
           <a class="i18n-domain-link" href="/domains/systems/">Systems देखें (EN) →</a>
         </div>
-        <p class="prose">Faber स्पष्ट एंडियन बाइनरी डिकोडिंग (<code>via be</code>, <code>via hex</code>), स्टोर-जाँच संतृप्ति, बिट-शब्द, 4&nbsp;KiB पेज-संरेखित बफ़र, टाइप्ड रूट संवाद और <code>faber:crypto</code> को जोड़ती है।</p>
+        <p class="prose">Faber स्पष्ट एंडियन बाइनरी डिकोडिंग (<code>द्वारा be</code>, <code>द्वारा hex</code>), स्टोर-जाँच संतृप्ति, बिट-शब्द, 4&nbsp;KiB पेज-संरेखित बफ़र, टाइप्ड रूट संवाद और फ़्रेम के बाइटों की गिनती को जोड़ती है।</p>
         <div class="code-block">
           <div class="code-head">
             <span class="code-title"><code>09-systems.fab</code></span>
-            <span class="code-caption">$ faber run 09-systems.fab → जादुई=64001 · ध्वज=0000000f · प्राथ=255 · पृष्ठ0=सत्य · sha256=32B</span>
+            <span class="code-caption">$ faber run 09-systems.fab → जादुई=64001 · ध्वज=0000000f · प्राथ=255 · पृष्ठ0=सत्य · फ़्रेम_बाइट=7</span>
           </div>
 <pre class="code-pre"><code><span class="tok-kw">+++ toml</span>
 locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
 <span class="tok-kw">+++ faber</span>
 <span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:console"</span> <span class="tok-kw">बैठा</span> कंसोल
-<span class="tok-kw">आयात</span> <span class="tok-kw">सेवन</span> <span class="tok-str">"faber:crypto"</span> <span class="tok-kw">बैठा</span> क्रिप्टो
 
 <span class="tok-kw">वर्ग</span> <span class="tok-ty">फ़्रेम_शीर्ष</span> {
     <span class="tok-kw">बैठा</span> <span class="tok-ty">u16</span> जादुई
@@ -694,11 +693,9 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
 
     <span class="tok-cm"># 7-बाइट बिग-एंडियन फ़्रेम: जादुई 0xFA01, ध्वज 0x0000000F, प्राथमिकता 100 (+ 200 → 255)।</span>
     <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> तार_डेटा <span class="tok-op">←</span> [<span class="tok-num">0xFA</span>, <span class="tok-num">0x01</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x00</span>, <span class="tok-num">0x0F</span>, <span class="tok-num">0x64</span>]
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">चैनल</span><span class="tok-op">&lt;</span><span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span>, <span class="tok-ty">पाठ</span><span class="tok-op">&gt;</span> संपर्क <span class="tok-op">←</span> <span class="tok-kw">सेवा</span> <span class="tok-str">'@demo/frame:inspect'</span> (तार_डेटा)
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> सारांश <span class="tok-op">←</span> संपर्क <span class="tok-op">↦</span> <span class="tok-ty">पाठ</span>
+    <span class="tok-kw">बैठा</span> <span class="tok-ty">पाठ</span> सारांश <span class="tok-op">←</span> <span class="tok-kw">सेवा</span> <span class="tok-str">'@demo/frame:inspect'</span> (तार_डेटा)
 
-    <span class="tok-kw">बैठा</span> <span class="tok-ty">सूची</span><span class="tok-op">&lt;</span><span class="tok-ty">b8</span><span class="tok-op">&gt;</span> हैश <span class="tok-op">←</span> क्रिप्टो.digest<span class="tok-op">&lt;</span><span class="tok-kw">द्वारा</span> sha256<span class="tok-op">&gt;</span>(तार_डेटा) <span class="tok-op">⊥</span> []
-    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · पृष्ठ0=§ · sha256=§B\n"</span>(सारांश, पहला_शब्द <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, हैश.लंबाई())
+    कंसोल.out <span class="tok-op">⇇</span> <span class="tok-str">"§ · पृष्ठ0=§ · फ़्रेम_बाइट=§\n"</span>(सारांश, पहला_शब्द <span class="tok-op">≡</span> <span class="tok-num">0x00000000</span>, तार_डेटा.लंबाई())
 }</code></pre>
         </div>
       </div>
@@ -745,7 +742,7 @@ locale <span class="tok-op">=</span> <span class="tok-str">"hi"</span>
         <h2 class="sec-h" id="s07"><span class="sec-num">07</span> हिन्दी में Faber आज़माएँ</h2>
         <a class="sec-meta" href="/start/">Faber इंस्टॉल करें →</a>
       </div>
-      <p class="prose">किसी भी फ़ाइल को 14 लोकेल के बीच बिना हानि के बदलें, या संपूर्ण <a href="/language/">भाषा अवलोकन</a> और <a href="/papers/04-sealed-locales/">पेपर 04: सील्ड लोकेल</a> पढ़ें।</p>
+      <p class="prose">Faber उदाहरणों को समर्थित लोकेल के बीच बदलें, या संपूर्ण <a href="/language/">भाषा अवलोकन</a> और <a href="/papers/04-sealed-locales/">पेपर 04: सील्ड लोकेल</a> पढ़ें।</p>
       <div class="code-block">
         <div class="code-head">
           <span class="code-title">CLI कमांड</span>

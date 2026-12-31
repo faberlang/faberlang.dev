@@ -21,27 +21,26 @@ its record has no fields.
 
 ## Recommended Patterns
 
-  - Declare the interface with annotations above the entry and read each
-        binding as a field: `@ operand { type = int, binding = code
-        }` is read as `args.code`.
-  - The name after `args` is an ordinary binding; `args` and
-        `argv` are both common.
-  - Pair it with `exit` when a parsed value decides the status:
-        `main args args exit args.code`.
+- Declare the interface with annotations above the entry and read each
+  binding as a field: `@ operand { type = signed, binding = code }` is read as `args.code`.
+- The name after `args` is an ordinary binding; `args` and
+  `argv` are both common.
+- Pair it with `exit` when a parsed value decides the status:
+  `main args args exit args.code`.
 
 ## Common Mistakes
 
-  - **Putting `@ cli` on the wrong thing (`E0787` /
-        `E0808`):** `@ cli` annotates only the `main`
-        entry, and that entry must be spelled `main args name`, not
-        plain `main`.
-  - **Declaring two CLI entries (`E0791`):** a program has one
-        `@ cli` entry.
-  - **Repeating a binding or a flag (`E0790` /
-        `E0796`):** every option and operand needs its own binding, and
-        each short flag can be used once.
-  - **Reading a binding nothing declared (`E0511`):**
-        `args.missing` is an unknown record field.
+- **Putting `@ cli` on the wrong thing (`E0787` /
+  `E0808`):** `@ cli` annotates only the `main`
+  entry, and that entry must be spelled `main args name`, not
+  plain `main`.
+- **Declaring two CLI entries (`E0791`):** a program has one
+  `@ cli` entry.
+- **Repeating a binding or a flag (`E0790` /
+  `E0796`):** every option and operand needs its own binding, and
+  each short flag can be used once.
+- **Reading a binding nothing declared (`E0511`):**
+  `args.missing` is an unknown record field.
 
 ## Grammar
 
@@ -56,6 +55,7 @@ incipit_stmt ::= 'main' entry_header block_stmt
 @ cli { name = "argumenta-smoke" }
 @ description "argumenta exemplum"
 main args args {
+    let _ ? ← args
 }
 ```
 

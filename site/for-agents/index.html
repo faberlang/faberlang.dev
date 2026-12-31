@@ -144,9 +144,9 @@
     <p class="doc-kicker">Engineering brief · Coding agents</p>
     <h1>Designing a systems language for coding agents.</h1>
     <p class="doc-lede">
-      When an LLM writes C++, CUDA, or Python, it spends tokens working around implicit coercions, stale web
-      documentation, and fragile CUDA or Python environments. Faber moves those checks into the compiler and
-      bundles version-matched documentation inside the CLI binary. Across 325 airgapped Firecracker trials in
+      A coding agent can look up a type, inspect an example and test a program using the same installed
+      Faber release. The compiler bundles the reference material and examples for offline use.
+      In the 325 airgapped Firecracker trials reported for Faber 1.33.0 in
       <a href="/papers/11-binary-is-the-documentation/"><strong>Paper 11</strong></a>, 25 models passed 163/250
       (65.2%) zero-external-doc tasks (nine sweeping 10/10); cross-language authoring comparisons against Rust,
       Python, and Mojo are tracked in <a href="/papers/#agentic-authoring">Paper 12</a>.
@@ -199,7 +199,7 @@
         <line x1="190" y1="140" x2="226" y2="140" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#arr-a)"/>
 
         <rect x="232" y="116" width="204" height="48" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="334" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Check &amp; JIT test (&lt;1 s)</text>
+        <text x="334" y="136" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650">Check &amp; JIT test</text>
         <text x="334" y="152" text-anchor="middle" fill="var(--teal)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="10.5">explain E#### · faber test</text>
 
         <line x1="436" y1="140" x2="472" y2="140" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#arr-a)"/>
@@ -259,15 +259,15 @@
     <p class="prose">
       Instead of relying on web searches or outdated StackOverflow snippets, an agent works directly against the
       installed <code>faber</code> binary—querying embedded skills, stdlib signatures, diagnostic explanations,
-      and verified corpus programs in a tight sub-second Cranelift JIT loop.
+      and corpus programs in a Cranelift JIT loop.
     </p>
 
     <div class="code-block">
       <div class="code-head">
-        <span class="code-title">Self-guided agent workflow (<code>faber 1.33.0</code>)</span>
+        <span class="code-title">Self-guided agent workflow (<code>faber 1.45.0</code>)</span>
         <span class="code-caption">Offline docs · exact version match</span>
       </div>
-<pre class="code-pre"><code><span class="tok-cm"># 1. Query language guides, stdlib signatures, and verified examples from the CLI</span>
+<pre class="code-pre"><code><span class="tok-cm"># 1. Query language guides, stdlib signatures, and corpus examples from the CLI</span>
 $ faber skill list
   faber · faber-collections · faber-errors · faber-ide · faber-kernels · faber-norma · faber-packages · faber-types
 
@@ -294,10 +294,10 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
         </thead>
         <tbody>
           <tr><td class="td-mono">faber skill list / read &lt;name&gt;</td><td class="td-muted">Embedded guides for syntax, types, errors, Norma stdlib, GPU kernels, and IDE/LSP setup.</td></tr>
-          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Live standard-library APIs for all 60 embedded <code>norma:*</code> modules.</td></tr>
+          <tr><td class="td-mono">faber doc norma[:module]</td><td class="td-muted">Embedded standard-library APIs for <code>norma:*</code> modules.</td></tr>
           <tr><td class="td-mono">faber explain &lt;term|glyph|E####&gt;</td><td class="td-muted">Exact grammar rules, operator laws, and diagnostic manuals (e.g., <code>faber explain E0877</code>).</td></tr>
-          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Verified runnable examples from the embedded reference corpus.</td></tr>
-          <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Losslessly converts any <code>.fab</code> file across all 14 bundled reader locales.</td></tr>
+          <tr><td class="td-mono">faber corpus search &lt;words&gt;</td><td class="td-muted">Examples from the embedded corpus; diagnostic searches can return expected failures.</td></tr>
+          <tr><td class="td-mono">faber convert --to &lt;locale&gt;</td><td class="td-muted">Converts Faber source between bundled reader locales.</td></tr>
           <tr><td class="td-mono">faber lsp / faber mcp serve</td><td class="td-muted">Built-in Language Server Protocol server and read-only MCP server for editors and agents.</td></tr>
           <tr><td class="td-mono">faber targets / faber doctor</td><td class="td-muted">Capability table and installed plugin/device health check for your toolchain.</td></tr>
         </tbody>
@@ -353,7 +353,7 @@ $ faber run --device cuda --partitions 8 sim/stencil.fab    <span class="tok-cm"
     <h2 class="sec-h" id="a04"><span class="sec-num">04</span> Autonomous onboarding &amp; human review</h2>
     <ul class="obs-list">
       <li><strong>Autonomous onboarding:</strong> Pointing Claude, Codex, or Gemini at <a href="/install.md"><code>https://faberlang.org/install.md</code></a> lets the agent install the binary, read embedded skills, and verify a program locally. Human setup steps live on <a href="/start/">Get Started</a>.</li>
-      <li><strong>Readable diffs in your language:</strong> Mathematical glyph laws (<a href="/language/#l04">Language Overview</a>) separate mutation from declarations at a glance, and <code>faber convert</code> renders any file into any of the <a href="/examples/">14 bundled reader locales</a> for native-language code review.</li>
+      <li><strong>Readable diffs in your language:</strong> Mathematical glyph laws (<a href="/language/#l04">Language Overview</a>) separate mutation from declarations at a glance, and <code>faber convert</code> translates Faber source between the <a href="/examples/">14 bundled reader locales</a> for native-language code review.</li>
     </ul>
   </section>
 

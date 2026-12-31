@@ -13,8 +13,8 @@ Negates a boolean expression.
 ## Model
 
 Logical NOT is the complement of the Boolean algebra
-B = {0, 1}: ¬ 0 = 1 and ¬ 1 = 0. It is an
-involution, ¬¬ b = b, which is exactly what the third test in this
+$`\mathbb{B} = \{0, 1\}`$: $`\lnot 0 = 1`$ and $`\lnot 1 = 0`$. It is an
+involution, $`\lnot\lnot b = b`$, which is exactly what the third test in this
 exemplum checks. In Faber it is the glyph `¬` (U+00AC), the sole
 logical NOT, and it takes booleans only; the bitwise complement of an integer
 is the separate glyph `∼`.
@@ -29,33 +29,33 @@ are retired.
 
 ## Recommended Patterns
 
-  - Negate a Boolean with `¬ flag`.
-  - Prefer `a ≢ b` to `¬ (a ≡ b)`: it is the same relation
-        with one operator.
-  - Parenthesize when negating a comparison, as in
-        `¬ (a ≡ 2)`.
+- Negate a Boolean with `¬ flag`.
+- Prefer `a ≢ b` to `¬ (a ≡ b)`: it is the same relation
+  with one operator.
+- Parenthesize when negating a comparison, as in
+  `¬ (a ≡ 2)`.
 
 ## Common Mistakes
 
-  - **Writing `!x` (`E1851`) or `not x`
-        (`E1885`):** the ASCII bang is not Faber syntax, and
-        `not` is an ordinary identifier now. `&&` and
-        `||` are `E0080`; the words are `and` and
-        `or`.
-  - **Applying `¬` to an integer (`E1884`):** it needs
-        a Boolean, and the diagnostic points to `∼`, the bitwise NOT.
-        On text it is `E1112`.
-  - **Forgetting that a unary operator binds first:**
-        `¬ a ≡ 2` negates `a` before comparing, so for an
-        integer `a` it is `E1884`; write
-        `¬ (a ≡ 2)` or `a ≢ 2`.
-  - **Confusing negation with inequality:** `¬` complements one
-        Boolean; `≢` compares two values.
+- **Writing `!x` (`E1851`) or `not x`
+  (`E1885`):** the ASCII bang is not Faber syntax, and
+  `not` is an ordinary identifier now. `&&` and
+  `||` are `E0080`; the words are `and` and
+  `or`.
+- **Applying `¬` to an integer (`E1884`):** it needs
+  a Boolean, and the diagnostic points to `∼`, the bitwise NOT.
+  On text it is `E1112`.
+- **Forgetting that a unary operator binds first:**
+  `¬ a ≡ 2` negates `a` before comparing, so for an
+  integer `a` it is `E1884`; write
+  `¬ (a ≡ 2)` or `a ≢ 2`.
+- **Confusing negation with inequality:** `¬` complements one
+  Boolean; `≢` compares two values.
 
 ## Grammar
 
 ```ebnf
-unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜' | MATH_WORD) unary_expr | rounding_expr | finge_expr | cast_expr
+unary_expr ::= ('-' | '∼' | '¬' | '√' | '∛' | '∜') unary_expr | MATH_WORD NO_NEWLINE unary_expr | rounding_expr | finge_expr | cast_expr
 ```
 
 ## Example

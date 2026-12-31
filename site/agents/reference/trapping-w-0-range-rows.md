@@ -17,40 +17,36 @@ natural number. Naming it as a range end binds the range to that value, so
 `trapping<i32, 0 ‥ ROWS>` is `trapping<i32, 0 ‥ 8>`, and an
 affine term writes an interior: `1 ‥ ROWS - 1` is `1 ‥ 7`.
 Every policy takes the form, and its ordinary store rule applies to the
-resolved interval [L, U]: trapping checks, wrapping reduces modulo the span
-offset by L, saturating clamps.
-
-```text
-
-  wrap_{[L,U]}(v) = L + ((v - L) mod (U - L + 1)),
-    
-  sat_{[L,U]}(v) = \min(\max(v, L), U).
-
+resolved interval $`[L, U]`$: trapping checks, wrapping reduces modulo the span
+offset by $`L`$, saturating clamps.
+``` math
+\mathrm{wrap}_{[L,U]}(v) = L + \bigl((v - L) \bmod (U - L + 1)\bigr),
+  \qquad
+  \mathrm{sat}_{[L,U]}(v) = \min(\max(v, L), U).
 ```
-
 A size *witness* ends the range at run time instead of snapshotting a
 constant: a `size` parameter or a write-once `let size N ← n`.
 The type checks, and a store applies the policy to the run-time ends.
 
 ## Recommended Patterns
 
-  - Share one `const size` between a buffer extent and the cells
-        that index it, so the two cannot drift apart.
-  - Write an interior with an affine end such as `1 ‥ ROWS - 1`.
-  - Take a run-time bound through a witness,
-        `let size N ← n`, never through a plain value name.
+- Share one `const size` between a buffer extent and the cells
+  that index it, so the two cannot drift apart.
+- Write an interior with an affine end such as `1 ‥ ROWS - 1`.
+- Take a run-time bound through a witness,
+  `let size N ← n`, never through a plain value name.
 
 ## Common Mistakes
 
-  - **Naming an ordinary value as an end (`E0724`):**
-        `trapping<i32, 0 ‥ n>` with a plain `int n` is refused;
-        use a `const size` or a `size` witness.
-  - **An end outside the width (`E0727`) or an empty range
-        (`E0726`):** every included value must lie in the width and
-        L ≤ U.
-  - **Omitting the policy word (`E0730`):**
-        `u32<0 ‥ ROWS>` needs `trapping`, `wrapping` or
-        `saturating`.
+- **Naming an ordinary value as an end (`E0724`):**
+  `trapping<i32, 0 ‥ n>` with a plain `signed n` is refused;
+  use a `const size` or a `size` witness.
+- **An end outside the width (`E0727`) or an empty range
+  (`E0726`):** every included value must lie in the width and
+  $`L \le U`$.
+- **Omitting the policy word (`E0730`):**
+  `u32<0 ‥ ROWS>` needs `trapping`, `wrapping` or
+  `saturating`.
 
 ## Grammar
 

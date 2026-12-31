@@ -13,27 +13,27 @@ fn <name><T implements <A> ∩ <B>>(…) | class <name> implements <A>, <B> <blo
 ## Model
 
 A bound `T implements A ∩ B` restricts a type parameter to the
-intersection of two contracts, T ∈ I(A) ∩ I(B): the
+intersection of two contracts, $`T \in \mathcal{I}(A) \cap \mathcal{I}(B)`$: the
 type must implement both. Inside the function the methods of both contracts
 are available on a value of type `T`, and nothing else is. The bound is
 checked where the function is called, against the concrete argument type.
 
 ## Recommended Patterns
 
-  - Bound a generic by the contracts its body really uses:
-        `fn both<T implements A ∩ B>(T x)`.
-  - Have a class satisfy the intersection by listing both contracts,
-        `class C implements A, B`; `A ∩ B` is accepted there too.
-  - Prefer one small contract per capability, and combine them with
-        `∩` where a function needs several.
+- Bound a generic by the contracts its body really uses:
+  `fn both<T implements A ∩ B>(T x)`.
+- Have a class satisfy the intersection by listing both contracts,
+  `class C implements A, B`; `A ∩ B` is accepted there too.
+- Prefer one small contract per capability, and combine them with
+  `∩` where a function needs several.
 
 ## Common Mistakes
 
-  - **Passing a type that satisfies only one contract
-        (`E1148`):** the argument must implement every contract in the
-        bound.
-  - **Calling a method outside the bound (`E0547`):** a
-        method that neither contract declares does not exist on `T`.
+- **Passing a type that satisfies only one contract
+  (`E1148`):** the argument must implement every contract in the
+  bound.
+- **Calling a method outside the bound (`E0547`):** a
+  method that neither contract declares does not exist on `T`.
 
 ## Grammar
 
@@ -49,24 +49,24 @@ genus_decl ::= 'class' IDENTIFIER generic_params? ('implements' contract_ref (('
 import from "norma:console"
 
 interface A {
-    fn a() → int
+    fn a() → signed
 }
 
 interface B {
-    fn b() → int
+    fn b() → signed
 }
 
 class C implements A, B {
-    fn a() → int {
+    fn a() → signed {
         return 1
     }
 
-    fn b() → int {
+    fn b() → signed {
         return 2
     }
 }
 
-fn both<T implements A ∩ B>(T x) → int {
+fn both<T implements A ∩ B>(T x) → signed {
     return x.a() + x.b()
 }
 

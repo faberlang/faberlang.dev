@@ -12,34 +12,34 @@ Sink-into writes one exactly typed item with ⇇, the operator form of sink.sink
 
 ## Model
 
-A `Sink<T>` is a write-only consumer of one item type T: it can accept
+A `Sink<T>` is a write-only consumer of one item type $`T`$: it can accept
 values and be flushed, and it gives nothing back. The statement
 `sink ⇇ item` is the operator spelling of `sink.sink(item)`. The
 pair `(item, sink)` decides what the statement means, and the item type
-must be exactly the T of `Sink<T>`: there is no implicit conversion. What
-one item and `flush()` mean is the sink's own choice; here
+must be exactly the $`T`$ of `Sink<T>`: there is no implicit conversion. What
+one item and `flush()` mean is the sink’s own choice; here
 `TextSink` records the items it receives, so the method call and the glyph
 leave the same trace.
 
 ## Recommended Patterns
 
-  - Implement `Sink<T>` with both `sink` and `flush`,
-        and write with `sink ⇇ item`.
-  - Take the sink as a `mut` parameter and pass it with
-        `mut sink` so the caller sees the writes.
-  - Write program output the same way, `console.out ⇇ "§"(x)`,
-        after `import from "norma:console"`.
+- Implement `Sink<T>` with both `sink` and `flush`,
+  and write with `sink ⇇ item`.
+- Take the sink as a `mut` parameter and pass it with
+  `mut sink` so the caller sees the writes.
+- Write program output the same way, `console.out ⇇ "§"(x)`,
+  after `import from "norma:console"`.
 
 ## Common Mistakes
 
-  - **Writing an item of the wrong type (`E1058`):**
-        `sink ⇇ 5` into a `Sink<string>`, or a list of strings
-        where one string is expected, is refused.
-  - **Chaining (`E0393`):** `sink ⇇ "a" ⇇ "b"` is not
-        valid; write one statement per item.
-  - **Using the write as a value (`E0864`):**
-        `let r ← sink ⇇ "a"` has nothing to bind; the statement has no
-        value.
+- **Writing an item of the wrong type (`E1058`):**
+  `sink ⇇ 5` into a `Sink<string>`, or a list of strings
+  where one string is expected, is refused.
+- **Chaining (`E0393`):** `sink ⇇ "a" ⇇ "b"` is not
+  valid; write one statement per item.
+- **Using the write as a value (`E0864`):**
+  `let r ← sink ⇇ "a"` has nothing to bind; the statement has no
+  value.
 
 ## Grammar
 
@@ -89,6 +89,6 @@ main args args {
 }
 ```
 
-See also: [`⇇`](transfer.md), `transfer`.
+See also: [`⇇`](transfer.md).
 
 Fetch list: https://faberlang.org/agents/index.md

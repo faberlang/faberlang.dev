@@ -15,7 +15,7 @@ Assigns a value; `↞` converts a shaped tensor, vector or matrix into the desti
 The only runtime store is `place ← value`. It replaces the content of
 an assignable place (a `mut` binding, a field or an element), so a
 program is a sequence of state updates
-σ' = σ[ p ↦ v ]. Compile-time facts are a different
+$`\sigma' = \sigma[\,p \mapsto v\,]`$. Compile-time facts are a different
 relation: `=` states a value known before the program runs (a constant,
 a field default, an enum member) and is never a store. There are no compound
 forms; `x ← x + 5` is the read-modify-write written out. Arithmetic on
@@ -27,29 +27,29 @@ same shape. It accepts the same `via` policy as a scalar conversion.
 
 ## Recommended Patterns
 
-  - Declare the place `mut` and update it with
-        `x ← x + 5`; use the postfix `x ↑` / `x ↓`
-        statements for a unit step.
-  - Build text with `s ← s + " munde"`: `+` concatenates
-        strings, so no append method is needed.
-  - Reach for `place ↤ value` when the destination type already
-        fixes a conversion, and for `place ↞ value` when a whole shaped
-        value converts into an existing shaped place.
+- Declare the place `mut` and update it with
+  `x ← x + 5`; use the postfix `x ↑` / `x ↓`
+  statements for a unit step.
+- Build text with `s ← s + " munde"`: `+` concatenates
+  strings, so no append method is needed.
+- Reach for `place ↤ value` when the destination type already
+  fixes a conversion, and for `place ↞ value` when a whole shaped
+  value converts into an existing shaped place.
 
 ## Common Mistakes
 
-  - **Writing `x = 5`, `x += 1` or `x++`
-        (`E0397`):** none of these is a statement; the store is
-        `←`.
-  - **Storing twice into a `let` (`E1502`):** a
-        `let` is write-once; declare the place `mut`.
-  - **Storing a value of another type (`E0829`):**
-        `x ← "s"` into an `int` place is a type mismatch;
-        convert with `↦` or `↤`.
-  - **Assigning to a module constant (`E1499`):**
-        `const int N = 5` is a fact, not a place.
-  - **Converting between shapes that differ (`E1857`):**
-        `↞` needs shapes that are equal or provably equal.
+- **Writing `x = 5`, `x += 1` or `x++`
+  (`E0397`):** none of these is a statement; the store is
+  `←`.
+- **Storing twice into a `let` (`E1502`):** a
+  `let` is write-once; declare the place `mut`.
+- **Storing a value of another type (`E0829`):**
+  `x ← "s"` into a `signed` place is a type mismatch;
+  convert with `↦` or `↤`.
+- **Assigning to a module constant (`E1499`):**
+  `const signed N = 5` is a fact, not a place.
+- **Converting between shapes that differ (`E1857`):**
+  `↞` needs shapes that are equal or provably equal.
 
 ## Grammar
 
@@ -63,7 +63,7 @@ assignment ::= transfer ('←' ('copy'? assignment | await_rhs) | ('↤' | '↞'
 import from "norma:console"
 
 main {
-    mut int x ← 10
+    mut signed x ← 10
     x ← 20
     console.out ⇇ "§\n"(x)
     x ← x + 5
